@@ -52,10 +52,10 @@ At each of \(\Omega(N)\) roots the construction is regular. Every monitored sele
 
 ## Positive cost of a finite change in the two remaining charts
 
-Consider the square \(r,c\in\{0,1\}\) and its cross complement on the affine cover. The two linear parts of the forward shear generators freely generate their group. Every vertex has at most two neighbors in each given adjacent linear-part fiber. Orient the linear-part tree toward any end. For a finite toggled set first treat the subset \(T\) of one original label alone. At \(v\in T\) let \(m_v=2-\#\{\text{incidences in }T\text{ going to the parent fiber}\}\). Then \(|E(T)|=2|T|-\sum m_v\). All chart sites have \(h_v=6\) except residue \((2,2)\), with \(h_v=8\). The cut **increase** is exactly
-\[
+Consider the square \(r,c\in\{0,1\}\) and its cross complement on the affine cover. The two linear parts of the forward shear generators freely generate their group. Every vertex has at most two neighbors in each given adjacent linear-part fiber. Orient the linear-part tree toward any end. For a finite toggled set first treat the subset \(T\) of one original label alone. At \(v\in T\) let $`m_v=2-\#\{\text{incidences in }T\text{ going to the parent fiber}\}`$. Then \(|E(T)|=2|T|-\sum m_v\). All chart sites have \(h_v=6\) except residue \((2,2)\), with \(h_v=8\). The cut **increase** is exactly
+```math
                     2\sum_{v\in T}m_v+4\#\{v\in T:v\equiv(2,2)\}.
-\]
+```
 The statement on the full torus uses eight nonloop incidences at every toggled site. Consistency of the linear-part labels along the changed component suffices for this orientation. [Freeness and typical finite neighborhoods](active-components-before-a-late-cold-pass.md)
 
 Mark sites with \(m_v>0\) or residue \((2,2)\). Start in the square or in the four cross arms left after removing \((2,2)\). For each of the four parent directions follow both affine lifts and then both lifts of the common next parent direction. Among the two parents and four grandparents at least one leaves the chosen set of residues. In the square a horizontal step reaching both allowed rows forces two distinct row residues. A further horizontal step cannot keep both resulting pairs in those rows. A vertical step cannot keep both pairs in the two allowed columns because their starting row residues differ. Interchanging axes gives the other case. Thus on the square an unmarked site has a deficient parent. Each parent fiber has only three child directions, with two affine lifts per direction. There are at least \(|T|/7\) deficient sites.

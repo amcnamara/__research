@@ -44,7 +44,7 @@ At a \(Q\)-site write \(s,t\) for the two core one-counts. Define
    m(s,t)=\tfrac12+\tfrac12(1-s/6)(1-t/6),\qquad
    M(X)=\prod_{j\in Q}m(s_j,t_j).
 \]
-Independently rounding each core to a uniformly chosen clone value would make \(M\) the mean of \(2^{-\#\text{active rounded }Q}\). The function is separately affine in every fiber count. Conditional on any particular failed \(10\) implication, the three printed choices respectively decrease that count, increase it or hold. Their conditional mean of \(M\) is exactly its current value. This remains true for every past history and any values of the physical pads.
+Independently rounding each core to a uniformly chosen clone value would make \(M\) the mean of $`2^{-\#\text{active rounded }Q}`$. The function is separately affine in every fiber count. Conditional on any particular failed \(10\) implication, the three printed choices respectively decrease that count, increase it or hold. Their conditional mean of \(M\) is exactly its current value. This remains true for every past history and any values of the physical pads.
 
 At an actual work-row step record \(R=M(X_{\rm after})/M(X_{\rm before})\). Put \(G_t=\prod R\) over the work steps through time \(t\). All other steps contribute a factor one to \(G_t\). Then \(M(X_t)/G_t\) is a positive martingale up to absorption, with the process held afterward. Each work outcome leaves the quotient unchanged and the consistency outcomes preserve its conditional expectation. At an active \(Q\)-site, \(m\ge1/2\), and at an inactive one \(m=1\). By the exact cost bound, passing \(f<b\) therefore requires \(M\ge2^{-b}\).
 

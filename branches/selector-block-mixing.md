@@ -2,7 +2,7 @@
 
 ## SB-LOCK. Exponentially slow escape from a known satisfying assignment
 
-Use the named-probe construction in PG-MARGINAL. Its Boolean body has $p$ variables, including a selector $t$. It has exactly one satisfying word $x_0$ with $t=0$ and $N=\#F$ satisfying words with $t=1$, with unique circuit extensions on both branches. Append $d=p$ fresh Boolean variables $y_j$ and the two binary clauses encoding $y_j=t$ for each $j$. This preserves the branch counts. Use the original repetition rule, taking the **smallest** integer $r$ with
+Use the named-probe construction in PG-MARGINAL. Its Boolean body has $p$ variables, including a selector $t$. It has exactly one satisfying word $x_0$ with $t=0$ and $`N=\#F`$ satisfying words with $t=1$, with unique circuit extensions on both branches. Append $d=p$ fresh Boolean variables $y_j$ and the two binary clauses encoding $y_j=t$ for each $j$. This preserves the branch counts. Use the original repetition rule, taking the **smallest** integer $r$ with
 $$
  2^{p+d}\lambda\le 1/16,\qquad \lambda=(341/342)^r .
 $$

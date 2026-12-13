@@ -28,9 +28,9 @@ The combining tree above the \(K\) literal terms has \(K-1\) binary addition nod
 
 For \(v\) original Boolean variables, fixing their low bits leaves \(2^v\) choices of high bits and \(4^{2K+6}\) free auxiliary external assignments. Given all these digits, evaluate the tree once. Functional invertibility also applies at the reversed subtraction packet. Every proper calculation has a unique completion of the two private arithmetic bits per packet. The exact count is
 
-\[
+```math
                2^v\,4^{2K+6}\,\#\mathrm{SAT}(F).
-\]
+```
 
 No unused names are required. For every fixed set of external digits the minimum literal loss equals the indicator that the Boolean word fails. If the word passes, the evaluation attains loss zero. If it fails, any zero-loss fill would have to agree on every computational wire and then satisfy the root, which is impossible. The honest evaluation in this case disagrees only on the high output bit at the root, losing one of its four closing rows. Both bare and decorated five-row native printers preserve this exact minimum, with either anchor orientation, by their per-clause lower bound and attaining map. Thus the broad three-per-32 verifier admits an immediate passing word even on NO. The hardness here concerns perfect words. [Native attaining map and per-clause bound](../experiments/learning_quaternary_witness_codes.py)
 
@@ -42,7 +42,7 @@ For an always-feasible instance introduce a Boolean switch \(s\) and use the bal
         (\neg s\land\textstyle\bigwedge_j\neg x_j)\ \lor\ (s\land F(x)).
 \]
 
-It still has logarithmic depth and polynomial expansion. At \(s=0\) there is one Boolean word, and at \(s=1\) there are \(\#\mathrm{SAT}(F)\). All have equal full named multiplicity, and the all-zero external assignment supplies a known complete reference. Under uniform witnesses the switch-one probability is \(\#\mathrm{SAT}(F)/(1+\#\mathrm{SAT}(F))\). Free auxiliary digits give many different named realizations of the reference Boolean word, so the deciding event verifies the switch and the source formula.
+It still has logarithmic depth and polynomial expansion. At \(s=0\) there is one Boolean word, and at \(s=1\) there are $`\#\mathrm{SAT}(F)`$. All have equal full named multiplicity, and the all-zero external assignment supplies a known complete reference. Under uniform witnesses the switch-one probability is $`\#\mathrm{SAT}(F)/(1+\#\mathrm{SAT}(F))`$. Free auxiliary digits give many different named realizations of the reference Boolean word, so the deciding event verifies the switch and the source formula.
 
 On the balanced physical image let \(A\) be the maximizing orientations, \(M\) the program row count and \(\eta\) the within-maximum log distortion. Every Boolean low word has the same number of maximizing lifts. On YES the target probability of a verified switch-one maximum is at least \(1/[2(e^\eta+e^{-16M})]\). On NO it is zero. This is the previous native mass comparison applied to the displayed fibers. For any proposal of polynomial reverse second moment \(C\), its event probability on YES is at least the square of this target bound divided by \(C\). The switch and the original CNF can be checked from the proposed decoded bits. A uniform polynomial quantum generator satisfying this bound on every such YES input would place SAT in BQP by repetition, hence imply \(\mathrm{P}=\mathrm{NP}\) under the external premise \(\mathrm{P}=\mathrm{BQP}\). Existence of that generator is a further unproved hypothesis. A classical exact polynomial-expected uniform witness sampler on this always-feasible class would put SAT in RP by truncation and verification. [Balanced physical multiplicities and complementary mass](completing-uniform-witnesses-on-the-balanced-physical-template.md)
 

@@ -39,7 +39,7 @@ In the elected case the successful marks are exactly the candidate set. There ar
 \]
 These formulas include a single mark, the wraparound gap and $r=1$. Iterating bounded compositions with a sliding sum gives all $A_h$ in $O(kM)$ integer operations. Their bit lengths and all rational factors and sums are polynomial in the input length.
 
-Let $\theta$ be the known native odds of an equal head pair and $P_X(x)=\theta^{\#\text{equal pairs in }x}/[(1+\theta)^k+(1-\theta)^k]$. For either choice of $g$, the total success probability is
+Let $\theta$ be the known native odds of an equal head pair and $`P_X(x)=\theta^{\#\text{equal pairs in }x}/[(1+\theta)^k+(1-\theta)^k]`$. For either choice of $g$, the total success probability is
 \[
   s=g\,[1+((1-\theta)/(1+\theta))^k]/2.
 \]

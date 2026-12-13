@@ -16,7 +16,7 @@ Both putative stars at \(e\) are now known. Moving to a neighbor \(j\) through a
 
 ## A matching that minimizes the native objective
 
-Write \(d_C=|C|\) and \(h_C=\#\{i\in C:s_{Ci}x_i=+1\}\). The energy in a set is the discrete convex function
+Write \(d_C=|C|\) and $`h_C=\#\{i\in C:s_{Ci}x_i=+1\}`$. The energy in a set is the discrete convex function
 \[
             F_C(h_C)=\frac{\lambda_C}{2}\big[(2h_C-d_C)^2-d_C\big].
 \]

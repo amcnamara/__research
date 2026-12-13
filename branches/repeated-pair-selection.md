@@ -17,7 +17,7 @@ For **any** particular choices of pairs on the whole printed instance, let a wor
 
 ## A deterministic binary formula from the one-test marginals
 
-For each original forbidden corner \(c\), let \(p_{c,i,j}\) be the marginal probability of selecting pair \(j\in\{1,2,3\}\) at primary copy \(i\). Put \(q_{c,j}=K^{-1}\sum_i p_{c,i,j}\). Choose a most probable pair \(j_c\) in this average, with a fixed tie rule, and form the binary formula \(M\) on the old sites. Let \(Y_c\) count how often \(j_c\) actually occurs on that fiber of copies. Let \(b\le2m\) be the number of original forbidden corners. Suppose with probability at least \(p>0\) the sampled formula has a word of selected loss at most \(L\). The witness need not be output or fixed ahead of time. For \(0<u<1/3\) define \(D=\#\{c:Y_c<uK\}\). Then
+For each original forbidden corner \(c\), let \(p_{c,i,j}\) be the marginal probability of selecting pair \(j\in\{1,2,3\}\) at primary copy \(i\). Put \(q_{c,j}=K^{-1}\sum_i p_{c,i,j}\). Choose a most probable pair \(j_c\) in this average, with a fixed tie rule, and form the binary formula \(M\) on the old sites. Let \(Y_c\) count how often \(j_c\) actually occurs on that fiber of copies. Let \(b\le2m\) be the number of original forbidden corners. Suppose with probability at least \(p>0\) the sampled formula has a word of selected loss at most \(L\). The witness need not be output or fixed ahead of time. For \(0<u<1/3\) define $`D=\#\{c:Y_c<uK\}`$. Then
 \[
                   \min_w V_M(w)\ \le\ L/(uK)+\mathbb E[D]/p .
 \]

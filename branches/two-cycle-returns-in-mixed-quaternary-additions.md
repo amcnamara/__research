@@ -40,9 +40,9 @@ The checker verifies 10,368 complete shift records, 1,536 three-value return joi
 Take two vertex-disjoint theta graphs in the normalized network. In each, one branch consists of a single marked edge between the ends of two other internally disjoint paths. If the marked edge supports a crossed permutation with mixture weight \(b_i\), then every demand passes with probability at least \(b_1b_2/8\). The exterior may disconnect when the two subgraphs' edges are removed. A shortest path joining the vertex sets supplies one attachment vertex in each theta, possibly in the interior of a long branch. With the connected union open, its exterior equations have their usual uniform mass. All induced shifts inside the union may be fixed arbitrarily. [Recognition and original tree sampler](../experiments/two_theta_root_support.py)
 
 Condition on all internal edge permutations. In a theta whose marked edge is crossed, choose as one long branch a path containing the attachment (either one when the attachment is an end). Suppress the other long branch. The marked edge and the suppressed branch then act in parallel by permutations \(f,g\), with \(f\) crossed and \(g\) arbitrary. Their sums at the two ends have the joint histogram
-\[
+```math
        T_{uv}=\#\{(a,b): a+b=u,\ f(a)+g(b)=v\}.
-\]
+```
 The two remaining path segments transport these sums to the attachment by two arbitrary permutations \(j,k\), allowing any fixed charges and empty path segments. The residual histogram there is \(h_z=\sum_{j(u)+k(v)=z}T_{uv}\), with denominator 16. This follows by the same one-open-equation normalization as for a single cycle. Both long paths may have arbitrary length.
 
 The finite calculation is given here with its full range. Loop over the sixteen \(f\) with \(f(0),f(2)\) of different parities and over all 24 permutations \(g\). Increment \(T_{a+b,f(a)+g(b)}\) for each of the sixteen digit pairs, using residues modulo four. Of the 384 tables with multiplicity, 128 have twelve positive cells and 256 have nine. Among the 24 distinct tables, loop over all \(24^2\) choices of \(j,k\), sum the cells as above and sort the resulting histogram increasingly. The resulting list is

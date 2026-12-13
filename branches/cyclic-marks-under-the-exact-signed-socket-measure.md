@@ -42,7 +42,7 @@ For \(z=71/72\), \(v=1-(1-z)137/225\), all 66 attainable counts obey
 \[
              [1-(1-z)c/225]^{11}\le v^{a(c)} .
 \]
-These are small integer-power comparisons. Equality occurs exactly at counts 0 and 137, of prices 0 and 11. Under the iid addresses at the orbit representative, the marked-count generating function is the product of the factors on the left before raising to the eleventh power. If the pre-repair price test holds, this product is at most \(v^{Pu/11}\). Applying Markov's inequality to \(z^{\#\mathrm{marked\ failures}}\), dividing by \(D_{\rm addr}\) and summing over words leaves exponent
+These are small integer-power comparisons. Equality occurs exactly at counts 0 and 137, of prices 0 and 11. Under the iid addresses at the orbit representative, the marked-count generating function is the product of the factors on the left before raising to the eleventh power. If the pre-repair price test holds, this product is at most \(v^{Pu/11}\). Applying Markov's inequality to $`z^{\#\mathrm{marked\ failures}}`$, dividing by \(D_{\rm addr}\) and summing over words leaves exponent
 \[
  (h+4\tau)\log z-\frac{u}{11}\log v
       -\frac{60(0.694)}D-\frac{224\cdot27}{L_0}

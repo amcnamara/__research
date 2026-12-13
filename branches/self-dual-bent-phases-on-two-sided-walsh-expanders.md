@@ -77,10 +77,10 @@ Recover a common frame for \(M\) by forming \(M_{ij}M_{i0}M_{0j}M_{00}\). Its en
 Consider a defect at a vertex where precisely one raw twin bit is flipped from one of the two preferred orientations. If \(a\) is its Walsh coordinate, the compressed value at \(a\) is zero. Its edge to an intact phase has magnitude 60. Let \(Bf=4\sigma f\) and \(L_{ab}=\sigma f_a f_b B_{ab}\). For defects punctured at \(a,b\) the edge magnitude is \(56+L_{ab}\), by expanding the bilinear form after deleting the two coordinates.
 
 Take the induced graph of two triangles joined by one bridge. On the printed fourteen-vertex base the six vertices have seven internal edges and 22 exterior edges. They occupy less than half the base. At fixed coordinates there are four raw words per punctured vertex, from two orientations and two twin choices. The normalized activity of this marked event in the \(f\) chart is exactly
-\[
+```math
        2^6\,\rho(60)^{22}\rho(57)^7 P_f\bigl(\rho(55)/\rho(57)\bigr),
        \qquad P_f(z)=\sum_{a_1,\ldots,a_6=0}^{15} z^{\,\#\{ij:L_{a_i a_j}=-1\}}.
-\]
+```
 For the 12- and 8-member classes the coefficients in ascending order are respectively
 
 | Class size | Constant | \(z\) | \(z^2\) | \(z^3\) | \(z^4\) | \(z^5\) | \(z^6\) | \(z^7\) |

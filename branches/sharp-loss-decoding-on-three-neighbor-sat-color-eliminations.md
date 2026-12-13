@@ -10,10 +10,10 @@ Assign each old variable its occurrence, intermediate and partner endpoint rings
 
 An unmarked variable has a common Boolean value at its occurrences. Its ring values satisfy the clamps and equalities. For a marked variable \(v\) choose the bit satisfying the more frequent sign of \(v\) in the **original** formula, breaking ties arbitrarily. An unsatisfied clause with an incident marked variable charges one of its false occurrences there. Each marked \(v\) receives at most \(\min(d_v^+,d_v^-)\) charges. Any other unsatisfied clause must itself be marked. Otherwise its clean selector, private gates and three clean variable endpoints give a common color extending the three false literals, which the selector truth table excludes. Consequently
 
-\[
+```math
  L_{\rm old}\ \le\ \#\{\text{marked clauses}\}
        +\sum_{v\ {\rm marked}}\min(d_v^+,d_v^-)\ \le\ 2L.
-\]
+```
 
 This also gives factor one on any source where each variable has at most one occurrence of its minority sign. The decoder may ignore a violated inter-partner row. When its shared partner base ring is mixed, the variable owning that ring is marked.
 

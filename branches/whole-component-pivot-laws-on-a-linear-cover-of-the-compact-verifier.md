@@ -9,7 +9,7 @@ For a proposed word the received clauses still give its exact score. The algorit
 
 ## Exactly what the named boundary carries
 
-Delete the pivots. In one connected exterior graph \(C\) every edge \(e=ab\) has a distinct pivot \(p(e)\). For its signed clause let \(c_e=1\oplus(\#\text{negative literals}\bmod2)\). Draw its raw exterior bits \(x_v\) independently and uniformly and assign
+Delete the pivots. In one connected exterior graph \(C\) every edge \(e=ab\) has a distinct pivot \(p(e)\). For its signed clause let $`c_e=1\oplus(\#\text{negative literals}\bmod2)`$. Draw its raw exterior bits \(x_v\) independently and uniformly and assign
 \[
              z_{p(e)}=x_a\oplus x_b\oplus c_e .
 \]

@@ -22,9 +22,9 @@ Suppose this active matroid is cographic. Realize its evaluation code as the eve
 For a graphic active matroid, $y_{uv}=s_u+s_v\bmod2$ and the same objective is a signed weighted cut on vertex spins, equivalently the zero-field Ising ground-state objective. Assigning cost only to equal endpoints gives ordinary maximum cut. The encoding for an arbitrary active binary matrix is exactly weighted nearest-codeword decoding of the linear code $\{D^Tx\}$. Conversely every binary linear code with any specified target and coordinate weights has such an objective using only unary sites, one per weighted coordinate of a generator matrix, with repeated columns combined as above. If a parity-check matrix for the active code has rank $h$, a $2^h$-syndrome shortest-cost table scanning the coordinates gives deterministic $2^h\operatorname{poly}(L)$ optimization and traceback without a graphic or cographic hypothesis.
 
 For unit-cost holes there is a denominator-free coding form retaining repeated occurrences. At each rank-two site write the even three-bit evaluation $(p^Tx,q^Tx,(p+q)^Tx)$ and use the bitwise complement of its forbidden even triple as the target block. A satisfied site differs from its target in one coordinate and a violated site in three. Concatenating all blocks gives
-$$
+```math
  d_H(D_{\rm occ}^Tx,t)=m+2\,\#\{\text{violated sites}\}.
-$$
+```
 On a strict deficiency-one core of $m$ rank-two sites the binary code has length $3m$ and dimension $m-1$. Deleting any one site leaves matchable sites. Enforcing good values on one independent representative per remaining site gives an assignment violating at most that one site, so the two possible minimum distances are $m$ and $m+2$. The near word is computable before deciding the exceptional bit. This packaging retains the local triples and the Rado promise.
 
 For a rank-s site, one can likewise list every nonzero local frequency before merging repeats, and take the complement of the forbidden evaluation as target. The Hamming contribution is $2^{s-1}-1$ at every allowed local value (a nonzero functional has $2^{s-1}$ ones) and $2^s-1$ at the forbidden value. This costs exponentially many coordinates in an unbounded rank s.

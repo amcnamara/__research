@@ -35,7 +35,7 @@ At energy \(F\) the shore is fixed. The disjoint interior fills give the exact g
  g=4\,12^m\,2^{i_0}\,3^U
        \sum_{I\text{ independent in }G} 2^{L|I|}.
 \]
-Each fill has \(2^{29N}\) named exterior lifts at the observed frame, where \(N=h+12M\). There are no additional lane equations. Thus even at \(L=0\) an exact ground count computes the number of independent sets. This is a known \(\#\mathrm P\)-complete enumeration problem. For example, satisfying assignments of a monotone 2-CNF are the complements of independent sets in its clause graph. The transfer here is the exact original-prism identity with its factor and physical lift. [Valiant, *The Complexity of Enumeration and Reliability Problems*](https://doi.org/10.1137/0208032)
+Each fill has \(2^{29N}\) named exterior lifts at the observed frame, where \(N=h+12M\). There are no additional lane equations. Thus even at \(L=0\) an exact ground count computes the number of independent sets. This is a known $`\#\mathrm P`$-complete enumeration problem. For example, satisfying assignments of a monotone 2-CNF are the complements of independent sets in its clause graph. The transfer here is the exact original-prism identity with its factor and physical lift. [Valiant, *The Complexity of Enumeration and Reliability Problems*](https://doi.org/10.1137/0208032)
 
 ## Positive temperature and access
 

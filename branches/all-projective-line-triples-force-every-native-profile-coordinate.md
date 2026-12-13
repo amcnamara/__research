@@ -24,9 +24,9 @@ For $g=(-1)^f$, take normalized Walsh coefficients on $\mathbb F_2^s$. Each viol
 using Parseval. The right side is $1-2t_f/N$. Hence $Nt_f\le6w$. This is the elementary Fourier estimate for the Blum–Luby–Rubinfeld linearity test. [Blum, Luby and Rubinfeld, JCSS 47 (1993)](https://doi.org/10.1016/0022-0000(93)90044-W)
 
 Choose a representative supported on a closest set $D$ with $|D|=t_f$. Every pair lies on exactly one line. Counting incidences, pairs and whole lines in $D$ gives
-\[
+```math
  w=t_f d-2\binom{t_f}{2}+4\#\{L:L\subseteq D\}\ \ge\ t_f(d-t_f+1).
-\]
+```
 A singleton represents a column equal to the star of one point and has weight $d$. Every nonzero column other than a star has weight at least $2d-2$. Indeed a smaller weight would give $t_f<6$ by the Fourier bound. For $2\le t_f\le5$ the displayed integer bound is already at least $2d-2$.
 
 ## Classification at or below the original width

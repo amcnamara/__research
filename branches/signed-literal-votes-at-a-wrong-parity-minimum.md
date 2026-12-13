@@ -14,7 +14,7 @@ Use any sufficiently large fixed number of packets divisible by 128, giving \(D=
 
 Set \(\alpha=2^{-16}\). For the basic obstruction use eight packets, so \(D=12288\). For the optional sign condition take the packet count divisible by 128 and reserve every 128th packet. Its degree \(D_0=D/128\) is then a positive multiple of 1,536. The following estimates apply to a collection of complete packets of degree \(d_*\).
 
-For a fixed set of \(t\le\alpha n\) sites, expose their \(d_*t\) row incidences in the independent layers, types, and parts. Within one type of one layer at most \(12t\) locations have been used in the current part, among \(6n\) positions. At most \(36t\) locations have been hit by a prior selected stub there. The conditional probability that a new incidence falls at a previously hit row is at most \(3t/(n/2-t)\le8t/n\). Put \(C=d_*t-\#\{\text{rows hit}\}\). A union over at least \(d_*t/512\) collision locations and then over the site set gives the bound
+For a fixed set of \(t\le\alpha n\) sites, expose their \(d_*t\) row incidences in the independent layers, types, and parts. Within one type of one layer at most \(12t\) locations have been used in the current part, among \(6n\) positions. At most \(36t\) locations have been hit by a prior selected stub there. The conditional probability that a new incidence falls at a previously hit row is at most \(3t/(n/2-t)\le8t/n\). Put $`C=d_*t-\#\{\text{rows hit}\}`$. A union over at least \(d_*t/512\) collision locations and then over the site set gives the bound
 \[
  \Pr(\exists S,\ |S|=t,\ C\ge d_*t/512)
  \le \left[\frac{3en}{t}

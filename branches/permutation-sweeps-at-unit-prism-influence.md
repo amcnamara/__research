@@ -6,7 +6,7 @@ Grant the usual self-avoiding-tree approach on a supplied signed graph, includin
 
 ## Recovery and signs
 
-Preserve the two original constants \(C_i\) when writing the affine indicator masses as \(C_i 2^{-\#\text{missed preferences}}\). Compute a basis of dependencies of the generator columns as in the [cubic reader](signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md). Enumerate weight-three cut supports by zero sums of three check columns and weight-five supports by matching sorted triples against disjoint pairs. Keep a support only if deleting it in the graphic representation leaves one matroid component.
+Preserve the two original constants \(C_i\) when writing the affine indicator masses as $`C_i 2^{-\#\text{missed preferences}}`$. Compute a basis of dependencies of the generator columns as in the [cubic reader](signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md). Enumerate weight-three cut supports by zero sums of three check columns and weight-five supports by matching sorted triples against disjoint pairs. Keep a support only if deleting it in the graphic representation leaves one matroid component.
 
 Every vertex star survives, since the remaining edges are those of a two-vertex-connected graph. A cut with edges strictly on both sides splits the matroid after deletion. A cut with an independent side of size at least two has at least six crossing edges, by the minimum degree. Thus all surviving supports are precisely stars. Require one recovered triple and one recovered quintuple on every label, no parallel edges, and verify the full labelled incidence representation with its rank. These polynomial tests also make any additional accepted representation sufficient.
 

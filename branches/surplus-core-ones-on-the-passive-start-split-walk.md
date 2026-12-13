@@ -8,7 +8,7 @@ simultaneously through every polynomial number of registered steps, with high pr
 
 ## A restoring drift on the actual marked rows
 
-Use rate \(1/3\) for each native literal choice. For a site \(v\), put \(m_v\) equal to its live core count. Write \(N_1=\#\{v:m_v=1\}\), and \(W=4S-5R\). Let \(I_1,I_2\) count occupied **positive core inlets** on sites with one and with at least two live core bits respectively. Then at every microscopic word
+Use rate \(1/3\) for each native literal choice. For a site \(v\), put \(m_v\) equal to its live core count. Write $`N_1=\#\{v:m_v=1\}`$, and \(W=4S-5R\). Let \(I_1,I_2\) count occupied **positive core inlets** on sites with one and with at least two live core bits respectively. Then at every microscopic word
 \[
    3\mathcal L W+4W\ \ge\
        10\sum_v(m_v-2)_+ + I_1+6I_2.                              \tag{1}

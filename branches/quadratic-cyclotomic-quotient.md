@@ -1,6 +1,6 @@
 # A norm-four Euler coefficient that preserves every cyclotomic sign test
 
-Let \(F\) be the given Boolean formula on \(n\ge1\) bits, \(N=\#F\), and \(q_j\) the original \(2n\) distinct odd literal primes. Put \(M=\prod_j q_j\). There is a uniform polynomial-size quotient of the cyclotomic scheme and an auxiliary quadratic field, both constructible from this input. For every original multiquadratic query \(C\) of dimension \(c\), the modified scheme has the same parity of the number of field components as the original query. Its ordinary Dirichlet coefficient at **four** and its reciprocal Euler factor at the prime two, evaluated at \(s=2\), are respectively
+Let \(F\) be the given Boolean formula on \(n\ge1\) bits, $`N=\#F`$, and \(q_j\) the original \(2n\) distinct odd literal primes. Put \(M=\prod_j q_j\). There is a uniform polynomial-size quotient of the cyclotomic scheme and an auxiliary quadratic field, both constructible from this input. For every original multiquadratic query \(C\) of dimension \(c\), the modified scheme has the same parity of the number of field components as the original query. Its ordinary Dirichlet coefficient at **four** and its reciprocal Euler factor at the prime two, evaluated at \(s=2\), are respectively
 
 \[
                  a_4=2^{n+c}N,\qquad R=(15/16)^{2^{n+c}N}.

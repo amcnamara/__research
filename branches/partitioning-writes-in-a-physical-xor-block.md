@@ -21,9 +21,9 @@ List every individual private edge of every gate, pin and reward hosted in \(V\)
 These choices are possible at a fixed positive \(c_1=c_1(a,J,K)\). Take greedily separated seed starts at mutual distance greater than \(2(r+120)+2\), excluding the measured selector and its corresponding fixed neighborhood. Each start removes at most a fixed number of candidates. The first 120 breadth-first vertices fit inside distance 119 and their first 24 form a connected tree. Use distinct parent vertices for the tested endpoints, the additional interior roles and the \(d\) donors. Their required number is at most \(m(2+B+d)\), smaller than \(k+1\) for small enough \(c_1\). Disjoint tested edges can be chosen first from every second edge. Reserve enough remaining selector slots for all other parent pins and assign the remaining clause and variable roles bijectively, with the prescribed padding. Take the probe and its exceptional connector outside the lists. Lexicographic ties complete the construction. All runs use original private edges, at the original spacer length.
 
 A tested block is eligible if its two parents are \(0,1\) in this order and all its designated donors are zero. At fixed values of the other Boolean and ternary variables, a parent flip changes at most \(193a\) private factors of value 341 or 342. The one pin and the four possible tails on each of at most 48 incident copies suffice for this count. Active-majority conditioning preserves this flip. Either bit value therefore has conditional probability at least \(e_0=[1+(342/341)^{193a}]^{-1}\), also after arbitrary other parent observations. The eligibility patterns use disjoint parent sets. Revealing these sets successively gives conditional success probability at least \(b=e_0^{d+2}>0\) at each one. The lower binomial tail bound yields
-\[
+```math
              P_H\{\#\mathrm{eligible}<bm/2\}\le e^{-bm/8},              \tag{2}
-\]
+```
 where \(P_H\) is the parent marginal. The same finite-energy calculation applies under the full law.
 
 ## A connected set of simultaneous conditional covariances
@@ -73,7 +73,7 @@ This has a trajectory statement for the *unconditioned* physical law. In its fil
 
 At an eligible block every proper partition cuts a tree edge. In a single component the two sides of that edge are independent given the parents and prior outputs, so the proposal covariance there is zero. The conditional total variation distance from \(P\) is at least \(\gamma/6\). Its square-root affinity is at most \(d_*=\sqrt{1-(\gamma/6)^2}<1\). The cut edge can depend on the past. Given the parents, backward summation of square-root trajectory weights charges this factor once at each eligible block. For a predictable order this follows also by normalizing each conditional square-root product to a distribution and taking the expectation of the product of the conditional affinities. Histories of zero affinity contribute zero.
 
-For a component with any parent law, sum first over parent words with at least \(bm/2\) eligible blocks. These contribute at most \(d_*^{bm/2}\). The remaining words contribute at most \(\sqrt{P_H(\#\mathrm{eligible}<bm/2)}\) by Cauchy–Schwarz. Consequently
+For a component with any parent law, sum first over parent words with at least \(bm/2\) eligible blocks. These contribute at most \(d_*^{bm/2}\). The remaining words contribute at most $`\sqrt{P_H(\#\mathrm{eligible}<bm/2)}`$ by Cauchy–Schwarz. Consequently
 \[
   H(P_{H,O},Q_{H,O})\le
        (\sum_j\sqrt{w_j})\,[e^{-bm/16}+d_*^{bm/2}] .                  \tag{5}

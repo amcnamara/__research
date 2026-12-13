@@ -9,9 +9,9 @@ Let \(A\) be the binary row-by-site incidence matrix with \(s\) rows. The input 
 At the root set every \(x_i=1/L\). On a check of size \(m\ge L\ge2\), an exchangeable distribution on words of the specified parity realizes these marginals. Mix uniform layers of the two adjacent allowed weights bracketing \(m/L\). The minimum allowed weight is at most one and the maximum is at least \(m-1\). If \(L\ge d\), color the row graph greedily into at most \(d\) matchings. Taking each color with probability \(1/L\) and otherwise taking the empty matching gives the same named marginals. Thus the strengthened objective is at most \(s/L\).
 
 After \(p\) free row decisions require the chosen ones to be mutually nonincident. Delete all pinned positions and force every neighbor of a pinned one to zero. The removed set \(U\) has size at most \(dp\). Every surviving nonzero check still has at least \(\ell=L-|U|\) free coordinates. Pin contributions are subtracted from each right side. When \(\ell\ge\max(2,d)\), putting \(1/\ell\) on every free flag gives objective
-\[
+```math
                       \#\text{pinned ones}+\frac{s-|U|}{\ell}.             \tag{1}
-\]
+```
 The parity argument works for either residual right side. Add the pinned ones to each color class used in the matching law. This proves feasibility even when a pin disagrees with the planting.
 
 Two-check groups give exactly the single-check intersection if every binary sum check is already present. For two supports split their union into \(A_1,A_2,C\) where \(C\) is their intersection. At the prescribed per-bit marginals the attainable odd-parity probabilities on each part form a compact interval by convexity. Use the probability of odd parity on \(C\) as the common coordinate, flipping each of the first two intervals by its check right side as needed. The two input checks and their sum give the three pairwise intersections of the intervals. The intervals therefore share a point. Draw one Bernoulli of that parameter and sample each of the three parts conditionally on its required parity from a law attaining that point. This realizes the two checks jointly and preserves all marginals. Zero-probability conditional branches can be omitted. The argument includes empty parts.

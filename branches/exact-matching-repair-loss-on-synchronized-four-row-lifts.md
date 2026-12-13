@@ -63,9 +63,9 @@ The only collisions are the three pairs inside one triangle for each failed old 
 
 There is a third exactly preserved objective. Let \(H=|E(w)|=\sum_e n_e\) and \(O=4G\), the number of odd groups. Then
 
-\[
+```math
  H-O=J+\#\{e\text{ clean}:n_e>0\}.
-\]
+```
 
 Consequently the minimum \(H\) among words decoding to any given \(x\) is exactly \(O+2V(x)\) at side \(q=13\). This baseline is strictly positive on every output. It can be removed from the Gibbs energy without computing the optimum.
 

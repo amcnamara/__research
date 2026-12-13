@@ -4,7 +4,7 @@ A polynomial-time algorithm reads a proper signed ternary formula, recognizes wh
 
 ## From the literal list to a graph
 
-Write \(M\) for the \(s\)-by-sites binary unsigned incidence matrix. Let \(b_e=1+\#\{\text{negative literals in }e\}\pmod 2\). The odd rows of a word \(x\) are exactly those with \((Mx)_e=b_e\). A failed ordinary clause has zero true literals and therefore lies among the even rows. Form a standard binary representation of the columns of \(M^{\mathsf T}\) in an original row basis. Bixby–Wagner graphic recognition either rejects or returns labelled endpoints \(u_e,v_e\). As in the earlier graphic-syndrome construction, the implementation recovers the basis transform and checks every endpoint incidence, restoring repeated labels. Proper original rows are nonzero, so none is a graph loop. The graph may be disconnected or have parallel edges. Binary row operations preserve row space, giving
+Write \(M\) for the \(s\)-by-sites binary unsigned incidence matrix. Let $`b_e=1+\#\{\text{negative literals in }e\}\pmod 2`$. The odd rows of a word \(x\) are exactly those with \((Mx)_e=b_e\). A failed ordinary clause has zero true literals and therefore lies among the even rows. Form a standard binary representation of the columns of \(M^{\mathsf T}\) in an original row basis. Bixby–Wagner graphic recognition either rejects or returns labelled endpoints \(u_e,v_e\). As in the earlier graphic-syndrome construction, the implementation recovers the basis transform and checks every endpoint incidence, restoring repeated labels. Proper original rows are nonzero, so none is a graph loop. The graph may be disconnected or have parallel edges. Binary row operations preserve row space, giving
 
 \[
         \operatorname{im} M
@@ -33,10 +33,10 @@ Subdivide every base edge into an exterior path of even length \(L\). Its \(L\) 
 
 Adding the unsigned row evaluations on a path cancels its internal exteriors and every paired pivot. The sum is exactly \(x_u+x_v\) on its original endpoints. Conversely fix all pivots to zero. Any path evaluations summing to this endpoint difference can be realized successively by the internal exterior bits. Every private evaluation can be set independently. In particular the image of \(M\) is the cut space of the subdivided graph together with the independent private coordinates, which can be represented by bridges. For a chosen original endpoint word, each uncut base edge costs exactly one parity error and each cut base edge costs zero. Hence
 
-\[
+```math
       \min_x\#\{\text{even original rows}\}
                  =|E(G)|-\operatorname{MaxCut}(G).
-\]
+```
 
 The all-zero ordinary word witnesses at most \(|E(G)|\) even rows among \(15L|E(G)|\). One syndrome column per base path realizes the cographic matroid of \(G\). On the \(K_{3,3}\) bridge component, the nine corresponding labels give the nongraphic minor certified by its rank and triangle count. Thus even promised near-odd, perfectly satisfiable instances intrinsically require the opposite graph orientation in this reduction. Exact parity minimization remains NP-hard. Finding an ordinary passing word there has the polynomial algorithm above.
 

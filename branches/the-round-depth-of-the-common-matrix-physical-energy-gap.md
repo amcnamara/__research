@@ -29,9 +29,9 @@ The exact finite routing calculation is
 Here is an integer algorithm for the certificate. Enumerate the four forward MGG shears on \((\mathbb Z/q)^2\), omitting loops. Identify unordered edges under translation \(T(x,y)=(x,y+q/2)\). Visit the lexicographically least edge of each orbit in increasing order. Give its orbit the least of the fifteen colors unused at either endpoint. Record the incident color mask at every hub. Color \(c\) occupies shore \(\lfloor c/6\rfloor\) and coordinate \(c\bmod 6\) of its side-thirteen module. Its triples are \((a,b,2b-a\bmod13)\) on the three shores for \(a\ne b\). Thus two seam colors are adjacent precisely when their shores and their coordinates both differ. Count these pairs on each mask and sum by row half. The reproducer compares the production routing with an independent orbit implementation at all 147,456 hub positions. It also derives all 105 color-pair comparisons by enumerating the actual clean triples. [Selected physical routing](../experiments/stable_signed_colors_on_robust_reprints.py) · [Integer certificate](../experiments/check_third_shore_marks_on_the_common_matrix.py)
 
 Every marked occurrence of a given third wire therefore returns the same bit
-\[
+```math
                   v=1\oplus(\#\text{positive literals of its clause}\bmod2).
-\]
+```
 At least one marked occurrence exists on each third wire. The same predicate recovers all third values simultaneously with zero individualizing parameters.
 
 ## Signed equations on the remaining two shores

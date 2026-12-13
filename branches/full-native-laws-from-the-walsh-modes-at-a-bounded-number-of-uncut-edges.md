@@ -7,11 +7,11 @@
 There are \(q\) recovered old vertices, \(m\) old edges and \(L\ge2q\) weak copy spins per cluster. There are no isolated vertices under the connected positive-frustration hypothesis. The weak law after holding the strong ports at the reconstructed section has mass proportional to \(R^V\), for the actual microscopic odds \(R\) and wrong-line count \(V\). Enumerate sets of at most \(F\) old edges and solve the Boolean differences which leave exactly those edges uncut. Stop at the first feasible size \(f\). This costs polynomial time for fixed \(F\), including failure on input beyond the budget. A coherent optimum has measured port loss \(B_*=B_0-L^2(m-f)\). Theorem 22 proves this is the global minimum even for incoherent copy spins.
 
 For a weak word let \(\mu_i\) be the cluster mean in the recovered frame. If \(ij\) is a nonedge, write its rank-one sign block as the product of two balanced vectors and call the normalized spin projections \(a_{ij}\) and \(a_{ji}\). They are oriented so their product gives the actual nonedge score divided by \(L^2\). Different nonedge factors incident with a cluster are orthogonal. Draw independent old signs of means \(\mu_i\) and put
-\[
+```math
  D={\mathbb E}[\#\text{ uncut old edges}]-f,\qquad
  S=\sum_i\left(1-\mu_i^2-\sum_{j:\,ij\ {\rm nonedge}}a_{ij}^2\right)
              +\sum_{\{i,j\}\ {\rm nonedge}}(a_{ij}-a_{ji})^2 ,
-\]
+```
 where nonedges always join distinct vertices. Every displayed summand in \(S\) is nonnegative by Bessel's inequality. Every old realization has at least \(f\) uncut edges, so \(D\ge0\). Expanding the actual internal score \((L^2\mu_i^2-L)/2\), edge score \(-L^2\mu_i\mu_j\) and nonedge score \(L^2a_{ij}a_{ji}\) gives the exact identity
 \[
                            G=\frac{V-B_*}{L^2}=D+S/4.

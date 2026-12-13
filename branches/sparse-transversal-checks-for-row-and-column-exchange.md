@@ -15,9 +15,9 @@ The templates give at most \(r[1+3(1+2\lceil\log_2r\rceil)]\) checks. Deduplicat
 ## Soundness on every Boolean matrix
 
 Draw \(m=\lceil12880r\log r\rceil\) independent uniform permutations, with natural logarithms. With probability tending to one, every cell occurs at most \(2m/r\) times and, simultaneously for every selected set \(S\),
-\[
+```math
  \frac{\#\text{ failed checks}}m\ \ge\ \frac1{320}\min\{1,d(S)/r\}.
-\]
+```
 Here \(d(S)\) is the least symmetric-difference distance to a full row or column. At growing \(r\) all sampled permutations are distinct with probability tending to one by the birthday bound against \(r!\).
 
 Write \(s=|S|\), \(h\) for the largest line occupancy, and \(t=s-h\). Then \(d=r-s+2t\). Let \(X\) be the number of selected cells hit by one uniform permutation. The number \(K\) of compatible unordered selected pairs (different rows and different columns) is at least \(st/4\). Indeed the heaviest line and the outside cells give \(K\ge(h-1)t\). Each cell has at most \(2h-2\) incompatible partners, giving \(K\ge s(s+1-2h)/2\). For \(s\ge4\), the first estimate suffices when \(h\ge s/4+1\) and the second when \(h\le (s+2)/3\) and these ranges cover every \(h\). For \(s\le3\) the bound follows by listing \(h=0,1,2,3\) in the same estimates.

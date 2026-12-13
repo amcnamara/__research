@@ -59,10 +59,10 @@ At the variable-side endpoint of this surviving guard link insert the following 
 Delete site 9. Attach the guard's representative link to port 3 and the two other links to ports 6 and 8. On internal faces \((0,2,6,8)\), pin the bits to \((0,1,0,1)\). The complete internal matching table gives one filling for each singleton port, with respective masks \(278,284,284\), and none for all three. The exterior face bits on \((4,5,7)\) add the same \((1,0,0)\) on every row. The three interior flag paths preserve the old pairings separately across faces 4, 5 and 7 and cover all 39 flags. Hence the graph remains single-strand. The private **unpinned pentagon 1** has odd matching parity precisely in the first row. This one last operation adds at most five vertices to any affected boundary. On the variable side its endpoint belongs to the footprint of an ordinary signal site, never a stitching site. No other old signal-site ring enters that footprint. Therefore every affected old ring has length at most 90 before the addition; the other affected pinned faces were of length at most 76. The global bound of 98 survives.
 
 Under the conditional uniform physical dimer law the pentagon's probability of odd parity is exactly
-\[
+```math
      \frac{2^q\,\#\mathrm{SAT}(\phi)}
           {1+2^q\,\#\mathrm{SAT}(\phi)} .
-\]
+```
 It is zero on NO and at least \(1-2^{-q}\) on YES. Taking \(q\) equal to the original input length suffices with polynomial total output size. One named constant-size local marginal to additive error \(1/4\) decides SAT for \(q\ge2\), with a known compatible matching on both sides. A classical deterministic polynomial estimator implies P=NP. A uniform bounded-error quantum estimator puts SAT in BQP; that estimator is an additional algorithmic hypothesis. The probability gap is in the original padding parameter, not asserted to be exponential in the final planarized graph size.
 
 The construction discharges the recent four-occurrence source dependency in the decision, counting, supplied-matching, and approximate-marginal results of the companion proof. The bound of 98 also supplies the earlier length-100 restriction. The general quantum sampler and the primary complexity implication remain open. [Hunt et al., known dummy and parsimonious planarization, Theorems 3.2–3.4](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Lichtenstein/Lichtenstein2.pdf) · [Finite controls](../experiments/polyhedral_dimer_completion.py)

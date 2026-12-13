@@ -10,7 +10,7 @@ Finite graph covers realizing local pseudomarginals are classical. Vontobel's gr
 
 ## Choosing and connecting the honest sheets
 
-Write \(H\) for the connected bipartite graph on whole exterior components \(C\) and pivots \(p\). A socket \(pC\) carries one signed ordinary row \(e=(p_e,a,b)\). Each pivot meets thirty different components. Write \(c_e=1\oplus(\#\text{negative literals of }e\bmod2)\). The signed odd equation is \(x_{|p_e|}=c_e\oplus x_{|a|}\oplus x_{|b|}\). An odd row satisfies its ordinary clause. The canonical law on \(C\) chooses all its exterior bits independently fair and sets each incident pivot by these equations.
+Write \(H\) for the connected bipartite graph on whole exterior components \(C\) and pivots \(p\). A socket \(pC\) carries one signed ordinary row \(e=(p_e,a,b)\). Each pivot meets thirty different components. Write $`c_e=1\oplus(\#\text{negative literals of }e\bmod2)`$. The signed odd equation is \(x_{|p_e|}=c_e\oplus x_{|a|}\oplus x_{|b|}\). An odd row satisfies its ordinary clause. The canonical law on \(C\) chooses all its exterior bits independently fair and sets each incident pivot by these equations.
 
 Use sheet labels \(z\in\mathbb F_2^t\) and put a vector \(v_u\) at each exterior site. Assign \(x_u(z)=v_u\cdot z\). At every pivot assign \(y_p(z)=z_1\). If the two endpoint vectors of each row differ, its demanded pivot bit \(c_e+(v_{|a|}+v_{|b|})\cdot z\) is fair across the factor copies. Match the two equal-size pools at the pivot to the corresponding pools at the factor by an arbitrary bijection. Every row in this ordinary signed cover is odd on the displayed word.
 

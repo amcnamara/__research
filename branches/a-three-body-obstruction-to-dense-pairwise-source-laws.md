@@ -16,9 +16,9 @@ For each triple collect the **individual** copies for all pins, rewards and five
 For fixed \(R_0,L\), a greedy packing works. A raw center excludes at most \(1+9+9^2\) sites. A seed fits within distance nineteen of a chosen start. Excluding a fixed-radius ball around each start and the probe leaves linearly many starts. Each triple needs at most \(D=a(7+16J)\sum_{i=1}^3 |V_i|\) work labels, at most \(D+1\) runs, and at most \((D+1)\lceil L/a\rceil\) donors. Use a uniform upper bound on \(D\) from degree eight. Taking \(c_1>0\) small enough leaves room for the distinct donors and assigned selector roles. Assign all remaining roles bijectively in the unused slots. This construction changes only legal choices of roles and order. [Packing and full list of private clauses](pairwise-sources-on-joined-expanders.md#a-source-pair-and-its-selector-neighborhood)
 
 Let \(P\) denote the physical law conditioned on active selector majority. The number \(N=\lceil\sqrt{n+2|E|}\rceil^2\) of selectors is \(\Theta(n)\). Reveal all raw sites other than the tested centers. A triple is eligible if its raw neighbors are one and its donors zero. At fixed other Booleans and ternary spins, one raw flip changes at most \(100a\) factors of values \(341,342\). Thus either value has conditional probability at least \(e=[1+(342/341)^{100a}]^{-1}\) after any other raw observations under \(P\). The required patterns are disjoint across triples. Each has probability at least \(b=e^{27+(D+1)\lceil L/a\rceil}>0\) even after the earlier patterns. The conditional Bernoulli exponential-moment bound gives
-\[
+```math
              P\{\#\text{ eligible}<bm/2\}\le e^{-bm/8}.
-\]
+```
 Also reveal every center of every ineligible triple. Call the resulting exterior record \(O\). Each fiber is a full cube of eligible triples, and eligibility is decided before reading any of their bits.
 
 ## Calculation for the three neighboring letters

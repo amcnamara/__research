@@ -13,10 +13,10 @@ Form the undirected graph of AND factor pairs. In the target presentation it is 
 ## The valuation grouping
 
 Write \(v(x)\) for the least nonzero coefficient index, \(v(0)=e\), and \(I_j=t^jR_e\). For \(c=0\), count by the formula
-\[
+```math
  \sum_{v=0}^e
   \#\{x\in X:v(x)=v\}\ \#(Y\cap I_{e-v}).
-\]
+```
 Each factor is an affine intersection count; for \(v<e\) valuation \(v\) pins the first \(v\) bits to zero and the next to one. Each term counts disjoint witnesses using nonnegative integers.
 
 For any \(c\), suppose \(Y=\beta+I_\ell\), recognizable by checking its affine direction. At \(v(x)=v\) write \(j=\min(e,v+\ell)\). The possible products \(xy\) fill the coset \(x\beta+I_j\), with \(2^{\min(v,e-\ell)}\) choices of \(y\) per product. This uses \(xI_\ell=I_j\), true for \(x=t^v\) times a unit and for zero. Count those \(x\in X\) of valuation \(v\) satisfying the affine congruence \(x\beta\equiv c\pmod{t^j}\), multiply by that power of two, and sum. Swap the shores if the coset is on the other side. The same proof handles a supplied shared factor \(x\) and many private factors \(y_i\) in ideal cosets with individually specified products. In each stratum intersect all the affine congruences on \(x\) and multiply the independent kernel sizes. The raw recognition above is for one product.
@@ -33,9 +33,9 @@ The unit prefix problem admits a sharper algorithm even if neither input flat is
 The denominator is a unit, so its vanishing depends only on the directions. Over any affine binary space a map is affine exactly when all its second differences vanish. Suppose \(U\subseteq I_1\) is the translation direction of a unit flat. Choose a binary echelon basis in increasing coefficient order. The first nonzero coefficient position of any nonzero vector in \(U\) is one of its pivot valuations. If \(v(a)=i<v(b)=j\), then \(v(a+b)=i\), so the numerator vanishes precisely if \(2i+j\ge d\). When \(a,b\) have equal valuation and are different, replace \(b\) by \(a+b\); this leaves the product unchanged and makes valuations different. Thus the entire inverse is affine on every translate of \(U\) in the units exactly if its dimension is at most one or its two smallest pivot valuations \(i<j\) satisfy \(2i+j\ge d\).
 
 This gives an optimal formula-selected partition of a unit flat into cosets of a common direction on which all reciprocal coordinates are affine. Compute its pivot set \(P\). Among \(i\in P\), maximize
-\[
+```math
        1+\#\{j\in P:j>i,\ 2i+j\ge d\};
-\]
+```
 use maximum zero if \(P\) is empty. Call the result \(h\). A subspace of \(U\) has pivots among \(P\), and a maximum is attained by just the indicated subset of the given echelon basis. The minimum codimension is therefore \(\dim U-h\). Indeed every affine subset of this unit flat on which the full inverse is affine has at most \(2^h\) members, regardless of its translation. Any cover or adaptive partition into such affine pieces needs at least \(2^{\dim U-h}\) pieces, and the parallel cosets attain that minimum. Enumerate those \(2^{\dim U-h}\) cosets. At a representative and each representative plus one retained basis element, compute the unit inverse and multiply by the known \(c'\). These evaluations give its entire affine action on that coset. Test membership in the opposite projected flat by one affine elimination, count its solutions, and multiply by the previously computed lift counts. Either shore can be used, so compute both optimal codimensions and choose the smaller. This optimizes simultaneous affine recovery of the full inverse; projected output tests may require fewer groups.
 
 Uniformly, take \(j_0=\max(1,\lceil(d-1)/3\rceil)\). Every direction in \(I_{j_0}\) has its two smallest possible distinct pivots at \(j_0,j_0+1\), with \(3j_0+1\ge d\). Intersecting a unit-flat direction with \(I_{j_0}\) loses at most \(j_0-1\) dimensions. Thus the whole arbitrary-flat computation uses at most \((k+1)2^{j_0-1}\) groups and polynomial work and space apart from this enumeration. The bound \(j_0-1\) on full-inverse affine selector codimension is attained for the full unit flat when \(d\ge1\): with lowest pivot \(i\), any admissible retained space has dimension at most \(1+d-\max(i+1,d-2i)=\min(d-i,2i+1)\), including the one-dimensional case. Maximizing over \(1\le i<d\) gives \(d-j_0\); at \(d=1\) there are no nonzero directions.

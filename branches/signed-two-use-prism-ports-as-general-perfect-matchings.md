@@ -41,9 +41,9 @@ For each bit with two ends, add the XOR of its two offsets to the XOR of all req
 A path between ends with offsets \(a,b\) has odd length if \(a=b\), even otherwise. Alternating edge use from first occupancy \(z\oplus a\) gives final occupancy \(z\oplus b\). On a link active exactly for a specified value of \(z\), realize a factor \(m\) by replacing the link with \(m\) internally disjoint three-edge paths. If unused, every middle edge is required. If active, precisely one path uses both endpoints. There is no way to consume just one endpoint. Use path length \(2f+3+(a\oplus b)\) for \(f\) factors. Number links from zero, leave the first for readout and realize factor \(j\) for value \(v\) at link \(2j+1+(v\oplus a)\), \(0\le j<f\). A plain single edge suffices for equal offsets without factors if no parallel edge results. The new vertices are private. This construction has size linear in the recovered incidences and local lists, even for exponentially large products of unary factors.
 
 Consequently the exact ground mass on this shore is
-\[
+```math
  C\,\#\mathrm{PM}(G),
-\]
+```
 where \(C\) is the product of nullary list sizes and the isolated-bit sums. Each projected choice has exactly its required multiplicity. Read each bit by its first edge and offset, draw isolated bits and then choose independent uniform fillings from the corresponding lists. Discarding any detour labels during this redraw preserves the uniform law on actual ground words. Blossom feasibility certifies zero counts, including after either endpoint of a proposed matching edge has been fixed together with its mate. The empty graph has count one.
 
 The [Lean 4.19.0 check](../lean/PrismMatchingParity.lean) proves triangle_count, chain_count, pinned_chain and detour_count on the local counting recurrences. Running `lean --trust=0 -DwarningAsError=true lean/PrismMatchingParity.lean` gives no axioms for each. The reduction from clauses and the mixing theorem remain paper arguments.

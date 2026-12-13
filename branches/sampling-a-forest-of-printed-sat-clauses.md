@@ -13,9 +13,9 @@ At most one row from a padding pair can occur in an incidence forest. Both rows 
 ## What exact tree sampling does to the clone cycles
 
 Fix the forest and **sum all padding sites before conditioning on other clones**. A selected pair contributes two choices of its pad if its binary clause is true and one if it is false. An unselected pair always contributes two. Removing the common factor \(2^{6k}\) gives the exact clone weight
-\[
+```math
             2^{-\#\{\text{selected underlying binary clauses that fail}\}}.      \tag{1}
-\]
+```
 This formula includes every variable in the uniform forest draw. It is independent of which of the two padding signs was retained.
 
 Condition on all clones outside one group. Let its bits in directed cycle order be \(u_1,\ldots,u_4\), and let \(I\) denote the internal edges present. Its conditional weight up to a common factor is

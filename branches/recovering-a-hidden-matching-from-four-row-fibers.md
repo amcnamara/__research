@@ -7,9 +7,9 @@ The decoder works more generally for a binary four-row lift of a simple base hyp
 ## Recognizing the four rows and correcting their signs
 
 Replace each base site \(i\) by two sites \(i^0,i^1\). Each base triple \(e=(i,j,k)\) has four ternary clauses, one for each local label vector \(t=(t_i,t_j,t_k)\) of a specified parity. The parity of allowed \(t\) may vary by triple. Signs and the order of the clauses are arbitrary. The ordinary source row supplies
-\[
+```math
  b_r=1\oplus(\#\text{ negative literals in }r\bmod2).
-\]
+```
 Writing \(A\) for the binary incidence matrix, the input has a hidden word \(x\) with \(Ax=b\oplus\mathbf1_E\). A matching \(E\) consists of pairwise site-disjoint rows. Every two distinct rows over one base edge share one site, so at most one is in \(E\). In fact the correction below needs only this last per-edge condition. A row with true parity \(b_r\) has an odd number of satisfied literals.
 
 Each pair of twin sites has identical open neighborhood in the primal graph, which joins two sites when they share a row. These neighborhoods are precisely the unions of the twin pairs belonging to the neighbors of the underlying base site. Whenever distinct base sites have distinct open neighborhoods, equality of the received bitsets recovers exactly the twin fibers. Order the two sites arbitrarily within each recovered pair. Group rows by their three fibers, and check that each group consists of exactly the four distinct patterns of one local parity. This procedure uses neither signs nor a supplied coloring. The same checker accepts a supplied pairing for bases with coincident neighborhoods.

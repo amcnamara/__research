@@ -64,7 +64,7 @@ Already \(L_e=L\) larger than a sufficiently large constant times \(|V(G)|\) mak
 
 ## A single relative-accuracy transfer in both directions
 
-Use a parsimonious circuit encoding with input bits and one bit per gate, using AND and NOT. Put a nonnegative integer penalty on each gate violation. The AND gate \(z=ab\) has penalty \(ab-2az-2bz+3z\); the NOT gate \(z=1-a\) has penalty \((z+a-1)^2\) on Boolean inputs. Add \(1-z_{\rm out}\) to require acceptance. Each penalty vanishes exactly on the intended relation. The sum \(P\) is a quadratic integer polynomial of polynomial total absolute coefficient weight, and exactly \(S=\#\mathrm{CircuitSAT}\) assignments have \(P=0\).
+Use a parsimonious circuit encoding with input bits and one bit per gate, using AND and NOT. Put a nonnegative integer penalty on each gate violation. The AND gate \(z=ab\) has penalty \(ab-2az-2bz+3z\); the NOT gate \(z=1-a\) has penalty \((z+a-1)^2\) on Boolean inputs. Add \(1-z_{\rm out}\) to require acceptance. Each penalty vanishes exactly on the intended relation. The sum \(P\) is a quadratic integer polynomial of polynomial total absolute coefficient weight, and exactly $`S=\#\mathrm{CircuitSAT}`$ assignments have \(P=0\).
 
 Use a reference spin, decoding each Boolean variable by its disagreement with that reference. From \(2ab=a+b-(a\oplus b)\), obtain an integer constant \(c_0\) and integer signed edge weights \(c_e\) such that
 \[

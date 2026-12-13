@@ -29,9 +29,9 @@ For the all-site bound give the $Q$ lane-one donor's fourth-matching outlet four
 A live pin at $P$ forces at least one non-core failure among its pin rows, guard descents and dummy descents. Indeed, if all these descents vanish the guards and dummy are constant. With zero guards the core pin row fails. With a nonzero guard pair, one of the six guard rows fails for either coherent dummy value. Thus, if the pin-bearing core is mixed, this site costs at least two including its own descent. If that core is coherent it is full and sends a live tail on the first $P$-to-$Q$ matching.
 
 A receiving digon consists of two parallel $Q$ edges and their two $P$ recipient vertices. Call it empty when both of its lower masks and shields on each edge are zero. Its contribution to $\Lambda$ is then zero. Mark the digon if at least one of its two incoming donors on the first $P$-to-$Q$ matching has a protected pin. The actual loss satisfies
-\[
+```math
                         f\ge\Lambda+\#\{\text{marked empty digons}\}.
-\]
+```
 For each counted digon select one qualifying donor and its paired destination $q$. If $q$ is truly active, the ordinary $P$ private and $Q$ outgoing/descent charges in this digon total at least one. If $q$ is inactive, a mixed pin-bearing core at the donor pays an extra private failure beyond the single active-$P$ charge. A full pin-bearing core pays an additional failed first-matching row at $q$. These $P$-to-$Q$ rows were omitted in the original minimum. Distinct digons use distinct matched donors. A protected pin donor has a shield touching its own cell, hence cannot belong to an empty digon. The charges are disjoint. The code constructs printed words attaining an excess of one at each of $k/6$ designated digons.
 
 From canonical physical zero, write $s$ for the probability of length at least two on the long arm and $d_0$ for the probability that a given $Q$ site has no evidence at all. The two pin flags of a tested digon come from distinct fourth-matching $Q$ donors. Both lie outside the tested digon, since placing either incoming $P$ site among the digon's vertices would repeat an undirected edge in the original simple graph. The four $Q$ records are independent. With a fraction $\theta$ of all $Q$ sites on digons, the mean extra charge is

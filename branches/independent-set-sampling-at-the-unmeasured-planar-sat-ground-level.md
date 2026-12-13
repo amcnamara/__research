@@ -36,7 +36,7 @@ At \(L=0\), remove the \(i\) isolates and put \(d=2m-(n-i)\), the number of inci
 \[
  \tfrac12(2/3)^i3^{-d}\ \le\ p_0\ \le\ \tfrac12(2/3)^{i+d}.
 \]
-For a connected nontrivial component on \(v\) vertices and \(e\) edges the desired lower bound amounts to \(\#\mathrm{IS}\ge3^{v-e}\). A tree has at least three independent sets, and \(v-e\le0\) on other connected components. For the upper bound, a connected graph has at most \(2^{v-1}+1\) independent sets. Take a spanning tree, remove a leaf, and count sets containing that leaf by at most \(2^{v-2}\) and sets omitting it inductively by \(2^{v-2}+1\), with the single edge as the base. Because \(e\ge v-1\) and \(v\ge2\),
+For a connected nontrivial component on \(v\) vertices and \(e\) edges the desired lower bound amounts to $`\#\mathrm{IS}\ge3^{v-e}`$. A tree has at least three independent sets, and \(v-e\le0\) on other connected components. For the upper bound, a connected graph has at most \(2^{v-1}+1\) independent sets. Take a spanning tree, remove a leaf, and count sets containing that leaf by at most \(2^{v-2}\) and sets omitting it inductively by \(2^{v-2}+1\), with the single edge as the base. Because \(e\ge v-1\) and \(v\ge2\),
 \[
  2^{v-1}+1\le (4/3)^e(3/2)^v
               =3^e(2/3)^{2e-v}.

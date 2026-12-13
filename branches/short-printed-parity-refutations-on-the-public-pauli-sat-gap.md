@@ -4,7 +4,7 @@ On either promise of the support-preserving complete folded reduction, every ass
 
 ## From one old contradiction to named rows
 
-Write \(z=-I\) for a signed Pauli label and \(h=1+\#\{\text{negative literals}\}\bmod2\) for the desired raw XOR of a row. At an old star \(s\), a signed pivot label \(p\) and commuting endpoint labels \(g,k\) with \(gk=z^hp\) give one allowed choice in that row. The ordinary printed variable for the pivot depends on the full tuple of choices at **all thirty** rows. The following comparison cancels that actual variable.
+Write \(z=-I\) for a signed Pauli label and $`h=1+\#\{\text{negative literals}\}\bmod2`$ for the desired raw XOR of a row. At an old star \(s\), a signed pivot label \(p\) and commuting endpoint labels \(g,k\) with \(gk=z^hp\) give one allowed choice in that row. The ordinary printed variable for the pivot depends on the full tuple of choices at **all thirty** rows. The following comparison cancels that actual variable.
 
 For a focal old row \(e=(x,y)\), choose a distinct companion row in the same star. Consider two allowed choices with the same \(p\). For each choice take the focal and companion parity at the same complete address. Use the same companion digit at the two addresses. Adding the four raw equations equates the two focal exterior sums, since both pivot variables, both companion bits and all signs cancel. Every unused digit may be chosen uniformly. The companion may be fixed across several comparisons as long as its own marginal is uniform and independent of the prescribed focal choice.
 

@@ -40,10 +40,10 @@ For \(k=0\) the difference is zero. Apply this bound with the squared Fourier co
 The averaging over face pairs equals averaging over raw \(f\) since each absolute gap is invariant under interchanging the two faces. [Published projection lemma](https://www.cs.umd.edu/~gasarch/TOPICS/pcp/hastadopt.pdf#page=40) · [Kernel norm estimate (2) and the complete schedule](which-questions-a-folded-pivot-tester-may-see.md)
 
 Let \(q_\sigma=(1+X_\sigma)/4\) be the probability of two false exterior literals, using reversal fairness. For each signed pair with quaternary sum \(S_2\),
-\[
+```math
        2\,{\bf1}_{\rm equal\ Boolean\ truths}+\Re i^{S_2}
             \le 1+\#\{\text{even endpoints}\}.
-\]
+```
 For two odd colors equality holds. With a single even color the real character vanishes. With both even the left side is at most three. Consequently \(q_\sigma\le(1-\phi_\sigma+2p_v)/4\). On an independently drawn star its expected optimized loss fraction is
 \[
  \ell_v=H(q_+,q_-),\qquad

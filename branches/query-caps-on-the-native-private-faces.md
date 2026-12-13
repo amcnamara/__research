@@ -50,7 +50,7 @@ At 64 clauses and $T=\lfloor64\mu\rfloor$, the ground-state optimal costs are $2
 
 ## A pointwise guarantee at positive temperature
 
-Let $p_z$ be the actual one-row private field marginal at the registered positive penalty, $a_z=2^{-\#\{j:z_j>0\}}$ and $\mu_F=\sum_z p_z(1-a_z)$. For every finite cap there is a complete-output proposal with
+Let $p_z$ be the actual one-row private field marginal at the registered positive penalty, $`a_z=2^{-\#\{j:z_j>0\}}`$ and $\mu_F=\sum_z p_z(1-a_z)$. For every finite cap there is a complete-output proposal with
 \[
            \pi_w(x)\le D_T Q_w(x)\quad\text{on every atom and switch},
            \qquad D_T=\mathbb E_{z^n} A_z(T)^{-1}.

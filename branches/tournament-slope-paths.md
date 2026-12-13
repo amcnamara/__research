@@ -5,10 +5,10 @@ The WM-THREE recurrence defines $v_s$ as the parity of the directed simple paths
 ## TS-INTERLEAVE. Realizing an undirected path sum inside a tournament
 
 Take an undirected graph on an ordered set of $m$ real vertices, with distinct source $s$ and target $t$. Put $t$ last. Insert a dummy between each consecutive pair of reals. Start with the transitive tournament on these $2m-1$ vertices, with each arc pointing forwards. Flip the real-real arc for each undirected edge. Then
-$$
+```math
  \#\{\text{all simple paths from }s\text{ in the tournament}\}
  \equiv \#\{\text{simple }s\text{--}t\text{ paths in the undirected graph}\}\pmod 2 .
-$$
+```
 The identity holds formally if the two entries for each pair of reals $u,v$ are the transitive entries plus a common symmetric edge weight $X_{uv}$.
 
 Append an imaginary final vertex $E$ after $t$, with an incoming arc of weight one from every vertex. A freely terminating path extends uniquely by this vertex. Fix an ordered sequence of distinct reals starting at $s$, followed by $E$. Expand every real-real transition into a baseline or an $X$ term. A chosen $X$ transition is direct. Every baseline transition must go forwards and may use any strictly increasing sequence of available dummies in its interval. The final transition into $E$ is always baseline. For each dummy cut $j$ let $b_j$ be the number of chosen baseline intervals crossing it. There are exactly $\prod_j(1+b_j)$ placements. Independently for each dummy, leave it unused or assign it to one crossing interval, where its position is then fixed by the order.

@@ -24,10 +24,10 @@ Each failed table costs precisely one signed work clause. At degree at most five
 ## The gap through both literal splits
 
 Start with the established proper exact-five gap source with \(m_0\) clauses, \(n_0=3m_0/5\) variables and old NO loss fraction \(\alpha>0\). The \(m_0\) exactly-one tables have five forbidden corners apiece. A mixed variable has \(5-2=3\) merging gates, each with three forbidden corners. A pure variable requires no gate. Thus the number of work clauses is at most
-\[
+```math
                     e=5m_0+9\,\#\{\text{mixed variables}\}
                         \ \le\ 52m_0/5 .
-\]
+```
 Every nomination site lies in one clause table and at most one gate, giving at most eight work occurrences. Every internal wire lies in two gates, giving six. The direct exact-five split has \(10e\) clauses. Rounding a mixed work-copy cycle to its majority changes at most four work literals, and at least one padded implication was already false. Thus any split word yields \(L_W\le4L_S\). The consistency ring on this exact-five parent has \(200e\) raw clauses and its pointwise decoder satisfies \(L_S\le2L_{\widehat S}\). Combining with the minority read gives
 \[
        \frac{\operatorname{OPT}(\widehat S)}{200e}

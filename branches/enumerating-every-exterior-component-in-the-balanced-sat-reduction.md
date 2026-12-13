@@ -33,10 +33,10 @@ One may instead fix a desired girth and take a sufficiently large **fixed** clon
 ## What can be done with the lists
 
 For a received exterior component \(C\), let \(P_C\) contain its incident pivots. Each ordinary row belongs to exactly one such component. For \(z\in\{0,1\}^{P_C}\), compute
-\[
+```math
         f_C(z)=\min_{x\in\{0,1\}^{C}}\#\{\text{failed original rows of }C
                                                       \text{ at }(x,z)\}.
-\]
+```
 Only active binary clauses enter this count. With \(b=\max_C|C|\) and maximum exterior occurrence \(\Delta\), one has \(|P_C|\le\Delta b\). All arrays take \(\mathrm{poly}(\log s)s\,2^{O((\Delta+1)b)}\) bit operations at fixed degree, including comparisons and extraction of witnesses. For a supplied full pivot word, enumeration only over the \(b\) exterior bits per component suffices. The unrestricted optimum is precisely \(\min_z\sum_C f_C(z|_{P_C})\). Selecting the minimum of each local table independently can understate this value.
 
 An input-verified exact algorithm makes \(P_C\) a clique for each local table and checks a proposed or greedy pivot elimination order. If each eliminated pivot and its filled neighbors fit in \(w\) bits, table elimination and reverse substitution take \(\mathrm{poly}(s)(2^w+2^{(\Delta+1)b})\). Recomplete the returned pivot bits in each component and score the literal word. The implementation checks the local and ordering budgets before expanding the respective tables. At fixed logarithmic budgets these checks run in polynomial time on all inputs. [Exact tables and backtracking](../experiments/small_components_of_the_balanced_exterior.py)

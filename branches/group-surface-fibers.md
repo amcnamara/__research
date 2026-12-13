@@ -26,10 +26,10 @@ The commutator set contains one and all inverses of its elements. Its repeated p
 ## Arbitrarily many restricted edges
 
 Suppose edges in \(B\) have arbitrary nonnegative weights \(u_e(x)\), such as lists of allowed group elements. Use the *primal* graph with ends of each dart at its two vertex circuits. Mark every vertex carrying a nonclass face weight at its start, and every corner carrying a noncentral fixed group constant. The unrestricted model is invariant under vertex gauges fixing all marked vertices: \(x_{ab}\mapsto h_a^{-1}x_{ab}h_b\), so any face product changes only by conjugation at its start. For a mark-free component of the subgraph of \(B\), choose one additional fixed root. Let
-\[
+```math
      \tau=|B|-|V(B)|+\sum_{C\subseteq B}
                       \max(1,\#\{\text{marked vertices of }C\}),
-\]
+```
 where the sum is over connected components incident to restricted edges. Choose a rooted spanning forest of \(B\) with exactly these fixed roots, one in each tree. There are \(\tau\) remaining edges, including loops and any connections between distinct rooted trees.
 
 Every assignment on \(B\) is a unique gauge translate of one whose forest edges are all identity, with one freely chosen normalized value per remaining edge. Uniqueness uses one fixed root per tree; the gauge at each next vertex is forced by its forest edge. For each of the \(|G|^\tau\) canonical tuples compute the completion count in the unrestricted model with its \(B\)-edges pinned. Substitute those fixed letters as constants at their two occurrences and run the preceding face algorithm on the remaining edges. This conditional count is the same for the entire rooted gauge orbit. The remaining multiplier is the sum, over nonroot vertex gauges, of the product of the \(u_e(h_a^{-1}k_e h_b)\) for canonical values \(k_e\). Condition on one endpoint per residual edge, using at most \(\tau\) distinct nonfixed vertices. Each such edge is then a unary or constant factor, and the rooted forest is summed exactly by tree message passing. The total bound is \(|G|^{2\tau+O(1)}\operatorname{poly}(L)\) for input length \(L\), using only positive sums. In particular when \(\tau=0\), arbitrary lists on the forest multiply the unrestricted answer by \(\prod_{e\in B}|D_e|/|G|\). Weighted edges use \(\sum_{x}u_e(x)/|G|\). The degree, number of restricted edges and genus can all grow.

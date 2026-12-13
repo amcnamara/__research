@@ -16,7 +16,7 @@ Every endpoint pair of the series also admits an explicit zero-cost filling. At 
 
 ## A planar clause program with equal terminal minima
 
-Take the guarded positive planar exact-one instance with \(d\) source variables, \(m\) triples, and marked bit \(g\). The guard-zero sector contains one satisfying word. The guard-one sector contains \(2^q\#\mathrm{SAT}(F)\) satisfying words. Its satisfying dummy is supplied. [Parsimonious planar source and guard](polyhedral-dimer-completion.md)
+Take the guarded positive planar exact-one instance with \(d\) source variables, \(m\) triples, and marked bit \(g\). The guard-zero sector contains one satisfying word. The guard-one sector contains $`2^q\#\mathrm{SAT}(F)`$ satisfying words. Its satisfying dummy is supplied. [Parsimonious planar source and guard](polyhedral-dimer-completion.md)
 
 In a clause on \(x,y,z\), put one tight cell on each of its three pairs. For each of its three occurrences put one two-cell series between the variable and a zero reference. All internal sites are private. Use \(R\) independent copies of each such cell or series, sharing only the named data variables and, optionally, one reference. Replacing each embedded clause star by its triangle preserves planarity: use two close tracks along each incidence and connect the three pairs around the former clause site. Parallel copies and their private centers fit in the corresponding narrow bands. Each unary series with its own reference fits at a variable. Three versions of this statement have different input formats.
 
@@ -29,9 +29,9 @@ For the pinned or relative versions, if the clause has \(k\) true data bits, its
                          Q^{k(3-k)} B^{3-k}.
 \]
 Replace \(B\) by \(B_h\) for private finite fields. The \(k=1\) weight exceeds each competing weight by a factor of at least \(B\), or \(B_h\) respectively. In particular every satisfying source assignment has exactly the same weight. The total weight of all nonsatisfying source assignments divided by that of a single satisfying assignment is at most \(2^dB^{-R}\). The guard marginal differs from
-\[
+```math
        \frac{2^q\#\mathrm{SAT}(F)}{1+2^q\#\mathrm{SAT}(F)}
-\]
+```
 by at most this quantity. Any fixed \(0<t<1\) and target error \(2^{-q-4}\) require only \(R=O(d+q)\), with a constant depending on the local parameters. Yet for **every** one of the \(2^d\) data assignments, choose all finite-field references zero, all series middle terminals zero, and every private triangle center equal to its first endpoint. The resulting energy is zero, the global minimum.
 
 At \(t=0\) the unnormalized minimum-filling counts per clause for occupancies \(0,1,2,3\) are \(125,400,320,64\). The clause spectrum follows by multiplying the direct weights 1 or 2 and the series weights 5 or 4. Thus the same decision gap holds under the uniform law on complete minimum states. More strongly, if \(2^d(4/5)^R<1/2\), division of the total minimum-state count by \(400^{Rm}\) and rounding to the nearest integer recovers the exact number of satisfying terminal assignments. Divide by an additional factor of two if a single unpinned reference was used. The count and divisor have polynomial bit length. Source feasibility at minimum is trivial on these inputs, while its multiplicity depends on the source word.

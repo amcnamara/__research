@@ -13,10 +13,10 @@ In a binary three-cube, zero parity on each pair marginal means the two ends of 
 The second module uses mutually inverse maps between numbered clause slots and numbered variable occurrences. Distinct slots on each single clause must name distinct variables. From the first clause and its slot the maps compute the other clause and its actual slot for each of the five incident choices. Their three independent copies have 125 choices. Among these the original clause tuple occurs exactly once and uses all the original slots. Properness and the inverse maps are the only incidence hypotheses.
 
 For any table of joint responses to ordered question pairs, the kernel proves the coefficientwise integer inequality
-\[
+```math
      3375\,{\bf1}_{\text{different signatures at }(q,q)}
        \ \le\ 1125\,\#\{\text{rejecting trials starting at }q\}.
-\]
+```
 Each first question has \(27\cdot125=3375\) equiprobable trials. Because the incidence map is a bijection, uniform first clauses and slots give the original uniform variables and uniform incident clauses. Arbitrary correlations between the two answers on one question pair are allowed. One may independently pre-sample the response to every ordered question pair for this expectation argument. Averaging the pointwise bound over that table and the uniform first question gives the stated probability inequality. The Lean declaration permits any monotone average of the integer coefficients, hence covers irrational answer weights as well. The table sampler must be independent of the hidden addresses given the two right questions. [Numbered sampler, original pair coefficient and weighted statement](../lean/ThreeDeviceSignatureSampling.lean)
 
 ## Attainment and a change of cap

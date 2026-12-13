@@ -11,12 +11,12 @@ For completeness the Petersen obstruction can be seen directly. Number its outer
 ## A counting identity and what an unresolved sign means
 
 Orient each even component by starting at its least vertex and walking first to its smaller neighbor. For a half set, color each oriented edge by whether its tail is selected; color the complementary perfect matching with the third color. Reading the coloring back identifies the factor and every selected tail. Thus there is an exact bijection
-\[
+```math
  \#\{(\text{legal completion},\text{perfect native word})\}
    =\sum_{\substack{F\text{ spanning two-factor}\\F\text{ all even}}}
                   2^{\#\operatorname{cycles}(F)}
    =\#\{\text{proper edge colorings of }G\text{ with three named colors}\}.
-\]
+```
 The chance of seeing a passing completion under a uniform perfect matching weights each factor once. For the triangular prism there are four such matchings. Three leave a six-cycle, and the three-spoke matching leaves the two triangles. On \(k\) disjoint prisms, uniform legal completion passes with probability \((3/4)^k\), although it is easy to write one passing completion.
 
 Ordinary three-valued semantics allow all fillings of the unresolved bits. Its positive endpoint has no missing edges and always passes. At its other endpoint the missing graph is \(G\), which passes precisely when the cubic graph is bipartite. With the degree-two condition imposed, the possibilities change. The nonbipartite graphs \(K_4\), the prism and Petersen all have mixed unrestricted endpoints. Among their **legal** completions the respective outcomes are all YES, mixed and all NO. In \(K_4\) all three perfect matchings leave four-cycles. In \(K_{3,3}\) all six leave six-cycles and the unrestricted endpoints are also both positive. These are semantic statements about sets of completed input words. The values computed by a particular circuit on its three-valued gates can have additional uncertainty. [Earlier gate-level hazard test](balanced-clique-hazards-and-circuits-with-located-permissions.md)

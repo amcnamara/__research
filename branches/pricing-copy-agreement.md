@@ -5,9 +5,9 @@ Replace each literal occurrence of a proper ternary by a copy of its old variabl
 ## A computable box of zero-loss marginals
 
 First suppose no two relaxed clauses use the same three group coordinates. The convex hull \(P\) of their zero-loss words contains the entire box
-\[
+```math
              \tfrac12{\bf1}+[-1/26,1/26]^{\,\#\mathrm{groups}} .
-\]
+```
 In fact the construction uses only words giving each clause both a true and a false literal. No assumption about the existence of a consistent original word enters. A rational point in this box has an explicit polynomial-size mixture of relaxed words, computable from its coordinates and the signed input.
 
 Form the primal graph on groups. It has degree at most four. Each of its at most four neighbors can expose at most two new sites through its other clause. Its square therefore has degree at most twelve, so greedy coloring gives at most 13 classes. For any color \(S\), no clause meets \(S\) twice and different sites in \(S\) have disjoint open neighborhoods. Delete \(S\) from the clause scopes. The resulting binary scopes form a forest as a multigraph: the at most two pairs left by one deleted site are distinct (equal pairs would mean duplicate ternary scopes), and those left by distinct deleted sites have no common vertex.

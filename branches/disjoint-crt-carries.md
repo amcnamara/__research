@@ -30,9 +30,9 @@ Write \(P=(1+X^L)Q+R\) with \(\deg R<L\). Every term \(X^E\) with \(L\le E<2L\) 
 Let \(\omega\) be any fixed primitive cube root of unity, in \(\mathbb Q(\omega)\) or in \(\mathbb F_4\). Because all exponents are multiples of six and \(L\equiv1\pmod3\), every overflowing quotient term takes the same value \(\omega^2\), so \(Q(\omega)=\omega^2 C\) in the coefficient field. The binary answer records \(C\bmod2\). This is an off-root evaluation since \(1+\omega^L\ne0\). Over \(\mathbb F_2\), \(P(\omega)=0\) independently of the weights. Even the quadratic coefficient extension is meaningful: the only off-root base-field element is zero, and no nonempty combination of local unit digits has residue zero, so \(Q(0)=0\) identically here.
 
 For one-query exact counting start with positive subset-sum weights \(w_i\), \(m\) items and target \(b\). Put \(k'=m+1\), replace each weight by \((k'+1)w_i\), add \(k'\) independent unit items and take \(t=(k'+1)b+1\). Handle vacuous endpoints directly. Then
-\[
+```math
  C=2^{k'}\#\{S:w(S)>b\}+(2^{k'}-1)\#\{S:w(S)=b\}.
-\]
+```
 The least residue of \(-Q(1)\) modulo \(2^{k'}\) is the exact subset-sum count, since it is at most \(2^m\). In characteristic two a single extra unit item and threshold \(b+1\) already suffice: an exact old subset contributes the single above-threshold extension, every larger old subset contributes two. Thus the binary evaluation is parity-P hard; on this family its one-bit coefficient is in parity-P by guessing the selected factors and comparing the binary sum with \(L\). The integer evaluation on this family is a #P function and is #P-hard under a one-query metric reduction. All claims concern ordinary sharply bounded degree and small exact outputs.
 
 At a geometric binary cyclic root the coordinate \(z_i=X^{L/q_i}\) ranges independently over \(\mu_{q_i}\), and \(1+z_i^{a_i}\) vanishes exactly when \(z_i=1\). Thus all cyclic zero and nonzero fibers of the **support test** are independent of the item weights at fixed conductor. The values on nonzero fibers can vary. In characteristic zero no factor vanishes at a root of \(X^L+1\) because each \(a_i\) is even and \(q_i\) odd. The coefficient residues have neither collisions nor hidden constraints between blocks in either construction.

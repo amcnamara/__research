@@ -27,10 +27,10 @@ The smaller pole cost is at most half the number of fully fixed pairs since each
 Both prices decrease or stay fixed when more guards have already been eliminated: fewer surviving rows enlarge $V^\perp$, and fewer surviving sites decrease $h_g$. Given nonnegative per-guard ceilings, repeatedly remove **any** guard whose price meets its own ceiling. This reaches the same maximal set in any tie order. Indeed any removal possible in one sequence is still possible after removing a superset of its predecessors. Thus one can find a full order respecting the ceilings or certify that none exists. Varying a common ceiling (or a common additive allowance above prescribed ceilings) finds a minimax order for those prices. Optimality here concerns the largest local price; minimizing the sum of all order-dependent prices is a different optimization.
 
 Leave a residual set $C$ with $M_C$ blocks and reconstruct in reverse. Native conditional expectation on independent fair core bits attains at most $M_C/4$ gated failures or $3M_C/8$ rejected raw clauses. The two procedures preserve their respective kinds of future data. Their proved total counts are, separately,
-$$
+```math
  \#\text{gated failures}\le M_C/4+\sum_{g\notin C}r_g,\qquad
  \#\text{rejected clauses}\le 3M_C/8+\sum_{g\notin C}b_g .
-$$
+```
 Any better known core word can replace its corresponding starting bound. For $d_g$ incident blocks per guard and tolerance $\alpha$, either of the following strict conditions gives a word below the original raw NO threshold:
 $$
  \sum_{g\notin C}(d_g/4-r_g)>10\alpha M,qquad

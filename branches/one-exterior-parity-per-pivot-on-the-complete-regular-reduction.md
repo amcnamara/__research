@@ -6,10 +6,10 @@ On these successful lifts, given $Bx$ from any perfect assignment, a determinist
 
 ## Checking the single signed parity
 
-For an ordinary signed triple $i$ let $h_i=1+\#\{\text{negative literals in }i\}\pmod2$. Define $H_p=\bigoplus_{i\ni p}h_i$. At a balanced 15+15 star the thirty pivot occurrences cancel on the left, and the fifteen negated pivot positions contribute one to $H_p$. Hence $H_p=1+\sum_{\rm ext}\mathbf1_{\rm neg}\pmod2$. For any word $x$ on the exterior and **any** pivot choice,
-\[
+For an ordinary signed triple $i$ let $`h_i=1+\#\{\text{negative literals in }i\}\pmod2`$. Define $H_p=\bigoplus_{i\ni p}h_i$. At a balanced 15+15 star the thirty pivot occurrences cancel on the left, and the fifteen negated pivot positions contribute one to $H_p$. Hence $H_p=1+\sum_{\rm ext}\mathbf1_{\rm neg}\pmod2$. For any word $x$ on the exterior and **any** pivot choice,
+```math
                  (Bx)_p+H_p=\#\{\text{literal-even triples at }p\}\pmod2.
-\]
+```
 The error bits are invariant under raw variable gauges. Summing them costs at most the total number of even triples. This proves the YES bound, including after all signed switches. The fixed fallback has an explicit all-odd word.
 
 On NO the ordered sixty-bit signed exterior word of a uniform base star is within total variation $\eta=2^{-48}$ of uniform for every fixed base assignment. This includes the weighted omission connectors and whole-star complements. Fix a clone word. Make the signed pool slots independent with their actual type densities, then condition each pool at its binomial mode. The inverse probability of this conditioning is at most $(1+60P)^G$, where $G$ is the number of nonempty signed groups **before** replication. Each star uses distinct types, so its independent marginals agree with the result of putting independent biased bits on the base names. The star error is one for even parity of the signed exterior bits. Under uniform bits it is fair. For $0<z<1$, total variation, averaging the biased base assignment, and the arithmetic-geometric mean give

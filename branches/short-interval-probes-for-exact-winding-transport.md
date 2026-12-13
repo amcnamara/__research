@@ -15,11 +15,11 @@ For a high target \(x\) let \(L=L_1(x)\), let \(a\) be the fraction of columns w
  j=w^{-1}\sum_i\left[(3-k_i)_++3{\bf1}_{k_i=4}\right].
 \]
 Choose a straight height \(g\) whose crossing row occurs the most. The baseline source \(x\oplus g\) has energy \(L+\delta'w\), where \(\delta'\le\delta=3/2-a\). The alternate source consists of uniform columns. Toggle its sign on the first
-\[
+```math
  2\min\left(\left\lfloor\#\{i:k_i=4\}/2\right\rfloor,
             \left\lfloor(L-2w)_+/8\right\rfloor\right)
-\]
-full joins. If \(C\) is the cost of replacing the entire baseline by this alternative beyond the initial \(w\) edits, then \(C=L-4\#\{\text{toggles}\}\). When the second floor limits the number, \(C\le2w+8\). When the first floor limits it, at most one full join remains and \(C\le(3+2a-j)w+4\). In particular
+```
+full joins. If \(C\) is the cost of replacing the entire baseline by this alternative beyond the initial \(w\) edits, then $`C=L-4\#\{\text{toggles}\}`$. When the second floor limits the number, \(C\le2w+8\). When the first floor limits it, at most one full join remains and \(C\le(3+2a-j)w+4\). In particular
 \[
  C\le cw+8,\qquad c=\max(2,3+2a-j).
 \]

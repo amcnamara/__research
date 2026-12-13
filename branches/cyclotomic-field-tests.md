@@ -19,7 +19,7 @@ $$
  d_{\rm ref}\prod_{i\ {\rm selected}}(d_i/3)
        \prod_{j\ {\rm unused}}d_j .
 $$
-Every factor is odd, since $2$ is a square modulo $p\equiv7\bmod8$ and $(p-1)/2$ is odd. The regular trace is the sum of the values on these tuples by scalar extension of the diagonal multiplication representation. It therefore gives $\#F\bmod2$. A single normalized field admits only the idempotents zero and one, so the phase construction uses a genuine feature of the original tensor algebra.
+Every factor is odd, since $2$ is a square modulo $p\equiv7\bmod8$ and $(p-1)/2$ is odd. The regular trace is the sum of the values on these tuples by scalar extension of the diagonal multiplication representation. It therefore gives $`\#F\bmod2`$. A single normalized field admits only the idempotents zero and one, so the phase construction uses a genuine feature of the original tensor algebra.
 
 ## FT-ORDERS. Many independent axes on the prescribed prime list
 
@@ -54,10 +54,10 @@ $$
                  \mu_i(t_i)=\mu_i(t_i^2)=\mu_i(t_i^3)=1
 $$
 and extend it arbitrarily to the full power basis. On the indicated degree range this is evaluation at zero plus evaluation at one. Therefore
-$$
+```math
     (\bigotimes_i\mu_i)A(t_1,\ldots,t_k)
                  =\sum_{b\in\{0,1\}^k}F(b)=\#F\bmod2 .
-$$
+```
 Each desired field equation can be constructed within its local polynomial dimension as in PA-PRIMES, by finding the degree-$q$ subfield of any applicable original site and taking the minimal polynomial of a generator. The reductions also work with any supplied irreducible polynomial of the stated degree. All unselected axes are left constant.
 
 Let $b_i$ be the functional extracting the constant coordinate in the local power basis, or instead its absolute trace. In either case it is nonzero. The map $u\mapsto[x\mapsto b_i(ux)]$ is an isomorphism from the field onto its binary dual: if $u\ne0$ then multiplication by $u$ is onto. Solve a local linear system to find $u_i\ne0$ giving $\mu_i$. Output the circuit $(\prod_i u_i)A(t_1,\ldots,t_k)$. The constant-coordinate functional on the full tensor is the product of the local coordinate functionals. The field trace on the tensor is likewise their product for local traces, by the trace of tensor products of multiplication matrices and linearity. On unused axes both functionals take one to one because all degrees are odd. This proves both reductions, with binary constants and polynomial local synthesis. The element $A(t_1,\ldots,t_k)$ is nonzero by the independent tensor power basis and its per-axis degree bound. The factors $u_i$ are invertible. Thus a black box testing the single output for zero, or returning its binary norm, has the same answer on every instance of this construction.

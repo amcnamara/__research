@@ -22,10 +22,10 @@ Equality follows on all L simple roots: the right side selects exactly the activ
 In particular the coefficient of the empty restriction, at e=L/r, is parity-SAT complete as a function of F, while a completely pinned coefficient is an ordinary formula evaluation. Even **the constant term of the Euclidean quotient** of X^(L−e)H by B gives that restricted parity. At X=0 the numerator vanishes (use 1≤e<L) and B(0)=1. The remainder's constant is the original coefficient at e. This rules out a general deterministic polynomial-time procedure to evaluate that single quotient at 0 unless P contains parity-P. The procedure sought for exact quotients on negatives can behave arbitrarily on positives; the new statement specifically charges canonical Euclidean division with remainder.
 
 The nonzero coefficient count equals
-$$
+```math
    (r-1)\sum_{\rho\in\{*,0,1\}^n}
        [\#(F|_\rho)\text{ odd}]\prod_{i:\rho_i\ne *} d_i.
-$$
+```
 In particular every positive input has at least (r−1)∏(d_i+1) nonzero remainder terms, attained at one surviving word. This is the minimum distance of a product code, and equality occurs only for one surviving word. Locally the three nonzero input pairs (1,0),(0,1),(1,1) have output weights d_i+1,d_i+1,2d_i; the first two have different supports and are its only minimum words. For the induction on sites take a nonzero row in a flattening of the product array with last coordinate along its rows. It has at least d_n+1 nonzero positions, and the corresponding nonzero columns are codewords in the other factors of weight at least their product distance. At equality there are only d_n+1 active positions, every nonzero row is the same minimum word on those positions, and so the tensor factors. Induction and injectivity of the local maps yield a one-hot input truth table. This distinction survives the possible even parity of the total model count.
 
 ## CR-DETECT. What sparse and circuit-valued probes can see

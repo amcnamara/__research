@@ -71,7 +71,7 @@ A finite phase menu and input-dependent mixing probabilities are included. At fi
 
 ## A pointwise guarantee at logarithmic order
 
-Return to any original-admissible fixed strengths and order, with an arbitrary supplied complete physical syndrome. On \(|t|\le2\) the fully joint marking \(t^{\#\mathrm{selectors}+\#\mathrm{spacers}}\) obeys (1) and the canonical estimate. With \(V=N+M\) marked sites,
+Return to any original-admissible fixed strengths and order, with an arbitrary supplied complete physical syndrome. On \(|t|\le2\) the fully joint marking $`t^{\#\mathrm{selectors}+\#\mathrm{spacers}}`$ obeys (1) and the canonical estimate. With \(V=N+M\) marked sites,
 \[
                |\log(W^{\rm can}_{b,x}(t)/W^0_{b,x})|\le V+1.
 \]

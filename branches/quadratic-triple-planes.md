@@ -25,9 +25,9 @@ Mixing blocks by an arbitrary binary linear input map cannot restore this constr
 More generally fix any number $h$ of Boolean quadratic outputs on a chosen $2h$-coordinate core with nonzero top exterior product. Blocks can use different such maps. Include all self-linear terms in the local $F_i$, and express each other row's dependence on block $i$ by a vector $Q_i z_i$ of exposed linear forms, called its outgoing readouts. This factors the off-diagonal column block by binary elimination. Incoming targets $d_i$ for $F_i(z_i)=d_i$ are then known affine expressions in the other outgoing readouts. If the outgoing rank at every block is at most two, arbitrary cycles and fully dense dependencies admit deterministic polynomial-time witness construction. For $h$ fixed, all local tables have constant size. On a larger input space this applies to restrictions obtained by fixing the coordinates outside supplied or enumerated wedge cores.
 
 For one block form the parity table
-$$
+```math
  \mu_d(w)=\#\{z:F(z)=d,\ Qz=w\}\pmod 2.
-$$
+```
 Every row has odd weight. Its binary barycenter $h_0=\sum_w w\mu_d(w)$ is independent of $d$: multiplying the target indicator by one linear coordinate of $Qz$ and using at least one variable target term has degree at most $1+2(h-1)<2h$ in $z$. More generally, the parity of a fiber with $k$ affine pins on $Qz$ is a polynomial in $d$ of degree at most $\lfloor k/2\rfloor$, since each target term used removes two units of available degree in $z$. The same bound applies to the moments obtained by multiplying by $k$ linear tests.
 
 Center the two outgoing bits by $w=Qz+h_0$. Now the odd entries of each row must be either the singleton zero or the three nonzero points: the row has odd weight and barycenter zero. Thus one may guarantee a real lift by imposing

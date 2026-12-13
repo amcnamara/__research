@@ -16,7 +16,7 @@ The reserve correction adds less than \(10^{-6}N\). The count of words in the sp
 \[
        H(s)+s-\tfrac{2.49}{2}[1-(1-2s)^4]<0.00113 .
 \]
-A rational mesh upper bound is \(0.001121138\), using \(H\) and \(s\) at the upper endpoint and the negative term at the lower endpoint of each interval of length \(10^{-4}\). The number of possible type shells and the conditioning factors are both \(\exp[o(N)]\). Thus, except with probability \(\exp[-\Omega(N)]\), **every** \(y\in K_0\) satisfies \(\sum_v n_v s_v<0.002N\). In particular the full rank on the corresponding address population exceeds \(0.97N\) with that quality of bound. Indeed \(K_0\) has at most \(2^{\#\text{types}}\sum_{j\le0.002N}\binom Nj\) elements, giving dimension below \(0.022N+o(N)\). [Rational entropy check and finite ranks](../experiments/check_interpolation_on_oppositely_marked_folded_socket_lifts.py)
+A rational mesh upper bound is \(0.001121138\), using \(H\) and \(s\) at the upper endpoint and the negative term at the lower endpoint of each interval of length \(10^{-4}\). The number of possible type shells and the conditioning factors are both \(\exp[o(N)]\). Thus, except with probability \(\exp[-\Omega(N)]\), **every** \(y\in K_0\) satisfies \(\sum_v n_v s_v<0.002N\). In particular the full rank on the corresponding address population exceeds \(0.97N\) with that quality of bound. Indeed \(K_0\) has at most $`2^{\#\text{types}}\sum_{j\le0.002N}\binom Nj`$ elements, giving dimension below \(0.022N+o(N)\). [Rational entropy check and finite ranks](../experiments/check_interpolation_on_oppositely_marked_folded_socket_lifts.py)
 
 ## Two reserved equations can conflict after the true socket matching
 

@@ -32,10 +32,10 @@ On side 72 the 20,304 physical edges give 10,188 orbits, including 72 edges whos
 The nine-color branch has the all-occupancy short-word guarantee. On the twelve-color branch every hub is occupied and the preceding stabilizer bound gives unique outgoing port indices there. Short deterministic walks from any degree-four root therefore name all reference hubs. Their endpoint predicates use balanced composition in \(O(\log\log N)\) rounds. Pointer incidences recover every old signed matrix as before, including repeated clauses. The root count, uniform signature-dictionary computation and simulation by ordinary polynomial-time algorithms are those of the short-word theorem.
 
 For the lower bound define \(L_\oplus\) on all proper old formulas by giving one equation to each signed clause,
-\[
+```math
                 \bigoplus_{x\in\mathrm{scope}(c)} b_x
                        = \#\{\text{positive literals in }c\}\pmod2 .
-\]
+```
 Accept if this system is consistent. The forbidden bit pattern for a ternary clause has the opposite parity from this right side, so a solution of the system satisfies every ordinary clause. On the homogeneous four-corner companion the original numeric address bits satisfy these equations. On its charged counterpart every assignment incurs ordinary loss at least \(15M/128\) out of \(M\) clauses, so its system is inconsistent.
 
 In the published protected layout the reference has exactly \((72b)^2\) occupied positions. Its half-row action interchanges the two sheets of each base batch. The third wires have full even side \(12s\), and the corresponding low wire copies agree in occurrence order independently of the charged right side. The new compiler therefore produces a \(T\)-invariant colored graph on the reference and on every third wire, and equal routings on matching copies of the lower wires. Gate coordinates and derived-wire routings also agree under the earlier local maps. These are the routing hypotheses used by the protected-pair proof. Its construction of the original matrix and of the far right side depends on the uncolored quotient geometry, which is identical here.

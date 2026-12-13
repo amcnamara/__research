@@ -13,10 +13,10 @@ Choose *any* two distinct hole faces. If a region contains \(h\) holes, it can a
 Hence the two holes must occupy the leaves of the region tree and that tree must be a path. Equivalently **each circuit of \(F\) separates the two holes**. For \(j\) such circuits the number of tilings above \(M\) is \(2^{j-1}\). A dual path between the holes has to cross each separating circuit, so \(j\) is bounded by their dual distance. With holes immediately beside \(a\), only one circuit is possible, and it must traverse \(a\). This proves the bijection and its unique linear-time lift.
 
 There is an exact measure of the error for a supplied \(M\). The maximum number of its edges assignable to distinct nonhole faces in a region is \(\min(v+b-2,v-h)\). In a tree with no holes orient away from any root. With at least one hole, a spanning tree rooted at one hole covers all the other vertices except any remaining holes, whose incoming links may be dropped. In a cyclic region without holes orient a spanning unicyclic subgraph. Over the whole graph the number of missing tiles is therefore
-\[
+```math
    \sum_{\rm regions}(b-2+h)_+
       =\#\{\text{leaf regions containing no hole}\}.
-\]
+```
 The equality uses \(\sum (b-2+h)=0\). In particular many extra nested circuits can cost just one missing tile.
 
 ## A positive polynomial whose squarefree coefficient selects the route

@@ -39,9 +39,9 @@ We prove that for every nonempty set of $j\le K$ interior ones in an otherwise e
                     B_{\rm sw}(D)-B_{\rm sw}(\varnothing)\ge j/540.       \tag{2}
 \]
 Introduce one auxiliary center at each original bag vertex, including every subdivision. At a table its mixed indicator is the minimum number of mismatches with a common center. Choose a majority center, taking zero on a tie. For an original internal edge the path from center through its two physical halves to the next center costs the disagreement of the centers plus $2\lambda_e$, where $\lambda_e\in\{0,1\}$. A pinned terminal adds the disagreement between its center and phase one. If $C$ is the set of one-centers and $\Lambda=\sum_e\lambda_e$, the exact excess is thus
-\[
+```math
             |\partial C|-\#\{\text{terminal centers in }C\}+2\Lambda.
-\]
+```
 Let $f,p$ count bags that are entirely in $C$ or partly in $C$, and $T$ be their union in the base grid. Every such bag touches an interior one, so $|T|=f+p\le j$. A partial bag costs at least two cut edges of its internal ring. Each occupied bag can save at most one terminal disagreement. All generator edges from a full bag to an empty bag cross. With $F$ the full bag set, their number is at least $8f-e(F)-e(T)$. Indeed $2e(F)+e(F,T\setminus F)\le e(F)+e(T)$. Therefore the center contribution is at least
 \[
  p-f+\left[(15/4)f-(17/8)p-4\right]_+

@@ -18,21 +18,21 @@ Fix \(i\in V\), let \(u=|U_i|\) and \(h=\min(2,u)\). An incident scope contains 
 ways. Use zero for impossible binomial coefficients, \(b_{>q}=\sum_{j>q}b_j\), and \(b_{\ge q}=b_q+b_{>q}\). Summing all strata gives \(B\). Write \(A_q\) for the number of all unsigned scopes containing at least \(q\) upper names. The known integer \(A_q=\sum_{j=q}^3\binom uj\binom{n-u}{3-j}\) includes scopes without \(i\).
 
 On each received literal form the positive bits “strictly above \(i\)” and “covers \(i\) and is negative.” The first is the conjunction of all one-positions of \(i\) being present and some outside one-position being present. The second uses the same covering test and the received sign bit. Let \(E_q\) mean that at least \(q\) of the three slots are strictly above \(i\). Its count on the complete satisfying catalogue is \(7A_q\), independently of the word. Denote the number of omitted rows satisfying \(E_q\) by \(e_q\). For \(1\le q\le h\), the Boolean
-\[
+```math
  I_q=[e_q<b_{\ge q}]
      =[\#_{\mathrm{received}}E_q\ge7A_q-b_{\ge q}+1]
-\]
+```
 is a positive threshold on input bits. Set \(I_0=1,\ I_{h+1}=0\), agreeing with \(r<B\) and \(b_{\ge h+1}=0\).
 
 For \(0\le q\le h\) flag a clause if \(E_{q+1}\) holds, or if \(q\) strictly upper literal slots and a **different** negative slot covering \(i\) exist. Call this positive predicate \(F_q\). When exactly \(q\) names are strictly upper the additional covering slot must equal \(i\). Thus
-\[
+```math
  E_{q+1}\ \Longrightarrow F_q\ \Longrightarrow E_q,\qquad
  \#_{\mathrm{saturated}}F_q=7A_{q+1}+(4-x_i)b_q .
-\]
+```
 Use the received count to form the positive bit
-\[
+```math
  Z_q=[\# F_q\ge 7A_{q+1}+3b_q-b_{>q}+1].
-\]
+```
 A threshold outside the attainable range is implemented by its Boolean constant.
 
 If \(I_q=1\) and \(I_{q+1}=0\), the number of erased flags is at most \(e_q\le b_{\ge q}-1\) and at least \(e_{q+1}\ge b_{>q}\). Subtraction from the two saturated counts gives \(Z_q=1-x_i\). The endpoint conventions preserve these inequalities. An empty stratum has \(b_{\ge q}=b_{>q}\) and cannot meet the two opposite inequalities since \(e_q\ge e_{q+1}\). There is always a first transition from one to zero. Multiple transitions can occur and all selected \(Z_q\)'s agree.

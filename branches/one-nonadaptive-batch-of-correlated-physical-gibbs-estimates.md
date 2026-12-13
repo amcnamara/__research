@@ -32,9 +32,9 @@ Let \(A\) be the actual fraction of correct decoded entries before subtracting t
 All the remaining steps are deterministic given the batch and the private writer choices.
 
 For a candidate padding let \(y_{xc}\) be the corrected trits. At each outer evaluation \(x\), compute the integer multiplicity of every field symbol \(a\) by
-\[
+```math
    r_{xa}=3\max_{b\in\mathbb F_3}\#\{c:y_{xc}=\lambda(ca)+b\}-Q.
-\]
+```
 These integers are nonnegative. The pairing \((c,a)\mapsto\lambda(ca)\) is nondegenerate. For \(\omega=e^{2\pi i/3}\), the characters indexed by \(a\) are thus an orthonormal basis on \(F\). If \(g_x(c)=\omega^{y_{xc}}\), one has \(r_{xa}/(2Q)\le|\widehat g_x(a)|\), since the real part of a correctly rotated coefficient is \((3k/Q-1)/2\) at agreement count \(k\). Parseval now gives \(\sum_a r_{xa}^2\le4Q^2\). At the true padding, agreement \(A\ge1/3+\delta/2\) yields
 \[
              \sum_x r_{x,f(x)}\ge 3\delta Q^2/2 .

@@ -19,9 +19,9 @@ On the SAT compiler this test always succeeds after fixing \(x\). Each family of
 ## Correcting fluctuating occurrences
 
 Write \(y_v\) for the \(D_v\)-bit vector indicating which occurrences disagree with their gate. Its endpoints in the closed difference sequence are zero. Let \(s_v=\max(1,\lfloor D_v/2\rfloor)\) and \(W\) be the native directed wire at strength \(s_v\). The diagonal entries are equal. A closed binary sequence has equally many rising and falling edges, so for either value of \(g_v\) its relative wire weight is
-\[
+```math
              V_v(y_v)=\left(W_{01}W_{10}/W_{00}^2\right)^{\#\text{runs of ones in }y_v}.
-\]
+```
 In particular \(V_v(0)=1\) and the gate orientation does not enter this expression. An individual factor at a clause with changes \(y_j\) has relative weight \(I_j(g_j\oplus y_j)/I_j(g_j)\), in the actual literal order. This ratio is at most \(2^{|y_j|}\) and equals one if \(y_j=0\).
 
 Join names which occur together in a clause, and use the square of that simple graph as the host for defective lanes. For a connected support \(S\) in this host require \(y_v\ne0\) on \(S\) and \(y_v=0\) elsewhere. Define its positive weight \(a(S)\) by summing the product of relative wires and relative clause factors over its nonzero change words and averaging over the product reference. Only the free gates at distance at most one in the **original** graph from \(S\) enter this average. Distinct components of the defect support in the squared graph affect disjoint clauses and read disjoint free gates. Their weights multiply. Therefore the full partition is \(Z_0\) times the sum of products of \(a(S)\) over pairwise nonadjacent connected components. This expansion contains every physical gate orientation at its true post-correction weight.

@@ -23,10 +23,10 @@ Each of the three lists covers every row three times because the successor maps 
 ## Original mass and sampling
 
 Let \(Z_0,Z_1\) be the unweighted counts in edge-membership order, then reverse them for an inverted tap to obtain \(z_0,z_1\). The common logical multiplicity is \(D=2^V3^{U+3}\). This includes the two source fillings at either truth and all 27 calibration fillings. We check it as the product of the recovered table multiplicities. There are \(T=2+4V\) whole links. At a fixed compatible spin word a separate bundle has 29 free bits. In a linked pair choose the first bundle in the order of the received pairs and force its partners. Exactly one total parity equation ensures that the partner has the desired parity. The tapped bundle has fourteen free initial bits and one free output bit. Its final output bit is forced. Hence
-\[
+```math
  L=2^{29(N-T)-14},\qquad
  \#\{\text{named floor words at XOR }b\}=L D z_b .
-\]
+```
 These are measured exterior words. Optimizing a pivot or a private path is a separate verifier operation. Both physical orientations at each XOR have equal mass for every temperature, by complementing both tap bits.
 
 At \(R=2N+31\), \(q=(524643/134217728)^R<2^{-7R}\). Write \(A_b=LDz_b,\ H=L2^{N-T}q\). After factoring out the floor energy, the total additional mass lies in \([0,H]\), since each of the \(T\) disjoint spin equations costs one dimension and a positive energy gap is at least one. Thus the true XOR-one probability belongs to

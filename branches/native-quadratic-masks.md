@@ -50,10 +50,10 @@ Let the original \(m\) clauses use three distinct variables apiece, with maximum
 It is nonzero at the chosen perfect word and has degree at most \(2k\). The same argument works with supplied affine conditions or a specified target, provided that the perfect word passes and all their equations are counted. If after pinning there are \(a\) purely affine independent equations and \(h\) other independent quadratic pivots, one can use degree at most \(a+2h\). This bound uses polynomial row reduction on the unrestricted old coordinates; a later arbitrary affine parametrization need not preserve original clause incidence.
 
 Choose the support \(S\) of a nonzero monomial of maximum degree in the multilinear form of \(P\). For **every** assignment outside \(S\), the coefficient of the full monomial on \(S\) remains one, since no strict superset appears. The restriction is therefore a nonzero Boolean function and has an accepting choice on \(S\). Every old clause disjoint from \(S\) is determined by the outside word. A uniform choice there fails one eighth of those clauses in expectation. Consequently some accepted public word fails at least
-\[
+```math
  \left\lceil\frac{\#\{C:C\cap S=\varnothing\}}8\right\rceil
               \ \ge\ \left\lceil\frac{m-D|S|}{8}\right\rceil
-\]
+```
 old clauses, with the same frozen private bits and reference. In particular soundness **strictly below** the original threshold \(\gamma m\) requires \(2Dk>(1-8\gamma)m\), a linear lower bound at every fixed \(\gamma<1/8\). This applies on every YES of the unmodified bounded-occurrence source image and permits globally chosen masks based on the whole formula. More exactly the support \(S\) must hit sufficiently many old clauses; linear forms encoding a known satisfying word themselves have a cost in this budget.
 
 The projection statement also applies to an accepting transcript of adaptive exact parity queries that is reached by the perfect completion. Freeze the queried masks and their answers along that transcript. Every completion preserving those answers follows the same path if the algorithm's access to the candidate is confined to those queries, fixing its coins where applicable. This limits sound recognition of public words by compressed constraints. It does not preclude finding a specially selected good solution among the many accepted ones. [Finite projection checks](../experiments/native_quadratic_masks.py)

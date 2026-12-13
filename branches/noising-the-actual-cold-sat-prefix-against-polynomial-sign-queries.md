@@ -15,7 +15,7 @@ Use the original online degree-128 cap on \(M=\lceil26N/25\rceil\) raw positions
         (B_j,\ h_j+B_jg+e_j)_{j\ {\rm earlier,\ accepted}},
                         \qquad B_i .
 \]
-It draws the unsigned \(B_ix\) bit under weights \(w^{\#\text{earlier misses}}\), where \(w=q/(1-q)\). Score against the **clean** withheld bit \(h_i+B_ig\), reporting zero on a skip. The caller can implement this using the original signs and undo the marked gauge when scoring. The predictor receives neither the site gauge nor the added flip locations.
+It draws the unsigned \(B_ix\) bit under weights $`w^{\#\text{earlier misses}}`$, where \(w=q/(1-q)\). Score against the **clean** withheld bit \(h_i+B_ig\), reporting zero on a skip. The caller can implement this using the original signs and undo the marked gauge when scoring. The predictor receives neither the site gauge nor the added flip locations.
 
 For the analysis also flip every prospective current sign independently. Put \(\rho=1-2q=(1-w)/(1+w)\). At an accepted position let \(s'_i\) be the prior signed agreement with this noisy target. The partition increment is \(((1+w)/2)(1+\rho s'_i)\). The final partition sum is at least the weight of \(x_*+g\). Its expected number of misses on retained rows is at most \(M(q+\epsilon_0)\), since this bounds its raw sampled loss before pruning. Taking expectations of the telescope and using \(\log(1+\rho s)\le\rho s\) gives
 \[

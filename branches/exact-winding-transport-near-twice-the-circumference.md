@@ -37,7 +37,7 @@ Build a second source \(z\) consisting entirely of uniform four-bit columns. Sta
              k=2\left\lfloor\frac{(\sum_j k_j-3w)_+}{8}\right\rfloor
 \]
 
-of joins with \(k_j=4\), taking the first such joins. There are enough since \(\sum_j k_j\le3w+\#\{j:k_j=4\}\). A selected join changes four target defects into zero edits when comparing to \(z\). At column \(j\) put
+of joins with \(k_j=4\), taking the first such joins. There are enough since $`\sum_j k_j\le3w+\#\{j:k_j=4\}`$. A selected join changes four target defects into zero edits when comparing to \(z\). At column \(j\) put
 
 \[
  c_j=|\nu_1(x_j)|-1+k_j-4{\bf1}_{j\ {\rm selected}},\qquad

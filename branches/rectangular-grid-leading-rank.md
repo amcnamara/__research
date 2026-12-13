@@ -4,7 +4,7 @@ Let \(\mathcal A\le\mathrm{Hom}(\mathbb F_2^a,\mathbb F_2^b)\) be given by matri
 
 ## The rate and prefactor
 
-For a domain subspace \(U\), write \(j(U)=\dim\mathcal A U\), \(f(U)=p\dim U-qj(U)\), and \(D=\max_Uf(U)\). Put \(r=pa-D\) and \(H=\#\{U:f(U)=D\}\). Grouping first tuples by their span gives the identity
+For a domain subspace \(U\), write \(j(U)=\dim\mathcal A U\), \(f(U)=p\dim U-qj(U)\), and \(D=\max_Uf(U)\). Put \(r=pa-D\) and $`H=\#\{U:f(U)=D\}`$. Grouping first tuples by their span gives the identity
 \[
   2^{tr}B_t=\sum_U 2^{-t(D-f(U))}
           \prod_{i=0}^{\dim U-1}(1-2^{i-pt}).

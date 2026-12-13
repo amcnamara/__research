@@ -45,7 +45,7 @@ Use \(D_z=e^{sV_z/2}\) and \(m=\max_{zy}|v_{zy}|\). For \(s(m+1)\le1\), the symm
 \]
 Every conditional raw entry is at least \(t^6/8\), so \(m+1\le3t^{-3}\). Both literal rates have \(\sigma^2>1/5\). The gap exceeds \(t^9/129600>2^{-2322}\).
 
-For the upper bound normalize \(M\le1\). At a fixed field the maximum mean of \(d\) under a row law is a convex, permutation-invariant function of that law. The feasible set is convex by the equivalent norm bound \(\|D_z B_s^{1/2}\|\le1\). Let \(c_z=2^{-\#\{j:z_j>0\}}\), \(\eta_z=1-c_z\). A conditional raw law is a mixture of translates of the uniform law on the face of relative volume \(c_z\), since each of the unforced bits is fair. For the uniform face, setting \(d=0\) off the face and averaging \(d\) over the face gives the optimal value \((1-\eta_z+\eta_z e^{-s})^{-1/2}\). Zero entries are limits of admissible tests. Thus the numerator in (1) is at most
+For the upper bound normalize \(M\le1\). At a fixed field the maximum mean of \(d\) under a row law is a convex, permutation-invariant function of that law. The feasible set is convex by the equivalent norm bound \(\|D_z B_s^{1/2}\|\le1\). Let $`c_z=2^{-\#\{j:z_j>0\}}`$, \(\eta_z=1-c_z\). A conditional raw law is a mixture of translates of the uniform law on the face of relative volume \(c_z\), since each of the unforced bits is fair. For the uniform face, setting \(d=0\) off the face and averaging \(d\) over the face gives the optimal value \((1-\eta_z+\eta_z e^{-s})^{-1/2}\). Zero entries are limits of admissible tests. Thus the numerator in (1) is at most
 \[
  F(s)=2\log\sum_z p_z(1-\eta_z+\eta_z e^{-s})^{-1/2}.
 \]

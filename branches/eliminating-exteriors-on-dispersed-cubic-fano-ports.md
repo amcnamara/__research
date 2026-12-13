@@ -83,9 +83,9 @@ In local positive literal coordinates, the two rows headed by the released \(p\)
        M_1=\begin{pmatrix}t&1\\t&t\end{pmatrix}.
 \]
 On an edge of type \(i\), its two endpoints have the same type and sum opposite local exterior values. Their interaction is a constant times \(g_i^{p+q}\lambda^{[p=q]}\), where \(s=\sqrt t\), \(g_0=1/s\), \(g_1=s\), and \(\lambda=2s/(1+t)\). Multiplying the three incident unary factors leaves the uniform field \(s\). Hence (1) is exactly proportional to
-\[
+```math
                        s^{\sum_v p_v}\lambda^{\#\{vw:p_v=p_w\}}.        \tag{3}
-\]
+```
 
 For arbitrarily large regular tree neighborhoods, take two copies of the finite degree-three rooted tree of radius \(R\). Index their equally many leaves cyclically. Join leaf \(i\) in the first copy to leaves \(i,i+1\) in the second. The result is simple, connected and cubic for \(R\ge1\). Build the same matching from the root downward in both copies, assigning one child to each internally unmatched vertex. Match the remaining corresponding leaf pairs across the copies. The printed Fano block chain and all 228 rows per block are retained. Pinning the released ports at distance \(R\) from the first root screens its interior from the rest of this graph.
 

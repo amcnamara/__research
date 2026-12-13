@@ -46,19 +46,19 @@ $$
 These are exactly the asserted equalities of $\ell$ and evenness at the wire vertices. The four $u$'s in $E$ have total dimension eight at a gate. The kernel of the map to $d$ assigns the same bit to both ends of every edge and has even degree at each $K_4$ vertex. It has dimension three. Its image has dimension five, hence is exactly the even six-bit words, giving evenness at the gate vertices. Every projected mask has the same number of preimages under the linear projection, also after quotienting by complements. This proves all three independence and uniformity statements. [Clean modules and the literal passive hub attachments](exact-matching-repair-loss-on-synchronized-four-row-lifts.md) · [Gate crossings](boolean-gates-in-the-matching-errors-of-four-row-lifts.md)
 
 Given $d$, a gate survives with probability $1/2$ when its six-bit word $d_g$ is nonzero. When $d_g=0$ it survives with probability $1/2+(1/2)(1/8)=9/16$. Indeed, at common $\ell=0$ only the all-zero endpoints survive. With $G$ gates this gives
-$$
+```math
  P_*:=\Pr(\Phi\ne0)=2^{-G}\mathbb E_d (9/8)^{\#\{g:d_g=0\}} .
-$$
+```
 Within each gate there are two disjoint parallel occurrence cycles, one using the two marked $R$ occurrences and one using the two marked $z$ occurrences. This remains true for $z=R$. Conditional on a coset of their combined cycle subspace, the two cycle choices per gate are independent fair bits and at most one choice makes $d_g=0$. Consequently
 $$
                        2^{-G}\le P_*\le (33/64)^G.
 $$
 
-There is also an exact positive finite sum. For a nonreference wire $w$, let $N(w)$ be its set of incident gates. Expand the product of $1+\boldsymbol1_{d_g=0}/8$. Deleting all stars of a gate set $S$ reduces the cycle-space dimension by $5|S|-\#\{w\ne R:N(w)\subseteq S\}$. In fact every nonisolated remaining gate touches $R$, so the dimension on $U$ surviving gates is $5|U|$ minus the number of surviving nonreference wires, also valid when $U$ is empty. Uniform subspace probabilities now give
-$$
+There is also an exact positive finite sum. For a nonreference wire $w$, let $N(w)$ be its set of incident gates. Expand the product of $1+\boldsymbol1_{d_g=0}/8$. Deleting all stars of a gate set $S$ reduces the cycle-space dimension by $`5|S|-\#\{w\ne R:N(w)\subseteq S\}`$. In fact every nonisolated remaining gate touches $R$, so the dimension on $U$ surviving gates is $5|U|$ minus the number of surviving nonreference wires, also valid when $U$ is empty. Uniform subspace probabilities now give
+```math
          P_*=2^{-G}\sum_{S\subseteq[G]}256^{-|S|}
                     2^{\#\{w\ne R:N(w)\subseteq S\}}.                 \tag{1}
-$$
+```
 
 ## The matched pair and ratio error
 

@@ -15,10 +15,10 @@ Mark a received row when its second literal is negative and its third address is
         S=\sum_{t=0}^{m-3} f_t f_{t+2}.
 \]
 Grouping the full saturated catalogue by signed first and signed second literal leaves a consecutive sublist indexed by third name \(k=j+1,\ldots,n\). If both earlier literals are false, precisely one third sign per \(k\) survives. If either is satisfied, both third signs survive. In the group with first name \(i\), its false sign and negative second literal on \(j\), a true \(x_j\) gives single entries. Two steps advance \(k\) by two, preserving oddness. A false \(x_j\) gives double entries. Two steps then advance \(k\) by one and no pair qualifies. The satisfied first sign also produces doubles. Thus pairs lying within one group contribute exactly
-\[
+```math
  W_x=\sum_{j=1}^n w_jx_j,\qquad
  w_j=(j-1)\#\{k:j<k\le n-2,\ k\text{ odd}\},\qquad W=\sum_jw_j.
-\]
+```
 
 A pair reaching a different negative-second group must straddle an intervening positive-second group of length one. It has exactly one intervening row. Such a positive group requires second name \(n-1\), third name \(n\) and a false first sign. There are at most \(n-2\) of them. At the end of the preceding negative group, and at the beginning of this new negative group, the respective third addresses are both \(n\). Hence there are **no crossing hits at even \(n\)**. For odd \(n\) at most \(n-2\) hits cross. Write \(b_n=0\) at even \(n\), and \(b_n=n-2\) at odd \(n\).
 

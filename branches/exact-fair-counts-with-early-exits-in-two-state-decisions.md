@@ -1,6 +1,6 @@
 # One fair acceptance probability counts multicolored cliques
 
-A layered deterministic program has two live states. A node reads one named Boolean bit and updates the state. Bits may be reread. An exceptional layer may halt early; the parameter \(b\) counts layers with any halting edge. At the end state one accepts. For its Boolean decision \(f\) on \(N\) names the canonical multilinear polynomial has value \(\widetilde f(1/2,\ldots,1/2)=2^{-N}\#\{x:f(x)=1\}\) over the rationals.
+A layered deterministic program has two live states. A node reads one named Boolean bit and updates the state. Bits may be reread. An exceptional layer may halt early; the parameter \(b\) counts layers with any halting edge. At the end state one accepts. For its Boolean decision \(f\) on \(N\) names the canonical multilinear polynomial has value $`\widetilde f(1/2,\ldots,1/2)=2^{-N}\#\{x:f(x)=1\}`$ over the rationals.
 
 **Theorem.** From a graph with \(k\ge2\) nonempty color classes, one can recover the exact number of cliques selecting one vertex per class from a single exact fair acceptance probability. The program has \(b=2k-1\) exceptional layers, all of them ordinary rejections. Its description has length \(2^{O(k)}\operatorname{poly}(n)\) for \(n\) vertices. If the rational evaluation point may depend on the input length, \(k-1\) exceptional layers suffice with every coordinate still identical and strictly between zero and one.
 
@@ -32,17 +32,17 @@ With one selection per part, the first and last tags cancel in the parity. Fix t
  (-1)^{\sum_{i<j}s_j[i]d_{ij}(v_i,v_j)}.
 \]
 It is one on every mask of a clique. On any other tuple, toggling the mask bit for one missing edge pairs opposite signs. There are \(2^D\) free \(g\)-words throughout. Consequently
-\[
+```math
  \#\mathrm{cliques}
  =\frac{2E-2^D\prod_i(2^{M_i}-1)}{2^{D+m}},
  \qquad E=2^N\widetilde f(1/2,\ldots,1/2).                              \tag{1}
-\]
+```
 All actual transitions and acceptance counts in this construction are unsigned. The subtraction in (1) is performed on the returned integer. The layer count follows from the \(k\) first and \(k-1\) last checks. Direct listing of the affine rows takes \(O(D^2+kD)\) layers, with \(O(\log N)\) bits per name. The integer postprocessing has polynomial bit cost.
 
 If both early outcomes are allowed, even the strict comparison with one half decides Clique. Introduce one independent fair bit \(h\). At a failed check, query \(h\) in that same layer and immediately return its value. All inconsistent inputs now contribute exactly half, and all consistent inputs retain their original terminal answer. The program has \(N+1\) inputs, the same \(2k-1\) exceptional layers, and acceptance
-\[
+```math
  \tfrac12+2^{D+m-N-1}\#\mathrm{cliques}.
-\]
+```
 In particular the no-clique case reaches the threshold exactly. The single shared bit suffices because each failing trajectory takes just one early exit.
 
 ## A positive common bias with \(k-1\) exceptional layers
@@ -52,9 +52,9 @@ First, a parsimonious control uses the original vertex indicators as addresses. 
 For a linear layer bound, use the mask addresses above. Additionally include a bit \(a_i\) as part of each address label in the interior colors \(0<i<k-1\). The first and last colors have no such bit. In each interior part check \(r_i=a_i\) at the first address. In part zero check \(r_0=\bigoplus a\), where the XOR runs over selected interior addresses with bit one. Each is a first-address affine test with zero default. Follow it by one early reject. End with a strict OR on the last part to check nonemptiness. These are \(k-1\) exceptional layers.
 
 At weight \(k\) all colors are singletons. On each tuple of vertices and masks the interior bits are uniquely determined. The part-zero test accepts precisely when the sum of masked nonedges is even. Writing \(T=\prod_i|V_i|\), the number accepted at weight \(k\) is
-\[
+```math
  c_k=2^{m-1}(T+\#\mathrm{cliques}).
-\]
+```
 This follows because every nonclique accepts exactly half its masks. For \(N'\) names choose \(B=2^{N'+1}\) and evaluate every coordinate at \(1/(B+1)\). Multiplication by \((B+1)^{N'}\) gives the integer \(\sum_j c_j B^{N'-j}\). All digits are below \(B\); the base-\(B\) digit at position \(N'-k\) is \(c_k\). The input and exact answer have polynomial bit length. The biased construction also works for \(k=2\) with no interior colors.
 
 ## Complexity consequence and accuracy

@@ -42,7 +42,7 @@ For a monotone decision problem the two Boolean endpoint answers \(f(x_{\min}), 
 \[
                     f(x_{\min})\lor(f(x_{\max})\land v)
 \]
-is exactly the ternary decision. When the endpoint answers differ there is at least one unresolved site and \(v=?\). The construction has size \(O(s+\#\text{permissions})\) for any number of unresolved positions. It uses independent stable metadata identifying their actual addresses.
+is exactly the ternary decision. When the endpoint answers differ there is at least one unresolved site and \(v=?\). The construction has size $`O(s+\#\text{permissions})`$ for any number of unresolved positions. It uses independent stable metadata identifying their actual addresses.
 
 **A known block containing every possible unresolved address.** For matching let \(R_0,C_0\) be \(r\) named rows and \(r\) named columns. For each \(R\subseteq R_0,\ S\subseteq C_0,\ |R|=|S|\), delete \(R,S\) and drop all remaining block edges. An ordinary matching circuit evaluates the resulting stable exterior graph. Inside the block use a shared monotone program
 \[

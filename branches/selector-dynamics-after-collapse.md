@@ -39,7 +39,7 @@ There are two explicitly samplable starts. At the passive start take the all-zer
 \]
 Only the old \(m\) clauses can fail at the specified active word. These lower bounds require no satisfying assignment or advice.
 
-Define \(D_b=\#\{j:w_j\ne b\}\) and let \(E\) be the event \(D_b\ge\delta k\) for \(b\) the current selector majority. Its mass obeys
+Define $`D_b=\#\{j:w_j\ne b\}`$ and let \(E\) be the event \(D_b\ge\delta k\) for \(b\) the current selector majority. Its mass obeys
 \[
        Z(E)\le 2 b_+^M (1+\zeta)^N 2^{2N}\lambda^{\delta k}.
 \]

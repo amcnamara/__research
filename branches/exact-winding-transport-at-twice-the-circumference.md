@@ -47,7 +47,7 @@ Use the uniform-column alternate of the earlier interval editor. It toggles sign
 \[
  \min(L_1(x),2w)\le C\le w\max(2,3+2a-j)+8 .
 \]
-Specifically choose the first \(2\min(\lfloor\#\{k_i=4\}/2\rfloor,\lfloor(L_1-2w)_+/8\rfloor)\) full joins and write \(c_i=|\nu_1(x_i)|-1+k_i-4{\bf1}_{i\text{ toggled}}\). Then \(C=\sum c_i\), \(0\le c_i\le6\), and \(\sum(3-c_i)_+\le jw\). The latter follows entrywise since a selected full join has charged horizontal cost zero and vertical excess is nonnegative.
+Specifically choose the first $`2\min(\lfloor\#\{k_i=4\}/2\rfloor,\lfloor(L_1-2w)_+/8\rfloor)`$ full joins and write \(c_i=|\nu_1(x_i)|-1+k_i-4{\bf1}_{i\text{ toggled}}\). Then \(C=\sum c_i\), \(0\le c_i\le6\), and \(\sum(3-c_i)_+\le jw\). The latter follows entrywise since a selected full join has charged horizontal cost zero and vertical excess is nonnegative.
 
 Take \(B=w+32\). If \(C\le B\) use the alternate throughout, with drop \(C>w/2\). Otherwise write \(\ell=C/w\). For a straight crossing row at height \(g\), the baseline has edit cost \(w\) and source energy \(L_1+\delta_g w\), with \(\delta_g=2(1-\text{fraction of columns containing that row})\). The four-row average is \(\delta=3/2-a\), since the mean number of vertical defects is \(1+2a\).
 

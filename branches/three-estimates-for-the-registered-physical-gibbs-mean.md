@@ -24,16 +24,16 @@ For \(\theta=2387/5000\) use independent bits of mean \(\theta\). A clause with 
 Combining the lower row count in (1) with the signed upper bound in (2) will cover both sparse-positive and dense-positive inputs. [Literal inventories](three-values-of-one-physical-mean-on-adjacent-sat-restrictions.md#pricing-the-actual-two-printers) · [Upper size bound and microscopic minimum](the-received-gibbs-mean-after-adversarial-microscopic-clause-edits.md#uniform-comparison-on-a-common-word)
 
 Expand \(8V=m+\sum_{S\ne\varnothing}c_S\chi_S\) in the \(\pm1\) characters of the old bits. All coefficients are integers and the surviving supports have size at most three. Write \(r\) for their binary rank. We use
-\[
+```math
               r\le3(m-8v),\qquad \#\{x:V(x)=v\}\ge 2^{n-r}
  \tag{3}
-\]
+```
 on \(n\) old bits. For the first inequality, keep \(r\) independent columns of the support matrix. Restriction to these columns is injective on the row space, so the nonzero rows remain distinct, still have weight at most three, and span the whole \(r\)-space. Fix omitted bits to zero. Express the all-ones vector as a shortest sum of surviving rows. Its \(k\ge r/3\) summands are independent and their span contains no other surviving row. Otherwise one row would replace two or more summands. Prescribe their characters to maximize the corresponding terms of \(m-8V\); conditional uniform bits cancel every other term. The maximum is at least \(k\). The case \(r=0\) is immediate. The second inequality follows by adding the common kernel to any minimizer. This is the bounded-width MaxLin excess argument specialized to ternary loss. [Crowston et al., *Simultaneously Satisfying Linear Equations Over \(\mathbb F_2\)*, version 3, May 2011](https://arxiv.org/abs/1104.1135v3)
 
 In the positive wire comparison the old entropy charge before estimating exponentially small terms is
-\[
+```math
        n-\log_2\#\{x:V(x)=v\}+v\log_2 5 .
-\]
+```
 The first term is also at most \(m-v\) by fixing one true literal of every satisfied clause of a minimizer. In particular the perfect charge is at most \(m\). On the far promise, (3) gives the charge \(h=3m-65v/3\) as an upper bound, using \(\log_2 5<7/3\). Near \(v=m/8\) the improvement matters at the original accuracy. The other terms in the positive wire comparison use pointwise gate bounds independent of the number of minimizers. [Derivation of the entropy charge](positive-wire-contraction-for-the-unpinned-robust-row-mean.md#controlling-the-derivative-without-a-phase-assumption)
 
 ## Three intervals for the received numerical value

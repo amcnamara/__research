@@ -18,10 +18,10 @@ For fixed old and proposed words $x,y$, let $I$ count clauses satisfied at $x$ a
 Use a simple connected $D$-regular graph on $n$ vertices with $3\mid n$, $D\ge32768$ fixed, and second largest adjacency eigenvalue at most $D/20$. These are checkable assumptions. An explicit infinite family takes the Lubotzky–Phillips–Sarnak graphs with $p=65537$ and increasing admissible prime $q$. Their degree is $D=p+1$, their order is $q(q^2-1)$ or half that number, and their nontrivial eigenvalues have magnitude at most $2\sqrt p$. Sufficiently large $q$ gives simple graphs. [Lubotzky, Phillips and Sarnak, *Ramanujan graphs*](https://courses.grainger.illinois.edu/cs598sgt/sp2015/LPS.pdf)
 
 On every edge $uv$ add a private dummy $z_e$ and the four clauses obtained by appending $z_e$ and $\neg z_e$ separately to each of $\neg x_u\lor x_v$ and $x_u\lor\neg x_v$. These four cost exactly $[x_u\ne x_v]$ for either dummy value. Partition the data sites into disjoint triples and put $f_0=\lfloor7D/8\rfloor$ copies of the all-positive clause on each triple. For $S=\{v:x_v=1\}$ the loss is
-$$
+```math
  E(S)=|\partial S|+f_0\,\#\{\text{triples disjoint from }S\},
  \qquad M=2Dn+f_0 n/3.
-$$
+```
 All ones satisfies the formula. All zeros loses $E_0=f_0n/3>M/8$ since $7f_0>6D$. In the signed character expansion of $8E$, the private dummies cancel and each disjoint field triple has cubic coefficient magnitude $f_0$. The total cubic coefficient mass is linear in $M$. The data occurrence bound is $4D+f_0$ and the dummies occur four times each. Complementing any chosen variables in the printed formula transports the construction bijectively. Doubling every clause preserves the loss fraction and squares the effective Gibbs bias. For the parity-update bound below one may simply ignore the second copy of each parity row.
 
 Put $\delta=1/32$. The spectral bound, applied to the centered indicator of $S$, gives $|\partial S|\ge (19D/20)|S|(1-|S|/n)$. A changed site can remove at most $f_0$ field failures. Thus for $|S|\le\delta n$,
@@ -56,9 +56,9 @@ Except with exponentially small probability there is a retained component contai
 A heat bath on the two words $x,\bar x$ chooses between their exact Gibbs weights. For $s=|S|\le\delta n$, complementing leaves the cut unchanged. Before the flip at least $n/3-s$ triples fail. After the flip at most $s/3$ fail. The energy decreases by at least $f_0(n-4s)/3$. The new energy is at most $(D+f_0/3)s<M/8$. Thus a single complementary heat bath reaches low loss with probability at least $1-a^{f_0(n-4s)/3}$ throughout the starting basin. This move is available directly from clause scores, even after variable sign changes.
 
 For full sampling, the two data sites of each equality packet can be distinguished from its private dummy by incidence degrees. The two forbidden data patterns reveal the relative sign. Propagating along a spanning tree recovers the two zero-cut orientations. The positive triples select the unique satisfying one. This also recovers a suitable reference after arbitrary site sign changes. In coordinates relative to that orientation let $B$ be the set of defective data sites. The energy is
-$$
+```math
  H(B)=|\partial B|+f_0\,\#\{\text{field triples contained in }B\}.
-$$
+```
 For $|B|\le5n/6$, the spectral bound alone gives $H(B)\ge D|B|/8$. For larger $B$, at least $|B|-2n/3\ge |B|/5$ triples are wholly defective, so the same energy bound holds. Add the three pair edges of each field triple to the host graph, of maximum degree $\Delta\le D+2$. Energy adds exactly over connected components of $B$. The Gibbs law is the gas of mutually disjoint nonadjacent connected sets $C$, with activity $w_C=a^{H(C)}\le r^{|C|}$, where one may take the rational $r=2^{-\lfloor D/8\rfloor}$. The cut in $H(C)$ always uses the original graph, including when sampling on residual hosts. Computing the weight requires only the incident edges and field triples. The bounds $\Delta^2r<1/2$ and $e^2(2\Delta+1)r<1$ hold for the stated constants. The single-chart, seed-free case of the project's large-component rejection sampler gives exact samples in expected polynomial bit time. In that construction short components use deterministic relative counts on residual hosts, and each long component gets a unique traversal code of proposal mass before normalization $r^{|C|}$. The rational target weight is evaluable even for long codes. Restore each dummy fairly and draw every ten-symbol clause conditional on the resulting word. [Exact polymer sampler](causal-polymer-rejection.md) · [Mann and Waite, Theorem 1](https://arxiv.org/html/2512.10134v1#S3)
 
 ## Coherent preparation without arbitrary defect pins

@@ -19,7 +19,7 @@ Print the signed robust matching lift at fixed hub side \(17\). Write \(O\) for 
 | Deletions needed to retain a matching | \(2f_*\) | 0 |
 | Intersecting pairs inside quartets or in the full source | \(3f_*\) | 0 |
 
-For the first bound, \(H-O=J+\#\{\text{nonempty clean quartets}\}\), and the attaining section has empty clean quartets. For the deletion objective introduce a retained-row bit bounded above by each actual error indicator and forbid intersecting retained rows. One common relaxation point attains all four values in the table, including the constraints linking retained flags to the actual literal parities. [Reduction, rounding and sharp integral bounds](exact-matching-repair-loss-on-synchronized-four-row-lifts.md)
+For the first bound, $`H-O=J+\#\{\text{nonempty clean quartets}\}`$, and the attaining section has empty clean quartets. For the deletion objective introduce a retained-row bit bounded above by each actual error indicator and forbid intersecting retained rows. One common relaxation point attains all four values in the table, including the constraints linking retained flags to the actual literal parities. [Reduction, rounding and sharp integral bounds](exact-matching-repair-loss-on-synchronized-four-row-lifts.md)
 
 ## The pointwise substitution
 

@@ -12,10 +12,10 @@ There are two useful ways to pin the array.
 Let the original bounded-occurrence formula have \(m\) nonempty clauses with \(L\) literal occurrences. Use the established deterministic literal gauge in which the all-zero word fails at least \(m/8\) clauses. The incidence copy puts one central bit at each old variable and one port at each occurrence. It tests each clause on its own ports and both implications enforcing equality between each port and its center. There are \(s=m+2L\) source clauses per copy. Use the doubled construction with its published gap \(g=\min(\gamma,1/32)/7\); every NO word in either copy fails at least \(gs\) clauses. An incidence word's loss always bounds the original loss at its central bits from above. Write \(N\) for the total number of selectors. The original bounds give \(N\le32s\), and the physical parameters obey \(\lambda^{g/16}\le1/64,\ \rho^{D_0}\le1.01,\ \zeta\le1/(100\Delta^2)\). The selector degree bound is \(\Delta=8\). [Half reduction and native loss inequality](two-conditional-updates-on-the-full-spin-reduction.md#the-two-sets-of-raw-variables) · [Compiler inequalities](interior-selector-marginal.md)
 
 Freeze only the first copy's ports to \(p\). Write \(w=|p|\). The minimum number of raw failures in that copy, over all possible center bits, is exactly the computable integer
-\[
+```math
  v(p)=\#\{\text{old tests false on }p\}
        +\sum_i\min\{\#\text{zero ports at }i,\#\text{one ports at }i\}.
-\]
+```
 The first summand is fixed and a majority choice at each center minimizes its disagreements. This formula uses Boolean port **values**, with literal signs applied only in the old tests. The homogeneous passive minimum is \(w\): set every unpinned raw bit and every gate and reward to zero. The homogeneous active minimum on YES is \(v(p)\): choose the minimizing first centers, copy an old witness in the second copy, and set each private gate correctly. Each failed raw test then costs exactly one body violation and all \(N\) rewards are free. The physical ring with its interactions between both copies is retained throughout.
 
 ## Exact likelihood comparisons

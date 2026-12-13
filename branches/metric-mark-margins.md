@@ -26,10 +26,10 @@ If the supplied scores have additive error at most $\eta$, set the two marked en
 ## Aggregate error under coherent metric splits
 
 For a finite semimetric $d$ write its canonical split decomposition as $d=d_0+\sum_C\beta_C c_C$ with semimetric remainder and positive isolation indices. Here $c_C$ is the zero-one distance of a cut. Collapse zero-distance sites for computing the decomposition and lift the resulting splits. Let $W$ be the sum of the weights of splits separating the marks, and let $E$ be the sum over the prescribed NAE triples of their ordinary triangle slacks in $d$. A cut contributes two units of slack exactly on a violated row. Nonnegativity of all remainder slacks therefore yields
-\[
+```math
         \sum_{C\text{ separating}}\beta_C\,\#\mathrm{violations}(C)
         \ \le E/2 .
-\]
+```
 If $W>E/2$, the weight of separating, fully satisfying splits is at least $W-E/2$. All positive coherent splits are computable in polynomial time from a rational distance matrix, so testing each returns a marked word in this regime. For a gap budget $B$, the corresponding condition is $BW>E/2$. [Bandelt and Dress](https://doi.org/10.1016/0001-8708%2892%2990061-O)
 
 There is also a finite-precision guarantee for recovering a *particular* good coherent split. The isolation index of a fixed cut changes by at most $2\xi$ under entrywise distance error $\xi$. This follows directly from its four-point minimum formula, since each difference of two pair sums changes by at most $4\xi$ before division by two. A table of estimated distances within $\epsilon$ in maximum norm can first be made a semimetric by minimizing that norm of the change by rational linear programming. The repaired table is within $2\epsilon$ of the original. Any good split with weight greater than $4\epsilon$ persists and can be verified from the original Boolean clauses.

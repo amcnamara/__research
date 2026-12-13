@@ -30,7 +30,7 @@ This equality holds for zero-valued factors as well, and by continuity for limit
 
 In an active triple the two directions \(b,c\) span dimension two with probability \(6/16\). Then all three coordinate columns are balanced and their negation changes the word's parity. At rank one, the nonzero direction has exactly two ones, so two columns are negated and the parity stays even. At rank zero the three columns are constant. The uniform base \(a\) makes each transformed word uniform within its resulting parity class: translating \(a\) by an even word commutes with the reflection. An active block therefore moves \(p(6/16)/4=h\) of the unconditional mass from each even atom to each odd atom. Independence across blocks gives each \(Y_j\) law \(U\).
 
-For **any** set of visible words \(B\), all four original rows hit it with probability at least \(P(B)^4\). Condition first on the activation mask and on all frozen words. The active coordinates comprise a uniform parallelogram in the product group \(G=E^{\#\rm active}\). For \(f\) the indicator of the remaining section of \(B\), its four-point expectation equals
+For **any** set of visible words \(B\), all four original rows hit it with probability at least \(P(B)^4\). Condition first on the activation mask and on all frozen words. The active coordinates comprise a uniform parallelogram in the product group $`G=E^{\#\rm active}`$. For \(f\) the indicator of the remaining section of \(B\), its four-point expectation equals
 \[
        \mathbb E_{b\in G}\big(\mathbb E_{a\in G} f(a)f(a+b)\big)^2
           \ \ge\ (\mathbb E f)^4 .

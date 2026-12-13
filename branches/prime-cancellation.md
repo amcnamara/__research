@@ -5,9 +5,9 @@
 ### The cyclic factor
 
 Take any fixed labelled ordinary graph and adjoin a set $B$ on which a cyclic group of order eight acts, with its involution acting without fixed vertices on $B$. The action fixes all other vertices, preserves adjacency and labels, and there are no pins in $B$. Let
-$$
+```math
        M(B)=\#\{S\subseteq B:A[S]\text{ is nonsingular over }\mathbb F_2\},
-$$
+```
 including the empty set. Modulo eight, the five counts on the full graph with arbitrary ordinary pins outside $B$ equal $M(B)$ times the five counts on the graph with $B$ deleted and the same outside pins.
 
 For each of the four finite quaternary matrices and the matrix at infinity, partition ordinary subsets into group orbits. The extra apex and both infinity terminals are fixed. Full orbits contribute zero modulo eight. Every smaller orbit consists of subsets stable under the involution, so its chosen part in $B$ is a union of pairs, with even cardinality. The required parity extension by the extra apex is therefore determined by the outside set alone. In the Pfaffian matching expansion on such a set, non-invariant matchings cancel in involution pairs over the field of characteristic two. In an invariant matching a fixed vertex can only be matched to another fixed vertex. Consequently the Pfaffian factors over the two parts, without any requirement that the edges between them vanish.

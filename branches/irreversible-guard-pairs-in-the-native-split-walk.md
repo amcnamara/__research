@@ -49,12 +49,12 @@ Integrate the private gate bits in the affected packets. For selector \(t\) and 
 For \(j\) distinct eligible sites all their toggled names, packets and old clauses are distinct. The same comparison gives \(\alpha^j\), including when some bridges are shared. [Literal gate table](../experiments/passive_clause_packet_controls.py) · [Private-edge and bridge ratios](interior-selector-marginal.md#is-bridge-controlled-edges-on-a-single-positive-ring)
 
 Put \(h=\alpha/16=\lambda/256\) and \(j=\lfloor hk\rfloor\). From every word with \(X\le j\) and at least \(k/2\) eligible sites, toggle any \(j\) eligible sites. At fixed toggled set this is injective on the raw and selector words after physical summation. Every toggled pair is identifiable as a mark in the image. It has at most \(2j\) marks, so it has at most \(\binom{2j}{j}\) preimages with their chosen sets. Therefore
-\[
+```math
  \Pr_P(X\le j,\ \#\text{eligible}\ge k/2)
  \le \frac{\binom{2j}{j}}{\alpha^j\binom{\lfloor k/2\rfloor}{j}}
  \le \left(\frac{2j}{\alpha(\lfloor k/2\rfloor-j+1)}\right)^j
  \le 2^{-j}
-\]
+```
 for large \(k\). This proves \(P(X>hk)\ge1-e^{-\Omega_\lambda(k)}\).
 
 ## Selecting and editing a visited word

@@ -17,9 +17,9 @@ Set \(s=\sqrt t\) and \(\lambda=2s/(1+t)\). Summing the shared bit with opposite
  K_{ij}=s(1+t)s^{i+j}\lambda^{[i=j]}.
 \]
 The three incident factors contribute \(s^{3p}\) at each vertex. The body row contributes \(t^{1-p}\), leaving the field \(s^p\) after removal of the constant \(t\). Thus the exact native mass at a specified port word is
-\[
+```math
  W(p)=C_G\,s^{\sum_v p_v}\lambda^{\#\{vw\in E(G): p_v=p_w\}}.
-\]
+```
 One can compute \(C_G=W(0)/\lambda^{|E(G)|}\) by evaluating every ordinary packet at the supplied body, summing its at most four private exteriors and multiplying the edge and body factors. This works with all ordinary exteriors free or all of them pinned. At \(t=1/64\), \(s=1/8\) and \(\lambda=16/65\) are rational with polynomial total bit length in these products. The port marginal is exactly the homogeneous antiferromagnetic Ising law on \(G\).
 
 ## Consequences for counting and verified draws

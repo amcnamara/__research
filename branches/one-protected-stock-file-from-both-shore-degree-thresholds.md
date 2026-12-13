@@ -3,11 +3,11 @@
 Let \(Z\) be the missing cross-edge graph on the two \(n\)-vertex shores of the original numbered HALF-CLIQUE host, with both shores complete and two isolates. A perfect matching in \(Z\) makes clique size \(n+1\) impossible. Denote the missing degrees by \(d_i\) on the left and \(e_j\) on the right.
 
 **Theorem.** One polynomial-size, polynomial-time constructible forward DRAT file refutes the original CNF whenever, for each \(1\le r\le n\), at least one of the following holds:
-\[
+```math
  \#\{i:d_i\ge n-r+1\}\ \ge r,
  \qquad
  \#\{j:e_j\ge r\}\ \ge n-r+1 .
-\]
+```
 The successful alternative may vary with \(r\) and with the input. The proof bytes depend only on \(n\). The file has **no deletions**. Every original body clause, switch and private pad stays, and there is no guessed row or column ordering. Fresh gate definitions use RAT. The degree tests and the concluding count contradiction have RUP justifications on the stated class.
 
 All independent row and column relabelings of the triangular pattern \(i\le j\) satisfy the criterion. These include the \(n!\) connected negative inputs requiring \(n!\) masks for the earlier pure-permutation file. Every graph with minimum missing degree at least \(\lceil n/2\rceil\) on both shores also satisfies it. For \(r\le\lceil n/2\rceil\) use the column alternative, and for larger \(r\) use the row alternative. In particular the same side-three file handles every missing six-cycle. [Exact fixed-mask cost](fixed-permission-masks-for-alternate-pivot-files-on-matching-supergraphs.md) · [Parent permutation proof and numbering](a-single-alternate-pivot-proof-for-all-minimal-missing-matchings.md)

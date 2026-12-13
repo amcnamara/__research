@@ -4,7 +4,7 @@ Can a theorem about spanning trees or graph covers detect the positive local Eul
 
 ## Symmetric tap list and the binary critical group
 
-Use the [binary cyclic compiler](cyclic-euler-norms.md) on a parsimonious width-three formula with one additional Boolean bit pinned to one. It produces an explicitly sparse binary f on odd order L, with \(f(1)=1\) and exactly \(C\#F\) roots in \(\mu_L\). The positive integer C is computed from the compiler including the guard. No primitive root is needed to write its taps. Its root set is disjoint from its image under inversion. Indeed on any root its local guard coordinate is a nontrivial root of order \(p\equiv7\pmod8\). Inverting interchanges its two quadratic residue classes, since −1 is a nonsquare. The guard bit flips, making the inverted point invalid.
+Use the [binary cyclic compiler](cyclic-euler-norms.md) on a parsimonious width-three formula with one additional Boolean bit pinned to one. It produces an explicitly sparse binary f on odd order L, with \(f(1)=1\) and exactly $`C\#F`$ roots in \(\mu_L\). The positive integer C is computed from the compiler including the guard. No primitive root is needed to write its taps. Its root set is disjoint from its image under inversion. Indeed on any root its local guard coordinate is a nontrivial root of order \(p\equiv7\pmod8\). Inverting interchanges its two quadratic residue classes, since −1 is a nonsquare. The guard bit flips, making the inverted point invalid.
 
 Take \(N=3L\) and work with exponents modulo N. Form the symmetric binary tap polynomial
 \[
@@ -13,10 +13,10 @@ Take \(N=3L\) and work with exponents modulo N. Form the symmetric binary tap po
 The coefficient of exponent zero in \(f(Z)f(Z^{-1})\) modulo \(Z^L-1\) is \(f(1)=1\). The shifts by ±1 in the two residue classes modulo three cannot cancel each other. Thus both unit steps ±1 are present. The constant tap vanishes. Join each vertex j of \(\mathbb Z/N\) to \(j+s\) for every nonzero tap s, interpreting opposite steps as the same undirected edges. This is a simple connected graph containing the specified cyclic Hamiltonian tour. Its degree is even. The binary Laplacian therefore acts by multiplication by g, with at most twice the square of the original number of taps and polynomial address lengths. First cancel repeated exponents in the binary tap polynomial, then identify the two orientations of each physical edge.
 
 Since N is odd, \(X^N-1\) is separable. Multiplication by g has nullity equal to the number of its Nth roots of zero in the algebraic closure: one at the identity, and three lifts per root of f or of its reciprocal. Cubing maps \(\mu_N\) three-to-one onto \(\mu_L\) even if three divides L. Thus
-\[
+```math
  \dim_{\mathbb F_2}\ker\Delta=1+6C\#F,\qquad
  \dim_{\mathbb F_2}(\operatorname{Jac}(G)/2\operatorname{Jac}(G))=6C\#F .
-\]
+```
 For the second equality, the integer Laplacian cokernel of a connected graph is a free copy of the integers plus its critical group. Equivalently the bicycle space, the binary intersection of its cycle and cut spaces, is obtained by mapping harmonic potentials to their edge differences, with one constant kernel. The matrix-tree theorem identifies the order of the critical group with the spanning-tree count. If that count is even precisely when the instance is positive, a deterministic parity algorithm on these succinct graphs decides SAT. The dimension multiplied by the original local factor \(2^{n+c}/(6C)\) gives the norm-four coefficient. This is an unconditional discrete transfer. The eigenspace at zero or the spanning trees may be exponentially large to materialize. [Critical group and Laplacians](https://www.sciencedirect.com/science/article/pii/S0095895608000282) · [Norm-four factor](quadratic-cyclotomic-quotient.md)
 
 ## Bounded valence and Hamiltonian covers

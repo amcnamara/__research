@@ -30,9 +30,9 @@ Choose one old shore in the reduction. Reserve three edges. On the first reserve
 For each vertex use an even chain of \(c_v=2\max(1,\lceil(d_v-2)/2\rceil)\) source edges. On a source write the triple as \((A,A,1-A)\). Its multiplicities at \(A=0,1\) are \(2,1\). Use one distinct port from each end of a chain link, with the signed equation enforcing alternate values \(A=x_v,1-x_v,x_v,\ldots\). Whatever \(x_v\), the chain then has \(2^{c_v/2}\) fillings and \(3c_v-2(c_v-1)=c_v+2\) unused ports. This covers \(d_v\), including at an isolated vertex. For each edge \(uv\) of \(G\), allocate one service edge and identify its two active leaves with \(x_u,x_v\) at unused source ports. The signed identifications take account of the root complement and the alternating orientation. Exactly one service filling accepts each allowed pair \(00,10,01\). All source, guard and service comparisons have distinct logical endpoints. A decoder can also read a used port. Reading an output imposes no further equation.
 
 Put \(c=\sum_v c_v\), \(U=M-3-c-m\ge0\). The number of logical comparisons is \(t=2+c-n+2m\). Replace **each** by thirty disjoint two-name equations between the sorted names of its two bundles. Give the first pair the target corrected by the two naming offsets, and give the remaining pairs target zero. Their XOR recovers precisely the requested spin comparison. At fixed compatible spins the thirty pairs have \(2^{29}\) assignments in place of \(2^{58}\). There are \(s=t\) saturated components and \(E=30t\). The exact conditional logical ground count and each logical ground's physical multiplicity are
-\[
+```math
 g=3^{U+3}2^{c/2}\#\mathrm{IS}(G),\qquad 2^{29(N-t)},\qquad N=h+12M.
-\]
+```
 Every independent set has identical projected weight. The empty set supplies an explicit original ground, and the unconstrained ground count is \(g_0=2\cdot3^M\). The probability of the physical evidence in the original uniform ground law is \(2^{-29t}g/g_0\).
 
 ## Positive temperature, verification and the unary boundary

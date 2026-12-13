@@ -4,7 +4,7 @@ On the packet ring built from a Boolean circuit \(C\), a constant-additive estim
 
 ## Three affine observables
 
-Put \(K=2^m\), \(h=\#C/K\), and let \(c=1,19,25\) be the number of numbered rows per source clause. On the raw ring or the chosen full print set \(a=1\) or \(2\) according to whether the common anchor is present. At \(t=2^{-256}\) the following quantities are affine in \(h\).
+Put \(K=2^m\), $`h=\#C/K`$, and let \(c=1,19,25\) be the number of numbered rows per source clause. On the raw ring or the chosen full print set \(a=1\) or \(2\) according to whether the common anchor is present. At \(t=2^{-256}\) the following quantities are affine in \(h\).
 
 | Observable | Value |
 | --- | --- |

@@ -46,11 +46,11 @@ For \(s\) cells use the overlapping triples \((x_i,z_i,z_{i+1})\), \(1\le i\le s
 Partition the cells into \(r\) contiguous chunks of sizes \(\lfloor s/r\rfloor\) and \(\lceil s/r\rceil\). For a binary chunk word \(u\), keep every \(z_i=0\) and give \(x_i\) the bit of its chunk on all its occurrence copies. In a one chunk, deactivate all eight clause guards per cell. Its picks and partial sums vanish and each implication slack equals its flipped literal truth. In a zero chunk retain the given perfect selection. The entire variable-check prefix stays active, with companion copies equal to \(1-x_i\) on the variable checks for \(x_i\). Keep all inner wire helpers zero. At every guard wire packet place its right projected bit at both local endpoints. This produces a valid packet even at a boundary, with exactly one left-port discrepancy precisely when its two master values differ. All other wires agree. Every original split bit of the resulting literal word \(w(u)\) is constant or affine in \(u\), including the local boundary ports and the arbitrarily selected private completion. All words have genuine perfect matchings in the split graph.
 
 Write \(e(u)\) for the number of cells in one chunks. The decoded original word uses precisely the flipped \(x_i\). In a one cell it falsifies both copies of the \(100\) clause and none of the other six. Its loss is exactly
-\[
+```math
                V(w(u))=2e(u),\qquad
                J(w(u))=\#\text{transitions in }(0,u_1,\ldots,u_r,0)\le r+1 .
  \tag{2}
-\]
+```
 The two occurrences of zero in the boundary string denote the active variable prefix in the chunk-flip convention. The bound holds on the whole cube simultaneously.
 
 For \(s\ge15,\ k\ge2\) take \(r=\min(k-1,\lfloor s/15\rfloor)\). Select a binary code \(C\subseteq\mathbb F_2^r\) of minimum distance \(\lceil2r/5\rceil\) by greedily deleting shorter-radius Hamming balls. Its size obeys \(|C|\ge2^{(1-H_2(2/5))r}\), where \(H_2\) is binary entropy. This follows by bounding the ball volume by \(2^{rH_2(2/5)}\) in the binomial expansion with success probability \(2/5\). The code indexes the proof matrix on this deterministically printed formula. If \(q=\lfloor s/r\rfloor\ge15\), two distinct codewords differ on chunks covering at least \(2qr/5\ge3s/8\) cells. Consequently each off-diagonal \(w(a\oplus b)\), \(a,b\in C\), is within budget and its actual original loss is at least \(3m/32\). The diagonal is the very lift selected by the filter.

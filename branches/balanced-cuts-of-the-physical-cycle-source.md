@@ -5,7 +5,7 @@ Fix a balance fraction \(0<\delta<1/2\). Use the zero-sign equality cycle on \(n
  H(\pi_X,Q)=\sum_x\sqrt{\pi_X(x)Q(x)}\le e^{-c n},
  \qquad I_{\pi_X}(X_L:X_R\mid X_S)\ge 2c n
 \]
-for a constant \(c>0\) and sufficiently large \(n\). The same assertions hold for the isolated Boolean model with all selector configurations included. In particular, a source proposal proportional to \(t^{\#\mathrm{walls}}v^{\#\mathrm{ones}}\) has exponential full second moment for every field \(v>0\), even with an exact physical conditional for the other variables. This settles the proposed field test at sufficiently long fixed spacers. The proof does not give this field obstruction at every shorter compiler-permitted spacer. [Candidate field and original wall-location test](wall-locations-in-the-fixed-physical-cycle.md)
+for a constant \(c>0\) and sufficiently large \(n\). The same assertions hold for the isolated Boolean model with all selector configurations included. In particular, a source proposal proportional to $`t^{\#\mathrm{walls}}v^{\#\mathrm{ones}}`$ has exponential full second moment for every field \(v>0\), even with an exact physical conditional for the other variables. This settles the proposed field test at sufficiently long fixed spacers. The proof does not give this field obstruction at every shorter compiler-permitted spacer. [Candidate field and original wall-location test](wall-locations-in-the-fixed-physical-cycle.md)
 
 ## Source bits which interact attractively with the selectors
 

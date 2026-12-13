@@ -13,9 +13,9 @@ Use logical bits $s$ for the readout and $a$ for the active computation, with $a
 In each slot a ternary OR gate sets $U=L_1\lor L_2$. An enabled slot then requires $U\lor L_3=a$. For a disabled slot the final table permits $000$ and all rows with $a=1$. The auxiliary $U$ is determined even in a disabled slot. The enabled slots specify the input formula $F$; $n$ counts variables in all slots. Thus the active sector has one choice of old and gate bits per satisfying assignment on these $n$ variables. In either inactive sector every old bit and literal output is zero. These constraints all accept logical zero.
 
 Add $p$ baseline bits, each permitted to be one only when $s=0$. Add $2p$ further bits, each permitted to be one only when $a=1$. Each constraint is a binary table. The counts of complete logical assignments in the two sectors are exactly
-\[
+```math
                    C_0=2^p,\qquad C_1=1+2^{2p}\#\mathrm{SAT}(F).
-\]
+```
 At $s=1,a=0$ there is a unique dummy word. At $s=0,a=0$ the baseline bits are free. Setting all bonus bits to zero gives explicit witnesses for both values of $s$. At $s=a=1$ the old assignment must satisfy $F$ and the further $2p$ bits are free. Every accepted filling has been counted once.
 
 ## A fixed opposed matching and a disjoint gate round
@@ -34,7 +34,7 @@ The two complete rounds can be printed from the original parent names in polynom
 
 For any syndrome of weight $W$, let $g$ be its closed homogeneous mass in common physical units, summed over the two phases. The all-order physical comparison gives an unnormalized mass in $[g,B_Kg]$ for that syndrome, with $B_K<2^{K/200}$. This bound holds after summing all the original microscopic variables. On a set of $C$ compatible words the same endpoints scale by $C$. [Uniform physical comparison for arbitrary sets of syndromes](sat-from-affine-observations-on-the-physical-xor-path.md#physical-weights-of-complete-syndromes)
 
-On NO the odds of the wrong sector are at most $B_K/2^p$. On YES they are at most $B_K2^p/(1+2^{2p}\#\mathrm{SAT}(F))<B_K/2^p$. Therefore
+On NO the odds of the wrong sector are at most $B_K/2^p$. On YES they are at most $`B_K2^p/(1+2^{2p}\#\mathrm{SAT}(F))<B_K/2^p`$. Therefore
 \[
            \Pr_{\rm physical}(\text{wrong first parity}\mid M\cap G)
                     <2^{K/200-p}<2^{-4p/5}.

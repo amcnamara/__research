@@ -24,7 +24,7 @@ For \(T_{jj}=(-1)^j\) in one-based display order, compute
  \operatorname{Pf}(C-TBT)
  =\sum_{|E|\ {\rm even}}\operatorname{Pf}(B_E)\operatorname{Pf}(C_{E^c}).
 \]
-The sign for moving \(E\) to the front is \((-1)^{\sum_{j\in E} j-|E|(|E|+1)/2}\); the sign of the twist on \(B_E\) cancels it. The preceding construction shows that summing these Pfaffians over the extra-pin memberships gives exactly the sum of the surviving Walsh terms. Multiply by \(2^{-\#\mathrm{pins}}/\det(I+K)\) for the required probability. The Pfaffians, determinant, and sums have polynomial bit complexity when \(l=O(\log n)\), including if many terms cancel. This derivation also handles odd \(n\), since the doubled list is always even.
+The sign for moving \(E\) to the front is \((-1)^{\sum_{j\in E} j-|E|(|E|+1)/2}\); the sign of the twist on \(B_E\) cancels it. The preceding construction shows that summing these Pfaffians over the extra-pin memberships gives exactly the sum of the surviving Walsh terms. Multiply by $`2^{-\#\mathrm{pins}}/\det(I+K)`$ for the required probability. The Pfaffians, determinant, and sums have polynomial bit complexity when \(l=O(\log n)\), including if many terms cancel. This derivation also handles odd \(n\), since the doubled list is always even.
 
 Sequential prefix probabilities already give an exact expected-polynomial classical sampler with rational coins. More strongly, if \(Q_K\) gives inverse-polynomial probability of beating the original threshold by constant slack, the verifier walk and these prefix plus test marginals produce a deterministic word on this instance that beats the strict threshold. Inverse-polynomial mean slack only needs the original constant-arity tests. Thus a uniform deterministic construction on every YES of a complete reduction under the robust-tail guarantee would give **P = NP**. A good old word on the cyclic guarded image extends to a full native word at its certified minimum cost. [Native word extraction](verifier-walk-marginals.md#recovering-a-word-on-the-same-native-instance)
 
@@ -36,7 +36,7 @@ There is a deterministic way to use an arbitrary signed \(P_K\) as a diagnostic.
 
 ## A sharp test for crossing independent edges
 
-Let \(K\) have nonzero upper entries \(k_e\) only on a matching. Each term in \(D_K\) chooses a set of whole matched pairs \(S\) and has sign \((-1)^{\#\mathrm{cross}(S)}\) from their chord crossings. In \(Q_K\) the correlation on a matching edge \(e=ij\) is
+Let \(K\) have nonzero upper entries \(k_e\) only on a matching. Each term in \(D_K\) chooses a set of whole matched pairs \(S\) and has sign $`(-1)^{\#\mathrm{cross}(S)}`$ from their chord crossings. In \(Q_K\) the correlation on a matching edge \(e=ij\) is
 \[
  \mathbb E[s_i s_j]
  =\frac{2k_e}{1+k_e^2}

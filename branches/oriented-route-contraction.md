@@ -13,10 +13,10 @@ This orientation method appears in work on fully packed planar loops. The follow
 At \(t=e^{i\theta}\), the derivative of \(L\) at \(\theta=\pi/2\) is minus twice the number of Hamiltonian cycles. For a marked edge one can also do this in a single evaluation. Make one incident face the outer face, force that edge with a fixed orientation, and set \(t=i\). Any other loop contributes \(i+i^{-1}=0\); each Hamiltonian cycle using the mark contributes the same known \(i\) or \(-i\). Indeed the outer face lies on the same side of the directed mark in every such cycle, hence fixes its winding. Dividing by this phase gives the marked count. A fixed internal-oriented edge in an unchanged embedding can instead have both signs among the marked Hamiltonian cycles.
 
 For direct sampling of **individual oriented summands** of the derivative, write \(W\) for the sum of the signed windings. Its contribution has magnitude \(|W|\). Summing over the orientations of any fixed cover of \(c\ge 1\) circuits gives at least \(2^c\) in absolute contributions, since the average of \(|x+1|,|x-1|\) is at least one for every real \(x\). Among all positive importance proposals on individual summands, Cauchy–Schwarz therefore lower bounds the second moment divided by squared absolute mean by
-\[
+```math
 \left(\frac{\sum_F 2^{c(F)}}{2\,\#\mathrm{Ham}}\right)^2
 \ \ge\ \left(\frac{\#\{F\}}{\#\mathrm{Ham}}\right)^2.
-\]
+```
 This is exponential on the twice-expanded cubic family and even with just the displayed two-cycle competitors of the rail construction. For a known cover with two or more circuits, one can explicitly group the four terms obtained by reversing two selected circuits. The resulting derivative vanishes at \(\pi/2\) by the double zero of \((2\cos\theta)^2\). Computing that local grouping for a sampled cover leaves the probability of actually sampling a Hamiltonian cover to be addressed. [Uniform and pinned Fisher sectors](alternating-planar-routes.md) · [Two-circuit competitors](rare-single-loop-weights.md)
 
 ## An obstruction at one physical port

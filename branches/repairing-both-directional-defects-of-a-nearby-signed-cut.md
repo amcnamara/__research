@@ -4,7 +4,7 @@
 
 ## Selecting an actual true-code coset
 
-For a signed row \(e\) let \(h_e=1+\#\{\text{negative literals in }e\}\pmod2\), so \((Mx)_e=h_e\) means odd truth count. For a graph vertex \(v\), let \(g_v\) be its star vector, ignoring loops. A potential \(z\) evaluates to \(Gz=\sum_v z_vg_v\). Extend a basis of \(B\) by actual site evaluation vectors from \(C\). The \(a\) independent additions span a transversal for \(C/D\). Enumerate all representatives \(r\). A word in the chosen true coset has the form \(r+Gz\) with \(Gz\in D\).
+For a signed row \(e\) let $`h_e=1+\#\{\text{negative literals in }e\}\pmod2`$, so \((Mx)_e=h_e\) means odd truth count. For a graph vertex \(v\), let \(g_v\) be its star vector, ignoring loops. A potential \(z\) evaluates to \(Gz=\sum_v z_vg_v\). Extend a basis of \(B\) by actual site evaluation vectors from \(C\). The \(a\) independent additions span a transversal for \(C/D\). Enumerate all representatives \(r\). A word in the chosen true coset has the form \(r+Gz\) with \(Gz\in D\).
 
 Take the normal form \(p_v\) of \(g_v\) modulo an echelon basis of \(C\). This quotient map is linear. The constraint is precisely \(\sum_v z_v p_v=0\), and the rank of the \(p_v\) is \(b\). A graph word minimizing its distance to \(h+r\) can violate this constraint even when \(a=b=1\). The following argument charges the correction on the original, unweighted clause labels.
 

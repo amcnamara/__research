@@ -8,7 +8,7 @@ An independent argument using copy permutations in the exact matching verifies t
 
 ## From a marked profile to a named word
 
-For a signed row $e=(p,a,b)$ write $d_e(x)=1+\#\text{negations of }e+x_{|a|}+x_{|b|}$ over the binary field. This is the raw pivot value required for odd parity. Comparing two such values in one star cancels the pivot. The four exterior names are distinct. Denote by $\rho(x)$ the fraction of mismatches over all $225P$ possible opposite-bank pairs in the $P$ stars and by $\hat\rho(x)$ the fraction among the $P$ marks.
+For a signed row $e=(p,a,b)$ write $`d_e(x)=1+\#\text{negations of }e+x_{|a|}+x_{|b|}`$ over the binary field. This is the raw pivot value required for odd parity. Comparing two such values in one star cancels the pivot. The four exterior names are distinct. Denote by $\rho(x)$ the fraction of mismatches over all $225P$ possible opposite-bank pairs in the $P$ stars and by $\hat\rho(x)$ the fraction among the $P$ marks.
 
 The earlier sharp population bound states that optimizing the pivots, both at the supplied exterior $x$ and at its full complement, gives a word of loss at most $(165/548)s\rho(x)$, where $s=30P$. In particular $\rho(x)<137/440$ gives strict passage. That paper already provides an exact interpolation algorithm when the honest error density times the full comparison rank is logarithmic, and a matching inconsistency example for its specified sampling scheme. We reuse its population theorem and its named score. [Population bound, equality example and all-pairs interpolator](almost-odd-honest-words-and-interpolation-on-the-balanced-shore.md)
 

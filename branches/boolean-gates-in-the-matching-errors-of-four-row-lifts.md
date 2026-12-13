@@ -1,12 +1,12 @@
 # Boolean gates in the matching errors of four-row lifts
 
-Given connected proper signed ternary OR clauses, deciding whether some raw word has site-disjoint *even-literal-parity* rows is NP-complete. This holds on linear tripartite four-row lifts of maximum raw-site degree sixteen even when a perfect ordinary OR assignment and the intended fiber pairs are supplied. Counting the distinct realizable error lists is \(\#\mathrm P\)-complete under parsimonious reductions. Every wire valuation supplies a locally matched error list. Exactly the satisfying valuations extend to the original raw parity equations.
+Given connected proper signed ternary OR clauses, deciding whether some raw word has site-disjoint *even-literal-parity* rows is NP-complete. This holds on linear tripartite four-row lifts of maximum raw-site degree sixteen even when a perfect ordinary OR assignment and the intended fiber pairs are supplied. Counting the distinct realizable error lists is $`\#\mathrm P`$-complete under parsimonious reductions. Every wire valuation supplies a locally matched error list. Exactly the satisfying valuations extend to the original raw parity equations.
 
 There is also a hard inference problem on **always feasible** inputs. Supply a perfect ordinary word that already realizes a known matching. Under the uniform distribution on realizable matchings, the probability that a specified signed row is selected is zero on NO and at least \(2/3\) on YES. The same marginal holds under the uniform distribution on raw words whose discrepancies form a matching. Computing the ordinary loss at the supplied word is immediate on both promises.
 
 ## One gate
 
-Write all parity equations over \(\mathbb F_2\). A fiber has sites with bits \(a_i\) and \(a_i+d_i\). Each base triple uses the physical rows \(t\in\{000,011,101,110\}\). Its observed parity right-hand side is \(b_t=1+\#\{\text{negative literals}\}\). A row is an error exactly when the XOR of its raw bits differs from \(b_t\).
+Write all parity equations over \(\mathbb F_2\). A fiber has sites with bits \(a_i\) and \(a_i+d_i\). Each base triple uses the physical rows \(t\in\{000,011,101,110\}\). Its observed parity right-hand side is $`b_t=1+\#\{\text{negative literals}\}`$. A row is an error exactly when the XOR of its raw bits differs from \(b_t\).
 
 Use six disjoint clean modules \(M_0,\dots,M_5\). In each module print the twenty triples \((a,b,2b-a)\), \(a\ne b\) in \(\mathbb Z/5\), with the four even lifts and all \(b_t=0\). In a matching explanation, all four rows in each clean group are correct. The clean module forces a common twin difference \(u_i\) and three constant first-site values, one per shore, of even parity. Conversely every such choice satisfies its clean groups. [Clean-module proof](matching-and-global-lift-constraints-for-four-row-fibers.md)
 
@@ -51,7 +51,7 @@ The base is tripartite and linear. A seam joins only one fiber between its incid
 
 ## Exact complexity and ordinary signs
 
-Compile a Boolean verifier circuit to NAND gates and impose output \(o=1\) by the extra constraint \(R=1+o^2\). Unused declared input bits can be included by tautologies \(x=x^2\). Each input assignment fixes every intermediate value uniquely. Thus the number of realizable lists equals the number of accepting inputs exactly. For decision, a raw word certifies the property by evaluating the signed rows and checking disjointness. For counting, guess its *error list* as one indicator per row, check disjointness and solve the corrected raw linear system in deterministic polynomial time. This gives one accepting witness per list. Applying the circuit construction to the deterministic predicate of any fixed-length polynomial-time witness relation gives the parsimonious \(\#\mathrm P\) hardness statement. [Standard SAT decision theorem](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
+Compile a Boolean verifier circuit to NAND gates and impose output \(o=1\) by the extra constraint \(R=1+o^2\). Unused declared input bits can be included by tautologies \(x=x^2\). Each input assignment fixes every intermediate value uniquely. Thus the number of realizable lists equals the number of accepting inputs exactly. For decision, a raw word certifies the property by evaluating the signed rows and checking disjointness. For counting, guess its *error list* as one indicator per row, check disjointness and solve the corrected raw linear system in deterministic polynomial time. This gives one accepting witness per list. Applying the circuit construction to the deterministic predicate of any fixed-length polynomial-time witness relation gives the parsimonious $`\#\mathrm P`$ hardness statement. [Standard SAT decision theorem](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
 
 The RHS controls only the parity of the three literal signs. Choose any nonzero sign vector of the required parity on every row. Then raw zero satisfies all the ordinary OR clauses. To make a second prescribed raw word perfect, also exclude its three row bits as the sign vector. At least two of the four sign vectors of the required parity survive these exclusions. The construction preserves the exact parity tables throughout. Therefore a perfect ordinary word is available even on parity-matching NO instances. Both native witness printers have zero-loss extensions of that ordinary word. [Native extension](recovering-a-hidden-matching-from-four-row-fibers.md)
 
@@ -61,10 +61,10 @@ Given a formula \(\phi(x)\), add a selector \(y\) and \(h\) padding bits. When \
 
 Set \(y,x\) and the padding to zero, evaluate the circuit, and use the high-bit construction to obtain a known raw word and matching. The literal choice above makes both this word and the all-zero word perfect. The number of realizable matchings and the designated-row probability under their uniform law are exactly
 
-\[
+```math
  1+2^h\#\mathrm{SAT}(\phi),\qquad
  \frac{2^h\#\mathrm{SAT}(\phi)}{1+2^h\#\mathrm{SAT}(\phi)} .
-\]
+```
 
 The raw-word multiplicity is independent of the list, so sampling uniformly among all raw matching explanations gives the same marginal. Take \(h=1\). Let \(A\) be the event that a reported list is globally realizable and contains the designated row. Its validity, including the global check, is decidable in polynomial time. For a raw report, test disjointness of its actual discrepancies and the named row directly. On NO the event is empty, even for a proposal that reports invalid outputs. On YES the target gives \(A\) mass at least \(2/3\). A proposal of reverse second moment \(C\) has \(Q(A)\ge4/(9C)\) by Cauchy–Schwarz. The bound also applies to any target completion that preserves the named raw word or the reported list, by projection. A uniform classical polynomial-time proposal with polynomial \(C\) on this always-feasible family would put SAT in RP. A uniform quantum polynomial-time proposal with the same guarantee would put SAT in BQP. These statements price sampling the matching-conditioned law. The unconditioned native sampler and the project's implication from \(P=\mathrm{BQP}\) remain open.
 

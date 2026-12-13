@@ -47,7 +47,7 @@ The resulting increasing sequence of satisfiable arrays forces \(n-|x|\) one-bit
 
 ## All fourteen unique punctures at seven variables
 
-At \(n=7\), the only sites with \(D_i<B=15\) are 3, 5 and 6, each with \(D_i=11\) and sole strict upper address 7. The four remaining bits retain their positive readouts throughout the unique range. Define \(e=7B-\#\{\text{received clauses containing 7}\}\). It counts omitted clauses containing 7. Its test \(e<5\) is positive since address 7 is maximal. A single NOT gives the other phase.
+At \(n=7\), the only sites with \(D_i<B=15\) are 3, 5 and 6, each with \(D_i=11\) and sole strict upper address 7. The four remaining bits retain their positive readouts throughout the unique range. Define $`e=7B-\#\{\text{received clauses containing 7}\}`$. It counts omitted clauses containing 7. Its test \(e<5\) is positive since address 7 is maximal. A single NOT gives the other phase.
 
 For each vulnerable \(i\) there are five scopes containing \(i\) and 7 and ten containing \(i\) without 7.
 

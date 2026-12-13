@@ -6,7 +6,7 @@ A connected family on both original printers has two such pieces and four change
 
 ## Named measure and absolute pin calculation
 
-Write \(w=a/d\) in lowest terms. A group \(B_v\) carries the XOR \(\sigma_v\) of its displayed bits. Every member appears in every row that meets the group. A singleton-scope row is an edge to a reference spin clamped to zero. At each signed pair row of target \(h\) multiply the edge factor at parity \(h\) by \(d\) and at \(1-h\) by \(a\). This retains all signed multiplicities. An entirely pinned group has specified XOR, and a partly pinned group keeps one free parity. If \(f\) named bits and \(k\) group parities are free, every compatible spin configuration has exactly \(2^{f-k}\) named preimages. This counts unused free names as well. For \(m\) retained rows the partition of named words weighted by \(w^{\#\mathrm{misses}}\) is
+Write \(w=a/d\) in lowest terms. A group \(B_v\) carries the XOR \(\sigma_v\) of its displayed bits. Every member appears in every row that meets the group. A singleton-scope row is an edge to a reference spin clamped to zero. At each signed pair row of target \(h\) multiply the edge factor at parity \(h\) by \(d\) and at \(1-h\) by \(a\). This retains all signed multiplicities. An entirely pinned group has specified XOR, and a partly pinned group keeps one free parity. If \(f\) named bits and \(k\) group parities are free, every compatible spin configuration has exactly \(2^{f-k}\) named preimages. This counts unused free names as well. For \(m\) retained rows the partition of named words weighted by $`w^{\#\mathrm{misses}}`$ is
 \[
                2^{f-k}d^{-m} Z_{\rm abs},
 \]

@@ -9,9 +9,9 @@ We use the registered cubic cell construction with \(k\) cells, \(n=81k\) five-o
 Take a maximum matching \(M_0\). Its exposed set \(A\) is independent. For each \(S\subseteq A\), double counting incident edges in the regular graph gives \(|N(S)|\ge |S|\). Hall's theorem supplies a matching covering \(A\), and augmenting it to maximum size preserves every covered vertex. Hence a maximum-cardinality matching \(M_1\) maximizing the number of covered vertices of \(A\) covers them all. This takes one additional weighted matching. Backtrace the two matchings to words \(x_i\) and tables \(T_i\). Their failed-scope sets \(B_i\) each have \(d=k-2\nu(H)\) members, with all \(2d\) scopes on disjoint sets of sites. Both old words on the numbered 42-cell instance lose two on each layout, of 107,730 bare or 141,750 decorated rows.
 
 For a right tuple \(R=(r_1,\ldots,r_u)\) of unsigned scopes, count
-\[
+```math
  D(R)=\#\{j:r_j\in B_0\}-\#\{j:r_j\in B_1\}.
-\]
+```
 Choose \(I(R)=0\) when \(D(R)\le0\) and 1 otherwise. Evaluate each inherited canonical mask at the single point \((T_{I(R)}(r_j))_{j=1}^u\). Every conjunction with the same scope accepts that point, so a reused right name receives a single bit. The choice uses the tuple before the left question, mask and noise are drawn. For the named return we use the registered compiler addresses and sign changes, set the fresh exterior bits, choose the cheaper bank at each actual pivot and extend every private path. Recovery and evaluation are polynomial in the old input and emitted size at fixed compiler parameters. Anonymous inversion of an unavailable outer address dictionary is a separate premise. [Native loss and completion](projected-clause-labels-at-the-compact-sat-verifier.md)
 
 ## Charging the collision on the complete pair of banks

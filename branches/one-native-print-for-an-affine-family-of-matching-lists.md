@@ -4,7 +4,7 @@ On the sign-balanced Boolean compiler with \(G\) gates, suppose an injective bin
 
 ## Input and cancellation of the original source weights
 
-There are \(s=1792G\) proper signed source rows on \(n\) named raw bits. Row \(i\) has incidence vector \(A_i\) and received parity \(b_i=1+\#\{\text{negative literals}\}\pmod 2\). The error list is the vector \(e(x)=Ax+b\), of rank \(\rho=\operatorname{rank}A\) in its linear part. The public input consists of an origin \(e_0\) and the columns of an injective map \(C\), describing
+There are \(s=1792G\) proper signed source rows on \(n\) named raw bits. Row \(i\) has incidence vector \(A_i\) and received parity $`b_i=1+\#\{\text{negative literals}\}\pmod 2`$. The error list is the vector \(e(x)=Ax+b\), of rank \(\rho=\operatorname{rank}A\) in its linear part. The public input consists of an origin \(e_0\) and the columns of an injective map \(C\), describing
 \[
                  \mathcal L=e_0+C\mathbb F_2^d .
 \]

@@ -6,7 +6,7 @@ Let \(K\) be any knot in \(S^3\), with meridian \(\mu\) and preferred longitude 
                            H_1+H_2=2+C(K).
 \]
 
-Every coloring on the right belongs to exactly one of the two unmarked manifolds on the left. On the published SAT compiler's knots this gives \(H_1+H_2=17+120\,\#\mathrm{SAT}\). A single connected closed manifold \(M=M_1\#M_2\) has an \(A_5\) quotient exactly on yes inputs. It has first integral homology \(C_2\) in both cases. This uses the actual coloring set of the given diagram. Kuperberg and Samperton had previously established independent hardness results directly for homology 3-spheres. [Marked compiler and promises](marked-knot-certificates.md) · [Knot theorem](https://arxiv.org/abs/1907.05981) · [Earlier closed-manifold reduction](https://arxiv.org/abs/1707.03811)
+Every coloring on the right belongs to exactly one of the two unmarked manifolds on the left. On the published SAT compiler's knots this gives $`H_1+H_2=17+120\,\#\mathrm{SAT}`$. A single connected closed manifold $`M=M_1\#M_2`$ has an \(A_5\) quotient exactly on yes inputs. It has first integral homology \(C_2\) in both cases. This uses the actual coloring set of the given diagram. Kuperberg and Samperton had previously established independent hardness results directly for homology 3-spheres. [Marked compiler and promises](marked-knot-certificates.md) · [Knot theorem](https://arxiv.org/abs/1907.05981) · [Earlier closed-manifold reduction](https://arxiv.org/abs/1707.03811)
 
 ## The two slopes
 
@@ -22,7 +22,7 @@ The output is two copies of the knot diagram with fixed surgery labels, or their
 
 Let \(J=T(3,5)\). For each fixed involution \(m\), its meridional colorings have the following preferred longitudes: one constant map has \(l=1\) and eight surjections have \(l=m\). Here is a reproducible finite proof of the local numbers. In \(\mathrm{PSL}_2(5)\) run over all \(60^2\) ordered pairs \(a,b\), retaining \(a^3=b^5\). The torus-knot meridian can be taken as \(m=a^{-1}b^2\) since \(5(-1)+3(2)=1\), and the longitude is \(a^3m^{-15}\). Selecting involutive \(m\) gives fifteen pairs with trivial longitude and 120 with longitude \(m\). In the second group the generated subgroup is all of \(A_5\); this can be verified from the multiplication table. Conjugacy makes the counts uniform over the fifteen meridians. The 120 surjections form one automorphism orbit. [Finite group computation](../experiments/unmarked_icosahedral_fillings.py)
 
-Form the single surgery \(X_a=M_{a/15}(K\#J)\), with \(a=1\) or \(2\). The connected-sum knot group amalgamates the two meridians and multiplies the preferred longitudes. Write \(A,B\) for the full original coloring counts with \(l=1,m\), respectively. Ordinary unmarked representation counts are
+Form the single surgery $`X_a=M_{a/15}(K\#J)`$, with \(a=1\) or \(2\). The connected-sum knot group amalgamates the two meridians and multiplies the preferred longitudes. Write \(A,B\) for the full original coloring counts with \(l=1,m\), respectively. Ordinary unmarked representation counts are
 
 \[
           |\operatorname{Hom}(\pi_1X_1,A_5)|=1+8A+B,\qquad
@@ -31,7 +31,7 @@ Form the single surgery \(X_a=M_{a/15}(K\#J)\), with \(a=1\) or \(2\). The conne
 
 For either formula, a representation with involutive meridian is a pair of knot representations with the same \(m\), and the cap table counts exactly the options fitting the prescribed product of longitudes. Every nontrivial representation of either filled knot group has involutive meridian by the cyclic-centralizer argument. Both manifolds are irreducible: the slopes have denominator fifteen and the connected sum with \(J\) is a nontrivial knot. [Gordon and Luecke, only integral Dehn surgeries can yield reducible manifolds](https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/only-integral-dehn-surgeries-can-yield-reducible-manifolds/6453897351AFACFE2991721E7F89AB13)
 
-On the compiler, \(A=15+120a_0\) and \(B=120b_0\), with \(a_0+b_0=\#\mathrm{SAT}\). The single irreducible \(X_2\) has first homology \(C_2\) and admits an \(A_5\) quotient if and only if the formula is satisfiable. The single irreducible \(X_1\) is an integral homology sphere and has exactly \(1+8a_0+b_0\) distinct \(A_5\) kernels. The first is explicitly available: use a constant color on \(K\), equal to the meridian of a fixed cap surjection. This works regardless of the formula. All nontrivial homomorphisms here must be onto because the group is perfect and all proper subgroups of \(A_5\) are solvable.
+On the compiler, \(A=15+120a_0\) and \(B=120b_0\), with $`a_0+b_0=\#\mathrm{SAT}`$. The single irreducible \(X_2\) has first homology \(C_2\) and admits an \(A_5\) quotient if and only if the formula is satisfiable. The single irreducible \(X_1\) is an integral homology sphere and has exactly \(1+8a_0+b_0\) distinct \(A_5\) kernels. The first is explicitly available: use a constant color on \(K\), equal to the meridian of a fixed cap surjection. This works regardless of the formula. All nontrivial homomorphisms here must be onto because the group is perfect and all proper subgroups of \(A_5\) are solvable.
 
 Consequently it is NP-hard to decide whether this integral homology sphere has **a second connected five-sheeted cover up to isomorphism over its base**, even with a first cover supplied. Every transitive image in \(S_5\) of a perfect group is \(A_5\): the sign vanishes, and proper subgroups of \(A_5\) are solvable. All index-five subgroups of \(A_5\) are conjugate point stabilizers (equivalently, every transitive faithful action of \(A_5\) on five points gives its standard embedding up to an automorphism). The normalizer \(S_5\) induces all 120 automorphisms; thus each \(A_5\) kernel gives one unbased connected cover. A second transitive action is an NP witness, and inequivalence of two five-point actions is checked by trying the 120 sheet relabelings. Every finite-solvable representation on this integral-homology-sphere family is trivial. The decision asks for nonuniqueness of an ordinary cover, with no condition involving a meridian or deck eigenspace.
 
@@ -41,7 +41,7 @@ One integral-homology-sphere count also recovers the **exact** marked count. Att
           H-1=v_r A+u_r B,\qquad 2(H-1)\equiv9^r C(K)\pmod{7^r}.
 \]
 
-Choose \(r\) linear in the number of diagram generators so \(7^r>15^{\#\text{generators}}\ge C(K)\). Inverting \(9^r\bmod7^r\) and taking the least residue recovers \(C(K)\). The fixed prime and the constant-size cap keep this a single polynomial-size query on an irreducible integral homology sphere.
+Choose \(r\) linear in the number of diagram generators so $`7^r>15^{\#\text{generators}}\ge C(K)`$. Inverting \(9^r\bmod7^r\) and taking the least residue recovers \(C(K)\). The fixed prime and the constant-size cap keep this a single polynomial-size query on an irreducible integral homology sphere.
 
 ## Why small solvable targets cannot read the distinction
 

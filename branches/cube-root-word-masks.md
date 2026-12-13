@@ -1,9 +1,9 @@
 # A quadratic character governs the cube-root value of the actual CE remainder
 
 For the first CE primes \(p_i=7\bmod8\), any admissible tag \(r\ne3\), and \(L=r\prod_i p_i\), let \(R_F\) be the ordinary canonical remainder of the original CE numerator modulo \(1+X^L\). For either primitive cube root \(\omega\in\mathbb F_4\), there is a bit \(c(r)\) depending on the conductor alone such that
-\[
+```math
  R_F(\omega)=(1+\omega^L)c(r)(\#F\bmod2).
-\]
+```
 The bit is an odd quadratic Dirichlet character in additive notation, with conductor dividing \(3\prod_i p_i\). All singleton words give the same scalar and every even satisfying set gives zero. At order nine a polynomially generated choice of genuine quadratic-mask primes instead gives an invertible convolution on the word cube. [Original CE compiler](cyclic-euler-norms.md) · [Actual remainder coefficients](cyclic-coefficient-probes.md) · [Other disjoint two-tap products](disjoint-crt-carries.md)
 
 ## WM-THREE. Word differences remove a quadratic coordinate
@@ -54,7 +54,7 @@ Associate to \(t\) its binary profile \((\epsilon(t),\ell_1(t),\ldots,\ell_n(t))
 
 For each nonprincipal such \(\chi\) modulo \(D=3\prod_i p_i\), the uniform GRH prime-sum estimate with logarithmic weights is \(O(\sqrt{x}\log^2(Dx))\), after removal of the proper prime powers at cost \(O(\sqrt x\log^2 x)\). Thus primes with negative character have logarithmic mass \(x/2+o(x)\), uniformly for \(x=C(m_0+\log(2D)+2)^8\) and sufficiently large absolute \(C\). Discard the coordinate primes, 2, 3, and the primes with order of two below \(m_0\), costing \(O(\log D+m_0^2+1)\). Sieve and solve for the target by binary linear algebra. A doubling search until full rank avoids needing the effective constant in advance. [Uniform GRH estimates, Montgomery–Vaughan](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf) · [Project’s provisional AZ-DIR dependency](cyclotomic-sign-density.md)
 
-Summing the normalized evaluations over the resulting list gives \(\#F\bmod2\), since the multipliers sum to \(c_I(-1)=1\). This conditional reduction uses the original first-prime word masks, polynomially many admissible recompilations, and no slope computation. A single preselected tag can have multiplier zero. Even the full family of cube-root queries depends only on parity.
+Summing the normalized evaluations over the resulting list gives $`\#F\bmod2`$, since the multipliers sum to \(c_I(-1)=1\). This conditional reduction uses the original first-prime word masks, polynomially many admissible recompilations, and no slope computation. A single preselected tag can have multiplier zero. Even the full family of cube-root queries depends only on parity.
 
 ## WM-ORDER. Scalar order bounds the Boolean degree of the true word mask
 

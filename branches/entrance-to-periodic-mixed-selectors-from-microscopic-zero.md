@@ -11,11 +11,11 @@ Use \(12\mid L\), \(N=L^2\), \(n=N/2\) and benchmark \(\gamma=1/3500\). The firs
 ## A mismatch bound for a supplied selector word
 
 Choose \(3\mid q\), \(2q\mid L\) and \(q\le N^{1/8}\). Partition the torus into aligned \(q\)-by-\(q\) squares. Inside each square, group addresses by both coordinates modulo three. For any prescribed binary selector word \(h\), define
-\[
+```math
  \Delta_q(h)=\frac1N\sum_{\text{square }C,\ u\in(\mathbb Z/3)^2}
  \min\bigl(\#\{v\in C:v\equiv u,\ h(v)=0\},
            \#\{v\in C:v\equiv u,\ h(v)=1\}\bigr).
-\]
+```
 Write \(\tau_t\) for the selectors of the original chain. Fix \(\epsilon>0\). Supply a list \(\mathcal H\) of at most \(\exp(N^{0.99})\) pairs \((q,h)\), determined independently of the scan. With the confidence stated above, simultaneously at **every** \(t\le T_N=(\log N)/32768\) and every pair on the list,
 \[
                          d_H(\tau_t,h)/N\ \ge\ \Delta_q(h)-\epsilon.       \tag{1}

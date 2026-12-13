@@ -4,7 +4,7 @@ There is a complete guarded SAT image on which tempering in both the physical no
 
 ## Two sets of proper positive clauses
 
-Start with the parsimonious planar positive exact-one SAT source and retained guard \(g\), with a supplied satisfying dummy at \(g=0\), and \(2^q\#\mathrm{SAT}(F)\) satisfying words at \(g=1\). Attach a fresh complement \(g'\) by an exact-one row \((g,g',z)\) where \(z\) is forced to zero by the usual three proper positive pin rows. It may be given the outer-face embedding at \(g\). Add \(n\) independent rows \((g,a_i,b_i)\) and \(n\) independent rows \((g',c_i,d_i)\), with all \(4n\) new sites distinct. Each family embeds in a single sector at its guard because its incidence graph is a tree attached only there. Write \(d_0\) for the number of variables before adding these rows, including the complement and its pin. Let \(D\) be the number of preexisting rows meeting \(g\), including the complement row. With \(g'=1-g\), each paired pair of added rows contributes exactly two satisfying extensions, for either value of \(g\). Thus the two satisfying-sector counts receive the same factor \(2^n\). The dummy still has an explicit lift. We do not require this lifted dummy to be the sole guard-zero satisfying word. [Guarded source and routed clause table](routed-cut-entropies.md)
+Start with the parsimonious planar positive exact-one SAT source and retained guard \(g\), with a supplied satisfying dummy at \(g=0\), and $`2^q\#\mathrm{SAT}(F)`$ satisfying words at \(g=1\). Attach a fresh complement \(g'\) by an exact-one row \((g,g',z)\) where \(z\) is forced to zero by the usual three proper positive pin rows. It may be given the outer-face embedding at \(g\). Add \(n\) independent rows \((g,a_i,b_i)\) and \(n\) independent rows \((g',c_i,d_i)\), with all \(4n\) new sites distinct. Each family embeds in a single sector at its guard because its incidence graph is a tree attached only there. Write \(d_0\) for the number of variables before adding these rows, including the complement and its pin. Let \(D\) be the number of preexisting rows meeting \(g\), including the complement row. With \(g'=1-g\), each paired pair of added rows contributes exactly two satisfying extensions, for either value of \(g\). Thus the two satisfying-sector counts receive the same factor \(2^n\). The dummy still has an explicit lift. We do not require this lifted dummy to be the sole guard-zero satisfying word. [Guarded source and routed clause table](routed-cut-entropies.md)
 
 After eliminating the private centers, the weight of a row with \(j\) true bits is
 \[
@@ -17,7 +17,7 @@ Choose \(R=O(n+d_0+q)\), with a large enough fixed constant that at the fixed \(
 
 ## One boundary with exponentially small mass at every level
 
-Let \(k=\#\{i:a_i=0\}\). Define \(A=\{g=1,\ k\ge3n/4\}\). Conditional on \(g\) and on all non-petal variables the \(a_i\)'s are independent with identical distribution, including after all private centers are summed. Normalize \(W_0,W_1,W_2,W_3\) by \(W_2\), giving
+Let $`k=\#\{i:a_i=0\}`$. Define \(A=\{g=1,\ k\ge3n/4\}\). Conditional on \(g\) and on all non-petal variables the \(a_i\)'s are independent with identical distribution, including after all private centers are summed. Normalize \(W_0,W_1,W_2,W_3\) by \(W_2\), giving
 \[
  (a,b,1,d)=(e^{2v-2u},e^v,1,e^{-2u-v}).
 \]

@@ -10,7 +10,7 @@ The probabilities at \(d=1,\ldots,6\) are \(1/2,1/2,3/8,3/8,11/32,11/32\). This 
 
 ## The exact blind success
 
-Let \(r_i\in\{-1,1\}\), \(b\in\mathbb F_3\), \(s=\#\{i:r_i=-1\}\), and let \(w\) be the specified witness on the chosen sites. Its trit is
+Let \(r_i\in\{-1,1\}\), \(b\in\mathbb F_3\), $`s=\#\{i:r_i=-1\}`$, and let \(w\) be the specified witness on the chosen sites. Its trit is
 \[
  z=b+\sum_i r_iw_i=b-s+|w\mathbin{\mathsf{xor}}{\bf1}_{r<0}|\pmod3 .
 \]

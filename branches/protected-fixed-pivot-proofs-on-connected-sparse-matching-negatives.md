@@ -14,12 +14,12 @@ For a permutation \(\pi\), the ordinary blocks \((i,\pi(i))\) are connected even
 
 For a target perfect matching let \(p_i\) indicate use of the moved edge originating from row block \(i\). Project its selected edges to their **original** controls. Each source column has projected multiplicity \(B\), and each source row has multiplicity \(B+p_i-p_{i-1}\). For a Hall set \(S\) of source rows this gives
 
-\[
+```math
  B\bigl(|S|-|\Gamma_X(S)|\bigr)
  \le \sum_{i\in S}(p_{i-1}-p_i)
  \le \#\{i\in S:i-1\notin S\}
  \le \lfloor k/2\rfloor.
-\]
+```
 
 Consequently \(B>\lfloor k/2\rfloor\) makes this connected-image substitution preserve perfect matching **on every source matrix**. For constant \(B=d\) it suffices that strongly deficient source graphs stay deficient. Removing the moved ports from a target matching discards at most \(k\) edges. The remaining edges have a cover of size \(B\nu(X)\), obtained by lifting a minimum source cover. In particular, if \(\nu(X)<\lfloor k/2\rfloor\), the target has no perfect matching.
 

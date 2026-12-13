@@ -9,11 +9,11 @@ $$
  H(t,z)=\ell((tu+Lz)^3)+bt^3.
 $$
 This is a homogeneous cubic of the special form $\sum_{ij}M_{ij}w_i^2w_j$ over $k$. Its absolute trace over the binary field is quadratic, as squaring is binary linear. For any such map $G:k^m\to k$, set $S(G)=\sum_{w\in k^m}(-1)^{\operatorname{Tr}_{k/2} G(w)}$. For $a\ne0$, the change $w\mapsto cw$ with $c^3=a$ shows that all the nonzero-character sums for $G$ equal $S(G)$. A cube root exists uniquely since $s$ is odd. Character orthogonality thus gives
-$$
+```math
  Z(G)=\#\{G=0\}=\frac{q^m+(q-1)S(G)}q,
  \qquad
  N=\frac{Z(H)-Z(H|_{t=0})}{q-1}.
-$$
+```
 The second equality normalizes every solution with $t\ne0$ to $t=1$. For any binary quadratic $Q$ with $Q(0)=0$, split off a basis pair $e,f$ of polar product one, multiply the sum by $2(-1)^{Q(e)Q(f)}$ and pass to their polar orthogonal complement. A remaining radical contributes zero if the character on it is nontrivial, and otherwise its cardinality. This costs polynomial time in the input bit length. The integer sums use $O(h+s)$ bits in the stated incidence problem. No pass over the $q$ field characters or field points is needed.
 
 When the input is a linear $k$-space, $G(z)=\ell((Lz)^3)$ has equal fiber size $(q^d-Z(G))/(q-1)$ at every nonzero target. Consequently even an arbitrary **binary affine mask on this one $k$-valued readout** is counted using its size and whether it contains zero. If zero is accepted it supplies a witness. For an accepted nonzero target in the image, find $v$ with $G(v)\ne0$ by testing binary basis elements and sums of two basis elements; their values determine a zero-constant binary quadratic vector function. Scale $v$ by the unique cube root of the target divided by $G(v)$. All the operations, including finding a nonzero member of a nontrivial binary affine mask, are deterministic polynomial time.

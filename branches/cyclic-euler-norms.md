@@ -19,10 +19,10 @@ $$
 Exponents are reduced modulo $L$ and repeated terms cancel. All factors defining an individual $v_i$ have polynomially many taps and at most three are multiplied; the tag adds only a further polynomial factor. The expanded tap list is therefore polynomial in the original input. Its addresses need $O(\log L)$ bits. CRT identifies $\mu_L$ with the product of the indicated local groups by these power projections.
 
 At $y=1$ the value is one. Otherwise $y$ has minimal polynomial of degree $d$ over $\mathbb F_2$, so the binary sum of $1,y,\ldots,y^{m-1}$ weighted by violations vanishes precisely when every violation vanishes. Consequently
-$$
+```math
  Z=\deg\gcd(f,X^L-1)
   =(r-1)\prod_i\frac{p_i-1}{2}\,\#F = C\,\#F .
-$$
+```
 The polynomial $X^L-1$ is separable, and all its roots are accounted for. The roots in a single satisfying fiber need not lie in a field of polynomial extension degree; the proof works over the algebraic closure. This is a fixed binary coefficient field and a smooth, fully factored cyclic order. It uses a different encoding of the geometric points from the original cyclotomic scheme.
 
 Let $A_f$ be multiplication by $f$ in the monomial basis. Diagonalizing over the algebraic closure, or using elementary polynomial gcds, gives $\dim\ker A_f=Z$. Thus the original norm-four coefficient equals $2^{n_0+c} Z/C$, with $n_0$ the original number of paired bits and $c$ the supplied base-code dimension. The reciprocal norm-four factor is $(15/16)^{2^{n_0+c} Z/C}$. Its fixed-precision separation needs just the zero/nonzero nullity test. This deduction is unconditional. The order $L$ itself can be superpolynomial, so dense diagonalization or writing down $A_f$ incurs a cost the compiler does not incur.
@@ -37,15 +37,15 @@ Every $f(\xi)$ for $\xi\in\mu_L$ lies in the small subfield $\mathbb F_{2^d}$, i
 $$
  P(X)=\prod_{j=0}^{d-1} f(X^{2^j})\pmod{X^L-1}.
 $$
-It takes value zero on the common roots and one everywhere else, because it evaluates to $f(\xi)^{2^d-1}$. Separability gives $P^2=P$ in the ring. In particular $I-P(A_X)$, where $A_X$ is the cyclic shift, is the spectral projector of rank $Z$. Every sparse factor in the displayed product is available by permuting addresses of the *same* taps. The factor list has polynomial total size and is computed in deterministic polynomial time. For $\#F=0$, omitting $j=0$ leaves a factored inverse for $f$ which requires no search. For $\#F>0$ no inverse exists.
+It takes value zero on the common roots and one everywhere else, because it evaluates to $f(\xi)^{2^d-1}$. Separability gives $P^2=P$ in the ring. In particular $I-P(A_X)$, where $A_X$ is the cyclic shift, is the spectral projector of rank $Z$. Every sparse factor in the displayed product is available by permuting addresses of the *same* taps. The factor list has polynomial total size and is computed in deterministic polynomial time. For $`\#F=0`$, omitting $j=0$ leaves a factored inverse for $f$ which requires no search. For $`\#F>0`$ no inverse exists.
 
 **Conditional criterion for arbitrary SAT.** A deterministic polynomial-time test for equality to one of this product modulo the supplied binomial on all compiled inputs would give P = NP. A polynomially bounded certificate system with deterministic polynomial-time verification accepting exactly those compiled descriptions for which this product is one would give NP = coNP. Conversely, these class collapses give the corresponding procedure or certificates on the typed presentations with their supplied compiler source. Sufficiency applies even to an algorithm given only the numeric tap list, modulus and number of shifts. The test is modular identity. Formal identity before reduction, ordinary random evaluation outside $\mu_L$, and independent checking of the sparse factors do not give the stated verdict.
 
 Root sampling illustrates the precision lost in replacing this verification by generic evaluations. Uniformly on $\mu_L$ the fraction detecting $P\ne1$ is
-$$
+```math
       \frac ZL=\left(1-\frac1r\right)
         \prod_i\left(1-\frac1{p_i}\right)\frac{\#F}{2^n}.
-$$
+```
 For a single satisfying word this is at most $2^{-n}$. The uniform product-space experiment is interpreted here over geometric roots; even exact sampled evaluations do not restore the constant gap of the **normalized** Euler factor. This observation is about that sampling rule, not a lower bound for formula-aware algorithms.
 
 ## CE-INVERSE. Exponential separation even on unary clauses

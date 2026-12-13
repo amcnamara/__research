@@ -59,11 +59,11 @@ Rescale the rounded masses by $1/(1+\rho)$ so each retained row is a submeasure 
 If $d>sp_U$, the entire initial price is at most $2sp_U<2d$. Interpret an empty pivot or $p_U=1,d=s$ directly. If $p_U=0$ the price was already zero. The set of touched left questions $p_U>0$ has probability at most $(25/9)G(E)$ since their conditional price is at least $1-(4/5)^2=9/25$. Summing only their losses and using $2\sum_v s_v=1$ gives post-trim normalized fraction at least $(1-50\lambda/9)G(E)$. This argument remains multiplicative for a single swapped pair on a very long path.
 
 The integer pivot distortion costs at most $1/(1+\eta)$ in the lower bound. Any base order retains at least $225\lfloor L/225\rfloor/L$ of the full-address average. If two or more primary components are present, the original connector routine replicates each primary star by $2\cdot31^2\,2^{48}$ before adding $31^2$ omission stars per chain link. There are fewer links than primary stars. Thus primary stars constitute more than $1-2^{-49}$ of the final base, also when there is only one component. At $q_0,\rho,\eta\le2^{-25}$ and $225/L\le10^{-6}$ these factors yield, on **every accepted regular layout** of the exclusive family,
-\[
+```math
   0.999998\,G(E)P
       \ \le\ \#\{\text{primary cyclic comparisons meeting an unusable row}\}
       \ \le\ 1.00000115\,G(E)P .
-\]
+```
 The analogous lower bound for the stub family holds when the counted changed scopes have exclusive $W$-domains. The priced event is loss of clean ancestry. It is a geometric charge available to the partition proof. A quartet with that charge can still lie inside a fitted piece and can be satisfied by an assignment. [Connector and socket routines](../experiments/repeated_star_parities_in_the_signed_socket_lift.py) · [Finite extrema of both trimming directions](../experiments/check_chart_ancestry_mass_after_nonlocal_sat_exchanges.py)
 
 ## Omission rows and literal controls

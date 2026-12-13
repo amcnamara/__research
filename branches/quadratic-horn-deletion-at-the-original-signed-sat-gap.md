@@ -10,15 +10,15 @@ A q-Horn certificate assigns weights \(w(\ell)\in\{0,1/2,1\}\) to literals with 
 
 ## A row price that survives free choice of both signs of a pivot
 
-Fix weights and write \(W_e=\sum_{\ell\in e}w(\ell)\), \(d=\#\{e:W_e>1\}\). Removing exactly these rows realizes the certificate. Equal positive and negative occurrences at every site give \(\sum_e W_e=3s/2\). Define
+Fix weights and write \(W_e=\sum_{\ell\in e}w(\ell)\), $`d=\#\{e:W_e>1\}`$. Removing exactly these rows realizes the certificate. Equal positive and negative occurrences at every site give \(\sum_e W_e=3s/2\). Define
 \[
  b_e=\begin{cases}1-W_e&W_e\le1,\\3-W_e&W_e>1.\end{cases}
  \qquad \sum_e b_e=2d-s/2. \tag{1}
 \]
 All terms are nonnegative. With integral weights, set every weight-one literal true. Then \(b_e\) is exactly the indicator of even literal truth parity and
-\[
+```math
           d=s/4+\#\{\text{literal-even rows}\}/2.                  \tag{2}
-\]
+```
 The honest word has fewer than \(2^{-50}s\) even rows. Its integral weights give the asserted YES bound, including the all-odd fallback. Conversely, at a proposed integral word, flipping every exterior bit keeps the parity of each triple. A literal-even row can fail in at most one of the two orientations, and a literal-odd row always passes. The better word costs at most \(d-s/4\). Thus an **obtained integral** certificate with \(d<11s/32\) already gives a strict native word. Its optimum on every strict-far balanced input exceeds \(11s/32\).
 
 For general weights set integral exterior literals of weight one true and draw a fair bit independently at each half-weight exterior. In a pivot star let \(K_+,K_-\) count unequal exterior truth pairs in the two banks and let \(T\) count pairs with both literals true across both banks. For an integral pivot, look only at its weight-one bank. Each row price \(b_e\) there is at least the probability of unequal exterior literals. Indeed, for exterior weights \(a,b\), this probability is \(a(1-b)+(1-a)b\). Direct substitution of the nine possible pairs in (1) gives the inequality. For a half-weight pivot every \(b_e\) is at least \(ab/2\), half the probability of two true exteriors. The sites within an edge are distinct. Consequently

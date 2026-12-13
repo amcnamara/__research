@@ -6,7 +6,7 @@ The input consists of a simple base triple system with two raw sites over every 
 
 ## The local space and the global equations
 
-Write \(b_{e,t}=1+\#\{\text{negative literals in the row}\}\) modulo two. The raw bits are \(a_i\) and \(a_i+d_i\) on the two sites of fiber \(i\). If \(B\) is the base incidence matrix, the expected right-hand side at \((e,t)\) is \((Ba)_e+t\cdot d_e\). Call a group *odd* when its four observed \(b\)'s sum to one. Any two rows in one group share a physical site. Thus a site-disjoint error set has one error in each odd group and zero in every even group.
+Write $`b_{e,t}=1+\#\{\text{negative literals in the row}\}`$ modulo two. The raw bits are \(a_i\) and \(a_i+d_i\) on the two sites of fiber \(i\). If \(B\) is the base incidence matrix, the expected right-hand side at \((e,t)\) is \((Ba)_e+t\cdot d_e\). Call a group *odd* when its four observed \(b\)'s sum to one. Any two rows in one group share a physical site. Thus a site-disjoint error set has one error in each odd group and zero in every even group.
 
 In an even group the two comparisons between a reference row and the rows differing in positions \(0,j\), for \(j=1,2\), determine \(d_0+d_j\). Evenness enforces the fourth observed bit. In an odd group define
 
