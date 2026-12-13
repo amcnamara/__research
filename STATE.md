@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:35 UTC · Weighted exclusion on irregular triples
+
+The [weighted test](branches/weighted-exclusions-on-irregular-public-triples.md) recovers three assignments from shuffled triples even when all 1,260 option neighborhoods differ. The unweighted forms fail on both signs. Copying the first host vertex arbitrarily preserves a strict refusal or the three kernel candidates under the recovered weights. The public pair follows by the existing assignment split on these inputs.
+
 ## December 13, 21:35 UTC · A public pair from incomplete addition tables
 
 [Three shifts determine the hidden digits](branches/additive-labels-from-three-partial-shifts-on-public-clauses.md) of a growing prime alphabet. The reader tolerates any two omitted exclusions per three-shift table and returns verified addresses given a satisfying undamaged word exists and the recovered equations have full column rank. No word or alphabet is supplied. This covers a restricted class of raw SAT formulas.

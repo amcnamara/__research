@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:35 UTC · Weighted exclusion on irregular triples
+
+Use the [signed demand partition](branches/weighted-exclusions-on-irregular-public-triples.md#input-and-certificate) to balance weighted degrees inside each triple. The resulting zero energy for any transversal is checked at `f96d68eb` in Lean. A proposed partition still needs the exact matrix certificate for completeness, and each candidate needs a signed assignment check.
+
 ## December 13, 21:35 UTC · Use surviving records to discover the field coordinates
 
 [Recover the cliques from signed pair exclusions](branches/additive-labels-from-three-partial-shifts-on-public-clauses.md#three-shifts-determine-the-digits). Take a vector in the incidence kernel outside the group constants. It gives each received letter a distinct digit within its group, even when every translation visible from two slices has at most one point. Fit the resulting equations, solve and check the original clauses.

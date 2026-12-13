@@ -14948,3 +14948,9 @@ experiments/check_partial_prime_labels_on_signed_public_formulas.py	947
 lean/PartialPrimeAlphabet.lean	947
 decision/finding-a-growing-prime-alphabet-before-producing-the-first-public-pair	947
 passage/ad4803b757be7eab	947
+branches/weighted-exclusions-on-irregular-public-triples.md	947
+experiments/weighted_capacity_on_unequal_exclusion_copies.py	947
+experiments/check_irregular_public_capacity_before_reading_the_switch.py	947
+lean/WeightedExclusionTriples.lean	947
+decision/recovering-a-weighted-exclusion-certificate-from-irregular-public-triples	947
+passage/3d652b7881e80c80	947
