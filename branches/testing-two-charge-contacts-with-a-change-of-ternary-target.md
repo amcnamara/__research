@@ -1,0 +1,58 @@
+# The same two contacts with a different ternary target
+
+With one ternary contact and one quinary contact per recovered switch, asking for one hit at each endpoint permits **deterministic public address production** on every print of the family below. There is no rank or order bound. Asking for all or none at $k$ ternary endpoints still gives an algorithm with $\binom{k}{k/3}$ matching tests when three divides $k$. A failed divisibility test rejects directly.
+
+Allowing every ternary endpoint to change gives NP-complete joint feasibility. The signed input retains exactly the same scopes and the separate projections still have six witnesses each, realizing the same law on every whole matching component. On one connected graph, interchanging a tied and an ordinary target while preserving their total changes a positive instance into a negative one.
+
+## Input and comparisons
+
+Use the [two-option signed components](testing-two-local-matching-choices-against-both-public-residue-systems.md#one-switch-per-triple) at `6da3ef99`. Take a simple cubic bipartite graph with $n$ vertices on each side. At each edge place one complete token block of side three. Each block has three private sites and their sum is $1+z$, where $z$ indicates that token zero goes to site zero. The two options have four and two local permutations. All sites in one block feed the same two tori. The left endpoint uses prime three and the right endpoint uses prime five. The marker and offset both have pinned value zero in printing coordinates.
+
+At either endpoint put $h$ for the number of adjacent active switches. Its nine sites sum to $3+h$. A quinary torus also reads the complemented marker, giving $3+h+1=0\bmod 5$ exactly at $h=1$. A ternary torus also reads the complemented marker and complemented offset. This gives $3+h+2=0\bmod 3$ exactly at $h=1$. To **tie** a ternary endpoint, read those two constants uncomplemented instead. Now $3+h=0\bmod 3$ exactly at $h=0,3$. Each changed control is read with either polarity in the two shift clauses for each of three alphabet labels. With the same renaming and shuffling, a changed endpoint therefore reverses exactly twelve raw literal signs, in twelve distinct clauses. No address is moved.
+
+The ordinary residual problem is the supplied [two-partition exact-one case of Döcker et al., Proposition 2.2](https://arxiv.org/pdf/2611.31145#page=4), where even an exponential lower bound on the number of solutions is known. The [earlier matching reduction](matching-after-contracting-signed-exact-cover-components.md#pairing-the-two-ends) handles signed exact-one systems once the contracted occurrences are paired. Grant both. What has to be checked here is which of the two relations occurs after signed acquisition and how to return the original public pair. Previously a switch touching **three** exact-one rows could already encode the [joint matching obstruction](testing-two-local-matching-choices-against-both-public-residue-systems.md#agreement-costs-on-a-negative-print).
+
+## Acquisition before selecting the pair
+
+[PairedEnds](../experiments/paired_endpoints_at_two_public_charge_targets.py) at `e194972b` runs the [signed projection reader](../experiments/two_public_matching_charges_at_each_three_shore_contact.py) with `paired_endpoints=True`. Its input is just the signed clauses. No graph, ordering, field identification, sign choices or target values are supplied. We use the previous [printed grammar](reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md#the-actual-input) with the global group bound removed. These are algorithms on promised printed inputs. The checks need not recognize every kind of malformed formula.
+
+The reader eliminates independent private alphabet columns, keeping the original residual equations. For each equation evaluate all six local permutations at each of its three components. Identify the active value by its multiplicity two and check that it is the same option at both ends of each switch. Evaluate the eight possible joint choices against the fitted constant. This distinguishes the exact-one rows from the all-or-none rows even with inverted controls. Require each switch to meet one row in each field and check simplicity of the resulting graph. In either field the residual supports are disjoint on the switches. Varying a single switch gives a nonzero change at exactly one row in that field. Thus both ranks equal $n$ even after incidence reduction.
+
+All ordinary inputs have a solution. Take a perfect matching of the graph. It exists by degree counting in Hall's criterion. Set exactly its switches active and take one local permutation at each prescribed value. Restore both alphabet systems, propagate the private prefixes, undo the gauges and check all original clauses. The successive matching decomposition even gives **six joint solutions** using each local permutation once. Remove each of three edge-disjoint perfect matchings in turn. Each residual regular bipartite graph still has a perfect matching. Double the schedule, using distinct permutations on the two active and four inactive visits to each edge.
+
+On both types of input there are also **six solutions per projection** with the same local law. For an exact-one vertex use its three edges on successive rounds. For a tied vertex take all three together once and none twice. These choices within one projection do not conflict because every switch occurs there just once. Double and assign permutations as before. Use the original corresponding field and all common clauses for that projection's word. The law on one whole token block is uniform on its six permutations under either list, even when joint feasibility fails.
+
+## Arbitrary mixtures
+
+Write $k$ for the number of ties and $a$ for those that take all their contacts. Counting the selected edges first on the left and then on the right gives
+
+```math
+                      n-k+3a=n.
+```
+
+Reject unless $k$ is divisible by three. Guess the $k/3$ active ties. Discard a guess if their $k$ neighbors are not distinct. Force all those edges and remove those neighbors and every tie, active or inactive. There remain equally many ordinary left vertices and right vertices. A perfect matching on this residual graph is necessary and sufficient for extension. This proves completeness on both outcomes and supplies the actual edges to lift. In particular one tie is always enough to make a negative control on the same incidence.
+
+The public entry caps the binomial coefficient by the number of clauses before enumeration. A larger fixed polynomial cap also gives a polynomial clock. Thus $k=O(\log n)$ is affordable with a suitable fixed exponent. This is a sufficient condition on the paid enumeration. A refusal outside that bound does not decide infeasibility. Each matching search, acquisition, lift and rejection takes polynomial work. The algorithm allocates no table indexed by the $15^n$ possible total residues.
+
+For either forcing polarity use the [public half-chain split](obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md#the-two-verifier-calls-and-the-first-rows) on the recovered word. Both incident costs are at most $649B/2^{20}$ in the units there, so both verifiers accept. Full expansion has the established polynomial clock. The direct deterministic procedure succeeds on every YES inside the cap and rejects every NO there.
+
+When every ternary row is tied, each left vertex chooses one Boolean value and all its contacts agree. The right vertices express precisely positive exact-one clauses of degree three on each side. Grant [Moore and Robson, Section 3.1](https://arxiv.org/pdf/math/0003039#page=7) for cubic positive one-in-three hardness. Their planar case already suffices. One may also start from the positive [three-partition reduction of Döcker et al.](https://arxiv.org/html/2611.31145v1#S5) without planarity. Distinct variables in a clause give simple incidence. The constant-size tori use independent private names and the original raw shift clauses above, so this mapping to the numbered source is polynomial. A satisfying word certifies membership. This is NP-complete feasibility on the all-tied family, including the promise of the two separately covering lists. The exact-one print with the same unsigned input for each such instance always has the deterministic producer.
+
+An unrestricted producer of any verified pair on these all-tied YES inputs, with inverse-polynomial success and a polynomial clock on both outcomes, gives SAT in RP or BQP respectively by [the verifier transfer](verifying-a-public-pair-without-a-supplied-lift.md#which-verifier-to-run). The latter would imply $P=NP$ under the external premise $P=BQP$. No such unrestricted producer follows from the matching procedure.
+
+## Measured controls
+
+Run [the checker](../experiments/check_the_same_charge_incidence_with_different_ternary_targets.py) at `e194972b` with no argument, then with `mixed` and `physical` separately. For the graph $(n,s)$ join each left vertex $i$ to $i,i+1,i+s$ modulo $n$. The direct small comparator enumerates one incident edge per right vertex. If a left endpoint sees two hits discard the selection. Otherwise the set of ties is exactly the set with zero or three hits. This gives the profile count of **every** possible tie set in $3^n$ steps up to polynomial factors, even the sets with no feasible profile. It suffices on these small controls. Counts below are before local permutation choices and alphabet extensions.
+
+| Graph | Ties | Profiles | Variables | Clauses |
+| --- | --- | --- | --- | --- |
+| $(4,2)$ | None, then one, then all | 9, 0, 0 | 13838 | 130243 |
+| $(6,3)$ | None, then all | 17, 0 | 20754 | 195359 |
+| $(6,2)$ | None, then all | 20, 3 | 20754 | 195359 |
+| $(8,4)$ | 012345, then 012456 | 2, 0 | 27670 | 260475 |
+
+The seed is 1354. Numbering starts at zero for these tie sets. The six-by-six graphs distinguish divisibility from sufficiency after 72 literal sign changes. On the last graph the two lists differ at just vertices three and six. Exactly 24 signs change and every clause scope and acquired endpoint pair agrees. Of the 28 six-tie sets there, four have zero solutions, sixteen have two and eight have five. At four vertices the old global table of order 50625 also fits the clause budget. Orders 11390625 and 2562890625 exceed the budgets at six and eight.
+
+On nine signed prints the checker rescored 108 original projection words. For the three untied cases all eighteen joint schedule words also passed. The mixed reader was checked for direct rejection and for full positive assignments against both shuffled and original rows. Actual public lead values at $P(2)$ for the two forcing signs were 33726575630 and 167819263343 on ordinary $(4,2)$, 117898862509 and 262664187068 on ordinary $(6,3)$, and 73776035785 and 238206338264 on fully tied $(6,2)$. The nonconstant lines passed too. Both raw marker values and both forcing signs passed all eight shortened verifier calls on 3144952 rows at threshold 393119. Full expansion uses the earlier proof.
+
+[PairedChargeTies](../lean/PairedChargeTies.lean) at `28e2921c` checks `count_selected` by summing finite selected-edge fibers at each shore under the displayed local cardinality hypotheses, and `change_target` for the three residue tests. With Lean 4.19 and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` run `lake env lean --trust=0 -DwarningAsError=true PairedChargeTies.lean`. Both report `propext`, `Classical.choice` and `Quot.sound`. Recovery, the matching construction and the reductions are separate.
