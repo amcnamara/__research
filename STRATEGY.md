@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:19 UTC · Replace the switched color only in the proof
+
+[The puncture favorite](branches/one-sided-hall-switches-and-the-eighteen-guard-families.md) preserves every equality and all applicable loss guards whenever paid switched extensions stay on one side. [Lean](lean/OneSidedHallSwitch.lean) checks the substitution and necessity of an actual paid switch.
+
 ## December 13, 19:18 UTC · How far a uniform cubic matching lies from every color class
 
 [The independent matching census](branches/paying-for-internal-insertions-after-the-cubic-ports-are-fixed.md) charges a repaired matching against every locally clean restriction. Count new joining edges by half at each end. This bound on straight uniform proposals also survives arbitrary exterior choices before fresh independent interiors.

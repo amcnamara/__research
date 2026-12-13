@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:19 UTC · The two-layer Hall guard test
+
+[One-sided paid switches](branches/one-sided-hall-switches-and-the-eighteen-guard-families.md) cannot attain the earlier bound. Any surviving mixed opening needs actual paid switch replies at both symbols of all six positions. Compare the disabled names on these extensions and at the common earlier intersection.
+
 ## December 13, 19:18 UTC · How far a uniform cubic matching lies from every color class
 
 [The independent matching census](branches/paying-for-internal-insertions-after-the-cubic-ports-are-fixed.md) confirms the old $21/104$ local defect minimum and identifies a stronger budget obstruction. The remaining question for repair methods is how to bias the first flow or coordinate extensive changes while retaining the needed marker law on both signs. Short cycles already settle the explicit trap family.

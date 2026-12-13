@@ -14458,3 +14458,8 @@ branches/paying-for-internal-insertions-after-the-cubic-ports-are-fixed.md	947
 experiments/check_insertions_after_fixing_the_six_cubic_matching_ports.py	947
 decision/paying-for-internal-insertions-after-the-cubic-ports-are-fixed	947
 passage/21179ebcbe125124	947
+branches/one-sided-hall-switches-and-the-eighteen-guard-families.md	040
+experiments/check_guarded_switch_replacement_on_the_sixty_hall_profiles.py	040
+lean/OneSidedHallSwitch.lean	040
+decision/charging-the-extra-hall-deletion-on-the-switched-terminal-levels	040
+passage/3a796ee08024ef12	040

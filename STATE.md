@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:19 UTC · The guarded Hall tests exclude all names at the earlier levels
+
+[A one-sided switch](branches/one-sided-hall-switches-and-the-eighteen-guard-families.md) can always be replaced in the earlier coloring obstruction. All eighteen guard families matter. Each separate omission admits 4,640 original inputs at the fixed levels. This leaves both-sided switches and the earlier opening for the 33-versus-34 question.
+
 ## December 13, 19:18 UTC · How far a uniform cubic matching lies from every color class
 
 [The independent matching census](branches/paying-for-internal-insertions-after-the-cubic-ports-are-fixed.md) gives exponential failure for repairs below $67/168$ internal insertions per 44-vertex block even with free changes at all ports. Counting all new edges gives $43/84$. Holding the joining edges fixed gives $131/154$. The graph admits direct coloring by short cycles.
