@@ -1,0 +1,13 @@
+{
+  "id": "visible-evaluations-of-stable-boolean-actions",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a stable subspace of multilinear Boolean polynomials, (i) if each coordinate map and each pairwise sum is idempotent, prove that coordinate maps commute over an elementary abelian 2-group, and (ii) if every common left eigenword fails the original equations, prove every genuine evaluation vanishes on the subspace. Look for endomorphism sum idempotence and nonzero evaluation as a joint left eigenvector.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-affine-products-when-no-public-word-sees-the-closed-space",
+    "captured_at": "2026-12-13T21:44:10+00:00",
+    "head": "86b2119a92a6ebd39f80f0add64f4854f19e0d63"
+  }
+}
