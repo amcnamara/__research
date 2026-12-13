@@ -307,6 +307,8 @@ class MatchingShore:
 class ReceivedMatchingReference:
     """Only signed clauses, actual named pins and parity observations describe the instance."""
 
+    shore_type = MatchingShore
+
     def __init__(self, reader, pins, observations, *, weight=None):
         frame = reader.read_pins(pins)
         self.ref = reader.condition(frame) if weight is None else reader.condition(frame,weight)
@@ -318,7 +320,7 @@ class ReceivedMatchingReference:
         self.empty_reasons = []
         for old in (law.shore,law.shore^((1<<law.n)-1)):
             try:
-                self.shores.append(MatchingShore(law,old,self.fiber.logical))
+                self.shores.append(self.shore_type(law,old,self.fiber.logical))
             except EmptyShore as error:
                 self.empty_reasons.append(str(error))
         if not self.shores:
