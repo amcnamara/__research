@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:35 UTC · Twenty runs for two free Hall blocks and two switches
+
+[Both square orbits and both switch orders](branches/a-twentieth-hall-run-needs-both-square-orbits-and-both-switch-orders.md) force 20 positive runs with arbitrary returns and unrestricted negative behavior. The actual 34-input circuit takes five NOTs and 48,540 entries including opposite rails. In 131,351 tests the 20th run led to a second legal eleven-set, both full words passing their 5,981,976 clauses. The stale word failed exactly clause 5,981,328.
+
 ## December 13, 06:31 UTC · The two-name comparison survives both single-cycle restrictions
 
 [Alternating inner and outer positions](branches/two-single-cycles-at-the-signed-prism-marker.md) in each interval gives one paired cycle and one cycle of singleton destinations indexed by their preceding flags. Every satisfying assignment has equal weight when the tips are empty. The total remaining weight can be made exponentially small relative to the default. At any fixed positive error below half, uniform quantum sampling of the two names on this promise is equivalent to NP containment in BQP. The sampler remains open.

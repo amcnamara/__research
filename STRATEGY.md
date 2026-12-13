@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:35 UTC · Track a surviving puncture for each switch
+
+[Disabling either switch](branches/a-twentieth-hall-run-needs-both-square-orbits-and-both-switch-orders.md) leaves an expensive puncture of any proposed top rectangle on the other slice. The [Lean splice](lean/HallPuncturesAfterOneDisabledSwitch.lean) uses a fresh selector on that slice so no compatibility of first choices is assumed. The [finite test](experiments/check_both_orders_for_the_twentieth_hall_run.py) keeps both large-block choices and all switch-only patterns, checking 532,213 positive-hint additions over two cases.
+
 ## December 13, 06:31 UTC · Open each interval at a spare destination
 
 [Each interval](branches/two-single-cycles-at-the-signed-prism-marker.md) forms a directed path through both arms. Put the real return on the preceding seam to break the last real cycle, then close the partial permutation once. Exact counts at both tips and the coverage of the exit give a direct reader in time exponential in just the number of real flags and tips. At 1029 flags it used 128 settings. The ordinary three-address join also passed the smaller comparison.

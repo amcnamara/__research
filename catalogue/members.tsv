@@ -13897,3 +13897,8 @@ experiments/check_recovered_interleaved_arms_on_numbered_prism_pairs.py	947
 lean/PrismInterleavedArms.lean	947
 decision/transmit-the-sat-marker-through-two-single-prism-cycles	947
 passage/4e871e7f92f294d4	947
+branches/a-twentieth-hall-run-needs-both-square-orbits-and-both-switch-orders.md	040
+experiments/check_both_orders_for_the_twentieth_hall_run.py	040
+lean/HallPuncturesAfterOneDisabledSwitch.lean	040
+decision/testing-which-square-meets-force-the-second-free-hall-switch	040
+passage/4f4fe70ff6472fae	040

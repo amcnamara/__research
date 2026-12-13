@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:35 UTC · Which Hall costs still change the inversion count
+
+[The two-switch residual](branches/a-twentieth-hall-run-needs-both-square-orbits-and-both-switch-orders.md) is settled. Keeping just one deletion order or one of the two orbits of missing squares leaves feasible tables. A third independent switch needs a new lower argument. The next smaller comparison is three unrestricted side-three blocks. One [optimal pair](branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md) followed by the third gives 17 runs. Prove that a face really has the pair's exact budget before imposing its forced selection pattern.
+
 ## December 13, 06:27 UTC · Keep the phase across opposite Hall stripes
 
 The [side-three corner classification](branches/three-changes-of-block-in-eleven-hall-runs.md) leaves eight patterns including both orientations. High contacts alone leave sixteen. A further 19 by 8 restriction excludes the opposite alternating phases. A transfer to larger free blocks needs an independent check on their legal continuations and surplus names.

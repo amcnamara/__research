@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [A twentieth Hall run on two free four-by-four blocks and two switches](../branches/a-twentieth-hall-run-needs-both-square-orbits-and-both-switch-orders.md). Both deletion orders and both square orbits distinguish the refutation from three passing controls. Twenty runs still cost five NOTs.
+
 [Transmit the SAT marker on two single prism cycles](../branches/two-single-cycles-at-the-signed-prism-marker.md), family 947. The relative singleton ordering is one cycle on a single paired ring. Interleaving gives exact extension prices and suppresses total extra weight without exact isolation. The signed receiver infers the orientation from measured triples.
 
 [Three block changes in eleven Hall runs](../branches/three-changes-of-block-in-eleven-hall-runs.md) verifies the two free side-three tables on all positive subset pairs, forces the same alternating phase by a checked conflict and minimizes changes of block with a new table.
