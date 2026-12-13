@@ -98,9 +98,11 @@ def scalar_candidates(rows, q, length):
             return
 
 
-def bounded_exception(q):
+def bounded_exception(q,paired=False):
     m = q.bit_length()-1
     d = 2*(len(list(primes(q-1)))+(m-1).bit_length())
+    if paired:
+        return m <= 6*15000**2*d+30
     return m <= 96*d+26
 
 
@@ -125,7 +127,7 @@ def literal_cube_trial(flat, marker, q, choices):
     return tuple(sorted(bits))
 
 
-def read_numbered(rows, rhs, marker, budget, stats):
+def read_numbered(rows, rhs, marker, budget, stats, *, paired=False):
     """Promise entrance. Return all extendible values of the marked bit.
 
     Uses a finite cube test only on ambiguous small proposals.
@@ -143,20 +145,25 @@ def read_numbered(rows, rhs, marker, budget, stats):
     stats["witness"] = square_witness(enc,q.bit_length()-1)
     choices = []
     reports = {}
+    if paired:
+        from paired_token_banks_from_the_normalized_diagonal_alone import paired_received
     for f, forms in scalar_candidates(enc,q,width):
         choices.append(f)
         try:
-            report = received(forms,a[marker])
-        except (AssertionError,ValueError):
+            if paired:
+                report = paired_received(forms,a[marker])
+            else:
+                report = received(forms,a[marker])
+        except (AssertionError,ValueError,KeyError):
             continue
         reports[f] = report
     stats["charts"] = choices
     stats["reports"] = reports
-    allowed = {tuple(b for b,(_,_,kept) in enumerate(r[-1]) if kept)
+    allowed = {tuple(b for b in range(2) if r[-1][b][2])
                for r in reports.values()}
     if len(allowed)==1:
         return allowed.pop()
-    if not reports or not bounded_exception(q):
+    if not reports or not bounded_exception(q,paired):
         return None
     stats["bounded_fallback"] = True
     flat = repeated(a,*spec)

@@ -1,7 +1,7 @@
 """How many four-position changes can satisfy two squaring conventions?
 
-Proof uses a primitive element of polynomial-basis degree one.  A lower bound
-on the number of changes above the output is a certificate of uniqueness.
+Use an element of polynomial-basis degree one with order at least the
+coefficient length. More distinct changes than the output certifies uniqueness.
 """
 from collections import Counter
 from itertools import product
@@ -75,10 +75,19 @@ def preimages(columns,target):
         yield z^u
 
 
-def feasible(modulus,stats):
+def base_chart(modulus,order):
+    if order is None:
+        f=modulus if prim(modulus) else translate(modulus)
+        assert prim(f)
+        return f
+    assert order>0 and power(2,order,modulus)==1
+    assert all(power(2,order//r,modulus)!=1 for r in primes(order))
+    return modulus
+
+
+def feasible(modulus,stats,order=None):
     """Upper list.  No promise of actual splitting or of a second chart."""
-    f=modulus if prim(modulus) else translate(modulus)
-    assert prim(f)
+    f=base_chart(modulus,order)
     m=f.bit_length()-1
     assert m>=12
     q=1<<m
@@ -138,10 +147,11 @@ def split(e,f):
     return (a,b,c,d)==(0,1,0,0)
 
 
-def survivors(modulus,L,verbose=False):
-    f=modulus if prim(modulus) else translate(modulus)
+def survivors(modulus,L,verbose=False,order=None):
+    f=base_chart(modulus,order)
+    assert 0<L<=(order if order is not None else (1<<(f.bit_length()-1))-1)
     stats=Counter()
-    v=set(feasible(modulus,stats))
+    v=set(feasible(modulus,stats,order))
     if verbose:print(modulus,L,sorted(stats.items()),len(v),flush=True)
     q=1<<(f.bit_length()-1)
     cs={e[-1] for e in v}
