@@ -57,6 +57,50 @@ class Partition:
         _,aggregate,residues = self.tests(values,trial)
         return aggregate and all(not any(r) for r in residues)
 
+    def fill(self,pins,trial,*,moduli=(3,5)):
+        """Extend partial readings of representatives to all representatives.
+
+        The aggregate test is always on. Passing only one modulus is the
+        weaker comparison, not a promise of full physical extendibility.
+        """
+        labels = {i for g in self.parts for i,_ in g}
+        if not labels.issuperset(pins) or set(pins.values())-{0,1}:
+            raise ValueError("expected a partial assignment on the returned labels")
+        if set(moduli)-{3,5}:
+            raise ValueError("unknown prime")
+        b,_,accepted = self.trials[trial]
+        if not accepted:
+            return None
+        charge = b+self.kappa
+        offset = 43+charge if self.flipped else -charge
+        baseline = 15+13*(self.kappa^self.flipped)
+        pinned = [sum(i in pins for i,_ in part) for part in self.parts]
+        order = sorted(range(len(self.parts)),key=lambda j:-pinned[j])
+        totals = {0:()}
+        for j in order:
+            part = self.parts[j]
+            lo = sum(pins.get(i)==s for i,s in part)
+            hi = lo + len(part)-pinned[j]
+            options = [v for v in range(lo,hi+1)
+                       if all((v-(0 if j else offset))%q==0 for q in moduli)]
+            options.sort(key=lambda v:abs(v-(15 if j else baseline)))
+            layer = {}
+            for total,history in totals.items():
+                for v in options:
+                    layer.setdefault(total+v,history+((j,v-lo),))
+            totals = layer
+        for total in accepted:
+            if total in totals:
+                values = dict(pins)
+                for j,need in totals[total]:
+                    for i,s in self.parts[j]:
+                        if i not in values:
+                            values[i] = s if need else s^1
+                            need -= int(need>0)
+                    assert not need
+                return values
+        return None
+
 
 def recover(forms,marker,*,joiner=None,stats=None):
     """Recover the parts, each modulo-three and modulo-five equation and total."""

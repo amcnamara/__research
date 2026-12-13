@@ -33,6 +33,43 @@ def join_check(exe):
     print('small joins including total fingerprint collapse',total,flush=True)
 
 
+def partial(source,result,forms,inverse,names):
+    """The same seventeen effective site pins on every weaker test."""
+    def choose(items,bit):
+        return {i:s^result.flipped^(1-bit) for i,s in items}
+    def score(values):
+        y = [None]*source.nsites
+        for part in result.parts:
+            for name,s in part:
+                i,_ = inverse[forms[name]]
+                y[i-6] = int(values[name]==s)^result.flipped
+        pos = source.assign(y)
+        w = source.decorate(source.k,y,pos)
+        assert all(true_label(source,w,names[i])==v for i,v in values.items())
+        misses = source.score(source.k,y,pos)
+        assert all(j<source.begin for j in misses)
+        return [sum(y[i] for i in g) for g in source.sites],sorted(
+            source.where[j] for j in misses)
+
+    group = result.parts[1]
+    pins = choose(group[:16],1) | choose(group[16:17],0)
+    assert result.fill(pins,0) is None
+    for moduli,target in [((),16),((3,),18),((5,),20)]:
+        vals = result.fill(pins,0,moduli=moduli)
+        assert pins.items()<=vals.items() and result.tests(vals,0)[1]
+        counts,misses = score(vals)
+        assert sorted(counts[1:])==[30-target,target]
+        assert misses==[(g,q) for g in (1,2) for q in (3,5) if q not in moduli]
+        print("seventeen",moduli,counts,"faults",misses,flush=True)
+    subsets = [{i:v for i,v in pins.items() if i!=leave} for leave in pins]
+    subsets += [choose(g[:16],v) for g in result.parts for v in (0,1)]
+    for subset in subsets:
+        vals = result.fill(subset,0)
+        assert subset.items()<=vals.items() and result.extends(vals,0)
+        assert not score(vals)[1] and result.fill(subset,1) is None
+    print("pin deletions and uniform sixteen trials",len(subsets),"zero",flush=True)
+
+
 def verify(kappa,exe,seed=772011):
     source = Paired(kappa,3,reverse=2)
     forms,marker,names,bits = restricted(connected_inputs(source),seed)
@@ -100,6 +137,7 @@ def verify(kappa,exe,seed=772011):
         assert broken==[(i,q) for i in (0,1) for q in (3,5) if delta%q]
         print('moved',delta,'raw',raw,'signed',counts,'global',aggregate,'errors',
               broken,'of',len(source.rows),flush=True)
+    partial(source,result,forms,inverse,names)
 
 
 if __name__=='__main__':

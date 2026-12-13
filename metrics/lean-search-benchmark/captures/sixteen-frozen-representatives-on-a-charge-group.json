@@ -1,0 +1,13 @@
+{
+  "id": "sixteen-frozen-representatives-on-a-charge-group",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem absorbSixteen (n t pos neg : ℕ)\n    (low : 15 ≤ t) (high : t+15 ≤ n) (pins : pos+neg ≤ 16) :\n    (pos ≤ t ∧ t+neg ≤ n) ∨\n      (pos = 16 ∧ neg = 0 ∧ pos ≤ t+15 ∧ t+15 ≤ n) ∨\n      (neg = 16 ∧ pos = 0 ∧ pos ≤ t-15 ∧ t-15+neg ≤ n)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/identifying-disconnected-charge-groups-from-untyped-diagonal-forms",
+    "captured_at": "2026-12-13T22:47:31+00:00",
+    "head": "40a5bca5f796305856fafb1c61498501c7dc0745"
+  }
+}
