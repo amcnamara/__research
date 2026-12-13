@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:26 UTC · Two opposite ports suffice at exactly seven contacts
+
+[One silent rotation](branches/pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker.md) on simple connected bipartite seven-regular unit conflicts is equivalent to relative approximation of $`\#\mathrm{BIS}`$ at quarter error and every fixed positive error below $D_*=0.2953374448633902\ldots$. This covers both the physical XOR and the joint two names. The earlier classical algorithm attains the endpoint. A single deficit would violate bipartite degree balance. The proof joins opposite deficits with a uniform error bound for every normalized event.
+
 ## December 13, 06:25 UTC · The typical regular syndrome
 
 [Counting distinct syndromes](branches/the-protected-phase-on-uniform-reached-syndromes.md) after compressing free auxiliary pairs gives a polynomial phase switch with trace error at most $2\cdot 2^{-0.0015N}$ for a syndrome min-entropy loss at most $0.03N$ bits. This includes a coherent reference. On systematic layouts a caller reveals a relative phase mistake at loss rate 0.03395880210… for this rule. The particular normalized SAT syndrome can still return the wrong answer.

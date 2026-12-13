@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two reflected arms before a direct mark](pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker.md) preserve bipartiteness and exact degree seven. In the six-vertex half with 168 one-cell chains the true silent probability is 0.5676733, compared with 0.5823053 after dropping dependence between the chain ends. At the two numbered 98-cell controls the earlier range coin passes quarter error in both signs. Hardness at this tolerance uses growing graphs.
+
 [Three changed singleton images](the-same-prism-marker-with-different-activation-weights.md) leave every boundary count fixed on a connected ring of paired triangles. Across the two possible directions of the local bias, any sampler seeing only the tables and the support of real routes incurs worst-case total variation tending to one on the activated primary words. The marker itself has exact odds $1:16^r$ and the full inputs disclose the bias.
 
 [A prescribed number of distinct tens](counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md) separates the two-name task at layer eight after seven layers with degree at most six. A simple bipartite six-cycle comparison at 750,556 has gap above .500000000145 in ground XOR probability. For 750,555 or fewer the certified total error is below .249999999971. The lower comparison uses compact integer arithmetic. The separate numbered controls share the same decoded frame.

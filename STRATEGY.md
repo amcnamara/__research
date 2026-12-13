@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:26 UTC · Price both ends of the completion
+
+Grant [Narang's regular whole-count construction](https://arxiv.org/pdf/2610.38164#page=15). In the [marked comparison](branches/pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker.md) retaining two occupied endpoints changes only the last entry of the independent table by a relative factor $1-\delta_L$ with $\delta_L\le4^{-L}$. Charge all copied attachments before conditioning. The regular source then allows one direct chain or six chains per side position and the opposite tilt in the edge-deletion formula.
+
 ## December 13, 06:25 UTC · How diffuse can the hard input be
 
 [The typical-case reader](branches/the-protected-phase-on-uniform-reached-syndromes.md) handles an exponentially broad range of weights per syndrome. To test a computational implication for any reader, place the chosen SAT comparison inside a syndrome distribution prepared without a witness. A detectable relative phase requires a reference with known value. Charge all randomness and spaces against the distinct reached set.
