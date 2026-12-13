@@ -1,0 +1,13 @@
+{
+  "id": "balancing-demand-after-adaptive-token-pins",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Two sets of k tokens must inject into sites of opposite Boolean signs, with 2k+13 available sites. Show the residual capacity after any adaptive sequence of at most floor(k/4) ticket replies reserving at most four signs per call. Prove that each of the two numerical sector targets remains attainable by extending an arbitrary party of reserved slots and that both equations on one target are impossible. Demonstrate an online extension after arbitrary forgotten replies using an invariant on bounded lists.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pinning-growing-sets-of-records-in-coprime-moving-charges",
+    "captured_at": "2026-12-13T20:05:35+00:00",
+    "head": "7830f7169168e90ffc34c06cc4825ca68dcbbc71"
+  }
+}
