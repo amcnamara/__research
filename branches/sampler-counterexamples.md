@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Preassigned primaries before a balanced split](branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md). On $m$ nested tripartite cells each of $m/5$ disjoint five-cell subtrees needs a preassigned primary on every satisfiable branch of that scheme. Charging the whole two-sign forest instead gives the exact expected-polynomial pair sampler. The single-cell and Fano cases passed their older logarithmic fallback. Both signs of the physical marker were checked on 110 assignments with canonical numbering and implicit native repetitions.
+
 [Two discounted hubs](pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md) above an arbitrary cycle defeat the refined physical midpoint by more than .255. The stopped odds certificate works on the same inputs. An induced radius-eight ball with one half-weight endpoint can still admit two completions more than .50047 apart. The sharpness test uses compact tree sizes and fixed signs.
 
 [Distance four between degree-seven sites](branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md) allows simple connected unit graphs of the same size with a common marked neighborhood to any fixed radius. Their two-name XOR probabilities differ by more than .50055 at the floor. The complete-input calibration instead uses a .50045 separation and one six-regular count. At spacing five both physical signs admit a quarter draw.

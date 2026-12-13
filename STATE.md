@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:49 UTC · Charging both signs in a guarded measurement
+
+The [combined guard reader](branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md) prices all components at both values of a proposed primary name. A strict drop in the sum of $e(2e-1)$, with $e$ the excess over two literals per row, bounds even an unsuccessful search. After acceptance, polynomial delay gives the exact two-name draw in expected polynomial time and the fixed-time guarantee strictly below quarter error. A nested family forces any successful use of the previous half rule on its satisfiable inputs to preassign at least one primary per five cells. The common default survives the one sign change that eliminates all marked words. The general two-name and conditional complexity objectives remain open.
+
 ## December 13, 06:46 UTC · Sampling open paths in a measured prism
 
 [A weighted proposal over switch positions](branches/sampling-switch-positions-on-open-paths-of-prism-triangles.md) gives a polynomial-time thermal exterior sampler to any inverse-polynomial accuracy when $O(\log n/\log\log n)$ paired triangles lack a fixed request, every other triangle has one, and the residual closed orbits have maximum degree five. It is exact in expected polynomial time given efficient exact residual counts. The general three-cycle sampler remains open.

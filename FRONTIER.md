@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:49 UTC · A first split beyond the half rule
+
+The [joint charge across both signs](branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md) recovers the earlier 42-word refusal and the two seven-line controls. Their old logarithmic pin method also fits. On 134,460 labels that method needs 408 pins against 18, and the enlarged reader still obtains a marked cover or certifies none. The next test is a growing bank with many names and few compatible settings. Charge failed searches for the bank and compare with the implication-chain and single-name constructors on identical signed inputs.
+
 ## December 13, 06:45 UTC · An outside report in the three-block grid
 
 [The side-nine result](branches/overlapping-cubes-force-the-seventeenth-run-on-three-free-hall-blocks.md) rules out 16 runs on three free side-three blocks. With an added singleton its word has no favorite index on the three axes. Check whether such an outside word must control every high edge, or whether an isolated change can prevent the induction through lower settings. A universal extension to sixteen independent singletons would reach the next inversion threshold.

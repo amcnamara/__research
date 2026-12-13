@@ -13938,3 +13938,10 @@ experiments/check_open_prism_path_draws_on_numbered_bundles.py	947
 lean/PrismSwitchEnvelope.lean	947
 decision/sample-open-implication-paths-on-measured-prism-triangles	947
 passage/c91efe515b3bfec1	947
+branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md	947
+experiments/paying_for_unbalanced_branches_of_a_signed_prism_guard.py	947
+experiments/check_unbalanced_branches_of_a_signed_prism_guard.py	947
+experiments/numbered_measurements_for_unbalanced_prism_guards.py	947
+lean/UnbalancedGuardBudget.lean	947
+decision/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard	947
+passage/dc91e51efa6e4f55	947
