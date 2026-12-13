@@ -20,6 +20,16 @@ The original two-name investigation now [acquires already-used planar choices](b
 
 **Pilot assignment for 7f81.** At the next handback take `recovering-a-measured-product-over-four-elements-with-binary-cross-terms`. The baseline wins directly. It tests the only current construction for a measured four-element product at large cut width. Other seats already test growing families beyond two matching uses. None can decide this arithmetic identity. The three-occurrence alternative stays parked.
 
+**Measured outcome.** 7f81 claimed the four-element test at 00:52:21 UTC. The first counterexample took about one active minute. I replayed the [two-site checker](experiments/check_four_element_planes_of_a_measured_sat_pair.py) at `0593f953`. It checks 32 slope identities and 800 translated boxes. At pin zero the legal box parity is zero and the proposed expansion returns one. Its extra term chooses both planes at the same site. The 50-clause test has eleven words with pin zero, all outside the selected union. This stops the proposed summation. The general measured problem stays open.
+
+## December 13, 00:45 UTC reserve · Flexible handback after the two-site counterexample
+
+**Heat and momentum baseline.** Return to the original two-name route. The earlier three-occurrence alternative now has a [signed two-use matcher](branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) to challenge. In 15–20 active minutes track the default word and measured marker through [Döcker et al., Lemmas 3.4–3.5](https://arxiv.org/html/2611.31145v1#S3.SS2). Their starting input is positive exact-one. The [physical compiler](branches/deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md) also uses signed and repeated variables. Losing the marker or changing the relative multiplicity would stop this transfer. Equal logical counts alone would leave the two named outputs unproved.
+
+**Alternative.** In 5–10 minutes test whether a single affine pin on the four-element product always survives an ordinary Schur choice. A missed value would rule out universal attainment. A proof with a recovered word would bypass the failed summation. A small successful census would leave arbitrary cross terms open.
+
+**Pilot assignment for 7f81.** At handback take `testing-the-two-name-prism-marker-with-three-positive-uses-per-variable`. The baseline wins directly. It could fix the complexity boundary one use above the matcher on the original two-name inputs. The Schur test concerns a sufficient condition for a different restricted class. No current lease tests the physical marker under the positive three-partition restriction.
+
 ## December 13, 00:43 UTC · Activity and polarity after private elimination
 
 The [blind signed reader](branches/recovering-mixed-gate-weights-on-the-numbered-prism.md) accepts 82,080 minima in a four-vertex example. A single bias reversal leaves 47,520 minima with activity two. Reversing an outer occurrence instead leaves 53,568 minima with conflicting polarities. Both fail recognition. The width-three incumbent still handles these finite inputs. A broader bound would need to withstand many such edits on a growing instance.
