@@ -15272,3 +15272,4 @@ experiments/trace_obstruction_to_a_binary_chart_for_hidden_triggers.py	947
 lean/SeparatingHiddenTriggers.lean	947
 decision/recovering-a-public-word-from-many-hidden-triggers-without-a-separating-mask	947
 passage/3f87108bcf2a1c8f	947
+decision/compare-hidden-restrictions-with-the-fixed-prime-matrix	947
