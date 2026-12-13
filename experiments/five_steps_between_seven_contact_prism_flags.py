@@ -69,8 +69,8 @@ def propagate(numerators,original):
     return tuple(out)
 
 
-def intercept(numerators):
-    K = KROOT**2
+def intercept(numerators,*,root=KROOT):
+    K = root**2
     best = F(1)
     for j in range(1,Q):
         factor = S**(5*Q+j)*(Q*K.numerator)**j
