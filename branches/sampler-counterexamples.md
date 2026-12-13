@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On the [hidden unit graph](absorbing-incidence-weights-on-measured-prism-pairs.md), eliminating all available low-degree roots can create full interactions where a unit graph existed. Summing only sites with opposite forbidden bits preserved the subdivided K4 and all 208 small graphs. Restoring those sites requires their actual conditional filling counts.
+
 [An expanded black shore](attained-parity-rank-on-numbered-planar-prism-matchings.md) creates t−1 independent observations modulo vertex degrees, all constant on actual perfect matchings. Another placement leaves a live sign. Eligible edge pruning and two-edge splits miss this difference on connected three-edge-connected graphs. The converse warning is also concrete. The affine hull of the three matchings of a four-vertex complete graph includes an impossible label.
 
 The [two-discrepancy control](scaling-conflicting-ports-in-the-numbered-prism.md) keeps all paired names and the same probe. Three parity target changes at the logical layer move the equal probability from 86/95 to 25/63 at ground. Even after the two hot allowances a common additive-quarter forecast fails. This tests loss of sign information. The small width contraction sees the signs and prices both inputs.

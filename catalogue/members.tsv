@@ -13260,3 +13260,11 @@ experiments/check_a_single_service_exchange_in_the_three_partition_sat_prism.py	
 experiments/check_ordered_private_sat_paths_from_truth_tables.py	947
 decision/compile-three-positive-service-partitions-at-two-unmeasured-sat-names	947
 passage/288c794c37639eaf	947
+experiments/absorbing_incidence_weights_on_measured_prism_pairs.py	947
+experiments/check_absorbing_incidence_weights_on_measured_prism_pairs.py	947
+branches/absorbing-incidence-weights-on-measured-prism-pairs.md	947
+lean/PrismIncidenceWeights.lean	947
+experiments/check_opposed_centers_on_growing_prism_graphs.py	947
+experiments/unobserved_name_pairs_for_a_bounded_prism_census.py	947
+decision/absorbing-incidence-weights-on-measured-prism-pairs	947
+passage/808d5ffd1dd4e92d	947

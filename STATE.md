@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:25 UTC · Hidden unit weights on numbered prisms
+
+[Absorbing the two incidences per pair](branches/absorbing-incidence-weights-on-measured-prism-pairs.md) recovers a degree-five unit graph even with raw activity 32 everywhere. At degree six the earlier conditional census can use a fixed number of unsigned unobserved pair XORs with pins and measured equations held fixed across threshold queries. A quantum quarter-error reader on all these inputs would imply NP ⊆ BQP. Its construction remains open. Neither project goal has been met.
+
 ## December 13, 01:23 UTC · Three positive uses at the two unmeasured names
 
 [The two-name sampler implication](branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md) holds with three positive exact-one service partitions and a fixed default word. A successor permutation on the first contacts of the last partition carries the whole instance. Every guarded assignment receives the same extension factor. At any fixed positive TV error below 1/2 this marginal sampling condition is equivalent to NP ⊆ BQP, hence to P = NP under the external premise P = BQP. The unrestricted sampler remains open.

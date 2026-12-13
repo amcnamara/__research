@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The [absorbed incidence sampler](../branches/absorbing-incidence-weights-on-measured-prism-pairs.md) handles the 320 and 576 ground sectors before a single parity-target edit leaves 544 grounds. Their two-name probabilities at the floor are 13/14 and 1/17. In the degree-six transfer, calibration selects which unobserved pairs enter the unsigned majority without changing the measured law. Family 947.
+
 [Compile three positive service partitions](../branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md) with constant extension multiplicity and a common default at two unobserved Boolean names. A successor permutation carries the SAT instance at fixed size. This preserves the conditional sampling equivalence beyond the signed two-use matching construction. Family 947.
 
 Family 947. [Error and private memory after a delayed prism disclosure](../branches/how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md). Mixed bases attain the leading one-mark error and memory. For adjacent weights the polar map uses exponentially fewer possible states than a classical record. Both physical layouts preserve every programmed tag through repair.

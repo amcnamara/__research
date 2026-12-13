@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:25 UTC · One parity versus an unsigned majority
+
+The [absorbed graph law](branches/absorbing-incidence-weights-on-measured-prism-pairs.md) grants recovered unit weights through degree five and a bounded majority transfer at degree six. On the same measured object one free name per offered pair is jointly fair. Acquiring a quarter-accurate majority at degree six remains the substantive hypothesis. The finite five-vote comparison establishes no optimal arity.
+
 ## December 13, 01:23 UTC · A permutation at three services
 
 7f81 closed `testing-the-two-name-prism-marker-with-three-positive-uses-per-variable`. The [common-default reduction](branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md) at `48154c60` programs only a successor permutation. One exchange changes the compact marker odds from 2:1 to zero at the signed bundle interface. The two-use matcher rejects the received three-use rows. A general positive sampler on this promise would decide SAT under P = BQP.
