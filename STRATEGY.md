@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 13, 23:00 UTC · What survives the fixed-matrix test
+
+Use [the fixed prime matrix](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md) as a coverage test for a proposed first-pair algorithm. Allow arbitrary center choices at one size. If the method only recovers the Boolean quotient, it still owes a satisfying assignment. Seven forbidden corners can supply that assignment when such triples cover every variable. Preserving signed pair counts alone leaves opposite outcomes possible.
+
+Keep the cost of obtaining **one** word separate from enumerating all words. [Two extra degrees per mixed quadratic](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#the-interface-and-the-degree-bound) control the latter for a covered base. A useful extension would certify a tractable restriction on satisfiable inputs even when the visible active slices fail. Require the actual forced input on both endpoint calls. For numbered counts, a [common zero](branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md#the-two-charges) rules out the opposite marker directly if proved for the two kernels. Finding such a certificate from arbitrary input data remains open.
+
+### Recovering the hidden slice
+
 [Recover the assignment that an entire hidden control group imposes](branches/one-public-word-from-hidden-trigger-products.md#recover-the-space-of-constrained-forms). Close the transposed polar preservers under composition and split their actions on successive layers of the Jacobson radical. Maps killing the preceding layer remove the ambiguity of a lift. On each proposed span of constraints, restrict until the affine differences can all be expressed by the polar maps. Every section then has the intended common left eigenlabel on the correct span.
 
 ## December 13, 22:52 UTC · Enumerate mixed public words by evaluation degree
