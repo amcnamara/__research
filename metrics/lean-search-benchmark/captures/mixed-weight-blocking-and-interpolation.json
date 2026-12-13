@@ -1,0 +1,13 @@
+{
+  "id": "mixed-weight-blocking-and-interpolation",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For integer t,u with |t|,|u| ≤ 6, u ≡ t mod 3, u ≡ 2t mod 5, show the segment between 0 and 13t contains some x with x+t ≡ 0 mod 15. For arbitrary a,b ∈ Int and p ∈ {3,5} find a projective point either (0,1) or (1,i) with i∈[0,p) whose dot product with (a,b) vanishes modulo p.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/bounding-repetitions-for-arbitrary-projected-charge-generators",
+    "captured_at": "2026-12-13T21:25:05+00:00",
+    "head": "4b524cd94cbd9e5242fd508cc2c191c0934afb9f"
+  }
+}
