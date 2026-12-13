@@ -1,0 +1,13 @@
+{
+  "id": "covering-one-five-color-event-with-repeated-plane-records",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem fiveParts {Ω : Type} [DecidableEq Ω] (x p q s : Finset Ω) (m : ℕ)\n    (hx : x.card = 5 * m) (hp : p.card ≤ m) (hq : q.card ≤ m)\n    (hs : s.card ≤ m ∨ s.card = 3 * m ∨ 10 * m ≤ s.card)\n    (hcover : x ⊆ p ∪ q ∪ s) (hrev : s ⊆ x ∪ p ∪ q) :\n    p.card = m ∧ q.card = m ∧ s.card = 3 * m ∧ x = p ∪ q ∪ s",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/identifying-disconnected-charge-groups-from-untyped-diagonal-forms",
+    "captured_at": "2026-12-13T22:44:30+00:00",
+    "head": "8a0c8b49a775623457497d6f2afa3cd3b23c3803"
+  }
+}

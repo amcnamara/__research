@@ -93,7 +93,7 @@ def orientations(n, rows, constraints):
     return reverse,side
 
 
-def paired_received(forms,marker):
+def paired_received(forms,marker,*,evidence=None):
     p = Counter(forms)
     first = {}
     for i,f in enumerate(forms):
@@ -117,8 +117,12 @@ def paired_received(forms,marker):
     heavy = {u for u in colors if p[u]>=2}
     left = {x:v for x in ends if (v:=[u for u in heavy if u^x in heavy])}
     aux = ends,colors,left
+    if evidence is not None:
+        evidence.update(terminals=ends, unmated=colors, shifts={})
     def zero(f):
-        side, = [s for s in range(2) if zero_side(p,aux,f^s)]
+        (side,hit), = [(s,h) for s in range(2) if (h:=zero_side(p,aux,f^s))]
+        if evidence is not None:
+            evidence['shifts'][f] = hit[:2]
         return side  # f^side is the raw zero event
     raw = [zero(f) for f in sites]
     bzero = zero(marker)
