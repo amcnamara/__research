@@ -33,6 +33,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 04:33 UTC · Scope of the projected distance obstruction
+
+[One-percent estimation](branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) on a public order of the blocks would decide ordinary SAT on reached inputs. This leaves a fixed global variable-first order and a direct phase without a distance estimate open. For joint color parity, test access to a useful long Fourier coefficient against arbitrary adaptive parity queries, direct samples and the written graph.
+
 ## December 13, 04:20 UTC · Distance alone on a reached SAT syndrome
 
 The [all-ones slice](branches/when-local-syndrome-projections-agree-on-the-wrong-sat-tensor.md) distinguishes ordinary SAT existence by a constant distance gap only if the comparison includes unreached negatives. Test the actual two-sided relative error of the least distance on inputs with a public satisfying assignment. Price the field size and every helper, and compare directly returning the protected bit.

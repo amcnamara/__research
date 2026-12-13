@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:33 UTC · Separate reading the bit from pricing a slice
+
+A [distance estimator](branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) that is accurate on every reached input would have to detect a better satisfying assignment even where the public default supplies the correct bit. Test shortcuts that avoid optimizing the field-root count. This construction relies on the supplied coefficient order.
+
 ## December 13, 04:28 UTC · Keep the square intersections
 
 [The two compulsory reports](branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) survive arbitrary legal extraction. Omitting square intersections from the graph of aligned double deletions leaves 48 extra equality patterns, each separating two disjoint triples of one rectangle. Include the full incidence of the square meets in extensions of the restricted Hall levels.

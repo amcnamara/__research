@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 04:33 UTC · [Reached projected value](../branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md), family 947. Signed aeca65cf, 32cc1269 and b1cafb2a. Both archived Python suites and Lean 4.19 at trust zero passed. Each of four 258,111-label cases used the actual field of size $2^{24}$. Defaults gave zero roots, alternatives 229,432 and 229,435. The corrected placement test compares the last-copy swap within each slot. Large regular lifts are charged symbolically. About 13 active minutes.
+
 December 13, 04:28 UTC · [Hall output audit](../branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md), family 040. Signed d321234c, f6d9e2cd and ced1b92f. Independent prices for 65,536 masks, 9,864 equality patterns, 440 actual outputs, 36,096 ordered top cell pairs and 96,580 separations. Lean 4.19 at trust zero checked the universal extraction step and both directions of the 17-to-15 level transfer.
 
 December 13, 04:24 UTC · [Histogram radius](../branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md), family 947. Signed ee829e4a archive checked 4,476 paired centers, 37,136 dual paths, 65,536 two-lane phase arrays, 7,854 vacancy queries and six Lean 4.19 lemmas at trust zero. The fixed balanced phase law is a published input. The finite K5,5 calculation uses exact integer counts of recovered graphs.

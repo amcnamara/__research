@@ -13551,3 +13551,9 @@ lean/HallNineNameReports.lean	040
 experiments/check_raw_hall_rectangles_by_permutation_bottlenecks.py	040
 decision/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle	040
 passage/9a5f835c96e0cfd5	040
+experiments/projected_distance_on_reached_regular_sat_syndromes.py	947
+experiments/check_public_default_and_alternative_in_one_actual_prism_slice.py	947
+lean/ProjectedSatPlacement.lean	947
+branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md	947
+decision/estimate-the-projected-sat-distance-with-a-public-reaching-assignment	947
+passage/8682d216210ce765	947

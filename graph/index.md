@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The least projected distance](../branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) with a public reaching assignment already decides ordinary SAT to one percent relative error. Every regular instance in this comparison has a known marked bit. The reduction uses a public permutation of blocks before encoding.
+
 [The full nine-name reply](../branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) uses the companion floors and permutation bottlenecks. The level-capped aligned doubles induce a bipartite graph without a strong link. The local rule for every fixed extraction forces a common actual reply.
 
 Family 947. [Two closures of a prism attachment](../branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md) hide a normalized gap above one half from identical marked balls, with the sharp Θ(n/log n) order from empty distance layers. The counts remain available globally by treewidth.

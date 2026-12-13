@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:33 UTC · One projected value on reached inputs
+
+[The all-ones slice](branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) of a regular SAT syndrome can encode ordinary SAT even when a satisfying word and the marked sign are supplied. Nine copies separate one-percent relative estimates at $123/500$ of the slice length. Both orientations and both answers are reached at delay $N/8$. The public order keeps each copy’s blocks together. The general phase reader remains open.
+
 ## December 13, 04:28 UTC · Whole Hall replies
 
 [The independent comparison](branches/forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) forces one actual nine-name set in the other block after deletion of any required top cell under a 17-run cap. This includes all cells of an overfull top. The reduction to 15 runs holds for each fixed pair of raw reports. Testing feasibility of the residual products remains separate.
