@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:40 UTC · One Hall coordinate before the guard
+
+[The two live orientations](branches/one-hall-coordinate-before-the-guard.md) agree on a 3,978-entry control with 94,839 comparable pairs. Two tests using a fourth puncture rule out this selection of terminal names, even after forgetting all but 23. Arbitrary terminal choices still leave 33 versus 34.
+
 ## December 13, 19:34 UTC · Seven contacts away from both targets
 
 [Two untouched targets](branches/two-untouched-targets-at-seven-prism-contacts.md) at seven distinct contacts admit a classical polynomial draw of either signed pair with total variation below 0.2492. Two tighter vacancy inequalities suffice for all three reference measures. Touching a target at seven gives the [independent-set counting comparison](branches/seven-prism-contacts-with-one-target-untouched.md). Neither statement resolves the coupled coloring case or the project objectives.

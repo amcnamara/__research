@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [One Hall coordinate before the guard](../branches/one-hall-coordinate-before-the-guard.md). A common orientation passes the unguarded comparisons. Twenty-three paid letters already prevent extension through a fourth puncture.
+
 [Give the two-name draw for seven contacts missing both targets](../branches/two-untouched-targets-at-seven-prism-contacts.md), family 947. The same corner bounds work independently for the two orders of the free targets and their geometric mean. The signed output has total variation below 0.2492 at registered heat.
 
 [The independent tied-end test](../branches/four-label-coverage-of-the-tied-syndrome-paths.md) compares every compatible order on six eight-label controls and both marked signs. At 72 labels a connected triple-covering family has at least 1,024 orders.

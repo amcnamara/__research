@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:40 UTC · A global restriction on the remaining Hall labels
+
+[The unguarded orientation alone](branches/one-hall-coordinate-before-the-guard.md) admits simultaneous tables. For a live symbol with an ordinary answer, examine the terminal slice specifying that symbol and a puncture where the answer can be lost. Opposing disagreements on the slice would lower both restrictions to their floor. For a switched live symbol compare the disabled highs through the same parent.
+
 ## December 13, 19:33 UTC · Four labels settle the order of connected syndrome paths
 
 [The independent tied-end test](branches/four-label-coverage-of-the-tied-syndrome-paths.md) shows that even a connected family covering all triples can leave exponentially many internal swaps. The open comparison is how much order information the affine chart actually needs. The proof only prices path data.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:40 UTC · Read a disabled Hall assignment through the fourth puncture
+
+[Restoring a guard](branches/one-hall-coordinate-before-the-guard.md) gives a common parent of two incomparable inputs. [Lean](lean/HallBeforeGuard.lean) checks why a high disabled answer fixes a live enabled symbol there, and how a further loss excludes both choices.
+
 ## December 13, 19:34 UTC · Bound the two orders before taking a geometric mean
 
 [Keep either marked endpoint free in the denominator](branches/two-untouched-targets-at-seven-prism-contacts.md) and use the same slope for every key and order. The comparison transfers to the geometric reference by a between-values inequality even on negative residuals. The stronger bounds come from two extra inequalities on genuine unit roots. An interval wider than half from the old corners did not establish a counting gap.
