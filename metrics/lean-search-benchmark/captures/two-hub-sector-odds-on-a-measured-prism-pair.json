@@ -1,0 +1,13 @@
+{
+  "id": "two-hub-sector-odds-on-a-measured-prism-pair",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For d,a,c in [0,1] the roots each have odds R=d(1+a+(a+c)d)/(1+2ad+cd²). Show monotonicity in d, a and c, and verify the two 12-switch inward bounds on 1/(1+2R) have half-gap > 1/4+2^(-20)+1/20000.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair",
+    "captured_at": "2026-12-13T07:35:27+00:00",
+    "head": "b7078c206f6c55e2abf16ea0df836fd43505f915"
+  }
+}
