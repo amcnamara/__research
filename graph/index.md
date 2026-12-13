@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Recomputing the cubic tests](../branches/when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md) decides both previous marker examples. On each of two uniquely satisfiable inputs, 28,257 positive records survive testing one at a time under the wrong marker. Every trial permits a supported signed table and satisfies the newly rejected scalar equations. The extension to growing pin sets uses Chan and Ng’s conditioned hierarchy theorem.
+
 Family 040. [One genuine return saves an inversion](../branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md). Two free three-by-three blocks require eleven runs instead of twelve. [The mixed rooted proof and the surviving line restriction](../branches/a-triangle-against-a-square-before-the-hall-switch.md) separate this result from two free four-by-four blocks.
 
 [Complete activation fibers and conditional bias](../branches/the-same-prism-marker-with-different-activation-weights.md) verifies the placement weight at both labels. Altering three singleton images preserves every open boundary count while changing the active bit law.

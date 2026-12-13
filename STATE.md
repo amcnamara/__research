@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:14 UTC · Recomputing the projections after each tentative pin
+
+[Testing the wrong marker](branches/when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md) by pinning a record and recalculating the rejected addresses rules out both active sectors of the coprime example. On a new 8,692-clause signing for each marked value, 28,257 records at the wrong answer persist through every deletion round. Each formula has a unique solution. An ordinary reader can resolve the pigeonhole contradiction by counting.
+
 ## December 13, 06:00 UTC · Finding splits on the numbered SAT input
 
 **Stronger restricted sampler.** At 05:00 the [double-split reader](branches/reading-the-guarded-sat-marker-after-both-prism-splits.md) handled binary guards and logarithmic total clause excess above two. The [signed inverse](branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) at `ed04eaf1` and [component reader](branches/finding-balanced-branches-in-a-signed-prism-guard.md) at `b1fbe220`, integrated at `fad5a67e`, now cover growing three-connected ternary grids where every fixed strong q-Horn backdoor meets every cell. From the numbered input, frame, observations and addresses, the reader finds a branching tree or declines. On acceptance it samples the two names exactly in classical expected polynomial time, including heat, or within quarter total variation in fixed polynomial time. **Unrestricted status unchanged.** A uniform polynomial-time quantum quarter-error sampler on every guarded input would put SAT in BQP and would yield P = NP under the external premise P = BQP. The arbitrary-input sampler, the conditional milestone and the unconditional resolution all remain open.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:14 UTC · Separate exceptional syndromes from typical ones
+
+[Repeated local pinning](branches/when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md) still misses global injectivity on a small explicit input. A growing extension depends on the conditioned hierarchy theorem of Chan and Ng. To assess the effect on the private phase, count the reached syndromes that resist an ordinary ambient code decoder, including all auxiliary degrees of freedom. The worst-case compiler must also handle the particular SAT syndrome.
+
 ## December 13, 06:00 UTC · Price the choices that survive a split
 
 Preserve the [signed guard inverse](branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) and the [component test](branches/finding-balanced-branches-in-a-signed-prism-guard.md). The first split may change the partition in both signs. Count trials before accepting the tree, restore vanished primary bits on each path and charge the hot restart separately. Try the 42-word tripartite refusal before investing in more balanced trees. For an unbalanced search, bound total work weighted by the chance of reaching a costly suffix. If the two constant words alone force the requested accuracy, price their contribution before attempting enumeration.

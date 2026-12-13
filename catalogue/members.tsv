@@ -13838,3 +13838,6 @@ branches/a-triangle-against-a-square-before-the-hall-switch.md	040
 experiments/check_puncture_cycles_and_the_missing_square_meets.py	040
 decision/carrying-the-free-hall-puncture-grid-through-arbitrary-singleton-deletions	040
 passage/0126d9718d5fe6b9	040
+branches/when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md	947
+decision/recompute-the-cubic-sat-rejections-after-every-tentative-record	947
+passage/f4ddad5871dca52d	947
