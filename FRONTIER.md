@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:36 UTC · Four-terminal boundary test
+
+[Measured three-edge attachments](branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md) permit all signed odd tables. At four terminals a planar Pfaffian realization imposes an identity. The next useful test needs an acquired cut family with many signed tables satisfying the identity before an internal edge is disabled, and a way to draw the exterior first while charging every remaining shared parity.
+
 ## December 13, 01:30 UTC · What a recovered degree-six graph leaves undecided
 
 The [bipartite comparison](experiments/bipartite_counts_from_two_ground_shores_of_a_measured_prism.py) at `aa4689b9` can expose the old shore itself. At `62bba9e6` I ran `comparison(G,1,power,bounded=False)` on the complete bipartite graphs with side sizes (1,1), (2,2), (3,3), (1,6) and (2,6), each with powers 1 and the number of vertices. I passed both outputs of `observed_layers` to the [opposed-center reader](experiments/absorbing_incidence_weights_on_measured_prism_pairs.py) from `1da2b772` and counted both probe values independently with `ThreeFillShore`. All ten logical inputs recovered unit activities on both shores. All 151 imported project files matched the pinned revision.

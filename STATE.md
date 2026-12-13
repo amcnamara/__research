@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:36 UTC · Recovered three-edge matching interfaces
+
+The [three-edge contraction](branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md) at 6b3b0a5b recovers the private and shared measurement coordinates on cubic graphs with no smaller cut. The attained rank at 232 and 492 services was five and seven against price two. In both compact numbered layouts one sign exchanged 27 and 9 and moved the requested ground probability from 1/4 to 3/4. All four sampled words failed the clause cutoff.
+
 ## December 13, 01:35 UTC · Earlier coverage of triangular field products
 
 [PR-COMP](branches/product-readout.md#pr-comp-degree-preserving-composition-and-deterministic-witnesses) already recovers the affine span of witnesses for the proposed triangular case. The signed chart and pullback compose directly. The local 3,840-case check is a confirmation.

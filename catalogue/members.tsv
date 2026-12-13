@@ -13305,3 +13305,11 @@ passage/a5279e3f816dccfa	001
 experiments/check_forced_bits_of_one_four_element_product.py	815
 decision/recheck-pr-comp-for-measured-triangular-four-element-products	815
 passage/b295ff4f3076e745	815
+branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md	947
+lean/PrismSignedTriangle.lean	947
+experiments/recovering_three_edge_matching_attachments_on_numbered_prism_shores.py	947
+experiments/check_three_edge_contraction_on_the_numbered_prism_words.py	947
+experiments/check_punctured_ladders_on_three_edge_connected_prism_grids.py	947
+experiments/check_signed_odd_signatures_and_prism_edge_deletions.py	947
+decision/recovering-three-edge-prism-attachments-with-private-and-shared-parities	947
+passage/1f2aaf86b7543f99	947

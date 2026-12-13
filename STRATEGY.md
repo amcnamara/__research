@@ -1,5 +1,7 @@
 # Research strategy
 
+Find [three-edge matching interfaces](branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md) by adding pairs of fundamental cycle columns. Test each occurring shore size and price private equations modulo degrees before counting. For any nonzero odd signed table, turn its chosen nonzero entry to the triple by two leg subdivisions if needed. Lean verifies the common square scale.
+
 Grant [PR-COMP and its field extension](branches/product-readout.md#pr-comp-degree-preserving-composition-and-deterministic-witnesses) before any triangular-product claim. Fixed-degree tests propagate on genuine representatives even with unrestricted coupling between bounded strongly connected components.
 
 When [compressing local planes](branches/rank-two-plane-weights-can-miss-a-measured-sat-product.md) check the family of substitutions over extension fields. The wedge and incidence spaces both have rank nine, but the rank-two locus lies in seven proper linear spaces. The correct weighted scalar can vanish with exponentially high probability under any oblivious prescription. Read the input dependencies before choosing directions.

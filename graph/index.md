@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recover and contract three-edge matching attachments](../branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md). The recovered split handles signed and zero entries beyond every two-edge chain. Both original compact layouts exchange 27 and 9 after one sign change.
+
 [PR-COMP on triangular four-element products](../branches/product-readout.md#december-13-triangular-product-reuse-check) covers the proposed affine basis by direct composition with the earlier signed reader. Local forces checked separately. Prior coverage, family 815.
 
 [Classify rank-two plane weights](../branches/rank-two-plane-weights-can-miss-a-measured-sat-product.md) on a measured field product. One legal parity is evaluable, but exponentially many coefficient-independent tests may be needed even though the union spans. The twelve small tests give a signed chain with an easy assignment. Family 001.
