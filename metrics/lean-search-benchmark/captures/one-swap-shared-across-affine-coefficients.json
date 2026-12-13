@@ -1,0 +1,13 @@
+{
+  "id": "one-swap-shared-across-affine-coefficients",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let V be the additive group of binary affine words. For pairs (x,y) and (x+d,y+d) with d≠0, equality up to interchange forces d=x+y. For t=(a,b,c,e), changing only e by d swaps all four ordered-mask pairs for outer words 2,3 precisely if c=d and a=b=0. A homogeneous evaluation of such a chart has mask weight ≤16 on the 48 cells, incompatible with a free protected pin when there are k copies and at most k/2 extra ones.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs-of-affine-forms",
+    "captured_at": "2026-12-13T20:06:08+00:00",
+    "head": "7830f7169168e90ffc34c06cc4825ca68dcbbc71"
+  }
+}
