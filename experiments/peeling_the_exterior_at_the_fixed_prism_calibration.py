@@ -66,10 +66,15 @@ def test_density(outside):
             and 400*outside.number_of_edges()>=849*m)
 
 
-def dense_interval(shores,degree=5,height=8):
+def dense_interval(shores,degree=5,height=8,*,minimum=False):
     outside,j,a,b = classify(shores,degree,height)
     n0 = 2*sum(degree**i for i in range(height+1))
-    if a!=b or a<=0 or j!=n0+len(outside) or not test_density(outside):
+    valid = test_density(outside)
+    if minimum:
+        valid = (len(outside)>0 and not outside.is_directed() and not outside.is_multigraph()
+                 and not nx.number_of_selfloops(outside) and nx.is_connected(outside)
+                 and all(3<=k<=6 for _,k in outside.degree()))
+    if a!=b or a<=0 or j!=n0+len(outside) or not valid:
         raise ValueError("need common scalar, prescribed length and certified density")
     # B_(n0+m)/B_n0 >= phi^m / 2. This uniform shortcut avoids a
     # high-denominator rational exponent at every new graph order.
@@ -83,7 +88,7 @@ def dense_interval(shores,degree=5,height=8):
     return max(0,p-cost),min(1,p+cost)
 
 
-def from_names(model,pins,pair,degree=5,height=8):
+def from_names(model,pins,pair,degree=5,height=8,*,minimum=False):
     if (len(model.shores)!=2 or len(pair)!=2 or len(set(pair))!=2
             or not set(pair).isdisjoint(pins) or
             any(not set(pair).isdisjoint(p) for p,b in model.observed)):
@@ -98,13 +103,13 @@ def from_names(model,pins,pair,degree=5,height=8):
               for sh,(marks,_,_) in zip(model.shores,effects,strict=True)]
     if any(not marks for _,marks,_ in shores):
         raise ValueError("two edge markers required")
-    l,h = dense_interval(shores,degree,height)
+    l,h = dense_interval(shores,degree,height,minimum=minimum)
     return (1-h,1-l) if effects[0][1] else (l,h)
 
 
-def dense_pair(printed,pins,observations,pair,rng,*,weight=None,degree=5,height=8):
+def dense_pair(printed,pins,observations,pair,rng,*,weight=None,degree=5,height=8,minimum=False):
     model = ParityReference(NumberedCyclicSAT(printed),pins,observations,weight=weight)
-    interval = from_names(model,pins,pair,degree,height)
+    interval = from_names(model,pins,pair,degree,height,minimum=minimum)
     sample = coin(interval,model.fiber.logical_count*model.law.q,rng)
     if sample is None:
         raise ValueError("outside the registered height or precision")
