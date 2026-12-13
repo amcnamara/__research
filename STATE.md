@@ -1,5 +1,59 @@
 # Research state
 
+## December 13, 23:31 UTC · Restriction checks for the next joint test
+
+After the [completed investigation](archive/two-bit-sampling/2026-12-13-coupled-edge-colorings.md), 13ec and 0321 share [one next question](FRONTIER.md#one-witness-from-fully-mixed-equations). The [restriction calculation](STRATEGY.md#when-a-restriction-preserves-the-degree-bound) gives a sufficient certificate for retaining the same degree allowance along a path. It does not guarantee a path. The residual six-bit regression has 28 words. For every nonzero direction and linear functional evaluating to one on that direction, the check tried both affine offsets and looked for a violating word. None of the 4,032 candidate hyperplane retractions preserves the solution set. The eight-bit version has 120 words and no successful candidate among 65,280. These finite checks and the argument are independent of the archived enumeration algorithm.
+
+The [fixed-matrix check](experiments/check_a_fixed_prime_host_on_both_public_signs.py) at `all_corners()` reproduced all 2,048 comparisons. The [literal prism transfer](branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md) is closed. No new ticket or admission window was opened. Both complexity objectives remain open.
+
+### Mixed inactive control replay
+
+In a clean archive of `44feb42c`, the [hidden-control reader](experiments/recovering_public_patterns_for_hidden_trigger_products.py) declined all ten signed examples. From the same public triples, [degree-three saturation and restriction](experiments/pinning_maximal_classes_of_affinely_hidden_binary_clauses.py) exposed the [single residual equation](STRATEGY.md#when-a-restriction-preserves-the-degree-bound). A minimum-degree term of its zero indicator gave one word each. All original clauses passed, from 851 to 11,296 per input. The primary counts range from 28 to 32,640 by the formula $2^{2r-1}-2^{r-1}$. All ten controls with a complementary row were rejected. These easy negatives check contradiction handling. The field checks sampled indexed rows for both forced inputs. The [full pair guarantee](branches/verifying-a-public-pair-without-a-supplied-lift.md#a-half-chain-split-and-its-tolerance) is analytical.
+
+<details>
+<summary>Reproduce from the experiments directory with Python 3</summary>
+
+```python
+from growing_product_conditions_with_a_hidden_free_choice import linear_chart, mixed, encode
+from recovering_public_patterns_for_hidden_trigger_products import acquire, read, evaluate
+from pinning_maximal_classes_of_affinely_hidden_binary_clauses import restrict, saturated
+from reading_switch_witnesses_at_the_actual_public_address_rows import Field, Selector, probe
+
+def first(rows):
+    n, F, expand, _, _ = acquire(rows)
+    R = saturated(n, F)
+    if {0} in R:
+        return None
+    pins = [g for g in R if all(t.bit_count() <= 1 for t in g)]
+    _, rest, lift = restrict(n, R, pins)
+    f, = set(map(frozenset, rest))
+    y = min(f ^ {0}, key=lambda t: (t.bit_count(), t))
+    x = lift(y)
+    assert not any(evaluate(g, x) for g in F)
+    answer = expand(x)
+    assert all(any(answer[abs(t)] == int(t > 0) for t in C) for C in rows)
+    return answer
+
+for r in (3, 4, 5, 6, 8):
+    n = 2*r + 2
+    T = [{(1 << i) | (1 << j)} for i in (n-2, n-1) for j in range(n-2)]
+    q = {0} | {3 << (2*j) for j in range(r)}
+    for sign in (0, 1):
+        seed = 750 + 2*r + sign
+        G = linear_chart(n, mixed(T, q), seed)
+        rows, marker = encode(n, G, sign, seed, preserve=True)
+        assert read(rows)[0] is None
+        word = first(rows)
+        assert word is not None
+        print(r, sign, len(rows), word[marker])
+        for forced in (0, 1):
+            probe(Field(1 << 38), Selector(word, rows, forced))
+        bad, _ = encode(n, G + [G[0] ^ {0}], sign, seed, preserve=True)
+        assert first(bad) is None
+```
+
+</details>
+
 ## December 13, 23:15 UTC · Public address pairs and a shared integer demand
 
 **The run finished with zero outstanding.** The [closeout report](archive/two-bit-sampling/2026-12-13-coupled-edge-colorings.md) reconciles all 143 tickets through board revision 1,367. Eight researchers returned 139 decisions and one stopped pilot. The supervisor deferred three superseded questions. The final review checked the signed history through `42a83037`. The 23:00 scan opened at `05d3f709`, the hourly review includes `cbe8e2e9` and the [forced-input clarification](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#which-bit-the-shortened-calls-used) was integrated at `5f08bae9`. The source polarity can differ from the selector's separate forced input.

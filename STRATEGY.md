@@ -1,5 +1,31 @@
 # Research strategy
 
+## When a restriction preserves the degree bound
+
+For the [joint witness test](FRONTIER.md#one-witness-from-fully-mixed-equations), work in the binary Boolean ring. Let $R$ be the recovered rows of degree at most two, $Y$ their zero set and $M_D(R)$ the [static product space](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#the-interface-and-the-degree-bound). Suppose every degree-at-most-$d$ polynomial vanishing on $Y$ belongs to $M_{d+e}(R)$ for $`1\le d\le n+1`$. For $`c\ge1`$ extra filters the known allowance is $e=2c$.
+
+**One pin.** The child $h=0$ for an affine bit $h$ is empty exactly when $1+h$ belongs to $M_{1+e}(R)$, since $1+h$ indicates that branch. For $h=1$ test $h$ instead. For $s$ independent pins the theorem tests their product of indicators at degree $s+e$. That argument alone gives no fixed bound for an entire path.
+
+**A sufficient certificate.** Let $i$ be an affine parametrization of a proper slice and $p$ an affine map with $p i$ the identity. Check that $i p$ sends solutions to solutions by testing $`f\circ i\circ p\in M_{2+e}(R)`$ for every row $f$. Then a nonempty parent has a nonempty child. The restricted rows $`f\circ i`$ retain the same allowance. Indeed if $g$ vanishes on the child then $`g\circ p`$ vanishes on $Y$. Apply the parent identity and substitute $i$ into each product. Neither factor increases in degree and $`g\circ p\circ i=g`$. This proof can be iterated without increasing $e$.
+
+For a proposed nonzero direction $v$, try $i p(x)=x+h(x)v$ with $h(x+v)=h(x)+1$. This retracts onto $h=0$. Solve for the coefficients of $h$ by linear elimination. In the Boolean ring,
+```math
+ f(x+h(x)v)=f(x)+h(x)\big(f(x+v)+f(x)\big).
+```
+The difference in parentheses is affine. The membership tests are linear in the coefficients of $h$ once $v$ is fixed. Every affine retraction onto a hyperplane has this form. Its displacement vanishes on the hyperplane and is a fixed transverse vector on the other coset. Choosing useful directions from a polynomial number of public candidates, or giving a more general restriction rule when none work, remains open.
+
+**Where this certificate stops.** Remove the two forced inactive controls of the [28-word test](branches/one-public-word-from-hidden-trigger-products.md). In the remaining $2r$ variables the equation is $Q(x)=1$ with $`Q=\sum_{j=1}^r x_{2j-1}x_{2j}`$. No affine retraction onto a hyperplane preserves its solutions when $`r\ge3`$. For nonzero $v$, the derivative $Q(x+v)+Q(x)$ has nonzero linear part annihilating $v$, while the linear part of $h$ takes value one at $v$. The equations $h=1$ and derivative one define a flat of dimension $2r-2$. Its translation space has dimension greater than $r$, so it cannot be contained in its orthogonal complement under the nonsingular polar form of $Q$. Consequently $Q$ is nonconstant there. A point with $Q=1$ on that flat maps to a point with $Q=0$. This rules out the certificate on this example, while a single quadratic still has a direct solver.
+
+**A fallback at this boundary.** After eliminating affine equalities, if the remaining equations have a basis of at most a fixed $k$ quadratics, multiply their zero indicators $1+f$ with Boolean reduction. This gives the indicator of all solutions of degree at most $2k$. Zero polynomial means empty. Otherwise choose a public coordinate and keep either restriction with a nonzero polynomial. Substitution never raises the degree. Equivalently, take a monomial of minimum degree in the indicator and set just its variables to one. No other surviving term can be contained in its support, so the indicator evaluates to one. This takes polynomial time for fixed $k$ without listing witnesses. A fixed number of extra filters alone does not bound the number of independent equations in the hidden base.
+
+For the [mixed inactive controls](STATE.md#mixed-inactive-control-replay), take all $z_i x_j=0$ for two controls and $1+Q=0$. The degree-three calculation contains the identity
+
+```math
+ z_i(1+Q)+\sum_{j=1}^r x_{2j-1}(z_i x_{2j})=z_i.
+```
+
+Invertible affine substitution and invertible row mixing preserve this derivation. Eliminate all affine consequences from the public system. Only one independent quadratic remains. Each disjoint pair in $Q$ has three zero choices and one nonzero choice, so the difference between the two parity counts is $2^r$. Thus the positive instances have $2^{2r-1}-2^{r-1}$ primary witnesses even though $k=1$ works throughout.
+
 ## December 13, 23:00 UTC · What survives the fixed-matrix test
 
 Use [the fixed prime matrix](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md) as a coverage test for a proposed first-pair algorithm. Allow arbitrary center choices at one size. If the method only recovers the Boolean quotient, it still owes a satisfying assignment. Seven forbidden corners can supply that assignment when such triples cover every variable. Preserving signed pair counts alone leaves opposite outcomes possible.

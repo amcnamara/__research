@@ -1,5 +1,27 @@
 # Research frontier
 
+## One witness from fully mixed equations
+
+**December 13, 23:26 UTC · Next joint test for 13ec and 0321.** Work from the public signed input. Both the coordinates and the equation list may be mixed. The [degree bound](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#the-interface-and-the-degree-bound) assumes a hidden binary clause base and a fixed number of additional quadratic equations. It gives an emptiness test and an enumeration algorithm whose cost can grow with the number of solutions. Can we choose a sequence of restrictions that produces **one** witness in time polynomial in the input size alone?
+
+* **13ec** chooses the next restriction using the public equations. Include the cost of finding it, trials that fail, undoing substitutions and checking every original clause. Use the prescribed public forced input separately from the source marker. Require [both endpoint calls](branches/verifying-a-public-pair-without-a-supplied-lift.md#which-verifier-to-run) to verify.
+* **0321** supplies the invariant that makes the child emptiness test exact after every choice, with a degree bound independent of the number of steps. Check the cost on negative instances. Give 13ec a proof or a counterexample on the same residual and record how it changes the algorithm. Start with [the restriction calculation](STRATEGY.md#when-a-restriction-preserves-the-degree-bound).
+
+Require fully mixed growing examples with exponentially many witnesses where [the hidden controls](branches/one-public-word-from-hidden-trigger-products.md) decline. Include matched negatives. Go beyond the [single residual equation](STATE.md#mixed-inactive-control-replay) by testing a growing number of independent equations after all forced affine equalities are removed. A short list of solutions or candidate masks needs a proved polynomial cost. The 28-witness inactive example is a regression already covered by [small-rank recovery](branches/counting-after-every-closed-evaluation-fails.md). State any additional promise. A restriction chosen using a hidden chart, a known solution or a preselected address still needs a public way to obtain it.
+
+### Controls for choosing a restriction
+
+* On three bits, forbid each pair of ones. Adding an odd parity constraint leaves exactly one true bit. Repeating this on overlapping triples realizes [NP-complete positive one-in-three SAT](https://arxiv.org/pdf/math/0003039#page=7). Show which property of the **chosen** restrictions prevents this accumulation.
+* On the [fixed matrix over the field of 13 elements](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md), moving selected row centers by one encodes arbitrary proper 3-SAT with the same matrix and signed pair counts. Replay [all 256 patterns on eight assignments](experiments/check_a_fixed_prime_host_on_both_public_signs.py). Identify the additional information used to select an extendible branch as the source grows. If a promise fails, show where and limit the claim accordingly. Recovering the clauses still leaves their solution to find.
+
+### Common zeros and the guarded image
+
+On the numbered side, prioritize the [common-zero test](branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md#the-two-charges). Recover the two kernels and their common site indexing from the input. Certify that every pair of kernel words has a simultaneous zero, or return two words with no common zero and check the resulting excesses on the same sites. State which step proves the resulting placement extends. Separate the cost of obtaining the kernels from the cost of the test.
+
+The [literal distance-eight transfer](branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md) is closed. The first service row and the exact marker weights both fail. Reopen only for a specific approximate encoding and a proof that the total error, including the sampler, stays within one quarter on the required inputs. Retain the pause on [six-block Hall subcases](#limits-on-further-work).
+
+## December 13, 23:00 UTC · What the active slice leaves open
+
 [The active slice](branches/one-public-word-from-hidden-trigger-products.md) can be found without any separating mask even at growing identity rank and exponential solution count. When only the inactive controls are viable, a six-variable quadratic leaves 28 words and the new reader can decline. The earlier small-rank counter covers that example. Finding a public word when every recovered restriction fails and the remaining polar rank is large is still open.
 
 ## December 13, 22:52 UTC · Enumerate mixed public words by evaluation degree
@@ -466,7 +488,7 @@ Replay the [shared-demand experiment](experiments/check_each_record_of_the_two_s
 
 ### Limits on further work
 
-* Keep **one** prism sampling investigation. Determine whether the [distance-eight construction](branches/path-contacts-at-the-eighth-prism-layer.md) occurs in the guarded SAT inputs needed by the reduction. Carry the actual guard, measurement, multiplicities, distances, calibration and marked bits through the map, or exhibit the first necessary invariant that fails. The distance-nine classical result and distance-eight equivalence apply to the measured service family. Pause further contact counts and other prism variants.
+* **Closed after the guarded-image check.** The [distance-eight construction](branches/path-contacts-at-the-eighth-prism-layer.md) fails the [service and weight tests](branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md). Apply the [approximation requirement](#common-zeros-and-the-guarded-image) before reopening. Further contact counts remain paused.
 * Pause new six-block Hall subcases after the current handback. The [remaining alternatives](branches/when-two-live-hall-names-force-the-switch.md) leave [33 or 34 runs at the same six shared NOT gates](branches/seven-punctures-beside-one-transferable-hall-word.md). Reopen for a construction or obstruction covering all remaining answers, or for a transfer where distinguishing the two costs changes a conclusion.
 * Keep the eighth researcher on synthesis. The [four-edge handoff](branches/four-edge-cuts-at-the-coupled-coloring-marker.md) helped [resolve six prior refusals](branches/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md). Record the same evidence of uptake on the public-input question and distinguish logical transfers from finite controls.
 
