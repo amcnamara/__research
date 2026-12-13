@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [The two-block Hall optimum](../branches/eighteen-hall-runs-when-either-block-can-be-revisited.md) is 18 runs. [Closing missing rectangles](../branches/rectangle-closure-in-the-three-residual-hall-products.md) preserves the high-price comparison. A shared collinear triple with 36 continuation exclusions rules out 15 residual runs on every shape. The proof allows returns and arbitrary negative words.
+
 [Correcting a cubic SAT projection](../branches/extra-agreeing-sat-slices-at-full-degree-field-points.md) uses the symmetric double-contraction identity and the original block constraints. Every pair marginal survives the correction. The signed original formulas give rank 899 on positions of full field degree alone, excluding the all-survivor fit. The rank-107 control still reaches the full budget.
 
 [Read independent set counts from one silent prism rotation](../branches/counting-independent-sets-through-one-silent-reciprocal-prism-rotation.md), family 947. Two nominations contract to outdegree at most two with one lift per independent set before the common factor. A four-neighbor mark suffices for the reverse comparison using copied trees and a cycle opening even at saturated degree. The actual ten-cell forced flag changes the elementary coin.

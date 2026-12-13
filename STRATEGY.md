@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:45 UTC · Compare a finite table with its required continuations
+
+[Rechoosing early answers](branches/rectangle-closure-in-the-three-residual-hall-products.md) repairs the failure at 6ff6. [Three collinear punctures](branches/eighteen-hall-runs-when-either-block-can-be-revisited.md) expose the obstruction in every rectangle orientation. With a square of holes in the other block, at least one puncture must pay an extra run. Deleting a common companion edge until its price reaches zero is essential to this argument.
+
 ## December 13, 04:43 UTC · Identify the right hyperplane among agreeing reports
 
 [Full-degree evaluations](branches/extra-agreeing-sat-slices-at-full-degree-field-points.md) can already supply the extra report that defeats interpolation on the unique SAT example. Filtering out small subfields or checking transpose agreement leaves this obstruction intact. A recovery proposal must justify which compatible reports it may drop or obtain the protected sign directly.

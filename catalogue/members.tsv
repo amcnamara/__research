@@ -13595,3 +13595,9 @@ lean/CorrectingACubicProjection.lean	947
 experiments/check_projected_sat_slices_at_full_degree_field_points.py	947
 decision/extra-agreeing-sat-slices-at-full-degree-field-points	947
 passage/fb8c1f03acbdc151	947
+branches/rectangle-closure-in-the-three-residual-hall-products.md	040
+experiments/check_rectangle_closure_on_the_residual_hall_products.py	040
+branches/eighteen-hall-runs-when-either-block-can-be-revisited.md	040
+experiments/check_eighteen_hall_runs_on_two_ordered_blocks.py	040
+decision/testing-the-price-six-intersections-in-the-three-residual-hall-products	040
+passage/d440fdc9e71045e0	040

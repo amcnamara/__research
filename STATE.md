@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:45 UTC · Eighteen runs on two Hall blocks
+
+[The two-block optimum](branches/eighteen-hall-runs-when-either-block-can-be-revisited.md) at 9355e15e is exactly 18 positive runs, even for arbitrary returns and unconstrained negative outputs. A common restriction of all three residual products has 49 masks per block. Without the 36 restrictions from lower continuations a table passes all 32,568 strict comparisons. With them, an independent checker verifies 169,218 RUP additions ending in the empty clause. The shared inversion cost remains five.
+
 ## December 13, 04:43 UTC · An agreeing SAT report away from the small subfields
 
 [The independent field test](branches/extra-agreeing-sat-slices-at-full-degree-field-points.md) rebuilt both 121-clause signs from their literal rows. For each false tag a legal correction preserves the pair marginals while killing the slice at a common point of degree 16. Across both formulas and both tags 256 addresses work. One raises the true hyperplane rank from 898 to 899 and makes the all-report homogeneous fit impossible for every representative. A separate 108-label case recovers its unique solution. The correction is Lean-checked.

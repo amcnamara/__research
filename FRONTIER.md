@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 04:45 UTC · Test the rooted Hall product below price six
+
+[The free two-block question](branches/eighteen-hall-runs-when-either-block-can-be-revisited.md) is settled. For two aligned doubles ff77, the remaining test is whether returns can save one run at 13 against a priority cost of 14. Before adding any singleton permissions to cross 16, account for a report that stays legal when a different slice would already change its word.
+
 ## December 13, 04:40 UTC · Remove triangles from the calibrated flag comparison
 
 The [four-neighbor challenge](branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) defeats the signed range reader on a growing calibrated family. Isolate the bipartite case with no ties and unit activities. Compare a pair of opposite rooted copies joined only at the marked edge, using the same two original names and a common feasible default. Check the attainable odds gap before attempting count recovery. The unrestricted quantum sampler at quarter error is still missing.
