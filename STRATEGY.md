@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:25 UTC · Verify a lift without weighting the output by multiplicity
+
+[Hash the visible address](branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md#hash-the-outputs-and-verify-the-lifts), check the occupancy cap globally, then isolate a joint lift for every possible chosen bucket size. Compute the rare correction by enumerating one block of noisy replies and summing the failed trials geometrically. This keeps the enumeration exponent independent of the chosen accuracy.
+
 ## December 13, 08:24 UTC · Hold the same four punctures throughout the first block's losses
 
 [The initial majority](branches/a-majority-after-the-last-of-five-hall-squares.md) can lose at equal price in either direction. Select the tail by its height at the empty first block. [Lean](lean/FiveHallVotes.lean) bounds the number of further targeted losses until a tag must change even with a live first block.

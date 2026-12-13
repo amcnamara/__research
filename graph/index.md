@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Projected sampling after pins](../branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md) gives an exact draw on distinct paired syndromes in expected polynomial time from one batch of bounded-error SAT decisions and a rare use of their descriptions. A nonempty pin with a displayed pair still preserves the one-row decision gap.
+
 Family 040. [A majority on five Hall squares and the compulsory early change of block](../branches/a-majority-after-the-last-of-five-hall-squares.md). Extended labels pass all tested comparisons, while exhaustion with the same tail forces at least 28 runs.
 
 [Serial scan audit](../branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md) independently counted active cores and verified both signed offsets through thermal retries. The first half of the serial masks can be empty on a one-unit input.

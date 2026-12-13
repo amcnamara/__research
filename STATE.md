@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:25 UTC · Uniform paired addresses after arbitrary pins
+
+[Exact expected-polynomial sampling](branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md) on all nonempty pinned supports is equivalent to SAT in RP or BQP in the corresponding model. A single batch of ordinary SAT questions suffices given a known bounded-error decision program. A growing regular extension keeps the one-row decision gap inside an exponentially rare pin, even with a public completion. Efficient construction without the premise remains open.
+
 ## December 13, 08:24 UTC · Five square reports leave at most three targeted losses before a change of block
 
 [The majority table](branches/a-majority-after-the-last-of-five-hall-squares.md) passes 1,052,672 triple tests and all level comparisons on 162,883,840 inputs. Its names cannot extend at 27 runs if it keeps serving the first block until empty. The full optimum stays between 27 and 28.

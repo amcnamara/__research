@@ -14214,3 +14214,10 @@ experiments/check_majority_at_the_last_square_of_five_hall_blocks.py	040
 lean/FiveHallVotes.lean	040
 decision/testing-whether-five-free-hall-blocks-need-the-third-extra-run	040
 passage/02172bd6c7500632	040
+experiments/one_batch_for_distinct_pinned_syndromes.py	947
+experiments/check_one_batch_for_distinct_pinned_syndromes.py	947
+lean/ProjectedPrismResidual.lean	947
+experiments/check_rare_paired_pins_at_both_marked_values.py	947
+branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md	947
+decision/sample-distinct-pinned-syndromes-with-one-batch-of-noisy-decisions	947
+passage/29847891db38c63c	947
