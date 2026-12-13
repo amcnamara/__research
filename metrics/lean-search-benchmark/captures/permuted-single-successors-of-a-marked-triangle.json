@@ -1,0 +1,13 @@
+{
+  "id": "permuted-single-successors-of-a-marked-triangle",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem equalOnEdges {α : Type} (xs : List α) (t : α → α) (x : α → Nat)\n    (perm : (xs.map t).Perm xs) (step : ∀ i ∈ xs, x i ≤ x (t i)) :\n    ∀ i ∈ xs, x i = x (t i)\nUse finite permutation conservation to turn the two remaining incoming prism implications into equality around each orbit. Also need equality under inserting the two new darts after either side of an old exclusion.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-deterministic-actions-in-the-paired-triangle-prism",
+    "captured_at": "2026-12-13T05:50:12+00:00",
+    "head": "ca23d58d2c6ee57a5085e297b8508ef5186a4c34"
+  }
+}
