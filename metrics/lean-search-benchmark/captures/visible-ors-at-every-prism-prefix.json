@@ -1,0 +1,13 @@
+{
+  "id": "visible-ors-at-every-prism-prefix",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A binary component and the rest of a signed CNF share disjunction clauses. Given arbitrary pins on both sets of variables, prove that a full extension exists iff some visible truth pattern has both an internal witness satisfying the binary formula with its pins and an outside witness satisfying the residual with its pins. A true internal OR deletes its crossing row, a false one leaves the exterior disjunction. One representative per effect may differ on private pinned bits. Establish a simultaneous witness for all row occurrences, including repeated internal ORs and empty fibers.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/branching-on-few-visible-effects-of-many-binary-guard-assignments",
+    "captured_at": "2026-12-13T07:24:03+00:00",
+    "head": "dfb502a762cc772b3c06669f1cda2f073865e433"
+  }
+}
