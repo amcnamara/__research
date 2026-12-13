@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:27 UTC · Another singleton can supply the common report
+
+[The last-switch test](branches/four-interior-levels-at-the-last-hall-permission.md) rules out an exact recurrence using just the six corner levels and eighteen labels. With two named singletons, compare both deletion orders when the three intersections adjacent to one exceptional corner are cheap. An independently legal table on either side need not give a common answer after both deletions.
+
 ## December 13, 05:17 UTC · Beyond a single extra Hall permission
 
 [One independent permission](branches/a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md) raises the optimum from 18 to 19, both at five shared NOTs. Iteration to fifteen such permissions needs an additional argument. On the smaller ff77 roots, try following the five forced peak entries and the one exception as each reported singleton is deleted. A uniform proof would also test 33 runs at nineteen added permissions there.

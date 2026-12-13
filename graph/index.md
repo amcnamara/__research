@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Four interior levels at the last Hall permission](../branches/four-interior-levels-at-the-last-hall-permission.md). Exactly 133 of 172 finite upper tables allow a continuation. Each of four interior comparisons can change the answer while all reports and corner levels stay fixed.
+
 [Transmit the SAT marker through singleton contacts over a fixed pair graph](../branches/fixed-pairs-on-one-shore-of-the-measured-prism.md), family 947. Each left cell ties two contacts and each right cell picks one of three. A matching weight with a separate factor at every uncovered vertex allows the guarded reduction even over small planar components. The signed comparison preserves the default and changes four singleton targets.
 
 [Conditional matching samples after affine pins](../branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) cost order $\min(WM,W^2\log M)$ at multiplicity $W$ and minimum live flat size $M\ge2$. A likelihood bound prices interleaved counts, including coherent calls. One ordered link still reveals the joined marker odds.

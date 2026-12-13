@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:27 UTC · Four interior levels affect the last permission
+
+[The eighteen-point Hall test](branches/four-interior-levels-at-the-last-hall-permission.md) admits 133 of 172 proposed upper tables across a switch deletion. All have identical reports and corner levels. Four interior levels determine the answer and each alone can reverse it. Fourteen explicit lower tables and two axiom-free Lean lemmas check this finite claim.
+
 ## December 13, 05:24 UTC · The formula can travel entirely through singleton contacts
 
 [One homogeneous pair of rules](branches/fixed-pairs-on-one-shore-of-the-measured-prism.md) carries the guarded SAT odds to the two untouched physical names. At fixed padded size all paired endpoints and nominations stay fixed. The paired graph can be planar and triangle-free with components of at most 18 vertices. Only the singleton permutation changes. A uniform polynomial-time quantum sampler below half error on this class would give $\mathrm{NP}\subseteq\mathrm{BQP}$. Its existence remains open.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:27 UTC · Check agreement inside the terminal Hall grid
+
+[For five bounded corners](branches/four-interior-levels-at-the-last-hall-permission.md), one cheap vertical intersection or three specific cheap horizontal intersections force four reports to coincide after the final permission falls. A common answer cannot survive both distinct peak restrictions. Keeping only the corner levels loses both obstructions.
+
 ## December 13, 05:24 UTC · Keep singleton availability after selecting pairs
 
 [Fixed pairs](branches/fixed-pairs-on-one-shore-of-the-measured-prism.md) leave a product of local completion counts at uncovered vertices, some of which vanish. A uniform matching of the vertices with no singleton input survives at most a $(2/3)^r$ fraction of the time on the guarded examples with $r$ first-split rows. Joining the full three-address tables instead recovered both counts and selections at 1,620 cells. The general cost of retaining the singleton choices still matters.

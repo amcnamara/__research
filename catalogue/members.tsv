@@ -13698,3 +13698,8 @@ experiments/fixed_pairs_and_cycle_routed_singletons_in_the_measured_prism.py	947
 experiments/check_both_signs_after_contracting_the_fixed_prism_pairs.py	947
 decision/route-singletons-over-fixed-pairs-at-the-two-name-prism-marker	947
 passage/e1a3d37cbbb5c4ef	947
+branches/four-interior-levels-at-the-last-hall-permission.md	040
+experiments/check_the_hidden_meets_in_a_terminal_hall_switch.py	040
+lean/OneHallSwitchAtFourIntersections.lean	040
+decision/testing-uniform-singleton-extension-below-two-rooted-hall-blocks	040
+passage/215f3e4506cc00a8	040
