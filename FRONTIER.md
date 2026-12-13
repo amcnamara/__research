@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:31 UTC · Correct a dense prediction before testing the public pair
+
+[Public support correction](branches/what-one-more-incorrect-chain-costs-the-public-pair.md) still requires a prediction from the public formula. A uniform polynomial list containing one guess within the sufficient radius would settle pair production. A valid pair need not pass the field checks.
+
 ## December 13, 20:30 UTC · Allow a constant fraction of missed chains
 
 [The public rank test](branches/derandomizing-affine-slices-at-a-public-syndrome-pair.md#recovering-a-light-normalized-solution) tolerates a shrinking fraction of missed positions. Test whether a set of density near $1/4$ and a small fixed fraction of missed repeated chains gives enough information to reconstruct any light normalized word. Identify how such a set is obtained on public inputs. Separate real selection supports from other normalized tensors.

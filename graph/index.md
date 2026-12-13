@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Public support correction](../branches/what-one-more-incorrect-chain-costs-the-public-pair.md) compares direct splitting to correction, with one false positive crossing the original weight threshold and a 400-error case restored by the list.
+
 [Derandomize uniform affine proposals near twice the physical budget](../branches/derandomizing-affine-slices-at-a-public-syndrome-pair.md). Any deterministic polynomial direction list with inverse-polynomial success at ranks at least $2t-O(N/(b+1))$ suffices to decide SAT, with $b$ the reduced nullity. [One ignored form](../branches/when-public-prism-shifts-miss-the-paired-address-verifier.md) suffices to defeat specific line proposals before the weight check.
 
 [Greedy contractions of both verified words](../branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md) turn the [field-anchor pair test](../branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md) into a full witness. The [repeated-form identity](../lean/PublicPairContraction.lean) rules out a uniform tensor start even with arbitrary adaptive binary contractions on the growing family.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:31 UTC · Correct a dense prediction before testing the public pair
+
+[Public support correction](branches/what-one-more-incorrect-chain-costs-the-public-pair.md) gives a sufficient error fraction of 0.0003570169 against a genuine order-twenty selector. On 3,144,952 rows two predictions wrong in 400 places fail by direct splitting and pass after correction. The heavy comparison has matching zero bits with only one verified status.
+
 ## December 13, 20:30 UTC · Uniform affine trials for a first public pair
 
 [A list of directions near rank $2t$](branches/derandomizing-affine-slices-at-a-public-syndrome-pair.md) with an inverse-polynomial hit on every YES would already give a deterministic polynomial SAT algorithm, provided the list is deterministically polynomial-time enumerable. Given a small enough cover of a real selection, one rank-$2t$ proposal verifies both addresses with probability above $0.46$. [Ignoring one form](branches/when-public-prism-shifts-miss-the-paired-address-verifier.md) can lose every verification even when all proposed addresses are reachable in pairs. No all-YES placement was obtained.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:31 UTC · Correct a dense prediction before testing the public pair
+
+[Public support correction](branches/what-one-more-incorrect-chain-costs-the-public-pair.md) runs the dense candidate list on the proposed bits before constructing the two addresses. Check each proposal against the normalized target, then its actual half-chain weights and both full statuses. Counting three active slots also sharpens the direct error allowance to 0.00009549097.
+
 ## December 13, 20:30 UTC · Recover the difference before choosing the affine center
 
 [Project outside each possible difference](branches/derandomizing-affine-slices-at-a-public-syndrome-pair.md#an-information-set-outside-the-difference). An information set of the public preimage direction must cover nearly all ones of some normalized word when the uniform proposal is effective near rank $2t$. Successive disjoint systematic sets of its remaining affine coordinates yield a word of cost at most $41N/128$. Use [greedy contraction](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md#greedy-descent) and [the known-selection split](branches/verifying-a-public-pair-without-a-supplied-lift.md#a-half-chain-split-and-its-tolerance).
