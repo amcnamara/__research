@@ -1,0 +1,13 @@
+{
+  "id": "changing-a-weighted-diagonal-at-two-shared-directions",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "def occ (x : Bool) : Int := if x then 1 else 0\ndef lab (a b c : Bool) : Int :=\n  occ (a && c) + occ (b && c)\ntheorem signedChange (a b c : Bool) (r s : Int) :\n    (r * lab a b c + s * lab (!a) (!b) c) -\n    (s * lab a b c + r * lab (!a) (!b) c) =\n    2 * ((r * occ (a && b && c) + s * occ ((!a) && (!b) && c)) -\n      (s * occ (a && b && c) + r * occ ((!a) && (!b) && c)))",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-signed-loss-despite-ambiguous-anonymous-corners",
+    "captured_at": "2026-12-13T21:31:25+00:00",
+    "head": "1d012bbc5bad8078a8eb1b3f52eda6569dc903f1"
+  }
+}
