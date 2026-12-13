@@ -1,5 +1,7 @@
 # A first public pair after many forced changes to the middle planes
 
+[At prime thirteen, opposite pairs and squares](choosing-many-integer-lifts-before-the-first-public-pair.md) can force all the choices around odd cycles. Every single paired choice still passes the interval test. The 134,160-clause example here is also solved by enumerating four lift vectors.
+
 The [five-plane reader](pinning-linear-sized-records-before-the-first-public-pair.md#central-equations-on-unlabelled-letters) can decline a satisfiable input if its central equations conflict. This happens even when removing all but one inconsistent linear equation is easy. The test here is production from the signed clauses and the public bit, with **no** supplied offsets, graph, group labels, word or address.
 
 The [new solver](../experiments/recover_noncentral_prime_offsets_from_received_signed_dependencies.py) succeeds on a growing family at prime 17 where every feasible assignment has to change at least a quarter of all central records. Even using a common absolute offset with independent signs on every row requires at least that many exceptions. There are linearly many independent equations on those changes. A nearest negative input changes the target on just one recovered table. Its only violating cut up to complementation splits the hidden graph exactly in half. Thus the negative test can fail after every smaller cut inequality succeeds.
