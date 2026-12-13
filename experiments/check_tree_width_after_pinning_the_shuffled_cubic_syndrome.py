@@ -125,6 +125,11 @@ def large():
     print("orbits by degree, zero restrictions, bad ordered pairs", orbits, zero, bad)
     pair = [dummy_basis(powers, i, old, u)[i-1] for i in (1, 2)]
     assert int(powers[1]) == 2 and int(powers[2]) == 4 and rank(pair) == 2
+    # The receiving test needs a specified third point, not only a large slice.
+    last = dummy_basis(powers, 3, old, u)
+    assert int(powers[3]) == 8
+    assert rank(pair+last[:10]) == 12 and rank(pair+last) == 24
+    print("paired ranks with ten and twenty-two forms at 8", rank(pair+last[:10]), rank(pair+last))
     for sign in range(2):
         family = Pigeons(sign)
         true, names = family.genuine(), family.labels()
