@@ -1,0 +1,13 @@
+{
+  "id": "injectivity-of-a-three-site-sum-on-a-periodic-binary-array",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let X and Y be arrays indexed by pairs of natural numbers with Boolean values, periodic in each coordinate of period 2^k. Suppose their XORs of the three entries (i,j), (i+1,j), (i,j+1) agree at every i,j. Prove X=Y, including k=0. This is the uniqueness step for distant mixed fork starts.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-mixed-fork-start-after-the-serial-prism-cycle-merge",
+    "captured_at": "2026-12-13T19:17:07+00:00",
+    "head": "1e79323e0eef2efd42f98b89ba62a27c4bfae66f"
+  }
+}
