@@ -10485,7 +10485,7 @@ function archiveHome(){
 }
 function proofPathsUI(){
  const revision='ee4341d30344d288be7b0fe23eccb9d93f580aa4';
- const cutoff='8953b30b05315c666f0d1c987628065b0de63086';
+ const cutoff=treeModel.through;
  const evidence=(path,label)=>{
   if(path.startsWith('!'))return link(label,gitUrl(cutoff,'branches/'+path.slice(1)+'.md'));
   if(path.startsWith('@')){
