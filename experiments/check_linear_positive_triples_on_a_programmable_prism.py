@@ -1,6 +1,6 @@
 """Check the local linearization, guarded assignments, signed defaults and true counts."""
 from collections import Counter
-from itertools import product
+from itertools import permutations, product
 from random import Random
 from types import SimpleNamespace
 
@@ -152,6 +152,14 @@ def compact_and_large():
         assert a.decode(a.program.default)==a.initial
 
 
+def latin_square_pin_control():
+    rainbow = [choice for choice in permutations(range(3))
+               if len({(row + col) % 3 for row, col in enumerate(choice)}) == 3]
+    assert len(rainbow) == 3
+    for row, col in product(range(3), repeat=2):
+        assert sum(choice[row] == col for choice in rainbow) == 1
+
+
 def four_moves():
     # First sample at side four using random seed 7. One transposition in the last class.
     a = tuple(range(12))
@@ -167,7 +175,14 @@ def four_moves():
         rows = (rows[1],rows[0],*rows[2:])
         p = Split(rows,by_color=True)
         assert p.program.marker==4 and p.rows[0][1]==10
+        projected = tuple(solutions(p.rows[:8]))
+        assert Counter(10 in word for word in projected) == {False: 6, True: 8}
+        odd_at_every_color = {
+            word for word in projected
+            if all(sum(label in word for label in row) % 2 == 1 for row in p.rows[8:])
+        }
         old = tuple(solutions(p.rows))
+        assert odd_at_every_color == set(old)
         assert Counter(int(10 in w) for w in old)==Counter({0:1,1:2-2*no})
         g = p.program
         new = tuple(solutions(g.circuit().clauses))
@@ -180,4 +195,5 @@ if __name__=="__main__":
     section_five()
     local()
     compact_and_large()
+    latin_square_pin_control()
     four_moves()
