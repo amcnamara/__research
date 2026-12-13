@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 09:03 UTC · Preserve at least one feasible prefix
+
+[Two separate normalized choices](branches/two-independent-taps-for-the-pinned-prism-sampler.md) give a point versus the full four-point law when the marked value is absent. [Assign three SAT tests to the three nonzero settings](branches/two-fifths-error-with-two-unpinned-syndrome-positions.md#printing-any-three-inclusion-tests-on-these-two-positions) by charging each activation in a repeated parity triple. The extra cost rules out two activations masquerading as one. Compare the point and the three possible pairs of nonzero settings to delete a prefix safely, even above the $3/8$ limit of a single comparison.
+
 ## December 13, 08:58 UTC · Endpoint bounds from unit grandchildren
 
 [Keep the lower and upper child products together](branches/two-closed-endpoints-beside-five-prism-contacts.md). AM-GM applied to upper vacancies and their ratios gives a line and a quadratic bound that survive intersection with the previous intervals. Charge the two marked ends under the same normalized suffix weights before testing the aggregate corners.

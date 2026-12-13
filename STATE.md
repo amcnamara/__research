@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 09:03 UTC · The two-fifths threshold on a pinned syndrome pair
+
+[The two-position joint law](branches/two-fifths-error-with-two-unpinned-syndrome-positions.md) admits a classical sampler at total variation $2/5$ using at most $4N+6$ fair bits. The first syndrome has a displayed member and exactly two unpinned positions. Invalid outputs are allowed. At every fixed positive error below $2/5$, polynomial-time sampling is equivalent to SAT in RP classically or SAT in BQP quantumly. The error threshold for a single released row or the XOR of both is $1/3$. The lower direction uses a single pad column as displacement and original three-regular checks at delay $N/8$. The external premise $P=\mathsf{BQP}$ would turn an efficient quantum sampler below the threshold into $P=NP$. Such a sampler remains open.
+
 ## December 13, 08:58 UTC · Two closed endpoints beside five prism contacts
 
 [Two additional local levels](branches/two-closed-endpoints-beside-five-prism-contacts.md) give a classical polynomial draw below 0.2497 total variation at the joint vacancy of two live closed endpoints. One exceptional triangle, closed degree six and at most five distinct surviving path contacts suffice. Activation at the exceptional boundary remains a counting test with five. This leaves the conditional objective open.

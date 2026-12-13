@@ -420,6 +420,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 09:03 UTC · Which syndrome law the reader supplies
+
+[The two entries separately or jointly](branches/two-fifths-error-with-two-unpinned-syndrome-positions.md#a-single-event-of-the-same-two-entries) have different thresholds. The error threshold for one row or the XOR is $1/3$. It is $3/8$ for the OR after translating by the displayed setting, and $2/5$ for the common law. Sampling below the corresponding threshold gives SAT decision. A future transfer to the original protected phase must connect an actual short representative's marked bit to these events. The pins concern syndrome checks and leave the general phase and the separate three-cycle marker questions open.
+
 ## December 13, 08:40 UTC · Move the probability past one half
 
 [The zero versus fair comparison](branches/two-unpinned-syndrome-rows-and-a-public-pad-shift.md#the-error-boundary) leaves a common quarter-error output. Test whether two activation choices can coexist under one regular budget while every marked kernel word still costs more than twice that budget. Count the visible addresses before pricing the inclusive quarter target.
