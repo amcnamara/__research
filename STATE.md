@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:20 UTC · Distance eight lies outside the guarded SAT image
+
+[The distance-eight ring](branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md) violates the first guarded service row. At both copy budgets neither XOR sector count divides the other, even after exchanging the signs. A guard has one default and an integral marked count. On a common size the registered heat cannot close this gap. The result excludes this exact transfer. Approximate simulation and both project objectives remain open.
+
 ## December 13, 20:19 UTC · One support after two eliminations
 
 [Independent demand elimination](branches/one-numbered-demand-support-in-two-independent-eliminations.md) identifies the exact numbered controls from signed triples at orders three and five. The wrong sign leaves 2,730 and 1,430 choices separately, zero jointly. Both fixed signs pass. A fourteenth free site admits the opposite mark, verified against all 33,195 clauses.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Separate the distance-eight service from the guarded SAT image](../branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md), family 947. The first triple fails even at a fixed marker. The two published replication budgets also violate divisibility of the floor counts in either orientation. The mismatch survives registered heat on a shared size.
+
 [Independent demand elimination](../branches/one-numbered-demand-support-in-two-independent-eliminations.md) recovers the same signed integer from two Latin tables, checks both markers, and changes a single order-five endpoint to expose a false identification.
 
 [The joint serial parity reader](../branches/logarithmically-many-parities-on-a-merged-serial-matching.md) connects the [single projection](../branches/a-reused-parity-on-the-merged-serial-prism-guard.md) and [noisy viability transfer](../branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md) to characteristic-two matching coefficients. [Lean](../lean/MergedOneSidedCorrection.lean) checks the one-sided acceptance factor and scan lengths.

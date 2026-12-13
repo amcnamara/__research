@@ -14675,3 +14675,9 @@ branches/one-numbered-demand-support-in-two-independent-eliminations.md	947
 experiments/check_one_numbered_demand_support_by_two_independent_eliminations.py	947
 decision/one-numbered-demand-support-in-two-independent-eliminations	947
 passage/66bc68ac795065fd	947
+branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md	947
+experiments/the_guarded_sat_image_at_the_eighth_prism_layer.py	947
+experiments/check_the_guard_and_the_eighth_prism_layer_on_equal_numbered_frames.py	947
+lean/GuardedPrismOdds.lean	947
+decision/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print	947
+passage/43c13555ee3b937e	947

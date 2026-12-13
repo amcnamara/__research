@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:20 UTC · Test a shared multiplier before transporting a law
+
+[Cancel the common lift and compare the two sector counts](branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md). For identical signal copies, an exact integer ratio forces a residue on the powers of two of the fixed coefficients alone. At distance eight every candidate residue is nonzero for both budgets. This concludes the guarded-image investigation. Return to public address production.
+
 ## December 13, 20:19 UTC · One support after two eliminations
 
 [Independent demand elimination](branches/one-numbered-demand-support-in-two-independent-eliminations.md) checks each necessary clause against the ordered diagonal trials and compares the normalized rows on the very same Boolean indices. A ten-clause redirection preserves each marginal count on its own sites and admits 990 common vectors on the union.
