@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:55 UTC · Earlier Hall coverage checked
+
+[The first six changes](branches/which-prefix-families-avoid-the-sixth-hall-loss.md) reach at least 48 terminal corners. For a further obstruction the independent generator supplies 4,886 maximal omissions including 134 smaller than the largest. The test concerns the earlier replies.
+
 ## December 13, 07:48 UTC · What if both remote units have identical neighbors?
 
 [The two-hub comparison](branches/pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) retains five private neighbors for each hub even at full switch overlap. Independent twins have three active patterns and no private contacts. Their .51008 width is inconclusive. Compare the exact normalized law with the adjacent twin sampler, accounting for repeated visits to a fixed set of contacts.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:55 UTC · Which Hall omissions need a test?
+
+[Both late replies](branches/which-prefix-families-avoid-the-sixth-hall-loss.md) must use fresh blocks. Every exceptional case has a six-profile certificate. Among 4,886 inclusion-maximal uncovered families, 128 have five points away from the exceptional edge and six have four. Considering only the 4,752 largest families misses them.
+
 ## December 13, 07:52 UTC · Verify both endpoints on typical paired SAT syndromes
 
 [The field list decoder](branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md) on the fixed order-20 matrix has decline exponent above $0.00043052$, exceeding the entropy deficit bound $0.00036945$ for normalized pairs on YES. A polynomial-time sampler within $1/10$ of uniform on the distinct paired addresses exists precisely when SAT is in RP for classical sampling or BQP for quantum sampling. The verifier needs no supplied lifts. Efficient generation from the public formula remains open.

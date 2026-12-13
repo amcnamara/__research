@@ -14127,3 +14127,9 @@ lean/PrismFieldAnchors.lean	947
 branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md	947
 decision/read-both-protected-addresses-using-field-anchors-on-binary-lists	947
 passage/147aef1d81c4778c	947
+branches/which-prefix-families-avoid-the-sixth-hall-loss.md	040
+experiments/check_old_tags_before_the_last_two_hall_replies.py	040
+lean/SixProfilesBeforeTheLastHallReply.lean	040
+experiments/omitted_hall_profiles_away_from_a_fixed_edge.py	040
+decision/which-prefix-families-avoid-the-sixth-hall-loss	040
+passage/9b60c1cd3e6f2858	040

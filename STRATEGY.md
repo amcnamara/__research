@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:55 UTC · Keep the smaller maximal families
+
+[The direction-tree calculation](branches/which-prefix-families-avoid-the-sixth-hall-loss.md) recovers all maximal omissions before the last two Hall replies. A tree remains maximal off the fixed edge exactly when each deleted vertex has degree at least three, for at least three coordinates. This test preserves all incomparable omissions.
+
 ## December 13, 07:52 UTC · Count contaminated field positions
 
 [Guess transposed field values](branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md#why-a-whole-field-position-can-be-trusted) and check every binary projection. One surviving wrong column needs at least half the projections to be wrong. Charge positions once regardless of the number of possible columns. This supports deterministic polynomial list recovery with growing field size and a final verification on the full ternary print.
