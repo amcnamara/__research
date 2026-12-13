@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Crossed signed counts](../branches/one-signed-count-among-crossed-modular-relations.md) recover one common orientation at growing rank. Even after independent pool reversals leave token clauses intact, the combined field comparisons determine a single signed sum up to complement. Both membership checks and the real interval are necessary.
+
 [Extract a genuine selection from counts near a mixed tensor](../branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md). The two density caps are $1/4$ and $9/25$. Small-rank contractions identify a correlated public fiber even with a fixed positive deficit. The first verified pair still needs public acquisition of appropriate counts.
 
 Family 947. [The common count after arbitrary diagonal relabeling](../branches/finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled.md) uses implication, equality and opposition. The same representatives feed two signed field projections and the token interval. The growing 73-site replay selects 71 clause records. The physical field layout is retained.

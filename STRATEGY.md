@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:49 UTC · Share an orientation across primes
+
+[Equal or opposite columns](branches/one-signed-count-among-crossed-modular-relations.md#input-and-operation) transmit a sign even across a change of field. Verify membership of the assembled vector and restore both affine offsets. Swapping selected and unselected demands proves the exact ranks, using signed partial injections when a swap would exceed a private token capacity by one.
+
 ## December 13, 20:48 UTC · Preserve the public point test through contraction
 
 [Stop at small column rank](branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md#stop-before-too-many-terms-can-interact). The sum of the retained point density and a multiple of the uncovered field support can increase by only an explicit factor when a scalar slot is fixed. At the first small rank the full Boolean moment expansion is an XOR of genuine powers. Conditioning on one term costs less than two percent in roots and collisions. Use [the centered list](branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md) on the original fibers.

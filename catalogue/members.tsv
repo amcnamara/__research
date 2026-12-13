@@ -14774,3 +14774,13 @@ experiments/checking_a_mixed_selector_at_the_low_rank_stop.py	947
 branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md	947
 decision/testing-a-public-support-bound-with-a-constant-fraction-of-missed-chains	947
 passage/8532a8b189e8f21b	947
+experiments/signed_directions_in_several_numbered_field_rows.py	947
+experiments/check_crossed_numbered_sums_under_a_change_of_basis.py	947
+experiments/crossed_charge_graphs_with_separate_token_pools.py	947
+experiments/check_crossed_charge_rows_and_private_token_pools.py	947
+experiments/check_many_row_membership_on_numbered_token_aliases.py	947
+lean/CrossedNumberedDirections.lean	947
+experiments/check_crossed_demand_directions_on_numbered_link_records.py	947
+branches/one-signed-count-among-crossed-modular-relations.md	947
+decision/recover-one-signed-count-among-crossed-modular-relations	947
+passage/25ed9e06cb0665ea	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:49 UTC · One count at growing rank
+
+[Crossing the projected rows](branches/one-signed-count-among-crossed-modular-relations.md) decides both marked signs at the prescribed numbered input when the separate field ranks grow linearly with the demand count. On 253 sites, each field has rank eight. After permuting 9,371,878 labels, 248 of the selected representatives are records. The sparse replay excludes the opposite marker for each signing. The large matrix guarantee is proved, and eight smaller matrix inputs were checked directly.
+
 ## December 13, 20:48 UTC · Counts near any nonzero legal tensor
 
 [The public point reader](branches/recovering-a-sat-selection-with-a-fixed-fraction-of-missed-chains.md) finds a real selection even if the hidden tensor has an invalid diagonal. It suffices to cover a quarter of the chains with at most four missed active chains per million, or $9/25$ with one miss per hundred million. The same one-sided deficits in counts by line suffice. The proof chooses small-rank contractions, while the actual reader needs only the counts. A public procedure producing eligible counts on all YES formulas is missing.
