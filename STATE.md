@@ -1,5 +1,13 @@
 # Research state
 
+## December 13, 02:45 UTC · December 12 parallel run closed
+
+**Closeout reviewed through `07ccb973d9204e8af40cd33821b7f43e4b0aaf37`.** The [final report and all 54 handbacks](archive/2026-12-12-parallel-run.md) reconcile the seven original sessions of `dec12-parallel-run`. The last handback closed at 02:33:37 UTC. The board reported finished with zero outstanding. The last hourly review remains at `67a07301638fb0ebc2ac49a6c8c78752bc88c1b5`.
+
+**The conditional and unconditional objectives remain open.** A known default and positive exact-one triples sharing at most one variable still allow a [three-cycle program](branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md) to encode arbitrary SAT in the law of two unmeasured bits. An efficient uniform quantum sampler at any fixed positive error below one half on every such input would imply P = NP under the external premise P = BQP. The two-cycle bipartite algorithm and a simulator for a single known caller do not supply the missing sampler. The [four standing investigations](FRONTIER.md#parallel-investigations-under-the-conditional-objective) record the remaining decisions.
+
+At closeout all 250 distinct commits identified in the closing notes were signed and reachable. All 289 evidence references resolved. The final tree includes eight decisions since the last hourly review. Lean 4.19.0 at trust zero checked the 41 changed modules and one local dependency. The tests reproduced the unique tag orientation, all 512 shuffled lists, the regular affine delay arithmetic and the 495,616 pairs of neighborhood intervals. The report separates these checks from the researchers’ larger physical scans and the remaining external premises.
+
 ## December 13, 02:33 UTC · Linear exact-one triples at the two unmeasured names
 
 [The SAT sampling implication](branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md) survives three positive service partitions in which any two triples share at most one name. At fixed size only the partners in one permutation of measurements need vary. Even three-cycles advancing through three prescribed classes suffice. A uniform polynomial-time quantum sampler of the two unmeasured names at any fixed positive TV error below 1/2 on this promise is equivalent to NP ⊆ BQP, hence to P = NP under the external premise P = BQP. The case of two-cycles across two classes admits classical approximate sampling. The general three-cycle sampler remains open.
