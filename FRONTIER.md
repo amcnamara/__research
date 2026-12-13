@@ -4,6 +4,8 @@
 
 The [information-set method](branches/packed-information-sets-on-surviving-sat-prism-shores.md) needs enough repeated information to control its trial cap. Its Fano tests lie outside ordinary cut spaces. At sparse graphic generators, the same cap may be exponential. Test recovery of the labelled graph, active biases and both shore masses from the original numbered observations before applying a bond sampler. Grant the existing graphic recognizer and fixed-parameter ferromagnetic mixing.
 
+A separate untested alternative at odds \(\Theta(1/h)\) on \(h\) free coordinates is a deterministic enclosure at fixed accuracy. Enumerate the union of small disagreement balls in the acquired bases, compute the probe XOR from the remaining edge choices and the uniform named lift, and charge the omitted binomial tails plus the positive-energy mass. Compare the [November 29 truncation](branches/separate-basis-packings-for-affine-evidence-on-the-physical-xor-path.md), whose polynomial dependence on inverse accuracy uses smaller odds. Verify the width of the final normalized interval before claiming a deterministic reader.
+
 ## December 13, 00:59 UTC · Independent checks across matching regions
 
 The [original two-name investigation](branches/joining-planar-matching-regions-on-the-measured-prism.md) now covers connected chains with growing parity rank and exponentially many true table entries at a cut of every tree of individual interiors. Region discovery still uses small cuts and planar local matchings. On nonplanar inputs test whether a measured parity removes a genuine matching sign obstruction before paying for all twists.
