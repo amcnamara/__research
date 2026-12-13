@@ -1,0 +1,13 @@
+{
+  "id": "couple-virtual-labels-at-a-switched-earlier-predecessor",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For two tests below an earlier virtual vertex, if a paid and unpaid extension meet at a switch, does a common disabled high at a different profile require one shared disabled report even when the matching enabled profile is low?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/coupling-the-enabled-and-disabled-hall-answers-at-every-guard",
+    "captured_at": "2026-12-13T19:20:04+00:00",
+    "head": "5d2a1d7f0ec23db1fe2c4fce9584b59611ba363b"
+  }
+}
