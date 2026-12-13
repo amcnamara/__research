@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:03 UTC · Balance the cost of separating the contacts
+
+[Three exposed wires](branches/a-three-way-copy-without-constant-nominations-in-the-measured-prism.md) carry one common bit with a unique extension. Spacing the copies by bipartite matching blocks changes the weight per wire, but every legal assignment has the same total number of active wires. Keep that count when testing arrangements with sparse ties. An excess on either arm can change the original measured probability exponentially.
+
 ## December 13, 04:59 UTC · Enumerate until the default is displaced
 
 For a [unique unmarked default](branches/reading-the-guarded-sat-marker-after-both-prism-splits.md#draw-the-pair-before-knowing-the-count), polynomial delay to distinct marked solutions suffices. Replace the default at arrival $j$ with probability $1/(j+1)$ and stop. The survival probability after $W$ arrivals is $1/(1+W)$, and the harmonic expected work is polynomial in the bit length of the count. A fresh survival test on the higher-energy arm fixes the normalization. This avoids counting completions when only the two names are needed. The first marked word selected this way is biased.

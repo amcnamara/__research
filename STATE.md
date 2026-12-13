@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:03 UTC · SAT survives with widely separated pairs of equal nominations
+
+[A three-way copy](branches/a-three-way-copy-without-constant-nominations-in-the-measured-prism.md) on a simple bipartite graph uses 15 cells, each nominating two or three rotations. It keeps the guarded SAT odds at the two unmeasured names even when the number of tied cells grows as an arbitrarily small fixed positive power of the total and their mutual distances grow polynomially. A uniform quantum sampler below half error on the whole promise would imply $\mathrm{NP}\subseteq\mathrm{BQP}$. Constructing such a sampler remains open.
+
 ## December 13, 04:59 UTC · Sampling the binary guard from the measured prism
 
 [Both splits can be inverted](branches/reading-the-guarded-sat-marker-after-both-prism-splits.md) on the numbered SAT reduction with unordered measurements. The duplicated constant equation rules out both rotation tests in all six service orders. Propagation and private slack elimination give exact classical sampling of the two physical names in expected polynomial time on binary CNF and at logarithmic total excess clause width. A fixed polynomial time coin gives strict joint error below $1/4$. This recovers the requested marginal on a tractable part of the reduction. Unrestricted SAT and both project objectives remain open.

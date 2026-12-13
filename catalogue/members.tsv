@@ -13632,3 +13632,12 @@ experiments/check_the_guarded_split_twice_at_the_numbered_prism_marker.py	947
 lean/GuardedPrismReplacement.lean	947
 decision/testing-the-actual-guarded-three-cycle-image-against-the-rotation-readers	947
 passage/a09c79e7775652db	947
+branches/a-three-way-copy-without-constant-nominations-in-the-measured-prism.md	947
+experiments/check_the_same_bipartite_prism_host_with_distinct_nominations.py	947
+experiments/check_a_distant_change_of_one_mixed_prism_nomination.py	947
+experiments/check_named_words_under_one_switch_of_a_bipartite_prism_copy.py	947
+experiments/a_three_way_copy_in_simple_bipartite_prism_exchanges.py	947
+experiments/check_the_mixed_copy_on_guarded_sat_and_two_exchanged_prism_cells.py	947
+lean/BipartitePrismCopy.lean	947
+decision/simulate-a-three-way-copy-with-pairs-and-distinct-rotations	947
+passage/eddfa30995c19432	947
