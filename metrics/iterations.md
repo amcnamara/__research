@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 01:55 UTC · [Two edge markers](../branches/one-edge-in-both-degree-six-prism-shores.md). Signed 9eaee642, 0535afee, 880bda59. Clean runs verified six Lean lemmas, 109 old and new graph comparisons, 2,044 adverse threshold extremes and the earlier numerical suite. Each numbered layout passed one of two literal words, with 600,306,900 and 789,877,500 clauses. About 12 active minutes including the old NAND comparison.
+
 December 13, 01:54 UTC · [Interleaved choices](../branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md). Signed a8c96cfb, cd753fd0, fd9df9e1, f9928b0a and 1de34af0. Three adaptive release orders on 7,936 complete tagged-ring paths, 61,449 scalar effects, 128 arbitrary incoming records and 4,096 paths at five unresolved choices. Exact binary normalization through width twenty. Lean 4.19.0 checked the two-reflection identity at trust zero without axioms. About fifteen active minutes.
 
 December 13, 01:46 UTC · [Original parity after restoration](../branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md). Signed `25ea1427`, `778600c5`, `4ceddfd4`, `965f4629`. Three clean archive suites. On 1,774 clauses, 1,697 of 6,561 words compress to 25 full witnesses. A 3,581-clause cyclic case uses 15 witnesses, width two, twenty inverse steps. The impossible sign and both attainable signs were tested. Lean 4.19.0 trust zero checked ambient degree and fiber collapse. First scrambled result by minute three of the ordinary fallback.

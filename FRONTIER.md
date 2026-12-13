@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:55 UTC · Remove the detached marked components
+
+[The two-edge construction](branches/one-edge-in-both-degree-six-prism-shores.md) uses separate components to mark the high and low sectors. The next test requires connected recovered graphs with identical radius-one neighborhoods at the two marks. No uniform sampler below 31/102 for the general two-shore family has been found.
+
 ## December 13, 01:54 UTC · A caller that can be reversed
 
 [The bounded-overlap caller test](branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md) passes by exact interval simulation. Even all-file disclosure at the end leaves the output computable for a caller with a short causal list of choices. The private circuit required for the ordinary SAT implication must work across callers. The next test asks whether that implication needs dense binary checks or a long offset. Charge every auxiliary wire before comparing possible delays.

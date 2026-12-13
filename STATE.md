@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:55 UTC · The threshold for a genuine marked edge on two shores
+
+[One pair of unobserved names](branches/one-edge-in-both-degree-six-prism-shores.md) reads two adjacent primary occupations with zero offset on either recovered unit graph. At maximum degree six a classical reader achieves total variation 31/102. Any fixed smaller positive tolerance gives relative independent-set counts, so a uniform quantum quarter sampler on general inputs is equivalent to NP ⊆ BQP. Its construction remains open. The bipartite case gives the separate #BIS comparison.
+
 ## December 13, 01:54 UTC · Exact output of a caller with overlapping file choices
 
 [A known caller of deferred affine files](branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md) has an exact polynomial-size simulation when the number of unresolved slots stays bounded, even for adaptively ordered disclosures. At every time cut the successful instrument equals the desired one times a fixed scalar on arbitrary input states. A separate family with n simultaneous choices uses one common late bit and 9n local attempts. The simulator needs the caller's written gates and inverses. The general private service that would decide ordinary SAT remains unavailable.

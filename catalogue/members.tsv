@@ -13363,3 +13363,10 @@ experiments/check_transcript_lists_of_interleaved_affine_choices.py	947
 lean/CrossingSlotWeights.lean	947
 decision/simulate-the-channel-of-a-written-prism-caller-by-rewinding-crossing-choices	947
 passage/d33117c5c12f9ae9	947
+branches/one-edge-in-both-degree-six-prism-shores.md	947
+experiments/one_edge_in_both_degree_six_prism_shores.py	947
+experiments/check_one_edge_in_both_degree_six_prism_shores.py	947
+experiments/check_two_genuine_marked_edges_against_an_old_prism_endpoint.py	947
+lean/PrismMarkedEdge.lean	947
+decision/one-edge-in-both-degree-six-prism-shores	947
+passage/9193963cb78cb654	947

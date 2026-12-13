@@ -1,5 +1,7 @@
 # Research strategy
 
+For [two occupied shores](branches/one-edge-in-both-degree-six-prism-shores.md), price each marked edge before combining sector weights. A high-rate edge and a low-rate edge turn that normalization into a degree-six counting problem even with equal offsets. Grant the local 31/102 coin at the endpoint and retain the earlier 67159db1 old-endpoint comparison.
+
 For [interleaved file choices](branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md), divide the caller in time. Fix an incoming file as concrete data and check its class only at the ancestor responsible for it. Force every unused guess to zero, including slots reopened later. Otherwise the filtering probability can depend on the unknown user state. A short causal list of eventual classes can also suffice even at unbounded overlap.
 
 For [four terminal contacts](branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md) find the square components and reduce all private parity rows before testing each signed table. Unrank the edges outside those interiors first. After they are fixed use suffix Walsh products to sample the residual shared labels jointly, then restore each original interior by its own planar matching sums.
