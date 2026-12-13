@@ -104,3 +104,23 @@ Apply the measured inversion bit before rounding the midpoint down to $12k+12$ b
 ```
 
 For the other cases use the old strict bounds. Generate the signed coin and an independent fair first bit, then use the coin to set their XOR. Acquisition uses [the numbered decoder](../experiments/packed_numbered_prism_three_cycle_inputs.py), including frame and observation checks. After acquisition at most $2\sum_{i=0}^8 5^i=976562$ odds calls suffice. Only the original weights, final inversion and error comparisons need more than constant precision. All activity exponents sum to at most $k$. Invalid structures can be rejected before this traversal, and a call with excessive branching can return outside the promise. The finite packed printer has its own machine address limit. The graph and the mathematical procedure use ordinary polynomial bit complexity.
+
+## Five properly signed cells
+
+The [numbered replay](../experiments/check_signed_weighted_rotations_on_the_two_numbered_prism_taps.py) constructs three five-cell programs. In each layout all use the same signed base file with 15428 logical spins and 1388520 pins, 48674 measured pairs and two untouched names. The receiver gets the original shuffled rows, pins, measurements and taps. It gets no cell labels, conflict graph, inversion or count. It first draws its two bits. A separate labelled count on the acquired triples and both extremes of the positive-temperature remainder test the **law** of that draw.
+
+| Layout | Base clause rows | SHA-256 of the ordered signed file |
+|---|---:|---|
+| Bare | 57160740 | `ced3b812a09604c32e3a1cd1bf7359fb93d795d536e50032fee38d5b97c3fd0f` |
+| Decorated | 75211500 | `604363c767675cd047fe57c90e795fa7a758528bcf60d9b340fb00b2443b1ba5` |
+
+Each edge of the square is one binary cell. A unary nomination on an unmarked vertex gives it activity $1/2$. The ground counts omitting and including the marked $00$ label are $(7,5)$. The older interval $[5/12,6/13]$ contracts to $[5/12,8192/19659]$, of width $1/26212$. A triangle with a repeated marked conflict and one half-weight marked end gives $(3,4)$. A tied circuit also negotiating a separate conflict has activity zero. The marked $00$ rotation on its edge to a positive neighbor has $(2,2)$ and the forbidden nomination has $(4,0)$. All supported inversions gave the intended signed law, seven tests per layout. The earlier method already passes these small files.
+
+For a direct lift control use the ordinary labelled selector in each sector on the square. Below are actual pairs and costs in order of **membership** zero, one. In the bare case the marked edge is uninverted, in the decorated case inverted. Each base cost comes from a full signed-clause scan. Each registered cost multiplies the variable part by 30887 and retains the fixed part, as specified in the receiver. The common threshold is $75054712950/16$.
+
+| Layout | Pairs | Base costs | Registered costs | Registered after deterministic repair |
+|---|---|---|---|---|
+| Bare | 11, 10 | 282192, 282190 | 4692020022, 4691958248 | 342420021, 342172925 |
+| Decorated | 01, 00 | 282301, 282172 | 4701007957, 4697023534 | 339485574, 338867834 |
+
+Each unmodified word exceeds the threshold. The verifier repair preserves the taps, pins, measured links and spins, and both repaired words pass on each layout. The repair is a separate deterministic control. The marginal sampler does not require or perform it.
