@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:10 UTC · A viability bit suffices for the exact serial pair
+
+On [the six-use serial prism](branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md) every viable core has at least $2^{b+1+\lfloor L/5\rfloor}$ completions at $b$ blue forks and $L$ literal sites. Given one correct decision, the two original names have an exact expected-polynomial sampler. A received trial works on both sides of a switch hiding arbitrary SAT. Finding a viable core or certifying its absence remains NP-hard in general.
+
 ## December 13, 08:09 UTC · A public pair leaves a hard single-row sampling problem
 
 [On the enlarged regular print](branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md) every instance supplies a short lift of the normalized shift. The marginal of one named ternary check under uniform paired addresses has probability of one approaching $1/2$ on NO and at most $37/128+o(1)$ on YES. Sampling that bit within $1/10$ is equivalent to SAT in RP or BQP in the corresponding model. Deterministically estimating it to the same tolerance is equivalent to $P=NP$. Constructing an efficient algorithm remains open.

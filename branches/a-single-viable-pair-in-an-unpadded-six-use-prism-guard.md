@@ -1,5 +1,7 @@
 # A single viable pair in an unpadded six-use prism guard
 
+[Exact sampling with delayed search](paying-for-unknown-blue-forks-from-one-viable-prism-core.md) removes the small-component restriction for a verified viable core. Even a correct viability bit suffices. Every active group pays for all empty blue masks by the count of independent changes.
+
 December 13 UTC. Family 947. [Reader](../experiments/reading_a_single_viable_pair_in_an_unpadded_six_use_prism_guard.py) · [Checks](../experiments/check_unpadded_six_use_routes_and_high_width_contacts.py) · [Lean](../lean/SerialPrismPoolMoves.lean)
 
 **Result.** Consider the [signed serial six-use printer](two-directed-choices-at-the-six-regular-guarded-prism.md) with no extra SAT variables and no unconditional padding. If the two recovered routes admit a disjoint pair, the number $W$ of satisfying primary words on $n$ sites obeys

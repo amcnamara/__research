@@ -14167,3 +14167,10 @@ experiments/check_the_public_default_on_two_regular_paired_shifts.py	947
 branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md	947
 decision/sample-one-raw-row-of-a-paired-syndrome-with-a-known-default	947
 passage/a971bedc59db97b0	947
+branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md	947
+experiments/paying_for_blue_fork_search_in_a_serial_prism.py	947
+experiments/check_exact_prism_sampling_across_late_sat_branches.py	947
+experiments/check_registered_positive_heat_after_blue_fork_search.py	947
+lean/BluePrismForkCharge.lean	947
+decision/paying-for-late-blue-fork-search-with-one-certified-prism-fiber	947
+passage/af49f73de1b02a41	947

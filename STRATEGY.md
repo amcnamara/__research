@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:10 UTC · Allow inspection to start after crediting a guaranteed group
+
+[Pin one private start per blue fork](branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md#a-disjoint-list-of-core-assignments). This gives disjoint dual-Horn lists including both-zero forks. On a proved positive, reserve the guaranteed weight from the first nonempty group before looking for it. All empty masks combined cost polynomial work in expectation. The argument relies on a common marker value across the active groups.
+
 ## December 13, 08:09 UTC · Separate the paid mode before decoding
 
 [For each possible shift](branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md#counting-atypical-addresses-despite-multiple-representatives) count short representatives using independent fair bits on the changed positions and a common outside bias. Far shifts are negligible on distinct addresses. After charging the extra triples, one fixed margin lets the field lists recover both short words with exponentially high probability on both sides.

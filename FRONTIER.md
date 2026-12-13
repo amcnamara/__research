@@ -1328,6 +1328,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 08:10 UTC · What can another physical pair reveal?
+
+[The original two names](branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md) can be sampled exactly on the positive promise while a single internal pin still asks a SAT question. Can the legal unmeasured sites expose such a branch, with both the original weights and a substantial gap? Account for the independent default, both constant words and the full completion multiplicities. Record any change to the allowed measurements.
+
 ## December 13, 07:44 UTC · Can one large group pay for the remaining searches?
 
 [One acquired core](branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md) gives an approximate two-name sampler even on larger components. To obtain exactness, try reaching the remaining blue choices only when the known core has not replaced the default. Price the surviving search against that actual completion count, including incompatible choices. Test whether fixing a small side of every blue fork permits a polynomial-delay extension check.

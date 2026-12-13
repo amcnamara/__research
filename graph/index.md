@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Late serial searches](../branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md) combine [the pool changes](../branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md), [an independent-set bound](../branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md) and [late inspection](../branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md). One viability bit gives exact sampling on the original pair.
+
 Family 947. [One ternary marginal](../branches/one-row-of-a-paired-prism-address-with-a-public-short-lift.md) of a uniform paired address retains the SAT decision even with a public default lift. Exchanging two layers induces a symmetry on distinct addresses and preserves the short-word comparison.
 
 [Projected field check](../branches/fewer-binary-views-of-a-field-syndrome-at-the-paired-prism-threshold.md) checked the all-mask transpose against 4,096 basis comparisons and certified the order-twenty paired advantage by positive series bounds.

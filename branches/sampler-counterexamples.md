@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One affine half](paying-for-unknown-blue-forks-from-one-viable-prism-core.md#why-the-earlier-entries-stop) cannot pay for the signed serial family with a hidden SAT switch. Fixing one exact-one label while keeping an active word always leaves a nonaffine lock or split projection. Each of four 267-site replays at the original taps has 10,146 oriented pins, only two entirely binary outcomes and one completion each. The new exact pair sampler charges a full active core. The comparator is a certificate test and declines here.
+
 [Three contacts defeat pairwise projection](eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md#what-changes-with-a-third-selector). One tripartite cell has completion table $0,11,11,25,11,25,25,42$. A single literal edit on 39,420 service labels takes the marked count from zero to 9,608,156,250. The earlier binary assignment list solves both finite inputs. At two ends the new constructive test passed all 59,049 small pin configurations, including repeated, unary and empty relations.
 
 [Two active hubs](pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) with one shared switch in the reduced comparison have joint weight 197/148 times the product prediction. With twelve shared switches on the 90-cell control, the old midpoint misses by .28377 at either sign. A different response at equal neighborhoods leaves the general independent-twin guarantee open.
