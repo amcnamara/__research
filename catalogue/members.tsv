@@ -15149,3 +15149,9 @@ experiments/check_the_charge_modulus_after_an_arbitrary_label_permutation.py	947
 lean/TwoModuliDegree.lean	947
 decision/selecting-a-normalized-charge-layout-without-a-supplied-modulus	947
 passage/4259ac75e321f740	947
+branches/when-a-public-polar-completion-requires-many-degrees.md	947
+experiments/separating_a_public_filter_by_cubic_pfaffian_consequences.py	947
+experiments/testing_color_completions_of_the_public_polar_space.py	947
+lean/ColoringPfaffianCoefficients.lean	947
+decision/separating-a-mixed-filter-by-higher-pfaffian-consequences	947
+passage/eb1849db3ee9707b	947

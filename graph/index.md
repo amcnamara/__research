@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Cubic separation and the coloring degree limit](../branches/when-a-public-polar-completion-requires-many-degrees.md). The first 60 extra five-variable cases are covered. Split odd wheels give a growing separation.
+
 Family 947. [An affine bit at a field point and its square](../branches/selecting-a-normalized-charge-layout-without-a-supplied-modulus.md) fixes the encoder after arbitrary permutations of charge labels for every sufficiently large growing input. The actual first moduli pass the separate four-position test.
 
 [The indexed filter audit](../branches/which-public-filter-is-lost-by-deleting-a-listed-word.md) tracks the test lost with each deleted word and both possible free-bit branches.

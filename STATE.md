@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:23 UTC · Cubic recovery of a mixed public condition
+
+[Cubic Pfaffian consequences](branches/when-a-public-polar-completion-requires-many-degrees.md) produce a verified assignment on all eight shuffles of 131 signed clauses when the affine contraction and every indexed omission fail. A matched 155-clause negative has zero words. The construction uses only the public signed input.
+
 ## December 13, 22:21 UTC · An unknown field modulus at the numbered entrance
 
 [Two values on the repeated diagonal](branches/selecting-a-normalized-charge-layout-without-a-supplied-modulus.md) identify the irreducible for all sufficiently large growing charge systems after every pre-encoding permutation. Separate quartic counts cover every such order at the first moduli for 13, 14 and 43 sites. The ordered outer assembly is still used. A bounded exception can use a full certificate or a finite, exponentially costly cube search for the marker.

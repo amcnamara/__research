@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:23 UTC · Cubic recovery of a mixed public condition
+
+Apply [degree-three elimination](branches/when-a-public-polar-completion-requires-many-degrees.md#the-coefficient-calculation) to the row coefficients. The recovered linear mask separates one exceptional equation. This also succeeds on odd wheels with the hub split into one tip per spoke, where linear combinations alone miss every mask.
+
 ## December 13, 22:21 UTC · Replace the free-segment rank test by four power sums
 
 [The diagonal of the encoded tensor](branches/selecting-a-normalized-charge-layout-without-a-supplied-modulus.md) retains just the encoded diagonals. If every low argument yielded only low bits, iterated squaring would restrict the four odd power sums of a four-position change. Short primitive elements and a Vandermonde matrix contradict the growing supply of changes. A quartic inversion tests the actual sizes independently.
