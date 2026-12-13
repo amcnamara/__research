@@ -84,7 +84,7 @@ class FillTable:
     words: dict
 
 
-def port_tables(law, old, logical):
+def indicator_columns(law, old, logical):
     """Read every nonconstant literal across the three physical fillings as a signed state indicator."""
     fills = [edge_options(0,old>>u&1,old>>v&1,(0,)*12)[1][0] for u,v in law.ends]
     if any(len(options)!=3 for options in fills):
@@ -106,12 +106,11 @@ def port_tables(law, old, logical):
             interior ^= bit
         target |= rhs << i
     tokens = sorted(t for t in columns if columns[t])
-    try:
-        groups = signed_components([columns[t] for t in tokens],target)
-    except ValueError as error:
-        if str(error)=="inconsistent feature parities":
-            raise EmptyShore("the signed port equations contradict this shore") from error
-        raise
+    return fills, tokens, [columns[t] for t in tokens], target
+
+
+def grouped_tables(fills, tokens, groups):
+    """Retain the literal fillings of every compatible tuple of grouped indicators."""
     by_edge = [[] for _ in fills]
     root_count = 0
     for free,entries in groups:
@@ -134,6 +133,17 @@ def port_tables(law, old, logical):
                 words[tuple(values[r] for r in roots)].append(word)
         tables.append(FillTable(roots,dict(words)))
     return root_count,tables
+
+
+def port_tables(law, old, logical):
+    fills, tokens, columns, target = indicator_columns(law, old, logical)
+    try:
+        groups = signed_components(columns, target)
+    except ValueError as error:
+        if str(error)=="inconsistent feature parities":
+            raise EmptyShore("the signed port equations contradict this shore") from error
+        raise
+    return grouped_tables(fills, tokens, groups)
 
 
 def remove_forced(tables):
@@ -331,6 +341,10 @@ class ReceivedMatchingReference:
         if not 0<epsilon<1:
             raise ValueError("expected total variation accuracy strictly between zero and one")
         count = CountPermanent(permanent_fpras,self.law.N,epsilon,rng)
+        return self.choose_logical(rng, count)
+
+    def choose_logical(self, rng, count):
+        """Race the computed shore totals against the uniform positive-gap arm."""
         weights = tuple(shore.mass(count) for shore in self.shores)
         ground = max(1,min(self.fiber.logical_count,sum(weights)))
         q = self.law.q

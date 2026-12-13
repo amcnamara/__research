@@ -14,8 +14,8 @@ TWIN_PAIRS = {(3, 4), (8, 9)}
 ROOT_PAIR = (2, 7)
 
 
-def signed_components(columns, target):
-    """Recover y_j = offset_j XOR its free component bit from the full affine row space."""
+def feature_expressions(columns, target):
+    """Eliminate the constraints and write each feature as an affine bit mask."""
     rows = {}
     height = max([target.bit_length(), *(column.bit_length() for column in columns)])
     for i in range(height):
@@ -34,7 +34,6 @@ def signed_components(columns, target):
 
     # Bit zero stores the constant. Every nonpivot feature is an independent coordinate.
     expressions = []
-    groups = defaultdict(list)
     for j in range(len(columns)):
         if j in rows:
             mask, value = rows[j]
@@ -46,6 +45,13 @@ def signed_components(columns, target):
         else:
             value = 1 << (j + 1)
         expressions.append(value)
+    return expressions
+
+
+def signed_components(columns, target):
+    """Recover y_j = offset_j XOR its free component bit from the full affine row space."""
+    groups = defaultdict(list)
+    for j, value in enumerate(feature_expressions(columns, target)):
         component = value >> 1
         if component.bit_count() > 1:
             raise ValueError("the feature space requires an equation of arity at least three")
