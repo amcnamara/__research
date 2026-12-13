@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:46 UTC · Keep the same closed orbits while shortening a path
+
+[After pinning both ends and the marker](branches/sampling-switch-positions-on-open-paths-of-prism-triangles.md), a compatible orbit set at one tuple remains legal at every shorter tuple above the pins. This yields an injection bounding the rejection cost on either marker sector, including rare ones. Race the entire proposal mass against the thermal arm and restart both after rejection.
+
 ## December 13, 06:45 UTC · Follow face majorities to the next cube
 
 On [the three-block grid](branches/overlapping-cubes-force-the-seventeenth-run-on-three-free-hall-blocks.md) two perpendicular high edges force a majority on every square. A majority appears on every face, including the one leading to a neighboring cube whose two favorites exclude it. [Lean](lean/OverlappingHallCubes.lean) checks the overlap. The argument avoids applying a two-block phase condition to faces whose costs may exceed eleven.

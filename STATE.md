@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:46 UTC · Sampling open paths in a measured prism
+
+[A weighted proposal over switch positions](branches/sampling-switch-positions-on-open-paths-of-prism-triangles.md) gives a polynomial-time thermal exterior sampler to any inverse-polynomial accuracy when $O(\log n/\log\log n)$ paired triangles lack a fixed request, every other triangle has one, and the residual closed orbits have maximum degree five. It is exact in expected polynomial time given efficient exact residual counts. The general three-cycle sampler remains open.
+
 ## December 13, 06:45 UTC · Three free three-by-three blocks need a fifth NOT
 
 [Overlapping cubes](branches/overlapping-cubes-force-the-seventeenth-run-on-three-free-hall-blocks.md) force 17 runs even if a selector can return and change names voluntarily. An optimal pair followed by the third block reaches 17. The 27-input program uses five shared NOTs, 58,733 entries and 36 output rails. Every empty-block face passed, with maxima 12, 12 and 11. Two original 1,917,210-bit words passed 4,920,896 clauses each.

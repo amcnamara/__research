@@ -166,6 +166,8 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Two cycles simultaneously.** [The measured SAT implication](branches/two-single-cycles-at-the-signed-prism-marker.md) still holds if singleton destinations must make a single orbit in one orientation. The receiver tests both directions and recovers the arm boundaries. The count remains exponential in the number of real groups. The separate constructive pilot at 6b6e559a concerns a small number of open paths on triangles.
 
+**Open implication paths.** [Translated suffix lengths](branches/sampling-switch-positions-on-open-paths-of-prism-triangles.md) support an approximate full draw at a growing number of broken triangle orbits with degree-five residual exclusions. Exact sector counts still require a separate operation. Compare eliminating a length by its tightest lower and upper bounds when few closed orbits remain.
+
 **When to divert effort.** Review the first substantive result at the next full audit. Continue when a growing family exceeds the strongest applicable sampler, a joint-cost lemma removes a stated assumption, or a scoped obstruction identifies a genuinely different test. A failed decomposition retires that decomposition. If the proposed method needs the unknown marker weight as input and no alternative operation survives, switch at the next eligible handback. Also switch after two substantive follow-ups leave the same guarantee and obstacle in place, under the standing review rule. Record the evidence, the fallback selected and a concrete reopening condition. A test that runs out of time leaves the mathematical claim open.
 
 | Fallback | First decision |

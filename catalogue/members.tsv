@@ -13931,3 +13931,10 @@ experiments/check_seventeen_runs_on_three_free_hall_blocks.py	040
 lean/OverlappingHallCubes.lean	040
 decision/testing-return-savings-on-three-free-side-three-hall-blocks	040
 passage/cf87b4417f48e138	040
+branches/sampling-switch-positions-on-open-paths-of-prism-triangles.md	947
+experiments/pricing_open_implication_paths_at_a_numbered_prism_marker.py	947
+experiments/check_crossing_path_prices_at_the_prism_marker.py	947
+experiments/check_open_prism_path_draws_on_numbered_bundles.py	947
+lean/PrismSwitchEnvelope.lean	947
+decision/sample-open-implication-paths-on-measured-prism-triangles	947
+passage/c91efe515b3bfec1	947

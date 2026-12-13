@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Sample open implication paths on measured prism triangles](../branches/sampling-switch-positions-on-open-paths-of-prism-triangles.md), family 947. An injective rescaling charges every proposal and keeps the residual orbit choices intact. The full thermal sampler covers growing numbers of open paths and arbitrary crossings subject to the residual degree bound.
+
 Family 040. [Three free side-three blocks need exactly seventeen runs](../branches/overlapping-cubes-force-the-seventeenth-run-on-three-free-hall-blocks.md). The cube majority argument forces a fifth NOT. All 786,432 empty-face entries gave the expected words including both polarities.
 
 Family 947. [Stop at the first discounted flag](../branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md). A degree restriction on the exposed unit sites suffices. The sharp induced-ball radii are eight for two unit endpoints and nine for one. A 39-cell example makes the old midpoint miss by .25607.
