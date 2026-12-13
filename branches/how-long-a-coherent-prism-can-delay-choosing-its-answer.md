@@ -157,6 +157,21 @@ The full MOD3 family has one physical sign per bit. Use the [exact-one compiler]
 \]
 The occupied position must either stay or move. The two middle tests force exactly \(w_i\) moves. The last triple uniquely writes the next residue. Use \(E(a'_0,z,y)\) at the last step for the output marker \(y\). Only the polarity at the displayed \(z\oplus w_i\) changes. In the physical compiler this is one bit among the thirty comparison targets for the occurrence. Every file has one extension and the same positive logical lift count. The registered original temperature and repetition give the parent thermal error bound. The deterministic reading of all \(B\) signs distinguishes these ground classes. If used with the [one-mark search gate](the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md), a continuing reader therefore satisfies \(p+Bq=\Omega(\sqrt N)\) for any constant whole-interaction distinguishing accuracy better than chance. Splitting exact promised search over the first \(t+1\) replies attains this order up to rounding, since \(t+1=\Theta(B)\) and the choice can occur just before that last reply. A single nonzero moment difference alone would supply no such constant-advantage lower bound.
 
+### Direct integer coefficients for one block
+
+The alternating supports need no enumeration even for an arbitrary nonconstant symmetric truth table \(f(0),\ldots,f(B)\). Put
+\[
+       P(x)=\prod_{i:f(i)=f(i+1)} (2i+1-2x),\qquad
+       L_k={B\choose k}|P(k)|.
+\]
+Here \(0\le i<B\). The signs of \((-1)^k P(k)\) change exactly at the changes of \(f\). For \(r<d\) the polynomial \(x^rP(x)\) has degree below \(B\), so its alternating binomial sum vanishes by the \(B\)-th finite difference. The total masses on both classes are equal. Normalizing \(L_k\) separately on each class therefore gives another optimal positive pair of laws. The layer masses have \(O(B\log(B+1))\) bits.
+
+For chain \(j\), combine the two inner products. At \(i=k-j\) the combined weights are proportional to
+\({B-2j\choose i}|P(i+j)|\).
+Through polynomial degree \(t-j\), each separate squared norm equals half the combined one with the same common scale. Start with the constant column. To get the next one multiply the current column by \(i\) and subtract its projections on the current and previous columns. Earlier projections vanish because multiplication by \(i\) is self-adjoint for the combined measure and raises the earlier degree by at most one. Clear denominators and cancel the positive gcd after each step. The primitive integer vector has the sign of the monic orthogonal polynomial, and its bit length is polynomial by the minor bounds above. The normal's signed squares are now the combined weighted squares divided by their sum, with signs determined by the column and the class. This uses \(O(B^3)\) arithmetic operations for all normals and does not require running the orthogonalization on every file.
+
+The [integer implementation](../experiments/integer_reflections_for_delayed_symmetric_prism_answers.py) matched the rational compiler on the **same integer-derived laws** for all 1,004 nonconstant symmetric functions through eight bits. At 120 signs and the MOD3 answer it generated 820 normals in 40 blocks, delaying 39 calls. The largest reduced denominator had 238 bits for the layer probabilities and 1,636 bits for the signed squared amplitudes of the normals. These priors may differ from the single-change interpolation average used in the 36-sign control.
+
 ## Two costs on exactly the same physical signs
 
 Use four raw switch bits \(c,a,b,d\) from least to most significant, with output
