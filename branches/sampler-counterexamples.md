@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[An odd cycle persists with conditional probability at least $21/104$](odd-complement-cycles-on-reduced-coupled-coloring-graphs.md) on each of $m$ blocks for a matching with arbitrary feasible exterior and uniform interior. A union of short cycles [recovers the same colorable input](sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md#same-input-competitors-and-limits) without supplying the blocks. This rules out the uniform interior proposal with at most $m/10$ insertions and polynomial retries.
+
 [The numbered coupled comparison](where-the-classical-solvers-stop-on-coupled-edge-colorings.md#exact-small-comparisons) gives six feasible selector choices of three distinct weights on the same mixed guard. Counting one copy each gives marked probability $6/7$ on the floor. The correct probability is $W/(1+W)$ for $W=9{,}534{,}477{,}525{,}804$ on both signs. This is an exact-law discrepancy and by itself lies below quarter error.
 
 [An odd selector triple](intersecting-signed-attachments-on-the-same-three-guard-selectors.md#one-support-with-unequal-weights) has three one-hot assignments of weight 614,922 each and one all-one assignment of weight 2,347,884 after a repeated exclusion. Using only four selector assignments would price the marked floor probability at $4/5$ instead of $4192650/4192651$. Even the intersection has full pair projections.

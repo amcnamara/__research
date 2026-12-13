@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:07 UTC · Recover a coloring before drawing the measured pair
+
+[The coupled marker](branches/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md) has an exact expected-polynomial two-name sampler on recognized cubic families. The first uses a simultaneous pairing at recovered pentagons. A Petersen expansion then gives both signs on unbounded-genus inputs with no cyclic cut of size below five. Through 20,098 vertices the receiver colored or rejected as required. [Uniform matching rejection](branches/odd-complement-cycles-on-reduced-coupled-coloring-graphs.md) can still cost exponentially many trials on cyclically six-connected graphs. The same inputs have an explicit short-cycle reconstruction. The original 904-primary comparisons passed in both polarities using the known frame and exact runs of thirty.
+
 ## December 13, 19:04 UTC · One transferable assignment under the six-block switch
 
 [The two overlapping Hall triples](branches/how-many-hall-profiles-transfer-between-two-triples.md) can have no common ordinary assignment on 236. Adding the complementary 145 test forces one with the earlier terminal levels. Both switch orders still leave 33 versus 34 runs open.

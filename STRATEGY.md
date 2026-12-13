@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:07 UTC · Pay for the joint decision and reuse the private multiplicity
+
+For a certified positive, [count original flow pairs only on a rare branch](branches/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md#the-price-of-a-decision-at-the-two-addresses) of probability $1/(1+55902^{2v})$. The known private multiplicity pays for exhaustive coloring even after a reduction preserving only existence. This grants an exact expected-polynomial coin. Pair an exact decision directly with a fresh bit for fixed-clock error below $1/8$. The [four-edge synthesis](branches/four-edge-cuts-at-the-coupled-coloring-marker.md) redirected the first alternating-square test to pentagons and added a receiver after the six-terminal inverse.
+
 ## December 13, 19:04 UTC · Intersect the complementary switched Hall tests
 
 [An ordinary parent](branches/how-many-hall-profiles-transfer-between-two-triples.md) at the second puncture rules out a switched high at the first unless the combined prefix was omitted. [Lean](lean/PairedHallProjections.lean) checks the equal-level comparison.

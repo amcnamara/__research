@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:07 UTC · What is left after the Petersen inverse
+
+[Recovering the old cubic graph](branches/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md#inverting-a-petersen-superposition) can expose an arbitrary bridgeless base. Grant the [four-edge decision](branches/four-edge-cuts-at-the-coupled-coloring-marker.md), the two selector comparisons, low-genus tests and the reconstructed even circuits. Reopen the general marker route for a way to get a global coloring or sound negative evidence on unreduced residuals beyond these rules. The [uniform proposal](branches/odd-complement-cycles-on-reduced-coupled-coloring-graphs.md) can miss every color class by a linear number of changes even when local block recovery works. Continue constructive work at the prescribed protected bit.
+
 ## December 13, 19:04 UTC · A second Hall profile after the switch
 
 [The 972-input table](branches/how-many-hall-profiles-transfer-between-two-triples.md) passes thirteen projections on both layers with just one assignment transferable on 236. It fails 156 for every possible high answer. Allow all retained replies to change before deciding whether the earlier level pattern suffices.
