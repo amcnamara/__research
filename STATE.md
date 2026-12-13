@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:40 UTC · Two occupied shores in the SAT prism
+
+[Comparing their masses at one old endpoint](branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) makes sampling two unmeasured names on the signed implication class equivalent to relative approximation of bipartite independent-set counts. A fixed positive TV tolerance below one half suffices. Height two and unit activities already attain the lower bound. The upper reduction includes arbitrary recovered dyadic prices and original thermal normalization. Both the unconditional polynomial sampler and the implication from P = BQP remain open.
+
 ## December 13 UTC · An affine delay of one eighth
 
 [The independent affine switch review](branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md) lowers the tensor order needed to protect one forced SAT variable from four to three. A uniform explicit compiler with full interaction error 1/10 at t = B/8 would give quantum polynomial-time SAT by adaptive restriction. The parent equivalences carry over. An opaque device alone does not supply the required inverse. There is no general compiler yet, so the conditional P versus NP objective remains open.

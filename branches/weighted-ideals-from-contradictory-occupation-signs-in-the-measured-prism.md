@@ -1,5 +1,7 @@
 # Weighted ideals from contradictory occupation signs in the measured prism
 
+[Beyond dimension two](bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md), relative #BIS approximation suffices for every acquired implication order. The converse uses both surviving ground shores and a single unmeasured pair at an old endpoint.
+
 **Result, family 947.** From a numbered homogeneous SAT prism, its frame pins and signed measurements, [the reader](../experiments/weighted_order_ideals_on_measured_prism_implications.py) can recover hard implications even when the [single occupation interpretation](recovering-required-cliques-in-the-two-name-sat-prism.md) is inconsistent. If each original shore is certified empty or admits the binary reduction and order test below, with at least one surviving ground, this is an **exact** expected polynomial-time sampler of the original measured exterior at registered repetition. In particular it samples the two unobserved names jointly. A native word can be completed for scoring. The general two-name problem and the proposed implication from P = BQP remain open.
 
 ## Recovering directions, equalities and prices

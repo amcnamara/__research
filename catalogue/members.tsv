@@ -13327,3 +13327,10 @@ lean/CubicPrismOffset.lean	947
 experiments/check_protected_offsets_by_full_binary_prism_tensors.py	947
 decision/protecting-a-forced-prism-sign-with-three-tensor-indices	947
 passage/d79262fbba54718d	947
+branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md	947
+experiments/bipartite_counts_from_two_ground_shores_of_a_measured_prism.py	947
+experiments/shores_of_measured_implications_with_a_bipartite_count_oracle.py	947
+experiments/check_bipartite_counts_from_two_ground_shores_of_a_measured_prism.py	947
+lean/TwoShorePrismCounts.lean	947
+decision/pricing-height-three-prism-implications-by-bipartite-independent-set-counts	947
+passage/2b6238f79fd9b021	947

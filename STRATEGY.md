@@ -1,5 +1,7 @@
 # Research strategy
 
+For [signed implications beyond dimension two](branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md), retain the two distinct ground populations. Their ratio can encode a #BIS estimate even when elementary feasibility holds on both sides. On small condensed orders test whether cancelling opposing prices before approximating the population removes the dependence on large activity exponents.
+
 ## December 13 UTC · One offset or all offsets
 
 [The independent affine switch review](branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md) uses symmetry to find many encoded slices that each have an active impossible row, forcing rank at least two twice. A single protected sign suffices for a forced variable. Reserve simultaneous Walsh extraction of an entire small error for the global minimum-distance promise.

@@ -630,6 +630,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 01:40 UTC · One unmeasured pair and bipartite counts
+
+[The measured two-name comparison](branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) uses the old endpoint to distinguish the two shore masses. The lower bound holds on acyclic degree-six unit tables or three-use tables with directed cycles. Degree five and the former small-exception regime keep their positive algorithms. The next issue is how far the actual normalized sampler can go at small order size without a #BIS oracle.
+
 **December 13 UTC.** [The independent affine switch review](branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md) checks private discarded randomness and the original four-index argument, proves the three-index transfer, and exhibits a two-index failure. Error about 0.146447 is the point where the relative interference test can become a fair coin. A uniform compiler with a better error guarantee on every promised matrix remains the missing step.
 
 **December 13 UTC.** [The restored-word check](branches/how-long-can-a-restored-prism-draw-keep-branching.md) validates the signed activity-two law and the work inside the repeated requests. Extending that tail estimate to scaled kernels requires a new bound on the probability of an ambiguous threshold and the activity of the queried child. The present check grants the fast two-shore selector.
