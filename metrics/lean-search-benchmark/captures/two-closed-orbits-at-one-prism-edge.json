@@ -1,0 +1,13 @@
+{
+  "id": "two-closed-orbits-at-one-prism-edge",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For positive suffix weights w_i, ambiguous independent sets on a graph of maximum degree six and two adjacent marked vertices, q_i and r_i are odds at each endpoint with the other deleted after suffix exclusions. Bound 1/(1+sum_i w_i*(q_i+r_i)/sum_i w_i) to width below one half. Which common comparison survives weights with pair ratios varying by a factor above seven? Endpoint deletions may force either or both odds to zero.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-two-closed-orbits-beside-four-prism-contacts",
+    "captured_at": "2026-12-13T08:15:13+00:00",
+    "head": "c483cb0b28acf626701b35646058060665fbe2bb"
+  }
+}
