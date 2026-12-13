@@ -1,0 +1,13 @@
+{
+  "id": "first-discounted-child-on-a-five-port-prism",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem child_or_stop (t r x y a b : ℝ)\n    (h : y ≤ x ^ r ∨ (1 + a * (y - 1)) ^ t ≤ 1 - b)\n    (hx : 0 ≤ x) (hy : 0 ≤ y) (ha : 0 ≤ a) (ha' : a ≤ 1)\n    (ht : 0 ≤ t) (ht' : t ≤ 1) (hr : 0 ≤ r) (hr' : r ≤ 1)\n    (link : t * a * r = b) :\n    (1 + a * (y - 1)) ^ t ≤ 1 + b * (x - 1)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each",
+    "captured_at": "2026-12-13T06:39:18+00:00",
+    "head": "a40c8a3ef1587bfa5f3091aa60cde73b54525ed0"
+  }
+}
