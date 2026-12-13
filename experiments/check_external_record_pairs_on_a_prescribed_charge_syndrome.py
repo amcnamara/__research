@@ -1,6 +1,6 @@
 """Sparse necessary equations for the cubic trials on the original label order.
 
-The two probed clauses do not mention either switch. The binary row test
+Two clause records and one edge bit avoid both switches. The binary row test
 uses all written blocks but keeps a column of the pair marginal formal.
 A retained pair is inconclusive, except where an actual word is verified.
 """
@@ -55,22 +55,29 @@ class PairRows:
                             for c in p.rows):
                 assert extend_binary(self.basis, [cell(i)])
 
-    def test(self, *selected):
+    def test(self, *selected, zero=()):
         basis = self.basis.copy()
         dead = 0
+        physical = set(self.fixed)
         for i in selected:
             for item in self.names[i].items():
                 dead |= self.bad[item]
+                physical.add(item[0])
+        for x in zero:
+            dead |= self.bad[x, 0]
+            physical.add(x)
         while dead:
             bit = dead & -dead
             if not extend_binary(basis, [bit]):
                 return 'row'
             dead -= bit
         values = {j: reduce_binary(cell(2*j-1), basis) for j in range(1, self.n+1)}
-        # With two deterministic pair rows a signed ternary is an ordinary
-        # clause on the binary diagonal, even for the last, undetermined row.
+        # Use only clauses touching a literal physically fixed in this
+        # particular probe. A formal pair row alone does not do this.
         units = set()
         for c in self.rows:
+            if not any(abs(x) in physical for x in c):
+                continue
             if any(values[abs(x)] == int(x > 0) for x in c):
                 continue
             unknown = [x for x in c if values[abs(x)] > 1]
@@ -110,8 +117,6 @@ def verify_local(p, m, q):
         a, b = [p.real[q][i, v][0] for v in (2, 3)]
         for x in z[1:]:
             j = p.rows.index((-x, -a, -b))
-            # Use the false label itself in the implication, with marginal
-            # exactly one minus the true-label marginal.
             assert m.names[2*x-2] == {x: 0}
             assert m.names[2*x-1] == {x: 1}
             assert m.names[2*x-2].items() <= m.names[m.record(j, a, b)].items()
@@ -140,14 +145,20 @@ def check(sign):
                 assert m.test(i, j) != 'keep'
         trace = Counter()
         for (ab, i), (cd, j) in product(a.items(), b.items()):
-            result = m.test(i, j)
-            trace[result] += 1
-            assert (result == 'keep') == (ab+cd == (0, 0, 0, 0))
+            # Use the full three-position test. On the actual row order,
+            # b+d is the value of the 01 edge required at vertex one.
+            x01 = p.real[q][0, 1][(ab[1]+cd[1]) % q]
+            assert x01 not in p.toggle.values()
+            trial = m.test(i, j), m.test(i, j, 2*x01-1), m.test(i, j, zero=(x01,))
+            trace[trial] += 1
+            assert ('keep' in trial[1:]) == (ab+cd == (0, 0, 0, 0))
         x, y = a[0, 0], b[0, 0]
         assert real.test(x, y) == 'keep'
         assert all(m.names[i].items() <= genuine.items() for i in (x, y))
-        assert trace == Counter(row=q**4-q**3, signed=q**3-1, keep=1)
-        print("marker, mode, zero tags, free-switch cross-pair trials", sign, q, x, y, trace)
+        assert trace == Counter({('row', 'row', 'row'): q**4-q**3,
+                                 ('keep', 'signed', 'row'): q**3-1,
+                                 ('keep', 'keep', 'row'): 1})
+        print("marker, mode, zero tags, double and both triple probes", sign, q, x, y, trace)
     return len(m.names)
 
 
@@ -171,7 +182,22 @@ def slack(labels):
     print("switch sum bound and inverse tolerance", 2*toggle, 2*(labels+1)**2)
 
 
+def countercontrol():
+    # The uniform signed binary mass on the seven satisfying ternary
+    # assignments mimics the missing 000 assignment through degree two.
+    words = list(product(range(2), repeat=3))[1:]
+    for sites in [(), (0,), (1,), (2,), (0, 1), (0, 2), (1, 2)]:
+        assert sum(all(w[i] for i in sites) for w in words) % 2 == int(not sites)
+    # After a direct third literal is fixed false the mimic disappears.
+    cut = [w for w in words if w[2] == 0]
+    for bits in product(range(2), repeat=len(cut)):
+        if sum(bits) % 2:
+            assert any(sum(b*all(w[i] for i in sites) for b, w in zip(bits, cut)) % 2
+                       for sites in ((0,), (1,), (0, 1)))
+
+
 if __name__ == '__main__':
+    countercontrol()
     for forced in (0, 1):
         n = check(forced)
     slack(n)
