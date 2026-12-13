@@ -1,0 +1,13 @@
+{
+  "id": "preserve-prism-order-and-degree",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given positive c,M and w between 1 and 3c, 3000c≤M, choose m≥64000M congruent to 1751 mod 3000 or 369400 mod 600000 respectively. Can two positive integer lengths a,b of attached 125-vertex trees and 12-vertex dense blocks simultaneously satisfy m=3000c+125a+12b and 200(3000w-1+125a+36b)=δm for δ=400,417 with 125a,12b each within 2M of their nominal shares?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/balancing-the-fixed-prism-marker-at-average-degree-four",
+    "captured_at": "2026-12-13T19:00:46+00:00",
+    "head": "0fd615505c64f500ebdeba5253d740d2a00f1134"
+  }
+}
