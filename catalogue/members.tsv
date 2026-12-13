@@ -13800,3 +13800,13 @@ lean/SwappingCubicSatLabels.lean	947
 branches/integer-marginals-and-every-rejected-cubic-sat-address.md	947
 decision/test-supported-integer-marginals-and-all-rejected-cubic-sat-addresses	947
 passage/f33280448fcb000b	947
+branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md	947
+experiments/pricing_a_single_silent_rotation_on_seven_regular_conflicts.py	947
+experiments/check_regular_slot_prices_at_a_single_prism_rotation.py	947
+experiments/check_a_marked_pair_on_two_numbered_seven_regular_prisms.py	947
+lean/SevenRegularVacancies.lean	947
+experiments/check_transposing_signed_prism_measurement_columns.py	947
+experiments/estimating_regular_prism_pressure_at_fixed_vacancy_queries.py	947
+experiments/check_estimating_regular_prism_pressure_at_fixed_queries.py	947
+decision/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts	947
+passage/1fa2a94baee6d610	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:02 UTC · Resolve the two opposite degree deficits
+
+The [regular construction](branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md) uses one degree-six root with every other vertex of degree seven. A bipartite graph with those degrees would give shore degree sums differing by one modulo seven. The next question is whether filling two opposite deficits together preserves calibrated vacancy odds on one recovered bipartite graph at the same physical tap. A bound on their residual dependence must cover every attached copy.
+
 ## December 13, 05:56 UTC · Distinguish the rooted and free Hall pairs
 
 [The independent proof](branches/a-fixed-row-before-the-hall-switch.md) confirms the rooted result for every number of switches and removes the open premise of the free 19-run check. It leaves the free pair with additional switches to the first-puncture test. Carrying arbitrary companion levels through different earlier masks requires an additional argument.

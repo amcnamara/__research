@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:02 UTC · Preserve the degree by deleting an edge
+
+In the [seven-regular rotation test](branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md) filling unused slots of an old path actually reverses a comparison. Keep the induced field after each deletion. Restore two endpoint vacancies and use a different field at one end to recover the joint vacancy. For the log count per vertex, a fixed number of sampled deletion positions and all their thresholds can be chosen before receiving a single answer. Each comparison has linear graph order at fixed tolerance, with a very large constant.
+
 ## December 13, 05:58 UTC · Preserve support under each new pin
 
 [A common signed cube](branches/integer-marginals-and-every-rejected-cubic-sat-address.md) must be compared with the stronger procedure that fixes a local record, recomputes which projected equations are infeasible and deletes unsupported records. Two coprime charge sectors suffice before this refinement. For repeated inference a viable example must survive the choice of an individual sector or avoid making such a choice visible.

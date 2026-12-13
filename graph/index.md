@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Three vacancy measurements recover one edge deletion](../branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md), family 947. Regular independent-set hardness, seven-contact amplification, the three measured vacancy probabilities and the common lift factor imply hardness of a single silent rotation below $D_*$ even with exactly seven contacts everywhere. A fixed nonadaptive batch suffices for a constant error in log count per vertex. The classical endpoint upper applies to the same class.
+
 [Supported integer SAT marginals](../branches/integer-marginals-and-every-rejected-cubic-sat-address.md) expose one inconsistent charge on the actual label system. Two coprime charges admit a common signed cube with the wrong marker. Under the original field encoder, interchanging adjacent clauses on a segment of free variables leaves just the all-ones mask among rejected positions.
 
 [Resolve one cycle of moving contacts into independent-set orbits](../branches/independent-sets-on-one-moving-cycle-of-prism-triangles.md), family 947. One fixed singleton per paired triangle and exact conserved implications transmit every connected simple graph of minimum degree two. Both raw signs and the effective degree-seven tolerance were checked.

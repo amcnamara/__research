@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:02 UTC · A silent rotation on exactly seven contacts per flag
+
+[The regular test](branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md) preserves the limiting error $D_*=0.2953374448633902\ldots$ on connected simple seven-regular flag graphs. A uniform quantum sampler at any fixed positive tolerance below that limit, including one quarter, exists exactly if $\mathrm{NP}\subseteq\mathrm{BQP}$. At equality the earlier classical algorithm applies. With the additional external premise $\mathrm P=\mathrm{BQP}$, obtaining the former sampler would prove $\mathrm P=\mathrm{NP}$. The sampler remains open. The reduction uses nonbipartite pieces.
+
 ## December 13, 05:58 UTC · A signed local cube passes all rejected positions
 
 [Integer counts with rational support](branches/integer-marginals-and-every-rejected-cubic-sat-address.md) recover the marked bit on both original 899-label inputs by conservation modulo three. On two new 1,887-label inputs they admit the wrong bit even after fixing its value and enforcing every rejected scalar equation. Among 68,719,476,736 addresses, the 131,072 rejections all give one equation already forced by normalization. Pinning which charge is active would resolve these controls.
