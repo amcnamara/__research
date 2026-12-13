@@ -1,0 +1,13 @@
+{
+  "id": "a-passive-star-at-a-six-contact-prism-marker",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "At a mixed contact followed by five signal roots, a passive unit star has sixth degree and leaves connected twice. Price both legal passive states and all path suffixes. Can the two old rational signal-odds bounds still separate the joint vacancy by more than a half with both thermal and estimation errors charged?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-sixth-closed-contact-at-the-mixed-prism-marker",
+    "captured_at": "2026-12-13T08:29:05+00:00",
+    "head": "a71c925b1b2969148c0e8d1536b63a4f46a5a5d5"
+  }
+}
