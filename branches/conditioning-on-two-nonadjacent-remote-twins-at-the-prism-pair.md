@@ -112,3 +112,5 @@ python3 -B experiments/check_quarter_draws_at_independent_prism_twins.py bundles
 cd /Users/amcnamara/Workspace/math
 PATH="$HOME/.elan/bin:$PATH" lake env lean --trust=0 -DwarningAsError=true /Users/amcnamara/Workspace/pnp/lean/WholePrismContacts.lean
 ```
+
+**Measured receipt.** The last replay from signed archive `29fe164e` exited zero on both complete measurement lists. The two taps were (1320809, 1320810) and (1318799, 1318800). The recovered programs, common factors and ratios on both lists matched the expectations above. Each test included 4,096 two-name draws and all four ordered bit outcomes occurred.
