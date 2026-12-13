@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:57 UTC · Local tables with global implications
+
+Grant [two-selector projection](branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md) when the local side gives an extension for each permitted setting. At a third selector all pair projections can be full while a single corner is forbidden. Any wider approach must check whether the whole projected relation remains tractable under internal pins. The successful reader restores every pinned bit, even one that disappeared from the residual.
+
 ## December 13, 07:56 UTC · Test a trade after pinning the marker
 
 [Propagate the pinned selection](branches/switching-a-forced-part-of-a-three-color-prism-matching.md) and cover only the endpoints of its forced triples. Each replacement with opposite status gives a separate injection preserving all exterior choices. The default certifies a nonempty source or an unused image point. Two probe rounds give a 21-triple exchange on 160 internal rows independently of outside extensions.

@@ -14140,3 +14140,12 @@ experiments/check_named_exteriors_at_a_prism_switch.py	947
 lean/ForcedPrismExchange.lean	947
 decision/switch-a-forced-prism-matching-without-discarding-exterior-choices	947
 passage/bbcd1d6ff81f6828	947
+branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md	947
+experiments/two_selector_boundaries_in_a_numbered_prism_guard.py	947
+experiments/check_two_selector_boundaries_in_a_prism_guard.py	947
+experiments/numbered_prism_comparisons_at_three_pair_boundaries.py	947
+experiments/check_every_pinned_two_selector_projection.py	947
+experiments/a_third_selector_at_each_prism_attachment.py	947
+lean/TwoSelectorPrism.lean	947
+decision/eliminating-two-selector-boundaries-in-a-numbered-prism-guard	947
+passage/6dc0fb17caa110c5	947

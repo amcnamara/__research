@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:57 UTC · Two selectors per attachment
+
+The [new numbered guard reader](branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md) recomputes each pair of allowed selector values under current pins. A binary solve then gives simultaneous witnesses, preserving exact expected-polynomial sampling of the two names on accepted guarded inputs. A growing connected example defeats every bounded q-Horn backdoor torso and the earlier visible-effect cap. Three selectors already realize arbitrary signed 3-CNF, so uniform quarter-error quantum sampling throughout that wider class would imply $P=NP$ under the external premise $P=BQP$. Such a sampler remains open.
+
 ## December 13, 07:56 UTC · Switch a forced part of a labelled matching
 
 [A conditional exchange](branches/switching-a-forced-part-of-a-three-color-prism-matching.md) gives a polynomial classical quarter-error pair sampler whenever propagation and limited branching certify a replacement on the same three vertex sets. It handles both marker signs, including one connected family with arbitrarily many exceptional triangles. On 480 general degree-three tables, 431 of 960 directions were inconclusive.

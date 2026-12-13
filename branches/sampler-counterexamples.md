@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Three contacts defeat pairwise projection](eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md#what-changes-with-a-third-selector). One tripartite cell has completion table $0,11,11,25,11,25,25,42$. A single literal edit on 39,420 service labels takes the marked count from zero to 9,608,156,250. The earlier binary assignment list solves both finite inputs. At two ends the new constructive test passed all 59,049 small pin configurations, including repeated, unary and empty relations.
+
 [Two active hubs](pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) with one shared switch in the reduced comparison have joint weight 197/148 times the product prediction. With twelve shared switches on the 90-cell control, the old midpoint misses by .28377 at either sign. A different response at equal neighborhoods leaves the general independent-twin guarantee open.
 
 [Keeping only one internal assignment per effect](branching-on-few-visible-effects-of-many-binary-guard-assignments.md). On the six-effect numbered case exactly three nonzero settings of two internal bits give the same outside formula, with 19,404 completions apiece. Keeping one loses 38,808 marked words. The true count on the positive side is 58,220. A fresh binary test under every prefix restores all four feasible settings including zero, on both tap signs.

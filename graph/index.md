@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Two-selector tables under every prefix](../branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md), family 947. Disjoint interiors can share two selectors and recompute their witnesses under arbitrary pins. The signed cycle has growing torso width, at least the selector count minus four for any strong q-Horn backdoor. Three-selector cells realize signed OR with full pair projections.
+
 [Switch a forced part of a three-color prism matching](../branches/switching-a-forced-part-of-a-three-color-prism-matching.md), family 947. An equal-incidence exchange injects every exterior extension into the opposite marker sector. Limited branching suffices on connected inputs with a growing number of exceptional triangles and on both earlier twelve-label controls.
 
 [Earlier Hall replies](../branches/which-prefix-families-avoid-the-sixth-hall-loss.md) require fresh blocks. Projection witnesses and direction trees give the exact list of 4,886 maximal omissions under the selection rule.

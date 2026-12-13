@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:57 UTC · Deletions at many selectors
+
+The [two-end separation](branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md) leaves mixed three-end tests hard. For attachments with one helpful direction in a common orientation, check whether a failed extension forces this bit to rise. A compiled local test must still work when some clauses never arrive. A branch closed by an empty clause can reopen after a deletion. Require recovery and a growing example missed by the earlier readers.
+
 ## December 13, 07:55 UTC · Earlier Hall coverage checked
 
 [The first six changes](branches/which-prefix-families-avoid-the-sixth-hall-loss.md) reach at least 48 terminal corners. For a further obstruction the independent generator supplies 4,886 maximal omissions including 134 smaller than the largest. The test concerns the earlier replies.
