@@ -78,9 +78,9 @@ def torus(side):
     return edges,rows,bad
 
 
-def plan(edges,rows,bad,restrict):
+def plan(edges,rows,bad,restrict,*,degrees_expected=(3,)):
     degrees = Counter(v for e in edges for v in e)
-    assert set(degrees.values())=={3}
+    assert set(degrees.values())==set(degrees_expected)
     assert len(rows)==len(edges)-len(degrees)+nx.number_connected_components(nx.Graph(edges))
     span = LinearBasis()
     uses = Counter()
@@ -134,7 +134,13 @@ def carrier(side=0,prism_second=False,seed=34003,*,joint=0,reverse=False):
         assert not prism_second and len(distinct)==joint
     else:
         assert not reverse
-    plans = [plan(*first,True),plan(*second,False)]
+    return numbered_carrier(first,second,joint,seed)
+
+
+def numbered_carrier(first,second,joint,seed,*,degrees_expected=(3,)):
+    """Use only the public active and inactive slots, with optional coupled signs."""
+    plans = [plan(*first,True,degrees_expected=degrees_expected),
+             plan(*second,False,degrees_expected=degrees_expected)]
     size = len(plans[0][0])
     assert size==1+len(plans[1][0])
     length = max(4,2*((size+5)//6))

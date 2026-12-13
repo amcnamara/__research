@@ -79,21 +79,29 @@ def vertex_pair(neighbors,values):
 
 class Kernel:
     """Empty, partial and full graphs use the same rational marginal update."""
-    def __init__(self,vertices,factors):
+    def __init__(self,vertices,factors,eliminate=None):
         self.vertices = vertices
         graph = {v:[] for v in vertices}
         for u,v,b in factors:
             graph[u].append((v,b))
             graph[v].append((u,b))
-        if max(map(len,graph.values()),default=0)>3:
-            raise ValueError("maximum degree above three")
-        active = set(vertices)
-        self.removed = {}
-        for v in vertices:
-            if v in active:
-                self.removed[v] = graph[v]
-                active.difference_update(u for u,b in graph[v])
-                active.remove(v)
+        if eliminate is None:
+            if max(map(len,graph.values()),default=0)>3:
+                raise ValueError("maximum degree above three")
+            active = set(vertices)
+            self.removed = {}
+            for v in vertices:
+                if v in active:
+                    self.removed[v] = graph[v]
+                    active.difference_update(u for u,b in graph[v])
+                    active.remove(v)
+        else:
+            self.removed = {v:graph[v] for v in eliminate}
+            if max(map(len,graph.values()),default=0)>4 or any(
+                len(row)>3 or any(u in self.removed for u,b in row)
+                for row in self.removed.values()
+            ):
+                raise ValueError("expected independent degree-at-most-three eliminations")
         active = set(vertices)-self.removed.keys()
         self.left = tuple(sorted(active))
         self.rules = {}
@@ -150,11 +158,13 @@ class Kernel:
 
 
 @lru_cache(maxsize=64)
-def kernel(vertices,factors):
-    return Kernel(vertices,factors)
+def kernel(vertices,factors,eliminate=None):
+    return Kernel(vertices,factors,eliminate)
 
 
 class CubicShore(InformationShore):
+    eliminate = None
+
     def __init__(self,law,old,logical):
         super().__init__(law,old,logical)
         if any(w!=1 for _,_,w in self.costs):
@@ -169,7 +179,7 @@ class CubicShore(InformationShore):
         work.scaled += 1
         if rng.randrange(4)==0:
             return False
-        x = kernel(self.vertices,self.factors[:j]).draw(rng,work)
+        x = kernel(self.vertices,self.factors[:j],self.eliminate).draw(rng,work)
         u,v,b = self.factors[j]
         return x[u]^x[v]!=b
 
@@ -178,7 +188,7 @@ class CubicShore(InformationShore):
                                        for i in self.forest))
 
     def draw_exact(self,rng,work):
-        y = kernel(self.vertices,self.factors).draw(rng,work)
+        y = kernel(self.vertices,self.factors,self.eliminate).draw(rng,work)
         return self.lift(self.coordinate(y),rng)
 
 
@@ -243,7 +253,7 @@ def aligned_ground(shores,alignment,rng,work):
     while True:
         work.shared += 1
         i = rational_index([s.scale for s in shores],rng)
-        colors = kernel(base.vertices,selected).draw(rng,work)
+        colors = kernel(base.vertices,selected,base.eliminate).draw(rng,work)
         if omit is not None:
             u,v,b = base.factors[omit]
             if colors[u]^colors[v]^b^i and rng.randrange(2):
@@ -346,7 +356,7 @@ def boundary_ground(shores,comparison,rng,work):
         work.shared += 1
         i = rational_index([s.scale for s in shores],rng)
         if i!=larger:
-            colors = kernel(shores[0].vertices,factors).draw(rng,work)
+            colors = kernel(shores[0].vertices,factors,shores[0].eliminate).draw(rng,work)
             for outside,masses in tables:
                 y = sum(colors[v]<<j for j,v in enumerate(outside))
                 if rng.randrange(masses[y][larger])>=masses[y][i]:
