@@ -1,0 +1,13 @@
+{
+  "id": "one-triangle-sector-identity",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a boundary flag b and three open suffix lengths x, y, z bounded by h, L+2, L, prove those selected at b=0 (first of three flags) have x=h and y=0, with every z≤L possible. Exclude b=1 by a repeated pair with y=L+2, b=2 by its own return, and show the all-vacant boundary has only x=y=z=0. Can this bijection reuse an existing path lemma for general h>0, L>0?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-exceptional-triangle-against-degree-six-prism-orbits",
+    "captured_at": "2026-12-13T07:05:26+00:00",
+    "head": "acf353f3402db75714585434acb3fb8ac2a321aa"
+  }
+}
