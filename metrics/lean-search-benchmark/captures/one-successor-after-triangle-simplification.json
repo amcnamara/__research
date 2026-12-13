@@ -1,0 +1,13 @@
+{
+  "id": "one-successor-after-triangle-simplification",
+  "family": "valued-csp",
+  "kind": "missing_premise",
+  "scope": "published",
+  "query": "When each paired component of a one-shore prism is a triangle with one self-opposite port, does resolving all remaining deterministic implications still realize every conflict graph via independent-set occupancies? Need the measured two-site sampling consequence with all contacts exchanged, no activity weights and one target per flag, including the difference between a named activation and a silent endpoint.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-deterministic-actions-in-the-paired-triangle-prism",
+    "captured_at": "2026-12-13T05:42:13+00:00",
+    "head": "1b02414cfef07684c877606193a252b4c4b88b0b"
+  }
+}
