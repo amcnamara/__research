@@ -1,0 +1,13 @@
+{
+  "id": "anonymous-affine-cover-at-an-excluded-corner",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A ternary truth bucket may combine rows for several missing corners d. Over the binary field the row for r distinct from d is the sum of the two affine lower parts of their cube indicators. Show that the constant function one lies in the span of all rows with r distinct from c exactly if corner c is omitted somewhere. The negative certificate is evaluation at c using Boolean pair products. A concrete row-sum identity and a complement-pair separation are wanted.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reconstructing-demand-conservation-from-anonymous-affine-partitions",
+    "captured_at": "2026-12-13T20:59:35+00:00",
+    "head": "8135df680ee3328ac52b4aee56f8377def4f3fb5"
+  }
+}
