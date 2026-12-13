@@ -15065,3 +15065,9 @@ experiments/check_signed_joint_pins_on_five_parallel_planes.py	947
 lean/PinnedPrimeClosure.lean	947
 decision/testing-joint-consistency-beyond-the-nine-site-public-charge	947
 passage/e523481b3ff887c5	947
+branches/how-many-sites-can-a-gram-measurement-omit.md	947
+experiments/first_integer_on_partial_signed_gram_sums.py	947
+lean/PartialDemandCrossing.lean	947
+experiments/check_first_integer_on_partial_signed_gram_sums.py	947
+decision/locating-the-omission-threshold-for-recovering-group-signs-from-gram-queries	947
+passage/610c15de233f2d92	947

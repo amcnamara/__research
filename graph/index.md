@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Find the group signs by probing only the first eligible integer](../branches/how-many-sites-can-a-gram-measurement-omit.md) with a fixed list at the polynomial omission threshold, then pay separately for the final exclusion.
+
 [A public pair from five parallel planes](../branches/pinning-linear-sized-records-before-the-first-public-pair.md) extends [individual damaged-table pins](../branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md) to linear-width joint pins. [Lean](../lean/PinnedPrimeClosure.lean) checks the private vertex and signed cancellation used to transport the weights.
 
 Family 947. [Read every hidden binary class after a single saturation](../branches/one-saturation-for-hidden-classes-of-binary-clauses.md). A fixed sequence of subspaces suffices even when the polar graph fails to lift edge by edge.

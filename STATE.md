@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:02 UTC · How much of a paired sum may be omitted
+
+[The first eligible integer](branches/how-many-sites-can-a-gram-measurement-omit.md) determines the signs by a fixed polynomial list at $O(\sqrt{m\log m})$ omitted sites per probe on known paired groups. This matches the polynomial boundary of the previous lower bound. Three 73-site queries on 103 numbered sites recovered the phases in each trial, using the proved integer ranges.
+
 ## December 13, 22:00 UTC · Linear-sized joint pins on public formulas
 
 [Five consecutive prime planes](branches/pinning-linear-sized-records-before-the-first-public-pair.md) admit consistent rational and signed integer weights after any surviving joint pin through linear width, even when every Boolean word fails more than $n/600$ of $40801n+7$ clauses. The same signed pair counts allow a full-rank positive instance. Reading the middle of each five-letter window produces its first verified public pair.

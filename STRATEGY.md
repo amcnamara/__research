@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:02 UTC · Read the first integer before the full verdict
+
+[Walking from a failed guess to its complement](branches/how-many-sites-can-a-gram-measurement-omit.md#a-crossing-recovers-even-the-omitted-groups) finds an aligned position whose replacement exposes an omitted group. An explicit four-wise cover gives a polynomial list in the allowed range. A proper subset cannot eliminate the entire list of modular integers on the wrong trial.
+
 ## December 13, 22:00 UTC · Unit weights before conditioning on records
 
 [Adjust an alternating cube](branches/pinning-linear-sized-records-before-the-first-public-pair.md#giving-any-one-triple-integer-weight-one) to give any one allowed record weight one without changing its pair marginals. A private group eliminates each extra triple of a sparse closure. The full pin then has signed weight a unit. Recognition of the central plane uses the joint lists of allowed letters.

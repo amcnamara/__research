@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:02 UTC · When a partial Gram test cannot exclude
+
+[The full decision](branches/how-many-sites-can-a-gram-measurement-omit.md#a-final-full-test-has-a-different-job) under the original rule still needs a separate test on all sites. On every proper subset there is a modular pattern and a real witness agreeing there. Earlier signed directions are recovered without that full test. These conclusions concern scalar probes on known groups. Hidden groups and unrestricted verification require separate analysis.
+
 ## December 13, 22:00 UTC · When five middle planes are inconsistent
 
 [Linear-sized joint tests](branches/pinning-linear-sized-records-before-the-first-public-pair.md#making-the-pins-consistent) can survive on a negative input while a public center calculation solves its positive companion. If every positive word needs many off-center rows, this calculation can fail. Finding such a word without knowing its offsets is a separate production test.
