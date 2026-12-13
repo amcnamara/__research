@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Four-port verification](../branches/two-disjoint-joins-after-replacing-numbered-four-edge-pieces.md) validates an exterior return through restored wires and supplies the explicit eight-odd-component kernel.
+
 Family 040. [Seven punctures beside one transferable Hall word](../branches/seven-punctures-beside-one-transferable-hall-word.md). All twenty unguarded projections fit the lower bound of one transfer. The guarded 234 test at 381 forbids this table.
 
 Family 947. [Six closure tests](../branches/four-edge-cuts-at-the-coupled-coloring-marker.md) identify compatible colors at four-edge cuts. Reversing a Petersen expansion first exposes a new set of solved coupled guards. The exterior switch restores a missing boundary type and disjoint paths price the remaining odd sites.

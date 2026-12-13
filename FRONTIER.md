@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:11 UTC · Restoring four-port pieces through eight odd junctions
+
+[Four-port verification](branches/two-disjoint-joins-after-replacing-numbered-four-edge-pieces.md) leaves more than eight odd junctions per residual component to the general decision test. Petersen already shows the bridge test stops at ten. Extension counts can change under a free replacement.
+
 ## December 13, 19:11 UTC · Allow the extra price-preserving Hall deletion
 
 [The table on 1,920 named inputs](branches/seven-punctures-beside-one-transferable-hall-word.md) passes all unguarded triple tests. Position 1 at mask 381 removes every enabled high on 234. Before extending the switched transfer, test the guarded predicates with arbitrary paid names.

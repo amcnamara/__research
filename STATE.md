@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:11 UTC · Restoring four-port pieces through eight odd junctions
+
+[Four-port verification](branches/two-disjoint-joins-after-replacing-numbered-four-edge-pieces.md) checked 36 cap decisions and 1,536 joins. A hostile insertion changed two inside edges of an earlier restored piece. The new kernel returns all 87 colors on the eight-odd expansion of five vertices.
+
 ## December 13, 19:11 UTC · One switched Hall transfer survives all unguarded triples
 
 [All twenty projections](branches/seven-punctures-beside-one-transferable-hall-word.md) allow just one common profile on 236. Five paid switches and a fourteen-bit distance from a fixed ordinary name are sharp on this comparison. The full gap stays at 33 versus 34.

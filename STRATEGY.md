@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:11 UTC · Restoring four-port pieces through eight odd junctions
+
+[Four-port verification](branches/two-disjoint-joins-after-replacing-numbered-four-edge-pieces.md) reduces bridge-free wires of maximum degree four by retaining pairings for the return trip. At most eight odd vertices per component suffice. The two required joins can have different pairings and must be edge-disjoint.
+
 ## December 13, 19:11 UTC · Use adjacent high profiles in both Hall layers
 
 [Opposite high corners](branches/seven-punctures-beside-one-transferable-hall-word.md) missed the stronger six-profile condition. Adjacent high assignments instead meet every family with full pair projections. [Lean](lean/HallHighEdge.lean) checks that implication and the distinct missing endpoints.
