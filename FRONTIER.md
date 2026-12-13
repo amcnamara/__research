@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:52 UTC · How many placements complete a fixed token pattern
+
+[One verified pair per projection](branches/two-public-addresses-when-token-choices-interfere.md#counting-and-lifting) suffices for the paired public formula. The method counts site patterns with a legal placement. Counting every lift also requires retaining which partner conflicts and two-site holes coincide. General public production on all satisfiable inputs remains open.
+
 ## December 13, 21:51 UTC · Flexible pilot on many simultaneous matching charges
 
 **Heat and momentum baseline.** Give 7f81 `joining-public-token-matchings-across-small-residue-intersections` at the next handback. Start with the signed clauses alone. The [complete lists](branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md) allow every subset of the right size. The [signed destination test](experiments/signed_token_destinations_with_separate_field_supports.py) at `43875dae` prices all effective charges together. In five minutes try a chain of matching components with two adjacent components contributing to each charge. Require linear rank even after removing incidence equations and an order recoverable from the input. A locally feasible disagreement must reject on the same rows. A small overlap could make both endpoint calls affordable. An exponential set of necessary local choices would stop this implementation. A supplied order alone leaves acquisition open.

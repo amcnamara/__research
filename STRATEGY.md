@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:52 UTC · Extend each counted site pattern before requesting addresses
+
+[Place one side first](branches/two-public-addresses-when-token-choices-interfere.md#which-projections-extend). If the paired exclusions act by a permutation, fixing those choices deletes at most one more option from each remaining row and column. With three occupied alternatives and at most two rows blocked at a vacancy, one displacement suffices. The charge groups then need to track only the common total.
+
 ## December 13, 21:50 UTC · Recover the canonical assignment from one fixed lead
 
 [The first lead audit](branches/a-single-fixed-lead-on-canonical-public-pairs.md) sets ten public masks so exactly slot one survives. At fixed orbit minimum one, the remaining hash returns a scalar linear test on the selector polynomial.

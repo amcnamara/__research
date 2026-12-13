@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:52 UTC · Public addresses with paired choices
+
+[Signed triples alone](branches/two-public-addresses-when-token-choices-interfere.md) now give the exact number of extendible marker and site projections on paired token lists across disconnected charge groups. Every rank gives a completed assignment and verified pairs on both forcing signs. The full assignment check reached 1182845 clauses. At 347225 clauses, independent choices failed exactly row 253996. The lead and stitch checks ran on actual coordinates. Full print verification uses the split proof.
+
 ## December 13, 21:50 UTC · Recover the canonical assignment from one fixed lead
 
 [The first lead audit](branches/a-single-fixed-lead-on-canonical-public-pairs.md) recovers a canonical source word from $n+p$ preselected probes for $n$ source bits and $p$ different pairs sharing a clause. Both 43-site signings passed the inverse rank test.

@@ -15020,3 +15020,9 @@ experiments/check_one_fixed_lead_on_signed_demand_programs.py	947
 experiments/listing_a_binary_selector_from_one_noisy_lead.py	947
 decision/a-single-fixed-lead-on-canonical-public-pairs	947
 passage/09a932e1b134755b	947
+branches/two-public-addresses-when-token-choices-interfere.md	947
+experiments/public_addresses_from_disconnected_demands_with_paired_exclusions.py	947
+lean/PairedDemandReroute.lean	947
+experiments/check_public_addresses_from_disconnected_demands_with_paired_exclusions.py	947
+decision/lifting-paired-exclusions-and-disconnected-demands-to-both-public-addresses	947
+passage/b92b7836005e589b	947

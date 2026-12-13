@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Give both public forcing signs a verified pair](../branches/two-public-addresses-when-token-choices-interfere.md) after acquiring several charge groups and forbidden token partners from signed clauses alone. Each counted site pattern has a constructive placement.
+
 [The first lead audit](../branches/a-single-fixed-lead-on-canonical-public-pairs.md) uses a single first lane and prices its affine reconstruction on disjoint triples.
 
 Family 947. [Count public assignments after the closed-space candidates all fail](../branches/counting-after-every-closed-evaluation-fails.md). Equations forced on every remaining word reduce the exact quadratic count from rank 149 to nine.
