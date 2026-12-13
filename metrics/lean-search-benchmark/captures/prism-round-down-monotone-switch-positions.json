@@ -1,0 +1,13 @@
+{
+  "id": "prism-round-down-monotone-switch-positions",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a nonincreasing weight f on integer indices starting at zero and a partition into intervals [l,r] with r-l at most epsilon*(l+1), compare the integer sum of f(l) across all cells to the sum of f(i), using telescoping over prefixes. Can this bound tensorize over d paths?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-switch-positions-on-open-paths-of-paired-prism-triangles",
+    "captured_at": "2026-12-13T06:31:50+00:00",
+    "head": "f9f4fca769d4b86a2530ead10bab14ccdab93e56"
+  }
+}
