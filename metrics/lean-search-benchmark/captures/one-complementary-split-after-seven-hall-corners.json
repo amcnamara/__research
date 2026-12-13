@@ -1,0 +1,13 @@
+{
+  "id": "one-complementary-split-after-seven-hall-corners",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a six-pair Hall box at cap 26, two distinct maximal partial triples on each side extend their report to every completion. Lean lemma needed deriving a common label from just these four, and lifting a loss at its tagged index to all eight assignments on a new varying triple, contradicting the seven-corner premise at the restricted graph.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-ten-complementary-triple-splits-on-the-full-hall-box",
+    "captured_at": "2026-12-13T07:41:44+00:00",
+    "head": "2d830ffe333671369939b270c4730d3a7b56dcd8"
+  }
+}
