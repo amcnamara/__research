@@ -1,0 +1,13 @@
+{
+  "id": "forced-ranks-in-the-prescribed-check-order",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let α be a finite data label type, rank : α ≃ Fin n, cmp : α → α → Prop a strict relation with ∀ i j, cmp i j → rank i < rank j. Show that for every x with ∀ y, y=x ∨ cmp y x ∨ cmp x y, the number of predecessors of x in cmp equals (rank x).val. Apply this to recover a tensor chart from the values on any separating family of such positions, regardless of extension choice.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-the-prescribed-tensor-from-fixed-ranks-of-a-partial-order",
+    "captured_at": "2026-12-13T19:56:24+00:00",
+    "head": "641c6d2bf9e91fe417d030b29582af8a56391950"
+  }
+}
