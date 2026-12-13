@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:27 UTC · Family 947. [Fixed-row audit](../branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md). About five active minutes, one prior. Clean 89b8e278 rebuilt the two kernels from the incidence rows, tested both shift signs and counted the common-mode fibers. Independent entropy proof 2b848d3a.
+
 December 13, 08:25 UTC · Family 947. [Distinct pinned syndromes](../branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md). Signed 9b5ff7f7, 2e5a7a84, 00c250b3 and f93313b9 with clarification c4f25c26. About 16 active minutes including two on prior work. Five addresses have seven joint lifts. The global cap keeps 12 slopes per address, the local cap 12/14/14/13/13. Exact correction after noisy verification gives $1/5$ each. Lean 4.19 trust zero checked finite repetitions and integer correction. Both marked shifts preserve all five outputs through 264 sites.
 
 December 13, 08:21 UTC · Family 947. [Serial scan audit](../branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md). About nine active minutes, one prior. Four raw signed sources and 480 grouped outcomes over 14 probe laws verified by 74cd8025 and fbde2b19. Signed 185bc977 reached 4,096 empty masks. Proof b5590ac1. Thermal spectrum controlled.

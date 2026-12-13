@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:27 UTC · A fixed paired row under two weightings
+
+[Fixed-row audit](branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md) independently recovered all four 40-site counts and verified the large-input margin 1/640 after one-tenth sampling error, retaining all alternate short representatives.
+
 ## December 13, 08:25 UTC · Uniform paired addresses after arbitrary pins
 
 [Exact expected-polynomial sampling](branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md) on all nonempty pinned supports is equivalent to SAT in RP or BQP in the corresponding model. A single batch of ordinary SAT questions suffices given a known bounded-error decision program. A growing regular extension keeps the one-row decision gap inside an exponentially rare pin, even with a public completion. Efficient construction without the premise remains open.

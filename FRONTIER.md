@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:27 UTC · A fixed paired row under two weightings
+
+[Fixed-row audit](branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md) confirms the marginal under both distinct addresses and uniform ordered word pairs. Swapping two other rows while preserving the public word can break kernel invariance. The two weightings then reverse their frequency ordering in all four controls.
+
 ## December 13, 08:24 UTC · Can both vote-dependent exits share a lower continuation?
 
 [At first mask 485 or 500](branches/a-majority-after-the-last-of-five-hall-squares.md) test how leaving a live block interacts with later returns and the same high tail. Grant the upper labels only at prices four and five. Keep the five-singleton threshold separate from an additive conjecture.

@@ -14221,3 +14221,7 @@ experiments/check_rare_paired_pins_at_both_marked_values.py	947
 branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md	947
 decision/sample-distinct-pinned-syndromes-with-one-batch-of-noisy-decisions	947
 passage/29847891db38c63c	947
+branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md	947
+experiments/check_the_fixed_paired_row_by_kernel_cosets.py	947
+decision/one-entropy-budget-for-a-paired-row-with-many-short-lifts	947
+passage/2e0e80326edc8300	947

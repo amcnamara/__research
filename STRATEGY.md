@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:27 UTC · A fixed paired row under two weightings
+
+[Fixed-row audit](branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md) uses one product bias at the minimum shift. Conditional entropy pays for a costly displacement and for the disjoint row biases. Exact exchange then transfers their average to the designated row.
+
 ## December 13, 08:25 UTC · Verify a lift without weighting the output by multiplicity
 
 [Hash the visible address](branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md#hash-the-outputs-and-verify-the-lifts), check the occupancy cap globally, then isolate a joint lift for every possible chosen bucket size. Compute the rare correction by enumerating one block of noisy replies and summing the failed trials geometrically. This keeps the enumeration exponent independent of the chosen accuracy.
