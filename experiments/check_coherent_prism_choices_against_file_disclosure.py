@@ -7,7 +7,7 @@ import numpy as np
 
 from approximate_prism_interfaces_against_disclosure import (
     arm, chain_coordinates, classical_cut, marked_laws, middle, ordinary,
-    provisional, shared_vacuum, trace_error, uniform_layers,
+    provisional, shared_vacuum, trace_error, two_bases, uniform_layers,
 )
 
 
@@ -42,6 +42,9 @@ def grover_controls():
             ideal, blank = marked_laws(start, table, b)
             joint = shared_vacuum(start, table, b)
             costs = [trace_error(ideal[h], joint[h]) for h in (0, 1)]
+            mixed = two_bases(start, table, b)
+            assert trace_error(joint[0], mixed[0]) < 1e-10
+            assert trace_error(joint[1], mixed[1]) < 1e-10
             a = 2*t*asin(1/sqrt(b))
             assert abs(trace_error(ideal[0], blank[0])-abs(sin(a))) < 1e-10
             assert abs(costs[0]) < 1e-10 and abs(costs[1]-sin(a)**2) < 1e-10
@@ -82,7 +85,8 @@ def mixed_controls():
             for _ in range(4):
                 start, table = random_plan(rng, 2*b, t)
                 ideal, blank = marked_laws(start, table, b)
-                for simulate, bound in ((provisional, 4), (shared_vacuum, 4), (classical_cut, 12)):
+                for simulate, bound in ((provisional, 4), (shared_vacuum, 4),
+                                        (two_bases, 4), (classical_cut, 12)):
                     full = simulate(start, table, b)
                     for h in (0, 1):
                         assert trace_error(ideal[h], blank[h]) <= 2*t/sqrt(b)+1e-10

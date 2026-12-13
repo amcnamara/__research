@@ -85,6 +85,28 @@ def shared_vacuum(program, queries, b):
     return np.asarray(out)
 
 
+def two_bases(program, queries, b):
+    """Only a maximally mixed b-dimensional private register crosses the cut.
+
+    The last tensor coordinate purifies its initial randomness for verification.
+    No operational gate reads that coordinate, including the final measurement.
+    """
+    z = np.arange(b)
+    fourier = np.exp((2j*np.pi/b)*np.outer(z, z))/sqrt(b)
+    frames = np.column_stack((np.eye(b), fourier, np.zeros(b)))
+    state = np.eye(b, dtype=complex)[:, None, :]*program[None, :, None]/sqrt(b)
+    for mix, addresses in queries:
+        state = np.einsum('ij,ajk->aik', mix, state)
+        normals = frames[:, addresses]
+        amplitude = np.einsum('ai,aik->ik', normals.conj(), state)
+        state -= 2*normals[:, :, None]*amplitude[None, :, :]
+    output = []
+    for basis in (np.eye(b), fourier):
+        disclosed = np.einsum('ia,ajk->ijk', basis.conj().T, state)
+        output.append(disclosed@disclosed.conj().transpose(0, 2, 1))
+    return np.asarray(output)
+
+
 def classical_cut(program, queries, b):
     """The chosen arm uses the reflection O1 O0 O1. Retain just arm and index."""
     base = arm(b)
