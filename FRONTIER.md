@@ -681,6 +681,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+**December 13 UTC.** [Both column witnesses](branches/why-an-absent-prism-label-stays-active-after-contraction.md) for the sparse affine route now follow in Lean from the binary tensor and absent-label hypotheses. The remaining mathematical steps include the field distance, total encoded weight and the transformation to regular sparse checks. This does not settle the conditional objective.
+
 **December 13 UTC.** [A new observation on a ladder](branches/conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md) changes the physical law by variation 1 − 2⁻¹⁴ even after conditioning its logical bit. The exact edit is available on an otherwise untouched bundle. Overlapping old observations or a rare requested total still require a separate analysis.
 
 **December 13 UTC.** [A stable three-use marker exchange](branches/the-named-overlap-after-two-prism-service-contacts-change.md) survives both numbered layouts. Thirty partial reversions separate agreement on a two-name marginal from agreement on full exteriors. The latter bound grants every other input and hides only the restored lane. A reader seeing the entire matching can distinguish these systems directly.

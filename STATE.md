@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · Cubic offset activation in Lean
+
+[The absent-label contraction](branches/why-an-absent-prism-label-stays-active-after-contraction.md) preserves the needed row by symmetry. Lean now derives two independent columns in the original and contracted slices from the compatible-block conditions. This supports the weight argument used before sparse encoding. The unrestricted private compiler remains unknown.
+
 ## December 13 UTC · Internal ladder observations
 
 [Direct enumeration](branches/conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md) verifies both internal pin counts and the two-name conditionals after all eight sign choices on two numbered formats. Given the requested total XOR, retaining one endpoint of each new pair yields an exact conditional draw with optimal mean 7.5 edits. The direct four-terminal test can decline the added rows.

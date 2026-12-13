@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13 UTC · [Cubic contraction in Lean](../branches/why-an-absent-prism-label-stays-active-after-contraction.md), family 947. Signed e8c1d88b, fb61bedd and 8d39ce5e. A clean Lean 4.19 build at trust zero printed 17 new axiom reports plus the three earlier arithmetic reports. The contracted row identity is axiom-free. All others use at most propext and Quot.sound. The seven-label control preserves every line-sum and conflict condition.
+
 December 13 UTC · [Conditioning an internal bit on the original pairs](../branches/conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md), family 947. Signed 9e380124 and a03a48fe. Two clean signed archive runs, 164 matching indices and 1,476 restored logical words across both prints. Eight complete examples on 2,055,556,800 registered clauses, four strict passes. Five Lean 4.19 checks at trust zero.
 
 December 13, 01:58 UTC · [Sampling a rare restored sign](../branches/sampling-a-rare-parity-after-restoring-a-signed-sat-word.md). Signed `1c5799ae`, `1dfeacd3`, `699655ff`. On 200 signed clauses, 262,146 among 17,180,393,476 words pass. Sixteen full samples took 68 proposals. A hostile fixed preparation costs 2^61+1 trials on average for one passing atom. Exact tapes, 6,400 random derivations, the restoration suite and four Lean declarations at trust zero passed on a clean archive. Ordinary fallback, first signed positive at minute six.

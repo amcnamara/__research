@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13 UTC · Preserve the first-index swap
+
+[The cubic check](branches/why-an-absent-prism-label-stays-active-after-contraction.md) separates the field-distance calculation from the reason a contracted slice needs two independent columns. A seven-label instance still satisfies all block and conflict tests after losing symmetry, yet its contraction is rank one. Keep symmetry as a coordinate equality throughout the encoder.
+
 ## December 13 UTC · Separate logical and physical conditioning
 
 [An untouched bundle](branches/conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md) needs just one total parity test before imposing its new disjoint pairs. Use the old sampler if that total has appreciable mass, then set the second endpoint in each pair. The correction saves a factor of 16,384 in proposals here.
