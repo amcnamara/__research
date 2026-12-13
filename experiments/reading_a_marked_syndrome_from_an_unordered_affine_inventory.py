@@ -113,3 +113,61 @@ def small_chart(counts, mark, stats):
             if pin_tests(tensor, mark, b) is None:
                 surviving.remove(b)
     return next(iter(surviving)) if len(surviving) == 1 else None
+
+
+def component_cost(counts, mark, stats):
+    """After pinning, optimize independent factors of rank at most floor(log N)."""
+    n = sum(counts.values())
+    p = mark >> 1
+    if not p:
+        return mark & 1
+    basis = {}
+    add(p, basis)
+    for f in counts:
+        add(f >> 1, basis)
+    # Make the independent values the unknown bits, with p first. A simultaneous
+    # occurrence joins the remaining bits into one factor.
+    parent = list(range(len(basis)-1))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def indices(mask):
+        while mask:
+            yield (mask & -mask).bit_length()-1
+            mask &= mask-1
+
+    words = []
+    for f, m in counts.items():
+        rem, vector = coordinates(f >> 1, basis)
+        assert not rem
+        mask = vector >> 1
+        support = list(indices(mask))
+        for j in support[1:]:
+            parent[root(j)] = root(support[0])
+        words.append((mask, vector & 1, f & 1, m))
+    groups = {}
+    for mask, coeff_p, const, size in words:
+        label = root(next(indices(mask))) if mask else -1
+        groups.setdefault(label, []).append((mask, coeff_p, const, size))
+    sizes = Counter(root(i) for i in range(len(parent)))
+    stats["ranks"] = dict(Counter(sizes.values()))
+    if max(stats["ranks"], default=0) > n.bit_length()-1:
+        return None
+    best = [0, 0]
+    for group in groups.values():
+        support = sorted({j for mask, *_ in group for j in indices(mask)})
+        for p_value in range(2):
+            optimum = n+1
+            for y in range(1 << len(support)):
+                x = sum(((y >> i) & 1) << j for i, j in enumerate(support))
+                cost = sum(m for mask, c, b, m in group
+                           if ((x & mask).bit_count()+c*p_value+b) & 1)
+                optimum = min(optimum, cost)
+            best[p_value ^ (mark & 1)] += optimum
+    stats["minimum"] = best
+    live = [i for i in range(2) if 8*best[i] <= n]
+    return live[0] if len(live) == 1 else None

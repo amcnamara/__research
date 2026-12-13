@@ -1,6 +1,7 @@
 """Compare two unordered certificates on the actual shuffled cubic matrix."""
 from collections import Counter
-from itertools import permutations, product
+from itertools import combinations, permutations, product
+from random import Random
 
 import numpy as np
 
@@ -8,7 +9,7 @@ from check_two_shore_relabellings_of_a_protected_regular_bit import (
     cube, MiniDecoder, read, read_bit, rows_of, scramble, small_layout, syndrome,
 )
 from reading_a_marked_syndrome_from_an_unordered_affine_inventory import (
-    coeff, encoded, small_chart, span_cost,
+    coeff, component_cost, encoded, small_chart, span_cost,
 )
 
 
@@ -122,10 +123,72 @@ def written():
         assert span == answer and b["rank"] == 3
         assert b["lower bounds"][answer] <= w
         assert b["lower bounds"][1-answer] > m.t
+        d = {}
+        assert component_cost(counts, mark, d) == answer
+        assert d["minimum"] == b["lower bounds"]
+        assert d["ranks"] == {1: 1201, 2: 1}
         assert chart in {None, answer} and (u == 4 or chart == answer)
         print("u, weight, chart, span", u, w, chart, span, a, b, flush=True)
 
 
+def fano(r):
+    """Seven binary points per plane. The first port is shared around a cycle."""
+    assert r > 1 and r % 4 == 0
+    rows = []
+    for i in range(r):
+        for a, b, c in combinations(range(1, 8), 3):
+            if a ^ b ^ c == 0:
+                start = (i+1) % r if (a, b, c) == (1, 2, 3) else i
+                rows.append((7*start+a-1, 7*i+b-1, 7*i+c-1))
+    for k in range(7*r, 12*r, 4):
+        rows.extend(combinations(range(k, k+4), 3))
+    a = np.array(rows, dtype=np.int32)
+    assert len(a) == 12*r and np.all(np.bincount(a.ravel()) == 3)
+    return a
+
+
+def exact_inventory_test():
+    rng = Random(817005)
+    for _ in range(256):
+        d = rng.randrange(1, 8)
+        f = rng.randrange(2, 2 << d)
+        count = Counter([f]+[rng.randrange(2 << d) for _ in range(127)])
+        best = [129, 129]
+        for x in range(1 << d):
+            setting = 2*x+1
+            bit = (f & setting).bit_count() & 1
+            cost = sum(m for g, m in count.items() if (g & setting).bit_count() & 1)
+            best[bit] = min(best[bit], cost)
+        a, b = {}, {}
+        component_cost(count, f, a)
+        assert a["minimum"] == best
+        span_cost(count, f, b, limit=rng.randrange(1, d+1))
+        assert all(lo <= cost for lo, cost in zip(b["lower bounds"], best))
+    print("arbitrary affine inventory checks", 256)
+
+
+def block_test(r=128):
+    native = fano(r)
+    rows, p, _, pc = scramble(native, 0, 84361)
+    n, t = len(rows), len(rows)//8
+    assert r+3*(n.bit_length()-2) < t
+    x = np.zeros(n, dtype=np.uint8)
+    y = x.copy()
+    y[pc[:7*r:7]] = 1
+    y[pc[1:7*(r//2):7]] = 1
+    assert y[p] and int(y.sum()) == t
+    cases = [syndrome(rows, w) for w in (x, y)]
+    for answer, (counts, mark) in enumerate(eliminate(rows, cases, p)):
+        a, b = {}, {}
+        assert span_cost(counts, mark, a) is None and a["rank"] == 1
+        assert component_cost(counts, mark, b) == answer
+        assert b["ranks"] == {2: r}
+        assert b["minimum"] == ([0, 4*r] if not answer else [4*r-t, t])
+        print("Fano mark, budget", answer, t, a, b, flush=True)
+
+
 if __name__ == "__main__":
     ambiguity()
+    exact_inventory_test()
+    block_test()
     written()
