@@ -8,6 +8,7 @@ import networkx as nx
 from check_complete_activation_fibers_on_numbered_prism_triangles import (
     contract, projected_flags, shuffle)
 from permuted_singletons_on_cycles_of_paired_prism_contacts import CycleContacts
+from reading_triangle_choices_at_a_numbered_prism_marker import ChoiceCensus
 from satisfying_paths_in_triangles_of_paired_prism_contacts import PathFormula
 
 BASE = (12,15,6,18,21,0,24,11,10,27,3,4,1,13,14,2,16,17,5,19,20,7,22,23,8,25,26,9,28,29)
@@ -91,8 +92,23 @@ def ring(copies, seed):
         fixed = {30*i+j for i in range(n) for k,j in enumerate(REAL)
                  if (43 if bits >> i & 1 else 23) >> k & 1}
         assert all(projected_flags(w, flags) & real == fixed for w in (lo, hi, example))
+    calls = []
+    for invert in (0, 1):
+        try:
+            incumbent = ChoiceCensus(raw, taps[invert])
+        except ArithmeticError as error:
+            assert str(error) == "exact branch budget exceeded" and n >= 7
+            calls.append("over 2000")
+            continue
+        assert incumbent.counts == ((16**n, 1) if invert else (1, 16**n))
+        calls.append(incumbent.calls)
+        for marked in (0, 1):
+            labels = set(incumbent.selection(marked ^ invert, 0))
+            assert int(taps[invert] in labels) == marked ^ invert
+            assert all(len({raw[k][j] for k in labels}) == 6*g.n for j in range(3))
+            assert len(labels) == 6*g.n
     print("Joined packets, zero input, all ones, peak", n, counts[1][0],
-          counts[(4 << n)-3][0], peak)
+          counts[(4 << n)-3][0], peak, calls)
 
 
 def tv(n):
