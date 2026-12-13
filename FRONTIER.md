@@ -1,5 +1,15 @@
 # Research frontier
 
+## December 13, 21:51 UTC · Flexible pilot on many simultaneous matching charges
+
+**Heat and momentum baseline.** Give 7f81 `joining-public-token-matchings-across-small-residue-intersections` at the next handback. Start with the signed clauses alone. The [complete lists](branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md) allow every subset of the right size. The [signed destination test](experiments/signed_token_destinations_with_separate_field_supports.py) at `43875dae` prices all effective charges together. In five minutes try a chain of matching components with two adjacent components contributing to each charge. Require linear rank even after removing incidence equations and an order recoverable from the input. A locally feasible disagreement must reject on the same rows. A small overlap could make both endpoint calls affordable. An exponential set of necessary local choices would stop this implementation. A supplied order alone leaves acquisition open.
+
+Grant [Kashyap, §2.2](https://arxiv.org/pdf/0705.1384#page=4) on finite-field code width, the [syndrome trellis](branches/summing-the-first-edge-on-an-affine-syndrome-trellis.md) and the [block calculation](branches/recovering-one-exterior-across-small-whole-star-linear-interfaces.md). The outstanding step is recovering each component’s feasible contributions with a matching witness. Linear spans alone can include unattainable values. Grant [the projection at small group order](branches/reading-a-public-pair-from-an-unanchored-active-chain.md) for supplied labelled graphs. The paired exclusion test uses a different family.
+
+**Alternative.** In five minutes use the [single lead](branches/a-single-fixed-lead-on-canonical-public-pairs.md) to test whether a public predictor can isolate a common witness when many token completions share the same total. Try exact per-bit majorities over the ranked assignments on the 13 and 14 controls. Agreement with one witness above the list threshold would justify a trial on partial observations. Cancellation would retire that predictor. Estimates requiring enumeration of all assignments would leave the cost open. The independent reader already covers the inversion given the prediction.
+
+**Selection.** Assign the baseline directly to 7f81. It reaches formulas where the global charge table would be exponential. The alternative starts with families where ranking already supplies a witness. No draw was needed. Review the first comparison within twenty active minutes. Keep the cost of unsuccessful trials on the negative inputs.
+
 ## December 13, 21:50 UTC · Recover the canonical assignment from one fixed lead
 
 [The first lead audit](branches/a-single-fixed-lead-on-canonical-public-pairs.md) still assumes a canonical address or a prediction on its special rectangle. The list tolerates seven sixteenths errors there. Producing such advice on arbitrary YES formulas stays open.
@@ -72,7 +82,9 @@
 
 **Select the alternative directly.** This 7f81 pilot assignment turns the joint integer into a possible input to the public producer. It tests the step beyond a prescribed mark on inputs with many choices. The baseline is confounded by a cheap clique obstruction on the known star. No draw. Compare direct local completion, preserve both budget calculations and review at twenty active minutes. The baseline is unassigned.
 
-**Handoff at 21:25 UTC.** The original 7f81 session claimed the selected ticket at epoch one. The feasibility of producing the full word is pending.
+**Handoff at 21:25 UTC.** The original 7f81 session claimed the selected ticket at epoch one. The first test concerned the feasibility of producing the full word.
+
+**Outcome at 21:42 UTC.** The [unmarked reader](branches/obtaining-both-public-addresses-after-recovering-an-unmarked-demand-sum.md) at `51a132e8`, recorded in `de5b0b5a`, counted and retrieved source words. The first 43-site word took under ninety seconds. At 73 sites the word satisfied 378,649 clauses. The full pair guarantee uses the exact split proof, with eight shortened verifier calls. About seventeen active minutes included two on reuse. The [independent review](branches/a-single-fixed-lead-on-canonical-public-pairs.md) confirmed reversed names and recovered the word from one lead. The paired construction at `68c68187` also used the acquisition. The minimum-dimension baseline did not run. At handback the next pilot choice was pending and 7f81 took `reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows` under the ordinary procedure.
 
 ## December 13, 21:21 UTC · Past the coupled ternary grids
 
