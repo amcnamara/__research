@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 13, 06:00 UTC · Price the choices that survive a split
+
+Preserve the [signed guard inverse](branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) and the [component test](branches/finding-balanced-branches-in-a-signed-prism-guard.md). The first split may change the partition in both signs. Count trials before accepting the tree, restore vanished primary bits on each path and charge the hot restart separately. Try the 42-word tripartite refusal before investing in more balanced trees. For an unbalanced search, bound total work weighted by the chance of reaching a costly suffix. If the two constant words alone force the requested accuracy, price their contribution before attempting enumeration.
+
+For ordered Hall witnesses, carry the permitted reports across deletions. The [side-three counterexample](branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md) after the pin rules out adding the run costs of independent blocks in general. A valid transfer needs a reason the two alternating components of a square cannot coexist. On a companion with several predecessors, test domination and price compatibility at each predecessor before requiring a common deleted edge.
+
 ## December 13, 06:11 UTC · Check the cycle formed by a required rectangle
 
 [A triangle against a triangle or square](branches/a-triangle-against-a-square-before-the-hall-switch.md) forces a common switch when all corners are covered. Two squares instead allow two disjoint sets of high intersections. [An exhaustive selector](branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md) realizes their alternating reports. One static extra run above the sum of the local deletion prices is enough on two free side-three blocks. Assuming additive costs there would give a false inverter lower bound.
