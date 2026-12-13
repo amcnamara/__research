@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:57 UTC · Move the exception off the measured edge
+
+[One full seven on the marker](branches/one-missing-discount-at-the-marked-prism-edge.md) can read six-regular counts at discounted degree thirteen. Test one unmarked unit exception with both measured degrees within six. A shared child can enter both vacancy products. Compare the weighted mixture on deleting and occupying that child before charging the full odds range.
+
 ## December 13, 06:56 UTC · Conditioning the signed guard
 
 [The six-occurrence route test](branches/which-prism-guard-words-use-the-same-two-paths.md) recovers the lock and both paths. Which restrictions permit summing the two conditional pool counts over all route assignments in polynomial time? A sufficient statistic must retain the effect of filler rows away from the chosen paths.

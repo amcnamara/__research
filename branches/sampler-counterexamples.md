@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The 42-cell marker](one-missing-discount-at-the-marked-prism-edge.md) with two discounted degree-twelve hubs gives XOR rates 141/148 and 7/148. The earlier midpoint misses by .26541. A depth-one calculation gives error below .163112 and the high-degree test allows those same hubs. At degree thirteen the mixed construction separates two forced response ranges by more than half before sampling error.
+
 [Preassigned primaries before a balanced split](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md). On $m$ nested tripartite cells each of $m/5$ disjoint five-cell subtrees needs a preassigned primary on every satisfiable branch of that scheme. Charging the whole two-sign forest instead gives the exact expected-polynomial pair sampler. The single-cell and Fano cases passed their older logarithmic fallback. Both signs of the physical marker were checked on 110 assignments with canonical numbering and implicit native repetitions.
 
 [Two discounted hubs](pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md) above an arbitrary cycle defeat the refined physical midpoint by more than .255. The stopped odds certificate works on the same inputs. An induced radius-eight ball with one half-weight endpoint can still admit two completions more than .50047 apart. The sharpness test uses compact tree sizes and fixed signs.

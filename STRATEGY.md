@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:57 UTC · Keep the weight in each comparison
+
+[Use separate tangents at unit and discounted sites](branches/one-missing-discount-at-the-marked-prism-edge.md) before taking a common bound. The full seven occurs only at one root, so its exceptional sixth factor never recurs. For the reverse comparison mix two ordinary and four discounted branches and retain each unary multiplicity in the physical count.
+
 ## December 13, 06:56 UTC · Weight a guarded route by its actual completions
 
 Use the [two folded exit pools](branches/which-prism-guard-words-use-the-same-two-paths.md) after conditioning on the shared route variables. Retain those variables as a common assignment, since one word can support three route pairs. The signed-row check recovers compulsory walks directly from signed triples and leaves the choice of the whole route assignment open.

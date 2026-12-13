@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 06:57 UTC · Family 947. [One undiscounted seven](../branches/one-missing-discount-at-the-marked-prism-edge.md). Signed d68f5fbb, dcb2a00b, 3c164ffb and ff90dedc. Archives passed both signed lifts, four words, 2,352 compact decisions and two Lean margins with no axioms. Prior search about a minute on 75ad5b34, f13b641c, the ordered vacancy tree and the degree-six count transfer. No physical expansion of the largest comparison.
+
 December 13, 06:56 UTC · Family 947. [Counting over the two exit pools](../branches/which-prism-guard-words-use-the-same-two-paths.md). About eighteen active minutes including one on prior work. Signed archives verified 24 proofs with 1,997 additions and 20,163 hints, all ranks in 13 positive fibers, 13 reversed starts and 56 words through 4,047 signed names. Lean 4.19 checked both column bounds at trust zero. The physical lift factors are inherited.
 
 December 13, 06:55 UTC · [Protected SAT signs near full reached entropy](../branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md), family 947. Signed 7074c675, 315cd7cb, e21634dc and e2fa3010. Three Python archive suites and ten Lean 4.19 trust-zero reports passed with at most propext and Quot.sound. The small complete compressor and 3,354,616-check print gave marked weight 838,658 at delay 419,327. Both orientations passed with 872,448 rank bits. The asymptotic SAT construction and circuit extraction are mathematical. About seventeen active minutes and one minute of prior search.

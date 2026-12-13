@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One marked unit seven](../branches/one-missing-discount-at-the-marked-prism-edge.md) permits discounted degree twelve at quarter error. Discounted degree thirteen supports the six-regular count reduction. Two unattenuated marked weights also suffice for the reduction at degree fifteen.
+
 [The compulsory walks of a six-use guard](../branches/which-prism-guard-words-use-the-same-two-paths.md) constrain all nonconstant words. Individual words can support three pairs. The folded count at fixed route bits agrees with all 53,280 tested ranks.
 
 [A marked SAT sign near the full reached entropy](../branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md) survives at any fixed positive deficit rate on a corresponding three-check family. Sampling distinct slots on each affine line amplifies marked distance while genuine choices stay light. Each ordered comparison has an explicit known branch.

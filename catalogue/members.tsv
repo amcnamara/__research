@@ -13964,3 +13964,11 @@ experiments/count_the_remaining_pools_of_a_six_use_prism_guard.py	947
 experiments/check_the_two_directed_cycles_of_a_mixed_prism_guard.py	947
 decision/which-prism-guard-words-use-the-same-two-paths	947
 passage/887ed03957e23a57	947
+branches/one-missing-discount-at-the-marked-prism-edge.md	947
+experiments/one_unattenuated_seven_at_the_measured_prism_edge.py	947
+experiments/check_one_unattenuated_seven_from_numbered_prism_comparisons.py	947
+experiments/one_exposed_seven_reads_six_regular_counts.py	947
+experiments/check_the_two_terminal_banks_of_a_single_exposed_seven.py	947
+lean/OneMissingDiscount.lean	947
+decision/one-missing-discount-at-the-marked-prism-edge	947
+passage/b52a996b2bd3b6cf	947

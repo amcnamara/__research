@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:57 UTC · One full seven on a measured edge
+
+[Allow one marked endpoint seven neighbors at unit weight](branches/one-missing-discount-at-the-marked-prism-edge.md) with all other units at degree at most six. Discounted sites through degree twelve permit a classical quarter draw. At degree thirteen a uniform quantum quarter sampler is equivalent to NP in BQP. Both signs were checked on 408,314 measured pairs. The threshold concerns a family of inputs, and the general conditional objective remains open.
+
 ## December 13, 06:56 UTC · Two paths inside a six-use guard
 
 The [compulsory walks of a six-use guard](branches/which-prism-guard-words-use-the-same-two-paths.md) survive renaming and repeated literals. All 24 refutations checked the claimed direction or the necessity of a disjoint pair. Two inputs with identical route graphs and one viable pair each give 11,234 versus 6,806 full words including the constants. A 16-state count per pool gives every multiplicity once all route bits are fixed.
