@@ -42,10 +42,10 @@ def kernel_order(directions):
     return tuple(edge for group in groups.values() for edge in group), excess
 
 
-class ShoreTrellis:
-    """Count and uniformly unrank original minimum fillings of one old shore."""
+class ShoreAlphabet:
+    """Read only actual three-way ground fillings and their observed labels."""
 
-    def __init__(self, law, old, fiber, limit, order=None):
+    def __init__(self, law, old, fiber):
         self.old = old
         self.n = law.n
         self.fills = []
@@ -64,6 +64,18 @@ class ShoreTrellis:
             self.fills.append(choices)
             self.labels.append(differences)
             directions.append(tuple(dict.fromkeys(v for v in differences if v)))
+        self.directions = directions
+
+    def draw(self, rng):
+        return self.unrank(rng.randrange(self.count))
+
+
+class ShoreTrellis(ShoreAlphabet):
+    """Count and uniformly unrank original minimum fillings of one old shore."""
+
+    def __init__(self, law, old, fiber, limit, order=None):
+        super().__init__(law, old, fiber)
+        directions = self.directions
 
         grouped, self.excess = kernel_order(directions)
         if order is None:
@@ -111,11 +123,10 @@ class ShoreTrellis:
             raise ArithmeticError("nonzero residual after shore unranking")
         return word
 
-    def draw(self, rng):
-        return self.unrank(rng.randrange(self.count))
-
 
 class ShoreCounts(ComparedGroundFillings):
+    shore_type = ShoreTrellis
+
     def __init__(self, law, fiber, limit, orders=None):
         if law.field or law.uncut:
             raise ValueError("expected the two homogeneous bipartite shores")
@@ -123,7 +134,7 @@ class ShoreCounts(ComparedGroundFillings):
         olds = (law.shore, law.shore ^ ((1 << law.n) - 1))
         if orders is None:
             orders = (None, None)
-        self.shores = [ShoreTrellis(law, old, fiber, limit, order)
+        self.shores = [self.shore_type(law, old, fiber, limit, order)
                        for old, order in zip(olds, orders, strict=True)]
         self.weights = [shore.count for shore in self.shores]
         self.count = sum(self.weights)
@@ -131,6 +142,8 @@ class ShoreCounts(ComparedGroundFillings):
 
 class MeasuredShoreReference(ConditionalCyclicReference):
     """General affine observations. Require at least one unchanged ground word."""
+
+    counter = ShoreCounts
 
     def __init__(self, reader, pins, observations, *, weight=None, width_limit=None):
         self.native = reader.native
@@ -147,7 +160,7 @@ class MeasuredShoreReference(ConditionalCyclicReference):
             self.limit = self.law.N.bit_length()
         if type(self.limit) is not int or self.limit < 0:
             raise ValueError("the syndrome width budget must be a nonnegative integer")
-        minima = ShoreCounts(self.law, self.fiber, self.limit)
+        minima = self.counter(self.law, self.fiber, self.limit)
         if not minima.count:
             raise ValueError("the measurements exclude both original ground shores")
         return minima
@@ -166,7 +179,7 @@ class MeasuredShoreReference(ConditionalCyclicReference):
         augmented = self._checked_tap(query)
         tapped = NamedParityFiber(self.native, self.ref, augmented)
         orders = tuple(shore.order for shore in self.minima.shores)
-        high = ShoreCounts(self.law, tapped, self.limit+1, orders)
+        high = self.counter(self.law, tapped, self.limit+1, orders)
         high_mass = tapped.lift_count * high.count
         all_mass = self.fiber.lift_count * self.g
         probability = Fraction(high_mass, all_mass)
