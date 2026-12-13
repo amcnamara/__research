@@ -1,0 +1,13 @@
+{
+  "id": "a-maximal-loss-after-turning-off-an-unrelated-hall-switch",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A positive subdomain with one singleton disabled needs k+1 runs for every selector. For each candidate prefix witness a, if its illegal inputs are below a family of upper punctures, show that some such puncture still has level at least k on the disabled subdomain. Deduce that a common first reply at those punctures on the larger domain cannot be the erased singleton when their level cap is k.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-which-square-meets-force-the-second-free-hall-switch",
+    "captured_at": "2026-12-13T06:32:10+00:00",
+    "head": "f9f4fca769d4b86a2530ead10bab14ccdab93e56"
+  }
+}
