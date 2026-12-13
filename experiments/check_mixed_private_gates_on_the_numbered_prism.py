@@ -312,6 +312,25 @@ def growing():
             assert a<=z<=b
         full=model.draw_exact(rng,work)
         assert all((full&mask).bit_count()%2==rhs for _,mask,rhs in t)
+        # A single internal link sign changes the parity of some but not all
+        # triangle cycles. No flips can make all residual determinants agree.
+        alt=list(t)
+        link=len(t)-3*len(edges)+2
+        _,mask,target=alt[link]
+        alt[link]=(None,mask,1-target)
+        mixed=PrivateGateShore(l,o,alt)
+        lost=sum(comb(n//2-2,k-2)*2**comb(n-k,2) for k in range(2,n//2+1))
+        z2=z-job.ground_factor*lost
+        assert abs(mixed.mass(F(1,32))/z2-1)<=F(1,32)
+        def negative(u,v):
+            a,b,c,d=mixed.kernel.pairs[u][v]
+            return a*d < b*c
+        assert {negative(u,v)^negative(v,w)^negative(w,u)
+                for u,v,w in combinations(mixed.frame,3)}=={0,1}
+        if n<=6:
+            assert ThreeFillShore(l,o,alt).count==z2
+        sampled=mixed.draw_exact(rng,work)
+        assert all((sampled&mask).bit_count()%2==rhs for _,mask,rhs in alt)
         print("core, centers, old edges, count bits, relative error, interval nodes",
               n,len(model.trace),len(l.ends),z.bit_length(),float(error),work.nodes)
     for i,(tilt,switch) in enumerate(((None,False),(0,False),(1,False),(0,True))):
