@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 13, 02:00 UTC · Price the operation that must be uniform
+
+Separate two uses of the common quantum history. For a [written caller](branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md), the simulator can rewind that caller to check guessed choices. For a [private affine switch](branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md), the generated circuit must work with an independent caller through full disclosure. Test the relative sign on every reachable syndrome, allowing short even kernel vectors. A polynomial procedure with bounded total interaction error on that promise would be decisive. Cost projections must include all auxiliary coordinates.
+
+For [measured matchings](branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md), recover regions and their signed equations from the received names before testing a composition rule. Compare against the parity rank attained by actual matchings. Preserve both sector weights and restore private choices jointly. Test the full law again if the observations themselves change. For arbitrary measured orders, keep the [bipartite counting reduction](branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) as the comparator when a new weighting rule saves dimension.
+
 For [connected two-shore parity](branches/connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods.md), compute hard-core odds by ordered neighbor deletion with a common order transported across the two marked balls. A uniform interval suffices at radius eight. At seven, account for the contact with the unknown graph by two path partition functions, with and without one leaf per path site. Differentiating their log ratio gives a stable inverse from the conditional variance.
 
 For [large measured antichains](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md), sum each site outside a cover of the Hasse diagram before sampling. Keep the exact price of each retained mask. If the resulting weight is log-supermodular, cardinality slack and minimization against Hamming distance preserve a constant acceptance probability. An explicit support description is needed when values can vanish.
