@@ -94,12 +94,14 @@ The [signed replay](../experiments/check_the_actual_service_marker_after_cubic_r
 * At 904 primary bits and 2,940 signed clauses the two outcomes at each sign used 470,988 service positions. All four tests rescored 508,667,114 comparisons apiece. Tap pairs were $(415415301,415415302)$ and $(415413291,415413292)$. Their physical XORs were one on both positive inputs and zero on both negatives. For each outcome the service digests at both signs match the independent controls. The test forces both integer thresholds of the rare branch. A separate small synthetic thermal weight tests the call interface only.
 * The [primary-level check](../experiments/check_the_actual_service_marker_after_cubic_reduction.py) on the two ten-vertex expansions uses 9,754 primary bits and 31,791 clauses at 130 graph vertices. On YES it validates the first and last private completion for the acquired coloring. On NO it certifies the decision after contraction. The largest graph controls test graph recovery and the lifted colors only.
 
+The optional `large` run also returned the activated branch on the relabelled 96-vertex positive control at both tap signs. Its 7,204 primary bits and 23,478 clauses generated 3,762,990 service labels. Each sign checked 4,064,029,274 comparisons across 1,286,942,656 bundles using the same compressed format. The tap pairs were $(3318961065,3318961066)$ and $(3318959055,3318959056)$. On the two mixed expansions at 1,378 vertices the check stopped at the signed guard, with 103,354 primary bits and 336,927 clauses per input. It accepted the positive and rejected the negative.
+
 ```sh
 python3 -B experiments/check_the_coupled_prism_controls_and_the_six_cycle_rule.py
 python3 -B experiments/matching_tips_across_different_coupled_cubic_ring_orders.py
 python3 -B experiments/check_recognized_cubic_prism_superpositions.py
 python3 -B experiments/check_the_orientation_multiplier_on_a_coupled_cubic_marker.py
 python3 -B experiments/acquiring_a_coloring_on_the_uniform_matching_traps.py
-python3 -B experiments/check_the_actual_service_marker_after_cubic_reduction.py
+python3 -B experiments/check_the_actual_service_marker_after_cubic_reduction.py large
 lean --trust=0 -DwarningAsError=true lean/PetersenTransferAtTheCoupledMarker.lean
 ```
