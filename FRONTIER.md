@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:11 UTC · Pause further six-block Hall cases
+
+[The ordinary-answer test](branches/a-common-ordinary-hall-answer-and-its-opposite-loss.md) leaves a retained antipode uncharged by the shared-live-symbol argument. Reopen only for a construction or obstruction covering all remaining choices, or a transfer giving the distinction a separate consequence. The numbered common-demand certificate takes priority.
+
 [The paired interpolation test](branches/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md) recovers all affine coefficients in the growing shared-switch comparison at the prescribed signs. Its hypothesis still requires a reached address. The live public-input test must obtain one without receiving a short lift.
 
 ## December 13, 20:09 UTC · Shared swaps of affine observations

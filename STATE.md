@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:11 UTC · An ordinary live Hall answer needs a retained antipode
+
+[The common ordinary answer](branches/a-common-ordinary-hall-answer-and-its-opposite-loss.md) forces switch labels except possibly two on each losing half, including the opposite sign. A two-point switched row cannot be the entire switched support there. All 128 possible placements failed a single test each even with 4,886 maximal unpaid sets. The full comparison remains 33 or 34 runs, both at six shared NOTs.
+
 ## December 13, 20:11 UTC · Interpolate a chart from unordered pairs
 
 [One binary switch per affine pair](branches/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md) recovered the correct one and zero on 15,172,976-column controls, including a tie erasing one pair. The rank-one projection already returns both. On growing shuffled bases, independent parity paths separate the pairs even though the order inside each pair is unknown. This supplies the observations needed for the growing rigidity proof. The current priority moves to producing an address from a public formula.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:11 UTC · Share the post-deletion signs across all live positions
+
+[The opposite loss](branches/a-common-ordinary-hall-answer-and-its-opposite-loss.md) uses one surviving sign per free coordinate after deleting a guard. The same signs serve every earlier live position, limiting all additional exceptions to one terminal away from the antipode. This bound assumes mixed payment.
+
 [Preserve the full pair of affine words](branches/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md) when testing hidden positions. One switch per pair covers every coefficient simultaneously. This finishes the supplied-address comparison. Give priority to the [public pair problem](FRONTIER.md#produce-a-verified-pair-from-the-public-formula), where the generator has to find an accepted input to both endpoints.
 
 ## December 13, 20:09 UTC · Shared swaps of affine observations

@@ -14649,3 +14649,8 @@ lean/AffinePairsAtTheProtectedPin.lean	947
 branches/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs.md	947
 decision/interpolating-the-shuffled-cubic-syndrome-from-unordered-pairs-of-affine-forms	947
 passage/bac3934ae930974a	947
+branches/a-common-ordinary-hall-answer-and-its-opposite-loss.md	040
+experiments/check_the_opposite_loss_of_a_common_live_hall_answer.py	040
+lean/HallOrdinaryAntipode.lean	040
+decision/testing-a-common-ordinary-answer-at-all-six-live-hall-positions	040
+passage/4c142c4862326abb	040
