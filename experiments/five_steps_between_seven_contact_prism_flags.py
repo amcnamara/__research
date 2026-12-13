@@ -110,7 +110,7 @@ GRID = 1<<80
 CERT = F(49925,100000)
 
 
-def interval(w,adj,ports,depth):
+def interval(w,adj,ports,depth,*,max_children=6):
     visits = 0
 
     def rec(v,removed,h):
@@ -118,7 +118,7 @@ def interval(w,adj,ports,depth):
         visits += 1
         kids = sorted(adj[v]-removed)
         active = w[v]
-        if len(kids)>6 or not 0<active<=1:
+        if len(kids)>max_children or not 0<active<=1:
             raise ValueError("invalid child count or activity")
         lo = hi = GRID
         if h:
