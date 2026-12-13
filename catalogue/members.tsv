@@ -14626,3 +14626,11 @@ branches/how-many-light-words-survive-the-disconnected-path-exchange.md	947
 experiments/check_pin_costs_after_the_disconnected_prism_path_exchange.py	947
 decision/how-many-light-words-survive-the-disconnected-path-exchange	947
 passage/e1caa4710aa174f2	947
+branches/two-reference-intervals-for-eight-prism-contacts.md	947
+experiments/intersecting_closed_prism_probabilities_at_eight_contacts.py	947
+experiments/two_reference_width_at_eight_prism_contacts.py	947
+experiments/check_intersected_intervals_on_eight_numbered_prism_contacts.py	947
+lean/IntervalSwitchAtEightContacts.lean	947
+experiments/check_intersections_of_two_eight_contact_prism_intervals.py	947
+decision/two-reference-intervals-for-eight-prism-contacts	947
+passage/2d311ac5ca9c3792	947

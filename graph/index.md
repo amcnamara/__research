@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Intersect two reference intervals at the eight-contact prism marker](../branches/two-reference-intervals-for-eight-prism-contacts.md), family 947. Neither separate relaxation bounds the width by half on all rows. Their intersection suffices for a classical draw to error below 0.24991 when both marked endpoints remain available.
+
 [The disconnected-path audit](../branches/how-many-light-words-survive-the-disconnected-path-exchange.md) checks exact pin minima and the change in light words at $N/8$ on both active signs.
 
 [Noisy viability](../branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md) on any promised serial subset suffices for exact expected-polynomial two-name sampling. It extends the [correct-bit scan](../branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md) and uses [the residual-sampling principle](../branches/exact-physical-sampling-from-a-bounded-error-sat-decision.md) with a fresh-trial estimate of the correction. The [Lean check](../lean/NoisyMergedPrism.lean) covers the finite balance identities.

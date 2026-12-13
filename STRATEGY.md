@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:05 UTC · Restrict each normalization to the range it certifies
+
+[Price one key with both endpoints absent, then with both free](branches/two-reference-intervals-for-eight-prism-contacts.md). Keep the two probability intervals independent. At a common upper bound through 0.89 the vacant estimate controls the opposite end. Above 0.89 use the total estimate. This removes the need to locate one simultaneous optimizing choice of weights.
+
 ## December 13, 20:02 UTC · Count the light words after a disconnected syndrome exchange
 
 [The disconnected-path audit](branches/how-many-light-words-survive-the-disconnected-path-exchange.md) propagates expressions from 64 independent chain ends. All 24,800 reduced sites resolve before imposing the 63 independent residual conditions. The only nontrivial reduced kernel difference flips the named bit.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:05 UTC · Quarter accuracy for eight contacts missing the pair
+
+[Intersecting vacant and total weight estimates](branches/two-reference-intervals-for-eight-prism-contacts.md) gives a classical polynomial sampler for either signed pair at error below 0.24991 on all eight-contact placements missing both closed targets. The two individual relaxations exceed half on different examples. The calibrated four-plus-four separation reaches only 0.49681. The coupled coloring question and both project objectives remain open.
+
 ## December 13, 20:02 UTC · Count the light words after a disconnected syndrome exchange
 
 [The disconnected-path audit](branches/how-many-light-words-survive-the-disconnected-path-exchange.md) retains all eight compatible orders on the active 64-label support and yields both true pin values on reversed 11,753,392-row matrices. Removing a transitive comparison in the ten-label control doubles its eligible orders and produces refusal.
