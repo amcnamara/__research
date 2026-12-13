@@ -13563,3 +13563,10 @@ lean/TwoRoutePrismRange.lean	947
 experiments/two_route_marker_odds_without_counting_prism_completions.py	947
 decision/recovering-the-range-of-each-two-route-marker-from-numbered-prism-signs	947
 passage/dd0556010191d156	947
+experiments/tuning_the_connected_prism_front_at_one_fixed_back_length.py	947
+experiments/check_the_connected_prism_front_at_one_fixed_back_length.py	947
+experiments/check_fixed_size_prism_measurements_on_the_same_signed_input.py	947
+lean/PrismFixedBack.lean	947
+branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md	947
+decision/tuning-the-connected-prism-front-at-one-fixed-back-length	947
+passage/250be23d311c012a	947

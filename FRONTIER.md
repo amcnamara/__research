@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 04:39 UTC · Global weights at the prescribed index
+
+[The fixed-index transfer](branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md) keeps the signed print, pins, exposed pair and list length fixed even across the two tilted probes and all rooted components. Both true endpoint probabilities survive the extra bridge and the finite-temperature correction. The earlier estimator necessarily declines near the comparison. The next access test concerns individual observed partners when all physical identifiers are available.
+
 ## December 13, 04:24 UTC · Scope of the local marker comparison
 
 [All marked ball histograms](branches/closing-two-identical-lanes-beyond-a-prism-readers-local-balls.md) require radius of order n/log n for quarter error, even with the true contact and both scalars. The lower examples allow polynomial-time treewidth counting. The next comparison fixes the calibration path length at the front order and tests whether the received front alone can tune the global weights.

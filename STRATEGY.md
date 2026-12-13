@@ -1,5 +1,7 @@
 # Research strategy
 
+For [the seven-layer comparison](branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md), two equal-order bipartite blocks, one bridge and a fixed source allocation preserve the count reduction on one signed input. A useful positive reader must cover the central switches where the earlier pressure enclosure declines. The absolute calibration index, input size and number of measurements are all constant across the sweep.
+
 ## December 13, 04:34 UTC · Read the marked rotation before paying for a count
 
 [Identify the two-route flags](branches/when-a-two-route-prism-marker-needs-no-completion-count.md) and preserve both inactive choices at a tied cell. Divide completion weights by the mass with both endpoints off. The ratios are activity times the probability of avoiding the corresponding remaining neighbors. One more occupancy bound gives room for thermal and rounding error even at interval width $1/2$. Reserve costlier methods for uncovered cases or full exterior generation.

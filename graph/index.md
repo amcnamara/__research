@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One back length for the full count transfer](../branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md) keeps the print, pins, taps and observation count fixed. The actual disjoint pair list suffices to tune the odds, including on the separate bipartite comparison.
+
 Family 947. [Local marker odds](../branches/when-a-two-route-prism-marker-needs-no-completion-count.md) use the numbered join and the two-route equality circuits before graph pruning. For the both-absent rotation, three other neighbors on each endpoint suffice at quarter accuracy. For a marked active choice the degrees can be arbitrary. At four other neighbors an equal-size pair separates common local answers by $35/69$.
 
 [The least projected distance](../branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md) with a public reaching assignment already decides ordinary SAT to one percent relative error. Every regular instance in this comparison has a known marked bit. The reduction uses a public permutation of blocks before encoding.

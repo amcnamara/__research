@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:39 UTC · A single prescribed prism calibration
+
+At the [seven-layer marked edge](branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md) set the back path length equal to the front order on every call. Changing only the list of disjoint observations, at fixed length, suffices for the same degree-six counting equivalence. Two six-site blocks preserve bipartiteness as well. On general graphs a uniform quarter-error quantum sampler would put NP in BQP. The new result retains this implication at one fixed index. Existence of the sampler and both project objectives remain open.
+
 ## December 13, 04:34 UTC · When the local odds suffice for two names
 
 On [two-route three-cycle inputs](branches/when-a-two-route-prism-marker-needs-no-completion-count.md), the numbered signs identify the marked rotation and the complement to apply. A classical coin on the untouched pair has joint error below $1/3$ throughout. It beats $1/4$ for every rotation except possibly the one selecting neither of two different flags. Even there three other neighbors per endpoint suffice at arbitrary degrees elsewhere. The argument includes the exact interval-width boundary and the registered thermal cost. All 120 feasible signed physical trials passed. At four other neighbors the [unit transfer](branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) puts SAT in BQP given a uniform quantum solution. That general sampler remains open.
