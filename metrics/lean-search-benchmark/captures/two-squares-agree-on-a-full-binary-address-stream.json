@@ -1,0 +1,13 @@
+{
+  "id": "two-squares-agree-on-a-full-binary-address-stream",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem sameSquare {m n : Nat} (A : Fin m → Mask n)\n    (full : ∀ x, Span A x)\n    (s t : Mask n → Mask n)\n    (sz : s emptyMask = emptyMask) (tz : t emptyMask = emptyMask)\n    (sa : ∀ x y, s (sx x y) = sx (s x) (s y))\n    (ta : ∀ x y, t (sx x y) = sx (t x) (t y))\n    (address : ∀ j, s (A j) = t (A j)) (x : Mask n) :\n    s x = t x",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-cubic-moment-reader-with-a-moving-charge-on-the-original-numbered-prism",
+    "captured_at": "2026-12-13T19:25:08+00:00",
+    "head": "dd0a0422a3f2c23d023c73403632a06e7d1b109d"
+  }
+}
