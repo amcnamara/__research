@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:35 UTC · Integer marginals on incomplete tables
+
+[On a grid with intact full-rank equations](branches/additive-labels-from-three-partial-shifts-on-public-clauses.md#price-of-taking-the-larger-closure), unrestricted integer weights with individual pins tie the public reader. Check whether damaging every table can leave all integer probes feasible despite a recoverable pair and a changed-constant NO. General public acquisition stays open.
+
 ## December 13, 21:28 UTC · When both fields split a rigid cluster
 
 [The mixed-column reader](branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md) uses an intact order-three class to remove the extra order-five half equations. Test the case where both fields subdivide the sites. Grant the direct join of both partitions and the two-total comparison first.

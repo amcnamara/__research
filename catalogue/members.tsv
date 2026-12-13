@@ -14942,3 +14942,9 @@ lean/MixedChargeWeights.lean	947
 branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md	947
 decision/mixed-charge-weights-on-arbitrary-cluster-equations	947
 passage/d7c5116a0ac230ed	947
+branches/additive-labels-from-three-partial-shifts-on-public-clauses.md	947
+experiments/recovering_prime_labels_from_partial_public_tables.py	947
+experiments/check_partial_prime_labels_on_signed_public_formulas.py	947
+lean/PartialPrimeAlphabet.lean	947
+decision/finding-a-growing-prime-alphabet-before-producing-the-first-public-pair	947
+passage/ad4803b757be7eab	947

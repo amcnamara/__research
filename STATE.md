@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:35 UTC · A public pair from incomplete addition tables
+
+[Three shifts determine the hidden digits](branches/additive-labels-from-three-partial-shifts-on-public-clauses.md) of a growing prime alphabet. The reader tolerates any two omitted exclusions per three-shift table and returns verified addresses given a satisfying undamaged word exists and the recovered equations have full column rank. No word or alphabet is supplied. This covers a restricted class of raw SAT formulas.
+
 ## December 13, 21:28 UTC · One count and two separate totals
 
 [The mixed-column test](branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md) prices a single decisive count on the designated demand tuple. Seven copies suffice allowing omissions and fifteen with full support. The same protected family needs both bounds. It also admits an easier test with two real totals and their difference, so the bounds do not transfer to unrestricted marker decisions.

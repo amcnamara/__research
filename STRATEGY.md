@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:35 UTC · Use surviving records to discover the field coordinates
+
+[Recover the cliques from signed pair exclusions](branches/additive-labels-from-three-partial-shifts-on-public-clauses.md#three-shifts-determine-the-digits). Take a vector in the incidence kernel outside the group constants. It gives each received letter a distinct digit within its group, even when every translation visible from two slices has at most one point. Fit the resulting equations, solve and check the original clauses.
+
 ## December 13, 21:28 UTC · Normalize both primes at one pivot
 
 [When the slack cluster has odd size](branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md#finding-one-count), choose a pivot from the only odd simultaneous column group. Normalize independently at both primes. Centered CRT then works, or test the two small signed totals against their respective residues and separately test their difference. With the split at five, restrict the second space to preserve the measured order-three classes of size 120.

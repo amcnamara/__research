@@ -1,5 +1,7 @@
 # Signed ternary words when neither public switch setting propagates
 
+[Three shifts over a growing prime](additive-labels-from-three-partial-shifts-on-public-clauses.md) reconstruct arbitrary permutations of signed letters even when the two-slice cycle rule lacks complete slices. Unit propagation after each letter choice reconstructs the private wires of the long disjunction.
+
 On two coupled grids, trying both settings of the most frequent variable forces no further bit. A linear pass on the actual Boolean names over the three-element field fixes the switch, but leaves two free coefficients per grid position. Testing which **whole three-bit records** extend through the same equations recovers the unique assignment. This gives a first verified public pair on every YES in the class, in deterministic polynomial time on both outcomes.
 
 The [previous propagation rule](what-the-first-random-label-costs-on-public-prism-equations.md#a-public-correction-on-the-same-inputs) fails even given the true switch and all duplicate symbols merged. With a sparse set of extra exclusions it would have to prefer the shorter closure at least once per 27 positions, however it resolves ties between names. Removing **all** extra exclusions gives a separate result. Under a uniform ordering after the merger, its success probability is at most $3^{-\lceil N/13\rceil}$ on $N$ positions.

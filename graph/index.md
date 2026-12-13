@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Prime labels from partial shifts](../branches/additive-labels-from-three-partial-shifts-on-public-clauses.md) extend [the signed trits](../branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md) to unbounded alphabet size without [a complete cycle](../branches/one-numbered-demand-support-in-two-independent-eliminations.md#recovering-the-two-rows). [Lean](../lean/PartialPrimeAlphabet.lean) verifies the constant-difference argument on the prime field.
+
 Family 947. [On arbitrary cluster equations](../branches/seven-or-fifteen-copies-for-arbitrary-charge-rows.md) the sharp maximum multiplicities in one decisive count are seven allowing omissions and fifteen for full support. Two normalized small totals plus a difference test also decide both markers.
 
 Family 947. [Recovering the signs with a single allowed root departure](../branches/when-every-partial-gram-count-hides-the-demand-signs.md). Sharp thirty-extra threshold on one restricted trial. Honest-mark, off-list and sparse neighborhood alternatives work on the same family.
