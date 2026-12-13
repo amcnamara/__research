@@ -13454,3 +13454,9 @@ branches/permutation-sweeps-at-unit-prism-influence.md	947
 experiments/check_one_switched_sign_at_unit_prism_influence.py	947
 decision/recovering-signed-four-valent-hubs-in-measured-prism-cut-laws	947
 passage/3fe6fedeedc11a90	947
+branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md	947
+lean/LinearPrismSuccessors.lean	947
+experiments/unordered_linear_prism_service_rows.py	947
+experiments/check_unordered_linear_prism_service_rows.py	947
+decision/read-a-linear-three-use-service-program-at-two-unmeasured-prism-names	947
+passage/8bc189833ce030e1	947

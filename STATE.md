@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 02:33 UTC · Linear exact-one triples at the two unmeasured names
+
+[The SAT sampling implication](branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md) survives three positive service partitions in which any two triples share at most one name. At fixed size only the partners in one permutation of measurements need vary. Even three-cycles advancing through three prescribed classes suffice. A uniform polynomial-time quantum sampler of the two unmeasured names at any fixed positive TV error below 1/2 on this promise is equivalent to NP ⊆ BQP, hence to P = NP under the external premise P = BQP. The case of two-cycles across two classes admits classical approximate sampling. The general three-cycle sampler remains open.
+
 The [signed hub receiver](branches/four-valent-hubs-in-signed-prism-cut-laws.md) gives exact expected-polynomial samples of the two unobserved names on further measured SAT prisms. A simple three-connected indicator graph with degrees three and four qualifies when all neighbors of four-valent hubs form an independent set of low vertices. A [second receiver](branches/permutation-sweeps-at-unit-prism-influence.md) handles three-connected \((3,5)\)-biregular indicator graphs, even when every influence sum is one. Both require the affine unit-preference hypotheses on each surviving shore. General two-name sampling and the conditional implication remain open.
 
 ## December 13, 02:21 UTC · One changed comparison in a regular file

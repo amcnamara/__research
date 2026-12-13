@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Preserve the SAT marker on linear three-use service partitions](../branches/linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md). Rotating two tag positions yields one extension, a common default and a programmable permutation even on three-cycles. Shuffling the signed measurements leaves the equality classes recoverable. Two classes give the bipartite matching comparison. Family 947.
+
 [Signed hub recovery](../branches/four-valent-hubs-in-signed-prism-cut-laws.md) extends cubic indicator sampling by verifying the three- and four-edge stars and fixing one low-site elimination across all signed prefixes. The calibrated nonplanar family reverses the two normalized XOR probabilities on fixed addresses. A [random permutation argument](../branches/permutation-sweeps-at-unit-prism-influence.md) multiplies maximum uncertainty by at most \(1-1/289575\) per sweep on \((3,5)\)-biregular graphs. All signed prefactors and the positive-temperature correction survive.
 
 Family 947. [One changed affine sign with exactly three incidences per row and column](../branches/three-sparse-checks-and-one-changed-sign-in-the-affine-prism.md) retains the ordinary SAT equivalences at delay one eighth. The degree-two shell test reads a marked bit with strict majority. Zero-sum triples in one encoder mode can transfer the entire old error weight to long ternary chains. This preserves the strict offset distance despite short unmarked kernel words.
