@@ -1,0 +1,13 @@
+{
+  "id": "signed-guard-conflicts-with-five-incidences-and-paired-exceptions",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a graph of maximum degree five prove that the sixth power of the number of independent sets is at least seven to the number of vertices by counting independent sets of every size on six disjoint copies. Extend to two graphs where each degree-six vertex has an isolated partner in the other graph.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-a-growing-clause-deficit-with-no-seventh-occurrence",
+    "captured_at": "2026-12-13T07:10:12+00:00",
+    "head": "6517d76c477181527e30ffd11834453c3a3f83cb"
+  }
+}
