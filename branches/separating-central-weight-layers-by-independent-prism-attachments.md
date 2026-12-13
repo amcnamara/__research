@@ -131,3 +131,22 @@ The [integer and enclosure checks](../experiments/check_central_weights_from_a_u
 | 1048576 | 913295554 | 58935716 | 246415514339 | .102316906073 | .602531007664 |
 
 The [stopping calculation](../experiments/check_stopping_costs_on_two_central_prism_layers.py) uses integer-scaled Walsh transforms, stopping measurements, phase reads at individual distinguishing addresses and unqueried reference addresses. It checks the transport identity on each of 355248 containment pairs across 360 finite circuits, the active norm bound and the total cost. In 345 cases the expected cost depends on the input. A backward calculation confined to the continuing coordinates must project onto the continuing subspace before reintroducing a stopped record. Without that projection its inverse can contain a component on an unused ancilla. The signed f1c3d880 archive passed both Python checks and the six Lean 4.19 lemmas at trust zero. Lean covers local counts, their product rule and numerical margins. The transport proof and physical reduction are checked separately above.
+
+### Reduced numbered control
+
+The [end-to-end replay](../experiments/check_the_two_numbered_tree_switches_at_fixed_length.py) takes two switches and no tuning blocks. It uses a height-two front and a height-one back, with one child per branch. Here $n=j=28$, back order 32, $S=36$, $T=31$, $s=24$, $N=912$, $M=5219$, and the common scalar is 243. Both switched groups have the claimed disjoint 90 record changes and 180 changed ID replies. All target bits are zero after the single public complementation in each layout.
+
+| Layout | Base clauses | Complements | Pair | SHA-256 of signed clauses |
+|---|---:|---:|---|---|
+| Bare | 3378960 | 77 | 1730744, 1841139 | `1ed6ea79c19ab6a9b868d754885b2e98b0e8c26c2e8416368487ee9ed5becb38` |
+| Decorated | 4446000 | 91 | 2410274, 2421354 | `3cee23fd9c1091a70aa6c63211827ca32472beeee6ebbcb30128ad5ea5d5b2c2` |
+
+These counts use each base row once with the multiplicity 1855 charged in the registered weight. From the received signed inputs the ordinary receiver reconstructed both marked graphs, the offset and the lifting freedom of the first requested name. A separate contraction over the recovered logical interiors gave back counts $(654286734,731514807)$ in even, odd order on every file. The front counts below include the same scalar.
+
+| Bits | Even | Odd | Jointly normalized odd rate |
+|---|---:|---:|---:|
+| 00 | 154991232 | 200838528 | $3836845/7167207$ |
+| 01, 10 | 174365136 | 225943344 | $3940157/7350247$ |
+| 11 | 196160778 | 254186262 | $4056383/7556167$ |
+
+The old interval reader gives $366921/671840$ throughout and passes on these smaller controls. The gap forcing the query cost requires the growing, calibrated seven-layer construction.
