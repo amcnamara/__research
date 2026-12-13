@@ -1,0 +1,13 @@
+{
+  "id": "bipartite-port-determinant-and-an-arbitrary-event",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a bipartite degree-seven graph an open K7,7 chain has external table D_0 = [[1,1],[1,0]], D_{n+1} = D_n [[191,127],[65,64]]. Show that its two off-diagonals agree, b_n c_n - a_n d_n = 3969^n and the relative mass loss δ = (b_n c_n - a_n d_n)/(b_n c_n) is between zero and 4^{-n}. For an arbitrary finite weighted space with nonnegative weights of positive total and an integer j(x) in [0,U], show that multiplying weights by (1-δ)^j(x) and normalizing changes any event probability by at most Uδ when Uδ<1. The bound must permit correlated terminal states and zero masses.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker",
+    "captured_at": "2026-12-13T06:13:04+00:00",
+    "head": "4d6acd93584796ffff4933c4f3f6242df8527bd0"
+  }
+}
