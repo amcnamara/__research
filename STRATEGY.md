@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:11 UTC · Search the width left by rigid elimination
+
+[Center the residue and the total together](branches/which-single-integer-counts-can-exclude-a-demand-trial.md#elimination-with-a-recorded-lift). In the independent interval model every decisive scalar has at most thirteen units of variation from its group medians and weighted group widths. Eliminate rigid medians with recorded coefficients. Two lists of lengths six and seven cover the remaining search at arbitrary field rank.
+
 [Before committing a class choice](branches/one-more-quadratic-on-the-hidden-binary-public-input.md#pin-just-one-bit-when-the-class-is-free), check whether the required polynomial stays nonzero somewhere on the residual solutions. An independent class takes a single linear pin. A clique needs only its dimension plus one trials. The resulting minimum list serves every subsequent filter of fixed degree. Arbitrarily many parity conditions can already express a clique across parts.
 
 ## December 13, 22:11 UTC · Mixed exceptional quadratics

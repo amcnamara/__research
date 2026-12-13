@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:11 UTC · From a missing integer to a missing pair
+
+[The one-count search](branches/which-single-integer-counts-can-exclude-a-demand-trial.md) leaves the simultaneous test open. Can each single projection meet its required residue while the joint image misses the required lattice translate? Check the two-dimensional width constraint before treating a pair as more informative.
+
 [When one equation is withheld](branches/one-more-quadratic-on-the-hidden-binary-public-input.md), a hidden binary base supplies genuine words and a minimum list of evaluation points. A separate polar minor calculation can supply that base after mixing all outputs. Test the lost case where even a rank-two representative of the extra polar exists modulo the edges and the visible indices and linear minor tests both fail. A different usable description would suffice.
 
 ## December 13, 22:11 UTC · Mixed exceptional quadratics

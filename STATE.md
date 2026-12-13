@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:11 UTC · Which single counts can exclude a marker
+
+[The median decomposition](branches/which-single-integer-counts-can-exclude-a-demand-trial.md) gives a polynomial search on independent signed intervals, even for coefficients varying within each group. On a growing example a common half mixture satisfies both centered field systems and every difference test. A single count using weights one and four excludes the opposite marker. Adding a site admits both marks.
+
 ## December 13, 22:11 UTC · A fixed number of extra public equations
 
 [Filter the hidden binary system](branches/one-more-quadratic-on-the-hidden-binary-public-input.md) after withholding a bounded number of the recovered quadratics. An arbitrary bit of an independent maximal class can be fixed safely because every outside neighbor, when triggered, determines the entire class. Degree-bounded vanishing tests select an extendible bit or clique word. The two signed positives reject their first unfiltered solutions yet give verified words. This produces an address pair on the stated presentation promise. General public inputs remain open.

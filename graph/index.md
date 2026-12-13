@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The complete single-count test](../branches/which-single-integer-counts-can-exclude-a-demand-trial.md) handles arbitrary field ranks on independent intervals. It covers coefficients varying by site and gives a growing case where every centered pair comparison passes.
+
 [Hit every later quadratic condition with a minimum list](../branches/one-more-quadratic-on-the-hidden-binary-public-input.md#one-list-before-seeing-the-conditions). Thirty-one of 63 solutions suffice for the mixed bipartite base. All sixteen are essential on two disjoint cliques. Nonvanishing on a restricted hidden binary presentation gives the extraction step, also used after a separate recovery of mixed equations.
 
 Family 947. [Separate hidden exceptional quadratics by polar minors](../branches/separating-mixed-quadratic-conditions-on-public-binary-clauses.md). Two independent masks expose a genuine solution after every indexed omission failed.
