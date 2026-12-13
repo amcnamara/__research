@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:43 UTC · Stop at rank below the remaining order
+
+[Choosing dual forms on a small column space](branches/which-public-selector-pivots-give-the-first-verified-address.md#a-stronger-dense-threshold) recovers a full selection at dense relative weight at most $0.49$ for any nonzero legal order-twenty tensor. This more permissive rank stop uses the tensor itself. Recovering from incomplete chain information still requires pricing collisions.
+
 ## December 13, 20:40 UTC · Fixed positive misses on a quarter of the public chains
 
 [Threshold the mean over incident lines](branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md#extract-a-small-set-of-points-by-averaging) even where every local polynomial list is unrestricted. A second moment bounds nonzero points lost. On a selector product, conditioning successively on nineteen live factors then forces one scalar indicator with centered correlation at least 0.126 times its standard deviation. Use its weighted list before attempting either physical call.

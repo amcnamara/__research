@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:43 UTC · Separate public label choices from degree order
+
+[Reversing the degree order](branches/which-public-selector-pivots-give-the-first-verified-address.md#the-first-pivot-choice) keeps the same local odd lists on the substituted public controls. Changing the first local indicators resolves them, including above the exact contraction limit. The overlapping case still requires a method of selecting compatible pivots or another way to produce one verified pair on every YES formula.
+
 ## December 13, 20:40 UTC · Fixed positive misses on a quarter of the public chains
 
 [The quarter criterion](branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md) leaves public generation of the line counts open. Test transfer to nonzero legal tensors that do not directly factor into a selection. For genuine selectors a weaker public goal is to distinguish a line incident to one live point from an ordinary line with a quantitative correlation gap.

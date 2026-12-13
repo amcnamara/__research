@@ -14754,3 +14754,9 @@ lean/QuarterEnvelope.lean	947
 experiments/reading_a_public_pair_from_counts_on_incident_lines.py	947
 decision/testing-one-sided-line-lists-for-a-public-pair-with-missed-chains	947
 passage/1870ce47ec999f30	947
+branches/which-public-selector-pivots-give-the-first-verified-address.md	947
+experiments/sparse_public_pivots_for_a_first_verified_prism_pair.py	947
+experiments/check_sparse_public_starts_and_the_last_decodable_selector_cell.py	947
+lean/OrthogonalSelectorUnits.lean	947
+decision/building-a-first-pair-by-sparse-elimination-of-public-selector-moments	947
+passage/844e08a7bcf758e3	947

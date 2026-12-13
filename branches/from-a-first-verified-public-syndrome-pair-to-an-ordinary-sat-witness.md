@@ -1,5 +1,7 @@
 # From a first verified public syndrome pair to an ordinary SAT witness
 
+[The rank stop and public pivot comparison](which-public-selector-pivots-give-the-first-verified-address.md#a-stronger-dense-threshold) extend the direct extraction radius to $0.49$ on the same dense word. Small rank permits a last exact choice of at most eighteen forms.
+
 On the [two-promise SAT print](the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md#deciding-whether-there-is-a-pair), **one address passing both archived checks gives a full satisfying assignment in deterministic polynomial time**. This holds on that same input, including formulas with many solutions, without further queries or uniqueness. It also holds from any nonzero legal table of dense relative weight below $21/64$. The latter version applies to [filtering coordinates by an affine proposal](../experiments/check_affine_slice_ranks_for_the_public_pair.py) whenever the filter leaves such a solution.
 
 There is a barrier to starting from the equations alone. On a connected growing YES family, drawing a uniform normalized solution and trying **every** adaptive sequence of binary linear contractions finds a rank-one selection with probability at most $2^{-\Omega(L^2)}$, where $L$ is the number of labels. Having a genuine short lift for the sampled difference costs $2^{-\Omega(L^{20})}$ on that family. These are two different events. The first can happen on a long word. The second estimate uses an order-eleven description of all short directions.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Public selector pivots](../branches/which-public-selector-pivots-give-the-first-verified-address.md) link the [complete assignment reader](../branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md) with the [first pair verifier](../branches/verifying-a-public-pair-without-a-supplied-lift.md). [Orthogonal units](../lean/OrthogonalSelectorUnits.lean) give the dimension charge for arbitrary contractions and distinct nonzero names attain it.
+
 Family 947. [A quarter of public chains with missed ones](../branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md) yields one genuine selector from counts alone. An entire hidden neighborhood can defeat line interpolation while its incidence still reveals a scalar correlation.
 
 [The translated rank test](../branches/how-a-single-padding-bit-eliminates-every-ranked-address-pair.md) checks the two separate multiplicity losses, an indispensable second systematic set, endpoint-preserving kernel changes and a one-bit obstruction at the actual weight boundary.

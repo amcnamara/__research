@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:43 UTC · Public pivots at 262,144 ambiguous cells
+
+[Record-priority pivots](branches/which-public-selector-pivots-give-the-first-verified-address.md) yield a first verified address pair on an independent family with a forced shared variable. Variable priority misses at 262,144 ambiguous cells in either degree order, even with arbitrary adaptive binary contractions. The same first endpoint remains outside the reached set after changing $0.239B$ support choices. A direct local solver ties the positive result.
+
 ## December 13, 20:40 UTC · Fixed positive misses on a quarter of the public chains
 
 [One count per incident line](branches/recovering-a-selector-from-a-quarter-of-the-public-chains-with-misses.md) suffices to recover a genuine selector and verify the pair if the counts average at most one quarter of the positions and their mean one-sided deficit is at most four per million. This includes publicly proposed sets with that many missed ones. No procedure producing such counts on every YES is known.
