@@ -1,5 +1,7 @@
 # Research frontier
 
+[Degree four](branches/four-valent-hubs-in-signed-prism-cut-laws.md) now has a growing frustrated example beyond the cubic receiver. [Degree five](branches/permutation-sweeps-at-unit-prism-influence.md) reaches unit influence, with a separate finite physical check. At degree six the thirteen-point incidence graph has twelve distinct uses per hub and row sum \(6/5\). The present inequality stops there. A further positive test needs a different bound on every signed prefix, or a different normalized comparison, and a growing received example exceeding the earlier branch and information-set guarantees.
+
 ## December 13, 02:21 UTC · The smallest remaining degree in this transfer
 
 [An exact 3-regular matrix and one switch](branches/three-sparse-checks-and-one-changed-sign-in-the-affine-prism.md) retain the full private disclosure problem. The remaining operation is to produce the correct relative phase on every reachable syndrome with one protected coordinate. In the column-degree-two algorithm, every unmarked edge can spoil at most one of the cuts. A column with three incidences can contribute odd parity even after all three endpoints have entered a ball. A useful extension must handle those contributions and the permitted short unmarked differences. A circuit that reverses one written caller has a weaker interface.

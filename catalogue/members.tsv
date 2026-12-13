@@ -13450,3 +13450,7 @@ decision/recovering-long-prism-strips-when-only-the-joined-four-port-table-passe
 passage/e8169951b5148859	947
 decision/translate-ordinary-sat-to-one-marked-sign-in-three-regular-affine-files	947
 passage/271e438264db4cd8	947
+branches/permutation-sweeps-at-unit-prism-influence.md	947
+experiments/check_one_switched_sign_at_unit_prism_influence.py	947
+decision/recovering-signed-four-valent-hubs-in-measured-prism-cut-laws	947
+passage/3fe6fedeedc11a90	947

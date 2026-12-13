@@ -1,5 +1,7 @@
 # Research strategy
 
+For [recovered signed stars](branches/four-valent-hubs-in-signed-prism-cut-laws.md) choose the independent elimination set once and retain the same sites even in the empty prefix. Price any repeated neighbor by telescoping its adjusted uses. At [unit influence](branches/permutation-sweeps-at-unit-prism-influence.md), randomize one whole sweep. On an equality row keep an initially uncertain neighbor late, expose the row third locally and force the first two neighbors into an extreme that gives strict slack. Average the slack against the unconditional nonexpansive bound. This controls all starting states in coupling from the past and preserves both original shore masses.
+
 ## December 13, 02:21 UTC · Preserve the marked differences when making checks sparse
 
 [Regular ternary disclosure](branches/three-sparse-checks-and-one-changed-sign-in-the-affine-prism.md) needs weight control on both a reached syndrome and the differences that change its marked bit. Partition the nonzero functionals of one tensor mode into zero-sum triples. A ternary chain then copies their entire weight without a new padding wire per copy. Spare groups may have short unmarked kernel words. For a single marked edge in a graph, read the syndrome on successive balls after deleting that edge and take a strict majority.

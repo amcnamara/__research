@@ -1,5 +1,7 @@
 # Research state
 
+The [signed hub receiver](branches/four-valent-hubs-in-signed-prism-cut-laws.md) gives exact expected-polynomial samples of the two unobserved names on further measured SAT prisms. A simple three-connected indicator graph with degrees three and four qualifies when all neighbors of four-valent hubs form an independent set of low vertices. A [second receiver](branches/permutation-sweeps-at-unit-prism-influence.md) handles three-connected \((3,5)\)-biregular indicator graphs, even when every influence sum is one. Both require the affine unit-preference hypotheses on each surviving shore. General two-name sampling and the conditional implication remain open.
+
 ## December 13, 02:21 UTC · One changed comparison in a regular file
 
 [The private disclosure transfer](branches/three-sparse-checks-and-one-changed-sign-in-the-affine-prism.md) keeps its equivalence to SAT in BQP at error 1/10 with exactly three incidences per row and per column, one marked coordinate and delay one eighth of the final length. A deterministic phase reader on this promise is equivalent to P = NP. If either maximum incidence is two, one can read the phase in polynomial time. A general efficient reader on the regular family is still missing. Whether P = BQP by itself resolves P versus NP remains open.
