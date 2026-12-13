@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:02 UTC · Count the light words after a disconnected syndrome exchange
+
+[The disconnected-path audit](branches/how-many-light-words-survive-the-disconnected-path-exchange.md) retains all eight compatible orders on the active 64-label support and yields both true pin values on reversed 11,753,392-row matrices. Removing a transitive comparison in the ten-label control doubles its eligible orders and produces refusal.
+
 ## December 13, 20:01 UTC · Exact pairs from noisy decisions on the same input
 
 [On every promise subset of the merged serial guards](branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md), bounded-error nonconstant viability, exact expected-polynomial sampling of the registered pair, and beating total variation $1/(2(1+c))$ by an inverse polynomial are equivalent. The only decision queries are fresh trials on the same input. The empty marked sector uses one charged higher-energy word. On two 16,057,964-spin controls its gaps were three and one.

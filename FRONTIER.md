@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:02 UTC · Count the light words after a disconnected syndrome exchange
+
+[The disconnected-path audit](branches/how-many-light-words-survive-the-disconnected-path-exchange.md) leaves the two pin minima intact while halving unrestricted counts and doubling light counts on these two syndromes. A sampling transfer needs a separate check of fiber weights.
+
 ## December 13, 20:01 UTC · Survival as the decision target on the serial image
 
 [The equivalence](branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md) allows two-sided error on the single post-merge viability bit. It covers arbitrary promise subsets, with no closure under restrictions. Test low-rank parity constraints on matching choices with this criterion. A joint obstruction must survive the old single-parity decision in every linear direction.

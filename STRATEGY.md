@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:02 UTC · Count the light words after a disconnected syndrome exchange
+
+[The disconnected-path audit](branches/how-many-light-words-survive-the-disconnected-path-exchange.md) propagates expressions from 64 independent chain ends. All 24,800 reduced sites resolve before imposing the 63 independent residual conditions. The only nontrivial reduced kernel difference flips the named bit.
+
 ## December 13, 20:01 UTC · Use a fresh noisy decision instead of testing every absent group
 
 [The vote correction](branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md#the-rare-correction) pays for a full primary scan only on an exceptional branch and accounts for mistaken searches on the ordinary branch. Given the truth on the exceptional branch, scaling designated error positions makes the residual coin exact without evaluating any oracle probability. This permits one-sided matching tests whenever all retained cases obey their promises.

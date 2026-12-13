@@ -14622,3 +14622,7 @@ experiments/check_an_empty_activated_sector_under_noisy_prism_decisions.py	947
 lean/NoisyMergedPrism.lean	947
 decision/correcting-a-noisy-viability-bit-at-the-merged-serial-prism-marker	947
 passage/6bbbe7b03fe6a0b1	947
+branches/how-many-light-words-survive-the-disconnected-path-exchange.md	947
+experiments/check_pin_costs_after_the_disconnected_prism_path_exchange.py	947
+decision/how-many-light-words-survive-the-disconnected-path-exchange	947
+passage/e1caa4710aa174f2	947
