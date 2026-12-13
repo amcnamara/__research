@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:03 UTC · Count each exceptional name once
+
+[With degree six through distance seven](branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md), allow up to ten contacts at distance eight and arbitrary degrees farther out. For one positive both-absent marker, 750,555 distinct tens admit a polynomial quarter draw. At 750,556 the same task yields relative independent-set counts even on simple unit inputs, and bipartite counts with the separate bipartite promise. Four controls on a common decoded numbered frame checked both marker values.
+
 ## December 13, 06:02 UTC · A silent rotation on exactly seven contacts per flag
 
 [The regular test](branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md) preserves the limiting error $D_*=0.2953374448633902\ldots$ on connected simple seven-regular flag graphs. A uniform quantum sampler at any fixed positive tolerance below that limit, including one quarter, exists exactly if $\mathrm{NP}\subseteq\mathrm{BQP}$. At equality the earlier classical algorithm applies. With the additional external premise $\mathrm P=\mathrm{BQP}$, obtaining the former sampler would prove $\mathrm P=\mathrm{NP}$. The sampler remains open. The reduction uses nonbipartite pieces.

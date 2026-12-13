@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:03 UTC · From one layer to separated exceptions
+
+[The sharp distinct budget](branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md) depends on a single outer layer. For a global bound seven with seven-contact vertices separated, the first such vertex may itself be a marked endpoint. Price the two endpoint odds including that initial choice and compare the regular degree-seven limit.
+
 ## December 13, 06:02 UTC · Resolve the two opposite degree deficits
 
 The [regular construction](branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md) uses one degree-six root with every other vertex of degree seven. A bipartite graph with those degrees would give shore degree sums differing by one modulo seven. The next question is whether filling two opposite deficits together preserves calibrated vacancy odds on one recovered bipartite graph at the same physical tap. A bound on their residual dependence must cover every attached copy.

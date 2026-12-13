@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A prescribed number of distinct tens](counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md) separates the two-name task at layer eight after seven layers with degree at most six. A simple bipartite six-cycle comparison at 750,556 has gap above .500000000145 in ground XOR probability. For 750,555 or fewer the certified total error is below .249999999971. The lower comparison uses compact integer arithmetic. The separate numbered controls share the same decoded frame.
+
 [An old arm completed to degree seven](pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md) reverses its comparison on the opening of $K_{7,7}$ at vacancy $11/15$ against $7/10$. The regular arm restores the comparison. On two unamplified 49-cell controls the earlier range coin already passes quarter error for both tap signs. The hardness result uses a growing family, with the largest finite amplification steps priced by intervals.
 
 On [linked signed prism grids](finding-balanced-branches-in-a-signed-prism-guard.md#what-a-parity-solution-can-recover), conditional on one primary switch each forced-line cell gives a uniform symbol on an affinely independent alphabet. This bounds the affinity of any polynomial mixture of arbitrary uniform affine spaces to the exterior law by a quantity tending to zero, even if invalid words are allowed. The required two names still have an exact classical sampler.

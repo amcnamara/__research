@@ -13810,3 +13810,10 @@ experiments/estimating_regular_prism_pressure_at_fixed_vacancy_queries.py	947
 experiments/check_estimating_regular_prism_pressure_at_fixed_queries.py	947
 decision/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts	947
 passage/1fa2a94baee6d610	947
+branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md	947
+experiments/distinct_terminal_degrees_in_the_numbered_prism_marker.py	947
+experiments/check_the_exact_terminal_budget_without_unfolding_the_prism_layer.py	947
+experiments/check_shared_terminal_contacts_at_a_numbered_prism_marker.py	947
+lean/DistinctPrismTerminals.lean	947
+decision/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer	947
+passage/c1965d2e3264d7fb	947

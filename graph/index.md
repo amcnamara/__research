@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Distinct eighth-layer contacts](../branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md) cost a quarter draw through 750,555 exceptional names. At 750,556 the same uniform task reads independent-set counts. Shared inward branches, discounted parents and the physical sign are included.
+
 [Three vacancy measurements recover one edge deletion](../branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md), family 947. Regular independent-set hardness, seven-contact amplification, the three measured vacancy probabilities and the common lift factor imply hardness of a single silent rotation below $D_*$ even with exactly seven contacts everywhere. A fixed nonadaptive batch suffices for a constant error in log count per vertex. The classical endpoint upper applies to the same class.
 
 [Supported integer SAT marginals](../branches/integer-marginals-and-every-rejected-cubic-sat-address.md) expose one inconsistent charge on the actual label system. Two coprime charges admit a common signed cube with the wrong marker. Under the original field encoder, interchanging adjacent clauses on a segment of free variables leaves just the all-ones mask among rejected positions.

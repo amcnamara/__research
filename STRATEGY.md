@@ -1,5 +1,7 @@
 # Research strategy
 
+[Use the first collision](branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md#earlier-collisions) before charging occurrences of a terminal. An inward branch makes the remaining distance too short to reach an exceptional name. With an additional unit parent use its surviving odds or its deletion. Charge a discounted parent separately. Two-level convex interpolation then prices all layouts without enumerating the layer.
+
 ## December 13, 06:02 UTC · Preserve the degree by deleting an edge
 
 In the [seven-regular rotation test](branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md) filling unused slots of an old path actually reverses a comparison. Keep the induced field after each deletion. Restore two endpoint vacancies and use a different field at one end to recover the joint vacancy. For the log count per vertex, a fixed number of sampled deletion positions and all their thresholds can be chosen before receiving a single answer. Each comparison has linear graph order at fixed tolerance, with a very large constant.
