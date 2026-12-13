@@ -1,5 +1,7 @@
 # Research strategy
 
+[Gate substitution](branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md) needs the written predecessor list. For a proposed transfer through an opaque gate, identify when its physical signs are committed. With a good common classical record use the zero file’s fractional certificate and the zero-input conditional state, even for a destructive read. With private state that carries over between requests test the complete interaction. For parity, query histories up to weight strictly less than half the file length admit a common change of basis before later requests.
+
 After the [two old shores](branches/sampling-two-names-by-the-surviving-prism-syndromes.md) are fixed, compute syndrome differences on genuine fillings before pricing ranks. Sort repeated subspaces of the kernel together. Keep actual three-way multiplicities and the positive-temperature correction. A branching computation earns extra coverage if an acquired tree has small intersections and every linear order of those same alphabets is expensive.
 
 On [shared exact-one ports](branches/centered-correlations-on-two-signed-prism-gates.md), distinguish fitting one centered XOR from retaining every comparison in one positive current model. Sum private fillings first. Keep common endpoint orientations, activities and the scalar needed for each shore before applying the ratio recursion.

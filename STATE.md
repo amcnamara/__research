@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:32 UTC · Compiling written and opaque gates
+
+[One physical sign per switch](branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md) realizes a promise with B fields and fractional certificate B. A compiler for zero versus one mark among N hidden entries must pay p + √B q = Ω(√N) in preprocessing and reproducible first reads. For a continuing coherent implementation of a uniform file of the right parity, p + ⌈B/2⌉q = Ω(√N) is tight in query order. The ordinary compiler instead reads gate predecessors and substitutes local clauses with unique extensions. Both relativized controls can sample ordinary explicit files. General efficient quantum sampling remains open.
+
 ## December 13, 00:29 UTC · Two unobserved names at positive temperature
 
 [Restricting each measured edge to its three surviving fillings](branches/sampling-two-names-by-the-surviving-prism-syndromes.md) gives an exact expected-polynomial sampler when the acquired syndrome width is logarithmic and at least one original ground survives. On a transposed prism grid, a single measured sign changes the limiting XOR probability from zero to one. Both layouts retain width two after grouping equal projections of the binary kernel. The full two-name problem remains open.

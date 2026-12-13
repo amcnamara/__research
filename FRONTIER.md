@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:32 UTC · Delaying the physical file choice
+
+The [one-mark comparison](branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md) prices local gate substitution against both oracle controls. An evolving private parity register can defer selecting an answer class until call ⌈B/2⌉. For two further classes test which moments force the first different coherent transcript, whether one private operation suffices for every continuation and how to implement it uniformly. Keep one-field marginal sampling separate from fixed-file access.
+
 ## December 13, 00:29 UTC · Acquiring an order for the two-name distribution
 
 [Surviving prism syndromes](branches/sampling-two-names-by-the-surviving-prism-syndromes.md) admit a width-two order despite extensive measurement rank. The disjoint physical matching enforces one parity on arbitrarily many old edges, so the signed comparison parser and the two earlier matching and conflict samplers decline. For the next test compare against every order of the restricted columns. Require a recovered tree with logarithmic intersection dimensions, both old-shore weights and actual named samples.

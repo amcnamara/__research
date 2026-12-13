@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Compiling a two-name prism](../branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md) uses a single local truth constraint per forbidden pattern on written gates. The opaque-gate cost is governed by one-sided fractional certificates for reproducible fields. A uniform parity law on the same host has a cheaper continuing coherent implementation, with the history identity checked in Lean. Family 947.
+
 [The measured prism ground distribution](../branches/sampling-two-names-by-the-surviving-prism-syndromes.md) uses the original three-state fillings, affine lift and thermal correction. Grouping equal kernel projections controls the acquired syndrome intersections. A high-arity residual parity prevents signed-equality decomposition, and transposed rails make every direct error order expensive.
 
 The [centered two-gate law](../branches/centered-correlations-on-two-signed-prism-gates.md) uses the ground multiplicities from the guarded circuit. A positive current sampler works on one projected block. The five-port test excludes simultaneous products. The degree-weighted bound gives approximate counting and sampling for supplied pair tables of both signs. Family 947.

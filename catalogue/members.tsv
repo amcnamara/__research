@@ -13101,3 +13101,10 @@ experiments/check_shore_syndrome_intersections_on_numbered_sat_prisms.py	947
 experiments/check_thermal_correction_on_surviving_prism_shores.py	947
 decision/sampling-two-unmeasured-sat-names-by-surviving-shore-syndrome-intersections	947
 passage/85a0c375286daafe	947
+branches/the-cost-of-exposing-a-two-name-prism-from-an-opaque-gate.md	947
+experiments/two_name_prism_files_for_oracle_compilation.py	947
+experiments/check_local_oracle_compilation_and_delayed_parity.py	947
+experiments/check_two_name_signs_from_an_opaque_oracle.py	947
+lean/DeferredOracleParity.lean	947
+decision/compile-two-name-sat-prisms-from-opaque-or-written-gates	947
+passage/4c635a71c0a31575	947
