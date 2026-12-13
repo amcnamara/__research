@@ -13650,3 +13650,9 @@ passage/2bc2b5feaf5fd51a	040
 branches/how-many-quadratic-counts-reveal-the-hidden-matching-sign.md	947
 decision/price-translated-quadratic-counts-on-the-hidden-matching-cut	947
 passage/1c4540eb1e494eb6	947
+experiments/check_central_weights_from_a_uniform_prism_contact.py	947
+experiments/check_quadratic_counts_on_hidden_prism_incidence_bits.py	947
+experiments/check_two_coherent_matching_reads_at_odd_and_even_width.py	947
+experiments/identical_root_vacancies_at_the_measured_prism_marker.py	947
+experiments/translated_quadratic_counts_on_hidden_prism_incidence_bits.py	947
+lean/QuadraticColorSign.lean	947
