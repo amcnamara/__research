@@ -388,6 +388,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 08:33 UTC · Two visible syndrome positions
+
+[The two copies of each target](branches/one-paired-syndrome-row-on-exact-weight-shells.md#which-shifts-are-odd) force even parity on the public normalized difference. On the original short balls, test whether leaving only those two positions unpinned makes a singleton versus two-address decision possible with a public pair and a nonzero pad shift.
+
 ## December 13, 08:25 UTC · Exact weight on both sides of a syndrome shift
 
 [Address pins](branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md) preserve a hard marginal under an appropriate direct sum. A physical shell changes the available addresses before any pin. Check the parity restriction of the written columns and whether the central weight term still supplies the same one-row comparison on the unpinned paired law.

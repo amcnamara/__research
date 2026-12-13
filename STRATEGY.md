@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:33 UTC · Retain the central two-ball term
+
+[For balanced shells](branches/one-paired-syndrome-row-on-exact-weight-shells.md#cost-of-the-central-layer) the parity restriction leaves the same central term used in the ball lower bound. Apply the single-bias entropy comparison to each address. When the minimum displacement consumes both radii completely, use the fair law on its support and zero elsewhere before taking logs.
+
 ## December 13, 08:32 UTC · Charge only pins that have to be queried
 
 [Choose a traversal from the unpinned relations](branches/choosing-the-selectors-before-private-prism-guard-pins.md#the-ordering-test). Pin a private coordinate after all its shared ends are fixed. Every listed word returns to the recovered name order before the marked lift. An early private query touching $b$ unresolved selectors also admits a direct $2^b$ test with polynomial additional work per trial.

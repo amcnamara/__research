@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Exact paired weights](../branches/one-paired-syndrome-row-on-exact-weight-shells.md) retain the public-shift one-row comparison at every balanced radius admitting the displayed displacement. A feasible weight-one mate can suppress the entire row gap.
+
 Family 947. [Recover a selector-first order](../branches/choosing-the-selectors-before-private-prism-guard-pins.md) using pair projections only before private pins. The same bank has a legal ordering whose prefix queries can encode arbitrary 3-SAT. The pair sampler uses a polynomial-delay listing in the recovered order.
 
 Family 947. [A branch on two names](../branches/reading-a-serial-prism-branch-with-two-unobserved-names.md) separates [the acceptance sampler](../branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md) from a primary readout after pricing both [sorted pools](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md). On the same viable primary instance one can move fourteen local comparisons or keep the old addresses through a row transposition.

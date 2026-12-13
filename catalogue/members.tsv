@@ -14249,3 +14249,8 @@ experiments/numbered_prism_measurements_with_private_release_pins.py	947
 lean/SelectorFirstPrism.lean	947
 decision/choosing-the-selectors-before-private-prism-guard-pins	947
 passage/7df788f0a60d5181	947
+experiments/check_one_paired_syndrome_row_on_exact_weight_shells.py	947
+lean/AlignedPairedPrismShell.lean	947
+branches/one-paired-syndrome-row-on-exact-weight-shells.md	947
+decision/compare-the-fixed-syndrome-row-at-exact-physical-weights	947
+passage/f2509e845583574e	947

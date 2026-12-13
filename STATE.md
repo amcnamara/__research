@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:33 UTC · Prescribed weights at both syndrome endpoints
+
+[The public-pair SAT transfer](branches/one-paired-syndrome-row-on-exact-weight-shells.md) survives on balanced exact weight shells from the smallest radius admitting the public difference through $N/8$. Both original protected signs give even differences. Toggling one pad bit gives the odd comparison on the same matrix. A weight-one mate can make the named marginal tend to zero on both sides.
+
 ## December 13, 08:32 UTC · A tractable order on hard extension instances
 
 [Choose the selectors first](branches/choosing-the-selectors-before-private-prism-guard-pins.md). Testing the unpinned tables gives exact expected-polynomial sampling of the measured pair even on a fixed bank per input size where arbitrary private-prefix extension is NP-complete. One programmed switch at each signed clause determines which clauses count. This gives no procedure for all primary prefixes.
