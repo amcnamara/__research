@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:13 UTC · Delete contacts before counting single-side choices
+
+[A partial placement](branches/all-placements-after-pairing-opposite-token-rows.md#a-residual-count) leaves a matching of simultaneous forbidden contacts. Each contact meeting a surviving two-site hole must consume it entirely. Inclusion-exclusion followed by the two rook counts uses only a fixed number of type counts. This permits ranking both token assignments together.
+
 ## December 13, 22:00 UTC · Preserve extendibility under hidden equations
 
 Keep the [public pair objective](FRONTIER.md#produce-a-verified-pair-from-the-public-formula). On recognized gate systems, recover whole variable classes from [degree-three consequences](branches/one-saturation-for-hidden-classes-of-binary-clauses.md). Preserve a common extension across the prefix. The dimension minimum, a literal lift of every recovered edge and a unique truth set have each failed as sufficient selection rules. Park further variants until a test certifies preservation of a genuine word.

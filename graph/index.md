@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Index every placement and public assignment](../branches/all-placements-after-pairing-opposite-token-rows.md) on paired demand clauses by counting surviving partner contacts. Checked 131940 small residuals and two full scrambled inputs.
+
 [A public pair by bounded flow](../branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md) uses [five middle planes](../branches/pinning-linear-sized-records-before-the-first-public-pair.md) and [graphic row syndromes](../branches/graphic-row-syndromes-on-the-growing-girth-pivot-source.md). [Lean](../lean/PrimeWindowCut.lean) verifies the necessary cut bound in the range of unique lifting.
 
 Family 947. [The complete single-count test](../branches/which-single-integer-counts-can-exclude-a-demand-trial.md) handles arbitrary field ranks on independent intervals. It covers coefficients varying by site and gives a growing case where every centered pair comparison passes.

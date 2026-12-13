@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:13 UTC · Public token choices with different forbidden relations
+
+[Exact multiplicity](branches/all-placements-after-pairing-opposite-token-rows.md) uses the same destination permutation for every pair. If each pair can have its own restrictions, many first-side choices may forbid one needed site. Test whether a constructive simultaneous matching method can recover a public assignment under a degree promise, including a witness that defeats the earlier sequential rule.
+
 ## December 13, 22:12 UTC · When the nearest lift fails
 
 [At prime 13](branches/a-first-public-pair-after-many-forced-changes-to-the-middle-planes.md#why-the-prime-matters), nearest representatives on a true YES can sum to zero and still demand 45 across a cut of capacity 32. Trying the few ambiguous lifts works on these finite examples. A growing family with many coupled lift choices would test the next step in producing a public pair.

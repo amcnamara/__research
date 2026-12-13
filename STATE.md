@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:13 UTC · Every complete assignment on paired public demands
+
+[The exact count and unranking](branches/all-placements-after-pairing-opposite-token-rows.md) now include all partner-compatible token placements and all free field and dummy choices. Each 347225-clause example gave a 2807-bit count. The checker scored five ranks per input, including different placements behind a single site pattern. The result applies to the paired source family.
+
 ## December 13, 22:00 UTC · A first public pair from hidden binary clauses
 
 **Previously** a [verified address pair yielded a complete SAT witness](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md). Producing one still required finding a genuine choice. **Now** [one degree-three closure](branches/one-saturation-for-hidden-classes-of-binary-clauses.md) suffices to construct a witness deterministically in polynomial time from the recognized signed gate formulas when the recovered quadratics encode a hidden binary clause system. The unknowns and equations may both be mixed. In some invertible affine coordinates the derived low rows must include unary and binary forbidden corners defining exactly the solution set. A singleton truth set alone is insufficient. The algorithm has a polynomial clock on both answers. A verified word gives the two original addresses by the [half-chain split](branches/verifying-a-public-pair-without-a-supplied-lift.md#a-half-chain-split-and-its-tolerance).
