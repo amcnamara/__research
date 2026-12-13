@@ -110,8 +110,7 @@ class PairedPublic:
             check(all(len(row) == n-2 for row in self.dom.values()))
             check(len(holes) == len(set(holes)) == 2*k)
 
-        self.ban = ban = {}
-        mate, shift = {}, {}
+        contacts = []
         for r in rest:
             pair = [leaf[abs(x)] for x in r if abs(x) in leaf]
             if len(pair) != 2:
@@ -121,11 +120,8 @@ class PairedPublic:
                 continue
             check(x in r and y in r and any(abs(z) in pads for z in r))
             check(self.side[t] != self.side[u])
-            for a, b, v, w in ((t, u, i, j), (u, t, j, i)):
-                check(mate.setdefault(a, b) == b)
-                check(shift.setdefault((self.side[a], v), w) == w)
-                check(ban.setdefault((a, v), (b, w)) == (b, w))
-        check(len(ban) == len(leaf))
+            contacts.append((t, i, u, j))
+        self._read_conflicts(contacts)
         self.tails = {}
         for bit in (0, 1):
             if self.fixed.get(self.marker, bit) != bit:
@@ -149,6 +145,17 @@ class PairedPublic:
                              for s in range(n+1)])
             self.tails[bit] = choices, tail[::-1]
         self.count = sum(t[0][0] for _, t in self.tails.values())
+
+    def _read_conflicts(self, contacts):
+        """The original paired printer uses one common destination permutation."""
+        self.ban = ban = {}
+        mate, shift = {}, {}
+        for t, i, u, j in contacts:
+            for a, b, v, w in ((t, u, i, j), (u, t, j, i)):
+                check(mate.setdefault(a, b) == b)
+                check(shift.setdefault((self.side[a], v), w) == w)
+                check(ban.setdefault((a, v), (b, w)) == (b, w))
+        check(len(ban) == len(self.leaf))
 
     def projection(self, index):
         """Rank indexes marker and demand bits, before token or field choices."""

@@ -1,0 +1,13 @@
+{
+  "id": "repair-a-rainbow-matching-with-two-isolated-sites-per-color",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For k opposite pairs with degree loss d and two isolated endpoints per color, show the averaging and obstruction counts give distinct new locations when k≥2d+8; prove the four-pair permutation preserves both occupied sets.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/jointly-placing-public-token-pairs-with-independent-forbidden-destinations",
+    "captured_at": "2026-12-13T22:16:14+00:00",
+    "head": "6da3ef991c53317faaededa1a274ff3dc1d49296"
+  }
+}
