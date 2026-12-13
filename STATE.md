@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:25 UTC · When one missing shift record settles the two charge tags
+
+[The missing-record check](branches/one-missing-record-in-the-two-charge-shift.md) reconstructs all 1,887 labels on both signed inputs. The third edge tests leave only the zero pair in each mode. After individual record exclusions the two tags suffice for this same elimination. The summed switch bound improves from $1446\gamma$ to $586\gamma$.
+
 ## December 13, 19:23 UTC · A seventh contact with one free target
 
 [Three legal suffix lengths](branches/seven-prism-contacts-with-one-target-untouched.md) give a gap above half at the deep comparison odds while one of the two marked orbits stays untouched. For these paired triangles with closed degree at most six, a uniform quantum polynomial quarter draw on the seven-contact promise with at least one missed target exists exactly if $\mathrm{NP}\subseteq\mathrm{BQP}$. The same holds for XOR. Six such contacts have a classical sampler. The quantum sampler and both project objectives remain open.

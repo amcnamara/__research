@@ -14476,3 +14476,8 @@ experiments/check_one_free_target_at_a_numbered_seven_contact_prism.py	947
 lean/OneFreePrismEndpoint.lean	947
 decision/seven-prism-contacts-with-one-target-untouched	947
 passage/23d065ffcd53a321	947
+branches/one-missing-record-in-the-two-charge-shift.md	947
+experiments/check_the_shift_record_after_both_cubic_tags.py	947
+lean/MissingRecordOnACubicShift.lean	947
+decision/one-missing-record-in-the-two-charge-shift	947
+passage/ab1273544f6a6454	947
