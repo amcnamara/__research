@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:44 UTC · Price a missing discount
+
+[The discount rule](branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md) stops before arbitrary hidden graphs at the first attenuated site. A single seven-contact unit root would require paying six factors at full weight. Test whether a uniform quarter draw on that exception can still read a six-regular independent-set count.
+
 ## December 13, 06:37 UTC · Test new budgets at the first ternary refusal
 
 With at most six names in each ternary component, some variable touches at least half of its triples. The [seven-line pair](branches/when-a-pinned-primary-disappears-from-the-guard.md) leaves eight of fourteen intact at every first choice, forcing a decline under the original rule. The actual service inputs have one and eleven covers with the default. Use these counts to check any enlarged budget.

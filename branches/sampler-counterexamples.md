@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two discounted hubs](pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md) above an arbitrary cycle defeat the refined physical midpoint by more than .255. The stopped odds certificate works on the same inputs. An induced radius-eight ball with one half-weight endpoint can still admit two completions more than .50047 apart. The sharpness test uses compact tree sizes and fixed signs.
+
 [Distance four between degree-seven sites](branches/separating-the-seven-contact-sites-in-a-prism-rotation-graph.md) allows simple connected unit graphs of the same size with a common marked neighborhood to any fixed radius. Their two-name XOR probabilities differ by more than .50055 at the floor. The complete-input calibration instead uses a .50045 separation and one six-regular count. At spacing five both physical signs admit a quarter draw.
 
 [Two reflected arms before a direct mark](pricing-two-bipartite-ports-at-an-exactly-seven-regular-prism-marker.md) preserve bipartiteness and exact degree seven. In the six-vertex half with 168 one-cell chains the true silent probability is 0.5676733, compared with 0.5823053 after dropping dependence between the chain ends. At the two numbered 98-cell controls the earlier range coin passes quarter error in both signs. Hardness at this tolerance uses growing graphs.

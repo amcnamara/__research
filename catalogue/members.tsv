@@ -13919,3 +13919,10 @@ experiments/packed_names_for_both_paths_on_the_six_regular_guard.py	947
 lean/SixRegularPrism.lean	947
 decision/testing-the-six-occurrence-bound-at-a-guard-with-two-constant-solutions	947
 passage/97607cf38006454d	947
+branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md	947
+experiments/stop_at_one_discount_on_the_measured_prism_flag_graph.py	947
+experiments/nine_layers_up_to_the_first_discounted_prism_flag.py	947
+experiments/check_unbounded_degrees_behind_a_discounted_prism_flag.py	947
+lean/FirstDiscountedPrismFlag.lean	947
+decision/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each	947
+passage/6582eea0e6377888	947

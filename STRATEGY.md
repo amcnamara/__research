@@ -1,5 +1,7 @@
 # Research strategy
 
+[Allow every hidden continuation](branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md) at a discounted site by paying its complete odds range in an exponent selected for the observed edge. This permits adjacent discounts of unbounded degree without carrying a partition estimate. Keep the sign, the common denominator of the two odds and the final slope upper bound.
+
 ## December 13, 06:43 UTC · Use the two clauses that forbid the individual changes
 
 Give each color its own decreasing order [outside a ten-clause lock](branches/two-directed-choices-at-the-six-regular-guarded-prism.md#ten-clauses-force-the-entrances). Any nonconstant assignment forces terminal values $10$. A path of ones chooses a literal per clause and a path of zeros visits all false occurrences of a chosen assignment. Their disjointness certifies a satisfying word. Private arms multiply only nonconstant solutions. [Lean](lean/SixRegularPrism.lean) checks the orientation and the local propagation implications with both ranks supplied.

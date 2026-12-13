@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:44 UTC · Stop at the first discounted prism site
+
+[Half activity covers arbitrary degree](branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md) for the two requested names on the recovered two-route graph. Only units reached before the first discount need degree at most six. Eight layers suffice for two unit endpoints and nine for one. Equal-size connected continuations prove both radii sharp for induced weighted balls. Eight named words passed all received comparisons.
+
 ## December 13, 06:43 UTC · Six occurrences already give the one-sixth threshold
 
 [Two forced paths](branches/two-directed-choices-at-the-six-regular-guarded-prism.md) make nonconstant satisfiability NP-complete on connected simple mixed triples with six uses per name. Every singleton change at either constant fails exactly one clause. At both physical names an inverse-polynomial improvement over $1/6$ is equivalent to SAT in BQP on these guards. At maximum degree five the existing classical reader gets inverse-polynomial accuracy. The improved sampler at six remains open.

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 06:44 UTC · Family 947. [Half activity at arbitrary degree](../branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md). Signed 11b2f34f, 9937e98e, ddfb64a7, 75ad5b34. Corrected slope upper bound at ddfb64a7. Its clean archive passed both interval certificates, 2,490 exact comparisons, four decoded streams, eight full lifts and four trust-zero Lean declarations. Reuse about a minute on 0e891213, 98d08a01 and Weitz Lemma 4.2.
+
 December 13, 06:43 UTC · Family 947. [Six occurrences and two traversals](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md). Signed fe899332, a7e322a2, 63d146e8, a40c8a3e and 3ba429b7. About 22 active minutes including the prior check. The archive passed six Lean declarations at trust zero, 68 adversarial decoder tests over 41,016 rows, both signs on the 49- and 73-site cases and all 204 packed representatives on the 49-site pair. Each used 17,622,434 measured pairs. Physical checks started at the predecoded bundles and verified repeated rows by local templates.
 
 December 13, 06:37 UTC · Family 947. [Every pin in a guarded component](../branches/when-a-pinned-primary-disappears-from-the-guard.md). About nine active minutes including one on prior work. Direct enumeration exhausted 372 covers by 28 positive-hint proofs, with 39,130 additions and 592,823 hints. The clean signed replay checked 28,160 compatible pin-word pairs. No new physical print was used.
