@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:11 UTC · One unmarked exception at a prism pair
+
+[Both unit endpoints](branches/testing-one-unmarked-unit-exception-behind-the-prism-pair.md) admit one off-edge unit of degree eight anywhere. A shared degree nine permits a quantum quarter sampler if and only if NP is in BQP. With a discounted endpoint even degree seven has this consequence when the exceptional site sees just the unit root. The other placements at seven allow a classical quarter draw. The general complexity objectives remain open.
+
 ## December 13, 07:08 UTC · Many switch names with few legal settings
 
 The [binary component reader](branches/branching-on-a-recovered-binary-component-with-few-allowed-assignments.md) acquires a short list of assignments using 2-SAT on the recovered primary clauses. It charges every surviving setting and retains all private choices on extension. Acceptance gives polynomial delay and exact expected-polynomial sampling of the original two names at positive temperature. On a connected family of bank width $k$ the first protected singleton still costs too much after at most $k/20$ correct advance pins and unit propagation, for $k$ at least 64. This extends coverage within the guarded image. The general conditional objective stays open.

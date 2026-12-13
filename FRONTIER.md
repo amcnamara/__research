@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:11 UTC · Price a remote unit at arbitrary degree
+
+[The unmarked exception result](branches/testing-one-unmarked-unit-exception-behind-the-prism-pair.md) settles the near comparison with one common site. When neither end sees the exceptional site, its neighbors may appear in many branches. Compare the two deletion sectors with their true weights, allowing unbounded degree at the exception and arbitrary discounted continuations.
+
 ## December 13, 07:08 UTC · Recover only what the rest of the guard uses
 
 The [joint settings constructor](branches/branching-on-a-recovered-binary-component-with-few-allowed-assignments.md) accepts both signs on 55,719 service labels, where the prior pin limit is 16 against a computed 168. Its overflow test also shows where this technique stops. Look for an exponential list of binary choices with a small number of patterns on external rows. Require a full solution for every feasible primary prefix, including names private to the binary part. Check earlier branching and the original thermal marker on the identical inputs.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:11 UTC · Delete the first neighbor of the prism exception
+
+[Order child visits](branches/testing-one-unmarked-unit-exception-behind-the-prism-pair.md) so a shared high-degree site loses a neighbor on every later branch after one visit through that neighbor. Price the exceptional occupation once in the joint comparison. Mixing the two lower arms of a repeated tree keeps the outer product monotone even under different row weights.
+
 ## December 13, 07:08 UTC · Separate setting counts from their external effects
 
 Use the [binary settings test](branches/branching-on-a-recovered-binary-component-with-few-allowed-assignments.md) after the single-variable search. A cap on full settings prevents an unpriced scan of many identical residuals. The next useful check is whether a polynomial list of effects on external clauses can replace exponentially many settings while preserving extension for every pinned primary prefix. A model for each effect alone does not preserve the marked count.

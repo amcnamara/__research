@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One shared exceptional site](testing-one-unmarked-unit-exception-behind-the-prism-pair.md) gives 3,378 unmarked and 18,249 marked choices when absent, and 16,384 marked choices when present. The old midpoint misses by .253284 at either sign, while the new bound is below .206597. Separate half-weight trees make the counting comparison at a common degree nine.
+
 [Two banks of switches and a forced bit](branching-on-a-recovered-binary-component-with-few-allowed-assignments.md). Every candidate first name fails the earlier combined charge after unit propagation at width two or more. On the 55,719-label input the earlier minimum cost is 309,336, against a limit of 225,456. The fourteen joint settings cost 160,272. The separate compact numbered case gives 19,404 marked words versus none, with a common default and both tap signs. These limits apply to the priced search, leaving other ways to recognize the forced values open.
 
 [The 42-cell marker](one-missing-discount-at-the-marked-prism-edge.md) with two discounted degree-twelve hubs gives XOR rates 141/148 and 7/148. The earlier midpoint misses by .26541. A depth-one calculation gives error below .163112 and the high-degree test allows those same hubs. At degree thirteen the mixed construction separates two forced response ranges by more than half before sampling error.
