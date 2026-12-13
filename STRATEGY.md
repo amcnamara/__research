@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:11 UTC · Keep a common transcript while moving the defects
+
+[Reserving every demand in a touched row](branches/an-adaptive-record-reader-can-keep-missing-the-common-integer.md#responding-before-the-next-question-is-known) lets the responder repair changed demands inside the two remaining large components. One can answer before knowing which graph or auxiliary record will be opened next. The witnesses over the two fields agree on that transcript and can disagree on unrevealed totals.
+
 ## December 13, 20:11 UTC · Share the post-deletion signs across all live positions
 
 [The opposite loss](branches/a-common-ordinary-hall-answer-and-its-opposite-loss.md) uses one surviving sign per free coordinate after deleting a guard. The same signs serve every earlier live position, limiting all additional exceptions to one terminal away from the antipode. This bound assumes mixed payment.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:11 UTC · Growing record sets can miss the common demand
+
+[Two sets of injected tokens](branches/an-adaptive-record-reader-can-keep-missing-the-common-integer.md) keep a wrong mark alive even after adaptive recomputation, including private indicator trials. At fifteen tokens per sign the two physical signings each pass the honest test on 122,315 clauses. The exposed interval already decides them.
+
 ## December 13, 20:11 UTC · An ordinary live Hall answer needs a retained antipode
 
 [The common ordinary answer](branches/a-common-ordinary-hall-answer-and-its-opposite-loss.md) forces switch labels except possibly two on each losing half, including the opposite sign. A two-point switched row cannot be the entire switched support there. All 128 possible placements failed a single test each even with 4,886 maximal unpaid sets. The full comparison remains 33 or 34 runs, both at six shared NOTs.

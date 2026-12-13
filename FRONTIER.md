@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:11 UTC · From local replies to a shared integer
+
+[Growing token inputs](branches/an-adaptive-record-reader-can-keep-missing-the-common-integer.md) defeat local splits through a growing depth. Test whether an ordered set of diagonal labels can be used to enforce the same bounded total over both fields and the global real matrix. Include the free fourteenth site where both marks have actual witnesses.
+
 ## December 13, 20:11 UTC · Pause further six-block Hall cases
 
 [The ordinary-answer test](branches/a-common-ordinary-hall-answer-and-its-opposite-loss.md) leaves a retained antipode uncharged by the shared-live-symbol argument. Reopen only for a construction or obstruction covering all remaining choices, or a transfer giving the distinction a separate consequence. The numbered common-demand certificate takes priority.

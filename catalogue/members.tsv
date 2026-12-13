@@ -14654,3 +14654,9 @@ experiments/check_the_opposite_loss_of_a_common_live_hall_answer.py	040
 lean/HallOrdinaryAntipode.lean	040
 decision/testing-a-common-ordinary-answer-at-all-six-live-hall-positions	040
 passage/4c142c4862326abb	040
+experiments/two_injections_for_growing_cubic_charge_demands.py	947
+experiments/check_growing_pins_on_two_cubic_charge_graphs.py	947
+lean/MovingChargeReservations.lean	947
+branches/an-adaptive-record-reader-can-keep-missing-the-common-integer.md	947
+decision/retain-both-cubic-signs-through-adaptive-token-pins	947
+passage/f82d60da953e3416	947
