@@ -85,9 +85,12 @@ def opposing(weights, relations, calibration, *, side=None):
     return GuardedPrism(None, prism, tuple(checks), (), sources, 3*side-used, (0, 1 ^ color[0]))
 
 
-def split_order(relation, n, height, calibration):
+def split_order(relation, n, height, calibration, *, covers_only=False):
     """Replace every old site by a pair with a costly split and both zero-cost endpoints."""
     arcs = [(2*i, 2*i+1) for i in range(n)]
     for u, v in relation:
-        arcs.extend((2*u+i, 2*v+j) for i in range(2) for j in range(2))
+        if covers_only:
+            arcs.append((2*u+1, 2*v))
+        else:
+            arcs.extend((2*u+i, 2*v+j) for i in range(2) for j in range(2))
     return opposing([-height, height]*n, arcs, height*n+calibration)
