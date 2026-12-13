@@ -14880,3 +14880,5 @@ lean/ResiduesAroundTokenCycle.lean	947
 lean/TernaryShiftRecovery.lean	947
 decision/joining-disconnected-residue-sums-by-overlapping-token-supports	947
 passage/e5560dd737027da7	947
+decision/choose-public-restrictions-after-extracting-a-witness-from-every-verified-pair	947
+experiments/reading_projected_matching_chains_on_the_original_selector_rows.py	947
