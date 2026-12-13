@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:49 UTC · Use pair intersections before trying terminal colors
+
+[The pair slices](branches/when-two-live-hall-names-force-the-switch.md) must agree on one label. If ordinary, the switched-witness test cuts 12,928 partitions and orientations to 640. At the losing guard, at most three tests then exclude every remaining case. [Lean](lean/HallLiveSlice.lean) verifies the local implications without axioms.
+
 ## December 13, 19:49 UTC · Match once after projecting the affine rows
 
 [Eliminate the private names](branches/a-reused-parity-on-the-merged-serial-prism-guard.md#project-the-signed-input), including their offsets. One parity on the surviving signed choices suffices for the deterministic Correct Parity Matching theorem. An acquired matching gives one group for the original serial sampler. At higher ranks a mistaken declaration of absence can distort the sampled bit. Test whether fresh noisy decisions alone can preserve the law.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:49 UTC · When live Hall answers all choose the switch
+
+[Two different live answers](branches/when-two-live-hall-names-force-the-switch.md) now force a switch label wherever they occur together. With all six live answers switched, a high disabled test forces the enabled labels to agree on each refinement above it specifying a live symbol. Investigate the terminal avoiding every chosen symbol and the effect of the four omitted initial profiles.
+
 ## December 13, 19:49 UTC · When parity survives the matching projection
 
 [The nonplanar rim family](branches/a-reused-parity-on-the-merged-serial-prism-guard.md#linearly-many-reused-choices) forces one bit despite both targets solving the vertex equations. All edges occur. Six matchings defeat any affine sign adjustment on the positive sector. Sixty-three ten-vertex checks remove 315 marked choices in the largest projected execution. The broader question is exact sampling from imperfect viability decisions on promised inputs.

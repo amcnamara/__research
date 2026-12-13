@@ -14559,3 +14559,8 @@ experiments/check_a_reused_parity_after_projecting_the_serial_prism.py	947
 lean/OpenedPetersenParity.lean	947
 decision/reading-a-reused-parity-on-merged-serial-matching-choices	947
 passage/04c2b75cd18ccf23	947
+branches/when-two-live-hall-names-force-the-switch.md	040
+experiments/check_live_hall_names_on_the_sixty_terminal_profiles.py	040
+lean/HallLiveSlice.lean	040
+decision/bounding-terminal-hall-disagreements-on-a-live-loss-slice	040
+passage/886e5d509f716719	040

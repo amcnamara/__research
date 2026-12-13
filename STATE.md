@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:49 UTC · Where two live Hall answers differ
+
+[Under the mixed-payment opening](branches/when-two-live-hall-names-force-the-switch.md), every terminal specifying two live symbols with different replies has switch label. Ordinary terminals meet at most one class of identical live answers. A compatible ordinary loss leaves at most one exception on its slice. The full host remains at 33 or 34 runs.
+
 ## December 13, 19:49 UTC · One parity on the merged matching choices
 
 [The rank-one projection](branches/a-reused-parity-on-the-merged-serial-prism-guard.md) recovered a 750-bit nonconstant group for one target and only the marked constant for the other. Both numbered returns checked all 2,407,070,594 measured comparisons with repeated clauses implicit. The original thermal pair law follows from the paid scan. The general theorem uses deterministic parity matching. An executable recognizes the growing controls by removing the parities forced on small sides of two-edge cuts.

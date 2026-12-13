@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [When two live Hall names force the switch](../branches/when-two-live-hall-names-force-the-switch.md). A compatible loss controls all but one label on its slice. A terminal carrying two different live answers must have the switch label under the mixed opening.
+
 [The merged guard](../branches/a-reused-parity-on-the-merged-serial-prism-guard.md) reduces signed exact-one choices with one independent additional parity to Correct Parity Matching. [The local Lean check](../lean/OpenedPetersenParity.lean) proves the opened Petersen invariant for an implementation beyond the existing planar and signed controls.
 
 Family 947. [Conservation from untyped tables](../branches/recovering-a-modular-charge-without-the-clause-chart.md) uses the available record bits as products. A wrong mark that survived every numbered cubic moment layout fails modular elimination. A switch between two coprime sectors can be found by trying individual indices.
