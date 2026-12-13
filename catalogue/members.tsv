@@ -13662,3 +13662,14 @@ lean/PrismTreeWeights.lean	947
 experiments/check_stopping_costs_on_two_central_prism_layers.py	947
 decision/separating-central-weight-layers-by-independent-prism-attachments	947
 passage/8f6f15a63c029304	947
+experiments/check_saturated_graphs_and_the_silent_prism_comparison_budget.py	947
+experiments/check_the_two_degree_seven_prism_taps_on_measured_bundles.py	947
+experiments/check_unit_degree_seven_at_a_both_absent_prism_rotation.py	947
+experiments/probing_only_proper_induced_graphs_at_the_silent_prism_rotation.py	947
+experiments/unit_degree_seven_at_a_both_absent_prism_rotation.py	947
+lean/SilentRotationComparisonBudget.lean	947
+experiments/signed_gate_recovery_for_qhorn_prism_markers.py	947
+lean/SevenContactRotation.lean	947
+experiments/check_every_small_affine_pin_on_a_diluted_prism_cut.py	947
+experiments/nonzero_multiplicity_on_the_hidden_matching_boundary.py	947
+branches/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md	947
