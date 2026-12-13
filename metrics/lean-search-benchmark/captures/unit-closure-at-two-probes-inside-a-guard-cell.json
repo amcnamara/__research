@@ -1,0 +1,13 @@
+{
+  "id": "unit-closure-at-two-probes-inside-a-guard-cell",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given three triples of Boolean literals A,B,C and a unit-closed consistent partial word on their nine names, give a Lean lemma ruling out both A0 and B0 assigned when clause (Ai,Bj,Ck) forbids three equal bits ((i+j+k)%3 != 0) and three binary clauses forbid X0=X1=high for every triple X, uniformly for high and both pinned signs.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/independently-testing-the-simultaneous-guard-branch-cost-after-propagation",
+    "captured_at": "2026-12-13T07:25:07+00:00",
+    "head": "deac8ae62af6cde734f02dfaa9bdf36ad658b6e3"
+  }
+}
