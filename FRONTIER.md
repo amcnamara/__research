@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:32 UTC · Beyond two uses of a signed serial choice
+
+[Six disagreeing wires](branches/signed-exact-one-choices-at-a-merged-serial-prism-marker.md#two-signs-with-no-bridge-and-the-same-total-parity) give nonbipartite bridgeless cases with consistent linear parity. One has a matching, the other loses two vertices by a five-vertex cut. Both defeat the affine and uniform trials. A parity reusing these two-ended choices requires another decision procedure and recovery from the signed pattern.
+
 ## December 13, 19:31 UTC · Recover the charge law from measured tables
 
 [The moving defect](branches/a-moving-charge-survives-every-numbered-cubic-layout.md) survives the real pair test and the conditional binary tensors on the same prescribed input. The exposed ternary equations sum to a contradiction at the wrong marker. The remaining question is whether the written checks alone certify enough local restrictions for modular elimination without a supplied clause chart.

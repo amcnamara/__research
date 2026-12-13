@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:32 UTC · Matching choices in the merged serial prism
+
+[The signed exact-one reader](branches/signed-exact-one-choices-at-a-merged-serial-prism-marker.md) restored all four numbered returns on the complete four-vertex control, including 1,229,609,234 comparisons per case in the canonical bundle frame. The replay uses exact thirty-lane runs with repeated clauses implicit. One incidence reversal leaves only the constant on the marked side. On the growing signed family the positive group has 2,335 bits of mass at 20,439 sites.
+
 ## December 13, 19:31 UTC · A wrong sign survives every numbered moment layout
 
 [The growing ternary charge](branches/a-moving-charge-survives-every-numbered-cubic-layout.md) has a unique ordinary assignment. At the regular prescribed syndrome both marked bits pass every admitted layout of the moment reader. This remains true through $h/2-2$ simultaneous probes on the side-$h$ torus, including the stronger singleton pruning that works on the small example. Summing the original signed constraints would still expose the wrong sign.

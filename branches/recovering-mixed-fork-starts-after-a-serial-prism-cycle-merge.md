@@ -1,5 +1,7 @@
 # Recovering mixed fork starts after a serial prism cycle merge
 
+[The signed matching test](signed-exact-one-choices-at-a-merged-serial-prism-marker.md) proves the nonstart elimination works for every pattern under this promise. Translate each nonaffine three-choice table to its signed incidence bits and use the two-ended matching solver when applicable.
+
 **Result.** The [received reader](../experiments/recovering_mixed_fork_starts_from_a_merged_prism_guard.py) can decide survival and recover a priced core on a growing family where both constant trials and all their bounded-radius variants miss. The [original two-name sampler](exact-two-name-sampling-after-one-serial-prism-cycle-merge.md) then works exactly in expected polynomial time. The criterion below is sufficient. Unrestricted survival on this [single-transposition promise](a-single-merged-cycle-at-the-original-serial-prism-tap.md) remains NP-complete.
 
 ## Decide existence from the received clauses

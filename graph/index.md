@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The merged guard](../branches/signed-exact-one-choices-at-a-merged-serial-prism-marker.md) now uses [signed matching paths](../branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) after private-start projection. [The prefix theorem](../lean/MergedForkPrefix.lean) handles high and low pins. One perfect matching acquires a nonconstant and thus pays for the exact two-name sampler.
+
 Family 947. [A moving charge](../branches/a-moving-charge-survives-every-numbered-cubic-layout.md) defeats the prescribed moment reader at both signs in every numbered layout. Extending an odd-denominator conditional distribution to three extra owners supplies the binary test tensors. Comparing physical differences forces the field size and squaring map.
 
 Family 947. [Read a prescribed bit from connected XOR paths after two permutations](../branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md). Unknown dense parity bases yield exponentially many incidence types. A single low-rank projection leaves both pins cheap on the growing family.

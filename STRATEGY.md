@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:32 UTC · Test the projected constraints on the two actual starts
+
+[Every serial case](branches/signed-exact-one-choices-at-a-merged-serial-prism-marker.md#what-the-projection-always-preserves) admits the bounded occurrence elimination before the grouped decision. Lean verifies the greatest permitted prefix even under arbitrary high and low pins. Signed exact-one tables with two uses give a perfect matching decision. The matching restores one group. True private multiplicities and late masks remain with the original pair solver.
+
 ## December 13, 19:31 UTC · Test competing interpretations on homogeneous differences
 
 [In the numbered cubic print](branches/a-moving-charge-survives-every-numbered-cubic-layout.md#no-other-tested-layout-recovers-the-sign), a free pair bounds the candidate start. Three alternating physical positions exclude shorter fields. An even form at zero excludes longer fields. Intersecting the scalar spans at two evaluations identifies the binary squaring map and the modulus even when the nominal label count is ambiguous.
