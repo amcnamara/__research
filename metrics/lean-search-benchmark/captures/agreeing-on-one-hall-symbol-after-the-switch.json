@@ -1,0 +1,13 @@
+{
+  "id": "agreeing-on-one-hall-symbol-after-the-switch",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If two restrictions of an enabled Hall profile carry conflicting names at the same one-above-floor height then the common restriction is at the floor. Can one choose a symbol per coordinate where all such restrictions must agree even after switching layers?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-common-departure-across-the-two-hall-layers",
+    "captured_at": "2026-12-13T19:28:15+00:00",
+    "head": "743a88c4d0a8df11596071b62578ab3d8ecbefae"
+  }
+}
