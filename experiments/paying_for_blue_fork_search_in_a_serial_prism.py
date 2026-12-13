@@ -168,36 +168,61 @@ def zero_run(rng,size):
     return True
 
 
-def dyadic_pair(floor_coin,rec,rng):
-    """Same accepted weights as exact_pair without a long rational gcd."""
-    q = rec.law.q
+def repeated_dyadic(rng,num,width,copies):
+    """All successes in copies trials at probability num / 2**width."""
+    if num==1:
+        return zero_run(rng,width*copies)
+    block = max(1,4096//width)
+    threshold = num**block
+    while copies>=block:
+        if rng.getrandbits(block*width)>=threshold:
+            return False
+        copies -= block
+    return not copies or rng.getrandbits(copies*width)<num**copies
+
+
+def powered_pair(floor_coin,rec,rng,num,width,copies):
+    """The spin factor must equal (num / 2**width)**copies."""
     f = rec.fiber.logical_count
     d = rec.unit
-    require(d>0 and f>0,"empty reference")
-    if q.numerator!=1 or q.denominator & (q.denominator-1) or f & (f-1):
-        return exact_pair(floor_coin,rec,rng)
-    k = q.denominator.bit_length()-1
+    require(d>0 and f>0 and f & (f-1)==0,"invalid reference")
+    lower = (num-1).bit_length()
+    require(num>=1 and width>=lower and copies>0,"invalid power")
     t = (d & -d).bit_length()-1
     c = d>>t
-    e = k+t+1-f.bit_length()
-    if e<0:
-        return exact_pair(floor_coin,rec,rng)
-    require(k>0,"positive inverse temperature required")
+    e = (width-lower)*copies+t+1-f.bit_length()
+    require(e>=0,"proposal too warm")
     while True:
         if rng.randrange(c+1):
             bit = floor_coin(rng)
             break
         if not zero_run(rng,e) or floor_coin(rng):
             continue
+        if not repeated_dyadic(rng,num,lower,copies):
+            continue
         w = rec.fiber.uniform_logical(rng)
         gap = rec.law.energy(w)-rec.law.floor
         require(gap>=0,"negative thermal gap")
-        if gap and zero_run(rng,k*(gap-1)):
+        if gap and repeated_dyadic(rng,num,width,copies*(gap-1)):
             site,sign = rec.fiber.probe
             bit = ((w>>site)&1)^sign
             break
     a = rng.getrandbits(1)
     return a,a^bit
+
+
+def dyadic_pair(floor_coin,rec,rng):
+    """Same accepted weights as exact_pair without a long rational gcd."""
+    q = rec.law.q
+    f = rec.fiber.logical_count
+    d = rec.unit
+    require(d>0 and f>0 and 0<q<1,"invalid cold reference")
+    k = q.denominator.bit_length()-1
+    t = (d & -d).bit_length()-1
+    e = k-(q.numerator-1).bit_length()+t+1-f.bit_length()
+    if e<0 or q.denominator & (q.denominator-1) or f & (f-1):
+        return exact_pair(floor_coin,rec,rng)
+    return powered_pair(floor_coin,rec,rng,q.numerator,k,1)
 
 
 class PaidPair:
@@ -218,3 +243,7 @@ class PaidPair:
 
     def draw(self,rng):
         return dyadic_pair(self.rule.floor_coin,self.rec,rng)
+
+    def draw_registered(self,rng):
+        """Original printed strength only, without expanding its power."""
+        return powered_pair(self.rule.floor_coin,self.rec,rng,524643,27,2*self.rec.law.N+31)
