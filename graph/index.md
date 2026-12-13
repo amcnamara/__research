@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Sample full signed SAT words at a rare observed parity](../branches/sampling-a-rare-parity-after-restoring-a-signed-sat-word.md) with expected polynomial cost on checked low-cut products. Conditional subtree completions bound the mass lost to XOR cancellation. Exact counts at width zero encode independent sets. Family 001.
+
 [Recovering signed cubic masks](../branches/signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md) combines graphic deletion, independent-set elimination, coupling from the past and directly normalized products of signed prefix coins. When a common signed comparison exposes separated changed cells, the exact conditional boundary sums give selection in at most four expected proposals. This extends the earlier graphic receiver beyond compatible preferences.
 
 [The stable contact exchange on signed files](../branches/the-named-overlap-after-two-prism-service-contacts-change.md) uses the three-use service converter, then reconstructs both parity systems on the same physical names. The exact common ground variation radius for the thirty one-lane reversions is 59/90 − 1/(90·2²⁸) on whole exteriors and zero on the tap pair.

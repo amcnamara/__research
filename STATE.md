@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:58 UTC · Exact samples at a rare restored parity
+
+[Conditional subtree completions](branches/sampling-a-rare-parity-after-restoring-a-signed-sat-word.md) sample a uniform full SAT word after one XOR test on the checked low-cut, bounded-degree class, with expected polynomial cost even for exponentially rare events. The same random cover gives a relative count approximation scheme. Exact counts recover the independent-set count at cut width zero. The classical result needs no complexity collapse and leaves arbitrary restoration degree open.
+
 [Signed cubic indicator cuts](branches/signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md) now admit exact expected-polynomial two-name sampling on the numbered measured prism without a common sign origin. The inferred graph and its prefixes use rational heat baths after a maximal independent set is summed out. A nonplanar family has linear frustration on both shores. The original physical addresses can be held fixed while changing the measured signs makes the two normalized XOR probabilities tend to opposite endpoints. The full conditional implication remains open.
 
 ## December 13 UTC · How many named lifts survive a contact exchange?
