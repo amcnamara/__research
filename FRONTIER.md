@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:57 UTC · A sixth inversion on six free Hall blocks
+
+[The common-label argument](branches/a-common-switch-on-three-hall-blocks.md) works for three free side-three blocks with companions admitting compatible losses. Six free side-three blocks have an upper bound of 33 runs from three pairs. Test whether a four-block rule costs 21, then decide if a six-block rule can cost 32. On the previous triple the three empty faces cost 12, 12 and 11. Check a face budget before assuming an optimal phase there.
+
 ## December 13, 06:57 UTC · Move the exception off the measured edge
 
 [One full seven on the marker](branches/one-missing-discount-at-the-marked-prism-edge.md) can read six-regular counts at discounted degree thirteen. Test one unmarked unit exception with both measured degrees within six. A shared child can enter both vacancy products. Compare the weighted mixture on deleting and occupying that child before charging the full odds range.

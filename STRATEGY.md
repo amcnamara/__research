@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:57 UTC · Use the low cycle between the two possible labels
+
+[A single Hall cube](branches/a-common-switch-on-three-hall-blocks.md) suffices even with external reports. Two different labels on high edges would cut a six-cycle at the floor. All six edges must give one answer, which cannot be local and must descend on any external loss. [Lean](lean/HallCubeSwitch.lean) checks the coloring implication. A fixed slice actually permits two labels and 35 voluntary changes, so the simultaneous descent matters.
+
 ## December 13, 06:57 UTC · Keep the weight in each comparison
 
 [Use separate tangents at unit and discounted sites](branches/one-missing-discount-at-the-marked-prism-edge.md) before taking a common bound. The full seven occurs only at one root, so its exceptional sixth factor never recurs. For the reverse comparison mix two ordinary and four discounted branches and retain each unary multiplicity in the physical count.

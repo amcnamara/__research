@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [One common switch on a Hall cube](../branches/a-common-switch-on-three-hall-blocks.md) gives exactly $17+3m+t$ runs. The side-20 and side-25 programs both cross to six shared NOTs and their four completed SAT words pass.
+
 Family 947. [One marked unit seven](../branches/one-missing-discount-at-the-marked-prism-edge.md) permits discounted degree twelve at quarter error. Discounted degree thirteen supports the six-regular count reduction. Two unattenuated marked weights also suffice for the reduction at degree fifteen.
 
 [The compulsory walks of a six-use guard](../branches/which-prism-guard-words-use-the-same-two-paths.md) constrain all nonconstant words. Individual words can support three pairs. The folded count at fixed route bits agrees with all 53,280 tested ranks.

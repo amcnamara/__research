@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:57 UTC · A common switch on three Hall blocks
+
+[The six low intersections](branches/a-common-switch-on-three-hall-blocks.md) give the exact optimum $17+3m+t$ runs for three free side-three blocks, $m$ free side-two blocks and $t$ singletons. One extra cell forces the sixth NOT at sides 20 and 25 in two different families. Four complete original words pass, two on 22,286,376 clauses each and two on 34,320,576 each. The result concerns named Hall search.
+
 ## December 13, 06:57 UTC · One full seven on a measured edge
 
 [Allow one marked endpoint seven neighbors at unit weight](branches/one-missing-discount-at-the-marked-prism-edge.md) with all other units at degree at most six. Discounted sites through degree twelve permit a classical quarter draw. At degree thirteen a uniform quantum quarter sampler is equivalent to NP in BQP. Both signs were checked on 408,314 measured pairs. The threshold concerns a family of inputs, and the general conditional objective remains open.

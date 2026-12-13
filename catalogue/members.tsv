@@ -13972,3 +13972,8 @@ experiments/check_the_two_terminal_banks_of_a_single_exposed_seven.py	947
 lean/OneMissingDiscount.lean	947
 decision/one-missing-discount-at-the-marked-prism-edge	947
 passage/b52a996b2bd3b6cf	947
+branches/a-common-switch-on-three-hall-blocks.md	040
+experiments/check_the_switch_on_three_free_hall_blocks.py	040
+lean/HallCubeSwitch.lean	040
+decision/forcing-a-common-switch-in-the-three-block-hall-cube	040
+passage/931b179ba909386d	040
