@@ -161,12 +161,8 @@ def pieces(triples):
         yield Block(block,tuple(routes),tuple(rotations))
 
 
-class RoutedLatin:
-    """Exact counts from labelled arcs, even when equality joins different routes.
-
-    No ordering of the two endpoint classes or the colors within a block is needed.
-    A failed recognition or reduction test is an abstention.
-    """
+class RotationFactors:
+    """Read the circuits, local rotations and flag weights, without graph pruning."""
 
     def __init__(self,triples,marker):
         self.triples = tuple(tuple(row) for row in triples)
@@ -215,7 +211,20 @@ class RoutedLatin:
             if marker in block.edges:
                 self.at = len(self.tables)
             self.tables.append((ids,dict(local)))
-        self.independent = IndependentWeights(weights,edges)
+        self.weights = weights
+        self.edges = tuple(edges)
+
+
+class RoutedLatin(RotationFactors):
+    """Exact counts from labelled arcs, even when equality joins different routes.
+
+    No ordering of the two endpoint classes or the colors within a block is needed.
+    A failed recognition or reduction test is an abstention.
+    """
+
+    def __init__(self,triples,marker):
+        super().__init__(triples,marker)
+        self.independent = IndependentWeights(self.weights,self.edges)
         sites,marks = self.tables[self.at]
         self.options = []
         for state,rs in marks.items():
