@@ -1,5 +1,7 @@
 # Research strategy
 
+For [four terminal contacts](branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md) find the square components and reduce all private parity rows before testing each signed table. Unrank the edges outside those interiors first. After they are fixed use suffix Walsh products to sample the residual shared labels jointly, then restore each original interior by its own planar matching sums.
+
 For a [restored observation](branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md) on a low-cut product, propagate representatives for degree 2d and test each quadratic back-substitution for degree d by interpolation on those actual solutions. Include every free digit. An inconsistent degree fit has a certificate of real parameter points and a detected coordinate. Exact filtered counts and sampling at exponentially rare signs require further arguments.
 
 For [one physical XOR](branches/parity-of-correlated-occupations-on-a-numbered-prism.md), reduce by the actual named lifts and price the marked graph after checking the affine offset on each old shore. Use interval odds at external degree at most five and erase disjoint neighborhoods for large supports. Charge the old shore masses before combining incompatible estimates.

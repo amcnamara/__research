@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:54 UTC · Strips with more than one measured region
+
+[Four-edge recovery](branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md) allows touching regions but pays all equations inside a single square component together. Test a long strip in which neither half obeys the signed identity and the paired table does. Recover the chain and all repeated equation supports using only measured data.
+
 ## December 13, 01:45 UTC reserve · Flexible pilot at the next handback
 
 **Heat and momentum baseline.** Test the two-name marker when any two service triples share at most one variable. The [three positive partitions](branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md) at `48154c60` repeat both auxiliary names in two triples. At `949d4c9b` the independent check reaches the two original taps after one transposition on that layout. In 8–12 active minutes grant the linearization gadgets in [Döcker et al., v1, §5](https://arxiv.org/pdf/2611.31145v1#page=14) and compare their extension counts when the external bit is zero and one. Check the doubled repeated-variable control under both successor permutations. A uniform extension carrying one common default and the original taps would bring the conditional SAT test to linear service triples. A bias depending on the external bit would stop direct substitution unless its product is constant across the three partitions. A logical count without physical multiplicities leaves the transfer open.

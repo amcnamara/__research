@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Draw the edges connecting four-terminal regions first](../branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md). The signed identity fails after a genuine internal pin. Both numbered controls give a ground probability switch from 5/16 to 11/16, and a growing grid pays two parity bits at unbounded attained rank.
+
 [Interpolate through nonlinear restoration](../branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md) on true signed SAT solutions. Bounded degree on a low-cut residual suffices to exhibit a basis of verified complete words for all single parity questions. An eight-word certificate detects a failed degree fit. Family 001.
 
 [One parity at degree six](../branches/parity-of-correlated-occupations-on-a-numbered-prism.md) has a quarter estimate on marked cliques, induced three-vertex paths and arbitrary sets of at least 815 marks within one old shore. A two-shore old endpoint on the same signed files gives 35/37 and 35/163 when the measurements change. Family 947.

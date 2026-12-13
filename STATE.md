@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:54 UTC · Four-terminal matching measurements
+
+The [four-terminal receiver](branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md) at be7950bd recovers two-bit computations on cubic grids of attained ranks five and seven and on their growing extension. Fixing either value of rung 26 destroys every local signed identity. On both actual numbered files the observed sign exchanged 99 and 45. The additional physical rung test split the two totals as 81/63 and 18/126. Only the first full draw passed in each file.
+
 ## December 13, 01:46 UTC · Parities after restoring eliminated names
 
 [Degree compression on actual solutions](branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md) gives a polynomial-time list of complete original assignments realizing every attainable sign of each single XOR. It checks the inverse layers at bounded degree on a recovered low-cut core, including free seeds. A 15th-degree ambient observation needs degree two on its successive valid layers. A private quartic demonstrates the need to keep degree four evaluations there. A failed degree test alone leaves the query open.
