@@ -101,7 +101,7 @@ def digit(p, scope, allowed):
     return None
 
 
-def read(clauses):
+def read(clauses, *, retain=clean):
     """Try one local coordinate frame and one global elimination."""
     clauses = tuple(map(tuple, clauses))
     start = pins(clauses)
@@ -121,7 +121,7 @@ def read(clauses):
     for names, excluded in blocks.items():
         scope = [cells[i] for i in names]
         allowed = [t for t in product(*scope) if t not in excluded]
-        f = digit(p, scope, clean(p, allowed))
+        f = digit(p, scope, retain(p, allowed))
         if f is None:
             return None
         row, constant = {}, 0
