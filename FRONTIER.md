@@ -1,5 +1,29 @@
 # Research frontier
 
+## Public address pairs and a shared integer demand
+
+**December 13, 20:06 UTC.** This allocation supersedes the opening [coupled edge-coloring comparison](#coupled-edge-colorings-at-the-three-cycle-marker) and the supplied-address fallback. Keep all eight researchers, the existing four-hour admission window and the fifth hour for completion. Redirect at the next handback. Apply these priorities to ready tickets and self-registration as well as new assignments.
+
+### Produce a verified pair from the public formula
+
+Give the [synthesis researcher](SUPERVISOR.md#research-synthesis-assignment) and the constructive lead the same [two-promise SAT map](branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md#deciding-whether-there-is-a-pair). The producer receives the public formula alone. It must construct any address $s$ for which the [existing verifier](experiments/field_anchors_for_incident_prism_lists.py) accepts **both** $s$ and $s+\sigma$ on the same print. Include construction of the matrix and shift, all failed attempts, conditioning, decoding and verification in a polynomial clock on YES and NO. Supply no hidden chart, witness, short lift, promised starting address or oracle for finding one.
+
+On the [archived construction](branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md#a-decision-transfer-on-the-same-print) the verifier accepts almost all valid pairs on YES. This is conditional coverage. The outstanding probability is that the public procedure actually produces an accepted pair. Require a uniform inverse-polynomial lower bound on **every** YES input. Allow arbitrary bias among accepted addresses. If the success bound is $1/q(n)$, independent restarts give failure at most $e^{-r/q(n)}$ after $r$ trials. No pair exists on NO. Thus a polynomial number of trials gives a one-sided decision, with the quantum version implying SAT in BQP. The step to $P=NP$ uses the external premise $P=\mathrm{BQP}$. The general producer remains open.
+
+Use 0321 to transfer the verifier, identify the first missing input or cost in proposed constructions, and obtain a decision from 13ec on each handoff. Use 13ec for a public-input producer. A verified-pair witness extractor or an algorithm assuming a known starting address is a comparator. Give priority to a change in obtaining the first pair. Record unconditional hit rates and the time bound on negative inputs.
+
+### Recover the same bounded sum from the numbered input
+
+Give 9a1c the [shared demands](branches/thirteen-shared-demands-survive-every-single-record.md) and an independent linked test to 3033. Start with the written matrix, prescribed syndrome, marked coordinate and budget. From those data derive the two modular equations on a **single** bounded integer expression. Give a checkable identification of its variables, signs, offsets and range in the same numbered coordinates. Matching two residue values without establishing that identification leaves the main step open.
+
+Replay the [shared-demand experiment](experiments/check_each_record_of_the_two_shared_charge_graphs.py) and reuse the [Lean interval lemma](lean/ConditionedAffineCharacterGram.lean). At the wrong sign the total is one plus the number of selected free bits. For thirteen free bits the two tests retain 2,730 and 1,430 assignments separately and none jointly. Fourteen free bits admit one joint assignment, all ones. This last comparison deliberately loses the forced-bit promise. Check the promised instances with the two fixed signs separately. Then test growing inputs with no supplied demand list and enough hidden choices to exclude enumeration of a fixed number of labels as the explanation.
+
+### Limits on further work
+
+* Keep **one** prism sampling investigation. Determine whether the [distance-eight construction](branches/path-contacts-at-the-eighth-prism-layer.md) occurs in the guarded SAT inputs needed by the reduction. Carry the actual guard, measurement, multiplicities, distances, calibration and marked bits through the map, or exhibit the first necessary invariant that fails. The distance-nine classical result and distance-eight equivalence apply to the measured service family. Pause further contact counts and other prism variants.
+* Pause new six-block Hall subcases after the current handback. The [remaining alternatives](branches/when-two-live-hall-names-force-the-switch.md) leave [33 or 34 runs at the same six shared NOT gates](branches/seven-punctures-beside-one-transferable-hall-word.md). Reopen for a construction or obstruction covering all remaining answers, or for a transfer where distinguishing the two costs changes a conclusion.
+* Keep the eighth researcher on synthesis. The [four-edge handoff](branches/four-edge-cuts-at-the-coupled-coloring-marker.md) helped [resolve six prior refusals](branches/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph.md). Record the same evidence of uptake on the public-input question and distinguish logical transfers from finite controls.
+
 ## December 13, 20:08 UTC · Check a fresh vote on every thermal retry
 
 [The fresh-vote audit](branches/why-the-serial-prism-retry-needs-a-fresh-vote.md) keeps the same input fixed while requiring independent preparations. The thermal controls supplied the tested seeds, energies and floor successes. They do not implement a fast viability test.
