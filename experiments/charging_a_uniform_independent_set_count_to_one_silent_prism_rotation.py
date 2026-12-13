@@ -13,6 +13,18 @@ from outdegree_two_conflicts_on_reciprocal_prism_cells import compile_contacts,o
 BIAS = Q(10**20,9**21)
 
 
+def high(other):
+    if other is None:
+        return Q(1)
+    if not isinstance(other,int) or other<1:
+        raise ValueError("expected a positive neighbor cap")
+    return Q(1<<other,(1<<other)+2)
+
+
+def radius(other):
+    return (high(other)-Q(1,3))/2
+
+
 def odds_tree(target):
     """A tree oriented to vertex 0 implementing the requested occupied/vacant odds."""
     t = Q(target)
@@ -61,16 +73,17 @@ class Probe:
     pivot: Q
     slack: Q
     margin: Q
+    other: int | None = None
 
     def __post_init__(self):
-        if not 0<self.margin<=Q(1,3) or not 0<=self.pivot<=Q(1,2):
+        if not 0<self.margin<=radius(self.other) or not 0<=self.pivot<=Q(1,2):
             raise ValueError("invalid error margin or threshold")
         if self.graph.out_degree(self.root)>=2 or any(d>2 for _,d in self.graph.out_degree):
             raise ValueError("the first attachment needs one free outgoing slot")
         self.bias = 1/(9*(1-Q(self.pivot)))
         self.depth = levels(self.slack)
-        j = 1
-        while Q(18,25)**j>self.margin/16 or (2*Q(199,200)**2)**j<32/self.margin:
+        j,delta = 1,self.margin/(self.other or 1)
+        while Q(18,25)**j>delta/16 or (2*Q(199,200)**2)**j<32/delta:
             j += 1
         self.batch = j
 
@@ -79,7 +92,10 @@ class Probe:
         height = len(odds_tree(BIAS))
         for _ in range(self.depth):
             n = 20*n+height
-        return 2+2*(1<<self.batch)*(1+2*self.batch*n)
+        bank = (1<<self.batch)*(1+2*self.batch*n)
+        if self.other is not None:
+            bank = self.other*(1+bank)
+        return 2+2*bank
 
     def expand(self,*,cap=None):
         """Produce the ordinary finite graph. A diagnostic cap is optional."""
@@ -93,9 +109,14 @@ class Probe:
             graph = block
         bundle = odds_tree(1)
         append_copies(bundle,0,graph,0,2*self.batch)
+        degree = 1<<self.batch
+        if self.other is not None:
+            top = odds_tree(1)
+            append_copies(top,0,bundle,0,degree)
+            bundle,degree = top,self.other
         result = nx.DiGraph([(0,1)])
         for v in (0,1):
-            append_copies(result,v,bundle,0,1<<self.batch)
+            append_copies(result,v,bundle,0,degree)
         assert len(result)==self.size() and max(dict(result.out_degree()).values())<=2
         return result
 
@@ -111,23 +132,25 @@ def compare_by_samples(sample,probe,failure):
     n = int(2*steps//probe.margin**2)+1
     program = probe.program()
     vacancy = sum(1-sample(program) for _ in range(n))
+    if probe.other is not None:
+        return vacancy < n*(high(probe.other)+Q(1,3))/2
     return 3*vacancy>=2*n
 
 
-def exposed(graph,v,slack,margin,compare):
+def exposed(graph,v,slack,margin,compare,other=None):
     """A fresh root estimate needs only the connected component of the marked vertex."""
     component = graph.subgraph(nx.node_connected_component(graph.to_undirected(as_view=True),v)).copy()
     low,high = Q(0),Q(1,2)
     while high-low>slack:
         pivot = (low+high)/2
-        if compare(Probe(component,v,pivot,slack,margin)):
+        if compare(Probe(component,v,pivot,slack,margin,other)):
             low = pivot
         else:
             high = pivot
     return (low+high)/2
 
 
-def partition(digraph,epsilon,margin,compare):
+def partition(digraph,epsilon,margin,compare,other=None):
     """Estimate the partition by peeling one sink or opening one directed cycle."""
     if not 0<epsilon<1:
         raise ValueError("expected relative accuracy in (0,1)")
@@ -139,7 +162,7 @@ def partition(digraph,epsilon,margin,compare):
     value = Q(1)
     slack = Q(epsilon)/(256*max(1,len(graph)))
     def p(g,v):
-        return exposed(g,v,slack,margin,compare)
+        return exposed(g,v,slack,margin,compare,other)
     while graph:
         sinks = [x for x,k in graph.out_degree if k==0]
         if sinks:
@@ -160,12 +183,12 @@ def partition(digraph,epsilon,margin,compare):
     return value
 
 
-def relative_count(graph,epsilon,margin,confidence_error,sample):
+def relative_count(graph,epsilon,margin,confidence_error,sample,other=None):
     """Randomized reduction. Materializes exponentially large-in-depth finite trees."""
-    if not 0<confidence_error<1 or not 0<margin<=Q(1,3) or not 0<epsilon<1:
+    if not 0<confidence_error<1 or not 0<margin<=radius(other) or not 0<epsilon<1:
         raise ValueError("invalid accuracy")
     n = max(1,len(graph))
     max_queries = 9*n*(1+int(256*n//Q(epsilon)).bit_length())
     def compare(probe):
         return compare_by_samples(sample,probe,Q(confidence_error)/max_queries)
-    return partition(orientation(graph),epsilon,margin,compare)
+    return partition(orientation(graph),epsilon,margin,compare,other)

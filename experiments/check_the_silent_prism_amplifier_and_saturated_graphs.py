@@ -5,7 +5,7 @@ from functools import lru_cache
 import networkx as nx
 
 from charging_a_uniform_independent_set_count_to_one_silent_prism_rotation import (
-    BIAS,append_copies,odds_tree,orientation,partition)
+    BIAS,append_copies,high,odds_tree,orientation,partition,radius)
 from check_native_outdegree_two_prism_contraction import emitted
 from independent_sets_on_paired_rotation_contacts import assignments
 
@@ -60,7 +60,7 @@ def bounds():
 
 
 @lru_cache(None)
-def sample_signal(p,q,depth,j):
+def sample_signal(p,q,depth,j,d):
     # A rigorous interval for the many copies. Linear-sized exponent j is used
     # only for the first star. The last power is bounded by elementary inequalities.
     x = (1-p)/(9*(1-q)+1-p)
@@ -74,9 +74,14 @@ def sample_signal(p,q,depth,j):
         # The first star has activity at most (3/5)^(2j); K copies inhibit
         # either endpoint with probability at most K times that value.
         err = (1<<j)*(1-lo)**(2*j)
+        if d is not None:
+            # Occupancy of the added parent is at least (1-err)/(2-err).
+            return 1/(1+2*(1/(2-err))**d),high(d)
         return Q(1,3),1/(3-2*err)
     if hi<=Q(1,200):
         pressure = (1<<j)*(1-hi)**(2*j)/2
+        if d is not None:
+            return Q(1,3),1/(1+2*(1-1/(2+pressure))**d)
         return 1-2/(1+pressure),Q(1)
     return Q(0),Q(1)
 
@@ -95,10 +100,14 @@ def audit():
     def test(probe,mode):
         p = probability(tuple(probe.graph),tuple(probe.graph.edges()),probe.root)
         q,slack,h = probe.pivot,probe.slack,probe.margin
-        a,b = sample_signal(p,q,probe.depth,probe.batch)
+        d = probe.other
+        a,b = sample_signal(p,q,probe.depth,probe.batch,d)
         sizes.append(probe.size())
         threshold = Q(2,3)
-        budget = Q(1,3)-h+h/8  # worst returned TV plus thermal allowance
+        budget = radius(d)-h+h/8  # worst returned TV plus thermal allowance
+        if d is not None:
+            a,b = 1-b,1-a
+            threshold = 1-(high(d)+Q(1,3))/2
         if p<=q-slack:
             assert b+budget<=threshold-h/2
             turns[0] += 1
@@ -114,9 +123,9 @@ def audit():
               nx.complete_bipartite_graph(2,9),nx.cycle_graph(7),nx.star_graph(8),
               nx.octahedral_graph()]:
         expected = sum(1 for _ in assignments(g))
-        for h in [Q(1,12),Q(1,500)]:
+        for d,h in [(None,Q(1,12)),(None,Q(1,500)),(4,Q(1,36)),(1,Q(1,500))]:
             for mode in (False,True):
-                estimate = partition(orientation(g),Q(1,32),h,lambda pr:test(pr,mode))
+                estimate = partition(orientation(g),Q(1,32),h,lambda pr:test(pr,mode),d)
                 assert abs(estimate-expected)<=Q(expected,32)
         print("order, edges, independent sets",len(g),g.size(),expected)
     assert min(turns)>0
@@ -124,5 +133,6 @@ def audit():
 
 
 if __name__=="__main__":
+    assert radius(3)==Q(7,30)<Q(1,4)<Q(5,18)==radius(4)
     bounds()
     audit()

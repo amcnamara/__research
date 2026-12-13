@@ -88,3 +88,33 @@ def third_probability(model):
     isolated = a in t.graph and b in t.graph and t.graph.degree(a)==t.graph.degree(b)==1
     p = Q(1 if isolated else 2,3)
     return 1-p if model.inverted else p
+
+
+def capped_silent_probability(model,other):
+    """Use the midpoint except at the two exactly recognizable floor extremes."""
+    from charging_a_uniform_independent_set_count_to_one_silent_prism_rotation import radius
+    if other is None:
+        return third_probability(model)
+    c = PairedRotations(model.triples,model.marker)
+    g = c.graph
+    u,v = c.arcs[c.marker_cell]
+    live = {u,v}.intersection(g)
+    if type(other) is not int or other<1 or c.arity:
+        raise ValueError("need a silent marker and a positive cap")
+    if any(len(set(g[x])-live)>other for x in live):
+        raise ValueError("too many other live neighbors")
+    other = min(max(1,len(g)),other)
+    survivors = len(live)
+    low = Q(1,1+survivors)
+    upper = Q(1<<other,(1<<other)+survivors)
+    if model.law.q*model.fiber.logical_count>=min(radius(other),Q(1,3*upper.denominator*(1<<len(g)))):
+        raise ValueError("need the registered thermal reserve")
+    outside = [set(g[x])-live for x in live]
+    if not any(outside):
+        p = low
+    elif all(len(neighbors)==other and all(set(g[x])<=live for x in neighbors)
+             for neighbors in outside):
+        p = upper
+    else:
+        p = (low+upper)/2
+    return 1-p if model.inverted else p
