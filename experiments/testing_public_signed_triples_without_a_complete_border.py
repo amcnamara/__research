@@ -47,8 +47,11 @@ def prohibited(a,condition):
 
 
 def signed(h,t,sign,seed):
+    return encode(5+t+3*h,component(h,t),sign,seed)
+
+
+def encode(n,system,sign,seed):
     rng = Random(seed)
-    n = 5+t+3*h
     rows = list(prohibited([1,2,3],any))
     number = n+3
     gates = {}
@@ -71,7 +74,7 @@ def signed(h,t,sign,seed):
                 terms ^= gates[x]
         return terms
     # Select a basis, then obscure individual equations by invertible additions.
-    polys = list(component(h,t))
+    polys = list(system)
     columns = {x:i for i,x in enumerate(sorted(set.union(*polys)))}
     span = {}
     selected = [f for f in polys if insert(span,sum(1<<columns[x] for x in f)) is not None]
