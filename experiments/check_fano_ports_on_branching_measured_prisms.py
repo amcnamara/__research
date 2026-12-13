@@ -1,6 +1,6 @@
 """Disjoint physical implementation of signed Fano restrictions on a thick tree of checks."""
 
-from itertools import product
+from itertools import combinations, product
 from math import isqrt
 from random import Random
 from types import SimpleNamespace
@@ -17,7 +17,7 @@ from signed_prism_ports_as_general_perfect_matchings import GeneralShore
 from shore_syndrome_intersections_on_numbered_sat_prisms import ShoreTrellis
 
 
-def port_instance(height, thickness, tail, *, roots_only=False, seed=83714):
+def port_instance(height, thickness, tail, *, roots_only=False, linked=False, seed=83714):
     """The size parameters and the signed partition below are for production only."""
     tree = nx.balanced_tree(3, height)
     graph = nx.lexicographic_product(tree, nx.complete_graph(thickness))
@@ -35,7 +35,11 @@ def port_instance(height, thickness, tail, *, roots_only=False, seed=83714):
     unary = []
     for v in graph:
         unary.append(column(v))
-        if not roots_only or v == 0:
+        if linked:
+            # Vary the unary multiplicity even after summing all parallel columns.
+            for _ in range(v % thickness):
+                column(v)
+        elif not roots_only or v == 0:
             a,b = len(checks),len(checks)+1
             checks.extend([[],[]])
             for mask in (2,3,4,5,6,7):
@@ -43,6 +47,13 @@ def port_instance(height, thickness, tail, *, roots_only=False, seed=83714):
     links = {}
     for u,v in graph.edges:
         links[frozenset((u,v))] = column(u,v)
+        if linked and u % thickness == v % thickness:
+            column(u,v)
+    if linked:
+        # Every Fano row now meets the cross-cluster graph itself.
+        for i in range(0,len(graph),thickness):
+            for triple in combinations(range(i,i+thickness),3):
+                column(*triple)
     last = 0
     for _ in range(tail):
         nxt = len(checks)

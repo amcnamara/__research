@@ -34,11 +34,12 @@ def acquired_coordinates(columns):
 def elimination_order(graph):
     """Reverse maximum cardinality search, always checked by the subsequent rank pass."""
     labels = dict.fromkeys(graph,0)
-    heap = [(0,v) for v in graph]
+    # In a triangle with pendant paths, leave the branching vertex to the end.
+    heap = [(0,-len(graph[v]),v) for v in graph]
     heapify(heap)
     order = []
     while heap:
-        _,v = heappop(heap)
+        _,_,v = heappop(heap)
         if v not in labels:
             continue
         del labels[v]
@@ -46,7 +47,7 @@ def elimination_order(graph):
         for u in graph[v]:
             if u in labels:
                 labels[u] += 1
-                heappush(heap,(-labels[u],u))
+                heappush(heap,(-labels[u],-len(graph[u]),u))
     return order[::-1]
 
 
