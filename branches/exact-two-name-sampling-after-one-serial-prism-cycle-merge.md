@@ -1,5 +1,7 @@
 # Exact two-name sampling after one serial prism cycle merge
 
+[The mixed-start reader](recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md) recovers a viable group even when both uniform trials below fail. A doubly zero fork can be raised in the feasibility calculation, then the unmodified paid scan retains all choices. The test applies to exact affine groups after the signed projection.
+
 **Result.** On the [single last-to-first transposition](a-single-merged-cycle-at-the-original-serial-prism-tap.md) of an unpadded serial six-use guard, one correct bit suffices for an exact classical draw of the two unobserved names in expected polynomial time. The bit says whether **a nonconstant primary word survives the edit**. The existence promise alone therefore suffices on the positive class. There is an automatic procedure on a growing class below. Both conclusions include the registered positive temperature.
 
 The [old search](paying-for-unknown-blue-forks-from-one-viable-prism-core.md) advances a lower bound on the marked count and pays for an exponentially long scan only on rare outcomes. The weight of a surviving core can change here. A single swap can both eliminate some cores and change the two pool counts within others. The calculation below refines a core by the actual values used in the two signals. No total count, satisfying assignment, extension oracle or path through a prescribed core is supplied.

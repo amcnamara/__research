@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:20 UTC · A signed obstruction to local changes of the start mask
+
+[The dyadic grid](branches/recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md#an-unbounded-obstruction-to-both-uniform-starts) forces at least $s^2/2$ changes from either uniform mask on every positive case in generator order. It also defeats the small component and q-Horn tests. The affine projection succeeds. Nonaffine grouped relations remain a distinct test, and deciding unrestricted survival remains NP-complete.
+
 ## December 13, 19:19 UTC · The two-layer Hall guard test
 
 [One-sided paid switches](branches/one-sided-hall-switches-and-the-eighteen-guard-families.md) cannot attain the earlier bound. Any surviving mixed opening needs actual paid switch replies at both symbols of all six positions. Compare the disabled names on these extensions and at the common earlier intersection.

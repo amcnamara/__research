@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:20 UTC · Separate viable starts from their true weight
+
+[Project the two starts of each blue fork](branches/recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md#decide-existence-from-the-received-clauses) before invoking the signed affine intersection test. For positive clauses and disjoint exclusions, both-zero starts may be promoted for feasibility. The sampler must still scan all original masks, including those with both starts zero, and pay the exact conditioned count. The resulting pair has the original law on accepted cases.
+
 ## December 13, 19:19 UTC · Replace the switched color only in the proof
 
 [The puncture favorite](branches/one-sided-hall-switches-and-the-eighteen-guard-families.md) preserves every equality and all applicable loss guards whenever paid switched extensions stay on one side. [Lean](lean/OneSidedHallSwitch.lean) checks the substitution and necessity of an actual paid switch.

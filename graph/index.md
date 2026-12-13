@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Mixed fork starts](../branches/recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md) add an acquired witness to the [exact merged pair](../branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md). The [periodic parity lemma](../lean/MixedForkTorus.lean) forces the checkerboard over the entire family. Recovery keeps all private multiplicities and leaves the independent default unchanged.
+
 Family 040. [One-sided Hall switches and the eighteen guard families](../branches/one-sided-hall-switches-and-the-eighteen-guard-families.md). Substitution excludes the earlier retained levels. Each guard family has a separate named omission table.
 
 [The independent matching census](../branches/paying-for-internal-insertions-after-the-cubic-ports-are-fixed.md) compares 1,129 defective interiors with 2,747 clean candidates across all 32 port masks. The product law follows after revealing the exterior, whose weights differ for a uniform full matching and uniform joining patterns.

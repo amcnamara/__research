@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:20 UTC · Mixed starts recovered after a serial cycle merge
+
+[The signed replay](branches/recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md) counts 717,120 nonconstant words versus zero on the two 141-primary service inputs when the private start at 74 must be high. Both uniform trials miss. On the 11,439-name signed test the largest simplified component still has 576 names. Eliminating occurrences reveals seventeen affine constraints, giving a complete primary word with a 1,307-bit group mass or proving absence. Reuse the exact original pair sampler with that credit.
+
 ## December 13, 19:19 UTC · The guarded Hall tests exclude all names at the earlier levels
 
 [A one-sided switch](branches/one-sided-hall-switches-and-the-eighteen-guard-families.md) can always be replaced in the earlier coloring obstruction. All eighteen guard families matter. Each separate omission admits 4,640 original inputs at the fixed levels. This leaves both-sided switches and the earlier opening for the 33-versus-34 question.

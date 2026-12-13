@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The private start at 74](recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md#signed-tests) gives no uniform viable mask on two switched guards at either tap polarity. One has 717,120 additional primary words, the other zero. The received orientation and affine test distinguish them. The growing dyadic example also excludes changing any bounded number of starts from either uniform trial.
+
 At [the fixed prism calibration](balancing-the-fixed-prism-marker-at-average-degree-four.md) exact mean four need not force low occupancy, even without leaves. A two-edge change per block keeps every labeled degree in the two-tilt comparison fixed and crosses the quarter gap. Minimum degree three makes the ordinary edge bound sufficient.
 
 [A four-terminal block with a forbidden constant word](four-edge-cuts-at-the-coupled-coloring-marker.md#a-missed-boundary-word-on-every-block) has a trapped odd complementary cycle in at least a sixth of the completions for every feasible exterior matching. On $s^2$ such blocks independent uniform interiors therefore succeed with probability at most $(5/6)^{s^2}$ even on positive wirings. Six ordinary closure decisions and exterior path switches recover a coloring or certify the negative wiring. This comparison is confined to the stated proposal.

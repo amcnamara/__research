@@ -14463,3 +14463,9 @@ experiments/check_guarded_switch_replacement_on_the_sixty_hall_profiles.py	040
 lean/OneSidedHallSwitch.lean	040
 decision/charging-the-extra-hall-deletion-on-the-switched-terminal-levels	040
 passage/3a796ee08024ef12	040
+branches/recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md	947
+experiments/recovering_mixed_fork_starts_from_a_merged_prism_guard.py	947
+experiments/check_mixed_fork_starts_on_merged_prism_guards.py	947
+lean/MixedForkTorus.lean	947
+decision/recovering-a-mixed-fork-start-after-the-serial-prism-cycle-merge	947
+passage/e9a73d8bf9e37f2c	947
