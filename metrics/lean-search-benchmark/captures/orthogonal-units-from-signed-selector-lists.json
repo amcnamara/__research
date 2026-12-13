@@ -1,0 +1,13 @@
+{
+  "id": "orthogonal-units-from-signed-selector-lists",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over the binary group algebra on s bits, let each U_i be the product of a monomial and an odd sum of monomials, all of which square to one. Suppose a linear functional λ is one on the unit, zero on each U_i and zero on each product U_i U_j for i ≠ j. Show that the unit and the U_i are independent, so their number cannot exceed the dimension 2^s. Verify that distinct nonzero monomials attain this bound for coefficient extraction at zero.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/building-a-first-pair-by-sparse-elimination-of-public-selector-moments",
+    "captured_at": "2026-12-13T20:34:23+00:00",
+    "head": "4f5ab8a51fb65dcdbfc08251e13a84f3e0979ed2"
+  }
+}
