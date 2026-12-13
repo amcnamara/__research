@@ -43,7 +43,7 @@ def restrict(m,q):
 
 class Margins:
     """Grant the signed dictionary grammar, then test each actual contact."""
-    def __init__(self,clauses):
+    def __init__(self,clauses,*,paired_endpoints=False):
         self.m=m=Charges(clauses,defer_cap=True)
         self.bit,=m.targets
         self.blocks=acquire(m)
@@ -66,6 +66,9 @@ class Margins:
         self.target=add(m.targets[self.bit],base,m.orders,-1)
         self.arity,={len(img) for img in self.parts}
         check(self.arity in (2,3))
+        self.paired_endpoints=paired_endpoints
+        self.all_or_none=set()
+        check(not paired_endpoints or self.arity==2)
         self.slots={}
         for q in (3,5):
             rows=[]
@@ -91,10 +94,16 @@ class Margins:
                     active,=[v for v,n in mass.items() if n==2*mult[i]]
                     flags.extend((i,k) for k,v in label.items() if v==active)
                 check(len(flags)==3)
+                accepted=set()
                 for z in product(*(self.parts[i] for i in touched)):
                     values=list(zip(touched,z))
                     s=const+sum(costs[i][k] for i,k in values)
-                    check((s%q==0)==(len(set(values).intersection(flags))==1))
+                    accepted.add((len(set(values).intersection(flags)),s%q==0))
+                if paired_endpoints and q==3 and (0,True) in accepted:
+                    self.all_or_none.add(len(rows))
+                    check(all(v==(h in (0,3)) for h,v in accepted))
+                else:
+                    check(all(v==(h==1) for h,v in accepted))
                 rows.append(tuple(flags))
             self.slots[q]=rows
         check({flag for row in self.slots[3] for flag in row}==
@@ -110,9 +119,11 @@ class Margins:
         if self.arity==2:
             check(len(hits)==len(self.parts))
             check(len({i for (i,key) in hits})==len(self.parts))
-            if q==3:
+            if q==3 or self.paired_endpoints:
                 check(all(len(v)==1 for v in hits.values()))
-                chosen=[{r[j] for r in rows} for j in range(3)]
+                chosen=[{x for i,r in enumerate(rows) for k,x in enumerate(r)
+                         if (0 if q==3 and i in self.all_or_none else k)==j}
+                        for j in range(3)]
             else:
                 check(all(len(v)==2 for v in hits.values()))
                 chosen=list(three_factors({k:tuple(v) for k,v in hits.items()}))
@@ -121,7 +132,9 @@ class Margins:
             chosen=list(three_factors({(i,k):((0,i),(1,v)) for (i,k),(v,) in hits.items()}))
         pools=[{k:list(opts) for k,opts in part.items()} for part in self.parts]
         for take in chosen*2:
-            check(all(len(take.intersection(r))==1 for r in rows))
+            for i,r in enumerate(rows):
+                h=len(take.intersection(r))
+                check(h in (0,3) if q==3 and i in self.all_or_none else h==1)
             dest=dict(take)
             check(len(dest)==len(take))
             assignment=[None]*len(self.m.options)
