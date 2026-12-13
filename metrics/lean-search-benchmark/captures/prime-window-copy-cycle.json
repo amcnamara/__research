@@ -1,0 +1,13 @@
+{
+  "id": "prime-window-copy-cycle",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over residues modulo 13 restrict x to the windows of five consecutive values centered at 2 and −1. Show x is Boolean, that the two absolute offsets are 1 and 2 in some order, and that all copies in a finite cycle with x_i−x_next in the window centered at 2 agree. A three-term Boolean literal sum should be unconstrained at center 2 and satisfy OR at center 3.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-all-public-formulas-on-one-fixed-host-of-five-prime-planes",
+    "captured_at": "2026-12-13T22:31:46+00:00",
+    "head": "1dfb807b6762d9c5454246c1f1a0e7eae5ae5bc1"
+  }
+}
