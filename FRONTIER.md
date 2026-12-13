@@ -229,6 +229,8 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Exact open-path counts.** [First tight prism bounds](branches/counting-switch-positions-by-their-first-tight-prism-bounds.md) give both counts and exact unranking with a logarithmic cut to one-path trees. For one exceptional triangle and many degree-six orbits without a small cut, check the four boundary choices and all suffix mixtures separately.
 
+**Single exceptional triangle.** [A vacancy product on one pair](branches/one-exceptional-triangle-at-the-degree-six-prism-marker.md) gives the conditional implication at five distinct surviving orbits touched by the paths. The no-exception quarter coin still works. Test the four-contact upper separately, including cancellation of shared vacancy requirements.
+
 **When to divert effort.** Review the first substantive result at the next full audit. Continue when a growing family exceeds the strongest applicable sampler, a joint-cost lemma removes a stated assumption, or a scoped obstruction identifies a genuinely different test. A failed decomposition retires that decomposition. If the proposed method needs the unknown marker weight as input and no alternative operation survives, switch at the next eligible handback. Also switch after two substantive follow-ups leave the same guarantee and obstacle in place, under the standing review rule. Record the evidence, the fallback selected and a concrete reopening condition. A test that runs out of time leaves the mathematical claim open.
 
 | Fallback | First decision |

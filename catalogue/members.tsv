@@ -14021,3 +14021,10 @@ lean/PairedReachedSyndromes.lean	947
 branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md	947
 decision/bound-all-pairs-of-reached-syndromes-at-fixed-affine-order	947
 passage/9a10653df3782660	947
+branches/one-exceptional-triangle-at-the-degree-six-prism-marker.md	947
+experiments/one_open_triangle_at_the_degree_six_prism_marker.py	947
+experiments/check_one_open_triangle_at_the_degree_six_prism_marker.py	947
+experiments/check_the_two_names_of_a_prism_with_one_open_triangle.py	947
+lean/OnePrismTriangle.lean	947
+decision/test-one-exceptional-triangle-at-the-degree-six-prism-marker	947
+passage/c29e5cf952cd180c	947

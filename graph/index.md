@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Test one exceptional triangle at the degree-six prism marker](../branches/one-exceptional-triangle-at-the-degree-six-prism-marker.md), family 947. Five closed-root vacancies give a quarter-error counting transfer on one physical pair. The proof prices the default sector and all suffixes. No efficient general sampler follows.
+
 [Arbitrary pairs of reached addresses](../branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) at a normalized SAT difference lose a positive entropy rate at each fixed order. The count allows distinct short representatives per address. Deciding whether the intersection is empty has a separate NP-complete complement without the reached-target premise.
 
 Family 947. [A single exceptional unit behind the prism pair](../branches/testing-one-unmarked-unit-exception-behind-the-prism-pair.md) gives a classical quarter guarantee through degree eight with both weights one. A shared nine or a one-sided seven with a discounted mate permits the six-regular reduction.

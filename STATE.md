@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:13 UTC · One exceptional triangle at degree six
+
+[One open triangle](branches/one-exceptional-triangle-at-the-degree-six-prism-marker.md) already makes quantum sampling of the two measured prism names within any fixed positive error below a half equivalent to $\mathrm{NP}\subseteq\mathrm{BQP}$. Quarter error needs only five contacts with surviving closed orbits. The no-exception degree-six coin and the degree-five sampler remain valid. Under the external premise $\mathrm P=\mathrm{BQP}$, constructing the new sampler would prove $\mathrm P=\mathrm{NP}$. Existence is open.
+
 ## December 13, 07:00 UTC · Paying for both signs of a guarded choice
 
 **The two measured names can now be sampled on a growing family where every first split failed the previous test.** The [06:00 construction](branches/finding-balanced-branches-in-a-signed-prism-guard.md) required every remaining component to halve the clause excess. The [new constructor](branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md) at `b10a7139` keeps that attempt and then prices the two resulting forests jointly. It finds a tree from the recovered signed clauses or declines. On success the original numbered guard, frame, observations and two addresses suffice for an exact classical draw in expected polynomial time, or a fixed polynomial clock at joint error below one quarter. The whole exterior has a different sampling cost. **Unrestricted guarantee unchanged.** An efficient uniform quantum quarter-error sampler for the entire guarded image would put SAT in BQP. Under the external premise P = BQP this would imply P = NP. We have neither the general sampler nor a proof of the implication from that premise alone. Both the conditional milestone and unconditional problem remain open.
