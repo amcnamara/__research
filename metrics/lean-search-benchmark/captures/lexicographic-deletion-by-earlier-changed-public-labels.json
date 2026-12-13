@@ -1,0 +1,13 @@
+{
+  "id": "lexicographic-deletion-by-earlier-changed-public-labels",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A binary array T is lexicographically minimal among legal arrays ordered by a natural-number priority on its coordinates. Suppose a legal alternative U agrees outside finitely many priority classes, and for every changed coordinate i there is a changed coordinate j of no greater priority where T is true and U false. Assume priorities are injective. Prove equality of the arrays. Generalize to the simultaneous lexicographic deletion of a label fiber via a map retracting changed coordinates to earlier true coefficients.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-interleaved-random-label-orders-on-the-public-selector-equations",
+    "captured_at": "2026-12-13T20:54:22+00:00",
+    "head": "d0a7736bd9a5ceff12667bd539a2cc77c3eda58b"
+  }
+}
