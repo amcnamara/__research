@@ -10,8 +10,10 @@ from check_routed_latin_marker_from_both_sides_of_a_dense_grid import routed
 from linear_positive_triples_on_a_programmable_prism import Split,linear
 from packed_numbered_prism_three_cycle_inputs import PackedReader,emit,panels
 from receiving_colored_prism_joins_from_numbered_measurements import ReceivedJoin
+from recovering_measured_strips_of_joined_four_terminal_prism_matchings import StripShore
 from rotations_of_two_routed_colors_at_ranked_prism_joins import RoutedLatin
 from shared_color_completions_at_the_prism_marker import SharedColorTable
+from weighted_order_ideals_on_measured_prism_implications import IdealShore
 
 
 def controls():
@@ -73,6 +75,36 @@ def both_files(decorated):
     return rows,pins,observed,tap
 
 
+def repair(reader,receiver,x):
+    # Specialize the aligned-lane repair to bundles with no measured name.
+    native = reader.native
+    data = np.unpackbits(np.frombuffer(
+        x.to_bytes((len(native.sites)+7)//8,'little'),dtype=np.uint8),bitorder='little')
+    sites = np.asarray([receiver.fiber.bundles[i] for i in sorted(receiver.fiber.singles)])
+    signs = native.source[native.order,1:].reshape(-1)
+    assert len(signs)==native.ext.size
+    bias = np.bincount(native.ext.reshape(-1),weights=np.where(signs>0,1,-1))[sites]
+    # In this convention a canonical zero is a true positive physical literal.
+    fill = (bias<0).astype(np.uint8)
+    wrong = ((data[sites]^fill).sum(axis=1)%2).astype(bool)
+    fill[wrong,np.abs(bias[wrong]).argmin(axis=1)] ^= 1
+    assert not ((data[sites]^fill).sum(axis=1)%2).any()
+    data[sites] = fill
+    return int.from_bytes(np.packbits(data,bitorder='little').tobytes(),'little')
+
+
+def priors(receiver):
+    h = receiver.shore
+    assert h.component is None
+    for cls,needle in ((StripShore,"more than two nonunary"),(IdealShore,"binary services")):
+        try:
+            cls(receiver.law,h.old,receiver.fiber.logical)
+        except ValueError as error:
+            assert needle in str(error)
+        else:
+            raise AssertionError("a previous reader already prices this sector")
+
+
 def check(decorated):
     data,pins,observed,tap = both_files(decorated)
     reader = PackedReader(data)
@@ -80,6 +112,7 @@ def check(decorated):
     P = int(reader.native.variable.sum())*(repeat-1)+len(reader.native.variable)
     for i,obs in enumerate(observed):
         receiver = ReceivedJoin(reader,pins,obs,tap)
+        priors(receiver)
         assert receiver.inverted and receiver.unit==controls()[i].prism().ground_factor
         points = receiver.triples
         painter = RoutedLatin(points,receiver.marker)
@@ -113,8 +146,17 @@ def check(decorated):
             assert a==loss
             print("selected, actual XOR, one layer, registered, passes",
                   bit,outcome,a,b,16*b<45*P,flush=True)
+            changed = repair(reader,receiver,x)
+            value,new = reader.native.complete(changed)
+            c,d = reader.native.prices(new,repeat)
+            assert value==c and 16*d<45*P
+            assert all(new[n]==v for n,v in pins.items())
+            assert all(new[u]==bits[u] and new[v]==bits[v] for (u,v),z in obs)
+            assert all(new[j]==bits[j] for j in tap)
+            print("independent single-bundle repair, one layer, registered",c,d,flush=True)
 
 
 if __name__=="__main__":
     import sys
-    check(bool(int(sys.argv[1])))
+    for style in sys.argv[1:] or ("0","1"):
+        check(bool(int(style)))
