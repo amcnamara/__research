@@ -1,5 +1,15 @@
 # Research frontier
 
+## December 13, 20:04 UTC · Flexible pilot at nine contacts
+
+**Baseline from heat and momentum.** At handback give 7f81 `testing-nine-path-contacts-beside-two-untouched-prism-targets`. The [eight-contact pilot](#december-13-1945-utc-slot--flexible-pilot-at-eight-contacts) missed a half-unit gap at four plus four after seven seconds. In 129 seconds the owner had a joint width estimate. For allocation after the hourly pin, the [signed interval check](experiments/two_reference_width_at_eight_prism_contacts.py) at `69d5b0f9` reproduced two separate failures above 0.508 and a successful intersection with 12 and 365 comparisons. Full handback remains pending.
+
+**First test.** In five minutes price four plus five neighbors, then four plus four with the ninth contact farther away. Use one exceptional triangle and keep both targets untouched. Check the unforced neighbors and the [actual calibrated endpoints](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md). Separation beyond half after both heat allowances earns the insertion calculation. A universal overlapping pair of bounds would extend the sampler. Failure of the two placements alone leaves nine open.
+
+**Alternative.** In five minutes attach signal children to sparse frontier leaves in the [distance-eight test](branches/path-contacts-at-the-eighth-prism-layer.md), preserving connectivity of the closed graph. A surviving split could remove disconnected components from the transfer. If attachment consumes the margin, identify the terms that would have to shrink. One failed layout leaves that restriction open.
+
+**Decision before work.** Select the baseline directly because it can decide the next contact count on the original promise. The alternative narrows a family already covered at distance eight. Neither the private-site calculation nor the deletion audit tests either new placement. The alternative remains unissued.
+
 ## December 13, 20:02 UTC · Count the light words after a disconnected syndrome exchange
 
 [The disconnected-path audit](branches/how-many-light-words-survive-the-disconnected-path-exchange.md) leaves the two pin minima intact while halving unrestricted counts and doubling light counts on these two syndromes. A sampling transfer needs a separate check of fiber weights.
