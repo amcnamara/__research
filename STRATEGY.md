@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:13 UTC · Keep the signal and the spare contact
+
+[Root tuning on a measured prism](branches/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md) removes leaves with degree-bounded paths carrying four-cycles. At a saturated parent query its first new child. Tune the product of the vacancy and a path ratio near the fixed point of $f(x)=(1+x)^{-6}$. Six disjoint copies per level amplify a threshold comparison. Two final roots joined at the measured edge fit degree seven. [Lean](lean/SevenContactRotation.lean) certifies expansion, the last 30 levels and the remaining $1/48$ margin. Every full copy counts toward runtime.
+
 ## December 13, 05:12 UTC · Remove the anchor before estimating its neighbors
 
 [The exposed-neighbor schedule](branches/counting-through-proper-induced-graphs-at-a-silent-prism-rotation.md) lets every query use a smaller graph even if the starting orientation has no free slot. It applies to the entire outdegree-two class. The test also distinguishes forced from live endpoints. The $1/4$ reduction needs four other neighbors locally. Keep all independent copies and bias trees in any physical cost estimate.

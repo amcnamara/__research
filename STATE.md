@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:13 UTC · A two-name sampling threshold at seven contacts
+
+[Degree seven on the whole flag graph](branches/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md) suffices to compare a degree-six independent-set count by one measured rotation at quarter error. The graph is simple and connected. Every recovered flag participates in two to seven cells. A uniform polynomial quantum sampler on this class is equivalent to $\mathrm{NP}\subseteq\mathrm{BQP}$. Under the external premise $\mathrm P=\mathrm{BQP}$ this is equivalent to $\mathrm P=\mathrm{NP}$. The sampler is missing. The earlier eight-layer procedure already suffices at degree six. The degree-seven bipartite subfamily gives relative bipartite independent-set counting instead.
+
 ## December 13, 05:12 UTC · Silent rotations on saturated graphs
 
 [The independent count check](branches/counting-through-proper-induced-graphs-at-a-silent-prism-rotation.md) verifies the opened-edge argument and reduces the marginal estimates to at most $n-1$ on proper induced subgraphs. One non-anchor deletion in a saturated six-vertex graph changes the path that must be reversed. The quarter-error comparison charges 73 copies at each level, with exponent below four in inverse slack. The full count still requires the registered two-name sampler.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:13 UTC · Beyond the degree-seven quarter comparison
+
+The [simple seven-contact transfer](branches/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md) leaves the quantum sampler unresolved. An enclosure for all deletion trees could price other error tolerances. A width witnessed on two trees alone would not give the matching upper bound. For witness acquisition the important step remains a uniform procedure producing the original two-name law at quarter error on this class, or any separate general witness algorithm.
+
 ## December 13, 05:12 UTC · Count through the unused rotation
 
 [Opening a proper induced component](branches/counting-through-proper-induced-graphs-at-a-silent-prism-rotation.md) resolves the saturation step. The original graph in each probe can shrink even on a regular orientation of five vertices. The remaining problem is a relative scheme on the full outdegree-two class or a sampler for the silent physical XOR with four other neighbors at each marked end.
