@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:56 UTC · Distinguish the rooted and free Hall pairs
+
+[The independent proof](branches/a-fixed-row-before-the-hall-switch.md) confirms the rooted result for every number of switches and removes the open premise of the free 19-run check. It leaves the free pair with additional switches to the first-puncture test. Carrying arbitrary companion levels through different earlier masks requires an additional argument.
+
 ## December 13, 05:50 UTC · Distinguish high degree from repeated names
 
 [The layer-eight ceiling](branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md#the-ninth-versus-the-tenth-incident-edge) changes the quarter decision between nine and ten possible contacts. Count the distinct exceptional names when several branches can return to the same vertex. A budget in unrolled paths alone leaves this unresolved.

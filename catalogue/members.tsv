@@ -13774,3 +13774,8 @@ branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md	947
 lean/LastDegreeSixLayer.lean	947
 decision/locating-the-last-degree-six-layer-at-one-measured-rotation	947
 passage/4a57de1451413f72	947
+branches/a-fixed-row-before-the-hall-switch.md	040
+lean/HallCliqueWithOneFixedRow.lean	040
+experiments/check_hall_reports_with_a_universal_row_and_one_switch.py	040
+decision/a-fixed-row-before-the-hall-switch	040
+passage/ebde1a1e0a741811	040

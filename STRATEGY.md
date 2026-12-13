@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:56 UTC · Use the full smaller restriction
+
+[The repaired Hall transfer](branches/a-fixed-row-before-the-hall-switch.md) preserves the whole three-by-three cone after fixing a row. It allows voluntary changes and distinct previous settings at every corner. For an arbitrary companion an analogous transfer would need one deletion preserving all the previous price steps. Already on side two a legal report has incompatible maximizing moves.
+
 [Price both root states](branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md#two-independent-banks-in-the-same-graph) before combining separate exterior banks. Center their comparison by the ratio of vacant-root counts and include the spare vertex needed to avoid repeated contacts. One actual external vacancy pays rounding and heat at the exact width threshold. Keep the bipartite count premise separate from the unrestricted one.
 
 ## December 13, 05:46 UTC · Test more than the diagonal after erasure

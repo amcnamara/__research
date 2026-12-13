@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[A full smaller block under one Hall row](../branches/a-fixed-row-before-the-hall-switch.md) gives an independent route to the aligned double gain, verifies the switch induction on the overfull menus and supplies the zero- and one-switch calculations for the nineteenth run.
+
 Family 947. [The last controlled prism layer](../branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md) uses the two-end weighted bound and a corrected mirror bank. On the positive both-absent tap, every fixed precision below half the sharp width yields relative counts. With six contacts through distance seven, the last cap changes the quarter decision from nine to ten.
 
 [Rejected cubic projections](../branches/what-rejected-cubic-projections-say-about-a-marked-sat-bit.md) give correct scalar equations on every true SAT selector. At a single forced marker their union with the normalized linear system can still leave both signs. A simultaneous change in three slots preserves every binary conflict. Disjoint markers give a residual dimension linear in the label count.

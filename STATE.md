@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:56 UTC · The two rooted Hall floors are verified
+
+[Fixing the first three contacts of one row](branches/a-fixed-row-before-the-hall-switch.md) leaves all nine permissions of a smaller block free and makes the remaining contact an independent switch. This gives the single aligned double its extra unit against arbitrary companions. It independently confirms $14+t$ runs for the two rooted blocks with $t$ switches and supplies the two premises for 19 runs on a free pair with one switch.
+
 ## December 13, 05:50 UTC · The last controlled layer at one prism marker
 
 [At degree six through distance seven](branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md), arbitrary exterior degrees allow a quarter-error sampler for one positive $00$ marker to yield relative independent-set counts. The transfer persists with degree ten at distance eight. Degree nine there already suffices for a polynomial classical draw on the weighted image. The graph is recovered on one shore. Both reduced numbered layouts gave the predicted $10/17$ and $8/15$ floor XOR rates on the same two names per layout.
