@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:17 UTC · Keep both settings of an extra permission
+
+[On the two ordered blocks](branches/a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md) a voluntary change can move from one slice to the crossing without lengthening the chain. Use the two aligned doubles to force the first two reports. If the nine remaining top inputs all select the switch, turn it off and invoke the earlier common-face refutation. Otherwise a local choice at one of the nine normalizes a coupled test.
+
 ## December 13, 05:13 UTC · Keep the signal and the spare contact
 
 [Root tuning on a measured prism](branches/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md) removes leaves with degree-bounded paths carrying four-cycles. At a saturated parent query its first new child. Tune the product of the vacancy and a path ratio near the fixed point of $f(x)=(1+x)^{-6}$. Six disjoint copies per level amplify a threshold comparison. Two final roots joined at the measured edge fit degree seven. [Lean](lean/SevenContactRotation.lean) certifies expansion, the last 30 levels and the remaining $1/48$ margin. Every full copy counts toward runtime.

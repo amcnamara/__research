@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:17 UTC · A nineteenth Hall run
+
+[Both switch settings](branches/a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md) together force 19 runs on two free side-four blocks and one independent permission. The two separate tables in the control fail 477 comparisons where the switch falls. A checked refutation uses 145,038 additions. The signed-output selector has 48,231 entries and five NOTs. Two original words each pass 4,920,896 clauses. The earlier word loses clause 4,920,232 after a single deletion.
+
 ## December 13, 05:00 UTC · Exact pair sampling from the guarded clauses
 
 **The unrestricted guarantee is unchanged.** The [previous review](#december-13-0400-utc--what-the-two-sides-of-a-matching-must-share) could join counts with a small shared boundary. Now [the guarded reader](branches/reading-the-guarded-sat-marker-after-both-prism-splits.md) at `d73e179f`, integrated at `4a564522`, draws the two requested physical names exactly in classical expected polynomial time for binary CNF and logarithmic total clause width above two. It inverts both splits on the numbered input. Neither earlier rotation test accepts genuine guards. After propagation and private slack removal, pinning one variable per remaining ternary leaves binary feasibility. The cost is polynomial per search step times at most $2^k$ starting branches for $k$ pins. On connected positive triples I reproduced 31 pins against the default budget 13. Arbitrary guarded CNF still needs an efficient reader. A uniform quantum quarter-error reader there would put SAT in BQP. The premise P = BQP would then give P = NP. Neither that implication from the premise alone nor an unconditional resolution follows here.

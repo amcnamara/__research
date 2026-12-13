@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:17 UTC · Beyond a single extra Hall permission
+
+[One independent permission](branches/a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md) raises the optimum from 18 to 19, both at five shared NOTs. Iteration to fifteen such permissions needs an additional argument. On the smaller ff77 roots, try following the five forced peak entries and the one exception as each reported singleton is deleted. A uniform proof would also test 33 runs at nineteen added permissions there.
+
 ## December 13, 05:13 UTC · Beyond the degree-seven quarter comparison
 
 The [simple seven-contact transfer](branches/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md) leaves the quantum sampler unresolved. An enclosure for all deletion trees could price other error tolerances. A width witnessed on two trees alone would not give the matching upper bound. For witness acquisition the important step remains a uniform procedure producing the original two-name law at quarter error on this class, or any separate general witness algorithm.
