@@ -1,0 +1,13 @@
+{
+  "id": "inverting-two-commuting-signed-ternary-torus-shifts",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a field of characteristic three and two commuting shifts U,V on a finite vector space each of order dividing 3^s, prove the incidence operator I+U−V has (3^s)rd power the identity. Specialize to translations of a discrete two-dimensional torus. Use this to certify uniqueness of the trit words used to produce both public address calls.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-public-ternary-charge-recovery-when-neither-switch-branch-propagates",
+    "captured_at": "2026-12-13T21:10:46+00:00",
+    "head": "6accf17e3544579b8c4ff2b650002d8dec361593"
+  }
+}

@@ -107,8 +107,31 @@ def neighborhoods(residual):
         yield scope, rows
 
 
-def affine_step(clauses, prime):
-    """One elimination over the indicated field. Also return the unfixed residual."""
+def one_hot_rows(clauses):
+    binary = {frozenset(-l for l in row) for row in clauses if len(row) == 2}
+    return [r for r in clauses if len(r) == 3 and
+            all(frozenset(pair) in binary for pair in combinations(r, 2))]
+
+
+def project_carriers(rows, rank, expressions, prime):
+    """Possible local Boolean records, retaining all external linear solutions."""
+    for row in one_hot_rows(rows):
+        possible = []
+        for chosen in row:
+            val = {abs(l): int((l > 0) == (l == chosen)) for l in row}
+            trial = []
+            for name, x in val.items():
+                i = rank[name]
+                e = expressions.get(i, {i: 1}).copy()
+                subtract(e, {0: x}, 1, prime)
+                trial.append(e)
+            if 0 not in independent(trial, prime):
+                possible.append(val)
+        yield row, possible
+
+
+def affine_step(clauses, prime, *, integral=False):
+    """One elimination. Set integral=True to project to authentic carrier words."""
     if prime not in (2, 3):
         raise ValueError("field")
     start = pins(clauses)
@@ -137,13 +160,21 @@ def affine_step(clauses, prime):
             if val > 1:
                 return None
             fixed[names[i]] = val
+    if integral:
+        for _, possible in project_carriers(residual, rank, expressions, prime):
+            if not possible:
+                return None
+            if len(possible) == 1:
+                for i, x in possible[0].items():
+                    if fixed.setdefault(i, x) != x:
+                        return None
     return reduce_rows(residual, fixed)
 
 
-def read(clauses, *, prime=3):
-    """Return an original word (indexed from one) only on direct satisfaction."""
+def read(clauses, *, prime=3, integral=False):
+    """Return a checked satisfying word. Project whole carriers only if requested."""
     clauses = tuple(map(tuple, clauses))
-    result = affine_step(clauses, prime)
+    result = affine_step(clauses, prime, integral=integral)
     if result is None:
         return None
     fixed, remainder = result

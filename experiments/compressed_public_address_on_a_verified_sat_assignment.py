@@ -40,11 +40,11 @@ def record(row, assignment):
     return bytes(i) + b"\1" + bytes(6-i)
 
 
-def proposal(clauses, sign):
+def proposal(clauses, sign, *, integral=False):
     if sign not in (0, 1):
         raise ValueError("public mark")
     clauses = tuple(map(tuple, clauses))
-    ans = read(clauses)
+    ans = read(clauses, integral=integral)
     if ans is None:
         return None
     return Selector(ans, clauses, sign)
