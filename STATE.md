@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:57 UTC · Determine every surviving record after pinning a damaged prime clause
+
+[The damaged prime clause audit](branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md) confirms both supported prime systems and finds exactly 847 extra helper records per sign. Every extra pattern rules out an actual group solution.
+
 ## December 13, 21:57 UTC · A public pair from mixed binary equations
 
 [The degree-three reader](branches/finding-binary-clauses-in-a-mixed-public-quadratic-system.md) succeeds deterministically if the recovered quadratic equations become a span of binary forbidden corners in some unknown invertible affine coordinates. It obtains the exact low-degree relations, extracts a class of hidden coordinate forms from the polar span and pins an extendible assignment. The source alone supplies the input. Both shortened verifications passed. The procedure can decline even when the solution set consists of a single point if the equation hypothesis fails. There is no unrestricted decision.

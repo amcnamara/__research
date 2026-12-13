@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The damaged prime clause audit](../branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md) counts 2,072,132 surviving clause records on each of the two prime prints.
+
 [Pin one class of a hidden binary system](../branches/finding-binary-clauses-in-a-mixed-public-quadratic-system.md). Even when the quadratic system is one direct factor, its polarized equations can reveal classes of variables. The algorithm returns a genuine assignment and its first verified pair without recovering the full basis. The unique-word obstruction distinguishes a condition on the equations from a condition on the solution set.
 
 [Recover a public address pair through separately signed destinations](../branches/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md), family 947. The two raw field projections can both pass when the joint coefficient vanishes. On 60 tokens factoring the incidence rows cuts 922640625 character choices to fifteen. A bounded random trial returns a full signed witness on the positive.

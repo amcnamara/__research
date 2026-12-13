@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:57 UTC · Determine every surviving record after pinning a damaged prime clause
+
+[The damaged prime clause audit](branches/the-fourth-helper-record-on-the-damaged-prime-inputs.md) separates constraint pinning from one nine-site consistency test. Among 121 joins on the negative print just one was empty, and three allowed a single completion.
+
 [The hidden binary producer](branches/finding-binary-clauses-in-a-mixed-public-quadratic-system.md) gives a first pair with polynomial clock on both sides when its low rows supply a defining binary system in a hidden affine chart. Coupled twelve-bit cells leave one true assignment and only scalar preserving maps, so a promise about truth sets alone fails for this procedure. The next exceptional-equation test asks whether the solver can retain some extension satisfying one additional public quadratic even when its first returned word fails that equation.
 
 ## December 13, 21:56 UTC · When the remaining group is too large
