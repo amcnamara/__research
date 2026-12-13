@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:43 UTC · Compare the reports across the two layers
+
+[The projected tables](branches/which-hall-names-must-survive-the-extra-switch.md) show why keeping only the chosen block can lose a lower bound. Watching the three punctured rows and one outside column suffices for this face. Establish the necessary floors from actual local menus first. A lone permission in a four-by-four block has price zero.
+
 ## December 13, 05:41 UTC · Exclude the other exit
 
 [First-true paths through disjoint paired triangles](branches/reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md) use a separate contact for each test. An active arm forces its exit. Forbidding both exits together prevents extra partial paths even when an active step needs no predecessor. Missing this condition raised the toy count from 16 to 48. The remaining auxiliary choices give an exact common power of two.

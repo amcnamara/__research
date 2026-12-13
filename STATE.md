@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:43 UTC · Which Hall names cross a switch
+
+[The independent test](branches/which-hall-names-must-survive-the-extra-switch.md) confirms the contradiction on all 4,154 points with no top answer fixed. Of 256 choices of coordinates to track across the switch, 52 already suffice. The circuit attains 19 runs with five inversions. **The lower bound of 19 remains conditional here.** The aligned double floor needs a replacement for the faulty singleton embedding in 589f0051 and 4ea6ff55.
+
 ## December 13, 05:41 UTC · One singleton per vertex still permits the SAT marker
 
 [Disjoint triangles of paired contacts](branches/reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md) have an empty default and unit weight on each surviving matching. The singleton permutation carries the formula. Each satisfying input contributes exactly $2^{p+2n+15m}$ distinct matchings for $n$ variables, $m$ clauses and $p$ padding flags. Uniform polynomial-time quantum sampling of the two names at any fixed positive TV error below half on this promise is equivalent to $\mathrm{NP}\subseteq\mathrm{BQP}$. The existence of this sampler remains open.

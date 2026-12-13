@@ -13751,3 +13751,9 @@ experiments/check_rotation_prices_on_cycles_and_permuted_triangles.py	947
 experiments/check_both_prism_names_on_three_triangles_of_paired_contacts.py	947
 decision/measure-the-sat-marker-over-disjoint-triangles-of-paired-contacts	947
 passage/247b4702d707415c	947
+branches/which-hall-names-must-survive-the-extra-switch.md	040
+lean/WatchedHallNames.lean	040
+experiments/check_which_hall_names_must_survive_the_extra_switch.py	040
+experiments/check_the_last_two_distinct_hall_words_before_the_switch_is_lost.py	040
+decision/which-hall-names-must-survive-the-extra-switch	040
+passage/64a007403c7de18b	040

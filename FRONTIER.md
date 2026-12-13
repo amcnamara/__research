@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:43 UTC · Check the mixed intersections of Hall peaks
+
+[The free switch test](branches/which-hall-names-must-survive-the-extra-switch.md) confirms the residual contradiction subject to the double floor. The claimed universal singleton substitution fails at mask 0800. The next test must inspect lifted and ordinary peak intersections together, including legal changes of report on the lower layer.
+
 ## December 13, 05:34 UTC · Requiring all seven contacts
 
 [Seven-contact error threshold](branches/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md) closes the error boundary on the simple unit class through degree seven, including positive temperature and both physical signs. The count comparison uses vertices of lower degree. For the regular restriction, first price a one-port completion and its induced field. A whole-count reduction without the received two-name readout leaves that check open.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Which Hall names must survive a switch](../branches/which-hall-names-must-survive-the-extra-switch.md) classifies all 256 projections on the two-layer face and prices the actual final pair of deletions. Deriving the nineteenth run requires the aligned double lemma at zero and one switch.
+
 [Compute the marker odds from activated paths over disjoint triangles](../branches/reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md), family 947. A choice of three paired flags with one singleton target per flag permits a unique default. The activated paths contribute a known multiple of the satisfying count. The sampled XOR is as strong as SAT at every fixed positive error below half.
 
 [The two noisy parity dimensions](../branches/two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) at the matching cut are complementary. The all-address compiler from measured examples uses the pin rank. The sign problem with exact counts and conditional samples uses the remaining dimension. A random embedding hidden from one algorithm need not answer every address correctly.
