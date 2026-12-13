@@ -24,7 +24,16 @@ def circuit(p):
 
 
 def formula(coeff, p, seed, changed):
-    n = len(coeff)-1
+    offsets = [23*int(changed)] + [0]*(len(coeff)-1)
+    result = formula_with_offsets(coeff, p, seed, offsets)
+    assert all(v == p-5 for v in result[-1].values())
+    return result
+
+
+def formula_with_offsets(coeff, p, seed, offsets):
+    n = max(max(row) for row in coeff) + 1
+    assert set().union(*map(set, coeff)) == set(range(n))
+    assert len(offsets) == len(coeff)
     rng = Random(seed)
     names = rng.sample(range(1, n*(2*p-3)+4), n*(2*p-3)+3)
 
@@ -53,14 +62,13 @@ def formula(coeff, p, seed, changed):
         x, y, z = row
         a, b, c = row.values()
         h = sum(w[i]*t for i, t in row.items()) % p
-        h = (h+23*int(changed and j == 0)) % p
+        h = (h+offsets[j]) % p
         table = []
         for u, v, l in product(range(p), repeat=3):
             if (a*u+b*v+c*l-h+2) % p >= 5:
                 table.append((-cells[x][u], -cells[y][v], -cells[z][l]))
         pairs.update(pair for r in table for pair in combinations(sorted(r), 2))
         common.extend(table)
-    assert all(v == p-5 for v in pairs.values())
     rng.shuffle(common)
     return [tuple(rng.sample(r, 3)) for r in common], planted, pairs
 

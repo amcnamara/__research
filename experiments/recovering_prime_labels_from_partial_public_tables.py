@@ -101,8 +101,8 @@ def digit(p, scope, allowed):
     return None
 
 
-def read(clauses, *, retain=clean):
-    """Try one local coordinate frame and one global elimination."""
+def coordinates(clauses, *, retain=clean, normalize=None):
+    """Recover the local digit tables before choosing a global solve."""
     clauses = tuple(map(tuple, clauses))
     start = pins(clauses)
     view = reduce_rows(clauses, start) if start is not None else None
@@ -136,7 +136,19 @@ def read(clauses, *, retain=clean):
             constant += b
         if constant % p:
             row[0] = constant % p
+        if normalize is not None:
+            factor = normalize(p, f, allowed)
+            if not factor:
+                return None
+            row = {i: (v*factor) % p for i, v in row.items()}
         equations.append(row)
+    return p, cells, word, completions, reference, equations
+
+
+def finish(clauses, chart, equations):
+    """Solve the specified affine rows in the recovered public coordinates."""
+    p, cells, fixed, completions, reference, _ = chart
+    word = dict(fixed)
     basis = independent(equations, p)
     if 0 in basis or len(basis) != len(cells):
         return None
@@ -149,6 +161,13 @@ def read(clauses, *, retain=clean):
     if all(any(full[abs(l)] == int(l > 0) for l in row) for row in clauses):
         return full
     return None
+
+
+def read(clauses, *, retain=clean):
+    """Try one local coordinate frame and one global elimination."""
+    clauses = tuple(map(tuple, clauses))
+    chart = coordinates(clauses, retain=retain)
+    return None if chart is None else finish(clauses, chart, chart[-1])
 
 
 def proposal(clauses, sign):
