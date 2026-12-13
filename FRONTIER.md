@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:25 UTC · A capacity proof survives two failed branch criteria
+
+[On signed guarded stars](branches/when-the-smallest-public-selector-projection-excludes-the-unique-word.md) the smallest consistent projection and most propagated branch both exclude the only satisfying word. This leaves real capacity intact. For an actual public pair, the missing guarantee concerns the first acquisition on every satisfiable input.
+
 [Repeated anchored trials](branches/real-capacity-at-both-branches-of-a-hidden-public-switch.md) obtain one verified public pair despite the exponential initial monomial count. A duplicated site can leave 1,095 choices of degrees 30 and 31, outside the regular spectral test. The irregular weighted comparison recovers the original quotient in this example. A representation for arbitrary signed inputs, or a way to find an exposed solution without forming the table, is still missing.
 
 ## December 13, 21:23 UTC · A corner ambiguity with the same observed labels

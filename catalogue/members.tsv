@@ -14914,3 +14914,9 @@ experiments/reading_switch_witnesses_at_the_actual_public_address_rows.py	947
 lean/SaturatedPublicDemand.lean	947
 decision/using-public-capacity-to-remove-false-switches-before-monomial-search	947
 passage/4a13fc976cc2f326	947
+branches/when-the-smallest-public-selector-projection-excludes-the-unique-word.md	947
+experiments/public_branch_dimensions_at_both_settings_of_a_selector_bit.py	947
+experiments/check_projected_rank_after_a_public_selector_commitment.py	947
+lean/GuardedPigeonPin.lean	947
+decision/when-the-smallest-public-selector-projection-excludes-the-unique-word	947
+passage/bacddd2d035ab5bd	947

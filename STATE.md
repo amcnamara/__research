@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:25 UTC · The smallest projected list can exclude the unique satisfying word
+
+[Pinning both sides of every variable](branches/when-the-smallest-public-selector-projection-excludes-the-unique-word.md) on connected guarded stars leaves exponentially many projected diagonals at every choice. Every minimum is strictly false, even under the two-record propagation conflicts. The actual 2012-variable control has center dimensions 576 true and 431 false, global minimum 407. The recovered color cliques already give a capacity solution.
+
 ## December 13, 21:24 UTC · Public capacity at a hidden switch
 
 [The signed capacity reader](branches/real-capacity-at-both-branches-of-a-hidden-public-switch.md) obtains a verified pair on a connected family where both signs of each switch leave equal unit closures. On the inter-demand graph $DI+2A$ is positive definite at one sign. At the other, its kernel recovers three occupied classes. A common anchor leaves exactly three genuine assignments while $2^m$ provisional products survive degree twenty. Strict rejection on both sides gives the matched NO family. This uses the regular exclusion graph recovered from the clauses. General public generation remains open.

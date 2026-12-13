@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:25 UTC · Compare trial dimensions with independent color contrasts
+
+[A mode with $q+1$ pigeons and $q$ colors](branches/when-the-smallest-public-selector-projection-excludes-the-unique-word.md) gives dimension $q^2$ when free and $q^2-1$ when on. A forced color removes it from all other pigeons. Two available colors restore all their contrasts. Use the clique capacities before committing on the basis of the residual dimension or the number of propagated variables.
+
 Use [strict and equality tests on occupied literals](branches/real-capacity-at-both-branches-of-a-hidden-public-switch.md) before building public multiplication tables. Recovered cliques already handle the graph pigeon controls. A regular correspondence graph can pass all clique capacities while the real matrix forces the switch. At equality read the kernel classes and verify each against the signed formula. The unanchored score and the real Gram projection supply separate comparisons.
 
 ## December 13, 21:23 UTC · Read shared axes by decreasing multiplicity
