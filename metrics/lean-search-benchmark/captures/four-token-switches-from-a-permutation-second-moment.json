@@ -1,0 +1,13 @@
+{
+  "id": "four-token-switches-from-a-permutation-second-moment",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For natural s M v H L, if v + 4*s*M*H ≤ s*s + 4*s*M and L^2 ≤ v then L + 2*M*H ≤ s + 2*M when s > 0. Charge every one of H hole repairs without changing the prescribed permutation slots.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/placing-public-hits-when-every-token-can-block-every-opposite-row",
+    "captured_at": "2026-12-13T22:27:08+00:00",
+    "head": "b22f8bee162156616ed7173b5cd93877f881028c"
+  }
+}
