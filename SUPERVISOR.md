@@ -1,6 +1,6 @@
 # P versus NP research supervisor
 
-**Next six-hour investigation · Coupled edge colorings at the three-cycle marker.** Use the next run's board record for its start, admission cutoff and drain. The [December 12 run](archive/two-bit-sampling/2026-12-12-joint-color-parity.md) closed all 131 tickets. Publish the next report in the [two-bit sampling archive](archive/two-bit-sampling/) using the Pacific start date and the mathematical topic. Update the archive index at publication.
+**Coupled edge colorings at the three-cycle marker · December 13, 2026.** The board admits tickets for four hours. Finish issued work and publish within five hours of opening. The [joint color parity investigation](archive/two-bit-sampling/2026-12-12-joint-color-parity.md) closed all 131 tickets. Publish the report as `archive/two-bit-sampling/2026-12-13-coupled-edge-colorings.md`. Update the [archive index](archive/README.md) and dashboard navigation at publication.
 
 Lead with [one iteration on the coupled marker](FRONTIER.md#coupled-edge-colorings-at-the-three-cycle-marker) under the external premise $P=\mathrm{BQP}$. A uniform quarter-error quantum sampler on every encoded cubic graph would put SAT in BQP. The missing operation is to obtain the two-bit law with polynomial cost on growing reduced graphs, including inputs with no coloring.
 
@@ -88,7 +88,7 @@ Before the test, choose a growing satisfiable family and state why the best prev
 
 ## Allocating researchers across proof routes
 
-On the next authorized rebuild, resume the seven returning researchers listed below. Look up the **Research synthesis** session in the latest allocation and the existing project sessions. If it has yet to be created, initialize one persistent `$researcher` session for that role with `RESEARCHER.md`. Record its actual session ID and board owner in the [dated frontier allocation](FRONTIER.md#parallel-investigations-under-the-conditional-objective) as soon as they are available. Reuse that session on retries and future runs.
+Reuse the eight researcher sessions below on retries and future runs. The persistent **research synthesis** session and board owner are `01a270b3-0321-7ea1-b1ec-ffc6d40a3565` (`0321`). The [dated frontier allocation](FRONTIER.md#parallel-investigations-under-the-conditional-objective) links its test to the receiving researcher. Reconcile active sessions and owners before replacing any missing role.
 
 Address the synthesis ticket to that owner and cite the actual receiving ticket ID when admissions open. Confirm each of the eight roles from its session, distinct lease and first checkpoint. Record any missing claim or idle owner in the opening receipt. At each hourly audit compare actual owners and ready tickets with this roster. Record changes, their reasons and the next test in FRONTIER.md and the audit receipt. Make ordinary changes as researchers hand back their tickets.
 
@@ -105,7 +105,7 @@ At that audit, use the evidence in the frontier to decide whether to fund one di
 | One sustained theorem owner | `306e` owns the [one-NOT gap for constructing a bipartite perfect matching](FRONTIER.md#sustained-bipartite-matching-assignment) across tickets and audits. |
 | One on independent separation and transfer | `9a1c` asks which bound would still matter if the physical-sampling approach failed. Test what happens when a Boolean circuit reuses an intermediate gate. A restricted bound needs an explicit transfer to unrestricted computation. A superpolynomial unrestricted Boolean circuit lower bound for a language in NP would suffice. |
 | One on mathematical discovery | `ca37` proposes a conjecture or cross-field construction, derives a prediction and tests it against a known obstruction. |
-| One on research synthesis | A dedicated eighth owner tests archived results and public theorems against another researcher's open proof step and follows the handoff to a decision. [Current assignment](#research-synthesis-assignment) |
+| One on research synthesis | `0321` tests archived results and public theorems against another researcher's open proof step and follows the handoff to a decision. [Current assignment](#research-synthesis-assignment) |
 | One on independent verification | `3033` independently checks matching milestones and reviews pivotal claims on other routes between them. Link each independent test with `--verifies` and use a method that could expose an error in the parent claim. |
 
 Keep the theorem with its owner through hourly audits and normal ticket renewals. At each full audit, use the owner's existing checkpoint to record the last established step, the remaining obstacle and the next test. Address a successor ticket to that owner when further work is justified and admissions are open. Apply the [two-follow-up review](#choosing-the-next-viability-test) to completed attempts at the same obstacle. Carry an unfinished derivation across audit boundaries. Record any handover, redirection or parking decision and its evidence in the frontier.
