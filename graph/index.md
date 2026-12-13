@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Disjoint components after both restrictions](../branches/finding-balanced-branches-in-a-signed-prism-guard.md) allow [recovered signed clauses](../branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) to be solved with a separate q-Horn chart at each leaf. Uniform affine words have exponentially small overlap on the growing native grids, while the required pair uses exact first replacement.
+
 [A full smaller block under one Hall row](../branches/a-fixed-row-before-the-hall-switch.md) gives an independent route to the aligned double gain, verifies the switch induction on the overfull menus and supplies the zero- and one-switch calculations for the nineteenth run.
 
 Family 947. [The last controlled prism layer](../branches/locating-the-last-degree-six-layer-at-one-measured-rotation.md) uses the two-end weighted bound and a corrected mirror bank. On the positive both-absent tap, every fixed precision below half the sharp width yields relative counts. With six contacts through distance seven, the last cap changes the quarter decision from nine to ten.

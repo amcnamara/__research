@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:57 UTC · Branch on the recovered guarded clauses
+
+[Testing both signs of each candidate](branches/finding-balanced-branches-in-a-signed-prism-guard.md) finds a variable whose restrictions halve the excess in every surviving component. Successful recognition gives an exact two-name sampler in expected polynomial time with heat included. Three-connected signed grids need a fixed q-Horn backdoor meeting all $m^2$ cells but permit logarithmic branch depth. In the linked 49-variable example the two switch counts are 8,448 and 27,525,120. A single sign change kills both. The test declines another signed input with 42 solutions.
+
 ## December 13, 05:56 UTC · The two rooted Hall floors are verified
 
 [Fixing the first three contacts of one row](branches/a-fixed-row-before-the-hall-switch.md) leaves all nine permissions of a smaller block free and makes the remaining contact an independent switch. This gives the single aligned double its extra unit against arbitrary companions. It independently confirms $14+t$ runs for the two rooted blocks with $t$ switches and supplies the two premises for 19 runs on a free pair with one switch.

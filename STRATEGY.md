@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:57 UTC · Use a witness test when the request concerns a pair
+
+[The recovered grid](branches/finding-balanced-branches-in-a-signed-prism-guard.md#what-a-parity-solution-can-recover) exposes independent symbols on a forced line via at most 60 physical names per primary. With side and group size growing together, any polynomial mixture of uniform affine cosets has total variation tending to one from the full exterior law. The argument permits invalid words and arbitrary dimensions. It also excludes the [certified affine half](branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) on these grids. Prefix feasibility and first replacement suffice for the measured pair.
+
 ## December 13, 05:56 UTC · Use the full smaller restriction
 
 [The repaired Hall transfer](branches/a-fixed-row-before-the-hall-switch.md) preserves the whole three-by-three cone after fixing a row. It allows voluntary changes and distinct previous settings at every corner. For an arbitrary companion an analogous transfer would need one deletion preserving all the previous price steps. Already on side two a legal report has incompatible maximizing moves.

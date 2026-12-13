@@ -1,5 +1,7 @@
 # Recovering the signed CNF of a guarded prism from its numbered rows
 
+[Balanced component branching](finding-balanced-branches-in-a-signed-prism-guard.md) applies this same inverse when a single q-Horn chart fails. It includes both polarities of the displaced marker rail and allows distinct charts on either side of every recovered splitter. The three-connected grids give an unbounded separation from every fixed logarithmic backdoor.
+
 December 13 UTC. Family 947. [Receiver and decoder](../experiments/signed_gate_recovery_for_qhorn_prism_markers.py) · [Reproduction](../experiments/check_signed_gate_recovery_for_qhorn_prism_markers.py) · [Lean checks](../lean/GuardedHornProfiles.lean)
 
 **What can be recovered.** Take an input of the ordinary [three-cycle SAT reduction](linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md) with both splits, its prescribed frame, measured pairs and outcomes, and the two unmeasured output names. The clauses and measured pairs may be shuffled. The compiler uses its ordinary guard, including its simplifications, and may append copies of its constant equation. The algorithm receives neither the original formula nor any gate names, source maps, padding lengths, witness or count.

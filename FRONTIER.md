@@ -995,6 +995,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 05:57 UTC · Price known solutions of the signed guard
+
+[Balanced component branching](branches/finding-balanced-branches-in-a-signed-prism-guard.md) resolves the signed grids. The complete tripartite formula in that test has 42 accepting words and no balanced first decision. A different entry point is to price two given solutions against one default, including the finite-temperature tail. For proper mixed-sign clauses the two constant words always work. The relevant obstruction is detecting or amplifying any additional choices under bounded occurrence.
+
 ## December 13, 05:29 UTC · Find split variables on the signed guarded clauses
 
 [The signed gate inverse](branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) allows a fresh feasibility test for each prefix. A single q-Horn orientation can fail even when the two restrictions of a variable separate into components with their own orientations. The [large free half](branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) is a separate sufficient condition. Test whether the received clauses reveal a polynomial-size branching tree, including the cost of choosing split variables, when every fixed set of global pins is too large. Preserve unused choices and the original hot contribution.

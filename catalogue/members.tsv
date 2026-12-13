@@ -13779,3 +13779,11 @@ lean/HallCliqueWithOneFixedRow.lean	040
 experiments/check_hall_reports_with_a_universal_row_and_one_switch.py	040
 decision/a-fixed-row-before-the-hall-switch	040
 passage/ebde1a1e0a741811	040
+branches/finding-balanced-branches-in-a-signed-prism-guard.md	947
+experiments/branching_on_components_of_a_received_signed_prism_guard.py	947
+experiments/check_component_branches_of_the_signed_prism_guard.py	947
+lean/GuardedComponentBudget.lean	947
+experiments/affine_primary_reads_from_component_prism_guards.py	947
+lean/GuardedAffineProjection.lean	947
+decision/recovering-component-branching-on-the-signed-guarded-prism-image	947
+passage/01c37a402a5bfbac	947
