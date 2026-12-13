@@ -11,9 +11,9 @@ The private sites $p,q$ may be adjacent. Let $K$ count **unit** sites in $C$.
 * Either private site is discounted.
 * Both are units and at least one has degree at most five.
 * Both are units and $K=0$ or $K\ge 7$.
-* Both have degree six and the root incidences pass the finite check below. This covers 3,626 of 3,801 total patterns including the previous row.
+* Both have degree six and the root incidences pass the finite check below. This covers 3,629 of 3,801 total patterns including the previous row.
 
-The [reader](../experiments/reading_two_private_sites_on_remote_prism_hubs.py) also checks the actual interval before returning. The uniform question for the remaining 175 patterns stays open. A width certificate can be inconclusive even on a graph that the reader serves. The count comparison [using five private contacts on each side](pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) does not establish an obstruction here.
+The [reader](../experiments/reading_two_private_sites_on_remote_prism_hubs.py) also checks the actual interval before returning. The uniform question for the remaining 172 patterns stays open. A width certificate can be inconclusive even on a graph that the reader serves. The count comparison [using five private contacts on each side](pricing-two-remote-units-with-overlapping-neighborhoods-at-the-prism-pair.md) does not establish an obstruction here.
 
 ## The dependence that survives erasing an edge
 
@@ -122,7 +122,7 @@ At root height 29, combine the two arms using the [two-intercept bound](../lean/
 | 9 | 555 | 0 | 0 |
 | At least 10 | 556 | 0 | 0 |
 
-Two tests of the graph alone follow by retaining the keys of the inconclusive rows. **A private site touching both marks always suffices.** A common unit touching both marks also suffices with just one possible exception. In that exception $K=1$ and the two private sites touch opposite marks, one each. In fact 174 of the 175 inconclusive keys have $c=0$. The sole other key is $(K,a,b,c,X,Y_0)=(1,0,0,1,2,1)$. No inconclusive key has overlapping private masks. These statements follow from the same integer rows without a further estimate.
+**Any common or private unit touching both marks suffices.** To see this, retain the keys in the coarse table. For 174 of its 175 inconclusive keys, $c=0$. The sole other key is $(K,a,b,c,X,Y_0)=(1,0,0,1,2,1)$. No inconclusive key has overlapping private masks. Recheck $K=1$ with both full budgets on the existing $Q_0=96$ grid. This certifies three more keys including the sole shared one, whose width is at most $49529562857472/99101675887447$. The remaining 172 patterns use disjoint private masks and no common unit touching both marks. The refinement changes only the width proof, leaving the actual draw unchanged.
 
 ```python
 from fractions import Fraction
@@ -133,6 +133,9 @@ bad = [(k,*key) for k in range(1,7)
        if value >= Fraction(49999,100000)]
 assert len(bad)==175 and all(not (x&y) for k,a,b,c,x,y in bad)
 assert [key for key in bad if key[3]]==[(1,0,0,1,2,1)]
+fine = pairbounds(1,Q=96,two=True)
+assert fine[0,0,1,2,1]==Fraction(49529562857472,99101675887447)
+assert sum(x>=Fraction(49999,100000) for x in fine.values())==6
 ```
 
 With one reduced budget the case $K=4$ and $(a,b,c,X,Y_0)=(4,0,0,1,0)$ gives $33019708571648/66041712470173<.499983$. With two full budgets the case $K=2$ and $(1,1,0,2,1)$ gives the insufficient bound $53687091200/106842232767>.5034$. The width estimate alone leaves this pattern undecided.
@@ -141,7 +144,7 @@ Rounding outward at $2^{-112}$ changes the two-unit width by less than $5\cdot10
 
 ## Checks and scope
 
-Signed `7d00d772` checks the local arithmetic with Lean 4.19.0, mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, trust zero and only `propext`, `Classical.choice` and `Quot.sound`. The graph identities and integer interval computation are separate. Signed `f6cc3836` implements and checks the calibrated reader. Signed `a0ab63ce` adds the width check and a [direct comparison](../experiments/check_small_conflict_graphs_with_opposite_private_sites.py). It builds one graph per pattern with both private degrees six and compares exact counts to the intervals at heights 0, 1, 3 and 29. All 3,801 final intervals pass, including examples in the 175 inconclusive classes. Another 192 checks cover discounted private sites. These finite checks involved 1,144,387 visits. A shared physical frame and a single shore are still required. No claim of general acquisition, full-word sampling or either project objective follows.
+Signed `7d00d772` checks the local arithmetic with Lean 4.19.0, mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, trust zero and only `propext`, `Classical.choice` and `Quot.sound`. The graph identities and integer interval computation are separate. Signed `f6cc3836` implements and checks the calibrated reader. Signed `a0ab63ce` adds the width check and a [direct comparison](../experiments/check_small_conflict_graphs_with_opposite_private_sites.py). It builds one graph per pattern with both private degrees six and compares exact counts to the intervals at heights 0, 1, 3 and 29. All 3,801 final intervals pass, including examples in the 172 remaining classes. Another 192 checks cover discounted private sites. These finite checks involved 1,144,387 visits. A shared physical frame and a single shore are still required. No claim of general acquisition, full-word sampling or either project objective follows.
 
 ```sh
 export PYTHONPATH=experiments OPENBLAS_NUM_THREADS=1
