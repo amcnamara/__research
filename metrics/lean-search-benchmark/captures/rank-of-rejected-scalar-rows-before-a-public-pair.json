@@ -1,0 +1,13 @@
+{
+  "id": "rank-of-rejected-scalar-rows-before-a-public-pair",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given K binary candidates, q² scalar rows and R rejected rows, can a finite double count prove K*(R−(L−1)q) ≤ q²−(L−1)q from rejection forcing agreement and a (L−1)q bound on signed agreement for each nonzero candidate?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-weak-line-discrimination-before-the-first-public-pair",
+    "captured_at": "2026-12-13T20:52:35+00:00",
+    "head": "88b664512817e903ee15abdcaa282009bcdec106"
+  }
+}
