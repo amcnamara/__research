@@ -13712,3 +13712,10 @@ experiments/which_weighted_prism_flags_need_the_eighth_layer.py	947
 experiments/testing_weighted_prism_markers_above_an_arbitrary_grid.py	947
 decision/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker	947
 passage/5575e2625563ae03	947
+branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md	947
+lean/GuardedPrismInspection.lean	947
+experiments/reaching_a_late_exhaustive_search_on_the_guarded_prism.py	947
+experiments/check_a_late_exhaustive_branch_of_the_guarded_prism.py	947
+experiments/check_both_physical_signs_of_the_guarded_prism_replacement.py	947
+decision/how-often-a-guarded-prism-sample-needs-the-last-assignment	947
+passage/b8d97c59dc31caa3	947

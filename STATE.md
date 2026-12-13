@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:28 UTC · Expected work on a guarded marker
+
+[The signed replay](branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) verifies the first replacement and thermal law on two tap conventions. A sequential reader with unknown length at most $M$ must request position $j$ with probability at least $1/j-1/(M+1)$ whenever the prefix exists. The bound is attainable. A recovered common switch permits an arbitrary SAT residue behind an easy half. That gives exact pair sampling, while the CNF without the switch stays undecided.
+
 ## December 13, 05:27 UTC · The weighted two-route marker
 
 [Eight layers suffice](branches/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) for a classical quarter-error draw of both physical names on every acquired two-route conflict graph of maximum positive degree six. For a marked conflict with an endpoint discounted by inactive multiplicities, two layers suffice. This single-shore computation allows repeated contacts and forced flags. The guarded SAT source still fails the rotation promise.

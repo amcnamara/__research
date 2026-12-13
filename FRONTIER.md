@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:28 UTC · Direct access can improve the sequential price
+
+[The two-tap audit](branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) confirms the guarded pair and gives a precise limit on what long final delays obstruct. The example with a common first literal still admits easy rejection on the received rows. A useful next test would have small marked density and an expensive residual, without a known free half.
+
 ## December 13, 05:27 UTC · How far must the degree cap extend?
 
 [The full degree-six result](branches/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) bounds the weighted rotation reader after flag acquisition. Test the last layer where a positive-degree restriction is needed on the acquired graph. Beyond it, compare arbitrary continuations against the signed marker, including the possibility of a count transfer. A wide interval alone does not decide that question.

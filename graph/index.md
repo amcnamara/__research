@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Sharp inspection cost and a late SAT branch](../branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) verifies both calibrated marker conventions, the full heat normalization and the distinction between sequential list access and a directly queried half of the solution space.
+
 Family 947. [Two weighted rotation odds](../branches/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) give a sharp neighborhood table for the joint two-name law on one received degree-six conflict graph. A half-weight endpoint cuts the worst radius from eight to two.
 
 Family 040. [Four interior levels at the last Hall permission](../branches/four-interior-levels-at-the-last-hall-permission.md). Exactly 133 of 172 finite upper tables allow a continuation. Each of four interior comparisons can change the answer while all reports and corner levels stay fixed.

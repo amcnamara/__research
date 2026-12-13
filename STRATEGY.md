@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:28 UTC · Charge the cost of reaching the late assignments
+
+[The conditional pair check](branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) allows cumulative enumeration cost linear in output times a polynomial. A final exhaustive response can be that expensive even with no padding. Look for a large certified set of free assignments and a bounded number of determining bits. When both halves share these bits, uniform rejection already averages fewer than two proposals.
+
 Use [the joint endpoint slope](branches/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md#sharp-continuous-bound) to price the two odds from a common deleted graph. The two ratio bounds of Weitz give a tangent above both normalized upper ends. Sum the lines with the actual endpoint weights before inverting. Width below half gives an answer even when twin pruning and the earlier refined midpoint both fail.
 
 ## December 13, 05:27 UTC · Check agreement inside the terminal Hall grid
