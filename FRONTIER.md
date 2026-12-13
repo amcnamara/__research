@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:51 UTC · A common hidden partition
+
+[The separate-group test](branches/identifying-disconnected-charge-groups-from-untyped-diagonal-forms.md) strengthens the paired aggregate on prescribed site readings. Three-color and five-color groups coincide by promise. The proof identifies the latter from the forms. Crossed partitions would need a second incidence argument. The general public first pair remains open.
+
 ## December 13, 22:45 UTC · Beyond short lists of shared counts
 
 [Growing dense checks](branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md) block fixed and adaptive short lists on one tuple even with exact Boolean comparisons. The upper bound for packing counts relies on exact attainment. To transfer it to the real relaxation would require a way to enforce the recovered digits. A different unrestricted approach can try to detect the common zero property directly from the two projected kernels.

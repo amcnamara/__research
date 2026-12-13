@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Seventeen frozen representatives](../branches/identifying-disconnected-charge-groups-from-untyped-diagonal-forms.md) first defeat the aggregate paired sum while both single-prime completions still exist. The numbered diagonal forms alone recover the required groups.
+
 Family 947. [Common placements for growing lists of counts](../branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md) survive even the adaptive selection of polynomial-size sums until order n divided by log n questions, for n groups on the stated inputs. Exact Boolean attainment gives a matching upper bound.
 
 [Evaluation tensors for public filters](../branches/test-linear-filter-identities-on-evaluation-tensors.md) checks every affine multiplier on two bits and recovers the hidden equation on eight signed tests at growing rank.

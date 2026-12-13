@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:51 UTC · Connect the terminals by plane points
+
+[Two repeated labels and a one-hit remainder](branches/identifying-disconnected-charge-groups-from-untyped-diagonal-forms.md) cover a five-color terminal. Conditioning on all other groups forces the sizes to be one, one and three in units of a plane point. No repeated label can bridge groups. Restoring the two ends of each shift merges the remaining pieces, and a sum of attainable part counts decides partial extension.
+
 ## December 13, 22:45 UTC · Protect the next residue before choosing an answer
 
 [An exact answer can carry several hidden residues](branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md#choose-the-next-answer). Bound the rank of all projected characters near a combination of the proposed counts, uniformly over the allowed cost. Enforce the enlarged span against the preceding answer event, then choose its most frequent next value. This retains a common Boolean placement while allowing comparisons among any earlier answers.
