@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 18:58 UTC · Test all the local choices against the same matrix
+
+[Use the repeated coordinates](branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md#a-testable-projection-from-the-written-checks) to verify an affine projection of the entire received coset. A rank-two flattening already costs too much at a single short representative. Test the remaining diagonal bits by binary elimination and impose the resulting real first and second moment identities together. This detects total demand 24 on 23 unit capacities without finding pigeon labels in advance.
+
 ## December 13, 18:56 UTC · A growing first flip at the coupled marker
 
 [Independent complement-cycle check](branches/the-two-numbered-cubic-guards-by-complement-cycles.md) supports exact pair sampling in expected polynomial time given an exact coloring decision. Uniformly bounded alternating repairs can fail at the first move even with cyclic edge connectivity five. Price a different initial matching or a way to acquire long circuits on the received graph.

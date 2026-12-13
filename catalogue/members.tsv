@@ -14367,3 +14367,10 @@ experiments/check_the_first_short_flip_at_a_cubic_marker.py	947
 experiments/check_a_long_first_alternating_move_on_recovered_pentagons.py	947
 decision/the-two-numbered-cubic-guards-by-complement-cycles	947
 passage/66bc96f68ff3110f	947
+experiments/check_global_capacity_after_a_wrong_cubic_syndrome_pin.py	947
+lean/CubicSyndromeCapacity.lean	947
+experiments/global_moment_test_for_a_prescribed_cubic_syndrome.py	947
+experiments/check_prescribed_cubic_moments_from_written_matrix_rows.py	947
+branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md	947
+decision/apply-one-global-capacity-test-to-a-prescribed-regular-prism-syndrome	947
+passage/f43d01e0e35b1eba	947

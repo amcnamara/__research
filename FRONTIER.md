@@ -18,6 +18,10 @@
 
 **Protected-bit fallback.** Alongside 9a1c, recover the protected bit at one prescribed reachable address with the original weight budget $t=N/8$. Compare with the archived nonlinear decoder and the 28,257 surviving local choices under a wrong pin. Charge the cost of a globally compatible answer and of coherent use when the phase is requested. The growing tensor code already forces exponentially many states in any full-syndrome trellis. Keep the seven-layer alternative available for a distinct test at the fixed calibration $j=n$. [Protected-bit argument and controls](metrics/reuse-trial.md#two-binary-flows-at-the-three-cycle-marker) · [Fixed seven-layer calibration](branches/tuning-the-connected-prism-front-at-one-fixed-back-length.md)
 
+## December 13, 18:58 UTC · The next test of global consistency
+
+[The capacity test](branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md) addresses the old wrong-pin survivors. A reached address of weight 141,280 in the small control still needs the older nonlinear reader. On the SAT side, compare the real matrix against the two coprime charge modes before imposing a switch. A feasible matrix on both signs would require a further inference rule.
+
 ## December 13, 18:49 UTC · Flexible pilot on a closed endpoint the paths miss
 
 **Baseline under heat and momentum.** Select `pricing-six-prism-contacts-with-an-untouched-closed-target` at the next 7f81 handback. The [opening pilot](#december-13-1842-utc--opening-flexible-pilot-for-coupled-edge-colorings) needed 32 seconds for the first exact keys. Both targets were touched in the separation reported at 84 seconds. The [signed threshold calculation](lean/SixClosedPrismContacts.lean) at `5453c2f6` fits the two endpoint odds with margin above 0.0001. Full transfer and active cost are pending. Leave the longer passive pair unissued. In five minutes try deleting all non-target contacts before reweighting the two occupied sectors. A quarter certificate when one or both targets escape would cover a genuine refusal at six. A legal calibrated pair could remove the need for touching both. A wide relaxed box by itself decides neither.

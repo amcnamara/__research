@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 18:58 UTC · A prescribed bit despite 28,257 surviving choices
+
+[The two marker orientations](branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md) of the guarded pigeon family have a deterministic polynomial reader given only the numbered matrix, syndrome and marked column. Affine elimination and a global count rule out the wrong sign even after many partial pins remain locally viable. The guarantee includes exponentially many perturbations at the original $N/8$ budget. It does not cover all reached syndromes.
+
 ## December 13, 18:56 UTC · A growing first flip at the coupled marker
 
 [Independent complement-cycle check](branches/the-two-numbered-cubic-guards-by-complement-cycles.md) verified both measured signs at 470,988 service labels, including 76 original returns. The ordinary six-cycle corrections pass. Reordering two pentagons forces a visit of length at least ten to the first. On a second family the shortest first alternating move from the recovered matching has length at least $2g$ on $5\cdot4^g$ vertices.

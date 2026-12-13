@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One global capacity test](../branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md) rules out the wrong prescribed bit on the regular pigeon family. The $N/8$ budget forces a cube, and the local tables of that cube must admit one positive semidefinite matrix. The phase is exact on this certified domain.
+
 [Growing first flip](../branches/the-two-numbered-cubic-guards-by-complement-cycles.md) verifies the 36/0 odds and tests six-cycle recovery, a ten-cycle exception and an unbounded first-move requirement from the matching outside every pentagon.
 
 Family 040. [One changing voter and the shared Hall restriction](../branches/one-changing-voter-and-the-shared-hall-restriction.md). Of 1,764 pairs of common-answer rules, 605 pass the price-two restriction with all high triples.
