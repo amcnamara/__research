@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:35 UTC · Noisy parity and matching counts
+
+[Unit extra multiplicity](branches/two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) gives a polynomial-time equivalence between computing the two-name law at pin rank $r$ and learning parity with noise $1/3$ on $m-r$ bits from classical examples, for either classical randomized or quantum processing. The randomized compiler for a single exact reversible count circuit on all translations and pins instead costs classical learning on $r$ bits. The comparison concerns access at the cut. The written graph still exposes one informative link.
+
 ## December 13, 05:34 UTC · The precision needed at one rotation
 
 [Seven-contact error threshold](branches/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md), family 947, signed 98d08a01. For one received unit conflict graph of degrees two through seven, test the rotation with both endpoints absent. Let $a$ be the small point of the two-cycle of $F(x)=(1+x)^{-6}$ and $b=F(a)$. At total variation $D_*=(1/(1+2a)-1/(1+2b))/2$, about 0.295337445, a finite classical polynomial sampler returns both names with the true temperature allowance. An incomplete branch within logarithmic depth pays for the rounding. Every smaller fixed positive error is equivalent to $\mathrm{NP}\subseteq\mathrm{BQP}$ for uniform quantum sampling on this class, by the earlier counting reduction with more levels. Under the external premise $\mathrm P=\mathrm{BQP}$ this would give $\mathrm P=\mathrm{NP}$. The premise and the smaller-error algorithm remain open.

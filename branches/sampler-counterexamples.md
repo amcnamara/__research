@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A caller with a private simulation](two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) can be served on all likely count queries while every choice of the hidden embedding leaves a bad address. All 420 small revealed-image tests failed at a chosen address. This limits the inference from one caller to a common count table. The simultaneous low-rank reader was tested separately on 473,088 XOR entries.
+
 ## December 13, 05:34 UTC · Local agreement at a seven-contact marker
 
 [Equal terminals and one finite missing branch](locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md), family 947. On 6,205 simple contacts the two floor probabilities are 0.957593 and 0.360802 while the previous range coin gives 0.653242 for both. Their ordered neighborhoods can agree to arbitrary fixed depth with the same graph size and a separation strictly above twice the limiting tolerance. The acquired graph still permits a polynomial variable-depth sampler at that tolerance. The old range coin passes both smaller 25-cell controls.

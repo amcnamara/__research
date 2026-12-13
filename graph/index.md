@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The two noisy parity dimensions](../branches/two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) at the matching cut are complementary. The all-address compiler from measured examples uses the pin rank. The sign problem with exact counts and conditional samples uses the remaining dimension. A random embedding hidden from one algorithm need not answer every address correctly.
+
 [A sharp sampling tolerance at seven contacts](../branches/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md), family 947. The two-cycle of six-child deletion controls the threshold for one unit rotation with both flags absent. At equality one missing branch pays for thermal and bit errors. Every smaller fixed positive error restores the degree-six counting transfer. Signed 98d08a01.
 
 Family 947. [Recovering signs through both splits](../branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) converts [ordered cycle names](../branches/reading-the-guarded-sat-marker-after-both-prism-splits.md) into labelled choices for every satisfying primary word. The q-Horn extension solver now suffices for exact pair draws on guards with many surviving ternaries. Full exterior draws on unate triples carry a separate independent-set implication.

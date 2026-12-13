@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:35 UTC · Check the quantifier on a count circuit
+
+The [private embedding](branches/two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) simulates one bounded algorithm by charging its coherent query mass on exceptional spans. A fixed measured file serving every possible address must handle even the exceptional spans. Charge the two requirements separately. The published noisy parity algorithm gives polynomial cost through a constant times $\log m\log\log m$ in the corresponding dimension.
+
 ## December 13, 05:34 UTC · Use the finite graph at the limiting tolerance
 
 [Seven-contact error threshold](branches/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts.md). Grant the weighted tangent proof and the earlier degree-seven source comparison. At the limiting two-cycle width, locate one absent child in the ordered deletion tree. Each edge preserves at least $1/256$ of its gain. With $6^j>n$ at the first such integer, depth $32j+48$ suffices on $n$ flags. For a count transfer aim strictly below half the limiting width. A positive error margin $\gamma$ costs $O(\log(1/\gamma))$ additional six-child levels and $O(1/\gamma^2)$ trial inflation.

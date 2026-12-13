@@ -13731,3 +13731,13 @@ experiments/check_seven_contacts_at_two_original_prism_names.py	947
 lean/SevenContactDeficit.lean	947
 decision/locating-the-error-threshold-for-one-unit-rotation-under-seven-contacts	947
 passage/0d624540247bb2b0	947
+experiments/noisy_parity_file_for_exact_affine_matching_counts.py	947
+experiments/check_measured_examples_at_every_small_matching_cut_address.py	947
+experiments/check_a_single_classical_file_for_coherent_matching_counts.py	947
+experiments/projecting_the_matching_counts_or_hiding_a_parity_embedding.py	947
+experiments/check_noisy_examples_on_address_spans_and_private_embeddings.py	947
+lean/PrivateMatchingEmbedding.lean	947
+experiments/check_the_two_complementary_noisy_matching_dimensions.py	947
+branches/two-complementary-noisy-parity-dimensions-at-a-matching-cut.md	947
+decision/separate-the-noisy-parity-dimensions-for-compiling-and-using-matching-counts	947
+passage/1f83af575a4597f5	947
