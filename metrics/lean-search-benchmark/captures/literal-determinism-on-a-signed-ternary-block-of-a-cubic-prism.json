@@ -1,0 +1,13 @@
+{
+  "id": "literal-determinism-on-a-signed-ternary-block-of-a-cubic-prism",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem ternaryForced (u v w x y z t : Bool)\n    (mass : u ^^ v ^^ w ^^ x ^^ y ^^ z ^^ t = true)\n    (second : v ^^ w ^^ z ^^ t = false)\n    (third : u ^^ w ^^ y ^^ t = false)\n    (both : w ^^ t = false)\n    (firstSecond : z ^^ t = false)\n    (firstThird : y ^^ t = false) :\n    x ^^ y ^^ z ^^ t = true",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-global-moment-matrix-on-the-two-coprime-charge-modes",
+    "captured_at": "2026-12-13T19:09:37+00:00",
+    "head": "593e64b027f8c253b14f9e371080058b1e6fad2f"
+  }
+}
