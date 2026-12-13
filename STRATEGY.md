@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:45 UTC · Protect the next residue before choosing an answer
+
+[An exact answer can carry several hidden residues](branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md#choose-the-next-answer). Bound the rank of all projected characters near a combination of the proposed counts, uniformly over the allowed cost. Enforce the enlarged span against the preceding answer event, then choose its most frequent next value. This retains a common Boolean placement while allowing comparisons among any earlier answers.
+
 ## December 13, 22:42 UTC · Using evaluation tensors to recover a public filter
 
 [Evaluation tensors for public filters](branches/test-linear-filter-identities-on-evaluation-tensors.md) replaces individual rejected evaluations in the cubic proof with two parity summaries. Lean verifies their contraction and recovery. The algorithm still takes only the signed input.

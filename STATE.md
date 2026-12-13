@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:45 UTC · How many demand totals can agree on the wrong mark
+
+[Two projected checks with a common zero condition](branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md) give growing inputs where fixed lists of order n are needed, for n groups of 133 sites. With adaptive polynomial-size sums and exact Boolean attainment the sharp order is n divided by log n. The strong family exists with high probability. Both printed signs on 110 groups passed 131,567,638 base clauses each. Any four fixed counts still admit a common opposite placement on those smaller inputs.
+
 ## December 13, 22:42 UTC · Using evaluation tensors to recover a public filter
 
 [Evaluation tensors for public filters](branches/test-linear-filter-identities-on-evaluation-tensors.md) gives a smaller sharp dimension bound for listing hidden equations. A sufficient condition for the public cubic calculation now uses sums of evaluation tensors. It works on a growing family missed by the earlier condition on actual rejected pairs.

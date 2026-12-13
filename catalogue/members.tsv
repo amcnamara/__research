@@ -15242,3 +15242,10 @@ lean/PairPolarsFromEvaluationTensors.lean	947
 experiments/check_public_filter_masks_by_truth_table_contractions.py	947
 decision/test-linear-filter-identities-on-evaluation-tensors	947
 passage/00a287689b8324f6	947
+experiments/dense_checks_on_numbered_demand_intervals.py	947
+experiments/check_common_zeros_against_four_numbered_demand_rows.py	947
+lean/JointDemandReply.lean	947
+experiments/check_adaptive_integer_replies_and_a_packed_attack.py	947
+branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md	947
+decision/many-numbered-totals-can-share-one-wrong-marker-placement	947
+passage/f0f377d63b3ff110	947

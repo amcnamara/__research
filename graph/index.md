@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Common placements for growing lists of counts](../branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md) survive even the adaptive selection of polynomial-size sums until order n divided by log n questions, for n groups on the stated inputs. Exact Boolean attainment gives a matching upper bound.
+
 [Evaluation tensors for public filters](../branches/test-linear-filter-identities-on-evaluation-tensors.md) checks every affine multiplier on two bits and recovers the hidden equation on eight signed tests at growing rank.
 
 [Matching outside a flexible component](../branches/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows.md), family 947. Counting forces exactly one third of the tied rows to be active. Routing that load inside the component justifies exposing the other two contacts as one edge per tie. The six-port control with thirteen feasible choices out of fifteen shows why connectivity alone is insufficient.
