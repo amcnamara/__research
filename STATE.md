@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:55 UTC · A bipartite comparison inside one prism rotation
+
+[Two opposite roots](branches/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md) make quarter-error sampling of one both-absent event equivalent under randomized polynomial oracle reductions to relative approximation of the number of independent sets in a bipartite graph. The measured prism has one surviving ground shore, one private color and two distinct nominations per cell. Four other neighbors per marked flag suffice, with growing degrees elsewhere. A relative count oracle also gives full thermal exterior sampling. This comparison supplies no such oracle or general SAT solver.
+
 ## December 13, 04:50 UTC · Querying a prism measurement by name
 
 On [the switched cylinder](branches/pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md) all signed observation targets can be zero in one public gauge. Even knowing the layout and every name, a quarter-error reader needs all $L$ switches classically or $\lceil L/2\rceil$ coherent individual reads in the worst case. This scales as $n/\log n$ in recovered vertices. A low-probability exact parity branch nearly attains the best expected cost. The complete wiring remains polynomially readable.

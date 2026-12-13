@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:55 UTC · Use both ends of a bipartite calibration
+
+In [the mirrored construction](branches/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md), each endpoint controls independent copies of the same input and an opposing bank. If the endpoint weights are $H_0,H_1$ before joining them, the three admissible masses are $H_0^2,H_0H_1,H_1H_0$. Thus the physical XOR at the inverted tap compares two calibrated counts even on one surviving shore. Conversely, three induced bipartite counts on the received conflict graph suffice for the rotation probabilities. The old two-shore comparison remains useful at an old endpoint with binary services.
+
 When testing [access to measurements](branches/pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md), keep the token ID, its sign, the indexed partner and the inverse position together. A fixed four-cycle gauge can remove target leakage. Use the gap between the two actual normalized laws to price early stopping. A parity question on an entire boundary has different power.
 
 ## December 13, 04:46 UTC · Check the link that implements the parity

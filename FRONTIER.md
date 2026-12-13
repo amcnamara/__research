@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 04:55 UTC · Limit every flag degree
+
+[Opposite bipartite copies](branches/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md) respect a bound of four other neighbors at each end of the marked conflict, but their private neighbors and bank vertices have unbounded degree. Check a uniform degree cap of seven on the entire unit conflict graph. Separate the range of finite rooted-tree responses from an actual reduction using an unknown count or a rigorous enclosure on all signed inputs.
+
 ## December 13, 04:50 UTC · Individual wiring costs
 
 [The two-lane test](branches/pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md) charges individual partner accesses even in a public layout. Each independent sign controls logarithmically many contacts. The next comparison tests separate constant-size graphs with the same root vacancy and different counts at two nearby central Hamming weights.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+Restricting the [untied conflict graph to bipartite edges](reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md) still lets the two marked odds change together. With six-cycles in both copies, 18 repetitions and 45 bank vertices, the two ordered programs give XOR probabilities about $0.111573$ and $0.650194$. The prior midpoint near $0.388889$ misses both by more than a quarter. This comparison retains growing degrees away from the measured edge.
+
 [Individual measurements of a prism cylinder](pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md) force the parity query threshold despite public names. This concerns a worst-case cap. A random-length sampler can share the same cheap output mass across both parity classes, using the full query budget only on a rare branch.
 
 [Adaptive parity counts on a fixed cut](learning-one-long-parity-at-a-colored-matching-boundary.md) require order $2^{m-s}$ classical or $2^{(m-s)/2}$ coherent calls after $s\le m-10$ independent live observations of the right incidences. A single specified ordered prism link gives the sign and hence a quarter-accurate pair law. This connected example restricts only the cut messages.

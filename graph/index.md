@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[One both-absent rotation on bipartite cycles](../branches/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md) moves the [two-shore count comparison](../branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) inside one surviving shore. A quarter-error sampler recovers relative bipartite counts. The converse uses induced graphs and a positive-gap race. In the finite frame, changing 3,360 partners shifts the XOR at names 162119 and 162120 from $1/6$ to $1/4$.
+
 Family 947. [Addressed prism partners](../branches/pricing-individual-wiring-queries-at-the-seven-layer-prism-marker.md) carry only one switch per record. Query degree forces every switch classically and half rounded up coherently. The normalized marker gap also prices early termination.
 
 [Finding the useful long parity](../branches/learning-one-long-parity-at-a-colored-matching-boundary.md) on a connected three-cycle prism costs exponentially many parity queries even after seeing a linear fraction of the live boundary samples. A reader of one specified ordered link decides the sign. This limits the lower bound to the cut interface.
