@@ -13137,3 +13137,9 @@ experiments/check_linear_couplings_of_hidden_quadratic_sat_factors.py	001
 lean/CoupledQuadraticPairCycle.lean	001
 decision/recover-original-sat-witnesses-at-small-linear-cut-ranks	001
 passage/913440c458778698	001
+experiments/mixed_private_gates_from_received_prism_observations.py	947
+experiments/check_mixed_private_gates_on_the_numbered_prism.py	947
+branches/recovering-mixed-gate-weights-on-the-numbered-prism.md	947
+lean/TwoShoreIntervalSelection.lean	947
+decision/recovering-mixed-gate-weights-on-the-numbered-prism	947
+passage/0892f2c59eacdaa5	947

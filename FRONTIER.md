@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:43 UTC · Activity and polarity after private elimination
+
+The [blind signed reader](branches/recovering-mixed-gate-weights-on-the-numbered-prism.md) accepts 82,080 minima in a four-vertex example. A single bias reversal leaves 47,520 minima with activity two. Reversing an outer occurrence instead leaves 53,568 minima with conflicting polarities. Both fail recognition. The width-three incumbent still handles these finite inputs. A broader bound would need to withstand many such edits on a growing instance.
+
 ## December 13, 00:34 UTC · Signed ports and parity on the two old shores
 
 The [original two-name investigation](branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) can now allow nonbipartite rows, opposite incidences and long parity checks when every grouped port has at most two uses. The next acquisition test is to recover parities on choices that already join two planar matching rows. Raw disjoint pairs can still reuse a choice through duplicate literal positions. Count a rare sector before testing its conditional word. Unbounded reuse on the original promise remains open.

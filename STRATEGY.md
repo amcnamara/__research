@@ -1,5 +1,7 @@
 # Research strategy
 
+On [mixed measured prism gates](branches/recovering-mixed-gate-weights-on-the-numbered-prism.md), sum variables with at most two current neighbors and save both conditional counts. Recover a common frame from the unique largest entry per pair. Use the all-vacant weights and all removed scalars when comparing two shores. Equality of two independent global logical draws supplies the reciprocal ground mass.
+
 For [linearly coupled quadratic factors](branches/linear-coupling-between-recovered-quadratic-sat-factors.md), estimate both cross ranks at a cut. An alternating order can cost linear width even with a width-three order recovered from the same equations. Two-input scalar factors admit a separate witness by Schur choices without a width bound. Check whether any new target or measurement survives those choices before paying for the count.
 
 For [signed two-use choices](branches/signed-two-use-prism-ports-as-general-perfect-matchings.md), charge each nonunary table and each retained parity incidence after grouping affine indicator masks. Unweighted matching detours realize the individual filling multiplicities without expanding their product. For a third use, first test whether it is a shared parity of existing matching edges and measure the number of independent such checks.

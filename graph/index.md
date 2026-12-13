@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+The [recovered mixed gate law](../branches/recovering-mixed-gate-weights-on-the-numbered-prism.md) uses signed indicator tables, exact elimination and the interval ratio estimate. Enclosing successive vacancy factors lets the receiver select the normalized old shore without supplying a partition total. At K20, 190 hidden centers restore a legal word after a change of row basis. The physical two-shore replay has 1,509,921 and 7,232,409 grounds before naming. Family 947.
+
 [Linear couplings between recovered quadratic factors](../branches/linear-coupling-between-recovered-quadratic-sat-factors.md) allow exact original SAT counts and witnesses via incoming and outgoing linear values. Every scalar site already has a Schur witness when coupled arbitrarily to other scalar sites. A pair with a missing output has a full-row cycle obstruction at width four, verified on both target signs. Family 001.
 
 Family 947. [Signed two-use ports](../branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) reduce ground counting on both shores to unweighted perfect matchings with local multiplicity factors. A ten-bundle check gives a ground XOR probability of 2/5 on each original printer. The growing sampler invokes the external general matching FPRAS.

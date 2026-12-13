@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:43 UTC · Recovered mixed prism weights
+
+[Private gate elimination and interval selection](branches/recovering-mixed-gate-weights-on-the-numbered-prism.md) recover a signed weighted kernel and produce an exact named draw in expected polynomial time on the recognized class. On two surviving shores the true XOR-zero fraction 1802/10793 differs from equal shore selection by more than .316. Both formats reproduced all four bins. The checker admits mixed determinants and arbitrary core degree under the activity bound. Neither project goal is resolved.
+
 ## December 13, 00:37 UTC · Coupling the arithmetic factors
 
 [Two-way messages on recovered polar factors](branches/linear-coupling-between-recovered-quadratic-sat-factors.md) count and restore original signed SAT witnesses at logarithmic cut width and local output dimension. The new method retains global rank 20 at width four. At ten sites the two targets on 2,808 triples gave 1,536 and zero words. On the dense scalar family a cheaper Schur construction already found a witness. The unrestricted quantum sign estimator remains open.
