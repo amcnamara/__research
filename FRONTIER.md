@@ -1,5 +1,13 @@
 # Research frontier
 
+## December 13, 21:08 UTC · Flexible pilot on choosing a restriction
+
+**Heat and momentum baseline.** Assign `testing-both-pinned-diagonal-dimensions-before-a-public-commitment` to 7f81 at the next handback. The [whole-slot calculation](experiments/whole_slot_affine_buckets_for_a_public_selector.py) now measures the surviving affine space. In five active minutes pin both values of a public variable through every tensor slot. Compare the smaller consistent dimension with the true branch on the [guarded family](branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md), then put false freedom behind a genuine branch on a unique input. A constructive gain needs a verified pair after repeated choices and a polynomial terminal list. A strictly smaller false side rules out that greedy guarantee. A tie leaves the rule undecided.
+
+**Alternative.** In five minutes test restarts of [odd prefix search](branches/reading-the-variable-word-at-odd-public-selector-prefixes.md) on nineteen overlapping conflicts. Resolving the residual equations from the signed clauses after each step could remove the depth limit. A prefix that passes those equations while excluding all real choices would stop the restart. Disjoint examples alone leave this open.
+
+**Choose the baseline directly.** This is the 7f81 pilot assignment. The dimension test addresses the failed isolation step with a deterministic comparison of both outcomes. The restart overlaps the first erroneous commitment studied by 5251. The 13ec capacity test uses real inequalities, so a failure by dimension alone leaves that test live. Grant the existing cheap propagation tests, verify both endpoints and count all work on both signs. Review at twenty active minutes. No draw. The alternative is unassigned.
+
 ## December 13, 21:07 UTC · Force every chosen demand representative to be a clause record
 
 [The signed demand audit](branches/the-small-side-of-a-shuffled-demand-class.md) keeps sparse comparison masks distinct from full pair tables. Weakening one necessary equality loses a demand at threshold sixteen. The signed 43-site replay still uses literal exclusions in its field stage.
