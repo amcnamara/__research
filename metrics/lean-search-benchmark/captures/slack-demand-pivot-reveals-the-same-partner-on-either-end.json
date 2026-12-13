@@ -1,0 +1,13 @@
+{
+  "id": "slack-demand-pivot-reveals-the-same-partner-on-either-end",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "def D (k d h : ℕ) : ℤ := if h < k then 2 else if h < k+d then 1 else 0\ntheorem change (k d h : ℕ) (hd : 0 < d) (hh : 0 < h)\n  (hj : D k d h ≠ D k d (h+1)) :\n  D k d (h+1) - D k d h = -1 ∧\n  (D k d (h-1) - D k d h = 0 ∨ D k d (h-1) - D k d h = 1) ∧\n  (D k d (h+2) - D k d (h+1) = 0 ∨ D k d (h+2) - D k d (h+1) = -1)\nPartner with positive hidden weight decrements h at both endpoints (and the second change is +1), negative increments (first change -1). Need include h=0 with no decrement at either endpoint and d=1 with both endpoints changing.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-several-slack-demand-groups-by-unfiltered-integer-tests",
+    "captured_at": "2026-12-13T21:53:21+00:00",
+    "head": "a21abc16608aecdd6d4c08c5d25df5955351ffa7"
+  }
+}

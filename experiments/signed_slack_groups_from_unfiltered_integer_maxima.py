@@ -11,6 +11,20 @@ from shared_integer_from_numbered_cubic_tables import (
 from signed_directions_in_several_numbered_field_rows import untyped
 
 
+def power_masks(n, t):
+    """All orientations on every unknown subset of at most t positions."""
+    from cyclic_quotient_descent import divide, mul
+    from relative_quotient_padding import irreducible
+    degree = n.bit_length()+t
+    modulus = irreducible(degree)
+    for a in range(1 << degree):
+        powers = [1]
+        for _ in range(n-1):
+            powers.append(divide(mul(a, powers[-1]), modulus)[1])
+        for seed in range(1 << degree):
+            yield tuple(2-4*((seed & v).bit_count() % 2) for v in powers)
+
+
 def masks(n, exponent):
     """The exponent is fixed. Use at most exponent * log_2(2n) buckets."""
     b = n.bit_length()
@@ -36,6 +50,8 @@ def masks(n, exponent):
         for v in vectors():
             for flip in range(1 << t):
                 yield tuple((-x if (flip >> j) & 1 else x) for x, j in zip(v, g))
+    # Sparse groups can be much smaller than the hash range.
+    yield from power_masks(n, t)
 
 
 def probe(ids, maximum, stats, exponent=0):
