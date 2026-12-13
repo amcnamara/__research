@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two weighted rotation odds](../branches/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) give a sharp neighborhood table for the joint two-name law on one received degree-six conflict graph. A half-weight endpoint cuts the worst radius from eight to two.
+
 Family 040. [Four interior levels at the last Hall permission](../branches/four-interior-levels-at-the-last-hall-permission.md). Exactly 133 of 172 finite upper tables allow a continuation. Each of four interior comparisons can change the answer while all reports and corner levels stay fixed.
 
 [Transmit the SAT marker through singleton contacts over a fixed pair graph](../branches/fixed-pairs-on-one-shore-of-the-measured-prism.md), family 947. Each left cell ties two contacts and each right cell picks one of three. A matching weight with a separate factor at every uncovered vertex allows the guarded reduction even over small planar components. The signed comparison preserves the default and changes four singleton targets.

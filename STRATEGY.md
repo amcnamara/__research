@@ -1,5 +1,7 @@
 # Research strategy
 
+Use [the joint endpoint slope](branches/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md#sharp-continuous-bound) to price the two odds from a common deleted graph. The two ratio bounds of Weitz give a tangent above both normalized upper ends. Sum the lines with the actual endpoint weights before inverting. Width below half gives an answer even when twin pruning and the earlier refined midpoint both fail.
+
 ## December 13, 05:27 UTC · Check agreement inside the terminal Hall grid
 
 [For five bounded corners](branches/four-interior-levels-at-the-last-hall-permission.md), one cheap vertical intersection or three specific cheap horizontal intersections force four reports to coincide after the final permission falls. A common answer cannot survive both distinct peak restrictions. Keeping only the corner levels loses both obstructions.

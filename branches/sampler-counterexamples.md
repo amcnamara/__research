@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Weighted rotation graphs](covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) with the same number of flags and the same weighted two-ball have both-absent probabilities above .92232 and below .41755. The old signed midpoint misses by more than .27 in the first graph. The new eight-layer rule covers all positive degree-six two-route instances, including those with arbitrary inactive multiplicities.
+
 [Multiplicity confined to nonzero words](when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) can block the live-sample shortcut even after arbitrary affine pins of rank $m-1$. At $W=2^m$, samples alone need order $2^m$ draws at that rank while a single further equality isolates zero. This obstruction concerns the cut interface. One fixed link of the ordered printer still decides the sign.
 
 Two copies of a [complete bipartite terminal](testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md#evidence-and-limits) with parts two and six give $35/99$ or $65/69$ at the same ordinary tap. The earlier exact and interval rules both suffice because the neighborhoods differ. The counting transfer uses a tuned source and disjoint copies, preserving every flag degree between two and seven. It includes no empirical claim of physically printing a query with more than $10^{58}$ cells.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:27 UTC · The weighted two-route marker
+
+[Eight layers suffice](branches/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) for a classical quarter-error draw of both physical names on every acquired two-route conflict graph of maximum positive degree six. For a marked conflict with an endpoint discounted by inactive multiplicities, two layers suffice. This single-shore computation allows repeated contacts and forced flags. The guarded SAT source still fails the rotation promise.
+
 ## December 13, 05:27 UTC · Four interior levels affect the last permission
 
 [The eighteen-point Hall test](branches/four-interior-levels-at-the-last-hall-permission.md) admits 133 of 172 proposed upper tables across a switch deletion. All have identical reports and corner levels. Four interior levels determine the answer and each alone can reverse it. Fourteen explicit lower tables and two axiom-free Lean lemmas check this finite claim.

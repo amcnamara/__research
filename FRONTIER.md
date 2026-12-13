@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:27 UTC · How far must the degree cap extend?
+
+[The full degree-six result](branches/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) bounds the weighted rotation reader after flag acquisition. Test the last layer where a positive-degree restriction is needed on the acquired graph. Beyond it, compare arbitrary continuations against the signed marker, including the possibility of a count transfer. A wide interval alone does not decide that question.
+
 ## December 13, 05:27 UTC · Another singleton can supply the common report
 
 [The last-switch test](branches/four-interior-levels-at-the-last-hall-permission.md) rules out an exact recurrence using just the six corner levels and eighteen labels. With two named singletons, compare both deletion orders when the three intersections adjacent to one exceptional corner are cheap. An independently legal table on either side need not give a common answer after both deletions.
