@@ -1,0 +1,13 @@
+{
+  "id": "rigid-site-slope-and-gram-budget",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For h positive weights among the other sites, k lower and k+d upper capacity define slope D(k,d,h) = 2 when h<k, 1 when k≤h<k+d, else 0. A single step h→h±1 changes D by 2 only at d=0. At the endpoints k−1,k toggling another member changes D at exactly one and recovers its sign. Prove also (n+12)n < 2(L+1)^2 for n≥120,L≥2n.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-common-total-after-both-fields-split-the-rigid-groups",
+    "captured_at": "2026-12-13T21:38:04+00:00",
+    "head": "ca3158cd5e581e52931604f3c1b073ce719e8742"
+  }
+}
