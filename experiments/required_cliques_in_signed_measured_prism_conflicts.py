@@ -99,12 +99,12 @@ class ConflictShore:
         return word
 
 
-def small_modules(graph):
+def small_modules(graph, limit=None):
     """Close pairs under outside distinguishers. Only take disjoint logarithmic-size blocks."""
     labels = sorted(graph)
     idx = {v: i for i, v in enumerate(labels)}
     adj = [sum(1 << idx[v] for v in graph[u]) for u in labels]
-    bound = max(8, len(labels).bit_length())
+    bound = max(8, len(labels).bit_length()) if limit is None else limit
     remaining = (1 << len(labels))-1
     blocks = []
     while remaining:
