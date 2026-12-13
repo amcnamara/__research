@@ -15138,3 +15138,7 @@ experiments/check_equal_permutation_marginals_on_two_signed_charges.py	947
 lean/SeparateTripleMarginals.lean	947
 decision/testing-two-local-matching-choices-against-both-public-residue-systems	947
 passage/9ff0c4e74374ac43	947
+branches/which-public-filter-is-lost-by-deleting-a-listed-word.md	947
+experiments/check_all_free_bits_and_saturating_quadratic_tests.py	947
+decision/which-public-filter-is-lost-by-deleting-a-listed-word	947
+passage/1123fae7cabd16e3	947

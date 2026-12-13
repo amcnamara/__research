@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:21 UTC · Check every free bit and every word in the minimum quadratic list
+
+[The indexed filter audit](branches/which-public-filter-is-lost-by-deleting-a-listed-word.md) grants the separate task of acquiring a hidden base among mixed rows. The free-bit test uses the known base at each restriction and the numbered indexed reader on both actual gate prints.
+
 ## December 13, 22:18 UTC · Price joint compatibility after recovering both projections
 
 [Six projected words per prime](branches/testing-two-local-matching-choices-against-both-public-residue-systems.md#two-separate-lists-from-the-actual-print) realize the same full local permutation law on either outcome. This retires componentwise agreement as a sufficient channel to the first public address. The general public-pair producer remains open.

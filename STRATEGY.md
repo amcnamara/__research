@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:21 UTC · Check every free bit and every word in the minimum quadratic list
+
+[The indexed filter audit](branches/which-public-filter-is-lost-by-deleting-a-listed-word.md) uses one polynomial per list deletion to verify necessity. On this biclique a uniform draw away from the shared center has sharp worst-case success $8/62$ against quadratic tests.
+
 ## December 13, 22:18 UTC · Test the coupling of actual projection witnesses
 
 [One switch per triple](branches/testing-two-local-matching-choices-against-both-public-residue-systems.md#one-switch-per-triple) leaves one shore to prime three and two to prime five. Their common active switches form a matching. This turns a matching deficit into a mandatory Hamming distance in the original site and leaf names, despite exact agreement of every single component law. Keep constraints spanning multiple components when searching for the public pair.

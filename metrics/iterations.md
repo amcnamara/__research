@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 22:21 UTC · Family 947. [The indexed filter audit](../branches/which-public-filter-is-lost-by-deleting-a-listed-word.md). About 4 active minutes including one prior. 467e329b and 0fbc1865 check 31-word lists against 63 true words in three charts, 930 flat tests and both 44-word signed controls. The two negative prints have no primary solution.
+
 December 13, 22:18 UTC · [Separate full matching laws](../branches/testing-two-local-matching-choices-against-both-public-residue-systems.md), family 947. Dated 9726c7e6. About nine active minutes including one on prior comparisons. First signed separation after 46 seconds. Live 6da3ef99, 7923e794 and 8911ce73. On 180305 clauses the projected profiles stayed at 27 and 6 while the joint count changed from zero to one. The three-choice comparison used 96983 clauses. Checked 48 projection assignments, 72 two-choice distances, both full positive words, both signed leads and all eight shortened verifier calls. Clean archives, Lean at trust zero and Markdown checks passed.
 
 December 13, 22:16 UTC · Family 947. [The joint prime audit](../branches/conditioning-a-common-prime-closure-at-the-original-site-budget.md). About 7 active minutes including one prior. ec41a6ef compared 5,926,068 pin and observation cells, 78,157 negative extensions and both 1,031,825-clause streams. 38c4ad1e gives the width calculation and the obstruction using scores 576 apart on only 564 differing positions.

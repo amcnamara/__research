@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:21 UTC · Check every free bit and every word in the minimum quadratic list
+
+[The indexed filter audit](branches/which-public-filter-is-lost-by-deleting-a-listed-word.md) checks all 124 restrictions in the five-by-five biclique. Each listed word is the only listed hit of some quadratic condition. Both signed files admitted 44 complete words.
+
 ## December 13, 22:18 UTC · Local matching laws agree across incompatible public tests
 
 [Two actual charges per component](branches/testing-two-local-matching-choices-against-both-public-residue-systems.md) suffice for NP-complete joint feasibility on numbered clauses. Each prime supplies six full projection witnesses in polynomial time. Every local permutation occurs once in each list. On the hard negatives every pair of projection solutions differs on at least ten shared names per unit of matching deficit. Singleton images admit a direct test.
