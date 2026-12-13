@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:27 UTC · From one scalar prediction to two verified addresses
+
+[Erase entire incident lines](branches/verifying-a-public-pair-without-a-supplied-lift.md#erase-lines-using-only-predicted-field-points) for a guessed set of field points. The zero-direction line keeps a vote on each untouched point. A good prediction exposes one scalar fiber with error at most 45/128. For public field lists compare reciprocal sizes with the remaining interpolation degree after trying the leading bits.
+
 ## December 13, 20:23 UTC · Keep signed sites in the capacity proof
 
 [The two directions](branches/two-real-capacities-for-one-numbered-demand.md) compare each column of mutually exclusive token choices with a site literal or its complement. Both error budgets are below one for a single real matrix. Round the total only at an integer trial and compare those same labels at both primes.

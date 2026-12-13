@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:27 UTC · From one scalar prediction to two verified addresses
+
+[One verified pair](branches/verifying-a-public-pair-without-a-supplied-lift.md) from the public formula with inverse-polynomial success on every YES and a polynomial clock on both sides suffices for one-sided SAT decision. A known selection gives a deterministic split, and 57 percent agreement with one encoded selection suffices even after unknown row complements. No general public predictor or producer is known.
+
 ## December 13, 20:23 UTC · Real capacity bounds the same signed sum on both sides
 
 [Two sums of quadratic forms](branches/two-real-capacities-for-one-numbered-demand.md) bound every token placement using the same numbered support as the two field trials. The sparse check returns 15 through 28 on 122,315 signed clauses and 30 through 43 on 378,649. One erased exclusion in either direction gives an actual wrong-pin word. This step uses a supplied candidate support and the measured local tables.

@@ -14690,3 +14690,11 @@ lean/TokenMomentInterval.lean	947
 experiments/check_the_real_capacity_interval_on_both_token_injections.py	947
 decision/certifying-both-ends-of-the-real-demand-interval-from-numbered-token-rows	947
 passage/851cb8a23cfa1ded	947
+branches/verifying-a-public-pair-without-a-supplied-lift.md	947
+experiments/verifying_a_public_pair_without_a_supplied_lift.py	947
+experiments/checking_incident_line_erasures_for_public_address_pairs.py	947
+experiments/recovering_a_selector_from_a_public_scalar_prediction.py	947
+lean/PublicPairSplit.lean	947
+experiments/interpolating_public_field_lists_before_a_paired_verification.py	947
+decision/verifying-a-public-pair-without-a-supplied-lift	947
+passage/d424dea8d7db4df5	947

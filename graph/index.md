@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A half-chain split and a scalar list](../branches/verifying-a-public-pair-without-a-supplied-lift.md) transfer a single correlated prediction to both physical verifications. The public prediction and general pair generation remain open.
+
 Family 947. [Two real capacities for one numbered demand](../branches/two-real-capacities-for-one-numbered-demand.md) certify both endpoints for all placements, with signed and erased-exclusion controls.
 
 Family 947. [Bridge-free fixed-length calibration](../branches/removing-exterior-bridges-at-the-mean-four-prism-calibration.md) keeps the conditional six-regular counting transfer with every exterior degree fixed during both probes. The sampler remains open. The exact tests restore counts 8 and 632, including two bridges created at the original cut.
