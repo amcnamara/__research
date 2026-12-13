@@ -14668,3 +14668,6 @@ experiments/closing_the_degree_four_prism_exterior_around_a_deleted_edge.py	947
 experiments/joint_choice_parities_on_a_merged_serial_prism.py	947
 lean/ClosedPrismEdge.lean	947
 lean/MergedOneSidedCorrection.lean	947
+branches/logarithmically-many-parities-on-a-merged-serial-matching.md	947
+decision/testing-logarithmically-many-parities-on-merged-serial-matchings	947
+passage/c6d73f1ab53be8b0	947

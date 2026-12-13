@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:14 UTC · Joint parity after a serial merge
+
+[Logarithmically many independent matching parities](branches/logarithmically-many-parities-on-a-merged-serial-matching.md) now give exact expected-polynomial two-name sampling. The trial has no false positives. A verified hit pays for the original conditional scan, and the reciprocal step restores the exact floor even with zero marked constants. The 11,045-primary controls have syndrome counts 56, 24, 24 and zero on the matching graph.
+
 ## December 13, 20:00 UTC · A prescribed bit can survive loss of the order
 
 **The last audit needed ordered coordinates for the capacity test.** A [polynomial reader](branches/interpolating-the-prescribed-cubic-tensor-from-unordered-interval-sums.md) now certifies the marked bit on a growing family of shuffled cubic systems even when fixed positions supply too few independent equations. The input still includes the syndrome and the mark. The printed binary matrix has row and column weight three, some word has weight at most $N/8$ and every kernel difference changing the mark costs more than $N/4$. The reader can decline. **Unchanged** for producing a first address from a formula, for unrestricted computation and for both project goals.

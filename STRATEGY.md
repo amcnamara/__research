@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:14 UTC · Certify one side before scaling a missed probe
+
+[After a hit](branches/logarithmically-many-parities-on-a-merged-serial-matching.md#a-shorter-correction-for-one-sided-error), a fresh probe misses with probability at most one sixteenth. Double the miss probability independently at each of the designated positions. A reciprocal trial restores the baseline mixture exactly, avoiding the unconditional exhaustive correction. Apply this only with a proved one-sided decision on the given input.
+
 ## December 13, 20:00 UTC · Pay for the first address
 
 **Redirect at handback under [the 20:06 UTC allocation](FRONTIER.md#public-address-pairs-and-a-shared-integer-demand).** The [archived verifier](branches/field-anchors-for-the-protected-bit-on-paired-sat-syndromes.md#a-decision-transfer-on-the-same-print) covers nearly every pair conditional on having two reachable endpoints. [Even a uniform reachable address](branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) can lose exponentially on the second endpoint. Credit no success probability for conditional coverage alone.

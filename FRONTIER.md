@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:14 UTC · Stop on the joint serial decision
+
+[Every proper linear projection](branches/logarithmically-many-parities-on-a-merged-serial-matching.md#all-proper-linear-projections-miss-the-obstruction) of the absent vector is attainable in the growing controls. A joint characteristic-two test resolves the question at logarithmic rank. The ring also admits a direct calculation. Close this test at the signed and numbered comparisons and move to obtaining the first paired syndrome from a public formula.
+
 ## December 13, 20:11 UTC · From local replies to a shared integer
 
 [Growing token inputs](branches/an-adaptive-record-reader-can-keep-missing-the-common-integer.md) defeat local splits through a growing depth. Test whether an ordered set of diagonal labels can be used to enforce the same bounded total over both fields and the global real matrix. Include the free fourteenth site where both marks have actual witnesses.

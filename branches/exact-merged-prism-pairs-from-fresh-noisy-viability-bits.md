@@ -1,5 +1,7 @@
 # Exact merged prism pairs from fresh noisy viability bits
 
+[The one-sided case](logarithmically-many-parities-on-a-merged-serial-matching.md#a-shorter-correction-for-one-sided-error) needs neither the unconditional exceptional scan nor a moved thermal seed. A certified hit and a reciprocal step suffice even at zero temperature.
+
 **Result.** Fix **any** promise subset of the [unpadded serial guards with one permitted successor transposition](exact-two-name-sampling-after-one-serial-prism-cycle-merge.md). Use their registered positive temperature and their two original unobserved names. Let $`c\in\{0,1,2\}`$ count the retained constant primary words. It is computable from the input. Set $r_c=1/(2(1+c))$.
 
 The following tasks are equivalent in polynomial time with the running time conventions below.

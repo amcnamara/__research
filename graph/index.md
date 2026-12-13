@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The joint serial parity reader](../branches/logarithmically-many-parities-on-a-merged-serial-matching.md) connects the [single projection](../branches/a-reused-parity-on-the-merged-serial-prism-guard.md) and [noisy viability transfer](../branches/exact-merged-prism-pairs-from-fresh-noisy-viability-bits.md) to characteristic-two matching coefficients. [Lean](../lean/MergedOneSidedCorrection.lean) checks the one-sided acceptance factor and scan lengths.
+
 Family 947. [Adaptive record replies](../branches/an-adaptive-record-reader-can-keep-missing-the-common-integer.md) preserve both mark trials at depth $\lfloor k/4\rfloor$ with $\Theta(k^3)$ labels. The token exclusions can reveal two complete destinations per query. The same interval permits either modular total separately and excludes a joint total on the wrong branch.
 
 Family 040. [A common ordinary answer and its opposite loss](../branches/a-common-ordinary-hall-answer-and-its-opposite-loss.md) forces switched labels away from two exceptions and requires a retained antipode under mixed payment.
