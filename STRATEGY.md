@@ -1,5 +1,7 @@
 # Research strategy
 
+For [deferred affine signs](branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md), test a representative in superposition with the idle history, then kick a character back through two reversible disclosures of the written circuit. This extracts one phase without naming the representative. For the SAT reduction measure only odd directions at an absent label, since short even directions can survive. Separate this operation from evaluating a complete file and from simulating a known caller that might be rewound.
+
 Find [three-edge matching interfaces](branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md) by adding pairs of fundamental cycle columns. Test each occurring shore size and price private equations modulo degrees before counting. For any nonzero odd signed table, turn its chosen nonzero entry to the triple by two leg subdivisions if needed. Lean verifies the common square scale.
 
 Grant [PR-COMP and its field extension](branches/product-readout.md#pr-comp-degree-preserving-composition-and-deterministic-witnesses) before any triangular-product claim. Fixed-degree tests propagate on genuine representatives even with unrestricted coupling between bounded strongly connected components.

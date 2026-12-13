@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:38 UTC · An ordinary decision equivalence for private file synthesis
+
+[Switching a uniform affine file after a hidden prefix](branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md) is equivalent to SAT in BQP for explicit uniform polynomial circuits at full error 1/10. This holds even for B/16 queries followed by one disclosure of the whole file. Exact synthesis is equivalent to SAT in EQP. Deterministic evaluation of the promised syndrome phase is equivalent to P = NP. An absent label in the fourth-order encoding of a Boolean circuit protects the next forced bit even with multiple witnesses. Flexible bits permit either answer, so the reduction decides ordinary SAT without randomized isolation. A general compiler remains unknown. P = BQP alone has yet to resolve the conditional objective.
+
 ## December 13, 01:36 UTC · Recovered three-edge matching interfaces
 
 The [three-edge contraction](branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md) at 6b3b0a5b recovers the private and shared measurement coordinates on cubic graphs with no smaller cut. The attained rank at 232 and 492 services was five and seven against price two. In both compact numbered layouts one sign exchanged 27 and 9 and moved the requested ground probability from 1/4 to 3/4. All four sampled words failed the clause cutoff.

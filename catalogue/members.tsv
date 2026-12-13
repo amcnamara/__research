@@ -13313,3 +13313,11 @@ experiments/check_punctured_ladders_on_three_edge_connected_prism_grids.py	947
 experiments/check_signed_odd_signatures_and_prism_edge_deletions.py	947
 decision/recovering-three-edge-prism-attachments-with-private-and-shared-parities	947
 passage/1f2aaf86b7543f99	947
+branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md	947
+experiments/reading_a_forced_bit_in_the_phase_of_an_affine_sat_file.py	947
+experiments/check_protected_offset_phases_of_fourth_order_sat_tensors.py	947
+experiments/tagged_rings_for_exact_affine_prism_switches.py	947
+experiments/check_exact_syndrome_switches_on_tagged_rings.py	947
+experiments/check_the_syndrome_phase_at_original_prism_signs.py	947
+decision/decide-ordinary-sat-from-explicit-affine-prism-delay-circuits	947
+passage/74af1aa15ff48b46	947

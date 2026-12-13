@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:38 UTC · Which description is available for reversal?
+
+[An explicit private switch](branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md) at 2a44aef7 would decide ordinary SAT even though the entire disclosed file has an easy linear classifier. The next test grants only a written caller choosing classes adaptively. Can a bounded number of open affine interfaces be simulated for this caller alone? A separate guess for every choice costs exponentially. At a cut through the schedule only the crossing choices need guesses if recursively simulated subintervals have a success effect proportional to identity on every input.
+
 ## December 13, 01:36 UTC · Four-terminal boundary test
 
 [Measured three-edge attachments](branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md) permit all signed odd tables. At four terminals a planar Pfaffian realization imposes an identity. The next useful test needs an acquired cut family with many signed tables satisfying the identity before an internal edge is disabled, and a way to draw the exterior first while charging every remaining shared parity.

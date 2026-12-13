@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Switching a uniform affine prism file](../branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md) at full error 1/10 is equivalent to SAT in BQP for uniformly generated explicit circuits. Interfering two controlled disclosures reads a syndrome phase. A forced-label adaptation of the Kudria–Luo tensor bounds eliminates witness isolation. Tagged rings separate the cost of this phase from finding a short representative.
+
 Family 947. [Recover and contract three-edge matching attachments](../branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md). The recovered split handles signed and zero entries beyond every two-edge chain. Both original compact layouts exchange 27 and 9 after one sign change.
 
 [PR-COMP on triangular four-element products](../branches/product-readout.md#december-13-triangular-product-reuse-check) covers the proposed affine basis by direct composition with the earlier signed reader. Local forces checked separately. Prior coverage, family 815.
