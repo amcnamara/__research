@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Four free Hall blocks at 22 and six between 32 and 33](../branches/a-restricted-descent-before-six-free-hall-blocks.md). The 729-point relaxation charges all 15,625 comparisons. Both actual paired programs pass the signed clauses.
+
 [The affine shift ceiling](../branches/which-affine-syndrome-shifts-fit-the-printed-checks.md) gives 831,872 rank bits with both running parity sets charged. All fixed-argument controls and both corrected file comparisons passed.
 
 [Test one exceptional triangle at the degree-six prism marker](../branches/one-exceptional-triangle-at-the-degree-six-prism-marker.md), family 947. Five closed-root vacancies give a quarter-error counting transfer on one physical pair. The proof prices the default sector and all suffixes. No efficient general sampler follows.

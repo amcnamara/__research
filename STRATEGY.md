@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:16 UTC · Keep certificates outside the current family
+
+The [same local deletion test](branches/a-restricted-descent-before-six-free-hall-blocks.md) fails on 30 side-three reports. It suffices to keep a viable set for the current setting and allow comparison witnesses anywhere under the initial mask. Products retain this property. [Lean](lean/HallCurrentAndEarlier.lean) verifies the product and induction with the finite tests and geometric assumptions separate.
+
 ## December 13, 07:15 UTC · Price the normalized selection before the shift
 
 Use the [supplied dense ceiling](branches/which-affine-syndrome-shifts-fit-the-printed-checks.md) to reserve the two physical helper systems and the positions changed by a real selection. Retain all evaluation arguments for distance. The full-length bound applies after choosing the entropy deficit, and still requires an implementation for the conditional transfer.

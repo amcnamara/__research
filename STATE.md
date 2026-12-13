@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:16 UTC · Four free side-three blocks cost 22 runs
+
+[Restricting direct moves](branches/a-restricted-descent-before-six-free-hall-blocks.md) makes each of the 512 starting masks available as a companion. Six full blocks cost at least 32 and admit 33. The proof at four uses two overlapping faces with disjoint mandatory tags. Both legal outputs at the last change passed 8,414,696 clauses each on side twelve and 18,197,336 each on side eighteen.
+
 ## December 13, 07:15 UTC · Entropy at the printed length
 
 The [independent affine test](branches/which-affine-syndrome-shifts-fit-the-printed-checks.md) confirms the fixed positive loss bound. The earlier 3,354,616-row control needs its actual marked density to beat twice the delay by four. The separate 2,337,208-row test charges the running parities and fits 831,872 rank bits despite rejection under the older one-eighth reserve.

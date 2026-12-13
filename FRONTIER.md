@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:16 UTC · A second deletion at fixed price
+
+[The 729-mask table](branches/a-restricted-descent-before-six-free-hall-blocks.md#where-the-six-block-argument-stops) on two aligned punctures and their meet per coordinate passes every one of 540 triple projections. Force its two favorite names to survive separate same-price deletions. Which new constraint distinguishes the relaxation from an actual selector at 32 runs?
+
 ## December 13, 07:15 UTC · Reachable affine addresses
 
 [The printed schedule test](branches/which-affine-syndrome-shifts-fit-the-printed-checks.md) separates fixed positive loss from uniform sampling. Shrinking the matrix exponent alone would leave the required phase reader open. A distinguishing test must address acquisition of the forced sign or a stronger law on the same family.

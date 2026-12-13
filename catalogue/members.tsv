@@ -14033,3 +14033,8 @@ experiments/check_physical_shift_caps_at_the_marked_affine_syndrome.py	947
 experiments/check_affine_slot_ranks_for_the_delayed_syndrome.py	947
 decision/which-affine-syndrome-shifts-fit-the-printed-checks	947
 passage/fc68dc197ac70118	947
+branches/a-restricted-descent-before-six-free-hall-blocks.md	040
+experiments/check_the_price_gap_on_six_free_hall_blocks.py	040
+lean/HallCurrentAndEarlier.lean	040
+decision/testing-the-shared-inversion-threshold-on-six-free-side-three-hall-blocks	040
+passage/099434da93a8fdd0	040
