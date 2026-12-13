@@ -279,6 +279,8 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Four surviving contacts.** [Cancel common vacancies](branches/cancelling-four-prism-vacancies-at-one-exceptional-triangle.md) before summing over the opposite sector. Three layers settle path-determined marks at degree six. For a mixed tap split the inactive case according to the actual closed flag, allowing a different suffix to have already forbidden it.
 
+**Mixed contact.** [All inactive suffixes carry weight](branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md) even when a second meeting has already forced the orbit vacant. Four contacts suffice. The earlier five-contact obstruction measures path activation alone. The same threshold for a mixed event would require a new comparison.
+
 **When to divert effort.** Review the first substantive result at the next full audit. Continue when a growing family exceeds the strongest applicable sampler, a joint-cost lemma removes a stated assumption, or a scoped obstruction identifies a genuinely different test. A failed decomposition retires that decomposition. If the proposed method needs the unknown marker weight as input and no alternative operation survives, switch at the next eligible handback. Also switch after two substantive follow-ups leave the same guarantee and obstacle in place, under the standing review rule. Record the evidence, the fallback selected and a concrete reopening condition. A test that runs out of time leaves the mathematical claim open.
 
 | Fallback | First decision |

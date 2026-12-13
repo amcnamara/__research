@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:40 UTC · Normalize at the same vacant orbit
+
+[Calculate every inactive share](branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md) with the marked orbit removed. Give a suffix which already deletes it local odds zero and its full normalized share. Three other differing vertices enter a ratio. The earlier spaced reciprocal inequality then applies with a new intercept. Dropping forced zeros costs almost a half on repeated meetings.
+
 ## December 13, 07:37 UTC · Keep the earlier and current quantifiers separate
 
 [Choosing a closed domain](branches/three-domains-for-earlier-hall-witnesses.md) at the first directly covered Hall cube suffices for all later losses. To answer arbitrary outside predecessors, root 511 needs five destinations outside the recurrent masks. Every proper root can use only recurrent destinations.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:40 UTC · A marker shared by a path and an orbit
+
+[Keep all inactive suffixes](branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md) to obtain a classical two-name sampler below 0.24519 total variation at degree six with four surviving contacts and one exceptional triangle. It reads joint absence, including at repeated meetings where the marked position can be off while its partner is already forbidden. The five-contact implication for a path-activation mark is separate.
+
 ## December 13, 07:37 UTC · Which earlier Hall witnesses are needed?
 
 [Closed sets of masks](branches/three-domains-for-earlier-hall-witnesses.md) give another proof of the 32-run lower bound on six side-three blocks. Three 500-mask domains cover all starts. Even correlated domains need $3^h$ choices to cover all tuples of $h$ companion masks. This counts descent certificates.
