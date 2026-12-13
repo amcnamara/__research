@@ -150,6 +150,7 @@ def endpoint():
     assert b < F(2, 15)
     worst = {}
     trials = 0
+    event_max = [F(0)]*8
     for counts in product(range((1 << n)+1), repeat=3):
         if sum(counts) > 1 << n:
             continue
@@ -160,11 +161,22 @@ def endpoint():
         target = [F(c, sum(weights)) for c in weights]
         err = variation(law, target)
         assert err <= F(2, 5)
+        # Any event can be complemented to have value zero at the known setting.
+        for mask in range(1, 8):
+            c = mask.bit_count()
+            rho = F(c, 2*(c+1))
+            hits = sum(t for j, t in enumerate(counts) if (mask >> j) & 1)
+            out = F(int((1 << width)*rho), 1 << width) + F(reserve*hits, 1 << (width+n))
+            mean = sum(target[j+1] for j in range(3) if (mask >> j) & 1)
+            event_max[mask] = max(mean, event_max[mask])
+            assert abs(out-mean) <= rho
         size = sum(weights)
         worst[size] = max(err, worst.get(size, 0))
     raw = [1-3*b, b, b, b]
     assert variation(raw, [F(1, 3)]*3+[0]) > F(2, 5)
     assert trials == 969
+    assert event_max == [F(i.bit_count(), i.bit_count()+1) for i in range(8)]
+    print("maximum frequencies of the eight events vanishing at the default", event_max)
     print("joint-witness histograms, rounded worst by support size", trials, worst)
 
 
