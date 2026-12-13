@@ -92,6 +92,13 @@ def preceding_slices():
             if not y & ~x:
                 compare(row, col)
                 checks += sum(le(b, a) for a, b in product(row, col))
+    # Run one admissible path 15 -> 7 -> 3.  At corner e, too large at
+    # 7, we also have to restrict its earlier certificate at 15 to 11.
+    for x, w, y in ((15, 14, 7), (7, 7, 3), (15, 14, 11), (3, 13, 0)):
+        assert y in losses(x, w)
+        assert {tables[x][m][1] for m in INNER if tables[x][m][0] > 8+PRICE[x]} == {256+w}
+    assert all(tables[15][m] == (11, 263) for m in adjacent(e))
+    assert 11 in losses(15, 7)
     for x, y in ((15, 7), (15, 11)):
         assert all(tables[y][g][0] <= 9+PRICE[y] or
                    all(tables[x][m][0] == 8+PRICE[x] for m in adjacent(g)) for g in CORNERS)
