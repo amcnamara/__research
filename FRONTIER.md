@@ -866,6 +866,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 04:59 UTC · Seek signed implications behind the remaining ternary rows
+
+[First replacement on a binary guard](branches/reading-the-guarded-sat-marker-after-both-prism-splits.md) already works when every raw color rank grows and a complete binary-pair source forces growing boundary width in every unsimplified edge join. On the cyclic positive ternaries the current private-slack rule leaves one disjoint gate row per clause. Recover signed constraints from the ordered cycle names and check a polynomial extension procedure on both marked sectors. Preserve each distinct solution and the actual tap polarity. A supplied Horn formula would skip the acquisition step.
+
 **December 13, 04:43 UTC.** [The corrected projection](branches/extra-agreeing-sat-slices-at-full-degree-field-points.md) shows that a pair marginal can admit the extra report where the original third-order table misses it. Can the projected reader identify a verifying hyperplane without enumerating every codimension-one subspace? This is open even though the signed example itself has an elementary solution.
 
 ## December 13, 04:34 UTC · Where the quarter-error rule stops

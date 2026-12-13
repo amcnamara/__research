@@ -13626,3 +13626,9 @@ lean/HallMatchingAlongEqualLevels.lean	040
 experiments/check_all_top_tags_and_neighbor_reports_on_the_hall_face.py	040
 decision/when-all-neighboring-hall-reports-still-fail-to-glue	040
 passage/fb9d0c8a798fd6c2	040
+branches/reading-the-guarded-sat-marker-after-both-prism-splits.md	947
+experiments/reading_the_guarded_split_twice_at_the_numbered_prism_marker.py	947
+experiments/check_the_guarded_split_twice_at_the_numbered_prism_marker.py	947
+lean/GuardedPrismReplacement.lean	947
+decision/testing-the-actual-guarded-three-cycle-image-against-the-rotation-readers	947
+passage/a09c79e7775652db	947

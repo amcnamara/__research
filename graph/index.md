@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Guarded clauses after two prism splits](../branches/reading-the-guarded-sat-marker-after-both-prism-splits.md) use the [numbered triple labels](../branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) to recover cycle equations. Polynomial-delay enumeration after propagation gives the exact two-name law by first reservoir replacement and a thermal correction. Binary CNF and logarithmic total excess width qualify even outside both rotation readers.
+
 [Hall reports across equal-level walks](../branches/when-all-neighboring-hall-reports-still-fail-to-glue.md) checks the two-block bound without pinning a top word or block. Two independent restricted controls separate comparable neighborhoods from a whole connected component and one direction of the continuation tests from both.
 
 [One both-absent rotation on bipartite cycles](../branches/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md) moves the [two-shore count comparison](../branches/bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) inside one surviving shore. A quarter-error sampler recovers relative bipartite counts. The converse uses induced graphs and a positive-gap race. In the finite frame, changing 3,360 partners shifts the XOR at names 162119 and 162120 from $1/6$ to $1/4$.

@@ -1,5 +1,7 @@
 # Reading the colored join and its marker from unordered numbered measurements
 
+The [inverse for the actual double split](reading-the-guarded-sat-marker-after-both-prism-splits.md) reads cycle names from these labelled triples and samples the two physical addresses exactly on guarded binary formulas. The marker odds use one default and a first replacement from a polynomial-delay stream.
+
 On [cells with at most two routed colors](when-a-two-route-prism-marker-needs-no-completion-count.md) the recovered inversion bit and a local interval can already suffice for the two-name law. The argument uses the same lift and temperature bound.
 
 December 13 UTC, family 947. [Reader](../experiments/receiving_colored_prism_joins_from_numbered_measurements.py) · [Packed signed input](../experiments/packed_numbered_prism_three_cycle_inputs.py) · [Lean checks](../lean/UnorderedPrismPairs.lean)

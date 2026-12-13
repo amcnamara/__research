@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:59 UTC · Sampling the binary guard from the measured prism
+
+[Both splits can be inverted](branches/reading-the-guarded-sat-marker-after-both-prism-splits.md) on the numbered SAT reduction with unordered measurements. The duplicated constant equation rules out both rotation tests in all six service orders. Propagation and private slack elimination give exact classical sampling of the two physical names in expected polynomial time on binary CNF and at logarithmic total excess clause width. A fixed polynomial time coin gives strict joint error below $1/4$. This recovers the requested marginal on a tractable part of the reduction. Unrestricted SAT and both project objectives remain open.
+
 ## December 13, 04:58 UTC · Eighteen Hall runs with every top choice free
 
 [The independent matching test](branches/when-all-neighboring-hall-reports-still-fail-to-glue.md) verified the lower bound on two free ordered four-by-four blocks with no symmetry reduction. The check replayed 704,539 proof additions. A common report on every comparable neighborhood allows an apparent 15-run residual, but a matching spread across two steps rules out a single choice on that component. Dropping either direction of the continuation tests also admits a table. The inversion cost stays at five.

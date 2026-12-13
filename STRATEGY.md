@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:59 UTC · Enumerate until the default is displaced
+
+For a [unique unmarked default](branches/reading-the-guarded-sat-marker-after-both-prism-splits.md#draw-the-pair-before-knowing-the-count), polynomial delay to distinct marked solutions suffices. Replace the default at arrival $j$ with probability $1/(j+1)$ and stop. The survival probability after $W$ arrivals is $1/(1+W)$, and the harmonic expected work is polynomial in the bit length of the count. A fresh survival test on the higher-energy arm fixes the normalization. This avoids counting completions when only the two names are needed. The first marked word selected this way is biased.
+
 ## December 13, 04:58 UTC · Propagate the actual Hall word across each level
 
 [The two-step obstruction](branches/when-all-neighboring-hall-reports-still-fail-to-glue.md) defeats a block tag plus a separately chosen witness on every comparable neighborhood. Retain equality of all selected names along walks and test continuations on either axis. The two free blocks have exact price 18. The fixed double-hole question concerns a different starting face.
