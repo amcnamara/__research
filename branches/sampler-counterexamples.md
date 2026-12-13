@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The pool contact at primary 83](exact-two-name-sampling-after-one-serial-prism-cycle-merge.md#reproduction-and-limits) rules out simply dropping whole cores after a single last-to-first transposition. Two nonconstant cores survive, with counts reduced from 165,888 and 248,832 to 62,208 and 82,944. The signed floor odds are 145,153 to one including the retained constant. Four checked positive-gap seeds satisfy the edited comparisons while violating the displaced two. Reusing the old thermal support also fails.
+
 [One private contact](charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md#exact-controls-and-limits) invalidates merging the three nonempty remote occupations into three copies of the common-only row. On the direct 12-site control this gives 262/463 against 260/459. At one further step it gives 393/728 against 391/722. Both are underestimates. The small cases still pass the earlier cheap interval. The conditional reader also pays for the asymmetric 99-cell failures.
 
 [Without the arm assignment](testing-exclusive-occupation-of-two-remote-prism-hubs.md#comparisons-and-the-missing-implication), substituting certain vacancy when the hub occurs predicts .612094 instead of .940487 on a connected 15-vertex weighted graph. The two signs miss by .32839 even with the exact conditional input to that formula. This leaves other readers open.

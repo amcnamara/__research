@@ -14331,3 +14331,9 @@ experiments/reading_one_extra_neighbor_of_nonadjacent_prism_hubs.py	947
 experiments/check_prism_hubs_with_one_extra_neighbor.py	947
 decision/charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites	947
 passage/4a8fa8233c076c58	947
+branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md	947
+experiments/exact_pair_after_one_transposed_serial_prism_successor.py	947
+experiments/check_a_merged_prism_marker_with_pinned_pool_choices.py	947
+lean/MergedPrismSignals.lean	947
+decision/exact-sampling-at-a-serial-prism-marker-after-one-nonconstant-survives	947
+passage/601b700d8f3c646f	947

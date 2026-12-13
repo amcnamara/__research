@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 09:06 UTC · Count lock and pool choices within each local pattern
+
+[Restore the two signals](branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md#project-a-pattern-with-exact-weights) and partition accepted words by at most six primary bits. Clearing untested switches projects each pattern to the core. Restore the pins in the two strip counts. Deduct prepaid mass just once, identifying a known group by both pattern and core. A surviving group loses at most 38 bits, so one decision still covers the empty fork searches. Thermal proposals use the edited observations.
+
 ## December 13, 09:05 UTC · Keep the second unit during the private vacancy test
 
 [The private site](branches/charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md#a-group-containing-the-private-unit) is measured with the common hub still present. Then compute the shared group vacancy with both hubs removed and the private site vacant. The same conditional weight pays for the two completions in which the first hub is active. A cubic inequality separates the two vacancy exponents for the integer check.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Exact two-name sampling after one merge](../branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md) combines [the recovered equality](../branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md) with [delayed fork search](../branches/paying-for-unknown-blue-forks-from-one-viable-prism-core.md). One post-edit survival decision suffices at the original heat. [The finite count identity](../lean/MergedPrismSignals.lean) keeps distinct local patterns of the same core separate.
+
 Family 947. [The extra private site](../branches/charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md) preserves the classical quarter draw on two nonadjacent remote prism units. One conditional vacancy retains the second hub. Integer inequalities bound 1,386 patterns and the recovered signed controls include both marker values.
 
 Family 947. [Price two free syndrome positions](../branches/two-fifths-error-with-two-unpinned-syndrome-positions.md). [Two linked copies](../branches/two-independent-taps-for-the-pinned-prism-sampler.md) cross the quarter threshold. Three guarded totals realize every support containing the displayed address. Four-prefix deletion transfers any fixed positive error below $2/5$ to SAT decision. The endpoint uses one trial of two random words.

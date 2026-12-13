@@ -1,5 +1,7 @@
 # A single merged cycle at the original serial prism tap
 
+[The exact conditional sampler](exact-two-name-sampling-after-one-serial-prism-cycle-merge.md) now handles the original heat with one correct answer on post-edit nonconstant survival. Each live pattern of at most six primary bits retains the group bound below. Use edited observations for all positive-gap seeds.
+
 **Decision.** Keep the same two physical addresses, the fourteen comparisons within their bundle, every target and the original printed clauses. One transposition of two successor images changes only sixty measured pairs. It can force an equality on the [always viable switched guards](reading-a-serial-prism-branch-with-two-unobserved-names.md) and leave zero, one or both of the constant primary words. Given $c$ retained constants, the sharp total variation threshold for the two-name law is $1/(2(c+1))$. The threshold is attained classically. A uniform quantum sampler improving it by an inverse polynomial would put SAT in BQP.
 
 The transposition changes a **feasibility test**. It can remove all nonconstant assignments. If even one nonconstant survives, its completions already suffice for inverse-polynomial accuracy. In particular this edit does not read an arbitrary internal branch while preserving the accepted words. It produces one six-cycle. Under an immutable three-cycle promise the proposed edit is impossible.

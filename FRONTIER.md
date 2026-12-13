@@ -1438,6 +1438,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 09:06 UTC · Acquiring a surviving group on mixed blue starts
+
+[Exact sampling after a merge](branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md#a-growing-automatic-case-and-a-failed-trial) now needs only the survival decision, or a single certified group. Neither uniform start finds the 717,120 nonconstant assignments in the 141-site negative-start test. Which structural restriction on the received mixed clauses permits finding such a group while excluding the one-swap SAT reduction?
+
 ## December 13, 08:42 UTC · Exact sampling at a surviving merged cycle
 
 [One surviving nonconstant](branches/a-single-merged-cycle-at-the-original-serial-prism-tap.md#why-preserving-a-nonconstant-assignment-changes-the-conclusion) gives exponentially many primary words after one transposition. Can the signed reader compile the equality to local pins, retaining the exact charge for empty fork searches and hot restarts? The one-swap hardness controls change the answer to the nonconstant feasibility question.

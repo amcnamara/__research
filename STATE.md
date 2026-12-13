@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 09:06 UTC · Exact two-name sampling after a serial cycle merge
+
+[One correct bit on nonconstant survival](branches/exact-two-name-sampling-after-one-serial-prism-cycle-merge.md) suffices for an exact classical draw in expected polynomial time at the original positive temperature. This covers one last-to-first transposition, including tests of two internal guard signals. Uniform blue starts suffice on a growing family with a pinned pool switch. Deciding survival after an arbitrary such edit remains NP-hard.
+
 ## December 13, 09:05 UTC · One unequal neighbor on the two distant prism units
 
 [The signed pair still admits a polynomial classical draw](branches/charging-one-private-neighbor-of-two-nonadjacent-remote-prism-sites.md) with total variation below .249949. The two remote units are nonadjacent, their neighborhoods differ by one site and all other unit degrees are at most six. On the 99-cell controls the previous midpoint misses by .28805 or .29178. Keeping all four occupations gives certified error below .22070 at both signs. This extends the calibrated one-shore result. The project objectives remain open.
