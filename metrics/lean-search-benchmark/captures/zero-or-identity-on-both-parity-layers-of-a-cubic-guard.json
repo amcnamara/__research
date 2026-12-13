@@ -1,0 +1,13 @@
+{
+  "id": "zero-or-identity-on-both-parity-layers-of-a-cubic-guard",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a connected cubic graph let X index two-bit flows p and f, with every edge evaluation p_e surjective onto the four labels. Both p(x) and f(x) satisfy zero XOR around each vertex. Assume det(f_e(x),p_e(y)) = det(p_e(x),f_e(y)) for every edge and inputs, and det(f_e(x),p_e(x))=0. Prove that either f is identically zero or f_e(x)=p_e(x) everywhere. Do not assume a common edge basis for the transformation or idempotence. This is the centroid step for the original coupled disjunctions.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-classical-solvers-on-the-recovered-coupled-coloring-guard",
+    "captured_at": "2026-12-13T18:58:10+00:00",
+    "head": "c1db413f5194ce2547ab7578a7f13c28b97a91b8"
+  }
+}
