@@ -1,0 +1,13 @@
+{
+  "id": "pfaffian-observations-of-hidden-boolean-rows",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For an alternating GF(2)-valued bilinear pairing, prove that its four-point Pfaffian is an alternating multilinear form, that the Pfaffian vanishes on a decomposable polar row u∧v, and that on a hidden four-set with zero base terms and rank-four exceptional polar it equals the exceptional Boolean coefficient. Search using polar : V → V → Bool and products of two affine forms.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exposing-a-hidden-exceptional-quadratic-by-polar-minors",
+    "captured_at": "2026-12-13T22:06:25+00:00",
+    "head": "38a56f142ddfa601c3ea8271c47a6f0b0e53562c"
+  }
+}
