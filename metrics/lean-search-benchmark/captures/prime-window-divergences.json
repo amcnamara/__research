@@ -1,0 +1,13 @@
+{
+  "id": "prime-window-divergences",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On finite sets of edges and vertices with out-positive signs, a proposed bounded error vector has entries in [-2,2] and each vertex divergence is congruent modulo p>=17 to an integer prescribed in [-8,8]. Assuming each vertex has four incident edges, prove that the total prescribed demand on any cut cannot exceed twice the number of crossing edges. Derive rejection when the cut demand exceeds this by one.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/producing-a-public-pair-when-the-five-middle-planes-are-inconsistent",
+    "captured_at": "2026-12-13T22:05:17+00:00",
+    "head": "3a8fa1a4484e8bd137c8144b41ec0129c593f3c4"
+  }
+}
