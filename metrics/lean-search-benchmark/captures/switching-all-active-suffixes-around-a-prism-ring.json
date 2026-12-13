@@ -1,0 +1,13 @@
+{
+  "id": "switching-all-active-suffixes-around-a-prism-ring",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem ring (a : ℕ → ℕ) (p : ℕ) (h : ∀ i, i < p → a i ≤ a (i+1))\n    (close : a p = a 0) : ∀ i, i ≤ p → a i = a 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-the-prism-marker-from-arbitrarily-many-path-contacts",
+    "captured_at": "2026-12-13T19:41:19+00:00",
+    "head": "f9e404cad8f3135438f47a5335faddc60f9e7986"
+  }
+}
