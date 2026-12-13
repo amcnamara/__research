@@ -13235,3 +13235,16 @@ experiments/check_feasible_parity_rank_for_planar_prism_matchings.py	947
 lean/AttainedPrismRank.lean	947
 decision/attained-parity-rank-on-numbered-planar-prism-matchings	947
 passage/a5fc01ffc9bc3ffc	947
+branches/how-far-a-delayed-prism-reader-can-go-before-revealing-the-file.md	947
+branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md	947
+experiments/approximate_prism_interfaces_against_disclosure.py	947
+experiments/check_coherent_prism_choices_against_file_disclosure.py	947
+experiments/check_learned_matching_signs_on_measured_prefixes.py	947
+experiments/check_nonplanar_matching_signs_at_measured_prism_names.py	947
+experiments/check_sign_learning_on_nonplanar_prism_grids.py	947
+experiments/check_sorted_buffer_centers_by_bit_index.py	947
+experiments/learning_nonplanar_pfaffian_signs_only_on_the_measured_prism_sector.py	947
+experiments/three_positive_uses_for_a_guarded_prism_marker.py	947
+lean/PrismSectorPrefixSign.lean	947
+lean/ProvisionalSignBudget.lean	947
+lean/ThreePositivePrismTags.lean	947

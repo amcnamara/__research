@@ -1,0 +1,56 @@
+{
+  "format_version": 1,
+  "scope": "Supervisor local Lean-only lexical search",
+  "recorded_at_utc": "2026-12-13T01:05:35Z",
+  "source": {
+    "repository": "https://github.com/amcnamara/__research",
+    "commit": "8953b30b05315c666f0d1c987628065b0de63086",
+    "lean_git_tree": "0949a3b64e176c37a49fa43487fcf42f19395583",
+    "file_count": 246,
+    "passage_count": 4330,
+    "ordered_passages_sha256": "1720dc994d4d63dd9f7235e646545689998c277da61d8518769acc91b0a7400b",
+    "passage_encoding": "file_rows({'lean'}) in insertion order, each row a compact UTF-8 JSON array with ensure_ascii=False and one trailing LF",
+    "declaration_count": 2840,
+    "ordered_declarations_sha256": "65cee80d61cb4569677a95ee396d97f223f619c4f8b92b8080e625937f231aac"
+  },
+  "retrieval": {
+    "entrypoint": "graph/search_archive.py",
+    "arguments": [
+      "--source",
+      "lean",
+      "--limit",
+      "5"
+    ],
+    "engine": "SQLite FTS5/BM25",
+    "python_version": "3.14.0",
+    "sqlite_version": "3.51.1",
+    "embedding_model": null,
+    "result_unit": "named Lean declaration",
+    "declaration_extractor": "graph/lean_declarations.py",
+    "extractor_blob": "811485cb5b3a06e7c0272435451f4a116a408ce2"
+  },
+  "queries": [
+    {
+      "query": "in a nested family of sets, every element of a later nonempty set equals the sole member of an earlier set",
+      "ranked_targets": [
+        "lean/InstalledAugmentingPathCertificates.lean:10",
+        "lean/AdaptiveOracleCertificates.lean:101",
+        "lean/MeasuredPlanarSatLanePrices.lean:16",
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:22",
+        "lean/OddCooccurrenceCorners.lean:37"
+      ],
+      "stdout_sha256": "b90a02e2065dac58d761583e380aa00ffe5f0fd95d1db876a59cd6285e4bb2f3"
+    },
+    {
+      "query": "bucket nested occupied winner",
+      "ranked_targets": [
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PartialSignedCurrentReports.lean:13",
+        "lean/DispersedOddRowLoss.lean:26",
+        "lean/PartialSignedCurrentReports.lean:10"
+      ],
+      "stdout_sha256": "1799ec1c08434059b3f5949e6fca718fe18fbabf0626530b21f21b481c4adb7e"
+    }
+  ]
+}
