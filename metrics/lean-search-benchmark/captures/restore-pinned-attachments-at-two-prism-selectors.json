@@ -1,0 +1,13 @@
+{
+  "id": "restore-pinned-attachments-at-two-prism-selectors",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "After arbitrary internal pins, an attachment to a pair of Boolean selector names returns an optional local word for each of four ordered endpoint choices, sound and complete for local extension. One name may be repeated to represent a unary attachment. Prove that a selector assignment satisfies exactly the forbidden-pair clauses if and only if all attachments admit a simultaneous collection of pinned interior words extending that selector assignment. Cover repeated endpoint pairs and empty tables.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/eliminating-two-selector-boundaries-in-a-numbered-prism-guard",
+    "captured_at": "2026-12-13T07:47:22+00:00",
+    "head": "6d36b1353ee3ba829b55265ff2c7c815a28f7381"
+  }
+}
