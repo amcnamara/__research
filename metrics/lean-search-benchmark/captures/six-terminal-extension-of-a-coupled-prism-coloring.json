@@ -1,0 +1,13 @@
+{
+  "id": "six-terminal-extension-of-a-coupled-prism-coloring",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "-- A Petersen graph with two nonadjacent vertices removed, transmitted color t.\na b c d e f : Fin 3\nt := xor3 a b c\n⊢ numExtensions a b c d e f =\n    if t ≠ 0 ∧ t = xor3 d e f ∧ ((col a = t) ≠ (col d = t)) then 1 else 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph",
+    "captured_at": "2026-12-13T18:53:24+00:00",
+    "head": "76eb775125a3f77727baba71e217c9c00fd4539c"
+  }
+}
