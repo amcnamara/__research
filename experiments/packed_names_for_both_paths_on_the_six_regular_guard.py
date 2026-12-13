@@ -106,19 +106,19 @@ class CheckBundles:
     def __init__(self,program):
         self.program = program
         job = program.prism()
-        assert job.spare==0
+        assert job.spare in (0,3)
         self.probe = job.probe
         self.links = np.asarray(job.checks,dtype=np.int32)
         self.V = v = job.circuit.variables
         assert len(self.links)==4*v+2 and v==9*program.m
-        assert job.ground_factor==27<<v
+        assert job.ground_factor==3**(3+job.spare)<<v
         c = nx.bipartite.color(job.prism)
         self.old = np.asarray([c[i] for i in range(len(c))], dtype=np.uint8)
         self.first = np.fromiter((c[x] for x,y in job.prism.edges()),dtype=np.uint8)
         self.rows = np.asarray(job.circuit.clauses,dtype=np.int32)-1
         assert self.rows.shape==(v,3)
         self.N = len(c)+12*len(self.first)
-        assert self.N==342*program.m+38
+        assert self.N==342*program.m+38*(1+job.spare//3)
         assert np.unique(self.links[:,:2]).size==2*len(self.links)
         assert not (self.links[:,:2]==self.probe[0]).any()
         self.fills = calibration()
@@ -133,10 +133,10 @@ class CheckBundles:
         truth = service[self.rows]
         assert np.all(truth.sum(axis=1)==1)
         requested = np.empty(len(self.first),dtype=np.int8)
-        requested[:3] = -1
+        requested.fill(-1)  # calibration and spare edges stay unrestricted
         requested[3:3+2*v:2] = service
         requested[4:3+2*v:2] = 1-service
-        requested[3+2*v:] = 2+np.argmax(truth,axis=1)
+        requested[3+2*v:3+3*v] = 2+np.argmax(truth,axis=1)
         digits = np.array([[self.fills[b,k][0] for k in range(-1,5)] for b in (0,1)],dtype=np.uint16)
         wire = digits[self.first,1+requested]
         spins = np.empty(self.N,dtype=np.uint8)
