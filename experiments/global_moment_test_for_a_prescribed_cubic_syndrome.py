@@ -107,10 +107,22 @@ def equations(tables, r):
             yield row(*[(i, j, c) for (i, j), c in zip(positions, b)]), F(0)
 
 
-def orthogonal(tables, r):
+def orthogonal(tables, r, total=None):
     """Gram-Schmidt also checks consistency of dependent equations."""
     rows = []
-    for a, b in equations(tables, r):
+    def augmented():
+        yield from equations(tables, r)
+        if total is not None:
+            support, value = total
+            row = [F(0)]*(r*r)
+            for item in support:
+                i, bit = (item, 1) if isinstance(item, int) else item
+                assert 0 <= i < r-1 and bit in (0, 1)
+                row[(r+1)*(i+1)] += 2*bit-1
+                value -= 1-bit
+            yield row, F(value)
+
+    for a, b in augmented():
         for u, v, square in rows:
             coeff = dot(a, u)/square
             if coeff:
@@ -144,12 +156,12 @@ def direction(matrix):
     return None
 
 
-def gram_screen(tables, r, stats):
+def gram_screen(tables, r, stats, *, total=None):
     """False certifies rejection. True is inconclusive."""
     if tables is None:
         stats['failure'] = 'local'
         return False
-    rows = orthogonal(tables, r)
+    rows = orthogonal(tables, r, total)
     if rows is None:
         stats['failure'] = 'linear'
         return False
