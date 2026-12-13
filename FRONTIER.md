@@ -1,5 +1,7 @@
 # Research frontier
 
+[The public subspace reader](branches/one-public-selector-before-completing-the-multiplication-table.md) needs a true evaluation nonzero somewhere on its stable space. The affine-product comparison already gives a false sole label under all degree-preserving affine multipliers. The remaining problem is finding a word when all those polynomials vanish on every solution. A bound on one residual parameter after adding them would give a conditional extension.
+
 ## December 13, 21:38 UTC · Locate the support boundary for scalar queries
 
 [Both marks on paired lists](branches/two-hits-in-the-same-token-row.md) give an exponential obstruction when each scalar measurement omits a fixed fraction of the sites. The bound remains superpolynomial for more than order $\sqrt{m\log m}$ omissions, and the full-support measurement succeeds. The numbered conflict reader already succeeds on the same family. The lower bound concerns the measured search for signs alone.

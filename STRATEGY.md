@@ -1,5 +1,7 @@
 # Research strategy
 
+Before completing the public border compute [the largest space of lower-degree products preserved by the variables](branches/one-public-selector-before-completing-the-multiplication-table.md). Test simultaneous left eigenvectors against the original clauses. A right eigenvector can miss the genuine label at the same degree. One extra degree suffices to carry every visible genuine label to the right. If all leaves fail, the entire space must vanish at every real assignment. These additional equations can still assist a residual solver.
+
 ## December 13, 21:38 UTC · Separate raw conflicts from the reach of scalar observations
 
 [With a forbidden partner per hit](branches/two-hits-in-the-same-token-row.md), any two adjacent choices in a token row expose the entire row by intersection. On this family observing both settings and allowing repeated terms still leaves every measurement of at most $k+13$ sites in its full range. Full-support logs use at most $m+1$ calls to recover and test the decisive direction.

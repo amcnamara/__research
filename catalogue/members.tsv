@@ -14977,3 +14977,12 @@ experiments/check_gram_prefixes_when_the_rows_are_paired.py	947
 decision/recovering-both-token-bounds-when-no-single-neighborhood-is-a-row	947
 passage/b33358b0c8be928f	947
 experiments/check_one_extra_site_after_a_paired_token_collision.py	947
+branches/one-public-selector-before-completing-the-multiplication-table.md	947
+experiments/closed_public_products_below_the_last_degree.py	947
+experiments/checking_left_and_right_actions_before_monomial_completion.py	947
+experiments/acquiring_a_partial_multiplication_space_from_signed_triples.py	947
+experiments/testing_public_signed_triples_without_a_complete_border.py	947
+experiments/two_dimensional_actions_inside_a_hidden_sum_of_public_cells.py	947
+lean/OneMoreDegreeOfPublicBooleanProducts.lean	947
+decision/recovering-a-public-selector-from-a-closed-subspace-before-the-full-border	947
+passage/76d1f1e25695252b	947

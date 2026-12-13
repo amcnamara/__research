@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:41 UTC · A public selector on a partial multiplication space
+
+[The stable subspace test](branches/one-public-selector-before-completing-the-multiplication-table.md) recovers every solution evaluating some vector of that space to one, in polynomial time on both outcomes at fixed degree. Both signed orientations passed the shortened verifier. The initial table can still be exponential on a unique-solution family in the recovered quadratic variables. There are satisfiable systems with no visible point. This leaves the unrestricted public pair open.
+
 ## December 13, 21:38 UTC · Two hits recover both numbered capacities
 
 [Paired tokens](branches/two-hits-in-the-same-token-row.md) add a cross-row exclusion at every hit. The two earlier searches declined both measurements, while intersections recovered all ninety rows on 103 shuffled sites. With 3, 4 and 5 groups, a swap turned each passing word into one missing exactly one new contact. Full-support Gram logs also recover the signs.

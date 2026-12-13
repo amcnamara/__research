@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The side of a public multiplication action matters](one-public-selector-before-completing-the-multiplication-table.md#why-one-extra-degree-suffices). On five variables the only right label is the invalid mask 6. The only left label gives the genuine mask 1. One more degree transfers the latter to the right. With $k$ linked copies there are $k$ true left labels and $k$ false right labels, while the other $2^{3k}$ true points vanish on the whole stable space.
+
 [Repeated switches with a shared anchor](real-capacity-at-both-branches-of-a-hidden-public-switch.md#compile-both-branches-and-link-their-answers) give equal immediate unit closures and feasible fractional clique capacities at the wrong signs. Blind simultaneous tie choices have success $2^{-m}$ under independent sign flips. The actual unit search fails in both tested one-switch orientations. The regular spectral reader recovers the three real source assignments. A four-layer attempt had a negative eigenvalue despite a genuine word. Seven layers restore saturation.
 
 [Uniform order on a merged ternary grid](signed-ternary-words-when-neither-public-switch-setting-propagates.md#without-the-extra-exclusions) gives the larger unit closure at most $3^{-\lceil N/13\rceil}$ success after both a correct shift and all copy identifications. The integral carrier reader returns the first public pair from the original rows.
