@@ -13590,3 +13590,8 @@ experiments/independent_sets_on_paired_rotation_contacts.py	947
 experiments/check_paths_and_cycles_on_reciprocal_prism_contacts.py	947
 decision/recover-independent-set-counts-from-a-single-silent-prism-rotation	947
 passage/d55c4a2a875c48ed	947
+branches/extra-agreeing-sat-slices-at-full-degree-field-points.md	947
+lean/CorrectingACubicProjection.lean	947
+experiments/check_projected_sat_slices_at_full_degree_field_points.py	947
+decision/extra-agreeing-sat-slices-at-full-degree-field-points	947
+passage/fb8c1f03acbdc151	947

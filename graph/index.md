@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Correcting a cubic SAT projection](../branches/extra-agreeing-sat-slices-at-full-degree-field-points.md) uses the symmetric double-contraction identity and the original block constraints. Every pair marginal survives the correction. The signed original formulas give rank 899 on positions of full field degree alone, excluding the all-survivor fit. The rank-107 control still reaches the full budget.
+
 [Read independent set counts from one silent prism rotation](../branches/counting-independent-sets-through-one-silent-reciprocal-prism-rotation.md), family 947. Two nominations contract to outdegree at most two with one lift per independent set before the common factor. A four-neighbor mark suffices for the reverse comparison using copied trees and a cycle opening even at saturated degree. The actual ten-cell forced flag changes the elementary coin.
 
 [The both-absent rotation at four common neighbors](../branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md) compares two sets of completions in one connected graph. A quarter-error quantum sampler for that marker would decide independent-set thresholds in BQP. [Lean](../lean/UnitConflictMarker.lean) checks the margin from the raw weights. The [numbered nine-cell controls](../experiments/check_unit_conflict_marker_on_the_numbered_prism.py) check the signed address convention and original verifier. The failure of the previous range estimate uses a separate ordered program.

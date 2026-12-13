@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:43 UTC · Identify the right hyperplane among agreeing reports
+
+[Full-degree evaluations](branches/extra-agreeing-sat-slices-at-full-degree-field-points.md) can already supply the extra report that defeats interpolation on the unique SAT example. Filtering out small subfields or checking transpose agreement leaves this obstruction intact. A recovery proposal must justify which compatible reports it may drop or obtain the protected sign directly.
+
 ## December 13, 04:43 UTC · Use a directed cycle when every outlet is occupied
 
 [The one-rotation comparison](branches/counting-independent-sets-through-one-silent-reciprocal-prism-rotation.md) attaches a tree to a queried vertex using one free outgoing edge. If there is no sink, open a directed cycle, query both endpoints by reversing the remaining path, then recover the deleted edge's contribution by a conditional probability. This reaches saturated graphs at the same orientation bound. Remove forced flags before using the marked interval.

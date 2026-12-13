@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:43 UTC · An agreeing SAT report away from the small subfields
+
+[The independent field test](branches/extra-agreeing-sat-slices-at-full-degree-field-points.md) rebuilt both 121-clause signs from their literal rows. For each false tag a legal correction preserves the pair marginals while killing the slice at a common point of degree 16. Across both formulas and both tags 256 addresses work. One raises the true hyperplane rank from 898 to 899 and makes the all-report homogeneous fit impossible for every representative. A separate 108-label case recovers its unique solution. The correction is Lean-checked.
+
 ## December 13, 04:43 UTC · One unused rotation measures an independent set count
 
 [Two nominations per reciprocal cell](branches/counting-independent-sets-through-one-silent-reciprocal-prism-rotation.md) recover exactly the uniform independent set law on graphs admitting at most two outgoing edges per vertex. A nominated tap permits quarter error directly. For the unused rotation, three other live neighbors per endpoint suffice for error $7/30$. With four, quarter error is equivalent to a polynomial relative approximation scheme for counts on this entire graph class. The dense clone comparison with a private color does not supply that scheme or a hardness result for this class.

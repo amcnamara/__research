@@ -836,6 +836,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+**December 13, 04:43 UTC.** [The corrected projection](branches/extra-agreeing-sat-slices-at-full-degree-field-points.md) shows that a pair marginal can admit the extra report where the original third-order table misses it. Can the projected reader identify a verifying hyperplane without enumerating every codimension-one subspace? This is open even though the signed example itself has an elementary solution.
+
 ## December 13, 04:34 UTC · Where the quarter-error rule stops
 
 [Joint color parity](branches/when-a-two-route-prism-marker-needs-no-completion-count.md) at two-route cells now needs a separate treatment only for a both-absent marker outside the weight test, at the level of the requested marginal. With four other neighbors per endpoint the midpoint can miss even after refinement. Check which of the recognition assumptions the actual guarded compiler satisfies on each projection before using or rejecting this rule for SAT.
