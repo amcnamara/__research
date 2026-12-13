@@ -130,3 +130,19 @@ In [the earlier code](../experiments/calibrated_seven_layer_prism_weights.py), o
 | 744057026 | 1152000 | 1 | 122310744 | 48888327 | .102315370 | .300206318 | .375046691 | .602532465 |
 
 The endpoint gap exceeds .5001 and remains above one half after the registered thermal allowances. The large inputs were counted by their transfer matrices. The printed instances below use reduced markers. [Lean 4.19 at trust zero](../lean/PrismFixedBack.lean) checks the two hub cases, six-step and endpoint arithmetic, common order, bridge, tile means, pressure slack and rounding factors. The graph compiler, counting transfer and calculus arguments remain outside Lean.
+
+## Literal fixed-index control
+
+The [numbered replay](../experiments/check_fixed_size_prism_measurements_on_the_same_signed_input.py) uses one reduced degree-one marker at depth two on the front, one singleton copy, no extra leaf and one six-site tile. The back marker has depth one followed by **14** path vertices. Both front graphs have **14** vertices. Both are bipartite. The capacities are $S=22,T=17$, giving the common scalar 27 in both files. With signed print and pins held fixed per layout, the only varying argument is the list of 3,119 observed pairs. A contraction over the actual logical interior tables gives the following bins, in XOR order 0, 1, before division by 27.
+
+| Tile | Front bins | Back bins | Ground probability of XOR one | Earlier interval midpoint | Earlier pressure draw |
+|---|---|---|---|---|---|
+| Dense | 9072, 11799 | 86238, 96417 | 2004/3769 | 545895/998716 | 01 |
+| Light | 16524, 21384 | 86238, 96417 | 4363/8169 | 27511/50388 | 10 |
+
+Both earlier readers suffice on these small markers. They test fixed input recovery and joint normalization. The large conditional counting guarantee uses the distinct eight- and seven-layer markers.
+
+* Bare pair $(1029198,1088227)$. Base stream SHA-256 `80692210cbdc22f41f10bc37f81603add15342e44252c532da54e4a803e356da` over 1,971,060 clauses. The restored full words at 1,095 repetitions give pairs 10, 00 and costs 5,828,719 and 5,955,739 on 1,163,077,020 clauses.
+* Decorated pair $(1322788,1412760)$. Base stream SHA-256 `f746b08b4e0270d8a33b9349ae8e858d11daae5dfa24fa28514ef6c4011c4b17` over 2,593,500 clauses. The restored full words give pairs 11, 10 and costs 5,711,585 and 5,855,030 on 1,530,364,500 clauses.
+
+These are draws by the earlier opposed-shore reader. The checker verifies the pins, observations, ground energy, complete physical clauses with the copied private names and independent price totals. Only the decorated dense draw passes the separate strict word cutoff 5,738,866.875 on 2,040,486 pivots. The sampled-pair promise does not require a passing full word.
