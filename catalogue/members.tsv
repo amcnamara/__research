@@ -14660,3 +14660,11 @@ lean/MovingChargeReservations.lean	947
 branches/an-adaptive-record-reader-can-keep-missing-the-common-integer.md	947
 decision/retain-both-cubic-signs-through-adaptive-token-pins	947
 passage/f82d60da953e3416	947
+decision/require-the-first-verified-pair-on-the-public-sat-print	947
+branches/removing-exterior-bridges-at-the-mean-four-prism-calibration.md	947
+experiments/check_bridgeless_prism_calibration_at_mean_four.py	947
+experiments/check_joint_choice_parities_on_a_merged_serial_prism.py	947
+experiments/closing_the_degree_four_prism_exterior_around_a_deleted_edge.py	947
+experiments/joint_choice_parities_on_a_merged_serial_prism.py	947
+lean/ClosedPrismEdge.lean	947
+lean/MergedOneSidedCorrection.lean	947
