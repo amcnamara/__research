@@ -1,0 +1,13 @@
+{
+  "id": "greatest-prefix-for-pinned-blue-arms-of-the-serial-guard",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let each occurrence x have an arm a(x) and rank r(x) in that arm. A feasible high set must contain every predecessor of its members on the same arm, use only enabled arms E, avoid all low pins B, cover high pins H, and pass a predicate U monotone under adding highs. Show feasibility iff H and U hold on the single set of x with E(a(x)) and no b in B with a(b)=a(x) and r(b)<=r(x). Do not assume ranks globally injective, or that any free start is oriented.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/matching-exactly-one-choices-after-projecting-a-merged-serial-guard",
+    "captured_at": "2026-12-13T19:28:54+00:00",
+    "head": "743a88c4d0a8df11596071b62578ab3d8ecbefae"
+  }
+}
