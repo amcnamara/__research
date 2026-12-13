@@ -218,3 +218,46 @@ class QHornPair(GuardedPair):
                 "uncertified default")
         require({v for v,b in closed[0].items() if b}==self.g.default,"wrong default")
         self.other = SignedExtension(self.g)
+
+
+def read_floor_primaries(rec,g,raw):
+    """From a canonical exterior word in rec.fiber's convention, recover primary bits.
+
+    Require the marked floor. An untrusted sampler may also fail every check.
+    """
+    ref = rec.fiber
+    require(0<=raw and raw.bit_length()<=ref.ref.sites,"bad exterior length")
+    data = raw.to_bytes((ref.ref.sites+7)//8,"little")
+
+    def bit(j):
+        return (data[j//8]>>(j%8))&1
+    for group in (*ref.pairs.values(),ref.internal):
+        require(all((bit(a)^bit(b))==z for a,b,z in group),"wrong measurement")
+    spins = bytearray((ref.n+7)//8)
+    for i,sites in enumerate(ref.bundles):
+        value = (sum(map(bit,sites))%2)^ref.gauge[i]
+        spins[i//8] |= value<<(i%8)
+    w = int.from_bytes(spins,"little")
+    require(rec.law.energy(w)==rec.law.floor,"above minimum energy")
+    h = rec.shore
+    require((w&((1<<h.n)-1))==h.old,"wrong calibrated shore")
+    values = {}
+    for j,t in enumerate(h.tables):
+        interior = (w>>(h.n+12*j))&4095
+        key = only(k for k,options in t.words.items() if interior in options)
+        for r,x in zip(t.roots,key,strict=True):
+            y = x^h.sign[r]
+            require(values.setdefault(r,y)==y,"inconsistent source")
+    groups = {}
+    for r,label in h.groups.items():
+        v = values[r]
+        require(groups.setdefault(label,v)==v,"inconsistent equality circuit")
+    selected = {j for j,label in enumerate(rec.labels) if groups[label]}
+    require(rec.marker in selected,"unmarked word")
+    bits = []
+    for x in g.primary:
+        slot = g.cycles[x-1][0]
+        bits.append(int(g.edges[slot//3*3,slot] in selected))
+    lifted = set(g.lift(g.complete(bits)))
+    require(lifted==selected,"primary bits fail to lift")
+    return tuple(bits)
