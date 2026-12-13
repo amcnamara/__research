@@ -1,0 +1,13 @@
+{
+  "id": "symmetric-difference-at-open-prism-orbits",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given finite positive term weights in two sectors, suppose w_b/w_a belongs to [l_ab,u_ab] with u_ab≤κ l_ab for every opposite-sector pair a,b. Does summing first over b, taking reciprocals, then summing over a enclose the ratio of the two whole sums without charging κ on each sector? Can this step be formalized with scaled integer weights and signed orientation?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-four-closed-orbits-at-one-exceptional-prism-triangle",
+    "captured_at": "2026-12-13T07:16:58+00:00",
+    "head": "aa2e9fb68a83832a41afb43bf4d16f3fcd0c6de6"
+  }
+}
