@@ -52,6 +52,31 @@ def missing_digit():
     assert impossible.width == impossible.count == 0 and len(impossible.prefix) == 2
 
 
+def concurrent_matches():
+    """The one extra parity is covered by the contemporaneous signed port reader."""
+    from all_matching_sizes_on_measured_sat_prism_ports import MonomerShore
+    from check_shore_syndrome_intersections_on_numbered_sat_prisms import count_oracle, signed_blocks
+    from signed_prism_ports_as_general_perfect_matchings import GeneralShore, exact_count
+    for k in (2,4):
+        p, rows, _ = signed_blocks(k)
+        old = sum(1 << x for x,bit in nx.bipartite.color(p).items() if bit)
+        law = SimpleNamespace(n=len(p), ends=list(p.edges))
+        for tau in range(2):
+            logical = [(max(row), sum(1 << v for v in row), b ^ (tau if i == len(rows)-1 else 0))
+                       for i,(row,b) in enumerate(rows)]
+            try:
+                MonomerShore(law,old,logical)
+            except ValueError as error:
+                assert "arity at least three" in str(error)
+            else:
+                raise AssertionError("unexpected signed-component recognition")
+            match = GeneralShore(law,old,logical)
+            assert len(match.constraints) == 1
+            if k == 2:
+                assert match.mass(exact_count) == sum(count_oracle(k,tau))
+            print("Signed two-use comparator, size, sign, graph order",k,tau,len(match.graph))
+
+
 def grouped_columns(k):
     """Input in round-robin order. The measurement system itself reveals each repeated group."""
     copies = 2*k + 1
@@ -94,5 +119,6 @@ def grouped_columns(k):
 if __name__ == "__main__":
     print("Targets and complete words checked", *literal_counts())
     missing_digit()
+    concurrent_matches()
     for k in (2, 4, 8, 16, 32):
         print("Edges, restricted rank, grouped width, peak keys, even mass bits", *grouped_columns(k))
