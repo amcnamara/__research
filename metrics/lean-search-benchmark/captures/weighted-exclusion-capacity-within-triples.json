@@ -1,0 +1,13 @@
+{
+  "id": "weighted-exclusion-capacity-within-triples",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a finite weighted exclusion graph with each required triple balanced in weighted degree, prove that a choice hitting every triple and no edge has zero quadratic form on the centered vector 3χ−1 for D_W+2W. Show the implication to strict rejection and the equality kernel under a supplied PSD factor.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-weighted-exclusion-certificate-from-irregular-public-triples",
+    "captured_at": "2026-12-13T21:27:15+00:00",
+    "head": "ec784f9b603ccec04c65029030013cd65ed23d1c"
+  }
+}
