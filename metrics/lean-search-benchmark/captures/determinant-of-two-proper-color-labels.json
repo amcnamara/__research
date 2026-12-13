@@ -1,0 +1,13 @@
+{
+  "id": "determinant-of-two-proper-color-labels",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over Bool, show that the minor encoding of the difference of two one-hot three-color labels is their two parity sums multiplied plus the pairwise diagonal conflicts. Use it to derive a vanishing four-index Pfaffian from valid color labels. Also derive z from the Boolean equations z+bd and zd.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-a-mixed-filter-by-higher-pfaffian-consequences",
+    "captured_at": "2026-12-13T22:16:41+00:00",
+    "head": "87992aaeb4b3b0d36f28a27995b829bbe1ad6e54"
+  }
+}
