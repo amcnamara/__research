@@ -1,0 +1,13 @@
+{
+  "id": "which-voter-can-change-the-common-hall-answer",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A function from a Boolean cube to arbitrary colors changes at most once at each vertex. Does every nonconstant such function depend on one coordinate, and can a common exceptional report realize two distinct required colors?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-voting-tag-across-all-the-five-block-hall-holes",
+    "captured_at": "2026-12-13T18:47:17+00:00",
+    "head": "8eff0e85e753ad3ce83a2a4257795b9e03ada1e9"
+  }
+}
