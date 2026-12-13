@@ -104,7 +104,7 @@ def align(n, rows):
     return tuple(groups)
 
 
-def recover(tables, ids, L, stats=None):
+def recover(tables, ids, L, stats=None, *, row_finder=lists_and_constraints):
     ids = tuple(ids)
     n = len(ids)
     if n < 2 or len(set(ids)) != n or min(ids) < 0 or max(ids) >= L:
@@ -114,7 +114,7 @@ def recover(tables, ids, L, stats=None):
         g, _ = reduce_tables(tables)
         arcs, eq = implications_and_sums(g)
         active = scopes(arcs, g, literals(ids))
-        rows = lists_and_constraints(arcs, active, eq)
+        rows = row_finder(arcs, active, eq)
     except EmptyTable:
         return None
     if not rows:

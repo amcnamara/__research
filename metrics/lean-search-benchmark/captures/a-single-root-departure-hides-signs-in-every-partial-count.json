@@ -1,0 +1,13 @@
+{
+  "id": "a-single-root-departure-hides-signs-in-every-partial-count",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Through a root pool with thirteen spare places and at most one outward hit, prove both CRT restrictions for all partial signed probes. Derive the selected count from actual incoming and outgoing token measures and unfilled sites, keep the rounding slack below one, and show the only compatible totals are the midpoint when root is absent or the two first neighboring residues when root is present.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/hiding-demand-signs-from-every-gram-total-on-partial-supports",
+    "captured_at": "2026-12-13T21:16:08+00:00",
+    "head": "64445383243bce1246509f50b69e3cbf0efa6a4e"
+  }
+}
