@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:42 UTC · Using evaluation tensors to recover a public filter
+
+[Evaluation tensors for public filters](branches/test-linear-filter-identities-on-evaluation-tensors.md) leaves the public address problem open beyond the filter promises. A list can have every mask and no valid word. A new test needs to handle equations without the separating linear consequence.
+
 ## December 13, 22:41 UTC · Which sets of active rows extend together?
 
 [The flexible-component test](branches/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows.md#reading-the-certificate) suffices when every subset of the prescribed size extends. One connected six-port component excluded exactly two pairs and rejected the actual proposed matching while another worked. The remaining issue on such inputs is choosing a jointly extendible outside matching. Unrestricted target changes already include cubic positive exact-one satisfiability.

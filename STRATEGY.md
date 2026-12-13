@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:42 UTC · Using evaluation tensors to recover a public filter
+
+[Evaluation tensors for public filters](branches/test-linear-filter-identities-on-evaluation-tensors.md) replaces individual rejected evaluations in the cubic proof with two parity summaries. Lean verifies their contraction and recovery. The algorithm still takes only the signed input.
+
 ## December 13, 22:41 UTC · Choose the outside contacts first
 
 [Remove the tied rows](branches/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows.md#first-select-the-other-two-contacts) and try at most three components meeting each tie once at a distinct port. Contract the other two contacts to one labelled edge. A perfect matching outside fixes the occupied set inside. Check the actual residual matching before lifting. The recursive switch test certifies flexible components on a growing family without any supplied ordering.

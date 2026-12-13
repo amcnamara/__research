@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:42 UTC · Using evaluation tensors to recover a public filter
+
+[Evaluation tensors for public filters](branches/test-linear-filter-identities-on-evaluation-tensors.md) gives a smaller sharp dimension bound for listing hidden equations. A sufficient condition for the public cubic calculation now uses sums of evaluation tensors. It works on a growing family missed by the earlier condition on actual rejected pairs.
+
 ## December 13, 22:41 UTC · Matching with arbitrarily many tied rows
 
 [The third contact of every tied row](branches/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows.md) can enter a common component that accepts any required set of occupied ports. Recovering this component and matching the other two contacts gives a deterministic verified public pair on every YES in that family. With 27 ties the old search exceeded its cap of 1847945 clauses. The new selection restored all 205944 variables. A second input of the same size failed the necessary exterior matching test.

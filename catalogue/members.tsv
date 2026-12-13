@@ -15237,3 +15237,8 @@ experiments/check_routed_contacts_on_numbered_two_prime_rows.py	947
 lean/RotatingPortLoads.lean	947
 decision/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows	947
 passage/19f0bb358d822e74	947
+branches/test-linear-filter-identities-on-evaluation-tensors.md	947
+lean/PairPolarsFromEvaluationTensors.lean	947
+experiments/check_public_filter_masks_by_truth_table_contractions.py	947
+decision/test-linear-filter-identities-on-evaluation-tensors	947
+passage/00a287689b8324f6	947
