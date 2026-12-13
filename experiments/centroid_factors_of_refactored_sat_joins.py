@@ -139,7 +139,7 @@ def _pack(columns, height):
     return sum(x << (height*i) for i, x in enumerate(columns))
 
 
-def centroid_factors(d, s, q):
+def centroid_factors(d, s, q, *, polar_only=False):
     """Full, radical-free polar required. Return the primitive input/output projections."""
     if not s:
         return []
@@ -161,7 +161,7 @@ def centroid_factors(d, s, q):
 
     def errors(element):
         a, b = _maps(element, d, s)
-        test = _pack([q(v) ^ c ^ linear(b, z) for v, z in zip(a, slopes)], s)
+        test = 0 if polar_only else _pack([q(v) ^ c ^ linear(b, z) for v, z in zip(a, slopes)], s)
         square = _pack(compose(a, a), d) | (_pack(compose(b, b), s) << (d*d))
         return test | ((square ^ element) << (s*d))
 
@@ -217,6 +217,9 @@ class FactoredJoin:
         def q(x):
             return project(core.masks, self.summary.evaluate(core.origin ^ linear(core.basis, x)))
 
+        self.parts = self._factorize(len(core.basis), core.rank, q)
+
+    def _factorize(self, d, s, q):
         def component(a, b):
             ux, uy = independent(a), independent(b)
             inverse, _ = solver(uy)
@@ -224,7 +227,7 @@ class FactoredJoin:
                 return 0, inverse(linear(b, q(linear(ux, x))))
             return ux, _Factor(len(ux), len(uy), local)
 
-        self.parts = [component(a, b) for a, b in centroid_factors(len(core.basis), core.rank, q)]
+        return [component(a, b) for a, b in centroid_factors(d, s, q)]
 
     @property
     def ranks(self):
