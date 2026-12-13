@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:49 UTC · Counting after a failed closed-space search
+
+After an exhaustive failed simultaneous left search, use [the invisible affine equations](branches/counting-after-every-closed-evaluation-fails.md#the-information-retained-on-failure) as the linear input to the quadratic solver at `e5313c1f`. The transfer permits logarithmic remaining rank and is checked in Lean at `b869565a` for the vanishing step. Repeating the same low-degree closed-space search on the quotient cannot expose anything further.
+
 ## December 13, 21:45 UTC · Check which equations survive integer averaging
 
 [One extra tuple](branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md#two-certificates-on-one-untouched-table) makes every triple of point marginals attainable by signed integer weights within the positive LP support. Jointly testing six recovered tables on nine sites detects this contradiction. The number of occurrences still identifies the appropriate restriction for constructing the YES word.

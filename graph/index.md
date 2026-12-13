@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Count public assignments after the closed-space candidates all fail](../branches/counting-after-every-closed-evaluation-fails.md). Equations forced on every remaining word reduce the exact quadratic count from rank 149 to nine.
+
 [Constraint-pinned integer feasibility on public inputs](../branches/a-first-public-pair-when-every-local-record-admits-integer-weights.md) links [the prime reader](../branches/additive-labels-from-three-partial-shifts-on-public-clauses.md) and [signed local weights](../branches/all-characteristics-on-one-rigid-mask.md). [Lean](../lean/DamagedPrimeTables.lean) checks the charge contradiction with either error admitted per table.
 
 Family 947. [Unfiltered maximum totals](../branches/reading-rigid-demand-groups-from-the-maximum-gram-total.md) recover hidden rigid pools by pivot differences. A growing crossed-quarter family then admits one decisive count. Two existing token proposals also recover the necessary components.

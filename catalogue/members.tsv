@@ -15007,3 +15007,10 @@ experiments/integer_weights_after_pinning_a_public_prime_table.py	947
 lean/DamagedPrimeTables.lean	947
 decision/testing-unrestricted-integer-pins-after-every-public-table-is-damaged	947
 passage/80b7e47ff8f96d2d	947
+branches/counting-after-every-closed-evaluation-fails.md	947
+experiments/affine_products_on_an_invisible_public_space.py	947
+experiments/counting_after_an_invisible_public_space.py	947
+experiments/shuffled_quadratic_rows_behind_false_eigenwords.py	947
+lean/InvisibleBooleanActions.lean	947
+decision/testing-affine-products-when-no-public-word-sees-the-closed-space	947
+passage/3f0b16dd78af9f39	947
