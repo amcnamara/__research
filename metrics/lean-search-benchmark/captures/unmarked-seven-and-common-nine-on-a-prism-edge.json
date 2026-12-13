@@ -1,0 +1,13 @@
+{
+  "id": "unmarked-seven-and-common-nine-on-a-prism-edge",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Three signed measured odds on fixed grid s: unit x, its mate y, and the exceptional z. Need an inward integer comparison for both shared triangle and single-adjacency sums. Numerator n=s*(s+z), denominator d=n+s*(x+y)+(if shared then 0 else y*z). Need 20000*2^20*(nHi*dLo-nLo*dHi) > (10000*2^20+40000+2*2^20)*(dLo*dHi) for explicit 9 mixed arm steps and 5 or 6 discounted powers. Is there a prior certificate for the strict margin?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-unmarked-unit-exception-behind-the-prism-pair",
+    "captured_at": "2026-12-13T07:07:18+00:00",
+    "head": "723b46177fc333f5f353796f2f9e5665eb427550"
+  }
+}
