@@ -1,0 +1,13 @@
+{
+  "id": "deficient-flips-in-a-public-affine-bucket",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem deficient_event (N H p s : ℚ) (N0 : 0 < N) (H0 : 0 < H)\n    (mean : (1 + p) * (N / H) ≤ 1 + (N - 1) / H)\n    (retained : s ≤ p / H) :\n    s * N ≤ 1 - 1 / H",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-random-affine-buckets-for-a-first-public-selector",
+    "captured_at": "2026-12-13T20:59:23+00:00",
+    "head": "c42ac1bda652aa7b2b94cd9afc5f63193dfdd007"
+  }
+}
