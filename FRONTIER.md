@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:04 UTC · Change the Hall starting masks
+
+[The rooted result](branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) uses the special price-four peaks below ff77. On two fully free blocks the optimum is 18 without companions. Test 19 when a separate cell can be switched off. A first differing reply on the extra slice may keep a previously legal report, so appending a run to an arbitrary chain still needs justification.
+
 **December 13, 04:58 UTC · Sustained matching.** [The unrestricted top-menu replay](branches/when-all-neighboring-hall-reports-still-fail-to-glue.md) confirms 18 positive Hall runs on the two free blocks. A common report must persist through the whole component of equal levels. Both directions of the cheap-puncture exclusions matter. The next question is what lower faces can force when the starting holes are already fixed.
 
 ## December 13, 04:55 UTC · Limit every flag degree

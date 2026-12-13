@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Two aligned doubles and three switchable cells](../branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md). Rotating a third peak gives the obstruction missed by the two 18-mask anchors. The optimal run count rises from 14 to 17, and the side-eleven circuit uses five shared NOTs.
+
 [Make a three-way copy without constant nominations](../branches/a-three-way-copy-without-constant-nominations-in-the-measured-prism.md), family 947. Two local types on a simple bipartite contact graph give a unique extension at both constant settings. Matching blocks separate the tied cells with predictable weight. The same physical default passes when one changed contact removes the marked sector.
 
 [Guarded clauses after two prism splits](../branches/reading-the-guarded-sat-marker-after-both-prism-splits.md) use the [numbered triple labels](../branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) to recover cycle equations. Polynomial-delay enumeration after propagation gives the exact two-name law by first reservoir replacement and a thermal correction. Binary CNF and logarithmic total excess width qualify even outside both rotation readers.

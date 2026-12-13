@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:04 UTC · Both aligned Hall blocks pay the extra run
+
+[The two ff77 blocks](branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) need 14 runs. Zero through three added one-cell blocks give exact costs of 14, 15, 16 and 17. The last step raises the optimum from four to five shared NOTs. Five RUP checks and two agreement lemmas in Lean support the proof. Both side-eleven output sets lift to words passing all 7,146,576 original clauses. The previous word fails just clause 7,145,824 after one permission falls.
+
 ## December 13, 05:03 UTC · SAT survives with widely separated pairs of equal nominations
 
 [A three-way copy](branches/a-three-way-copy-without-constant-nominations-in-the-measured-prism.md) on a simple bipartite graph uses 15 cells, each nominating two or three rotations. It keeps the guarded SAT odds at the two unmeasured names even when the number of tied cells grows as an arbitrarily small fixed positive power of the total and their mutual distances grow polynomially. A uniform quantum sampler below half error on the whole promise would imply $\mathrm{NP}\subseteq\mathrm{BQP}$. Constructing such a sampler remains open.

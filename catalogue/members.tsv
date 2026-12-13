@@ -13641,3 +13641,9 @@ experiments/check_the_mixed_copy_on_guarded_sat_and_two_exchanged_prism_cells.py
 lean/BipartitePrismCopy.lean	947
 decision/simulate-a-three-way-copy-with-pairs-and-distinct-rotations	947
 passage/eddfa30995c19432	947
+branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md	040
+experiments/check_two_peak_rows_and_three_columns_below_the_hall_doubles.py	040
+lean/HallFivePeakEntries.lean	040
+experiments/check_the_seventeenth_hall_run_on_eleven_per_shore.py	040
+decision/charging-a-second-extra-hall-run-below-two-aligned-double-holes	040
+passage/2bc2b5feaf5fd51a	040

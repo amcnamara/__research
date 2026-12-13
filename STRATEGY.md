@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:04 UTC · Rotate the terminal price-four Hall masks
+
+[Three price-four masks](branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) have different compulsory reports on their lower cones. At most one peak can be cheap against any fixed companion. The two-row and three-column test forces five corners to agree. Enabling permission 0800 in the actual masks then implements one more independent position in a lower bound.
+
 ## December 13, 05:03 UTC · Balance the cost of separating the contacts
 
 [Three exposed wires](branches/a-three-way-copy-without-constant-nominations-in-the-measured-prism.md) carry one common bit with a unique extension. Spacing the copies by bipartite matching blocks changes the weight per wire, but every legal assignment has the same total number of active wires. Keep that count when testing arrangements with sparse ties. An excess on either arm can change the original measured probability exponentially.
