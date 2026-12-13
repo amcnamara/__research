@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:07 UTC · Force every chosen demand representative to be a clause record
+
+[The signed demand audit](branches/the-small-side-of-a-shuffled-demand-class.md) gives the sharp nuisance cutoff eleven on both sides. With all 43 representatives chosen as records, the same reversed integer takes values 28 or 15 on the honest signs and no value on either wrong trial.
+
 ## December 13, 21:06 UTC · Public degree closure before the first pair
 
 [The Boolean multiplication test](branches/how-many-public-monomials-survive-before-the-first-verified-pair.md) recovers all genuine assignments when the initial standard monomials fit a polynomial cap. The ordinary invariant quotient works too. An overlapping family with one real source assignment leaves at least $2^m$ products for $m$ independent false switches. This remains true for degree-twenty polynomial calculus closure, invertible affine changes of coordinates and every graded monomial order. Full rank on a private bank preserves the obstruction even under additional mixed equations. The bound concerns forming that table. No general public pair generator follows.

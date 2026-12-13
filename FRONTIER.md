@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:07 UTC · Force every chosen demand representative to be a clause record
+
+[The signed demand audit](branches/the-small-side-of-a-shuffled-demand-class.md) keeps sparse comparison masks distinct from full pair tables. Weakening one necessary equality loses a demand at threshold sixteen. The signed 43-site replay still uses literal exclusions in its field stage.
+
 [The public multiplication closure](branches/how-many-public-monomials-survive-before-the-first-verified-pair.md) leaves an exponential initial table even for a unique genuine source word. Explicit singularity probes can be replaced by direct common eigenvector search when the table does fit. For an active-chain score to change the cost, test computing the projection before materializing those products. Matching projections could reach large true counts under a graph representation. The switch example has no such representation established, and testing its obvious source assignment already works.
 
 ## December 13, 21:07 UTC · Public generation after interleaved priorities

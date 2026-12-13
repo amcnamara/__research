@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:07 UTC · Force every chosen demand representative to be a clause record
+
+[The signed demand audit](branches/the-small-side-of-a-shuffled-demand-class.md) uses the actual signed clauses to bound both sizes and projects the tested second moments once before diagonal elimination. A fixed zero shift realizes thirteen against ten. This verifies the published threshold sixteen.
+
 Test [the initial public multiplication table](branches/how-many-public-monomials-survive-before-the-first-verified-pair.md) before pricing search on the table. Distinct common eigenvalue prefixes admit independent vectors without any commutation assumption. The table can already require exponential space after the bounded-degree consequences are used. Reordering those rows and affine compensation do not cure this on switched graph pigeonholes. A useful further projection would obtain a selector before constructing the full table.
 
 ## December 13, 21:07 UTC · Check whether local arithmetic changes a public choice
