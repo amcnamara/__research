@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:18 UTC · Compulsory switches on two Hall blocks
+
+[Two compulsory reports](branches/forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md) at 3184a8a3 reduce the 17-versus-18 question to 15 runs after prescribed failures in both blocks. Every fixed companion has at least eleven expensive single deletions. All 440 initial reports including overfull choices have the same extraction rule. A table passing 13,440 comparisons on 1,444 pairs fails on adding one square of holes. Four conditional propagation results passed Lean 4.19. The two-block budget remains five NOTs.
+
 ## December 13, 04:18 UTC · When most syndrome layers are wrong
 
 [The complete regular matrix](branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md) gave 14,128 incorrect dense votes and 2,494 correct ones on either sign. Independent elimination recovered minima 158,567 and 141,287, so only the minority sign met the budget. The two-stage decoder also admits a deterministic affine search for each fixed dense relative radius below \(9d^3/8\) on its zero-diagonal space, granting the scalar lists. The general SAT diagonal remains unrestricted.

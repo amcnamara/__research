@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Force the first two Hall reports](../branches/forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md). A companion has at least eleven expensive punctures. Under 17 runs a single opposite word follows every deletion required by the top word. Only three 15-run residual products remain. One square of holes breaks the displayed partial selector.
+
 [The affine anchor proof](../branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md) uses the symmetric zero-diagonal contraction bounds and scalar lists, then selects a simultaneous score filter from a pairwise independent family. The regular decoder's full distance test rejects a wrong majority of locally certified answers.
 
 [Joint color parity with labelled multiplicities](../branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md) uses the [numbered quotient](../branches/receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) and the [Lean joint sum](../lean/MarkedColorJoin.lean). Two routed colors can collapse many boundary rows to weighted independent-set flags. The acquired clique example changes marker odds at a distant edit even with linearly many independent checks in each projection. The exact algorithm requires a small boundary or an accepted reduction of the conflict graph.

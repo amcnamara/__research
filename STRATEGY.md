@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:18 UTC · Synchronize two sets of Hall deletions
+
+[Intersect the price-six descendants](branches/forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md) of aligned double deletions. Their unique common five-sets must agree along comparable pairs at the same level. A three-cell line forces the first reply into the other block and forces it to be independent of the deleted cell, even when a later return is allowed. Retain both tags in the residual test.
+
 ## December 13, 04:18 UTC · Retain candidates by simultaneous agreement
 
 [The affine position test](branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md) needs enough guessed truths to reduce the total number of wrong survivors below the agreement gap. A single score pass then recovers the listed truths. Wrong matrices must still belong to their own checked spaces. Keep the final full-word minimization even when nearly every layer decodes to one sign.

@@ -13529,3 +13529,9 @@ experiments/check_anchor_filters_on_hostile_prism_slices.py	947
 experiments/check_a_majority_of_misleading_prism_syndrome_layers.py	947
 decision/filtering-transposed-syndrome-lists-when-most-layers-are-wrong	947
 passage/93d4bd20ea608023	947
+branches/forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md	040
+experiments/check_the_two_first_hall_reports_on_ordered_blocks.py	040
+experiments/check_partial_levels_on_the_two_punctured_hall_faces.py	040
+lean/TwoPunctureTagGrid.lean	040
+decision/forcing-a-common-hall-tag-across-two-sets-of-expensive-permission-deletions	040
+passage/81273dc3ef08b089	040

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 04:18 UTC · The residual Hall selector
+
+The [forced prefix](branches/forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md) reduces the unrestricted two-block question to three down-sets. At 3184a8a3 a particular assignment fails at 6ff6. Test all assignments on the residual price-six and higher masks, including mixed intersections. The three shapes use 164 by 164, 164 by 239 and 239 by 239 states. A viable table would still need extension to the lower masks.
+
 ## December 13, 04:18 UTC · The next marker decision after weighted rotations
 
 The [two-color sampler](branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md) covers a distant switch at growing width. Its positive test stops when an induced graph has neither isolates, leaves nor twins. Check the probability of both incident flags being absent against a competing bank of independent vertices at the same original two addresses. Compare bounded neighborhoods at the quarter-error threshold. A default completion alone supplies no estimate of the other completions.
