@@ -1,5 +1,7 @@
 # Research strategy
 
+For [connected two-shore parity](branches/connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods.md), compute hard-core odds by ordered neighbor deletion with a common order transported across the two marked balls. A uniform interval suffices at radius eight. At seven, account for the contact with the unknown graph by two path partition functions, with and without one leaf per path site. Differentiating their log ratio gives a stable inverse from the conditional variance.
+
 For [large measured antichains](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md), sum each site outside a cover of the Hasse diagram before sampling. Keep the exact price of each retained mask. If the resulting weight is log-supermodular, cardinality slack and minimization against Hamming distance preserve a constant acceptance probability. An explicit support description is needed when values can vanish.
 
 ## December 13 UTC · Preserve the first-index swap

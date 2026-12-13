@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 02:15 UTC · Connected neighborhoods resolved for the marked edge
+
+[The radius-one question below](branches/connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods.md) extends through seven induced layers, with both shores connected. A uniform quantum quarter sampler there would imply NP ⊆ BQP. Eight layers have a classical solution. A further transfer needs a way to acquire the relative masses on the seven-layer instances. The known small-width draws on the measured controls leave that step open.
+
 [The signed cubic test](branches/signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md) recovers the frustrated grid and handles one or many observed sign switches. In the nine-switch test the computed branch width exceeds its logarithmic budget. Next test an extensive set of degree-four hubs. Check recognition on the actual three- and four-edge cuts and retain all isolates in each edge-insertion prefix. The supplied signed graph alone does not test this acquisition.
 
 ## December 13, 01:55 UTC · Remove the detached marked components

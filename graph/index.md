@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [An edge with two connected neighborhoods](../branches/connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods.md) retains degree-six counting at quarter error through seven matching layers. At eight the common order bounds the error by direct recursion. On both received layouts two attached probes recovered a triangle count of four, and the eight-layer marked pair had XOR rate 157/263.
+
 Family 947. [Compressing log-supermodular evaluators by Hamming distance](../branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) restores exact weights by acceptance after integer submodular minimization. The exponential factor in the external sampling theorem can use the size of the retained cover. A sign-pattern count prices pairwise representations even with extra hidden sites.
 
 [The surviving absent-label row](../branches/why-an-absent-prism-label-stays-active-after-contraction.md) bridges the compatible-label tensors at 07c55192 to both uses of the column union inequality in CubicPrismOffset. A concrete asymmetric tensor retains two real selectors and zero diagonal totals yet loses that row.

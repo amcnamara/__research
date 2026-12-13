@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 02:15 UTC · How far the marked neighborhoods must agree
+
+[The connected comparison](branches/connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods.md) still recovers relative independent-set counts through seven matching layers around a zero-offset edge on both unit graphs of maximum degree six. Eight matching induced layers suffice for a classical pair draw at quarter error under the checked first-name fairness condition. The seven-layer quantum problem on general graphs remains equivalent to NP ⊆ BQP. Both project goals remain open.
+
 ## December 13, 02:13 UTC · Summing out measured order sites
 
 [The Hamming distance reduction](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) bounds the positive evaluator bit lengths by O(d³ log²(d+2)), regardless of the original value lengths. Applying the external Liu–Yin preprint gives sampling and relative counting with exponent O(d^(1/3) log^(4/3)(d+2)). The original evaluation time still enters polynomially. At two measured SAT names, d can count just the retained covers of both orders and the shore bit. The unrestricted input and the implication from P = BQP remain open.

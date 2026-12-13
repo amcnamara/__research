@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+The [connected marked edge](connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods.md) rules out a common additive-quarter estimate for the two individual shore probabilities even with identical seven-layer balls. Either state of one external contact leaves rates below .10232 and above .60253. The obstruction ends at eight under induced marked-ball isomorphism. Detaching 64 triangle copies would separately misprice the front count by a factor near 129. Full physical controls used smaller markers.
+
 [One changed private sign](conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md) makes a signed boundary coefficient vanish while its two internal pin contributions are +1 and −1. Multiplication by a finite scalar cannot recover those signed counts from zero. Restoring the joint labels after the boundary succeeds.
 
 On the [signed cubic prism torus](signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md), changing \(k\) physical RHSs at fixed addresses reverses the two sign lists. A nonadjacent collection of cells gives ratio \(R\le(509/524)^k\) before scalars, hence ground XOR probabilities \(R/(3+R)\) and \(1/(1+3R)\). Boundary colors may be correlated. One sign-insensitive estimate fails any fixed TV below \(1/2\) for growing \(k\). The signs are available to the exact receiver. On both compact two-cell prints the two changed observations give \(2116/9919\) versus \(867/2983\) to thermal error below \(2^{-2000}\).

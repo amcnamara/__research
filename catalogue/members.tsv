@@ -13411,3 +13411,12 @@ experiments/check_hamming_compression_of_measured_prism_orders.py	947
 lean/HammingOrderCompression.lean	947
 decision/compressing-positive-log-supermodular-weights-beyond-measured-cut-costs	947
 passage/b6e55e54e45b89f5	947
+experiments/connected_unit_counts_from_a_prism_edge_with_equal_neighborhoods.py	947
+experiments/check_connected_unit_counts_from_a_prism_edge_with_equal_neighborhoods.py	947
+experiments/two_attached_triangle_counts_in_one_numbered_prism.py	947
+lean/PrismAttachedPath.lean	947
+branches/connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods.md	947
+experiments/seven_or_eight_matched_layers_at_a_prism_edge.py	947
+experiments/check_seven_or_eight_matched_layers_at_a_prism_edge.py	947
+decision/connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods	947
+passage/9c2433982ddf7886	947
