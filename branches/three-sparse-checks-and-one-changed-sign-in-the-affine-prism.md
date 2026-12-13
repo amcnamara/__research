@@ -45,6 +45,8 @@ The image of the constrained cubic tensor space is cut out by homogeneous checks
   \]
   The first inequality uses both the count of active contractions and the rank-two bound in each such contraction. The strict surplus over \(2b\) pays for every new coordinate.
 
+The [independent activation check](why-an-absent-prism-label-stays-active-after-contraction.md) verifies the two-column alternatives in Lean. Its asymmetric example shows why the symmetry across the contracted slot is needed.
+
 Both fibers lie in the image of the tensor encoder. A flexible bit gives two small words with opposite answers. Their difference violates the local promise. Either answer is safe then. If the linear system is inconsistent, no selection exists. Eliminate redundant rows, retaining the syndrome, so there are \(r\le B\) nonempty checks. If \(y\) belongs to the row space, elimination already answers on every reachable syndrome, and we may skip the circuit. The constructions below also apply to nonzero in-span offsets for testing.
 
 ## First make both degrees at most three
@@ -111,6 +113,19 @@ For each old solution in either fiber, lift it into both cores, repeat every tri
 Here \(kb\ge16D\). This proves the promised strict distance after all changes of length.
 
 In both constructions the marked coordinate belongs to the final row space as a unit functional exactly when \(y\) belonged to the original row space. Indeed projection preserves marked kernel values and every original kernel word lifts. The degree-three construction allows dependent rows, repeated columns, short cycles and disjoint padding. Neither connectedness nor generator rank is a promise. All constructions are polynomial. The original dense array has \(O(B^2)\) entries. The core, \(D\) and \(N\) are \(O(B^2)\). Generating a sparse list takes polynomial time, including the grouping and empty positions. Even a dense final table is \(O(B^4)\) bits.
+
+## Rounding the delay on the final length
+
+The one-eighth construction uses fixed simple constants. The same comparison allows **any fixed rational** \(0<\rho=a/d<9/64\). This is an arithmetic corollary about the permitted delay. No optimality of this endpoint is asserted.
+
+Put \(u=\max(1,8\rho)\). Choose a fixed \(c\ge64\) with \(\lambda=(9/4)(1-1/c)^3>2u\), and choose the least power of four \(Q\ge cL\) before constructing the code. This replaces the lower bound in (1) by \(\lambda b\) by the same two contraction counts. After computing the actual core and \(D\), take
+\[
+ k=\max\left(2,1+\left\lfloor
+ \frac{2uD+2a}{(\lambda-2u)b}
+ \right\rfloor\right),\qquad
+ j=\left\lceil\frac{u(kb+D)}a\right\rceil,\qquad N=dj,\qquad t=aj.
+\]
+Since \(N\ge8(kb+D)\), the final circulant has room. We have \(kb+D\le t<u(kb+D)+a\) and \(2t<\lambda kb\), giving both weight implications. In particular the total size is polynomial for every fixed rate. At \(9/64\) the required strict surplus over \(2u\) disappears even in the limit of the displayed constant. An [integer replay](../experiments/check_the_delay_fraction_on_regular_ternary_wires.py) checked 8,415 rate and dimension combinations, including all positive reduced fractions below the bound with denominator at most 256 at three dimensions. It tests the final index arithmetic, without asserting that every test pair of dimensions is realized by the tensor encoder.
 
 ## From the sparse interface back to ordinary SAT
 
