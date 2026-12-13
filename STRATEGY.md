@@ -1,5 +1,7 @@
 # Research strategy
 
+For [an affine change hiding a 2-CNF](branches/finding-binary-clauses-in-a-mixed-public-quadratic-system.md) derive implication consequences through degree three before choosing any coordinates. The trace pairing on the full structural matrix algebra exposes the maximal classes, even at even class sizes. A clique supplies a small multiplication table. A free class can be fixed to any local word under the binary hypothesis. The one-pass filtration at `c8314df8` saves successive eliminations.
+
 ## December 13, 21:56 UTC · Project the charge vector of one matching
 
 [Trim forbidden edges and center the charge rows](branches/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md#what-survives-the-matching-equations) using both shores. For odd orders three and five evaluate all determinant characters on the same random field entries. A nonzero coefficient lets one fix successive real edges by cofactors on that same tape. This pays for the joint residue even if no individual sign proposal decides it.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:57 UTC · A public pair from mixed binary equations
+
+[The degree-three reader](branches/finding-binary-clauses-in-a-mixed-public-quadratic-system.md) succeeds deterministically if the recovered quadratic equations become a span of binary forbidden corners in some unknown invertible affine coordinates. It obtains the exact low-degree relations, extracts a class of hidden coordinate forms from the polar span and pins an extendible assignment. The source alone supplies the input. Both shortened verifications passed. The procedure can decline even when the solution set consists of a single point if the equation hypothesis fails. There is no unrestricted decision.
+
 ## December 13, 21:56 UTC · Recover signed destinations before choosing a public pair
 
 [Irregular token lists](branches/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md) can change sign at individual sites. After factoring the two incidence systems, a polynomial product of the remaining field orders suffices for a single trial of success at least one half on every covered YES. The 60-token tests on 215711 clauses differ in one literal. All separate projections survive on NO. The YES trial filled all 24664 variables.

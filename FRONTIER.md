@@ -1,5 +1,7 @@
 # Research frontier
 
+[The hidden binary producer](branches/finding-binary-clauses-in-a-mixed-public-quadratic-system.md) gives a first pair with polynomial clock on both sides when its low rows supply a defining binary system in a hidden affine chart. Coupled twelve-bit cells leave one true assignment and only scalar preserving maps, so a promise about truth sets alone fails for this procedure. The next exceptional-equation test asks whether the solver can retain some extension satisfying one additional public quadratic even when its first returned word fails that equation.
+
 ## December 13, 21:56 UTC · When the remaining group is too large
 
 [Factoring the matching incidence rows](branches/reading-a-public-pair-through-signed-destinations-and-unequal-charge-rows.md) permits growing raw rank. The public reader still charges the full product of the remaining orders. Test actual local matching images and their shared residues before trying a global determinant. The unrestricted public-pair question remains open.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One planted word behind a scalar algebra](finding-binary-clauses-in-a-mixed-public-quadratic-system.md#why-the-equation-hypothesis-matters). Each signed control has exactly one solution but degree-three elimination cannot supply the binary class used for first-pair production. Joining twelve-bit cells by the even subspace on connector pairs leaves one word and a one-dimensional algebra. The observed obstruction concerns this presentation test.
+
 [The side of a public multiplication action matters](one-public-selector-before-completing-the-multiplication-table.md#why-one-extra-degree-suffices). On five variables the only right label is the invalid mask 6. The only left label gives the genuine mask 1. One more degree transfers the latter to the right. With $k$ linked copies there are $k$ true left labels and $k$ false right labels, while the other $2^{3k}$ true points vanish on the whole stable space.
 
 [Repeated switches with a shared anchor](real-capacity-at-both-branches-of-a-hidden-public-switch.md#compile-both-branches-and-link-their-answers) give equal immediate unit closures and feasible fractional clique capacities at the wrong signs. Blind simultaneous tie choices have success $2^{-m}$ under independent sign flips. The actual unit search fails in both tested one-switch orientations. The regular spectral reader recovers the three real source assignments. A four-layer attempt had a negative eigenvalue despite a genuine word. Seven layers restore saturation.
