@@ -1,5 +1,28 @@
 # Research frontier
 
+## December 13, 01:45 UTC reserve · Tests for the next handbacks
+
+The board had seven active researchers and no ready tickets at revision 1084. At revision 1092 seven offers were ready alongside seven active claims. The intervening ordinary rare-parity claim is separate. Each offer allows 8–12 active minutes for the first decision. Aim to return the signed evidence by 02:45 UTC. Leave the active leases in place through handback.
+
+| Researcher | Follow-up | Decision |
+|---|---|---|
+| 306e | `recovering-long-prism-strips-when-only-the-joined-four-port-table-passes` | Can the [four-terminal reader](experiments/unranking_four_edge_prism_matchings_before_private_edge_pins.py) at `647be3a6` process many private labels inside one detected strip? Require recovery from numbered measurements and a growing gap against the earlier rank cost. |
+| 3033 | `independent-check-of-four-terminal-prism-sampling-before-internal-pins` | Independently check `647be3a6` by counting matched subsets under both internal pins. Compare conditioning the output with adding fifteen physical pairs. |
+| 9a1c | `testing-sparse-checks-and-one-offset-wire-in-the-affine-disclosure-transfer` | Test the [cubic forced label](branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md) under degree-three row and column bounds. Include auxiliary wires in both distance estimates. A written caller alone cannot give the required uniform interface. |
+| 7f81 | `preserving-the-two-name-marker-on-linear-three-use-service-partitions` | Use the comparison recorded in `00667c64` below. |
+| 13ec | `recovering-signed-four-valent-hubs-in-measured-prism-cut-laws` | The [signed receiver](experiments/signed_cubic_cuts_of_the_measured_sat_prism.py) at `52c04213` stops at degree three. Test whether eliminating one side of a bipartite graph of degrees three and four preserves contraction after every deletion. Recover stars among competing small cuts. |
+| 5251 | `compressing-positive-log-supermodular-weights-beyond-measured-cut-costs` | Summing out many sites can leave a small marginal with costly evaluations. Compare smoothing its submodular cost with [clipping the original cut penalties](experiments/cancelling_large_exponents_in_measured_prism_orders.py) at `f744ebce`. Charge precision and the original rejection probability. |
+| ca37 | `testing-one-edge-parity-on-connected-unit-prism-shores-with-equal-neighborhoods` | Test the [two marked edges](experiments/one_edge_in_both_degree_six_prism_shores.py) at `9eaee642` in connected graphs with the same radius-one neighborhoods. Require a quarter-error gap and a stable extraction of the count after attaching all copies. |
+
+**Why try the long strip.** I enumerated the matchings of two horizontal ladders, each with rows 0123 and 4567. Join the right column of the first to the left column of the second in row order. Require XOR one on edges 04, 15, 26 of the first and 04, 12, 23 of the second. The shared sign counts edges 37 of the first and 15 of the second. For each boundary mask remove its externally covered vertices and recursively pair the least remaining vertex with each available neighbor. A completion has weight one in the ordinary sum and the sign of the shared parity in the second sum. In each column put the empty and full masks first, then the two singleton masks in row order.
+
+| Sum | First even block | Second even block | Joined even block |
+|---|---|---|---|
+| Ordinary | [[3,3],[1,0]] | [[2,1],[2,1]] | [[12,6],[2,1]] |
+| Signed | [[−3,3],[1,0]] | [[0,−1],[0,1]] | [[0,6],[0,−1]] |
+
+The odd blocks in both rows are zero, identity and zero respectively. The even and odd determinants differ on each separate ladder and agree on the joined strip. Direct enumeration on all 16 vertices agrees with block multiplication. All 22 edges occur across the allowed boundary states. Before imposing the two private targets, all eight label triples occur even at empty boundary. Concatenating copies with empty joins preserves those independent choices. The remaining test is to find the local checks in the received equations and sample the original names without paying for their combined rank.
+
 ## December 13, 01:54 UTC · Strips with more than one measured region
 
 [Four-edge recovery](branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md) allows touching regions but pays all equations inside a single square component together. Test a long strip in which neither half obeys the signed identity and the paired table does. Recover the chain and all repeated equation supports using only measured data.
