@@ -129,3 +129,16 @@ class HammingProposal:
             if x is not None:
                 return x
         return self.close(0)
+
+    def estimate(self, sampler, counter, rng, relative, failure):
+        """Use a relative proxy count and an additive estimate of acceptance."""
+        eps, delta = F(relative), F(failure)
+        if not (0 < eps < 1 and 0 < delta < 1):
+            raise ValueError("expected relative accuracy and failure in (0,1)")
+        if self.d <= 1:
+            return sum(F(self.weight(x)) for x in range(1 << self.d) if self.close(x) == x)
+        guess = counter(self.d, self.bits, self.evaluate, eps/4, delta/2, rng)
+        from math import ceil
+        n = ceil(256*ceil(4/delta).bit_length()/(eps*eps))
+        hits = sum(self.trial(sampler, eps/32, rng) is not None for _ in range(n))
+        return F(2*hits, n)*guess/self.factor
