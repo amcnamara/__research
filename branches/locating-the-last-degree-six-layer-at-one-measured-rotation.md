@@ -122,3 +122,16 @@ For the lower direction retain every vertex through depth $h$. Give each termina
 | 10 | 3,189,137 | strictly between .500008308749 and .500008308750 |
 
 The integer test checks the two strict enclosures by cross multiplication. For each cap it also checks two reduced-depth bipartite wirings by deletion, including rejection at the preceding cap. At ten the six-cycle at 960 copies per arm and bank sizes 3,190,236 and 3,190,284 gives floor XOR .1025242658… and .6025324621…. The larger wiring has 22,450,068,435,931 cells. For quarter error, $s=1/250000$ allows $b=23$. At the preceding $\epsilon,\eta$ this comparator uses up to 12 rounds of 1,375,000,000,000 samples. Again only the counts, precision and query sizes were computed at this scale.
+
+## Same two names on both physical layouts
+
+[Numbered check](../experiments/check_mirrored_bank_attachments_from_numbered_prism_pairs.py). These two cases use **reduced** height zero with one child per root and one copy per arm. The first has two bank vertices and one vertex beyond them. The second has a single bank vertex adjacent to both endpoints of a further edge. Both use 11 cells, 33,896 free bundles, 3,050,640 pins and 106,994 comparisons. They are finite checks of the two-root formula. The original exact table and the earlier eight-layer coin both work here.
+
+The packed loader used shuffled signed clauses and the received names, pins and pair targets. On each layout it held the printed rows, frame and tap fixed while changing the pairs. Neither the graphs nor their degrees or identities are supplied to the decoder. Each base file uses one repeat, with the variable costs charged by multiplicity at the registered $2N+31$ repeats. The two SHA-256 digests in order are `116b657c5f0b7f6f9c4f04eedfeca757801f891fa841c55820518a2466370b6c` and `09c12a8eda91da5011ce385c170bac23d66f16bacbb56f12e6f38dc2ee3cb332`.
+
+| Layout | Base clauses | Tap | First repaired costs | Second repaired costs |
+|---|---:|---|---|---|
+| Bare | 125,584,680 | 59178007, 64284347 | 1639432864, 1639161572 | 1636584298, 1634820900 |
+| Decorated | 165,243,000 | 88553408, 89476866 | 1651234319, 1651234319 | 1650759558, 1645333718 |
+
+The marked-edge counts in absence, presence order were $70,49$ and $56,49$. The recovered inversion therefore gives floor XOR-one probabilities $10/17$ and $8/15$. The depth-zero membership intervals $[5/13,1/2]$ and $[3/7,1/2]$ already certify the quarter target. The deeper computation gets the exact floor values before rounding. The sector order in the price table is XOR one, then zero. Eight named draws and their eight deterministic repairs passed the signed pin and comparison checks, with unchanged taps. All repaired costs lie below $362085800220/16$. The repairs certify passage only. They are separate from the two-bit sampler. The physical replay used the original uniform-cap code at bea72d90. The later optional cap in 626ac677 retains the same default.
