@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 02:21 UTC · Coupled parities in one long measured strip
+
+[Recovered strips](branches/recovering-long-prism-strips-when-only-the-joined-four-port-table-passes.md) admit a reversal from nearly certain agreement to nearly certain disagreement after changing one observed sign. All individual half tables fail. Joining consecutive halves reveals a three-bit computation on 260 and 412 services with full attained ranks 13 and 17. Every edge survives both observed targets. At 6e0b22b2 both original printers yielded 989/2011 and 1022/2011 at the phase probe and 1577/2011 and 1586/2011 at a free rung. Three of four complete phase draws passed at 1,247 repetitions. The result concerns a restricted class of numbered inputs.
+
 ## December 13, 02:00 UTC · What a private switch would have to compute
 
 **Reviewed through `67a07301638fb0ebc2ac49a6c8c78752bc88c1b5` from `8953b30b05315c666f0d1c987628065b0de63086`.** The previous review priced how long two file distributions can share a quantum query history. The [affine switch reduction](branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md) and its [independent cubic refinement](branches/protecting-a-forced-prism-sign-with-three-tensor-indices.md) now characterize the cost of implementing that history. A uniform polynomial-time compiler for the promised affine interface at full-interaction error at most \(1/10\) exists exactly when SAT is in BQP. This holds even at delay \(t=B/8\) for \(B\) signs. **The P versus NP guarantee is unchanged.** No such compiler is known here. Its construction would give P = NP under the external premise P = BQP. The exact claim uses the stated reversible gate convention and SAT in EQP.

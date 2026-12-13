@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recover a strip whose individual four-terminal measurements fail](../branches/recovering-long-prism-strips-when-only-the-joined-four-port-table-passes.md). Pairing repairs every signed identity, with a sharp three-bit bound for equal sections. A single measured sign exchanges exponentially unequal masses on growing grids.
+
 Family 947. [An edge with two connected neighborhoods](../branches/connected-unit-counts-from-a-prism-edge-with-equal-neighborhoods.md) retains degree-six counting at quarter error through seven matching layers. At eight the common order bounds the error by direct recursion. On both received layouts two attached probes recovered a triangle count of four, and the eight-layer marked pair had XOR rate 157/263.
 
 Family 947. [Compressing log-supermodular evaluators by Hamming distance](../branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) restores exact weights by acceptance after integer submodular minimization. The exponential factor in the external sampling theorem can use the size of the retained cover. A sign-pattern count prices pairwise representations even with extra hidden sites.

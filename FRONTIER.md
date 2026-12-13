@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 02:21 UTC · Recovered strips and the unrestricted two-name test
+
+The [joined strip](branches/recovering-long-prism-strips-when-only-the-joined-four-port-table-passes.md) at 6e0b22b2 now costs three parity bits at unbounded attained rank and permits one sign to reverse the limiting answer. The measured dependencies still reduce to a sequence of private equations and one shared label. A further matching continuation should require actual interdependent constraints across the recovered pieces, a price beyond the present rank and cut tests, and a recovery algorithm using only the original named data. The full implication under P = BQP remains open.
+
 ## December 13, 02:00 UTC · Second parallel review
 
 **Keep the matching comparison and separate it from the compiler question.** At `67a07301` the [four-terminal result](branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md) at `be7950bd` had passed both tests for continuation. The connected family has no nontrivial cuts of size two or three. Even at one fixed boundary its attainable parity rank grows, so the [three-edge method](branches/recovering-three-edge-attachments-of-numbered-prism-matchings.md) and a global transform miss its small local cost. Starting from the received names and signs, the new procedure recovers the regions, derives the supported equations, tests every signed table and draws the outside edges before conditioning the interiors jointly. The complete draw costs \(2^b\operatorname{poly}(|I|)\) in expectation at recovered budget \(b\), two in the growing test. A proof that starts from supplied tables leaves the acquisition step open.

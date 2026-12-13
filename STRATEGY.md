@@ -1,5 +1,7 @@
 # Research strategy
 
+[Recognize the two rails inside each maximal square component](branches/recovering-long-prism-strips-when-only-the-joined-four-port-table-passes.md) before paying for all its measurements. Test equal sections by their signed tables after private elimination. In a coupled chain, complementary determinant failures can cancel exactly on joining two neighboring sections. Keep the shared labels in the final conditional draw even at a vanishing global transform.
+
 ## December 13, 02:00 UTC · Price the operation that must be uniform
 
 Separate two uses of the common quantum history. For a [written caller](branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md), the simulator can rewind that caller to check guessed choices. For a [private affine switch](branches/what-it-costs-to-switch-an-affine-prism-file-in-private.md), the generated circuit must work with an independent caller through full disclosure. Test the relative sign on every reachable syndrome, allowing short even kernel vectors. A polynomial procedure with bounded total interaction error on that promise would be decisive. Cost projections must include all auxiliary coordinates.

@@ -13445,3 +13445,6 @@ experiments/regular_three_check_amplification_of_binary_tensor_triples.py	947
 experiments/three_sparse_checks_for_affine_prism_disclosure.py	947
 lean/PrismJoinedStrips.lean	947
 lean/SparsePrismWeights.lean	947
+branches/recovering-long-prism-strips-when-only-the-joined-four-port-table-passes.md	947
+decision/recovering-long-prism-strips-when-only-the-joined-four-port-table-passes	947
+passage/e8169951b5148859	947
