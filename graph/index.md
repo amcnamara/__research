@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Stars and required triangles in recovered line graphs](../branches/required-stars-and-triangles-in-signed-prism-line-graphs.md) reduces each acquired shore to an unweighted perfect matching count, with a conditional sampling result under the external Liu and Meng preprint theorem. Dense roots have quadratic whole-edge syndrome width. On both physical layouts an ambiguous root preserves the entire law of the named labels.
+
 The [conflicting-port sampler](../branches/scaling-conflicting-ports-in-the-numbered-prism.md) combines exact local rescaling with tilted occupation queries having at most 18/19 expected children after the first request. The recovered two-shore control has masses 850,581 and 7,232,409. Choosing a fair shore changes the two-name probability by more than .349. Family 947.
 
 [Signed information bases](../branches/packed-information-sets-on-surviving-sat-prism-shores.md) turn the November 29 affine envelope toward the free indicator coordinates of a measured SAT prism. This handles a growing family outside every small syndrome tree and the ordinary graphic hypothesis. Every two-use parity base preserving the tested Fano support needs linearly many extra rows in the number of light letters.

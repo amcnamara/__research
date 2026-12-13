@@ -1,5 +1,7 @@
 # Recovering required cliques in the two-name SAT prism
 
+[The general line-graph reader](required-stars-and-triangles-in-signed-prism-line-graphs.md) also accepts mandatory triangles with no common endpoint. It prices all overlaps, even when a different reconstruction exchanges a triangle with a star. Its approximation guarantee uses the external unweighted general perfect matching theorem.
+
 **Scope.** The input is the original signed numbered prism, frame, measured XORs and two unobserved addresses. At registered positive temperature at least one original ground must survive. The algorithms below sample the ordinary measured exterior to any \(0<\epsilon<1\) in expected classical time polynomial in input length and \(1/\epsilon\) on their stated domains. Projection gives the named pair. A completed word for the native verifier need not pass the loss cutoff.
 
 * The [implemented module sampler](../experiments/required_cliques_in_signed_measured_prism_conflicts.py) works when its recovered small groups leave a bipartite line graph with the specified endpoint permissions. The connected example below contains induced claws and forks and has no pairs of interchangeable twin vertices. It is outside the direct scope of the graph counting theorem used in the second algorithm.

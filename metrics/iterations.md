@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 01:12 UTC · [Required stars and triangles](../branches/required-stars-and-triangles-in-signed-prism-line-graphs.md). Signed ad14d277, 703a9d8f, 7c9217a2 and cafe35db. Trust-zero Lean verified the shared side, incidence sizes and order uniqueness. The archived checker compared 1700 weighted requests with 620 zeros and 2499 named outputs. At cutoff 1094934.375 the actual repeated losses were 1081130 and 1078208 bare, 1132204 and 1053310 decorated. Both two-shore checks returned the smaller relative count 133/4783102. About 17 active minutes.
+
 December 13, 01:10 UTC · [Positive scaling on the received prism](../branches/scaling-conflicting-ports-in-the-numbered-prism.md). Signed 42b313f0, d16af78e and 7980ba25. Lean trust zero checked four arithmetic statements. Clean replays covered 160 growing logical restorations, eight full numbered words, all 16 orientations on three signings and two predecessor suites. About twelve active minutes including the one-endpoint comparison.
 
 December 13, 01:08 UTC · [Information sets](../branches/packed-information-sets-on-surviving-sat-prism-shores.md). Signed 09177acb, d8dfda76, 1c6adce4 and cb8aff7a. The first ten minutes produced measured bases on 4,584 edges, cap 1,081 and the two bare signs. The joint test initially used the true count for the certificate and was corrected to separate mean 5/4 from the ground bound 3/2. Both expanded layouts were scored by repetition address. Four signed outcomes and their repairs covered 388,060,560 and 510,606,000 clauses per word.

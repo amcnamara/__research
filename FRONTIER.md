@@ -578,6 +578,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 01:12 UTC · A triangular root for the two-name investigation
+
+[Required stars and cycles](branches/required-stars-and-triangles-in-signed-prism-line-graphs.md) now allow dense nonbipartite roots with irregular activities. A 39-label print gives normalized counts 22773/8 and 35217/16 at 1000 logical joins. Both tested orders need width 38 at budget 14. On the separate full diamond changing one service link moves the probe XOR from 5/7 to 4/13 up to thermal error. The reader still needs a consistent interpretation of occupation. Hard directed implications can violate it.
+
 **Raised measured floors.** [A fixed excess is covered](branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md) when the projected sectors all pass the two-use test or have verifiable zero weight. The spare center comparison on a growing nonbipartite family raises the floor by one and triples the logical multiplicity. Investigate growing excess only with additional structure controlling the number or aggregation of exceptional interiors.
 
 ## December 13, 00:54 UTC · Sampling on nested measured ports

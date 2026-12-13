@@ -13223,3 +13223,9 @@ lean/ConflictingPrismPorts.lean	947
 experiments/check_activity_cap_after_two_conflicts_at_one_prism_site.py	947
 decision/scaling-conflicting-ports-in-the-numbered-prism	947
 passage/d6a0f67336d85031	947
+branches/required-stars-and-triangles-in-signed-prism-line-graphs.md	947
+experiments/required_triangles_in_line_graphs_of_measured_prism_ports.py	947
+experiments/check_required_triangles_in_recovered_prism_line_graphs.py	947
+lean/RequiredPrismTriangles.lean	947
+decision/recovering-triangular-line-graphs-and-required-matching-stars-from-prism-conflicts	947
+passage/cbcde86488c73035	947
