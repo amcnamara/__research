@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Transmit the SAT marker on one cycle of paired prism contacts](../branches/measuring-a-sat-path-on-one-cycle-of-paired-prism-contacts.md), family 947. An exact four-flag transition bounds all unwanted arms after composition. A single transposition on the shift by two gives a separate explicit example. Uniform quantum sampling of the two untouched names below half is equivalent to NP containment in BQP at any fixed positive tolerance.
+
 [Recomputing the cubic tests](../branches/when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md) decides both previous marker examples. On each of two uniquely satisfiable inputs, 28,257 positive records survive testing one at a time under the wrong marker. Every trial permits a supported signed table and satisfies the newly rejected scalar equations. The extension to growing pin sets uses Chan and Ng’s conditioned hierarchy theorem.
 
 Family 040. [One genuine return saves an inversion](../branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md). Two free three-by-three blocks require eleven runs instead of twelve. [The mixed rooted proof and the surviving line restriction](../branches/a-triangle-against-a-square-before-the-hall-switch.md) separate this result from two free four-by-four blocks.

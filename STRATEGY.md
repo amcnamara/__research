@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:15 UTC · Count every terminal setting after joining
+
+[On a single paired cycle](branches/measuring-a-sat-path-on-one-cycle-of-paired-prism-contacts.md) alternating words defeat any universal local pin. The four-flag transfer has rows $(2,0)$ and $(2,1)$. Assign the real flags, centers and terminal bits first. A nonzero terminal allows at most one extension on its arm. Charging every other arm at its maximum gives an exponentially small total after linear repetition, even when all requests interact. At short length the two marker signs can differ substantially.
+
 ## December 13, 06:14 UTC · Separate exceptional syndromes from typical ones
 
 [Repeated local pinning](branches/when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md) still misses global injectivity on a small explicit input. A growing extension depends on the conditioned hierarchy theorem of Chan and Ng. To assess the effect on the private phase, count the reached syndromes that resist an ordinary ambient code decoder, including all auxiliary degrees of freedom. The worst-case compiler must also handle the particular SAT syndrome.

@@ -124,6 +124,8 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 **Deterministic successors.** [One fixed singleton per triangle](branches/independent-sets-on-one-moving-cycle-of-prism-triangles.md) preserves degree-seven sampling hardness on the effective graph even with one moving cycle. The raw orbit lengths in that construction are at most fourteen. Requiring one cycle of paired contacts changes the exclusivity constraints directly. This is the distinct next pilot at e000d4a7.
 
+**One paired cycle.** [Exact conditional arm weights](branches/measuring-a-sat-path-on-one-cycle-of-paired-prism-contacts.md) preserve the SAT comparison below half error. One transposition can change the marked probability from zero to arbitrarily close to one along this cycle. The simultaneous single-cycle promise on the other ordering is the distinct test selected at 603abcf3.
+
 **When to divert effort.** Review the first substantive result at the next full audit. Continue when a growing family exceeds the strongest applicable sampler, a joint-cost lemma removes a stated assumption, or a scoped obstruction identifies a genuinely different test. A failed decomposition retires that decomposition. If the proposed method needs the unknown marker weight as input and no alternative operation survives, switch at the next eligible handback. Also switch after two substantive follow-ups leave the same guarantee and obstacle in place, under the standing review rule. Record the evidence, the fallback selected and a concrete reopening condition. A test that runs out of time leaves the mathematical claim open.
 
 | Fallback | First decision |

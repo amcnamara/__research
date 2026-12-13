@@ -13841,3 +13841,9 @@ passage/0126d9718d5fe6b9	040
 branches/when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md	947
 decision/recompute-the-cubic-sat-rejections-after-every-tentative-record	947
 passage/f4ddad5871dca52d	947
+branches/measuring-a-sat-path-on-one-cycle-of-paired-prism-contacts.md	947
+experiments/counting_prism_rotations_along_the_received_pair_cycle.py	947
+experiments/check_boundary_weights_in_one_cycle_of_paired_prism_contacts.py	947
+experiments/check_named_lifts_from_one_cycle_of_prism_pairs.py	947
+decision/transmit-sat-on-one-cycle-of-paired-prism-contacts	947
+passage/97aa772a58b640f6	947

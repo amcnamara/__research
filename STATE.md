@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:15 UTC · One cycle of paired contacts retains the SAT marker
+
+[Repeated four-flag segments on one paired cycle](branches/measuring-a-sat-path-on-one-cycle-of-paired-prism-contacts.md) make the total weight of all unintended choices arbitrarily small relative to the unmarked floor. Every satisfying assignment has equal intended weight. A uniform polynomial-time quantum sampler of the two free names at any fixed positive error below half is equivalent on this promise to NP containment in BQP. Its construction is missing. Arbitrary placement of the singleton destinations is allowed.
+
 ## December 13, 06:14 UTC · Recomputing the projections after each tentative pin
 
 [Testing the wrong marker](branches/when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md) by pinning a record and recalculating the rejected addresses rules out both active sectors of the coprime example. On a new 8,692-clause signing for each marked value, 28,257 records at the wrong answer persist through every deletion round. Each formula has a unique solution. An ordinary reader can resolve the pigeonhole contradiction by counting.
