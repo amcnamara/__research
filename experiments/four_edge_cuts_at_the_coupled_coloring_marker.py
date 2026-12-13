@@ -93,6 +93,8 @@ def kernel_flow(wires):
     """On each component with two odd vertices use two disjoint paths."""
     adj = nx.Graph()
     for e, (a, b) in wires.items():
+        if a == b:
+            continue  # Both incidences cancel. Leave the loop at color 3.
         # Subdivision distinguishes parallel edges. Original edges have tuple IDs.
         adj.add_edges_from([(a, ("wire", e)), (("wire", e), b)])
     colors = dict.fromkeys(wires, 3)
@@ -130,8 +132,10 @@ def change_type(wires, colors, node, boundary):
         colors[paths[u][v]["wire"]] ^= a ^ b
 
 
-def solve(graph, *, stats=None):
-    """Return a full coloring or None for NO. Unsupported shapes raise ValueError."""
+def solve(graph, *, stats=None, kernel=kernel_flow):
+    """Return a coloring or None for NO. An alternative kernel must give exact
+    flow decisions and witnesses on its domain and raise ValueError elsewhere.
+    """
     blocks = short_parts(graph)
     owner = {v: i for i, block in enumerate(blocks) for v in block}
     wires = {edge(u, v): [min(u, v), max(u, v)]
@@ -157,7 +161,7 @@ def solve(graph, *, stats=None):
         for u, e, j in zip(ports, boundary, side, strict=True):
             wires[e][wires[e].index(u)] = (i, j)
         pieces.append((i, ports, boundary, side, middle, tests, not denied))
-    colors = kernel_flow(wires)
+    colors = kernel(wires)
     if colors is None:
         return None
     switches = 0

@@ -7,7 +7,7 @@ from sys import argv
 
 import networkx as nx
 
-from four_edge_cuts_at_the_coupled_coloring_marker import caps, edge, short_parts, solve
+from four_edge_cuts_at_the_coupled_coloring_marker import caps, kernel_flow, short_parts, solve
 from four_port_marker_after_petersen_recovery import FourPortMarker, recovered_coloring
 from deciding_the_coupled_marker_on_recognized_cubic_reductions import Outside, decide
 from four_terminals_for_pinned_plane_matchings import FourPole
@@ -148,6 +148,15 @@ def signed_replay(graph, yes, numbered):
 
 
 def main():
+    # The caller creates only inter-block edges and hinges with distinct ends.
+    # The standalone kernel also accepts loops and parallel wires.
+    a, b = (0, 0), (1, 0)
+    loops = {(0, 1): [a, a]}
+    assert kernel_flow(loops) == {(0, 1): 3}
+    assert kernel_flow(loops | {(1, 2): [a, b]}) is None
+    wires = loops | {(2, i): [a, b] for i in range(3)}
+    colors = kernel_flow(wires)
+    assert colors[0, 1] == 3 and {colors[2, i] for i in range(3)} == {1, 2, 3}
     # Neither a refusal on a positive nor an exact NO can be used for the other.
     assert recovered_coloring(hull(nx.petersen_graph())) is None
     for positive in (nx.desargues_graph(), hull(nx.desargues_graph())):
