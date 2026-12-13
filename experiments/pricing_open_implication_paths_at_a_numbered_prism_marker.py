@@ -117,24 +117,14 @@ class Lottery:
         return self.rows[bisect_right(self.ends,rng.randrange(self.ends[-1]))]
 
 
-class PathSampler:
-    """Only the unordered triples and the marked labelled edge are supplied."""
-    def __init__(self,triples,marker,*,epsilon=Fraction(1,100),scale=1,limit=1000000):
+class PathGeometry:
+    """Common path decomposition and disjoint marker rectangles."""
+    def __init__(self,triples,marker):
         self.marker = marker
         self.source = tuple(triples)
         self.data = ReceivedCycles(self.source,marker)
-        if not isinstance(scale,int) or scale<1:
-            raise ValueError("need a positive integer scale")
-        self.scale = scale
         self.stats = Counter()
-        self.limit = limit
         self._recover()
-        self.residual = Residual(self.adj,epsilon)
-        rows = list(self._prepare())
-        if not rows:
-            raise ArithmeticError("lost the default")
-        self.both = Lottery(rows)
-        self.sectors = tuple(Lottery([r for r in rows if r.bit==b]) for b in (0,1))
 
     def _recover(self):
         g = self.data
@@ -229,7 +219,7 @@ class PathSampler:
                 return None
         return sum(1<<v for v in {k for (i,k),a in self.delete.items() if suffix[i]>=a})
 
-    def _prepare(self):
+    def rectangles(self):
         # Pin the source and both targets at the probe, including the silent mode.
         g = self.data
         u,kind = g.mark
@@ -266,17 +256,7 @@ class PathSampler:
                         continue
                     self.stats["rectangles"] += 1
                     self.stats["tuples"] += prod(b-a+1 for a,b in zip(lo,hi))
-                    for row in product(*(boxes(a,b,self.scale) for a,b in zip(lo,hi))):
-                        self.stats["inspected"] += 1
-                        if self.limit is not None and self.stats["inspected"]>self.limit:
-                            raise ArithmeticError("envelope budget exceeded")
-                        deleted = self.blocked([a for a,b in row])
-                        if deleted is None or deleted&on:
-                            continue
-                        free = self.residual.full & ~(on|off|deleted)
-                        z0 = self.residual.partition(free)
-                        self.stats["positive"] += 1
-                        yield Box(bit,active,on,free,row,z0*prod(b-a+1 for a,b in row))
+                    yield bit,active,on,off,lo,hi
 
     def lift_if_legal(self,row,lengths,chosen):
         deleted = self.blocked(lengths)
@@ -290,6 +270,36 @@ class PathSampler:
         result = self.data.selected(flags)
         assert (self.marker in result)==row.bit
         return result
+
+
+class PathSampler(PathGeometry):
+    """Only the unordered triples and the marked labelled edge are supplied."""
+    def __init__(self,triples,marker,*,epsilon=Fraction(1,100),scale=1,limit=1000000):
+        super().__init__(triples,marker)
+        if not isinstance(scale,int) or scale<1:
+            raise ValueError("need a positive integer scale")
+        self.scale = scale
+        self.limit = limit
+        self.residual = Residual(self.adj,epsilon)
+        rows = list(self._prepare())
+        if not rows:
+            raise ArithmeticError("lost the default")
+        self.both = Lottery(rows)
+        self.sectors = tuple(Lottery([r for r in rows if r.bit==b]) for b in (0,1))
+
+    def _prepare(self):
+        for bit,active,on,off,lo,hi in self.rectangles():
+            for row in product(*(boxes(a,b,self.scale) for a,b in zip(lo,hi))):
+                self.stats["inspected"] += 1
+                if self.limit is not None and self.stats["inspected"]>self.limit:
+                    raise ArithmeticError("envelope budget exceeded")
+                deleted = self.blocked([a for a,b in row])
+                if deleted is None or deleted&on:
+                    continue
+                free = self.residual.full & ~(on|off|deleted)
+                z0 = self.residual.partition(free)
+                self.stats["positive"] += 1
+                yield Box(bit,active,on,free,row,z0*prod(b-a+1 for a,b in row))
 
     def attempt(self,rng,bit=None):
         row = (self.both if bit is None else self.sectors[bit]).choose(rng)

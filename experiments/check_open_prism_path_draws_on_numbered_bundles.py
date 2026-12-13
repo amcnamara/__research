@@ -136,6 +136,20 @@ def read(inv):
     assert again.seen[:2]==[1,0] and not any(again.seen[1:])
     print("inv, words, restart traces",inv,words,force.seen,again.seen,s.stats,flush=True)
 
+    # The exact channel uses the same measured input and floor multiplicities.
+    from exact_counts_from_competing_prism_path_bounds import ExactPaths
+    e = ExactPaths(r.triples,r.marker)
+    assert {e.unrank(j) for j in range(sum(e.counts))}==valid
+    assert r.floor_counts(e.counts)==tuple(k*r.unit*r.fiber.lift_count for k in truth)
+    outputs = [verify(r.lift(e.draw(rng,bit=b^inv),rng),b) for b in (0,1)]
+    outputs.append(verify(e.named(r,rng)))
+    down = Conditional(491,n,raised,(True,))
+    outputs.append(verify(e.named(r,down),delta=1))
+    up = Conditional(388,n,default,(True,False))
+    outputs.append(verify(e.named(r,up)))
+    assert down.seen==[1] and up.seen==[1,0]
+    print("exact labels, taps, excess and restart",e.counts,outputs,down.seen,up.seen,flush=True)
+
 
 if __name__=="__main__":
     degree_five()

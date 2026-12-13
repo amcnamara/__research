@@ -1,0 +1,13 @@
+{
+  "id": "prefix-elimination-at-paired-prism-paths",
+  "family": "valued-csp",
+  "kind": "missing_premise",
+  "scope": "published",
+  "query": "For d ordered finite chains with arbitrary unary weights and constraints given by monotone comparisons in either direction between two chains, is there an exact d^(O(d)) polynomial-bit algorithm for the sum of products, including ranks after pinning an interval? Is an operation already formalized for summation on those winning intervals?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-exactly-through-competing-bounds-on-open-prism-paths",
+    "captured_at": "2026-12-13T06:47:25+00:00",
+    "head": "91dd35a3ef40078961b13a00b2a74ab37af153f0"
+  }
+}
