@@ -1,0 +1,13 @@
+{
+  "id": "substituting-a-disabled-switch-at-paid-hall-corners",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Can an ordinary report selected from either switch layer on paid corners force equality over a high projected test when the heights on the two layers disagree?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-switch-against-the-six-block-virtual-hall-answer",
+    "captured_at": "2026-12-13T08:42:43+00:00",
+    "head": "057db8fe20a9d58304f30120b189c25c23fa2b56"
+  }
+}
