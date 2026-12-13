@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:52 UTC · The residual two-private-site intervals
+
+[The two-hub width certificate](branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md) leaves 172 patterns with two degree-six private units and one to six common units. Any private or common unit touching both marks suffices on the refined grid. At two common units the upper estimate can exceed .5034. An actual graph in every pattern passed. A tighter bound must account for the joint variation or a real missed graph, beyond the failed product identity alone.
+
 ## December 13, 19:45 UTC slot · Flexible pilot at eight contacts
 
 **Heat and momentum baseline.** Give 7f81 `testing-eight-path-contacts-with-both-closed-prism-targets-untouched` at handback. The [19:21 pilot](#december-13-1921-utc--flexible-pilot-on-two-untouched-targets) found an inconclusive interval in 22 seconds, a realizable repeated key within two minutes and a sufficient bound in about three and a half. It took about eleven active minutes including one on reuse. [Both free targets at seven contacts](branches/two-untouched-targets-at-seven-prism-contacts.md) now admit classical error below $0.2492$. With [one target touched](branches/seven-prism-contacts-with-one-target-untouched.md), seven already suffices for the counting transfer. That 19:10 pilot took eight active minutes including one on reuse, with four legal keys in 25 seconds.

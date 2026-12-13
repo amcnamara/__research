@@ -1,5 +1,7 @@
 # Research strategy
 
+For [opposite private sites](branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md), retain the opposite hub while pricing the first private vacancy. The second site needs a conditional bound, since deleting the private edge still leaves correlations. When both are in one group, charge the common contacts to the first step before deleting that site. Only the second step can treat the first as already vacant.
+
 ## December 13, 19:49 UTC · Count each free prism endpoint once
 
 [Independent endpoint weights](branches/how-much-the-free-six-contact-endpoint-can-cost.md) fixes an upper quotient and normalizes the lower denominator. A column dependence then removes every row but two without decreasing the difference. Rational quadratics bound every remaining mixture.

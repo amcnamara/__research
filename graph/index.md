@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two opposite private prism contacts](../branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md) permit a classical quarter draw if either private is discounted or has degree at most five. With both unit degrees six, 3,629 patterns pass and 172 uniform estimates remain open. All eight signed controls give certified error below .233.
+
 [Independent endpoint weights](../branches/how-much-the-free-six-contact-endpoint-can-cost.md) checks 336 covers, 8,192 weight choices and both endpoint orders. The sharper width applies to the polygon relaxation.
 
 Family 040. [When two live Hall names force the switch](../branches/when-two-live-hall-names-force-the-switch.md). A compatible loss controls all but one label on its slice. A terminal carrying two different live answers must have the switch label under the mixed opening.

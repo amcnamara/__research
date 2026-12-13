@@ -14568,3 +14568,11 @@ branches/how-much-the-free-six-contact-endpoint-can-cost.md	947
 experiments/check_repeated_keys_at_the_free_six_contact_prism_endpoint.py	947
 decision/how-much-the-free-six-contact-endpoint-can-cost	947
 passage/e34cc40c036badda	947
+branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md	947
+lean/PrivateSitesAcrossTwoPrismHubs.lean	947
+experiments/reading_two_private_sites_on_remote_prism_hubs.py	947
+experiments/check_opposite_private_prism_sites.py	947
+experiments/pricing_two_private_sites_on_remote_prism_hubs.py	947
+experiments/check_small_conflict_graphs_with_opposite_private_sites.py	947
+decision/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair	947
+passage/ff3276589a206638	947

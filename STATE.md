@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:52 UTC · Two private sites at the prism marker
+
+[Conditioning the second vacancy](branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md) gives a classical quarter draw on the calibrated single-shore marker with nonadjacent remote hubs sharing all neighbors except one each, whenever a private site is discounted or has degree at most five. With both private degrees six the bound covers 3,629 of 3,801 incidence patterns. The earlier midpoint misses by more than .271 on all eight signed controls. The new error there is below .233.
+
 ## December 13, 19:49 UTC · Count each free prism endpoint once
 
 [Independent endpoint weights](branches/how-much-the-free-six-contact-endpoint-can-cost.md) confirms the free endpoint weights on two 864-label inputs, giving 15/28 and 11/28 joint vacancy. Keeping all repeated keys matters. On the existing endpoint polygons the two-name draw has total variation below 0.249555.

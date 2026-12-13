@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 19:52 UTC · [Joint private vacancy](../branches/pricing-two-private-sites-on-opposite-sides-of-the-remote-prism-pair.md), family 947. About 34 minutes including prior search, whose time was not separately measured. Signed 7d00d772, f6cc3836, a0ab63ce, 4eb5fbd0, 03b1140d and 7600a5ac. Lean trust zero on the conditional identity, interval and product error. Signed archives checked eight calibrated inputs, 32,768 pair draws, 3,993 graphs, 1,144,387 visits, the prior 1,386-graph regression and both integer width grids. The single-shore input still requires the calibrated frame.
+
 December 13, 19:49 UTC · Family 947. [Independent endpoint weights](../branches/how-much-the-free-six-contact-endpoint-can-cost.md). About 8 active minutes including one prior. Signed 55e63884 and 32dd00d4. Both signs and all repeated keys passed in a clean archive. The two-row reduction certifies widths 0.49910891 and 0.49712663 with explicit close witnesses. No microscopic print.
 
 December 13, 19:49 UTC · Family 947. [One reused parity](../branches/a-reused-parity-on-the-merged-serial-prism-guard.md). About 16 active minutes including two on earlier parity matching. Signed 555d92b1, ec93c41d and 62b0c91a. Clean archives passed both numbered controls, four signed primary tests, both outcomes on a free spoke and six growing projected decisions. Lean 4.19 OpenedPetersenParity.invariant passed trust zero with no axioms.
