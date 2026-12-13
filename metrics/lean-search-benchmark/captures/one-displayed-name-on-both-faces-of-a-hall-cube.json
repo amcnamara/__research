@@ -1,0 +1,13 @@
+{
+  "id": "one-displayed-name-on-both-faces-of-a-hall-cube",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A cube is colored by arbitrary legal names. Each face has at least three occurrences of a single name and every name is excluded from being majority on at least one face. Prove that any face majority appears on all six faces and at any coordinate partition a vertex color must be the majority on one of its two faces. Use this to exclude a shared face of a neighboring cube whose two index favorites preclude this name.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-return-savings-on-three-free-side-three-hall-blocks",
+    "captured_at": "2026-12-13T06:39:06+00:00",
+    "head": "a40c8a3ef1587bfa5f3091aa60cde73b54525ed0"
+  }
+}
