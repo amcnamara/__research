@@ -1,0 +1,13 @@
+{
+  "id": "earlier-masks-in-one-closed-hall-domain",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On tuples Fin h → Option (Fin 3), a retained domain containing a tuple also contains the same tuple with any one component reset to none. Assume no two tuples which differ in a single retained nonempty component can coexist. Need Lean injectivity of any cover assigning a domain to each fully set tuple, hence at least 3^h distinct domains, without assuming the domains are products.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-current-and-earlier-hall-masks-at-six-blocks",
+    "captured_at": "2026-12-13T07:34:27+00:00",
+    "head": "b7078c206f6c55e2abf16ea0df836fd43505f915"
+  }
+}
