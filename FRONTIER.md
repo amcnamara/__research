@@ -1,5 +1,15 @@
 # Research frontier
 
+## December 13, 19:21 UTC · Flexible pilot on two untouched targets
+
+**Heat and momentum baseline.** Give 7f81 `pricing-seven-path-contacts-when-both-closed-prism-targets-are-untouched` at handback. The [second choice](#december-13-1849-utc--flexible-pilot-on-a-closed-endpoint-the-paths-miss) reached [quarter error at six contacts](branches/six-contacts-with-an-untouched-closed-prism-endpoint.md) with one or both targets missed, signed at `c241a9e1`. The first relaxed failure took 31 seconds, the constructive bound nine minutes and the handback 22 active minutes including one on reuse. Both signs gave 56 and 76 ground words up to a common factor. This made the [third pilot](#december-13-1910-utc--flexible-pilot-on-seven-path-contacts) a test of the next count. That owner reported the first calculation at 11 seconds and the first legal keys near 25 seconds. [Three active suffixes](lean/OneFreePrismEndpoint.lean) at `3794fa9a` leave one endpoint free. The protocol and total effort are pending. Neither earlier alternative ran.
+
+**First test.** Spend about five minutes keeping both endpoints free of all seven contacts. Compare the six-contact weights with the geometric mean of the two reference counts that each leave one endpoint free. Price both occupied sectors on repeated keys and on contacts next to the targets. A narrow joint interval after heat would cover the remaining placement. A realizable separation would redirect effort to the insertion cost. A wide relaxation alone settles neither question.
+
+**Ready alternative.** Keep the original six contacts with both endpoints touched. In about five minutes forbid simultaneous empty and full deletion keys and test the strongest intermediate masks at the [sharper odds](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md). A legal separation could dispense with the full-deletion pattern. A universal upper bound would isolate a tractable promise. Failure of one layout leaves that promise open.
+
+**Decision before work.** Select the baseline directly for 7f81. It tests an uncovered placement even if the intermediate masks also separate. The alternative refines the already established two-target reduction. Neither the current single-target pilot nor the private-neighbor investigation prices this pair of free endpoints. Leave the alternative unissued.
+
 ## December 13, 19:20 UTC · A signed obstruction to local changes of the start mask
 
 [The dyadic grid](branches/recovering-mixed-fork-starts-after-a-serial-prism-cycle-merge.md#an-unbounded-obstruction-to-both-uniform-starts) forces at least $s^2/2$ changes from either uniform mask on every positive case in generator order. It also defeats the small component and q-Horn tests. The affine projection succeeds. Nonaffine grouped relations remain a distinct test, and deciding unrestricted survival remains NP-complete.
