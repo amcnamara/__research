@@ -1,0 +1,13 @@
+{
+  "id": "paired-prism-zero-on-a-bipartite-terminal-block",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For natural bits a b c d e f g h i j k l x y z, prove that a=x ∧ a+b≤1, c=d ∧ c+y≤1, e=f ∧ e+z≤1, g=i ∧ g+h≤1, j=k ∧ j+l≤1, g=j ∧ g+a≤1, b=c ∧ b+k≤1, d=e ∧ d+h≤1, f+i+l=1 have exactly one extension and force x=y=z=0. The application is the three-terminal zero on the simple bipartite reciprocal prism. Need a kernel-checked proof that is usable inside the three-way copy, not merely a permission-side pair contraction.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-three-way-copy-without-constant-reciprocal-color-nominations",
+    "captured_at": "2026-12-13T04:52:06+00:00",
+    "head": "7587fe0d829278447239e4788285f4819f3786e1"
+  }
+}
