@@ -179,7 +179,7 @@ def chain_guesses(layout, rep):
     yield from soft_thresholds(guesses)
 
 
-def read_bit(layout, rhs, decoder, *, hard=False, single=False):
+def read_bit(layout, rhs, decoder, *, hard=False, single=False, on_verified=None):
     """No true lift or injection table is supplied. Declines pay the default zero."""
     if layout.c.size != decoder.width:
         raise ValueError("wrong dense block width")
@@ -202,5 +202,8 @@ def read_bit(layout, rhs, decoder, *, hard=False, single=False):
                 continue
             candidate = bytearray(a ^ b for a,b in zip(rep,lift))
             if sum(candidate) <= layout.t and syndrome(layout,candidate) == rhs:
-                return candidate[layout.marker],"verified",tries
+                mark = candidate[layout.marker]
+                if on_verified is not None:
+                    on_verified(candidate)
+                return mark,"verified",tries
     return 0,"decline",tries
