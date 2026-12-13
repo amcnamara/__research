@@ -1,5 +1,7 @@
 # Research strategy
 
+For [joined prism matchings](branches/joining-planar-matching-regions-on-the-measured-prism.md), normalize labels on the spanning forest of each actual region. Retain the crossing matching and only those internal sums compatible with the other side's affine space. Reorient the remaining graph after deleting vertices matched outside. The cost then depends on local rank and prefix overlap.
+
 For a homogeneous bipartite base, [enumerate old cuts and interior costs together](branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md) up to a fixed excess h. Freeze all equal-end interiors and only the mixed interiors with strictly positive local cost. Subtract their full bit patterns from the measured rows before testing signed matching ports. An unsupported remaining case prevents normalization even when another case is feasible.
 
 On [recovered signed prism pairs](branches/exact-conditional-coins-after-reversing-prism-activities.md), first tilt a queried neighbor by its vacant-row weight ratio. A fresh normalized occupation is needed only between the two endpoint thresholds. The tilted activity drops to at most one, giving less than one expected child per recursive call. The same scaled coins supply both crossed products in the [shore comparison](branches/normalizing-prism-shores-without-pilot-tosses.md).

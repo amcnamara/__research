@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:59 UTC · Independent checks across matching regions
+
+The [regional sampler](branches/joining-planar-matching-regions-on-the-measured-prism.md) at bd863075 acquires nested two-edge cuts and prices the cycle-label spans on their two sides. A connected chain of 14 grids has global rank 13 but needs local rank one and at most four actual keys. In the smaller numbered case six recovered regions gave exact probabilities 16/33 and 17/33 at the original floor. The two bare draws failed and both decorated draws passed the original verifier.
+
 ## December 13 UTC · Moving the measured prism floor
 
 [The first surviving level](branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md) recovers 198 distinct logical words in 11 disjoint cases after a single measured pair eliminates both original shores. Each word lifts uniformly, and a second free pair has XOR one on 45 of them. Fixed excess permits polynomial support recovery when every remaining compatible table passes the signed two-use test. Approximate sampling on growing graphs uses the general perfect matching count premise.

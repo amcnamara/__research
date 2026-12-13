@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 00:59 UTC · Independent checks across matching regions
+
+The [original two-name investigation](branches/joining-planar-matching-regions-on-the-measured-prism.md) now covers connected chains with growing parity rank and exponentially many true table entries at a cut of every tree of individual interiors. Region discovery still uses small cuts and planar local matchings. On nonplanar inputs test whether a measured parity removes a genuine matching sign obstruction before paying for all twists.
+
 ## December 13, 00:57 UTC · The remaining corner conflict
 
 The [activity-two sampler](branches/exact-conditional-coins-after-reversing-prism-activities.md) accepts the formerly rejected 47,520-ground file and a growing family with every site reversed. The 53,568-ground reversal at one outer port still has inconsistent preferred corners. A single exceptional root can be conditioned explicitly. Check whether many such disagreements can be absorbed into local positive scalings while retaining the accepted unary and pair bounds.

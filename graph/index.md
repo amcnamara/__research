@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recover matching regions before joining their parity tables](../branches/joining-planar-matching-regions-on-the-measured-prism.md). A growing connected chain with linear global rank has price one. Literal switched draws give 16/33 versus 17/33 at the original floor.
+
 Family 947. [Matching the first surviving level](../branches/matching-the-first-nonempty-level-of-a-measured-sat-prism.md) combines the cubic endpoint budget with signed port counts and a shifted thermal race. The spare center control preserves the two-name comparison even though no original ground word survives.
 
 With [normalized conditional queries](../branches/exact-conditional-coins-after-reversing-prism-activities.md), a reversed site may have activity two even when all other sites do. Its tilted children have activity at most one. The [pilot-free comparison](../branches/normalizing-prism-shores-without-pilot-tosses.md) uses quadratic expected scaled calls on the recovered lists of conditional vacancies. At 84 sites a connected test separates the true and clipped event probabilities by .5534. Family 947.

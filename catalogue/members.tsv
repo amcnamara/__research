@@ -13203,3 +13203,9 @@ experiments/check_shifted_matching_weights_on_numbered_sat_prisms.py	947
 lean/BoundedPrismExcess.lean	947
 decision/matching-the-first-nonempty-level-of-a-measured-sat-prism	947
 passage/ddd14424640512bf	947
+branches/joining-planar-matching-regions-on-the-measured-prism.md	947
+experiments/joining_planar_prism_matching_regions_at_recovered_edge_cuts.py	947
+experiments/check_parity_labels_across_recovered_planar_prism_regions.py	947
+experiments/check_original_two_name_words_across_joined_matching_regions.py	947
+decision/joining-planar-prism-matching-regions-with-many-independent-parity-checks	947
+passage/88ed94f1fa73efad	947
