@@ -1,0 +1,13 @@
+{
+  "id": "telescope-two-rejections-at-a-time",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Use Bool.xor and List.foldl to prove that if f : X → Bool, a starting point and every listed pair has value b then XOR of the cubic support constraints f(x) f(y) (f(z)+f(z+x+y)) along that path equals b when the final value is false. Check each summand vanishes if f is the product of two affine linear forms over the binary field.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-a-mixed-public-condition-by-triple-sums-of-rejected-words",
+    "captured_at": "2026-12-13T22:31:34+00:00",
+    "head": "1dfb807b6762d9c5454246c1f1a0e7eae5ae5bc1"
+  }
+}
