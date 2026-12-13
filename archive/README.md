@@ -4,6 +4,7 @@ Reports are grouped by the mathematical question that drove the work. A report c
 
 ## Two-bit sampling
 
+- [Public address pairs and a shared integer demand](two-bit-sampling/2026-12-13-coupled-edge-colorings.md) · December 13, 2026
 - [Joint color parity at the three-cycle SAT marker](two-bit-sampling/2026-12-12-joint-color-parity.md) · December 12, 2026
 - [The three-cycle SAT reduction and the two-bit sampler](two-bit-sampling/2026-12-12-three-cycle-sat-reduction.md) · December 12, 2026
 - [Encoding SAT in the XOR of two fair bits](two-bit-sampling/2026-12-10-sat-from-two-fair-bits.md) · December 10, 2026

@@ -1621,6 +1621,12 @@ The arithmetic continuation already has a discriminator. Linear couplings can me
 
 ## Parallel investigations under the conditional objective
 
+### December 13, 23:15 UTC · Final handbacks and conditions for reopening
+
+The [final report](archive/two-bit-sampling/2026-12-13-coupled-edge-colorings.md) reconciles 143 closures, including 28 independent checks, the interrupted nine-contact arithmetic pilot and three priority deferrals. The board is finished with zero outstanding. All eight owners below have returned their last claims. No further work was issued. The 23:00 source scan and other standing routes are unchanged.
+
+13ec accepted 0321's enumeration at `1430292f` for polynomially bounded lists and incorporated the separate public input at `05d3f709` into `18394135`. The integration at `5f08bae9` preserves the scope of the shortened checks. No recipient decision remains pending. For a future window, the joint question is whether restrictions selected from fully mixed equations can preserve a bounded-degree emptiness test and produce a word without enumeration when the trigger method declines. The 28-word inactive case is a regression covered at small rank. Require a comparison to the fixed prime-thirteen matrix. The suggestion to remove translation directions before enumeration is untested. Close the literal distance-eight transfer at `24282712`. Reopen only for a concrete approximate encoding with a proved quarter-error budget.
+
 ### December 13, 23:00 UTC · Which restrictions still give a first word?
 
 Reviewed through `cbe8e2e9`. Admissions closed at 22:40:24 UTC. Of 143 issued items, 142 had closed and 13ec held the last lease at the slot check. At 23:01:07 that owner returned it. All 33 handbacks since the previous opening snapshot had an owner-matched checkpoint, including six linked independent checks. All eight sessions were idle on readback. The board reports finished at r1367. No new allocations. These are reopening conditions for the [two tests](#public-address-pairs-and-a-shared-integer-demand).
