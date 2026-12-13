@@ -55,3 +55,34 @@ First, on $D$ against three peaks with $k$ switches, some corner costs at least 
 Now assume $L(D,D,S)\le13+t$ for $t=|S|$. Again a singleton reduces to the smaller case. A chosen double must use its favorite 124, since the other double retains the extra unit on every price-six restriction. The same substitution produces three corners against $D$ with $t+1$ switches, each at most $12+t$, contradicting the preceding paragraph.
 
 The [seven-run table for each rooted block](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md#upper-and-original-signed-words) followed by the first enabled singleton gives the matching upper. The positive rank thresholds add by sorting, merging total zero with one on the positive promise. The live bit clears both outputs on negatives. The shared threshold decoder and the inverse sort require $\lceil\log_2(14+t)\rceil$ NOTs and polynomially many gates. Conversely $q$ NOTs allow at most $2^q$ intervals of positive behavior on a chain, and an equal-weight named set must be constant in each. No bound on unrestricted matching computation follows. The two **fully free** blocks have a separate [one-switch result](a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md).
+
+## Each deletion order alone can pass
+
+The [finite checker](../experiments/check_the_two_deletion_orders_and_the_sixth_hall_inverter.py) supplies two explicit continuations from exactly the same top. Use the [eighteen-point grid and its comparison tests](four-interior-levels-at-the-last-hall-permission.md). Name two switches $X,Y$ and take the exceptional corner $e$ in the second row and third column. At the top, all corners have level 11. The report is $Y$ at $e$ and $X$ at the other five. The three intersections incident to $e$ and their descendants have level 10 and report $Y$. All other points have level 11 and report $X$.
+
+Both single paths pass every comparison retained on the path. For the order $X,Y$ the final words at the first and last corners are row 87 and column 79. For $Y,X$ they are column 115 and column 103. The two continuations in the example thus give different answers on the same final input. The uniform proof is stronger. **No** common continuation exists even if all later choices can change, because all six corners are covered directly at the top. This application needs only the price-four points of the grid, their incidence and price-preserving local restrictions encoded by the two-point test. It does not require an assignment on the rest of either block.
+
+## The 172 upper tables with more switches
+
+For every $k\ge2$ the last-switch family's 172 upper tables split into exactly **168 passing and four excluded** for the finite tests. Use the same cheap ideal $C$ as before. Relative to the one-switch table add $k-1$ to all upper levels. Use $X$ as its singleton and keep the exceptional column word 103. All interior cheap flags remain the same.
+
+The four excluded ideals are exactly those containing all three intersections incident to $e$. Deleting $X$ preserves the five bounds and the cheap levels at those three intersections. At the new setting those three cheap intersections also remain cheap after deleting $X$ because they had reported it. In particular, at that new setting the three intersections were cheap one step above. The exceptional corner therefore has a certificate of the second kind, so all six corners are covered, impossible.
+
+For two switches, 22 maximal passing ideals have explicit tables on all four settings. The checker reads the compressed levels and signed words, verifies all legal labels, the horizontal, vertical and two-point constraints, and every comparable pair across the four slices, including precise switch identities. Raising some upper interior levels to remove cheap flags leaves each valid continuation usable for a smaller admitted ideal. The checker verifies all 168 directly. These tests are on the finite grid only.
+
+For $k>2$, treat all switches other than $X$ as one aggregate switch $Y$. For each available set $S$, let $\pi(S)$ be the effective enabled set of size at most two. Use the two-switch table, replacing a $Y$ report by the first available switch in the group. Increase each level by
+```math
+|S|-|\pi(S)|.
+```
+This preserves all excesses over the game floor. If deleting a switch leaves the effective set unchanged, the correction decreases by one and pays for a possible change of the reported representative. When a deletion changes the effective set, a retained switch report has the same representative and the two-switch comparison applies. The necessary tests thus have continuations at every larger count as well.
+
+## Original output at the sixth shared inverter
+
+The checker calls the [same rank decoder and signed printer](../experiments/check_the_seventeenth_hall_run_on_eleven_per_shore.py) on the following two input sizes. Counts include a 384-case pseudorandom control, every single active switch alone with both large masks full or both empty, and an attaining chain.
+
+| Side | Free bits | Gates | With opposite outputs | NOTs | Cases | Runs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 26 | 46 | 10,266 | 16,766 | 5 | 467 | 32 |
+| 27 | 47 | 10,507 | 17,527 | 6 | 470 | 33 |
+
+On side 27 the final move deletes cross edge $(25,52)$ in zero-based order. The returned 28-sets have hexadecimal masks 1ffffffe000000 and 3ffffffc000000. With two isolates, each 15,529,260-bit completion passes its own 39,858,896 original clauses. The previous word fails exactly clause 39,855,392 in one-based order after the change. The shared inversion count prices the named sets and their opposite bits on positives. The completion and clause check are separate.
