@@ -1,0 +1,13 @@
+{
+  "id": "many-independent-changes-of-a-given-size-at-a-signed-prism-guard",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A subset S of r possible changes has at most D conflicts per change. A legal k-subset has at least r−k(D+1) single-site extensions. Count pairs of nested legal subsets of consecutive sizes, justifying that each child has at most k+1 parents, and prove k! times the number of legal k-subsets is at least the product of r−i(D+1) over i<k.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-growing-clause-deficits-at-the-two-constant-prism-guard",
+    "captured_at": "2026-12-13T06:58:42+00:00",
+    "head": "62aad64d80bdcf76242d968552783a7149e50702"
+  }
+}
