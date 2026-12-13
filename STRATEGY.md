@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:39 UTC · Pay for temporarily omitted sites before repairing the placement
+
+[The sum of squared column deviations](branches/choosing-the-first-token-list-to-protect-every-opposite-row.md) plus a linear charge for assigning a token to an omitted site permits exact conditional averaging on unrestricted permutations. A swap repairs each omission. The same finite moments give a polynomial list of first placements before conflicts are seen. The second placement still reads the exclusion table.
+
 ## December 13, 22:35 UTC · Recover links before orienting the sum
 
 [Partition the leaves by their affine dependencies](branches/recovering-paired-demand-signs-when-only-normalized-diagonals-remain.md) and retain one fewer coordinate per row. The unmated columns in their span with the sites identify links and collisions. Orient at the five-color shifts, propagate the link signs, and use the number of reversed sites modulo thirty. Whole-group reversal preserves both field residues.

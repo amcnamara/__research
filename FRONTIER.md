@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:39 UTC · How much can be fixed before the public exclusions are known?
+
+[At one tight receiving pattern](branches/choosing-the-first-token-list-to-protect-every-opposite-row.md), any list of up to $k-\lceil\sqrt k\rceil-6$ fixed first placements can fail even when the certified extension holds. An $O(k^4)$ list suffices when only the first placement is blind. The argument still requires the recovered charge groups, a sufficient conflict bound and signed clauses. The general SAT producer and recovery from untyped diagonals with these new interactions remain open.
+
 ## December 13, 22:35 UTC · Which positions survive the missing graph
 
 [The paired test](branches/recovering-paired-demand-signs-when-only-normalized-diagonals-remain.md) works on the unpinned diagonal forms. At the ordered entrance any permutation of the internal labels still forces a modulus witness at the first 103-site field and for all sufficiently large paired inputs. The finite check used restricted forms and exact field arithmetic. The public first pair and arbitrary physical relabeling remain open.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Choose a first placement by conditional second moments](../branches/choosing-the-first-token-list-to-protect-every-opposite-row.md). All opposite pairs can interact. The complete signed reader covers every admitted marker and site pattern, including two trials where the usable order reverses.
+
 Family 947. [The paired link signs from diagonal labels](../branches/recovering-paired-demand-signs-when-only-normalized-diagonals-remain.md) recover one effective integer despite forbidden partners, missing destinations and whole-group reversals.
 
 [Expose a mixed condition by an odd sum of rejected points](../branches/reading-a-mixed-public-equation-from-affine-support-identities.md). A cubic identity cancels across the intermediate points, even when their assignments violate the base. A polynomial-size calculation on public rows recovers a usable equation for the binary witness search.
