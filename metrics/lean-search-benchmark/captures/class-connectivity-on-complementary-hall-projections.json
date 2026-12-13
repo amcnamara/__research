@@ -1,0 +1,13 @@
+{
+  "id": "class-connectivity-on-complementary-hall-projections",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If full terminal colors agree on two selected extensions of every triple, does following intersecting cylinders force a monochromatic new profile outside the selected triples? Can at most one switched high assignment avoid a shared ordinary label?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/joining-all-twenty-projections-under-fixed-hall-switch-levels",
+    "captured_at": "2026-12-13T19:04:48+00:00",
+    "head": "784355c4389ead7556d4a4f1f336291c5cc93d3f"
+  }
+}
