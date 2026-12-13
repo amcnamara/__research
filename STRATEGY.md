@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:04 UTC · Charge the precision of a joint count
+
+[The translated product queries](branches/how-many-quadratic-counts-reveal-the-hidden-matching-sign.md) concentrate many candidate frequencies in one count. Each doubling of the signal amplitude costs a factor four in support size. Check whether an intended sampler supplies counts to this precision and whether direct access to individual links already gives the sign.
+
 ## December 13, 05:04 UTC · Rotate the terminal price-four Hall masks
 
 [Three price-four masks](branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) have different compulsory reports on their lower cones. At most one peak can be cheap against any fixed companion. The two-row and three-column test forces five corners to agree. Enabling permission 0800 in the actual masks then implements one more independent position in a lower bound.

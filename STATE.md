@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:04 UTC · Precision at the matching cut
+
+[Two coherent quadratic counts](branches/how-many-quadratic-counts-reveal-the-hidden-matching-sign.md) decide the hidden marker sign exactly. On this same family, the optimal deterministic depth is three at even widths from six and four at odd widths from nine. For a fixed number of observations, the bounded-error cost falls with the detectable polar rank. No fast count implementation for arbitrary written inputs follows.
+
 ## December 13, 05:04 UTC · Both aligned Hall blocks pay the extra run
 
 [The two ff77 blocks](branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) need 14 runs. Zero through three added one-cell blocks give exact costs of 14, 15, 16 and 17. The last step raises the optimum from four to five shared NOTs. Five RUP checks and two agreement lemmas in Lean support the proof. Both side-eleven output sets lift to words passing all 7,146,576 original clauses. The previous word fails just clause 7,145,824 after one permission falls.

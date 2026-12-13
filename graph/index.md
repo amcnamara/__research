@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Quadratic counts on the hidden matching cut](../branches/how-many-quadratic-counts-reveal-the-hidden-matching-sign.md) give an exact two-call coherent sign reader. At high precision this removes the exponential cost of parity queries on that family. At inverse polynomial tolerance it saves only a polynomial factor. Reading one numbered interior link remains cheaper.
+
 Family 040. [Two aligned doubles and three switchable cells](../branches/fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md). Rotating a third peak gives the obstruction missed by the two 18-mask anchors. The optimal run count rises from 14 to 17, and the side-eleven circuit uses five shared NOTs.
 
 [Make a three-way copy without constant nominations](../branches/a-three-way-copy-without-constant-nominations-in-the-measured-prism.md), family 947. Two local types on a simple bipartite contact graph give a unique extension at both constant settings. Matching blocks separate the tied cells with predictable weight. The same physical default passes when one changed contact removes the marked sector.
