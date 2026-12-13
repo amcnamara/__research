@@ -2370,9 +2370,10 @@ PhysicalPnp/WitnessPreparationCopy.lean	1331
 PhysicalPnp/WitnessPreparationTape.lean	1331
 PhysicalPnp/WitnessQueries.lean	1353
 PhysicalPnp/WordExtensionSearch.lean	1361
-archive/2026-11-30-project-pause.md	045
-archive/2026-12-06-five-hour-run.md	045
-archive/failed-transfers.md	045
+archive/sat-witnesses/2026-11-30-numbered-clauses-and-verifier-thresholds.md	045
+archive/sat-witnesses/2026-12-06-exact-witnesses-and-loss-bounds.md	045
+archive/proof-transfers/failed-transfers.md	045
+archive/README.md	045
 branches/a-balanced-decision-of-large-rank-in-every-affine-basis.md	055
 branches/a-biased-shared-bit-at-the-compact-sat-verifier.md	051
 branches/a-calibrated-gap-on-three-class-fano-chains.md	1623
@@ -12456,7 +12457,7 @@ experiments/check_observed_frames_and_native_passage_on_joined_sat_inputs.py	947
 experiments/check_exact_native_passage_on_two_planar_vertex_bundles.py	947
 lean/ObservedPlanarFramePrice.lean	947
 decision/native-passage-and-spin-extrema-on-the-observed-planar-frame	947
-archive/2026-12-08-evening-run.md	045
+archive/matching-circuits/2026-12-08-shared-negations-for-perfect-matching.md	045
 branches/adaptive-parity-readers-and-repeated-walsh-table-completions.md	085
 branches/checking-positive-only-side-four-hall-witnesses-on-the-whole-permission-lattice.md	040
 branches/fair-radius-one-exterior-rules-on-the-registered-sat-rows.md	036
@@ -12725,7 +12726,7 @@ lean/LastPaddingPairAtTheHallRankSwitch.lean	040
 passage/0b418d7d33e34597	040
 passage/66919a431f883dcd	947
 decision/condition-the-received-cyclic-sat-source-on-actual-named-parities	947
-archive/2026-12-09-shared-table-run.md	045
+archive/quantum-queries/2026-12-09-repeated-table-queries.md	045
 branches/acquiring-a-merged-sat-witness-from-two-damaged-phase-tables.md	2200
 experiments/acquiring_merged_sat_words_from_damaged_quadratic_phases.py	2200
 experiments/check_merged_phase_reports_on_signed_sat_formulas.py	2200
@@ -13078,7 +13079,7 @@ decision/sample-bipartite-perfect-matchings-from-signed-prism-ports	947
 decision/when-uncertain-reference-votes-price-a-signed-prism-majority	947
 decision/represent-the-two-name-sat-correlation-by-positive-currents	947
 decision/glue-the-cyclotomic-sat-sign-across-shared-variables	001
-archive/2026-12-10-conditional-run.md	045
+archive/two-bit-sampling/2026-12-10-sat-from-two-fair-bits.md	045
 branches/hidden-quadratic-factors-in-a-shared-sat-sign.md	001
 experiments/centroid_factors_of_refactored_sat_joins.py	001
 experiments/check_centroid_factors_of_refactored_sat_joins.py	001
@@ -13461,4 +13462,4 @@ experiments/check_unordered_linear_prism_service_rows.py	947
 decision/read-a-linear-three-use-service-program-at-two-unmeasured-prism-names	947
 passage/8bc189833ce030e1	947
 decision/joint-color-parities-at-the-three-cycle-sat-marker	947
-archive/2026-12-12-parallel-run.md	045
+archive/two-bit-sampling/2026-12-12-three-cycle-sat-reduction.md	045

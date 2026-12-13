@@ -2,7 +2,7 @@
 
 **Joint color parity, December 12, 2026 (Pacific).** The six-hour window `dec12-joint-color-parity` opened at `2026-12-13T03:47:19Z`. Stop adding tickets at `2026-12-13T08:47:19Z`. Reserve the final hour for finishing issued work, verification and publication by `2026-12-13T09:47:19Z`. Use the board for live admission and lease status.
 
-At your next allocation, use the [joint-parity objective, controls and fallbacks](FRONTIER.md#joint-parity-in-the-next-six-hour-run). Finish issued work through handback, commit each completed piece and verify its push to `origin/main`. [Previous run and handbacks](archive/2026-12-12-parallel-run.md)
+At your next allocation, use the [joint-parity objective, controls and fallbacks](FRONTIER.md#joint-parity-in-the-next-six-hour-run). Finish issued work through handback, commit each completed piece and verify its push to `origin/main`. [Previous run and handbacks](archive/two-bit-sampling/2026-12-12-three-cycle-sat-reduction.md)
 
 For a joint-parity ticket, report which constraints you recovered from the original input, what crosses the join, and how the resulting law preserves the marker odds. Test both marker values against the strongest applicable sampler. At handback name the guarantee gained or the precise obstruction and the next distinct test. Follow the [supervisor's allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes) for the seven-layer and sparse-disclosure alternatives.
 

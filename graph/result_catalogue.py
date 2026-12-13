@@ -92,12 +92,18 @@ def inventory():
     page = HTML.read_text()
     model = read_model(page)
     tracked = set(git("ls-files", "-z").decode().rstrip("\0").split("\0"))
+    moves = {}
+    for previous, current in table(CAT / "archive-moves.tsv", ["previous", "current"]):
+        if (not previous.startswith("archive/") or not current.startswith("archive/")
+                or previous in tracked or previous in moves or current not in tracked):
+            raise ValueError(f"invalid archive move {previous} -> {current}")
+        moves[previous] = current
     versions = {}
     for commit in model["commits"]:
         for status, path in commit["files"]:
             if status != "D" and path not in tracked and section(path):
                 versions[path] = commit["rev"]
-    paths = sorted({p for p in tracked if section(p)} | versions.keys())
+    paths = sorted({p for p in tracked if section(p)} | (versions.keys() - moves.keys()))
     specs = [versions.get(p, "") + ":" + p for p in paths]
     # Verify historical artifacts even when we only need their filenames.
     info = git("cat-file", "--batch-check=%(objecttype)", data=("\n".join(specs) + "\n").encode())
@@ -161,6 +167,8 @@ def inventory():
             raise ValueError(f"duplicate dependency register entry {key}")
         items[key] = Record(title, SECTIONS[2], f"{REPO}/blob/{rev}/graph/index.md#L{n}")
         evidence[key] = targets
+    for key, targets in evidence.items():
+        evidence[key] = [moves.get(target, target) for target in targets]
     return items, bodies, evidence
 
 
