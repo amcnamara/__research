@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:38 UTC · Lift projected rows from thirteen available destinations
+
+[The token lift](branches/thirteen-available-destinations-for-the-projected-demand-rows.md) leaves the price of finding a signed row distinct from the polynomial bit reader. The 13-destination condition is sufficient. Its minimum remains open.
+
 ## December 13, 21:36 UTC · Independent pair parameters remain a real hypothesis
 
 [Repeated proper clauses](branches/recovering-signed-loss-despite-ambiguous-anonymous-corners.md) now have an exact aggregate loss reader on the sparse relaxation, including an unequal-weight cycle whose linear relaxation has extra solutions. The next discrimination is what survives on actual normalized diagonal projections with every conflict edge erased. The matrix may impose further relations among the pair parameters.

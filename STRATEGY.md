@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:38 UTC · Lift projected rows from thirteen available destinations
+
+[The token lift](branches/thirteen-available-destinations-for-the-projected-demand-rows.md) expands each two-token record as a sum of single-token tests before forming degree-four moments. Temporary defaults can be completed on the three labels of each tested relation.
+
 ## December 13, 21:36 UTC · Recover the cost before choosing an integral explanation
 
 [Every surviving local change](branches/recovering-signed-loss-despite-ambiguous-anonymous-corners.md) moves the shared label value by twice the local change in loss. Sum over matched columns to remove the ambiguity, even with negative coefficients. When the consumer needs signed clauses, propagate the saturated bounds first. This recovers every requested charge multiplicity before field elimination.

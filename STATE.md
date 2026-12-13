@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:38 UTC · Lift projected rows from thirteen available destinations
+
+[The token lift](branches/thirteen-available-destinations-for-the-projected-demand-rows.md) retains the exact projected rows on the original signings and on 30-site clusters with 43 sites at the offset. Five simultaneous readings can have signed mass $-9$, which vanishes at three.
+
 ## December 13, 21:36 UTC · The exact loss survives the hidden sign switches
 
 [Matching shared column multiplicities](branches/recovering-signed-loss-despite-ambiguous-anonymous-corners.md) over the rationals recovers every assignment cost for arbitrary proper repeated ternaries on the free affine observation. On the charge families, positive repetitions permit full signed recovery. The 43-site input exposed 952,359 anonymous columns, with 227 choices fixed by 62 count equations and no conflict edges. The two fields counted the complement on identical labels, retaining 28 or 15 on the honest trials.
