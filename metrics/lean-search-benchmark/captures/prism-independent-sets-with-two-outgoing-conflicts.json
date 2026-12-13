@@ -1,0 +1,13 @@
+{
+  "id": "prism-independent-sets-with-two-outgoing-conflicts",
+  "family": "valued-csp",
+  "kind": "missing_premise",
+  "scope": "published",
+  "query": "Which published sampler or obstruction applies to uniform independent sets on simple graphs admitting an orientation of out-degree at most two, without a maximum-degree bound? The target is a quarter-TV sample of one vertex or a specified adjacent pair's inactivity, with the reduction and input costs included.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-reciprocal-prism-exchanges-with-two-nominated-rotations-per-cell",
+    "captured_at": "2026-12-13T04:18:05+00:00",
+    "head": "028b18371483b968e4541cc0194a14fc6fe0fd78"
+  }
+}
