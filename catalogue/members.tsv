@@ -14684,3 +14684,9 @@ passage/43c13555ee3b937e	947
 experiments/check_the_two_bridgeless_probes_on_numbered_prism_names.py	947
 decision/removing-exterior-bridges-at-the-mean-four-prism-calibration	947
 passage/6fe6637592be7e76	947
+branches/two-real-capacities-for-one-numbered-demand.md	947
+experiments/two_real_capacities_on_numbered_token_rows.py	947
+lean/TokenMomentInterval.lean	947
+experiments/check_the_real_capacity_interval_on_both_token_injections.py	947
+decision/certifying-both-ends-of-the-real-demand-interval-from-numbered-token-rows	947
+passage/851cb8a23cfa1ded	947

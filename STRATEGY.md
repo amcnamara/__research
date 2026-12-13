@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:23 UTC · Keep signed sites in the capacity proof
+
+[The two directions](branches/two-real-capacities-for-one-numbered-demand.md) compare each column of mutually exclusive token choices with a site literal or its complement. Both error budgets are below one for a single real matrix. Round the total only at an integer trial and compare those same labels at both primes.
+
 The [closed prism comparison](branches/removing-exterior-bridges-at-the-mean-four-prism-calibration.md) replaces one edge by a seven-site graph with one attachment. It recovers the original count as $2A-3B$ from its vacant and occupied bins, with $A$ at most eleven times that count. Closing two long paths costs a constant factor even when deleting the original edge creates bridges. Keep the marked attachment outside the exterior.
 
 ## December 13, 20:20 UTC · Test a shared multiplier before transporting a law

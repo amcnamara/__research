@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two real capacities for one numbered demand](../branches/two-real-capacities-for-one-numbered-demand.md) certify both endpoints for all placements, with signed and erased-exclusion controls.
+
 Family 947. [Bridge-free fixed-length calibration](../branches/removing-exterior-bridges-at-the-mean-four-prism-calibration.md) keeps the conditional six-regular counting transfer with every exterior degree fixed during both probes. The sampler remains open. The exact tests restore counts 8 and 632, including two bridges created at the original cut.
 
 [Separate the distance-eight service from the guarded SAT image](../branches/why-the-eighth-prism-layer-cannot-be-the-guarded-sat-print.md), family 947. The first triple fails even at a fixed marker. The two published replication budgets also violate divisibility of the floor counts in either orientation. The mismatch survives registered heat on a shared size.

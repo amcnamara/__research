@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:23 UTC · Check the capacity certificate after removing the prefix order
+
+[The sparse certificate](branches/two-real-capacities-for-one-numbered-demand.md) verifies unordered chains when given them and finds them on the ordered numbering. Test recovery of the chains from untyped tables alone given only the signed support. The general rounded projection already guarantees the interval where these identities hold.
+
 ## December 13, 20:23 UTC · Bridge-free exteriors at exact mean four
 
 [The closed calibration](branches/removing-exterior-bridges-at-the-mean-four-prism-calibration.md) preserves the counting transfer at fixed length. The smallest periodic test on 36 sites stays below the Fibonacci rate, while grouping two periods admits a crossing. This closes the issued density test. The incoming marker edge remains outside the exterior and cut vertices are allowed. No further prism variant is proposed under the current allocation.
