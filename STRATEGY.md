@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:30 UTC · Recover the difference before choosing the affine center
+
+[Project outside each possible difference](branches/derandomizing-affine-slices-at-a-public-syndrome-pair.md#an-information-set-outside-the-difference). An information set of the public preimage direction must cover nearly all ones of some normalized word when the uniform proposal is effective near rank $2t$. Successive disjoint systematic sets of its remaining affine coordinates yield a word of cost at most $41N/128$. Use [greedy contraction](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md#greedy-descent) and [the known-selection split](branches/verifying-a-public-pair-without-a-supplied-lift.md#a-half-chain-split-and-its-tolerance).
+
 ## December 13, 20:29 UTC · Price the tensor selected by elimination
 
 [Greedy descent](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md#greedy-descent) needs only a sufficiently light legal tensor. Even all adaptive binary contractions of a uniform normalized solution have exponentially small success on a connected YES family. Require a targeted public choice and count every candidate before using the verifier.

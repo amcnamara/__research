@@ -14704,3 +14704,13 @@ experiments/check_first_contractions_on_public_and_verified_prism_tables.py	947
 lean/PublicPairContraction.lean	947
 decision/testing-public-contractions-for-a-first-verified-syndrome-pair	947
 passage/ebe7be75d25e1b63	947
+experiments/check_affine_slice_ranks_for_the_public_pair.py	947
+experiments/derandomizing_high_rank_affine_proposals_for_the_prism_pair.py	947
+experiments/check_rank_two_t_masks_on_actual_paired_addresses.py	947
+lean/PublicPairSystematicSets.lean	947
+branches/derandomizing-affine-slices-at-a-public-syndrome-pair.md	947
+branches/when-public-prism-shifts-miss-the-paired-address-verifier.md	947
+lean/OneMissingFormAtThePair.lean	947
+experiments/check_public_pairs_after_omitting_one_binary_form.py	947
+decision/producing-one-verified-syndrome-pair-from-the-public-sat-formula	947
+passage/d6c41e1eb21ef5cf	947

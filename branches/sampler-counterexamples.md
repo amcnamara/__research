@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The same affine rank](derandomizing-affine-slices-at-a-public-syndrome-pair.md#what-ran) at 256 on the 1,024-site invertible circulant gives a paired reach probability above $0.35$ or below $10^{-15}$ depending on support placement. [Flat shifts on the SAT print](when-public-prism-shifts-miss-the-paired-address-verifier.md#public-shifts-and-explicit-checks) can put every address inside the paired set and miss the second verification every time. Neither effect excludes arbitrary public proposals.
+
 [Uniform normalized tensor proposals](from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md#an-obstruction-even-with-adaptive-contractions) on connected positive ternary clauses have exponentially small chance of yielding a selection through any sequence of binary linear contractions. A public pair accepted at both ends suffices for recovery. The bound concerns the proposal for the tensor difference and leaves targeted choices open.
 
 The [fixed-degree closed paths](removing-exterior-bridges-at-the-mean-four-prism-calibration.md) admit a pressure crossing at 72 vertices on two graphs with identical labeled degrees and 144 edges. The largest per-site multiplier tested with one 36-site period is below the Fibonacci rate. Grouping two such periods gives a multiplier above it. The reduction uses long grouped paths and only four closing cuts. The small spectral test alone would leave the counting consequence open.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:30 UTC · Allow a constant fraction of missed chains
+
+[The public rank test](branches/derandomizing-affine-slices-at-a-public-syndrome-pair.md#recovering-a-light-normalized-solution) tolerates a shrinking fraction of missed positions. Test whether a set of density near $1/4$ and a small fixed fraction of missed repeated chains gives enough information to reconstruct any light normalized word. Identify how such a set is obtained on public inputs. Separate real selection supports from other normalized tensors.
+
 ## December 13, 20:29 UTC · Choose a public start before contracting
 
 [Moments through order eleven](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md#how-many-low-moments-distinguish-all-short-differences) distinguish actual short tensor differences. The public equations still have order-twenty freedom on the connected control. Test whether a sparse pivot order finds a real selection or a false normalized table. Distinguish an address in the overlap from one accepted at both ends.

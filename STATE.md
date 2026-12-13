@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:30 UTC · Uniform affine trials for a first public pair
+
+[A list of directions near rank $2t$](branches/derandomizing-affine-slices-at-a-public-syndrome-pair.md) with an inverse-polynomial hit on every YES would already give a deterministic polynomial SAT algorithm, provided the list is deterministically polynomial-time enumerable. Given a small enough cover of a real selection, one rank-$2t$ proposal verifies both addresses with probability above $0.46$. [Ignoring one form](branches/when-public-prism-shifts-miss-the-paired-address-verifier.md) can lose every verification even when all proposed addresses are reachable in pairs. No all-YES placement was obtained.
+
 ## December 13, 20:29 UTC · An assignment from one paired syndrome
 
 [One verified pair](branches/from-a-first-verified-public-syndrome-pair-to-an-ordinary-sat-witness.md) now yields a full satisfying assignment at order twenty, even with many viable inputs. The same deterministic search applies to any nonzero legal dense word below $21/64$. It turns a successful restriction of the public equations to a sufficiently small support into a witness. Finding a first pair on every YES remains open.
