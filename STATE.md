@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:58 UTC · A signed local cube passes all rejected positions
+
+[Integer counts with rational support](branches/integer-marginals-and-every-rejected-cubic-sat-address.md) recover the marked bit on both original 899-label inputs by conservation modulo three. On two new 1,887-label inputs they admit the wrong bit even after fixing its value and enforcing every rejected scalar equation. Among 68,719,476,736 addresses, the 131,072 rejections all give one equation already forced by normalization. Pinning which charge is active would resolve these controls.
+
 ## December 13, 05:57 UTC · One moving cycle still carries every simple conflict graph of minimum degree two
 
 [One self-opposite contact on every prism triangle](branches/independent-sets-on-one-moving-cycle-of-prism-triangles.md) forces deterministic implications. Their orbits are independent-set variables. Duplicating at most one exclusion per edge joins the moving contacts in a single cycle with no change in weights. For the two untouched names the sharp error comparison at effective degree seven remains $0.2953374448633902\ldots$. A uniform polynomial-time quantum sampler below it on the whole promise would settle $\mathrm P=\mathrm{NP}$ under $\mathrm P=\mathrm{BQP}$. No such sampler is supplied.

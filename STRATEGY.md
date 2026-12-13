@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:58 UTC · Preserve support under each new pin
+
+[A common signed cube](branches/integer-marginals-and-every-rejected-cubic-sat-address.md) must be compared with the stronger procedure that fixes a local record, recomputes which projected equations are infeasible and deletes unsupported records. Two coprime charge sectors suffice before this refinement. For repeated inference a viable example must survive the choice of an individual sector or avoid making such a choice visible.
+
 ## December 13, 05:57 UTC · Count the orbits after composing with the local swap
 
 [Prism triangles with one fixed contact](branches/independent-sets-on-one-moving-cycle-of-prism-triangles.md) admit an exact independent-set reduction. The moving contact permutation can have just one cycle while the permutation controlling activations has arbitrarily many orbits. Charge each conflict once after removing loop-forced vertices. At unbounded degree a single occupation admits quarter error and the union at an adjacent pair admits one third. Any strictly better fixed positive tolerance on the corresponding promise is equivalent to NP containment in BQP for uniform polynomial-time quantum sampling.
