@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:45 UTC · An outside report in the three-block grid
+
+[The side-nine result](branches/overlapping-cubes-force-the-seventeenth-run-on-three-free-hall-blocks.md) rules out 16 runs on three free side-three blocks. With an added singleton its word has no favorite index on the three axes. Check whether such an outside word must control every high edge, or whether an isolated change can prevent the induction through lower settings. A universal extension to sixteen independent singletons would reach the next inversion threshold.
+
 ## December 13, 06:44 UTC · Price a missing discount
 
 [The discount rule](branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md) stops before arbitrary hidden graphs at the first attenuated site. A single seven-contact unit root would require paying six factors at full weight. Test whether a uniform quarter draw on that exception can still read a six-regular independent-set count.

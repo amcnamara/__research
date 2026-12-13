@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:45 UTC · Follow face majorities to the next cube
+
+On [the three-block grid](branches/overlapping-cubes-force-the-seventeenth-run-on-three-free-hall-blocks.md) two perpendicular high edges force a majority on every square. A majority appears on every face, including the one leading to a neighboring cube whose two favorites exclude it. [Lean](lean/OverlappingHallCubes.lean) checks the overlap. The argument avoids applying a two-block phase condition to faces whose costs may exceed eleven.
+
 [Allow every hidden continuation](branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md) at a discounted site by paying its complete odds range in an exponent selected for the observed edge. This permits adjacent discounts of unbounded degree without carrying a partition estimate. Keep the sign, the common denominator of the two odds and the final slope upper bound.
 
 ## December 13, 06:43 UTC · Use the two clauses that forbid the individual changes

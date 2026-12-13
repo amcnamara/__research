@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:45 UTC · Three free three-by-three blocks need a fifth NOT
+
+[Overlapping cubes](branches/overlapping-cubes-force-the-seventeenth-run-on-three-free-hall-blocks.md) force 17 runs even if a selector can return and change names voluntarily. An optimal pair followed by the third block reaches 17. The 27-input program uses five shared NOTs, 58,733 entries and 36 output rails. Every empty-block face passed, with maxima 12, 12 and 11. Two original 1,917,210-bit words passed 4,920,896 clauses each.
+
 ## December 13, 06:44 UTC · Stop at the first discounted prism site
 
 [Half activity covers arbitrary degree](branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md) for the two requested names on the recovered two-route graph. Only units reached before the first discount need degree at most six. Eight layers suffice for two unit endpoints and nine for one. Equal-size connected continuations prove both radii sharp for induced weighted balls. Eight named words passed all received comparisons.

@@ -13926,3 +13926,8 @@ experiments/check_unbounded_degrees_behind_a_discounted_prism_flag.py	947
 lean/FirstDiscountedPrismFlag.lean	947
 decision/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each	947
 passage/6582eea0e6377888	947
+branches/overlapping-cubes-force-the-seventeenth-run-on-three-free-hall-blocks.md	040
+experiments/check_seventeen_runs_on_three_free_hall_blocks.py	040
+lean/OverlappingHallCubes.lean	040
+decision/testing-return-savings-on-three-free-side-three-hall-blocks	040
+passage/cf87b4417f48e138	040

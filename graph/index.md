@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Three free side-three blocks need exactly seventeen runs](../branches/overlapping-cubes-force-the-seventeenth-run-on-three-free-hall-blocks.md). The cube majority argument forces a fifth NOT. All 786,432 empty-face entries gave the expected words including both polarities.
+
 Family 947. [Stop at the first discounted flag](../branches/pricing-adjacent-seven-contact-flags-with-one-tied-rotation-each.md). A degree restriction on the exposed unit sites suffices. The sharp induced-ball radii are eight for two unit endpoints and nine for one. A 39-cell example makes the old midpoint miss by .25607.
 
 Family 947. [Two forced paths](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md) attain the [one-sixth comparison](../branches/the-guarded-prism-when-both-constant-words-satisfy.md) at exactly six occurrences with every single change blocked once. The sign of the marked edge is corrected by the same two physical names on both calibrated controls.
