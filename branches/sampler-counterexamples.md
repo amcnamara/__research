@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One changed private sign](conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md) makes a signed boundary coefficient vanish while its two internal pin contributions are +1 and −1. Multiplication by a finite scalar cannot recover those signed counts from zero. Restoring the joint labels after the boundary succeeds.
+
 On the [signed cubic prism torus](signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md), changing \(k\) physical RHSs at fixed addresses reverses the two sign lists. A nonadjacent collection of cells gives ratio \(R\le(509/524)^k\) before scalars, hence ground XOR probabilities \(R/(3+R)\) and \(1/(1+3R)\). Boundary colors may be correlated. One sign-insensitive estimate fails any fixed TV below \(1/2\) for growing \(k\). The signs are available to the exact receiver. On both compact two-cell prints the two changed observations give \(2116/9919\) versus \(867/2983\) to thermal error below \(2^{-2000}\).
 
 [A pair of unmeasured names](the-named-overlap-after-two-prism-service-contacts-change.md) has the same ground law on thirty disjoint-pair systems with one restored lane apiece. Every marked full exterior identifies the lane. A single output law with no access to that choice has worst-case ground variation above 0.65. These partial exchanges keep every target fixed and go beyond the whole-contact promise.

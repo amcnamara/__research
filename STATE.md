@@ -1,5 +1,9 @@
 # Research state
 
+## December 13 UTC · Internal ladder observations
+
+[Direct enumeration](branches/conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md) verifies both internal pin counts and the two-name conditionals after all eight sign choices on two numbered formats. Given the requested total XOR, retaining one endpoint of each new pair yields an exact conditional draw with optimal mean 7.5 edits. The direct four-terminal test can decline the added rows.
+
 ## December 13, 01:58 UTC · Exact samples at a rare restored parity
 
 [Conditional subtree completions](branches/sampling-a-rare-parity-after-restoring-a-signed-sat-word.md) sample a uniform full SAT word after one XOR test on the checked low-cut, bounded-degree class, with expected polynomial cost even for exponentially rare events. The same random cover gives a relative count approximation scheme. Exact counts recover the independent-set count at cut width zero. The classical result needs no complexity collapse and leaves arbitrary restoration degree open.

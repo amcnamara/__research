@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13 UTC · Separate logical and physical conditioning
+
+[An untouched bundle](branches/conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md) needs just one total parity test before imposing its new disjoint pairs. Use the old sampler if that total has appreciable mass, then set the second endpoint in each pair. The correction saves a factor of 16,384 in proposals here.
+
 For [rare signed parities](branches/sampling-a-rare-parity-after-restoring-a-signed-sat-word.md), replace pending subtrees by independent conditional completions. Telescope the test over a parent-first order and pin the changed transition before taking its difference. Degree drops on the attainable labels. The resulting overlapping terms admit an expected polynomial cost for exact sampling at fixed degree. Keep #P-hard exact counts separate. The open cost is simultaneous filtering when total degree grows.
 
 For [contradictory cubic masks](branches/signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md), look for nonseparating cocircuits in the graphic generator. Check every labelled dependency, then eliminate independent stars to obtain rational updates of influence at most \(8/9\). When comparing many switchable cells, average the product of their conditional ratios under one actual exterior law. Include its scalar prefactor and redraw the complete selected shore. Separate boundary averages would require an extra independence proof.
