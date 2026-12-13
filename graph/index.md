@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Closed Hall domains](../branches/three-domains-for-earlier-hall-witnesses.md) give the exact certificate cover at $3^h$ by incompatible earlier extensions of 63. The six-block first descent earns 32 runs.
+
 [Reusing one residual for every completion with the same visible disjunctions](../branches/branching-on-few-visible-effects-of-many-binary-guard-assignments.md), family 947. The signed branch uses binary tests inside each effect and a component forest outside. A 1,920-word input has 48 effects. At 96 positions per bank the protected-component checks include both a newly exposed and an untouched private triangle.
 
 Family 947. [One remote unit of arbitrary degree](../branches/conditioning-on-a-remote-unit-site-of-unbounded-degree-at-the-prism-pair.md) allows a classical quarter draw on the numbered pair. The contact order controls all 56 initial patterns with unrestricted discounted degrees.

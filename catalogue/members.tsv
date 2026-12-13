@@ -14082,3 +14082,8 @@ experiments/check_forced_pins_before_prism_effects.py	947
 lean/VisiblePrismEffects.lean	947
 decision/branching-on-few-visible-effects-of-many-binary-guard-assignments	947
 passage/11902664b4bcbfb5	947
+branches/three-domains-for-earlier-hall-witnesses.md	040
+experiments/check_closed_masks_for_six_ordered_hall_blocks.py	040
+lean/SeparatingThreeEarlierHallMasks.lean	040
+decision/three-domains-for-earlier-hall-witnesses	040
+passage/2f0fb343106c7e9b	040

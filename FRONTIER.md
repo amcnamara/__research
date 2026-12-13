@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:37 UTC · First Hall descent verified
+
+[All 512 starting masks](branches/three-domains-for-earlier-hall-witnesses.md) support the simultaneous loss rule, including surplus names and different earlier settings. The 32-run floor leaves the second change open before a sixth shared inversion follows.
+
 ## December 13, 07:37 UTC · Exponentially many visible patterns
 
 The [current acquisition](branches/branching-on-few-visible-effects-of-many-binary-guard-assignments.md) stops at a literal-volume cap on realizable patterns. A different case has small interfaces onto many separate outside pieces, with exponentially many joint effects. Test whether their feasible boundaries can be acquired from the signed rows and returned to the binary solver under every pin. Grant two-variable projection and the earlier component solvers. Require a growing input that the effect list misses.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:37 UTC · Keep the earlier and current quantifiers separate
+
+[Choosing a closed domain](branches/three-domains-for-earlier-hall-witnesses.md) at the first directly covered Hall cube suffices for all later losses. To answer arbitrary outside predecessors, root 511 needs five destinations outside the recurrent masks. Every proper root can use only recurrent destinations.
+
 ## December 13, 07:37 UTC · Charge the clauses that a binary choice changes
 
 The [visible disjunction reader](branches/branching-on-few-visible-effects-of-many-binary-guard-assignments.md) retains each feasible set of crossing clauses together with a binary feasibility test. Count the attempts to acquire this list, including failures, and solve its internal constraints again for each actual prefix. The independent two-probe inference is granted. On the new positive banks even giving all forced values leaves the earlier binary list and single-name rules out of budget. This comparison concerns traversing all solutions, with one specific path protected against sparse advance guesses.

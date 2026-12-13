@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:37 UTC · Which earlier Hall witnesses are needed?
+
+[Closed sets of masks](branches/three-domains-for-earlier-hall-witnesses.md) give another proof of the 32-run lower bound on six side-three blocks. Three 500-mask domains cover all starts. Even correlated domains need $3^h$ choices to cover all tuples of $h$ companion masks. This counts descent certificates.
+
 ## December 13, 07:37 UTC · Private choices behind the same disjunction
 
 On [two connected banks](branches/branching-on-few-visible-effects-of-many-binary-guard-assignments.md) every binary name appears in longer clauses. The reader groups exponentially many short-clause assignments by their quadratic list of disjunction patterns. Re-solving inside each pattern under the current pins preserves every primary completion and gives exact expected-polynomial sampling of the two unobserved names under the inherited thermal conditions. The compact positive case has 58,220 marked words. Keeping one representative per pattern would retain only 19,412. General guarded sampling remains open.
