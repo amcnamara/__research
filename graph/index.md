@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Two deletion orders, then every switch after two fixed doubles](../branches/every-independent-permission-after-two-rooted-hall-blocks.md). The optimum is 14 plus the number enabled. Mixed local prices replace a false full-cone projection and restore both rooted dependencies of the 19-run lower bound. Side 27 crosses to six inversions.
+
 [Which Hall names must survive a switch](../branches/which-hall-names-must-survive-the-extra-switch.md) classifies all 256 projections on the two-layer face and prices the actual final pair of deletions. Deriving the nineteenth run requires the aligned double lemma at zero and one switch.
 
 [Compute the marker odds from activated paths over disjoint triangles](../branches/reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md), family 947. A choice of three paired flags with one singleton target per flag permits a unique default. The activated paths contribute a known multiple of the satisfying count. The sampled XOR is as strong as SAT at every fixed positive error below half.

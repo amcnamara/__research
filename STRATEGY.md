@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:44 UTC · Keep one neighboring switch setting per corner
+
+[Two deletion orders](branches/every-independent-permission-after-two-rooted-hall-blocks.md) can each allow the same bounded starting table while forcing incompatible final reports. A corner isolated from every high meet may keep a certificate of three cheap incident meets on the immediately preceding switch setting. A further common deletion preserves each such certificate because the two orders agree on the input. Lean checks this induction under explicit local assumptions. The actual lift checks all 36 mixed intersections and all 81,920 companion reports.
+
 ## December 13, 05:43 UTC · Compare the reports across the two layers
 
 [The projected tables](branches/which-hall-names-must-survive-the-extra-switch.md) show why keeping only the chosen block can lose a lower bound. Watching the three punctured rows and one outside column suffices for this face. Establish the necessary floors from actual local menus first. A lone permission in a four-by-four block has price zero.

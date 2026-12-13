@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 05:44 UTC · Separate free blocks from rooted blocks
+
+The [uniform rooted argument](branches/every-independent-permission-after-two-rooted-hall-blocks.md) prices all switches after two ff77 blocks. It also restores the two floors used by the free pair with one switch. The full pair starts at 18 runs. The residual question is whether the three-by-three grid of first punctures and its aligned intersections can retain compatible reports after every switch deletion. The common lower bound for the horizontal, vertical and double-double intersections is 14 plus the number enabled.
+
 ## December 13, 05:43 UTC · Check the mixed intersections of Hall peaks
 
 [The free switch test](branches/which-hall-names-must-survive-the-extra-switch.md) confirms the residual contradiction subject to the double floor. The claimed universal singleton substitution fails at mask 0800. The next test must inspect lifted and ordinary peak intersections together, including legal changes of report on the lower layer.

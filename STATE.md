@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:44 UTC · Any number of switches after the two fixed doubles
+
+[Each independent permission](branches/every-independent-permission-after-two-rooted-hall-blocks.md) adds exactly one positive run to the rooted pair's 14. At 18 and 19 switches the emitted selectors require five and six shared inversions. The two side-27 words each passed 39,858,896 original clauses. **Correction to the earlier internal-edge argument.** The edge 0800 alone is negative. [The direct six-mask calculation](branches/every-independent-permission-after-two-rooted-hall-blocks.md#price-the-internal-permission-on-the-actual-masks) in feedc7c2 replaces that full-cone claim and supplies both rooted bounds needed for the nineteenth run on two free blocks.
+
 ## December 13, 05:43 UTC · Which Hall names cross a switch
 
 [The independent test](branches/which-hall-names-must-survive-the-extra-switch.md) confirms the contradiction on all 4,154 points with no top answer fixed. Of 256 choices of coordinates to track across the switch, 52 already suffice. The circuit attains 19 runs with five inversions. **The lower bound of 19 remains conditional here.** The aligned double floor needs a replacement for the faulty singleton embedding in 589f0051 and 4ea6ff55.

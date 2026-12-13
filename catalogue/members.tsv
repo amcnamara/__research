@@ -13757,3 +13757,8 @@ experiments/check_which_hall_names_must_survive_the_extra_switch.py	040
 experiments/check_the_last_two_distinct_hall_words_before_the_switch_is_lost.py	040
 decision/which-hall-names-must-survive-the-extra-switch	040
 passage/64a007403c7de18b	040
+branches/every-independent-permission-after-two-rooted-hall-blocks.md	040
+lean/TwoHallRowsThroughArbitrarySwitches.lean	040
+experiments/check_the_two_deletion_orders_and_the_sixth_hall_inverter.py	040
+decision/charging-both-orders-of-two-switch-deletions-in-the-hall-peak-grid	040
+passage/d658724a55982d6d	040
