@@ -1,0 +1,13 @@
+{
+  "id": "identify-the-first-failed-integer-after-omitting-paired-groups",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a partial demand sum the first modular integer fails iff the correlation is at least the number omitted or at most minus that number minus three. Decode flips and replacements at a crossing with passing complement.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/locating-the-omission-threshold-for-recovering-group-signs-from-gram-queries",
+    "captured_at": "2026-12-13T21:56:55+00:00",
+    "head": "c4e638147fb570fc3ecf2741ef510dae421034f5"
+  }
+}
