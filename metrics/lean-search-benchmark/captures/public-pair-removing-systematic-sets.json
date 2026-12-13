@@ -1,0 +1,13 @@
+{
+  "id": "public-pair-removing-systematic-sets",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Suppose an ordered list of disjoint systematic sets has one count a_i each from a target word. In Lean prove for c m e : Nat and a : List Nat with a.sum ≤ e, a.length = m+1, and e < (m+1)*(c+1) that there exist prefix/suffix lists and x ≤ c at the split a = prefix ++ x :: suffix with prefix.length ≤ m and x + suffix.sum ≤ e. Transfer the small restriction to a completed word costing at most h + e + (b+1)*m by charging every earlier set ≤ b+1, and show 128*cost ≤ 41*N given 128*(h+e) ≤ 33*N and 16*(b+1)*m ≤ N.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/producing-one-verified-syndrome-pair-from-the-public-sat-formula",
+    "captured_at": "2026-12-13T20:26:01+00:00",
+    "head": "8bcdd46023fed067c2dc9df497ab05b193fa9c56"
+  }
+}
