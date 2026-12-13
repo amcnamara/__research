@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Raw demand offsets](../branches/the-offset-and-the-placement-at-thirteen-demand-units.md) checks both affine offsets after rigid elimination and all sixteen group orientations. The primitive doubled row admits two interpolated values and no placement.
+
 [Recover mixed equations from the coefficients of affine identities](../branches/affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md). A binary corner has annihilators from its two literals. Combining those with the affine span of rejected words identifies one hidden functional even beyond the polar-rank criterion. One lost dimension costs a calculation with two-by-two minors.
 
 Family 947. [Four pairs repair a public conflict](../branches/four-token-pairs-can-repair-a-forbidden-public-choice.md). On both offsets each sequential order is at least ten first moves short. The same site count and both public addresses survive asymmetric exclusions.

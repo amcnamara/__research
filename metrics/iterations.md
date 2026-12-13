@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 22:26 UTC · Family 947. [Raw demand offsets](../branches/the-offset-and-the-placement-at-thirteen-demand-units.md). About 6 active minutes including one prior. Linked audit of ed3b1bdd. Code 5250d101 and argument 8ba7882b. Eight base words passed, including both trials at width fourteen. All 384 calls matched and the signed archive reproduced the counts. Interval hypotheses granted.
+
 December 13, 22:25 UTC · Family 947. [Whole-row dependencies](../branches/affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md) at 12170929, 4d567ed0 and f360ca42. About 14 active minutes including two on prior work. Clean signed replays of six bipartite inputs through 13,575 clauses, path positives and negatives, one extra bit at 2,035 and 2,039 clauses, original address probes and both full shortened calls. Four Lean 4.19 declarations checked at trust zero with standard mathlib axioms. The cubic comparison succeeded on 131 clauses where contraction declined. The two-bit test moved to the fixed higher-rank comparison.
 
 December 13, 22:23 UTC · Family 947. [Public polar completion](../branches/when-a-public-polar-completion-requires-many-degrees.md). About 12 active minutes including two on prior work. Signed 602822f3, 68b7d1a2, 80afffd0 and 35f38b2b. Checked 59,778 supports, six split wheels, eight shuffled positive sources and one negative. Clean archives, probes and eight Lean 4.19 identities without axioms passed. The growing lower bound only concerns coefficient polynomial calculus.

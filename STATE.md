@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:26 UTC · Raw offsets at thirteen units of demand
+
+[Raw demand offsets](branches/the-offset-and-the-placement-at-thirteen-demand-units.md) rechecks all 96 scalar exclusions in 384 decisions against the numbered packets. Both fixed signs give the unique marker at width thirteen. The extra site admits both markers as complete words.
+
 ## December 13, 22:25 UTC · Affine identities recover the hidden binary base
 
 [Contracting affine dependencies of the complete equations](branches/affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md) recovers a mixed binary base when its rejected words span affinely. Two-by-two minors of the resulting linear map allow one missing dimension. On every size of the growing bipartite family all single omissions restore the obstruction, and the exceptional coset contains a polar of rank two. Signed checks through 13,575 clauses obtained words. The separate fixed-rank calculation subsequently recovered the 19-word comparison where two dimensions are missing.

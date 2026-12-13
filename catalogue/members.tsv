@@ -15169,3 +15169,7 @@ experiments/two_by_two_minors_of_the_affine_identity_map.py	947
 experiments/testing_two_minors_on_mixed_public_equations.py	947
 decision/testing-one-mixed-filter-without-a-linear-pfaffian-certificate	947
 passage/2f4b8a81ca2b0600	947
+branches/the-offset-and-the-placement-at-thirteen-demand-units.md	947
+experiments/check_unreduced_offsets_at_thirteen_demand_units.py	947
+decision/the-offset-and-the-placement-at-thirteen-demand-units	947
+passage/6815d59f24849ce5	947

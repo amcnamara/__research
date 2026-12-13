@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:26 UTC · Raw offsets at thirteen units of demand
+
+[Raw demand offsets](branches/the-offset-and-the-placement-at-thirteen-demand-units.md) separates a real interval test from a supplied scalar on actual placements. Even coprime coefficients can have holes. Tracking cardinalities and residues per pool checks the latter on independent intervals.
+
 [Use whole equations when their polar ranks do not identify the exceptional output](branches/affine-identities-for-a-mixed-public-equation-of-small-polar-rank.md#input-and-procedure). Affine multiples that sum to zero give an output coefficient subspace. The mixed condition is exposed if its violating assignments span affinely. If one dimension is lost, seek a rank-one map on those identities. These tests complement the cubic polar method.
 
 ## December 13, 22:24 UTC · Repair one forbidden match with four pairs
