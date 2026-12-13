@@ -1,5 +1,7 @@
 # What the first random label costs on public prism equations
 
+[Two coupled ternary grids](signed-ternary-words-when-neither-public-switch-setting-propagates.md) separate the public field-three step from the degree-based shortcut even after supplying the switch and merging all copies. A whole-record consistency test resolves the remaining free indicator bits.
+
 A uniform interleaving of all labels can lose a unique assignment at the first label of each of many cells. This happens even after removing the impossible public mode and fixing the trivial constants. It affects **lexicographic minimization of the individual tensor entries after a public pair consistency test**, including entries that mix the cells. A second version that tests complete label deletions has an exact first-record obstruction probability of $1/7$ per cell. Either version needs a linear number of local reversals with exponentially high probability. In particular polynomially many fresh starts fail for the contraction and half-chain output rules below.
 
 On the very same signed inputs, [affine equations on at most nine sites](../experiments/local_prime_equations_for_a_first_public_prism_pair.py) over the three-element field give the assignment, hence a verified pair. Input names, literal signs, rows and positions can all be permuted or switched consistently. A cheaper propagation comparison also succeeds on these controls. This is a limitation of a public start rule. General public generation on every satisfiable formula remains open.

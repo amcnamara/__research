@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:21 UTC · Check whole carrier records
+
+[Test each discovered triple against the global field equations](branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md#what-is-recovered). One digit can be fixed even when all three indicator coordinates vary. Given the resulting trit tables, ordinary affine elimination ties the public constructor.
+
 ## December 13, 21:19 UTC · Acquire one repeated count
 
 [Group at three before checking five](branches/three-copies-of-a-demand-site-in-one-bounded-integer.md#acquiring-the-count). Use the odd cluster and the three-column identities, reduce the proposed integer vector in both fields, and correct for every negative copy. Invertible changes of basis preserve this test. Each copy pays the real tolerance.

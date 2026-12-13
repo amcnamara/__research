@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:21 UTC · Recover all signed trits when a switch pin stalls
+
+[Projecting to actual one-of-three records](branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md) produces the unique SAT word and a verified public pair on a growing family. Individual affine bits leave two free coefficients per grid position. The earlier larger-closure rule misses even with the correct switch and every shifted copy merged.
+
 ## December 13, 21:19 UTC · Three copies for full support
 
 [The two tension families](branches/three-copies-of-a-demand-site-in-one-bounded-integer.md) have a polynomial one-integer reader with three copies per site, or two allowing omissions. Two with full support would still require a proper coloring. Splitting the order-five equations gives a growing test where the earlier separate list product exceeds its cutoff and the new integer decides both signs.

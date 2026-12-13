@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Uniform order on a merged ternary grid](signed-ternary-words-when-neither-public-switch-setting-propagates.md#without-the-extra-exclusions) gives the larger unit closure at most $3^{-\lceil N/13\rceil}$ success after both a correct shift and all copy identifications. The integral carrier reader returns the first public pair from the original rows.
+
 [Ten false common eigenvalue words](how-many-public-monomials-survive-before-the-first-verified-pair.md#cost-of-the-ordinary-comparison) occur on a six-variable contradiction even after degree-three elimination. The separate switch family leaves exponentially many products before constructing those matrices although the source has only one genuine assignment. An arbitrary priority chosen separately at each degree can hide the size by introducing cyclic rewrites.
 
 [Random interleaving of labels](what-the-first-random-label-costs-on-public-prism-equations.md) loses the mandatory assignment in a linear number of cells with exponentially high probability. With raw records first, whole-fiber deletion has a $1/7$ sufficient event per cell. The scalar ordering test uses added two-record propagation. The same signed controls yield a public pair by a field-three correction or degree-based propagation.

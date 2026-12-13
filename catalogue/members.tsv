@@ -14894,3 +14894,7 @@ lean/RepeatedDemandTensions.lean	947
 branches/three-copies-of-a-demand-site-in-one-bounded-integer.md	947
 decision/three-copies-per-demand-in-one-shared-integer	947
 passage/c1fffaabbdeb68c5	947
+branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md	947
+experiments/check_shifted_ternary_grids_on_public_prism_rows.py	947
+decision/testing-public-ternary-charge-recovery-when-neither-switch-branch-propagates	947
+passage/956b69d555f39f41	947

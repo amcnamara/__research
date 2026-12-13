@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:21 UTC · Past the coupled ternary grids
+
+[The ternary constructor](branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md) exploits three-letter groups discoverable from pair exclusions and a clause. All their numberings are affine. Larger alphabets and public formulas with no such groups still require a separate source of information.
+
 ## December 13, 21:19 UTC · Beyond the tension generators
 
 [The bounds three and two](branches/three-copies-of-a-demand-site-in-one-bounded-integer.md) use particular projected rows. For arbitrary cluster generators, price a shared count after separate row reduction at each prime. Can one bounded repetition allowance handle every such system, and can the absence of a cheaper decisive count be witnessed on genuine numbered inputs?
