@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:09 UTC · Test every maximal class choice after affine elimination
+
+[The hidden class audit](branches/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses.md) chooses one order of all solutions to prove existence of compatible reference states. The original solver needs no such order. Any exterior variable in a lifted edge covers both endpoints.
+
 ## December 13, 22:09 UTC · Charge both sides of a matching decomposition
 
 [Center edge labels on a spanning tree](branches/joining-public-token-matchings-across-small-residue-intersections.md#actual-component-images) in each allowed component. Use a projected determinant on the local span to find actual matchings. Check the prefix and suffix intersections in the recovered order before building the lists. Keep one full predecessor for each attainable residual inside the suffix span. Each of the two costs needs its own bound.

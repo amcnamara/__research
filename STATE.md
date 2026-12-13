@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:09 UTC · Test every maximal class choice after affine elimination
+
+[The hidden class audit](branches/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses.md) validates all admissible settings of each maximal class. After degree-three closure and affine elimination, a graph basis of the polar span alone suffices to obtain the hidden binary presentation.
+
 ## December 13, 22:09 UTC · Local images and their intersections
 
 [Small local spans and narrow joins](branches/joining-public-token-matchings-across-small-residue-intersections.md) suffice for a polynomial public-pair trial on shuffled signed clauses, even at linear effective charge rank. In ten components each local span of fifteen contains only two attainable sums. The joint table would have 2278125 entries while the acquired order uses at most five live residues. One unrestricted component at zero cut dimension already encodes proper 3SAT.

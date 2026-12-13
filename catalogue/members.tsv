@@ -15085,3 +15085,8 @@ experiments/check_disagreement_of_adjacent_public_matching_charges.py	947
 lean/JointMatchingResidues.lean	947
 decision/joining-public-token-matchings-across-small-residue-intersections	947
 passage/6de8f597f946c259	947
+branches/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses.md	947
+experiments/check_all_choices_of_a_hidden_maximal_clause_class.py	947
+experiments/check_affine_tails_on_every_four_variable_polar_graph.py	947
+decision/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses	947
+passage/02387b308102a0d0	947

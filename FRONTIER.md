@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:09 UTC · Test every maximal class choice after affine elimination
+
+[The hidden class audit](branches/when-the-saturated-polar-graph-suffices-for-hidden-binary-clauses.md) keeps the exception in the separate filter outside the base saturation. On a unique-word input with 3,353 signed clauses, flipping name 81 alone changes the default maximal choice from success to refusal.
+
 ## December 13, 22:09 UTC · Why one inexpensive cut does not settle the public pair
 
 [Zero cut dimension](branches/joining-public-token-matchings-across-small-residue-intersections.md#the-local-task-alone) permits one complete matching block with two signs and arbitrary quinary clause tests. That local target is NP-complete. The small-image argument also assumes a cheap join. The next question concerns instances where even listing each local option is easy.
