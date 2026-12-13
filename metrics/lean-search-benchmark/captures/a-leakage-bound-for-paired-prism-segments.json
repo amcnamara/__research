@@ -1,0 +1,13 @@
+{
+  "id": "a-leakage-bound-for-paired-prism-segments",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem tipPrice (q t k : Nat) (chain : q = 2^k)\n  (yes : t + 2 = 2*q) : q^2 + t^2 ≤ 5*q^2\nAlong one paired cycle two four-flag repeated segments share a central bit. Their internal transfer is [[2,0],[2,1]]. Need to compose k stages exactly, and control contribution of one or more terminal 1 flags after all joins, without assuming any independence conditional on the original requests.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-prism-marker-on-one-cycle-of-paired-contacts",
+    "captured_at": "2026-12-13T06:00:31+00:00",
+    "head": "6d05d4ad5e60504e3e415e44f9287ae300cab327"
+  }
+}
