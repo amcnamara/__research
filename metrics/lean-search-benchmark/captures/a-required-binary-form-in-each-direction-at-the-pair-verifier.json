@@ -1,0 +1,13 @@
+{
+  "id": "a-required-binary-form-in-each-direction-at-the-pair-verifier",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a fixed binary column, partitioned into fibers of a binary linear form, a nonzero difference has equally many zero and one positions on each active fiber. For an arbitrary observed symbol in {0,1,erasure}, with identical marginal law within each fiber, prove its total expected doubled cost is at least twice the weight of the difference. Deduce that a projected list at 6/7 of this minimum needs a strictly positive bias on some active fiber; allow errors in the marginal laws.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/producing-one-verified-syndrome-pair-from-the-public-sat-formula",
+    "captured_at": "2026-12-13T20:17:07+00:00",
+    "head": "5bfdd7ca378957eb8b5c5e975db7f2eecbbdec4b"
+  }
+}
