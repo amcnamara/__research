@@ -12,8 +12,8 @@ from closed_public_products_below_the_last_degree import indexbits, insert
 from semilinear_shift_grouping import solver
 
 
-def contracts(n,rows):
-    """Coefficient span of all affine linear dependencies among the rows."""
+def identities(n,rows):
+    """Kernel of the Boolean multiplication map on affine multiples."""
     if n<0:
         raise ValueError("negative dimension")
     positions = {sum(s):i for i,s in enumerate(
@@ -23,9 +23,14 @@ def contracts(n,rows):
     rows = tuple(map(frozenset,rows))
     if any(t<0 or t.bit_length()>n or t.bit_count()>2 for f in rows for t in f):
         raise ValueError("nonquadratic input")
-    m = len(rows)
     products = [pack(product_term(f,a)) for a in [0]+units(n) for f in rows]
     _,relations = solver(products)
+    return len(rows),relations
+
+
+def contracts(n,rows):
+    """Coefficient span of all affine linear dependencies among the rows."""
+    m,relations = identities(n,rows)
     span = {}
     mask = (1<<m)-1
     for s in relations:
