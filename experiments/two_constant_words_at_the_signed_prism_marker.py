@@ -1,8 +1,10 @@
 """A dyadic two-name reader and the exact seven-occurrence mixed transfer."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction
+from itertools import product
 
+from reading_the_guarded_split_twice_at_the_numbered_prism_marker import exact_pair
 from signed_gate_recovery_for_qhorn_prism_markers import SignedGuard
 from two_route_marker_odds_without_counting_prism_completions import PairCoin
 
@@ -54,6 +56,7 @@ class ConstantPair:
     """Accept a ReceivedJoin. No SAT certificate or old clause list is supplied."""
 
     def __init__(self, rec):
+        self.rec = rec
         self.g = g = SignedGuard(rec, allow_rail_first=True)
         self.cubes = tuple(flips(g.n, g.clauses))
         self.coin = certified_coin(g.n, max(map(len, self.cubes)))
@@ -62,6 +65,24 @@ class ConstantPair:
 
     def draw(self, rng):
         return self.coin.draw(rng)
+
+    def refined(self, precision, rng):
+        """Error at most 2**(-precision) at maximum degree five.
+
+        Expected time polynomial in the physical input length and 2**precision.
+        """
+        rows = self.g.clauses
+        degree = Counter(abs(x) for c in rows for x in c)
+        if precision < 0 or max(degree.values(),default=0) > 5:
+            raise ValueError("need nonnegative precision and degree at most five")
+        if self.coin.error <= Fraction(1, 1 << precision):
+            return self.coin.draw(rng)
+        if self.g.n > 66*(precision+1):
+            raise ArithmeticError("single-flip guarantee lost")
+        count = sum(all(any(v[abs(x)-1] == (x>0) for x in row)
+                        for row in rows)
+                    for v in product((0,1),repeat=self.g.n))
+        return exact_pair(lambda source: int(source.randrange(count+1) != 0), self.rec, rng)
 
 
 def equality(names):
