@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:36 UTC · Compare two copies of the same majority
+
+[Pair each voting triple](branches/two-returns-to-a-live-first-hall-block.md) with both nonvoter bits. A common orientation at the floor forces equality of at least seven of eight full reports. [Lean](lean/HallVoteDepartures.lean) checks the exclusion of the last tag given the local survivor tests.
+
 ## December 13, 08:33 UTC · Retain the central two-ball term
 
 [For balanced shells](branches/one-paired-syndrome-row-on-exact-weight-shells.md#cost-of-the-central-layer) the parity restriction leaves the same central term used in the ball lower bound. Apply the single-bias entropy comparison to each address. When the minimum displacement consumes both radii completely, use the fair law on its support and zero elsewhere before taking logs.

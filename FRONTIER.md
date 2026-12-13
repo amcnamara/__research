@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:36 UTC · A voting exit after both early Hall losses
+
+[At masks 485 and 500](branches/two-returns-to-a-live-first-hall-block.md) a common exit through a voter would need its majority favorite and a single exceptional profile. Test whether those exceptions can coexist when the voter has two possible holes for each bit. Five independent switches still require a separate argument.
+
 ## December 13, 08:32 UTC · Test a shared set before projecting to pairs
 
 [An individual unpinned table](branches/choosing-the-selectors-before-private-prism-guard-pins.md) can lose all its information on pairs. Test the conjunction of several private pieces on the same selector triple. If an affine relation results, charge the remaining selector constraints and every repeated private choice before drawing the pair.

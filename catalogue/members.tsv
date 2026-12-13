@@ -14254,3 +14254,8 @@ lean/AlignedPairedPrismShell.lean	947
 branches/one-paired-syndrome-row-on-exact-weight-shells.md	947
 decision/compare-the-fixed-syndrome-row-at-exact-physical-weights	947
 passage/f2509e845583574e	947
+branches/two-returns-to-a-live-first-hall-block.md	040
+experiments/check_returning_to_the_first_live_block_of_five_hall_squares.py	040
+lean/HallVoteDepartures.lean	040
+decision/leaving-a-live-first-block-after-the-five-hall-square-vote	040
+passage/147f16583ae02d8f	040

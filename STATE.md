@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:36 UTC · Two live returns share the same remaining inputs
+
+[The two vote branches](branches/two-returns-to-a-live-first-hall-block.md) admit a 27-level comparison on 10,095 original inputs. Neither can always use the nonvoter to leave the live first block. The next mask 493 defeats the common choice, leaving the five-block optimum open.
+
 ## December 13, 08:33 UTC · Prescribed weights at both syndrome endpoints
 
 [The public-pair SAT transfer](branches/one-paired-syndrome-row-on-exact-weight-shells.md) survives on balanced exact weight shells from the smallest radius admitting the public difference through $N/8$. Both original protected signs give even differences. Toggling one pad bit gives the odd comparison on the same matrix. A weight-one mate can make the named marginal tend to zero on both sides.

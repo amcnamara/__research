@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Two returns to a live first block after five Hall squares](../branches/two-returns-to-a-live-first-hall-block.md). The shared comparison survives while the common nonvoter exit fails.
+
 Family 947. [Exact paired weights](../branches/one-paired-syndrome-row-on-exact-weight-shells.md) retain the public-shift one-row comparison at every balanced radius admitting the displayed displacement. A feasible weight-one mate can suppress the entire row gap.
 
 Family 947. [Recover a selector-first order](../branches/choosing-the-selectors-before-private-prism-guard-pins.md) using pair projections only before private pins. The same bank has a legal ordering whose prefix queries can encode arbitrary 3-SAT. The pair sampler uses a polynomial-delay listing in the recovered order.
