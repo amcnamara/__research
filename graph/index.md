@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The independent Hall menu check](../branches/which-price-four-hall-punctures-charge-the-switch.md) rebuilds the four-set losses and checks all 4,459,146 ordered comparisons in thirty omission tables. Changing an earlier name costs a level even when the old reply remains legal.
+
 Family 947. [A balanced cut after fixing the cubic pin](../branches/when-a-small-decoding-tree-misses-both-pinned-cubic-costs.md) gives an exact support bound even after merging and canceling affine copies. The projected budget cannot reject the wrong pin using a small decoding tree on the appended free choices.
 
 Family 040. [One Hall coordinate before the guard](../branches/one-hall-coordinate-before-the-guard.md). A common orientation passes the unguarded comparisons. Twenty-three paid letters already prevent extension through a fourth puncture.

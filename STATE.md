@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:41 UTC · Which price-four Hall punctures charge the switch
+
+[The independent Hall menu check](branches/which-price-four-hall-punctures-charge-the-switch.md) confirms the one-sided switch substitution for the six side-three blocks. Thirty constant replies cover the eighteen individual omissions. Including every eligible one-edge guard forces switched witnesses in at least 32 specified families under the inherited comparison.
+
 ## December 13, 19:41 UTC · Decoding trees after fixing the marked cubic bit
 
 [An exact support tree](branches/when-a-small-decoding-tree-misses-both-pinned-cubic-costs.md) with edge dimension below $u-18$ leaves both projected costs below budget on the appended free-pair family. Grouping equal affine functions and canceling complementary terms still leaves this obstruction. In the 64-pair check both source orientations require at least 46 bits of shared information for a projection reaching budget.

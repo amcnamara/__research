@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:41 UTC · Which price-four Hall punctures charge the switch
+
+[The independent Hall menu check](branches/which-price-four-hall-punctures-charge-the-switch.md) uses the full-block bonus exactly at the earlier intersection. Lowering that level alone permits a different virtual answer in a mixed test with one paid extension. Wholly unpaid tests waive the loss exclusion.
+
 ## December 13, 19:41 UTC · Decoding trees after fixing the marked cubic bit
 
 [Weight one two-factor slice](branches/when-a-small-decoding-tree-misses-both-pinned-cubic-costs.md#width-on-a-fixed-slice) by surviving physical copies. On every balanced cut both sides span all but eight directions of the same pinned image. A field count controls aliasing across the two pins. This prices exact support representations while leaving a direct bit calculation open.

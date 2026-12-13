@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:41 UTC · Which price-four Hall punctures charge the switch
+
+[The independent Hall menu check](branches/which-price-four-hall-punctures-charge-the-switch.md) checks both punctures at each axis. The larger family count does not require distinct switched terminals. The remaining issue is compatibility of simultaneous replies on both symbols under the actual two layers.
+
 ## December 13, 19:41 UTC · Decoding trees after fixing the marked cubic bit
 
 [Many independent low-rank pieces](branches/when-a-small-decoding-tree-misses-both-pinned-cubic-costs.md) still lose too much weight to settle the wrong pin by exact projected minimization. The receiver can instead test whether an ordered subset of evaluation points suffices to interpolate the tensor and check the remaining unordered multiplicities.

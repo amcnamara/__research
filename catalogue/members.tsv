@@ -14534,3 +14534,7 @@ experiments/check_tree_width_after_pinning_the_shuffled_cubic_syndrome.py	947
 lean/PinnedCubicTreeSlices.lean	947
 decision/testing-small-decoding-trees-after-pinning-the-permuted-cubic-bit	947
 passage/a384997c3a04d2f4	947
+branches/which-price-four-hall-punctures-charge-the-switch.md	040
+experiments/check_favorites_and_switch_changes_on_the_original_hall_names.py	040
+decision/which-price-four-hall-punctures-charge-the-switch	040
+passage/d575eff48d99e2e6	040
