@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+On [connected all-negative ternary guards](recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md#why-the-full-exterior-is-a-stronger-request) the two original names can be sampled exactly. Requiring a whole exterior draw even to joint error $1/4$ would put SAT in BQP. The implication uses a marked clone support decoded from the numbered exterior, with probability at least $43/64$ of attaining maximum size. This is a conditional comparison of outputs.
+
 [Weighted rotation graphs](covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) with the same number of flags and the same weighted two-ball have both-absent probabilities above .92232 and below .41755. The old signed midpoint misses by more than .27 in the first graph. The new eight-layer rule covers all positive degree-six two-route instances, including those with arbitrary inactive multiplicities.
 
 [Multiplicity confined to nonzero words](when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) can block the live-sample shortcut even after arbitrary affine pins of rank $m-1$. At $W=2^m$, samples alone need order $2^m$ draws at that rank while a single further equality isolates zero. This obstruction concerns the cut interface. One fixed link of the ordered printer still decides the sign.

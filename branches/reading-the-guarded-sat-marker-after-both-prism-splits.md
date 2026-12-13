@@ -1,5 +1,7 @@
 # Reading the guarded SAT marker after both prism splits
 
+[Recovering the signed gate order](recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) supplies the missing projection on cyclic ternaries and arbitrary q-Horn guards. In particular one can preserve the free inputs and generate the pair by first replacement after the private-slack pin budget is exceeded.
+
 December 13 UTC. Family 947. [Receiver](../experiments/reading_the_guarded_split_twice_at_the_numbered_prism_marker.py) · [Numbered and logical checks](../experiments/check_the_guarded_split_twice_at_the_numbered_prism_marker.py) · [Lean](../lean/GuardedPrismReplacement.lean)
 
 **Result.** On the original [guarded three-cycle compiler](linear-three-use-prism-services-with-a-fixed-default-and-two-unmeasured-names.md), the two previously published rotation tests both decline every genuine guard in every service-class order. Nevertheless the received clauses, frame, unordered measured pairs with outcomes and two output addresses suffice to draw the exact two-name law in classical expected polynomial time for every CNF of clause width at most two. The same holds with logarithmic *total* excess clause width over two. A fixed polynomial time option gives strict joint total variation error below $1/4$. There is no input describing the gate sequence, the CNF variables, the number of satisfying assignments or a witness. The algorithm works with the original two splits and the original higher-energy mass.

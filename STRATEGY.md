@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:29 UTC · Preserve the distinction between the pair and the exterior
+
+[All-negative proper triples](branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md#why-the-full-exterior-is-a-stronger-request) admit the exact two-name sampler even when a complete exterior draw to error $1/4$ would put SAT in BQP. Use private bits to penalize edges of an occupied clone set. Deleting one endpoint injectively frees at least one whole group of bits. The decoded support recovers a maximum independent set with probability at least $43/64$ including the default, heat and sampling errors. The full sample is a stronger premise.
+
 ## December 13, 05:28 UTC · Charge the cost of reaching the late assignments
 
 [The conditional pair check](branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) allows cumulative enumeration cost linear in output times a polynomial. A final exhaustive response can be that expensive even with no padding. Look for a large certified set of free assignments and a bounded number of determining bits. When both halves share these bits, uniform rejection already averages fewer than two proposals.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:29 UTC · Recover the original gate signs from numbered prism measurements
+
+[The signed receiver](branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) reconstructs a CNF with exactly the marked primary assignments on the ordinary double split. Free padding choices survive. Every recovered q-Horn formula gives an exact two-name draw in classical expected polynomial time, also strict quarter error in fixed polynomial time. A single sign change on the 31-site cycle takes 3,010,350 marked words to zero. The prior reader spends 31 pins against 13. Uniform generation on arbitrary guards remains open.
+
 ## December 13, 05:28 UTC · Expected work on a guarded marker
 
 [The signed replay](branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) verifies the first replacement and thermal law on two tap conventions. A sequential reader with unknown length at most $M$ must request position $j$ with probability at least $1/j-1/(M+1)$ whenever the prefix exists. The bound is attainable. A recovered common switch permits an arbitrary SAT residue behind an easy half. That gives exact pair sampling, while the CNF without the switch stays undecided.

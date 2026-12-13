@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recovering signs through both splits](../branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md) converts [ordered cycle names](../branches/reading-the-guarded-sat-marker-after-both-prism-splits.md) into labelled choices for every satisfying primary word. The q-Horn extension solver now suffices for exact pair draws on guards with many surviving ternaries. Full exterior draws on unate triples carry a separate independent-set implication.
+
 [Sharp inspection cost and a late SAT branch](../branches/how-often-a-guarded-prism-sample-needs-the-last-assignment.md) verifies both calibrated marker conventions, the full heat normalization and the distinction between sequential list access and a directly queried half of the solution space.
 
 Family 947. [Two weighted rotation odds](../branches/covering-degree-six-weighted-rotation-odds-at-the-two-name-prism-marker.md) give a sharp neighborhood table for the joint two-name law on one received degree-six conflict graph. A half-weight endpoint cuts the worst radius from eight to two.
