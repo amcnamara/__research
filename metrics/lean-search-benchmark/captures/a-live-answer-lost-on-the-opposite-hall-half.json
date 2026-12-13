@@ -1,0 +1,13 @@
+{
+  "id": "a-live-answer-lost-on-the-opposite-hall-half",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For one live answer at all Hall positions, can every activated losing guard leave only the common exception and the antipode outside a common enabled label, and can a two-extension row use them both?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-common-ordinary-answer-at-all-six-live-hall-positions",
+    "captured_at": "2026-12-13T20:01:13+00:00",
+    "head": "ed850057e5f4a6f719641a8fac2252dccd48aa25"
+  }
+}
