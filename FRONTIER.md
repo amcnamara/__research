@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:31 UTC · When the projected equation is no longer unique
+
+[The shared total](branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md) resolves both ordered growing signs at the prescribed address. A distinct question is whether two high-dimensional projected spaces still reveal a common signed direction on the same support. Known signs reduce to row membership and logarithmic rank allows enumeration. Any recovered direction must still give a decisive integer interval.
+
 ## December 13, 20:31 UTC · Correct a dense prediction before testing the public pair
 
 [Public support correction](branches/what-one-more-incorrect-chain-costs-the-public-pair.md) still requires a prediction from the public formula. A uniform polynomial list containing one guess within the sufficient radius would settle pair production. A valid pair need not pass the field checks.

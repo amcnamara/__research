@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:31 UTC · One signed sum from the written checks
+
+[Both fixed signings and the growing token family](branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md) now have a polynomial decision at the prescribed ordered address. Thirteen free demands leave 2,730 and 1,430 wrong vectors separately and none jointly. Fourteen admit one joint wrong vector, breaking protection. Forty-three leave totals 14 and 29 against the verified interval 15 through 28. The numerical large tests use mandatory projected rows. The full matrix transfer is proved.
+
 ## December 13, 20:31 UTC · Correct a dense prediction before testing the public pair
 
 [Public support correction](branches/what-one-more-incorrect-chain-costs-the-public-pair.md) gives a sufficient error fraction of 0.0003570169 against a genuine order-twenty selector. On 3,144,952 rows two predictions wrong in 400 places fail by direct splitting and pass after correction. The heavy comparison has matching zero bits with only one verified status.

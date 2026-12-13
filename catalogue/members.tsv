@@ -14719,3 +14719,14 @@ experiments/check_both_verified_words_at_one_more_wrong_prism_chain.py	947
 experiments/correcting_the_dense_support_before_both_public_field_verifications.py	947
 decision/what-one-more-incorrect-chain-costs-the-public-pair	947
 passage/efa01569d43ead50	947
+experiments/shared_integer_from_numbered_cubic_tables.py	947
+experiments/check_a_common_integer_in_two_linear_projections.py	947
+experiments/read_one_integer_from_numbered_syndrome_rows.py	947
+experiments/check_numbered_fields_before_the_one_sum_screen.py	947
+experiments/numbered_color_consequences_of_cubic_tables.py	947
+experiments/check_the_same_integer_on_two_numbered_charge_graphs.py	947
+lean/NumberedDemandSwaps.lean	947
+experiments/check_field_ablation_on_every_numbered_demand_interval.py	947
+branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md	947
+decision/recover-one-bounded-integer-from-both-numbered-charge-projections	947
+passage/783bc07d4db722ee	947

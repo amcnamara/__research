@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:31 UTC · Prove the dimension of the projected equations
+
+[Exchange two sites](branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md#finding-the-expression-without-being-told-it) after satisfying one graph and moving the other defect. Every admissible interior weight supplies all exchanges in the relevant field. The projected row is therefore unique up to a scalar. Normalizing at a common label handles individual flips and the offset of the signed count. The real upper and lower bounds must refer to those same literals.
+
 ## December 13, 20:31 UTC · Correct a dense prediction before testing the public pair
 
 [Public support correction](branches/what-one-more-incorrect-chain-costs-the-public-pair.md) runs the dense candidate list on the proposed bits before constructing the two addresses. Check each proposal against the normalized target, then its actual half-chain weights and both full statuses. Counting three active slots also sharpens the direct error allowance to 0.00009549097.
