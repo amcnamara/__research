@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:26 UTC · Recover erased literal conflicts on the normalized diagonals
+
+[The internal-edge check](branches/two-pair-passes-after-erasing-the-literal-conflicts.md) recovers all needed literal conflicts from a triangle and a disjoint four-clique per clause. One positive-pair pass needs eighteen internal edges in the worst isolated case. Two need nine.
+
 ## December 13, 21:25 UTC · The smallest projected list can exclude the unique satisfying word
 
 [Pinning both sides of every variable](branches/when-the-smallest-public-selector-projection-excludes-the-unique-word.md) on connected guarded stars leaves exponentially many projected diagonals at every choice. Every minimum is strictly false, even under the two-record propagation conflicts. The actual 2012-variable control has center dimensions 576 true and 431 false, global minimum 407. The recovered color cliques already give a capacity solution.

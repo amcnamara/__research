@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:26 UTC · Recover erased literal conflicts on the normalized diagonals
+
+[The internal-edge check](branches/two-pair-passes-after-erasing-the-literal-conflicts.md) preserves the given-address decision for a sparse supplied graph. Recovering the necessary information on the genuine diagonal projection without any graph remains separate.
+
 ## December 13, 21:25 UTC · A capacity proof survives two failed branch criteria
 
 [On signed guarded stars](branches/when-the-smallest-public-selector-projection-excludes-the-unique-word.md) the smallest consistent projection and most propagated branch both exclude the only satisfying word. This leaves real capacity intact. For an actual public pair, the missing guarantee concerns the first acquisition on every satisfiable input.

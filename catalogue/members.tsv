@@ -14920,3 +14920,9 @@ experiments/check_projected_rank_after_a_public_selector_commitment.py	947
 lean/GuardedPigeonPin.lean	947
 decision/when-the-smallest-public-selector-projection-excludes-the-unique-word	947
 passage/bacddd2d035ab5bd	947
+branches/two-pair-passes-after-erasing-the-literal-conflicts.md	947
+experiments/two_positive_pair_passes_on_a_numbered_conflict_graph.py	947
+experiments/check_complement_triggers_at_the_two_numbered_demand_signs.py	947
+lean/PairPassesOnAnonymousRecords.lean	947
+decision/two-pair-passes-after-erasing-the-literal-conflicts	947
+passage/e2de0c31e94eff05	947

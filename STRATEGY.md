@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:26 UTC · Recover erased literal conflicts on the normalized diagonals
+
+[The internal-edge check](branches/two-pair-passes-after-erasing-the-literal-conflicts.md) tests one pair at a time, including all equal labels and triggering the complement of a zero trial. The marginal equations survive additional restrictions of the normalized tensor.
+
 ## December 13, 21:25 UTC · Compare trial dimensions with independent color contrasts
 
 [A mode with $q+1$ pigeons and $q$ colors](branches/when-the-smallest-public-selector-projection-excludes-the-unique-word.md) gives dimension $q^2$ when free and $q^2-1$ when on. A forced color removes it from all other pigeons. Two available colors restore all their contrasts. Use the clique capacities before committing on the basis of the residual dimension or the number of propagated variables.
