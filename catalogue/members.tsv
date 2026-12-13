@@ -13535,3 +13535,8 @@ experiments/check_partial_levels_on_the_two_punctured_hall_faces.py	040
 lean/TwoPunctureTagGrid.lean	040
 decision/forcing-a-common-hall-tag-across-two-sets-of-expensive-permission-deletions	040
 passage/81273dc3ef08b089	040
+experiments/check_projections_of_unique_three_sat_syndromes.py	947
+experiments/normalized_cubic_slices_on_a_signed_three_sat_input.py	947
+branches/when-local-syndrome-projections-agree-on-the-wrong-sat-tensor.md	947
+decision/test-local-projection-of-the-regular-prism-kernel-on-a-unique-sat-input	947
+passage/6871ab3c7a7fb851	947

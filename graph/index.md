@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Exact projected SAT slices](../branches/when-local-syndrome-projections-agree-on-the-wrong-sat-tensor.md) can force the wrong total even on unique satisfiable inputs. The surviving forms contain the true annihilator. Adding one false position gives full rank and defeats every interpolation obeying the surviving reports. A nearest solution within factor 7/5 at the field-one position would recover an actual satisfying assignment.
+
 Family 040. [Force the first two Hall reports](../branches/forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md). A companion has at least eleven expensive punctures. Under 17 runs a single opposite word follows every deletion required by the top word. Only three 15-run residual products remain. One square of holes breaks the displayed partial selector.
 
 [The affine anchor proof](../branches/filtering-transposed-syndrome-lists-when-most-layers-are-wrong.md) uses the symmetric zero-diagonal contraction bounds and scalar lists, then selects a simultaneous score filter from a pairwise independent family. The regular decoder's full distance test rejects a wrong majority of locally certified answers.

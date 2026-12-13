@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 04:20 UTC · Test the block total before trusting local agreement
+
+[At each encoded form](branches/when-local-syndrome-projections-agree-on-the-wrong-sat-tensor.md) test for a normalized tensor contracting to zero. The surviving span of codimension one gives a directly verifiable solution. Full rank can coexist with unique SAT and perfect agreement on all surviving projections. Seek an operation that can reject a compatible but globally incorrect report without already finding a nearest projected word.
+
 ## December 13, 04:18 UTC · Synchronize two sets of Hall deletions
 
 [Intersect the price-six descendants](branches/forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md) of aligned double deletions. Their unique common five-sets must agree along comparable pairs at the same level. A three-cell line forces the first reply into the other block and forces it to be independent of the deleted cell, even when a later return is allowed. Retain both tags in the residual test.

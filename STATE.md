@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 04:20 UTC · A unique SAT word missed by consistent projections
+
+[Exact projected membership](branches/when-local-syndrome-projections-agree-on-the-wrong-sat-tensor.md) leaves mutually agreeing rows of rank 899 on a unique proper SAT instance, for either marked sign. The required rank is 898. The false position comes from a locally consistent mod-three charge system with no global solution. This failure persists at delay \(N/8\) for every initial representative. Granting a factor \(7/5\) nearest projected solution in the all-ones slice would instead give ordinary SAT search. The value comparison in that argument uses unreached NO syndromes.
+
 ## December 13, 04:18 UTC · Compulsory switches on two Hall blocks
 
 [Two compulsory reports](branches/forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md) at 3184a8a3 reduce the 17-versus-18 question to 15 runs after prescribed failures in both blocks. Every fixed companion has at least eleven expensive single deletions. All 440 initial reports including overfull choices have the same extraction rule. A table passing 13,440 comparisons on 1,444 pairs fails on adding one square of holes. Four conditional propagation results passed Lean 4.19. The two-block budget remains five NOTs.
