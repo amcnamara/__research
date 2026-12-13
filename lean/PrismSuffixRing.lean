@@ -47,8 +47,30 @@ theorem number (p : ℕ) (sizes : Fin p → ℕ) :
     ∏ i : Fin p, (sizes i + 1) := by
   simp [Fintype.card_pi]
 
+/-- One exceptional triangle, a self-conflict and t interior meetings.
+    At t = 3 there is equality. -/
+theorem price (t : ℕ) : (t+1)^5 ≤ 4^(t+2) := by
+  induction t with
+  | zero => decide
+  | succ t ih =>
+    by_cases small : t < 3
+    · interval_cases t <;> decide
+    have h : (4*(t+2))^5 ≤ (5*(t+1))^5 := Nat.pow_le_pow_left (by omega) _
+    rw [mul_pow, mul_pow] at h
+    change (t+2)^5 ≤ 4^(t+2+1)
+    rw [pow_succ (4:ℕ) (t+2)]
+    norm_num at h
+    omega
+
+theorem joint (p : ℕ) (sizes : Fin p → ℕ) :
+    (∏ i : Fin p, (sizes i + 1))^5 ≤ 4^(∑ i : Fin p, (sizes i + 2)) := by
+  rw [← Finset.prod_pow, ← Finset.prod_pow_eq_pow_sum]
+  exact Finset.prod_le_prod' fun i _ => price (sizes i)
+
 #print axioms step
 #print axioms ring
 #print axioms choices
 #print axioms number
+#print axioms price
+#print axioms joint
 end PrismSuffixRing
