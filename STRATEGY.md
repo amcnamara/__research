@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:18 UTC · How far a uniform cubic matching lies from every color class
+
+[The independent matching census](branches/paying-for-internal-insertions-after-the-cubic-ports-are-fixed.md) charges a repaired matching against every locally clean restriction. Count new joining edges by half at each end. This bound on straight uniform proposals also survives arbitrary exterior choices before fresh independent interiors.
+
 At [the fixed seven-layer index](branches/balancing-the-fixed-prism-marker-at-average-degree-four.md), use the unweighted edge product first at minimum degree three or at minimum two with mean at least 4.093. Peeling the trees gives a separate certificate at mean at least 4.245. Degree-preserving switches already transfer general counting at mean four and minimum two, even with one labeled degree vector through both probes on each component. A broader pressure argument must price the correlations along the actual wiring.
 
 ## December 13, 19:14 UTC · Check an actual edge bit before reducing a binary ternary

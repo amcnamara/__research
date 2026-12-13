@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:18 UTC · How far a uniform cubic matching lies from every color class
+
+[The independent matching census](branches/paying-for-internal-insertions-after-the-cubic-ports-are-fixed.md) gives exponential failure for repairs below $67/168$ internal insertions per 44-vertex block even with free changes at all ports. Counting all new edges gives $43/84$. Holding the joining edges fixed gives $131/154$. The graph admits direct coloring by short cycles.
+
 ## December 13, 19:18 UTC · Fixing the exterior degree at the prism comparison
 
 [The middle length](branches/balancing-the-fixed-prism-marker-at-average-degree-four.md) still transfers degree-six counting at exact exterior mean four even without leaves. Two paths keep all labeled degrees fixed across both tilts for each component. Allowing leaves also gives the transfer at exact mean 4.17. A classical quarter draw suffices at minimum degree three, at mean at least 4.093 without leaves, or at mean at least 4.245 in general. The latter uses a finite bound on the two-core after peeling the pendant trees. Both numbered layouts reproduced the reduced probabilities with either sign.

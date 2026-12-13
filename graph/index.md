@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The independent matching census](../branches/paying-for-internal-insertions-after-the-cubic-ports-are-fixed.md) compares 1,129 defective interiors with 2,747 clean candidates across all 32 port masks. The product law follows after revealing the exterior, whose weights differ for a uniform full matching and uniform joining patterns.
+
 Family 947. [The prescribed prism length with fixed exterior density](../branches/balancing-the-fixed-prism-marker-at-average-degree-four.md) retains degree-six count inversion at mean four and minimum degree two, with every labeled degree fixed through both probes. The two-core calculation gives a quarter draw from mean 4.245. Minimum degree three alone suffices.
 
 Family 947. [The two charge modes](../branches/two-charge-moments-after-a-third-cubic-probe.md) have an exact Gram representation in the original averaged test. The third physical probe prevents its use in the prescribed-address reader. The proof uses the signed clauses to identify directions that the reader must check.

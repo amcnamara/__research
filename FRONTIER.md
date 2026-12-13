@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:18 UTC · How far a uniform cubic matching lies from every color class
+
+[The independent matching census](branches/paying-for-internal-insertions-after-the-cubic-ports-are-fixed.md) confirms the old $21/104$ local defect minimum and identifies a stronger budget obstruction. The remaining question for repair methods is how to bias the first flow or coordinate extensive changes while retaining the needed marker law on both signs. Short cycles already settle the explicit trap family.
+
 ## December 13, 19:18 UTC · What density still leaves unresolved
 
 [Fixed-index comparison](branches/balancing-the-fixed-prism-marker-at-average-degree-four.md) now has a sufficient mean of 4.245 or 4.093 when the minimum degree is two. The respective lower comparisons reach 4.17 and four. Minimum degree three suffices without any mean constraint. The gaps are open. Solving a strip by the same scalar bound would still leave the general marked pair and the conditional objective unresolved.
