@@ -381,7 +381,62 @@ def clique():
                   "rank cap",2*(3*k).bit_length(),"marked",len(seen),flush=True)
 
 
+def rare_path():
+    # Include guards with no variable before the padding bits.
+    for pad in (0,1,2):
+        for cls in ((),((),),((),())):
+            a = linear_marker(0,cls,pad,triads=True)
+            d,seen = verify(a,data(a),truth(0,cls,pad))
+            assert not projections(d.g)[2]
+            print("zero input",pad,len(cls),len(seen))
+
+    # Force proposals in the true higher-energy arm. The instrumented
+    # tape exercises a positive-probability path, not an unbiased draw.
+    models = [LinearMarker(folded(j),folded=True,triads=True) for j in (0,1)]
+    models.append(linear_marker(1,((1,),(-1,)),0,triads=True))
+    for a in models:
+        _,reader,obs,tap = carrier(a.program)
+        rec = ReceivedJoin(reader,{},obs,tap)
+        rng = Random(1122)
+        d = GuardedPair(rec)
+        x = rec.shore.lift((rec.labels[i] for i in d.g.lift(d.g.default)),rng)
+        assert rec.law.energy(x)==rec.law.floor
+        fiber = rec.fiber
+        for toggle in (1,0):
+            w = x^(toggle<<fiber.probe[0])
+            for j in sorted(fiber.singles):
+                if rec.law.energy(w)>rec.law.floor:
+                    break
+                w ^= 1<<j
+            gap = rec.law.energy(w)-rec.law.floor
+            assert 0<gap<10
+            assert fiber.uniform_logical(SimpleNamespace(getrandbits=lambda n:w))==w
+            raw = fiber.lift(w,rng)
+            out = tuple((raw>>(i-1))&1 for i in tap)
+            assert out[0]^out[1]==toggle
+
+            class Tape:
+                step = False
+
+                def randrange(self,n):
+                    # Last arm, retain default, then accept at positive gap.
+                    return 0 if self.step else n-1
+
+                def getrandbits(self,n):
+                    if n==1:
+                        return out[0]
+                    assert not self.step and n==fiber.n
+                    self.step = True
+                    return w
+
+            tape = Tape()
+            assert d.draw(tape)==out and tape.step
+            print("real positive gap",a.program.inverted,rec.law.N,toggle,gap,out)
+
+
 if __name__=="__main__":
+    if len(argv)==1 or "--edge-cases" in argv:
+        rare_path()
     if len(argv)==1 or "--fast" in argv:
         trials()
         general()
