@@ -1,0 +1,13 @@
+{
+  "id": "switching-the-reference-measure-at-a-joint-vacancy",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem weighted {ι : Type*} [Fintype ι] (a b x y : ι → ℝ) (c : ℝ)\n    (hc : 0 ≤ c) (rows : ∀ i, c * (a i*x i) ≤ b i*y i)\n    (upper : 0 ≤ ∑ i, a i*x i) : 0 ≤ ∑ i, b i*y i",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-eight-path-contacts-with-both-closed-prism-targets-untouched",
+    "captured_at": "2026-12-13T19:58:40+00:00",
+    "head": "b8e2005a3067e17c0106149cf38913a185b24622"
+  }
+}
