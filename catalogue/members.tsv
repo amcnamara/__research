@@ -13143,3 +13143,8 @@ branches/recovering-mixed-gate-weights-on-the-numbered-prism.md	947
 lean/TwoShoreIntervalSelection.lean	947
 decision/recovering-mixed-gate-weights-on-the-numbered-prism	947
 passage/0892f2c59eacdaa5	947
+branches/conditional-accuracy-and-pinned-weights-of-general-prism-matchings.md	947
+experiments/check_conditional_weights_of_signed_prism_matching_ports.py	947
+experiments/conditional_accuracy_for_general_prism_matching_counts.py	947
+decision/conditional-accuracy-and-pinned-weights-of-general-prism-matchings	947
+passage/22e1f4ed4e7ff203	947

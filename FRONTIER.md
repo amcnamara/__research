@@ -487,6 +487,8 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+**Physical pins and matching error.** [The independent check](branches/conditional-accuracy-and-pinned-weights-of-general-prism-matchings.md) established the conditional count budget and a sharp four-cycle family for labelled estimates. At one newly imposed parity both ground counts vanish, although 198 spin words attain the next energy. Test whether bounded excess can be diagnosed from the numbered masks and paid by a disjoint split into supported matching instances.
+
 **Exact normalized sampling on supplied mixed graphs.** [The independent check](branches/exact-sampling-without-a-count-on-mixed-prism-blocks.md) resolves exactness for the rational tables of d0c46857 by refining a single threshold. The weighted graph or calibrated gate layout is supplied. The next issue is where acquisition supplies that orientation and its hidden multiplicities. [Signed continuations](branches/which-centered-prism-observations-survive-a-further-exact-one-constraint.md) show why retaining only proper boundary marginals can fail even on a fixed numbered host. Both results concern restricted samplers.
 
 The [independent degree-six review](branches/when-uncertain-reference-votes-price-a-signed-prism-majority.md) removes pinned votes from the counting transfer. On the same SAT clauses an uncertain single-edge occupation vote yields three-vote rates 12416/12675 and 5379/12675. A fair third vote leaves a gap of 31/65. Positive balanced readouts on a genuinely recovered unit graph admit a one-quarter classical answer even on a single correlated component. The signed, mixed-polarity quantum readout remains unresolved.

@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13 UTC · [Conditional weights and matching accuracy](../branches/conditional-accuracy-and-pinned-weights-of-general-prism-matchings.md), family 947. Signed 679aab6f tested 468 viable and 210 impossible prefixes and two literal numbered layouts. Four-cycle control gave TV 49151/8388608 at relative count allowance 1/128. The registered replay checked eight words with 943,409,280 literal clause evaluations. The external unweighted count guarantee was granted.
+
 December 13, 00:43 UTC · [Mixed private gates](../branches/recovering-mixed-gate-weights-on-the-numbered-prism.md). Signed b2417eca, 4590b319 and e4276766. The replay on both formats checks 12 complete thermal draws, two forced gap-one outcomes, 104 near-threshold comparisons and both determinant patterns up to K20. Six thermal draws exceed the native cutoff. Lean checked three threshold identities at trust zero. About 15 active minutes, including two of prior search.
 
 December 13, 00:37 UTC · [Quadratic factors across cuts](../branches/linear-coupling-between-recovered-quadratic-sat-factors.md). Signed `92df3419`, `78630609`, `5dbdec3e` and `5c847a3c`. Direct enumeration across 75 mixed systems checked 375 cuts, 2,340 occupied cells and 675 complete roots. The density controls returned 6,625,109 and 4,351,731 words. Lean checked the full-row cycle traces at trust zero. Both signed Python suites and the three Lean checks passed from `5dbdec3e`.
