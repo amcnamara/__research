@@ -90,8 +90,25 @@ def triangular(k):
     print("blocks, diagonal count", k, size)
 
 
+def nonsplit():
+    # Both variable matrices kill the first coordinate. The first left
+    # eigenvector therefore has the normalized label (1,0,0).
+    mats = [[0, 2, 6], [0, 6, 4]]
+    assert all(not (v & 1) for matrix in mats for v in matrix)
+    scores = []
+    for t in range(8):
+        value = mult(pencil(mats, t)) - mult(pencil(mats, t ^ 1))
+        assert value == sum((-1)**((x & t).bit_count() % 2) for x in (3,5,7))
+        scores.append(value)
+    spectrum = [sum(value * (-1)**((x & t).bit_count() % 2)
+                    for t,value in enumerate(scores)) for x in (1,3,5,7)]
+    assert spectrum == [0,8,8,8]
+    print("nonsplit character sums", spectrum)
+
+
 if __name__ == "__main__":
     assert check(3, path(1), 2) == ({0}, 4, {0,1,2,5,6})
     assert check(6, [forbid(x, s ^ x) for s,x in FALSE], 3)[:2] == ({0,20}, 6)
     for k in (1,2,4,8,16):
         triangular(k)
+    nonsplit()
