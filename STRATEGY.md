@@ -1,5 +1,7 @@
 # Research strategy
 
+For [contradictory cubic masks](branches/signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md), look for nonseparating cocircuits in the graphic generator. Check every labelled dependency, then eliminate independent stars to obtain rational updates of influence at most \(8/9\). When comparing many switchable cells, average the product of their conditional ratios under one actual exterior law. Include its scalar prefactor and redraw the complete selected shore. Separate boundary averages would require an extra independence proof.
+
 ## December 13 UTC · Track physical support in addition to the queried bits
 
 [One-lane reversions](branches/the-named-overlap-after-two-prism-service-contacts-change.md) all agree on both unmeasured names at the floor. To transfer a sampler through a change of matching, eliminate the two systems jointly and check the dimension lost in their shared physical fiber. A common logical word can have exponentially few common lifts.

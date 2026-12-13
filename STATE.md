@@ -1,5 +1,7 @@
 # Research state
 
+[Signed cubic indicator cuts](branches/signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md) now admit exact expected-polynomial two-name sampling on the numbered measured prism without a common sign origin. The inferred graph and its prefixes use rational heat baths after a maximal independent set is summed out. A nonplanar family has linear frustration on both shores. The original physical addresses can be held fixed while changing the measured signs makes the two normalized XOR probabilities tend to opposite endpoints. The full conditional implication remains open.
+
 ## December 13 UTC · How many named lifts survive a contact exchange?
 
 [Two independently parsed marker files](branches/the-named-overlap-after-two-prism-service-contacts-change.md) retain one complete default. Rewiring two whole contacts drops the marker probability from 2/3 to zero at the floor and preserves exactly 2⁻²⁹ of the named marker-zero lifts. Restoring just one lane brings the probability back to 2/3 under a disjoint pair system outside the whole-contact promise.

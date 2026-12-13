@@ -1,5 +1,7 @@
 # Research frontier
 
+[The signed cubic test](branches/signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md) recovers the frustrated grid and handles one or many observed sign switches. In the nine-switch test the computed branch width exceeds its logarithmic budget. Next test an extensive set of degree-four hubs. Check recognition on the actual three- and four-edge cuts and retain all isolates in each edge-insertion prefix. The supplied signed graph alone does not test this acquisition.
+
 ## December 13, 01:55 UTC · Remove the detached marked components
 
 [The two-edge construction](branches/one-edge-in-both-degree-six-prism-shores.md) uses separate components to mark the high and low sectors. The next test requires connected recovered graphs with identical radius-one neighborhoods at the two marks. No uniform sampler below 31/102 for the general two-shore family has been found.
