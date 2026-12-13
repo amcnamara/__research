@@ -1,0 +1,13 @@
+{
+  "id": "cover-the-hostile-prism-square-with-six-profiles",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Need a Lean proof that choosing six rows in either remaining hostile Hall family gives all binary pair projections. With three older axes and one fresh axis, take the three weight-two patterns tagged by the choice on the missing old axis and each singleton tagged by the negation of the next choice cyclically. For four older axes take all six weight-two rows.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/independent-hostile-mask-test-of-the-fifth-and-sixth-hall-replies",
+    "captured_at": "2026-12-13T07:52:42+00:00",
+    "head": "ea7e754f37e9800fd5e54adf65bc20bfe73978fd"
+  }
+}
