@@ -1,0 +1,13 @@
+{
+  "id": "inactive-suffixes-at-the-mixed-prism-marker",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let B be the total vacant-row weight, A the total active weight, and C a rowwise odds multiplier times the inactive weights in B, possibly zero. With all A and B term ratios enclosed to multiplicative range K < 5.2, and bounded local odds, when does 1 / (1 + A/B + C/B) vary by less than a half? Preserve C/B as a weighted mean including zero rows.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker",
+    "captured_at": "2026-12-13T07:30:59+00:00",
+    "head": "7a1242527412f30662d9124424f8796fe9e970d0"
+  }
+}
