@@ -18,9 +18,15 @@ Q = 28
 ROOT = F(224,100)
 
 
-def widths(depth=DEPTH):
+def widths(depth=DEPTH,*,multiplicity=1):
+    # For two twin sites, every contact loses an extra incident edge
+    # after their nonempty states are collapsed to a single weighted site.
+    assert multiplicity in (1,2,3)
+    extra = int(multiplicity>1)
+    r0 = 1<<(4-extra)
     def powers(f):
-        return tuple(least(lambda c:c**Q*f.denominator**i>=S**Q*f.numerator**i)
+        return tuple(least(lambda c:c**Q*f.denominator**i>=S**Q*f.numerator**i,
+                           cap=(1+multiplicity)*S)
                      for i in range(Q+1))
 
     def high(*caps):
@@ -31,7 +37,7 @@ def widths(depth=DEPTH):
         return tuple(prod(row)*S**(6-len(caps)) for row in zip(*caps,strict=True))
 
     paid = powers(F(3,2))
-    exceptional = [powers(1+F(16,17)**r) for r in range(10)]
+    exceptional = [powers(1+multiplicity*F(r0,r0+1)**r) for r in range(10)]
     end = terminal(5,Q=Q)
 
     @lru_cache(None)
@@ -52,8 +58,8 @@ def widths(depth=DEPTH):
                        for i in range(6) for j in range(min(5-i,r)+1)]
             new_rest.append(high(paid,next_cap(high(*options))))
         rest = new_rest
-        direct = [next_cap(product([old]*4+[z])) for z in exceptional]
-        repeated = [next_cap(product([old]*3+[z])) for z in exceptional[:5]]
+        direct = [next_cap(product([old]*(4-extra)+[z])) for z in exceptional]
+        repeated = [next_cap(product([old]*(3-extra)+[z])) for z in exceptional[:5]]
 
     def arm(i,j,c):
         # i, j private unit contacts per end, c common. First comes the
@@ -84,16 +90,20 @@ def select(w,a,ports):
     return other[0]
 
 
-def local(w,a,ports,z,depth,*,pay=True,trace=None):
+def local(w,a,ports,z,depth,*,pay=True,trace=None,multiplicity=1):
     """Give the remote site a single upper bound per residual call.
 
-    pay=False is the wider [0,1] comparison at each visit to z.
+    pay=False uses the whole interval [0,multiplicity] at z.
+    multiplicity > 1 requires a merged pair of unit twins.
     """
     x,y = ports
     contacts = {v for v in (a[z] if z is not None else ()) if w[v]==1}
     reserved = contacts & (a[x]|a[y])
     shared = reserved & a[x] & a[y]
-    budget = tuple(-(-GRID*16**k//17**k) for k in range(10))
+    assert multiplicity in (1,2,3)
+    extra = int(multiplicity>1)
+    r0 = 1<<(4-extra)
+    budget = tuple(-(-GRID*multiplicity*r0**k//(r0+1)**k) for k in range(10))
     calls = 0
 
     def rec(v,skip,h,top=False):
@@ -103,7 +113,7 @@ def local(w,a,ports,z,depth,*,pay=True,trace=None):
             kept = 0
             if pay:
                 for j in contacts:
-                    if j not in skip and len(a[j]-skip-{z})<=4:
+                    if j not in skip and len(a[j]-skip-{z})<=4-extra:
                         kept += 1
                         if kept==9:
                             break
@@ -116,7 +126,7 @@ def local(w,a,ports,z,depth,*,pay=True,trace=None):
         if len(kids)>5 or w[v]!=1:
             raise ValueError("unexpected residual degree or weight")
         if not h:
-            return GRID>>len(kids),GRID
+            return GRID>>(len(kids)+extra*(z in kids)),GRID
 
         def key(j):
             if top:

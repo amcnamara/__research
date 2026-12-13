@@ -153,7 +153,7 @@ def private(inv):
           len(cells),inv,by,ground,float(u-l),float(hi-lo),trace,h,n)
 
 
-def all_counts():
+def all_counts(multiplicity=1):
     """Compare to both z sectors on all joint incidence patterns."""
     rng = Random(69133)
     checked = 0
@@ -172,7 +172,7 @@ def all_counts():
                     nx.add_path(g,[1,n+4,n+2])
                 for _ in range(15):
                     x,y = rng.sample([v for v in g if v>2],2)
-                    if max(g.degree(x),g.degree(y))<6:
+                    if max(g.degree(x),g.degree(y))<6-int(multiplicity>1):
                         g.add_edge(x,y)
                 a = {v:set(row) for v,row in g.adj.items()}
                 w = {v:F(1) if v<=n+2 or rng.getrandbits(1) else F(1,2) for v in g}
@@ -191,14 +191,15 @@ def all_counts():
                 weights = [sum(v for bits,v in events.items() if all(bits[u] for u in ids))
                            for ids in ((),(0,),(1,),(2,),(0,2),(1,2))]
                 n0,x,y,n1,x1,y1 = weights
-                p = F(n0+n1,n0+n1+x+y+x1+y1)
+                p = F(n0+multiplicity*n1,n0+x+y+multiplicity*(n1+x1+y1))
                 for h in (0,1,2,4,8,18):
-                    (l,u),visits = local(w,a,(0,1),2,h)
+                    (l,u),visits = local(w,a,(0,1),2,h,multiplicity=multiplicity)
                     assert l<=p<=u
-                assert u-l<F(1,2)
+                if multiplicity<=2:
+                    assert u-l<F(1,2)
                 checked += 1
     assert checked==56
-    print("exact counts with repeated encounters",checked)
+    print("exact counts with repeated encounters",checked,"multiplicity",multiplicity)
 
 
 def finite():
