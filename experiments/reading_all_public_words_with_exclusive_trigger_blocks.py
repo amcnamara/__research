@@ -1,5 +1,7 @@
 """The filter has high affine identity rank. Enumerate all its accepted words."""
 
+from check_both_verified_words_at_one_more_wrong_prism_chain import (
+    checked_pair, dense_word, half, image)
 from extending_the_low_evaluations_of_a_mixed_public_filter import (
     acquire, read, saturated, units)
 from listing_public_filter_masks_by_projecting_the_affine_identities import (
@@ -33,6 +35,21 @@ def clusters(width,count):
 def true_count(width,count):
     return 61+count*((1<<width)-1)
 
+
+def wrong_source_mark(tiny,sign,bit):
+    """Check the shortcut that substitutes an arbitrary source bit for y."""
+    assert bit!=sign
+    a,f,m,rows = tiny
+    key = (3,3) if sign else (0,2)
+    shift = image(rows,dense_word(m,a.encode(a.outer.words[key])))
+    u = bit+2
+    raw = a.encode(a.outer.words[u if u&1 else 0,u])
+    s = image(rows,half(m,{i for i,b in enumerate(raw) if b}))
+    ok,left,right,costs = checked_pair(m,f,rows,shift,s)
+    assert not ok and left==(0,"verified",1) and right==(0,"decline",3)
+    assert costs==[270336]
+
+
 def case(count,sign,tiny):
     n = 8+2*count
     F = clusters(2,count)
@@ -57,12 +74,22 @@ def case(count,sign,tiny):
           len(raw),n,r,len(old),cap,log,flush=True)
     selected = accepted[0]
     assert selected[mark]==sign
-    selector = Selector(selected,raw,sign)
-    print("original Q",selector.Q,flush=True)
-    probe(Field(selector.Q),selector)
+    # The signed generator changes the polarity of an existing primary.
+    # The public pair construction separately appends a forced input y.
+    agree = sum(w[mark]==sign for w in accepted)
+    assert agree=={2:(32,32),3:(33,38)}[count][sign]
+    other = next(w for w in accepted if w[mark]!=sign)
+    for assignment in (selected,other):
+        selector = Selector(assignment,raw,sign)
+        offset = 2*len(assignment)
+        assert selector.variables[offset:offset+2]==bytes((1-sign,sign))
+        print("original Q, source agreements, mark, y",
+              selector.Q,agree,assignment[mark],sign,flush=True)
+        probe(Field(selector.Q),selector)
     if count==3:
         short_print(tiny,sign,selected[mark])
         print("shortened physical weights",270336,306240+2*sign,flush=True)
+        wrong_source_mark(tiny,sign,other[mark])
 
 
 if __name__=="__main__":
