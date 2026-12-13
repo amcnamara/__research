@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Rejected cubic projections](../branches/what-rejected-cubic-projections-say-about-a-marked-sat-bit.md) give correct scalar equations on every true SAT selector. At a single forced marker their union with the normalized linear system can still leave both signs. A simultaneous change in three slots preserves every binary conflict. Disjoint markers give a residual dimension linear in the label count.
+
 Family 040. [Two deletion orders, then every switch after two fixed doubles](../branches/every-independent-permission-after-two-rooted-hall-blocks.md). The optimum is 14 plus the number enabled. Mixed local prices replace a false full-cone projection and restore both rooted dependencies of the 19-run lower bound. Side 27 crosses to six inversions.
 
 [Which Hall names must survive a switch](../branches/which-hall-names-must-survive-the-extra-switch.md) classifies all 256 projections on the two-layer face and prices the actual final pair of deletions. Deriving the nineteenth run requires the aligned double lemma at zero and one switch.

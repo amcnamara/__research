@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 05:46 UTC · Test more than the diagonal after erasure
+
+[Rejected positions](branches/what-rejected-cubic-projections-say-about-a-marked-sat-bit.md) give full scalar rank on the 108-label control, where two passes of ordinary linear inference already determine every record. On the growing signed example the residual diagonal dimension remains linear. To gain a new class use additional information about compatible pairs or an ordinary inference that eliminates the spurious normalized sector.
+
 ## December 13, 05:44 UTC · Keep one neighboring switch setting per corner
 
 [Two deletion orders](branches/every-independent-permission-after-two-rooted-hall-blocks.md) can each allow the same bounded starting table while forcing incompatible final reports. A corner isolated from every high meet may keep a certificate of three cheap incident meets on the immediately preceding switch setting. A further common deletion preserves each such certificate because the two orders agree on the input. Lean checks this induction under explicit local assumptions. The actual lift checks all 36 mixed intersections and all 81,920 companion reports.

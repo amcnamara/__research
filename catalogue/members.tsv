@@ -13762,3 +13762,8 @@ lean/TwoHallRowsThroughArbitrarySwitches.lean	040
 experiments/check_the_two_deletion_orders_and_the_sixth_hall_inverter.py	040
 decision/charging-both-orders-of-two-switch-deletions-in-the-hall-peak-grid	040
 passage/d658724a55982d6d	040
+experiments/check_rejected_cubic_projections_of_a_marked_sat_word.py	947
+lean/RejectedCubicProjection.lean	947
+branches/what-rejected-cubic-projections-say-about-a-marked-sat-bit.md	947
+decision/read-the-complement-of-local-cubic-sat-projections	947
+passage/ae23d4b43a8c0a8e	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 05:46 UTC · Two marked signs survive every scalar rejection
+
+On the [ordinary reached SAT syndrome](branches/what-rejected-cubic-projections-say-about-a-marked-sat-bit.md), a 121-clause formula with a unique satisfying word leaves both marked bits possible under every rejected scalar equation and all normalized diagonal constraints. The construction works on either marker orientation. Ten disjoint changes leave 1,024 candidates. Each displayed wrong bit introduces three selected records in one clause. This failure concerns binary linear inference. The original clauses still expose the bit.
+
 ## December 13, 05:44 UTC · Any number of switches after the two fixed doubles
 
 [Each independent permission](branches/every-independent-permission-after-two-rooted-hall-blocks.md) adds exactly one positive run to the rooted pair's 14. At 18 and 19 switches the emitted selectors require five and six shared inversions. The two side-27 words each passed 39,858,896 original clauses. **Correction to the earlier internal-edge argument.** The edge 0800 alone is negative. [The direct six-mask calculation](branches/every-independent-permission-after-two-rooted-hall-blocks.md#price-the-internal-permission-on-the-actual-masks) in feedc7c2 replaces that full-cone claim and supplies both rooted bounds needed for the nineteenth run on two free blocks.

@@ -107,6 +107,10 @@ The earlier three-shore receiver already branches on at most \(3^r\) choices for
 
 Use the [compressed positive-weight sampler](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) where its hypotheses hold. For other residual counts, compare the [fixed-width counting bound](branches/deformation.md) after charging every helper variable. On a fixed ferromagnetic gadget, test whether edge weights \(w_e=\exp(2J_e)\ge1\) realize the full boundary table by solving the resulting polynomial equalities and inequalities. If individual pieces fail, test the joined table before excluding the representation. Reopen the number-theory route when a result supplies a priced operation toward the [additive 1/8 density estimator](branches/cyclotomic-sign-density.md#gluing-formula-blocks-across-shared-variables). [Signed-gate comparison](branches/centered-correlations-on-two-signed-prism-gates.md)
 
+## December 13, 05:46 UTC · Preserve the equations on pairs after rejection
+
+At a [rejected cubic projection](branches/what-rejected-cubic-projections-say-about-a-marked-sat-bit.md) every selector cube has contraction equal to its pair marginal. The scalar implication on the diagonal allows the opposite marked bit on the unique signed example. Check whether using the full matrix equation removes a false sector. Compare with changing the coefficient field in the local block equations before attempting the protected phase.
+
 ## December 13, 05:35 UTC · Beyond the pinned matching interface
 
 The [conditional sample and exact count comparison](branches/two-complementary-noisy-parity-dimensions-at-a-matching-cut.md) leaves two explicit obstacles to a broader transfer. Ordered input access already reveals the sign and measured noisy examples give no general hardness theorem. A future comparison must address the physical labels or provide an ordinary decision problem with guarantees on its entire input space.
