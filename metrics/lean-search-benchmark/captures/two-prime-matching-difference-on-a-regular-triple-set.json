@@ -1,0 +1,13 @@
+{
+  "id": "two-prime-matching-difference-on-a-regular-triple-set",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem vacancy_gap {n u : ℕ} (s t : Finset ℕ)\n    (a : s.card = n) (b : t.card = n) (k : (s ∩ t).card ≤ u) :\n    2 * (n - u) ≤ (s \\ t).card + (t \\ s).card",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-two-local-matching-choices-against-both-public-residue-systems",
+    "captured_at": "2026-12-13T22:12:51+00:00",
+    "head": "b66305b9ca096e689b93a67a1633aaa134660536"
+  }
+}
