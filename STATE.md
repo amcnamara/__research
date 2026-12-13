@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:48 UTC · Recovering the charge from three-bit tables
+
+[Multiplying inferred partitions](branches/recovering-a-modular-charge-without-the-clause-chart.md) rejects both wrong signs on the 899-label and growing ternary inputs without supplied clause names or charge graphs. A common signed solution still exists for two odd sectors. Testing one tentative bit at every possible location separates those sectors and recovers the mark. The original numbering and prescribed-address hypothesis remain.
+
 ## December 13, 19:42 UTC · Orient disconnected groups of checks
 
 [Transitive comparison](branches/orienting-disconnected-checks-on-the-shuffled-prism-syndrome.md) recovers the prescribed bit on a connected regular incidence graph with $1+B/256$ strict comparison components for $B$ dense tensor cells. A bridge through forced taps preserves the weight budget and homogeneous equations. At 11,753,392 columns the marked data cell appeared in only two isolated checks. The earlier order test declined both permutations. The new reader returned the correct one and zero, including after 16,176 changes in the repeated sites.

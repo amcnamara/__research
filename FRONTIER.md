@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:48 UTC · When no one record fixes the charge
+
+[Two odd tori](branches/recovering-a-modular-charge-without-the-clause-chart.md#why-a-split-can-change-the-answer) defeat simultaneous modular tests until one tentative bit selects a sector. Test whether sharing many demand sites between the two moduli preserves the wrong bit even after recomputation on each individual record. Check the private indicators and the honest first attainable demand on the same encoding.
+
 ## December 13, 19:42 UTC · How much order suffices for the bit
 
 [Propagation](branches/orienting-disconnected-checks-on-the-shuffled-prism-syndrome.md) permits linearly many strict components but needs the final order to have few extensions. A pair of paths sharing only a tied endpoint pair can stall. Try interpolating the tensor at ranks already forced in every extension. Verify the remaining multiplicities against the [received affine inventory](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md). A family with factorially many genuine order candidates would distinguish this from listing the orders.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:48 UTC · Reuse record bits for multiplication
+
+[The three-bit projection](branches/recovering-a-modular-charge-without-the-clause-chart.md#what-the-unknown-tables-force) can certify that one indicator equals the product of the other two. Two tags forced by one another give identical scalar unknowns. Summing the resulting linear equations transports the field charge using at most one unknown per diagonal bit. The earlier unconditioned real Gram table misses this step.
+
 ## December 13, 19:42 UTC · Infer comparisons before proposing orders
 
 When two checks have no common strict comparison, [close the existing comparisons transitively](branches/orienting-disconnected-checks-on-the-shuffled-prism-syndrome.md#propagation) before orienting the other path. The [independent tree analysis](branches/when-a-small-decoding-tree-misses-both-pinned-cubic-costs.md) keeps its width bound on the free choices. Its hypotheses concern exact representations of the projected support. Computing only the prescribed phase can still succeed on the same changing bases.
