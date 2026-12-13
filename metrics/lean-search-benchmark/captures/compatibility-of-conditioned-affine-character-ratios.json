@@ -1,0 +1,13 @@
+{
+  "id": "compatibility-of-conditioned-affine-character-ratios",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "An array of phases arising from pairwise restrictions of additive characters to the same homogeneous affine solution kernel agrees on every triple of owners. Prove that there exists a consistent choice of phases per index, giving an explicit positive semidefinite Gram matrix. For the real Gram implication, use integer weights and sum of squared class totals as an exact factorization.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-every-single-record-split-in-two-moving-charge-systems",
+    "captured_at": "2026-12-13T19:53:59+00:00",
+    "head": "a59393aa55150bbce808a266d4817e6075fb59c4"
+  }
+}
