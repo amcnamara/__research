@@ -1,5 +1,7 @@
 # Research strategy
 
+To decide [one extra observation on scalar products](branches/isolating-a-measured-word-in-coupled-binary-sat-pairs.md), isolate a root on a product of two-point lines. Average choices with independent formal weights, keeping any repeated column on the same line. Low-degree measured indicators cost a polynomial at fixed degree. A single nonlinear output recovered by a deep circuit can already encode SAT, so check the observation after reductions.
+
 On [measured prism fillings](branches/branching-syndromes-of-measured-sat-prism-shores.md), compute a column basis before selecting the old shore and a check graph afterward. Try a branching order before abandoning the syndrome method. Count the surviving labels including coincidences and retain the thermal correction. In tests against matching methods, grant both elimination of private variables and extra independent parity rows.
 
 For [extra XORs on matching ports](branches/planar-matchings-with-parities-on-reused-prism-ports.md), defer the equations while building the unconditioned graph. Substitute the actual designated edges and eliminate the matching degree equations first. Normalize all twisted Pfaffians of a minor by the untwisted sign. Measure the remaining rank and distinguish a rare sector from an empty one exactly.

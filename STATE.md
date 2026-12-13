@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:52 UTC · One measurement after coupling
+
+[Binary products with an extra observation](branches/isolating-a-measured-word-in-coupled-binary-sat-pairs.md) admit polynomial randomized witness recovery at unrestricted cut ranks. The reader verifies the measured bit and every original clause. Under P = BQP the polynomial nonidentity tests permit deterministic search on this class. One arbitrary eliminated name can instead read a graph three-coloring flag on a width-zero unmeasured core. This leaves the unrestricted sign estimator open.
+
 ## December 13, 00:49 UTC · Branching two-name counts
 
 [The branching prism sampler](branches/branching-syndromes-of-measured-sat-prism-shores.md) recovers a logarithmic-width tree from measured spin columns. In a growing family all linear orders of the same actual alphabets require superpolynomially many states. The active Fano restrictions also require exactly \((t-2)B\) extra parity checks over a two-use linear base, even with hidden parity wires. The sampler returns the normalized pair at positive temperature when at least one original ground survives.

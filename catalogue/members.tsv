@@ -13161,3 +13161,9 @@ experiments/check_fano_ports_on_branching_measured_prisms.py	947
 experiments/check_linked_fano_columns_against_measured_prism_matchings.py	947
 decision/recovering-branching-shore-syndromes-when-every-linear-order-is-expensive	947
 passage/02c57b2938fd5622	947
+branches/isolating-a-measured-word-in-coupled-binary-sat-pairs.md	001
+experiments/one_observation_on_coupled_binary_pairs.py	001
+experiments/check_one_observation_on_coupled_binary_pairs.py	001
+lean/OriginLineParity.lean	001
+decision/isolate-an-original-witness-at-one-observed-bit-of-coupled-sat-pairs	001
+passage/d50b560afaa47a24	001
