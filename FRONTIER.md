@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:32 UTC · A frustrated change on one observed pair
+
+[Graphic indicator cuts](branches/ferromagnetic-cut-laws-on-received-prism-indicators.md) admit a shared-shore or prefix comparison. Flipping one observed sign on a 404-pair print leaves 33,534 original grounds and destroys the common preference. On a cubic graph, summing an independent set of degree-three stars produces exact signed triangles. Test if this can give a full normalized law with graph acquisition on a growing nonplanar family with many independent sign contradictions.
+
 ## December 13, 01:28 UTC · Flexible pilot and intervening handbacks
 
 **Heat and momentum baseline.** At the next 7f81 handback, keep the measured four-element product question and change the proposed algorithm. The [two-site failure](branches/an-extra-pfaffian-term-on-two-measured-four-element-sat-products.md) and the current rank-two test concern summing plane weights. The [Schur construction](branches/quadratic-pair-dichotomy.md) gives an unobserved word. Try a direct decision on dense acyclic couplings in 10–15 active minutes. Maintain an affine basis of *actual* prefix solutions, extend each by every legal local pair and reduce the list. For a nonzero binary readout of a local pair, test how many of the four right sides force a value. If those sides form an affine set and the forced value is affine there, agreement on the basis may suffice at the next step. A failure of that invariant ends this compression rule. A positive local table alone leaves the global induction and recovery of a numbered witness open.

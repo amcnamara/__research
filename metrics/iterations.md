@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 01:32 UTC · [Graphic indicator laws](../branches/ferromagnetic-cut-laws-on-received-prism-indicators.md). Signed 1077cfc9, 491b61e2 and 3828709c. The first ten minutes recovered both finite graphs and 599 common masks on the 840-edge grid, where the earlier tree reaches width 16 above budget 14. Early greedy alignment selected incompatible independent sets. Prioritizing the received triangle counts acquired all common units. Clean replay matched 83,088 inclusion tests, 4,632 balance tests and eight complete signed words on both printers.
+
 December 13 UTC · [Restoring the complete logical word](../branches/how-long-can-a-restored-prism-draw-keep-branching.md), family 947. Signed 9615a00b and cb633704. Actual threshold transitions on 96 models, 626 requested environments, 288 with a restart. Both layouts confirmed 8,742,330 equiprobable minimum-energy words and four draws on 1,797,333,120 registered literal evaluations. Three Lean 4.19 arithmetic checks at trust zero.
 
 December 13, 01:25 UTC · [Signed implication orders](../branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md). Signed 99e4ff4d, 74a64b9d, aa098084, a9480abd and 566ce9c6. Lean 4.19 at trust zero verified three lemmas with no axioms. Clean checks covered 15126 ideals, 209 orientation graphs, 96 arbitrary signings and 1782 logical joins on ten layers. The fully printed chain probes were 5/13 and 7/11 before the thermal correction. One of eight repeated verifier draws passed. About 13 active minutes.

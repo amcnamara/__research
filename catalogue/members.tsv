@@ -13289,3 +13289,9 @@ experiments/check_acquired_matching_stars_on_independently_measured_prism_ladder
 experiments/check_signed_terminal_weights_at_measured_matching_stars.py	947
 decision/recovering-many-planar-matching-attachments-from-numbered-prism-parities	947
 passage/a7721381c26320e8	947
+branches/ferromagnetic-cut-laws-on-received-prism-indicators.md	947
+experiments/ferromagnetic_indicator_cuts_on_the_measured_sat_prism.py	947
+experiments/check_recovered_sparse_prism_cut_laws.py	947
+experiments/check_two_shore_cut_draws_on_original_prism_clauses.py	947
+decision/recovering-ferromagnetic-cut-laws-on-sparse-prism-indicator-codes	947
+passage/80a4e49bb95c329f	947

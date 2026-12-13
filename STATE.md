@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:32 UTC · Cut laws on sparse indicators
+
+[The sparse cut sampler](branches/ferromagnetic-cut-laws-on-received-prism-indicators.md) recovers labelled edges and jointly satisfiable signs from original measured prism clauses. Perfect bond draws give the two named bits at positive temperature. Matching the supports on both shores can reduce their unknown-weight comparison to one extra term. A growing grid of nonplanar cells is beyond the prior information bases, small syndrome trees and two-use affine matching bases with few extra checks. General signed cosets remain open.
+
 ## December 13, 01:26 UTC · Many measured matching attachments
 
 The [attachment sampler](branches/many-matching-attachments-from-the-measured-prism-rows.md) at 5d4a0a6f recovered a central graph with independent private parity checks and one shared check. On 240 and 504 services it paid for two binary coordinates at a time. Every chain of two-edge cuts needs growing attained rank. The limiting XOR changes from 2/5 to 3/5 when one sign flips. The compact 1,829-pair check gave 2/3 and 1/3 on both layouts. Only the second bare draw passed the literal cutoff.
