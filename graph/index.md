@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Complete activation fibers and conditional bias](../branches/the-same-prism-marker-with-different-activation-weights.md) verifies the placement weight at both labels. Altering three singleton images preserves every open boundary count while changing the active bit law.
+
 Family 947. [Distinct eighth-layer contacts](../branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md) cost a quarter draw through 750,555 exceptional names. At 750,556 the same uniform task reads independent-set counts. Shared inward branches, discounted parents and the physical sign are included.
 
 [Three vacancy measurements recover one edge deletion](../branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md), family 947. Regular independent-set hardness, seven-contact amplification, the three measured vacancy probabilities and the common lift factor imply hardness of a single silent rotation below $D_*$ even with exactly seven contacts everywhere. A fixed nonadaptive batch suffices for a constant error in log count per vertex. The classical endpoint upper applies to the same class.

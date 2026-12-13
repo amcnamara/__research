@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:08 UTC · What a paired triangle can hide
+
+[The activation audit](branches/the-same-prism-marker-with-different-activation-weights.md) clears the equal assignment count in the original placement. In the larger contact-permutation family connected rings can retain identical marker odds with asymptotically disjoint conditional assignment laws. The remaining test on one cycle of paired contacts must check which hidden choices survive.
+
 ## December 13, 06:03 UTC · From one layer to separated exceptions
 
 [The sharp distinct budget](branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md) depends on a single outer layer. For a global bound seven with seven-contact vertices separated, the first such vertex may itself be a marked endpoint. Price the two endpoint odds including that initial choice and compare the regular degree-seven limit.

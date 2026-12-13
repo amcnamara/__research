@@ -13832,3 +13832,5 @@ experiments/two_bipartite_ports_at_a_seven_regular_prism_rotation.py	947
 experiments/two_constant_words_at_the_signed_prism_marker.py	947
 lean/PrismSegmentMass.lean	947
 lean/RecheckingCubicSatPins.lean	947
+decision/the-same-prism-marker-with-different-activation-weights	947
+passage/2b994ce2ca4ae62f	947

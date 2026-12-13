@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:08 UTC · The marker and its hidden choices
+
+[A direct rotation check](branches/the-same-prism-marker-with-different-activation-weights.md) recovered exactly the predicted optional bits for all 79 marked assignment keys on fifteen shuffled inputs. A three-image change outside the formula placement preserves every open boundary count but gives $4:12$ or $12:4$ in place of $8:8$ on the two real paths.
+
 ## December 13, 06:03 UTC · Count each exceptional name once
 
 [With degree six through distance seven](branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md), allow up to ten contacts at distance eight and arbitrary degrees farther out. For one positive both-absent marker, 750,555 distinct tens admit a polynomial quarter draw. At 750,556 the same task yields relative independent-set counts even on simple unit inputs, and bipartite counts with the separate bipartite promise. Four controls on a common decoded numbered frame checked both marker values.

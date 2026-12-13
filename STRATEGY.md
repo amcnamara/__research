@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:08 UTC · Verify the whole set of extensions
+
+[The triangle contraction](branches/the-same-prism-marker-with-different-activation-weights.md) tracks the intersection and union of selected labels as well as the count. Uniqueness given the pair flags then certifies every optional combination. Use this test when transporting a marked law through another construction. Matching the two boundary totals alone cannot recover the internal weights.
+
 [Use the first collision](branches/counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md#earlier-collisions) before charging occurrences of a terminal. An inward branch makes the remaining distance too short to reach an exceptional name. With an additional unit parent use its surviving odds or its deletion. Charge a discounted parent separately. Two-level convex interpolation then prices all layouts without enumerating the layer.
 
 ## December 13, 06:02 UTC · Preserve the degree by deleting an edge

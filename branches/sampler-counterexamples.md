@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Three changed singleton images](the-same-prism-marker-with-different-activation-weights.md) leave every boundary count fixed on a connected ring of paired triangles. Across the two possible directions of the local bias, any sampler seeing only the tables and the support of real routes incurs worst-case total variation tending to one on the activated primary words. The marker itself has exact odds $1:16^r$ and the full inputs disclose the bias.
+
 [A prescribed number of distinct tens](counting-distinct-degree-ten-exceptions-at-the-eighth-prism-layer.md) separates the two-name task at layer eight after seven layers with degree at most six. A simple bipartite six-cycle comparison at 750,556 has gap above .500000000145 in ground XOR probability. For 750,555 or fewer the certified total error is below .249999999971. The lower comparison uses compact integer arithmetic. The separate numbered controls share the same decoded frame.
 
 [An old arm completed to degree seven](pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md) reverses its comparison on the opening of $K_{7,7}$ at vacancy $11/15$ against $7/10$. The regular arm restores the comparison. On two unamplified 49-cell controls the earlier range coin already passes quarter error for both tap signs. The hardness result uses a growing family, with the largest finite amplification steps priced by intervals.
