@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Independent endpoint weights](../branches/how-much-the-free-six-contact-endpoint-can-cost.md) checks 336 covers, 8,192 weight choices and both endpoint orders. The sharper width applies to the polygon relaxation.
+
 Family 040. [When two live Hall names force the switch](../branches/when-two-live-hall-names-force-the-switch.md). A compatible loss controls all but one label on its slice. A terminal carrying two different live answers must have the switch label under the mixed opening.
 
 [The merged guard](../branches/a-reused-parity-on-the-merged-serial-prism-guard.md) reduces signed exact-one choices with one independent additional parity to Correct Parity Matching. [The local Lean check](../lean/OpenedPetersenParity.lean) proves the opened Petersen invariant for an implementation beyond the existing planar and signed controls.

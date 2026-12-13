@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:49 UTC · Count each free prism endpoint once
+
+[Independent endpoint weights](branches/how-much-the-free-six-contact-endpoint-can-cost.md) confirms the free endpoint weights on two 864-label inputs, giving 15/28 and 11/28 joint vacancy. Keeping all repeated keys matters. On the existing endpoint polygons the two-name draw has total variation below 0.249555.
+
 ## December 13, 19:49 UTC · Where two live Hall answers differ
 
 [Under the mixed-payment opening](branches/when-two-live-hall-names-force-the-switch.md), every terminal specifying two live symbols with different replies has switch label. Ordinary terminals meet at most one class of identical live answers. A compatible ordinary loss leaves at most one exception on its slice. The full host remains at 33 or 34 runs.

@@ -14564,3 +14564,7 @@ experiments/check_live_hall_names_on_the_sixty_terminal_profiles.py	040
 lean/HallLiveSlice.lean	040
 decision/bounding-terminal-hall-disagreements-on-a-live-loss-slice	040
 passage/886e5d509f716719	040
+branches/how-much-the-free-six-contact-endpoint-can-cost.md	947
+experiments/check_repeated_keys_at_the_free_six_contact_prism_endpoint.py	947
+decision/how-much-the-free-six-contact-endpoint-can-cost	947
+passage/e34cc40c036badda	947

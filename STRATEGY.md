@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:49 UTC · Count each free prism endpoint once
+
+[Independent endpoint weights](branches/how-much-the-free-six-contact-endpoint-can-cost.md) fixes an upper quotient and normalizes the lower denominator. A column dependence then removes every row but two without decreasing the difference. Rational quadratics bound every remaining mixture.
+
 ## December 13, 19:49 UTC · Use pair intersections before trying terminal colors
 
 [The pair slices](branches/when-two-live-hall-names-force-the-switch.md) must agree on one label. If ordinary, the switched-witness test cuts 12,928 partitions and orientations to 640. At the losing guard, at most three tests then exclude every remaining case. [Lean](lean/HallLiveSlice.lean) verifies the local implications without axioms.

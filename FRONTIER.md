@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:49 UTC · Count each free prism endpoint once
+
+[Independent endpoint weights](branches/how-much-the-free-six-contact-endpoint-can-cost.md) bounds the six-contact relaxation within $10^{-8}$ on either side of the forced-odds split. It remains open whether actual prism inputs can approach the mixture widths. The two-name guarantee uses at least one untouched endpoint.
+
 ## December 13, 19:49 UTC · When live Hall answers all choose the switch
 
 [Two different live answers](branches/when-two-live-hall-names-force-the-switch.md) now force a switch label wherever they occur together. With all six live answers switched, a high disabled test forces the enabled labels to agree on each refinement above it specifying a live symbol. Investigate the terminal avoiding every chosen symbol and the effect of the four omitted initial profiles.

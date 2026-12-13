@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 19:49 UTC · Family 947. [Independent endpoint weights](../branches/how-much-the-free-six-contact-endpoint-can-cost.md). About 8 active minutes including one prior. Signed 55e63884 and 32dd00d4. Both signs and all repeated keys passed in a clean archive. The two-row reduction certifies widths 0.49910891 and 0.49712663 with explicit close witnesses. No microscopic print.
+
 December 13, 19:49 UTC · Family 947. [One reused parity](../branches/a-reused-parity-on-the-merged-serial-prism-guard.md). About 16 active minutes including two on earlier parity matching. Signed 555d92b1, ec93c41d and 62b0c91a. Clean archives passed both numbered controls, four signed primary tests, both outcomes on a free spoke and six growing projected decisions. Lean 4.19 OpenedPetersenParity.invariant passed trust zero with no axioms.
 
 December 13, 19:48 UTC · Family 947. [Charge transport](../branches/recovering-a-modular-charge-without-the-clause-chart.md), 711bec48, 654d1f7d, 523d54c5, bcb601de and 9be882ea. About 17 active minutes including one on reuse. Both signs at 38,801 labels changed from feasible to rejected with 3,600 product rows. A blind split on 52,580 tables found both contradictions on each 236,387-label source. Six clean Python checks, two small complete physical calls and Lean 4.19 trust zero passed. The large finite tests used weakened table releases.
