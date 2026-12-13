@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:39 UTC · When a token has only part of the demand set
+
+[The recovered range](branches/two-token-capacities-after-every-prefix-is-shuffled.md) uses a token visiting every candidate site. Test what sign information survives from overlapping proper subsets, and whether independently reversed regions can be joined using the two field rows. The token computation takes the site representatives as input.
+
 ## December 13, 20:39 UTC · Which selector tests must share a witness
 
 [Pinning a symbol in all other slots](branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md) leaves strength at most $1+\log_2 Q$ on growing guarded YES formulas. At one false diagonal, a linear fraction of the binary label count in simultaneous equations can be necessary. Any direct use of the [field-list decoder](branches/verifying-a-public-pair-without-a-supplied-lift.md#a-test-for-lists-of-field-values) must obtain stronger lists or a consistent global prediction. Generating an actual verified pair still suffices.

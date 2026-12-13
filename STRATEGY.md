@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:39 UTC · Obtain orientation before joining field evidence
+
+[Across distinct sites](branches/two-token-capacities-after-every-prefix-is-shuffled.md), conflicts of positive labels forcing a site value group different destinations of one token. A component covering all sites orients the sum up to reversal. Check unit mass by rational elimination, both capacities by separate same-site exclusions and both field offsets by row membership. The first test still succeeds on the two broken-exclusion examples.
+
 ## December 13, 20:39 UTC · Count how many field pins share one tensor
 
 [Use one legal correction per set of field evaluations](branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md). On a guarded SAT source the same false diagonal survives even after imposing each symbol in every remaining slot. Squaring in the reduced evaluation ring gives the joint image of the swapped variables. This retires single-point field filtering as a general public producer. Another method must explain how it acquires consistent values or avoids that list requirement.

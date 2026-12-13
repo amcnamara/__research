@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The signed range after every token prefix is shuffled](../branches/two-token-capacities-after-every-prefix-is-shuffled.md) uses one component per token to orient all 43 sites. Removing either tested exclusion preserves all components while permitting 14 or 29.
+
 [Pin entire field symbols in every remaining slot](../branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md), family 947. The obstruction survives a fixed false diagonal across many different joint tests. At fixed order a growing guarded source needs $\Theta(L/\log Q)$ evaluations imposed on one tensor to rule out that diagonal. Separate lists fall below the interpolation criterion.
 
 Family 947. [One numbered integer](../branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md) combines the two field projections and the real range on one identified tuple. Exchanged assignments fix the signs, including an unknown common complement. Either prime alone leaves the wrong answer on every stride interval of the original order.

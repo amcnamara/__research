@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:39 UTC · Both signs after shuffling all token chains
+
+[The component test](branches/two-token-capacities-after-every-prefix-is-shuffled.md) recovers both bounds on the growing numbered projection given one label per site. At 43 sites with 41 record aliases, all thirty components independently gave nineteen negative terms after first-site normalization. The reversed wrong total must be 14 or 29, outside 15 through 28. The test used sparse consequences of the original numbered clauses and binary masks. The full matrix at this size was not built.
+
 ## December 13, 20:39 UTC · Public field values tested in all selector slots
 
 [Simultaneous pinning](branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md) changes the interpolation verdict on small literal cases. On growing guarded YES formulas it still admits every field symbol of the proper binary degree at each nonconstant point. Some fixed false diagonals survive any joint test of at most a small constant times $L/\log Q$ evaluations. Enough independent evaluations with one common tensor force a genuine selection. Choosing their values efficiently remains open.

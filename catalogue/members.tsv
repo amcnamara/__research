@@ -14736,3 +14736,9 @@ experiments/check_false_diagonals_at_the_public_guarded_field_slots.py	947
 lean/FixedFieldPin.lean	947
 decision/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor	947
 passage/ee38c4ffffaa4593	947
+branches/two-token-capacities-after-every-prefix-is-shuffled.md	947
+experiments/numbered_token_components_across_distinct_demand_sites.py	947
+lean/TokenComponentsAtDistinctSites.lean	947
+experiments/check_token_capacities_when_every_prefix_is_shuffled.py	947
+decision/recovering-the-two-token-capacities-after-shuffling-all-prefix-rows	947
+passage/701fe723c4ec8007	947
