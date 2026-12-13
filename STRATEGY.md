@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:31 UTC · Test competing interpretations on homogeneous differences
+
+[In the numbered cubic print](branches/a-moving-charge-survives-every-numbered-cubic-layout.md#no-other-tested-layout-recovers-the-sign), a free pair bounds the candidate start. Three alternating physical positions exclude shorter fields. An even form at zero excludes longer fields. Intersecting the scalar spans at two evaluations identifies the binary squaring map and the modulus even when the nominal label count is ambiguous.
+
 ## December 13, 19:28 UTC · Preserve comparisons when grouping repeated cells
 
 Grant [small rank and independent components](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md). For [unknown parity wiring](branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md) one can keep the strict comparisons on overlapping paths and certify the sign with the inherited real capacity test. The small-rank comparison redirected the test to free binary records. At $u\ge3r+9$ such records, every rank-$r$ projection by itself leaves both pins below the threshold. A list of complete bounded-degree templates also misses some incidence types.

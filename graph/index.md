@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A moving charge](../branches/a-moving-charge-survives-every-numbered-cubic-layout.md) defeats the prescribed moment reader at both signs in every numbered layout. Extending an odd-denominator conditional distribution to three extra owners supplies the binary test tensors. Comparing physical differences forces the field size and squaring map.
+
 Family 947. [Read a prescribed bit from connected XOR paths after two permutations](../branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md). Unknown dense parity bases yield exponentially many incidence types. A single low-rank projection leaves both pins cheap on the growing family.
 
 Family 040. [The missing meets of two guarded Hall layers](../branches/the-missing-meets-of-two-guarded-hall-layers.md). Both layers pass the 200 separate tests with the same endpoint replies. Two further intersections exclude these endpoints.

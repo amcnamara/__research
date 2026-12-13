@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:31 UTC · A wrong sign survives every numbered moment layout
+
+[The growing ternary charge](branches/a-moving-charge-survives-every-numbered-cubic-layout.md) has a unique ordinary assignment. At the regular prescribed syndrome both marked bits pass every admitted layout of the moment reader. This remains true through $h/2-2$ simultaneous probes on the side-$h$ torus, including the stronger singleton pruning that works on the small example. Summing the original signed constraints would still expose the wrong sign.
+
 ## December 13, 19:28 UTC · An exact prescribed bit under two permutations
 
 [The prescribed syndrome reader](branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md) tolerates independent row and column permutations and an unknown basis of dense checks on a growing SAT family. Overlapping XOR paths give eight candidate orders. Any certificate on the actual marked column is sound. Both guarded orientations and the ordered perturbation budget survive. On 9,063,856 written rows the reader returned one and zero after different shuffles. The growing field instances remain analytical.

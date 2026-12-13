@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:31 UTC · Recover the charge law from measured tables
+
+[The moving defect](branches/a-moving-charge-survives-every-numbered-cubic-layout.md) survives the real pair test and the conditional binary tensors on the same prescribed input. The exposed ternary equations sum to a contradiction at the wrong marker. The remaining question is whether the written checks alone certify enough local restrictions for modular elimination without a supplied clause chart.
+
 ## December 13, 19:28 UTC · Ordering when overlap fails
 
 [The path test](branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md#orientations) needs a connected set of strict comparisons and few final ties. The linked four-label improvement already suffices on dense supports. Try recovering orientations when paths in different components have no shared strict comparison. Grant [collapsed affine inventory tests](branches/reading-a-protected-syndrome-bit-from-unordered-affine-forms.md) and test the separate decoding-tree proposal on free records. The present rank bound alone leaves that proposal open. Arbitrary reached addresses remain open.
