@@ -1,0 +1,13 @@
+{
+  "id": "recover-a-token-row-on-a-matching-of-different-site-conflicts",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a graph partitioned into complete token rows with a perfect matching of cross-row conflicts, show every single closed neighborhood is too large but the intersection of the two closed neighborhoods at any adjacent sites in the same row equals that whole row. At a cross-row pair prove the intersection contains only those two sites.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-both-token-bounds-when-no-single-neighborhood-is-a-row",
+    "captured_at": "2026-12-13T21:30:08+00:00",
+    "head": "1c1d29592b6b266911e1bf08032145d87a164d65"
+  }
+}
