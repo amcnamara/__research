@@ -42,6 +42,8 @@ For selection of the old orientation, restore the complete masses
 \]
 where \(d_{ij}\) is the probability of missing the next signed preference in the preceding prefix. Reuse the [signed insertion or boundary comparison](signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md#keeping-both-normalizers). The former needs a quadratic expected number of exact graph samples in the maximum mask count. The latter needs at most four expected proposals and five expected graph samples when its hypotheses pass. Reinsert eligible letter fillings uniformly. Restore the positive-energy ticket by the same independent ground collision, then sample the affine physical lift. Thus neither a supplied shore count nor a ground-only approximation is needed. A fixed positive TV tolerance allows a polynomial time cutoff by the expected bound.
 
+The [degree-five boundary check](permutation-sweeps-at-unit-prism-influence.md) uses independent uniform update permutations, with a common event for the full partial-assignment chain even when every row sums to one. It treats signed \((3,5)\)-biregular graphs separately.
+
 ## Nonplanar connected family
 
 Use a torus of \(s\)-by-\(s\) cells, \(s\ge3\). In each cell start with \(K_{3,4}\) on hubs \(0,1,2\) and low sites \(3,4,5,6\), and remove \(03,14\). Replace them by \(0\) to \(3\) in the next cell horizontally and \(1\) to \(4\) in the next cell vertically. This is a simple \((3,4)\)-biregular graph on \(7s^2\) vertices with \(M=12s^2\) edges and rank \(h=7s^2-1\). Each cell has a genuine four-edge cut that the receiver must exclude.
