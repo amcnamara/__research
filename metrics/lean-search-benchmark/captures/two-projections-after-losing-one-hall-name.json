@@ -1,0 +1,13 @@
+{
+  "id": "two-projections-after-losing-one-hall-name",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In a binary family realizing all four projections on each pair of coordinates, prove that all corners differing from a fixed orientation have the same report if sharing a differing coordinate forces equality. With three appearances of each value, exclude any local label via the incompatible favorites.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-second-change-at-equal-price-on-six-free-hall-blocks",
+    "captured_at": "2026-12-13T07:20:36+00:00",
+    "head": "c28c527e45faa682f793a53af3d602c80ce73116"
+  }
+}
