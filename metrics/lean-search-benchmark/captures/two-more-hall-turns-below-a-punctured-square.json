@@ -1,0 +1,13 @@
+{
+  "id": "two-more-hall-turns-below-a-punctured-square",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "X : Type\nbelow : X → X → Prop\npeaks : X → Prop\npossible : X → Nat → Prop\nprice : Nat\nlocal_min : ∀ report height : X → Nat, (∀ x, possible x (report x)) → (∀ x, 1 ≤ height x) → (∀ x y, below x y → report x ≠ report y → height x < height y) → ∃ x, peaks x ∧ price ≤ height x\nCan I subtract the whole companion-only height from every point of this active slice to prove that some comparable descendant must abandon the active tag? With a return forced by erasing that companion, this needs two additional changes of tag below a starting peak.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/auditing-the-eleven-run-selector-on-two-free-three-by-three-hall-blocks",
+    "captured_at": "2026-12-13T06:24:19+00:00",
+    "head": "99971bd315a445f891fa183be1eba6f7ec52773c"
+  }
+}
