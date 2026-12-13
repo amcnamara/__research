@@ -1,0 +1,13 @@
+{
+  "id": "price-the-blue-forks-by-a-single-prism-pool",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a finite conflict graph with closed neighborhoods of size at most six, if 5 b ≤ 2 times the vertex count plus four, then four times the number of independent subsets is at least 2^b. Compose the integer independent-set lower estimate and the fork counts without real powers. Verify that a prepayment deducted from the first group gives the same replacement probability.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-late-blue-fork-search-with-one-certified-prism-fiber",
+    "captured_at": "2026-12-13T07:45:58+00:00",
+    "head": "00e7dfe32cc0ad7bb41953c95c113e1c3465def6"
+  }
+}
