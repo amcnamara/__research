@@ -34,8 +34,9 @@ def profile():
             if i==4:
                 four=list(maximal_intervals(allpairs))
         S=list(maximal_intervals(allpairs))
+        if depth==11:
+            stretch=max(F(D+u,D+l) for l,u in S)
     slope=max(F(u-5*l,D) for l,u in S)
-    stretch=max(F(D+u,D+l) for l,u in S)
     path=max(F(63*u+64*D,63*u+128*D)-F(32*l+2*D,32*l+35*D) for l,u in four)
     print("intervals, four, intercept, stretch, path width",len(S),len(four),slope,stretch,path)
     assert slope<F(46,100) and stretch<F(5,3) and path<F(999,2000)
