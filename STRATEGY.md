@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 07:24 UTC · Use both assignments when swapping positions between triples
+
+[The projection argument](branches/a-second-change-at-price-four-on-six-hall-blocks.md) works on seven of eight corners. This forces at least two maximal assignments per triple. Vary one shared coordinate to carry the answer to a new split. Every split then agrees with six out of ten, including itself. [Lean](lean/HallBinaryPairs.lean) verifies the connectivity and counting lemmas.
+
 ## December 13, 07:23 UTC · Pay for exceptional changes with their opposite bits
 
 A legal change with six conflicts has an isolated opposite change. The [Lean sum over six copies](lean/SixUsePrismDeficit.lean) gives at least $2\cdot 7^{d/12}$ satisfying words when $n-d\ge5$. Two [inactive rail constructions](branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md#program-two-graphs-and-preserve-the-paths) attain equality for every sublinear deficit divisible by twelve. Consecutive successors retain all active extensions. A short 131-site wiring loses 3,538,944 of them.

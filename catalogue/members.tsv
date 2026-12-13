@@ -14044,3 +14044,8 @@ experiments/check_both_signed_prism_rails_at_six_uses.py	947
 lean/SixUsePrismDeficit.lean	947
 decision/pricing-a-growing-clause-deficit-with-no-seventh-occurrence	947
 passage/80f863a679d837da	947
+branches/a-second-change-at-price-four-on-six-hall-blocks.md	040
+experiments/check_the_second_equal_price_change_on_six_hall_blocks.py	040
+lean/HallBinaryPairs.lean	040
+decision/testing-a-second-change-at-equal-price-on-six-free-hall-blocks	040
+passage/9a57d5589a93d39f	040

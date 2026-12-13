@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 07:24 UTC · A second deletion rules out every complete 26-run box
+
+[The six aligned pairs](branches/a-second-change-at-price-four-on-six-hall-blocks.md) require at least 27 remaining runs in some corner. Each of two real continuations defeats the previous 729-point table on sixteen profiles whose pair projections are complete. Both new words pass all 18,197,336 clauses. The earlier six-block problem still lies between 32 and 33.
+
 ## December 13, 07:23 UTC · Logarithmic deficit at six occurrences
 
 With $n$ primary variables, $2n-d$ mixed triples and at most six uses, [the two-name accuracy threshold](branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md) is logarithmic. Above that order the classical coin has superpolynomially small error. On every prescribed polynomial-time $d=O(\log n)$, arbitrary inverse-polynomial accuracy is equivalent to SAT in BQP, even with exactly $3d$ names of degree five and all others of degree six. A general sampler remains open.

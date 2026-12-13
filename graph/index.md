@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [A second equal-price deletion forces 27 remaining runs on six paired punctures](../branches/a-second-change-at-price-four-on-six-hall-blocks.md). The result excludes the 729-point relaxation, with the preceding losses still open.
+
 Family 947. [The logarithmic deficit](../branches/logarithmic-clause-deficits-without-a-seventh-occurrence.md) uses [the six-use path construction](../branches/two-directed-choices-at-the-six-regular-guarded-prism.md) and [independent changes of a given size](../branches/a-square-root-clause-deficit-at-the-signed-prism-marker.md). The two signed rails realize arbitrary conflict graphs of maximum degree five at sufficiently large dimensions.
 
 Family 040. [Four free Hall blocks at 22 and six between 32 and 33](../branches/a-restricted-descent-before-six-free-hall-blocks.md). The 729-point relaxation charges all 15,625 comparisons. Both actual paired programs pass the signed clauses.

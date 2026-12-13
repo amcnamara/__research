@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:24 UTC · Can six earlier moves be charged simultaneously?
+
+[Every full box of six aligned pairs](branches/a-second-change-at-price-four-on-six-hall-blocks.md) costs at least 27 runs at a corner. Four changes follow from the earlier estimate. Test whether the last two can always be charged or whether an exceptional profile can stay one level higher. Compare all compatible partial assignments before applying a full-box lower bound.
+
 ## December 13, 07:16 UTC · A second deletion at fixed price
 
 [The 729-mask table](branches/a-restricted-descent-before-six-free-hall-blocks.md#where-the-six-block-argument-stops) on two aligned punctures and their meet per coordinate passes every one of 540 triple projections. Force its two favorite names to survive separate same-price deletions. Which new constraint distinguishes the relaxation from an actual selector at 32 runs?
