@@ -1,0 +1,13 @@
+{
+  "id": "two-directed-choices-at-a-six-regular-prism-guard",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A bit b at each nonterminal site requires one of two directed successors to have bit b. For each bit its graph admits a ranking decreasing along these arcs to two terminals. Prove that a nonconstant solution to the mixed triples and the ten lock rows forces terminal values 10 and triggers the opposite rail paths.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-six-occurrence-bound-at-a-guard-with-two-constant-solutions",
+    "captured_at": "2026-12-13T06:35:36+00:00",
+    "head": "c488bd4d8454523f470ea940e10ae6c3254a9043"
+  }
+}
