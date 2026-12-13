@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:10 UTC · Charge real retention together with projected size
+
+[Condition the kernel count](branches/retaining-a-real-selector-in-a-small-public-affine-bucket.md) on the proposed genuine selector hitting zero. Pairwise independence suffices for this change. Under unconditional difference bounds alone, intersect the row deficiency and retention events without multiplying their probabilities. The distinction survives full expansion into guarded SAT labels.
+
 ## December 13, 21:07 UTC · Force every chosen demand representative to be a clause record
 
 [The signed demand audit](branches/the-small-side-of-a-shuffled-demand-class.md) uses the actual signed clauses to bound both sizes and projects the tested second moments once before diagonal elimination. A fixed zero shift realizes thirteen against ten. This verifies the published threshold sixteen.

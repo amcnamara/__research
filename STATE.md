@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:10 UTC · A small projection can lose the last genuine selector
+
+[Public affine buckets](branches/retaining-a-real-selector-in-a-small-public-affine-bucket.md) on a guarded family with $N=2^n$ false choices and bounded genuine count $C$ retain a real word in a projection of size at most $K$ with probability at most $CK/N$ for fresh targets or pairwise independent uniform outputs. Correlating the target while retaining pointwise uniformity and universal differences can raise this to order $1/\sqrt{N}$ for polynomial caps. Both orders are attained at order twenty. Neither gives polynomial success on this family.
+
 ## December 13, 21:07 UTC · Force every chosen demand representative to be a clause record
 
 [The signed demand audit](branches/the-small-side-of-a-shuffled-demand-class.md) gives the sharp nuisance cutoff eleven on both sides. With all 43 representatives chosen as records, the same reversed integer takes values 28 or 15 on the honest signs and no value on either wrong trial.

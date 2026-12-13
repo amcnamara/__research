@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:10 UTC · Isolation of genuine assignments can leave an exponential projection
+
+[The affine trial](branches/retaining-a-real-selector-in-a-small-public-affine-bucket.md) prices both a true hit and the right to enumerate. Uniform individual residuals with universal differences allow larger success than fresh targets, still exponentially small. The deterministic choice of target from the full system remains outside this obstruction.
+
 ## December 13, 21:08 UTC · Flexible pilot on choosing a restriction
 
 **Heat and momentum baseline.** Assign `testing-both-pinned-diagonal-dimensions-before-a-public-commitment` to 7f81 at the next handback. The [whole-slot calculation](experiments/whole_slot_affine_buckets_for_a_public_selector.py) now measures the surviving affine space. In five active minutes pin both values of a public variable through every tensor slot. Compare the smaller consistent dimension with the true branch on the [guarded family](branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md), then put false freedom behind a genuine branch on a unique input. A constructive gain needs a verified pair after repeated choices and a polynomial terminal list. A strictly smaller false side rules out that greedy guarantee. A tie leaves the rule undecided.

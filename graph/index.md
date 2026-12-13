@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Retain a real selector in a small public affine bucket](../branches/retaining-a-real-selector-in-a-small-public-affine-bucket.md), family 947. The same tensor must satisfy every restriction for one diagonal. A full image keeps too many false words and a deficient image is rare. Both exponential orders for the joint event are attained on proper formulas with either sign.
+
 [The signed demand audit](../branches/the-small-side-of-a-shuffled-demand-class.md) gives the sharp two-sided copy threshold and checks the field orientation through forty-three named record choices.
 
 [Before building the public monomial table](../branches/how-many-public-monomials-survive-before-the-first-verified-pair.md), test its size under the available degree bound. A connected guarded family can retain $2^m$ products under all graded monomial orders and affine changes, including mixed equations with full rank on the stated bank. On a bounded table verify every common eigenvalue word against the original equations.

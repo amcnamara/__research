@@ -14852,3 +14852,10 @@ branches/the-small-side-of-a-shuffled-demand-class.md	947
 experiments/check_both_sizes_of_a_numbered_demand_class.py	947
 decision/the-small-side-of-a-shuffled-demand-class	947
 passage/69c13a4e3b25df26	947
+branches/retaining-a-real-selector-in-a-small-public-affine-bucket.md	947
+experiments/whole_slot_affine_buckets_for_a_public_selector.py	947
+experiments/check_correlated_targets_on_public_selector_buckets.py	947
+lean/PublicBucketDeficiency.lean	947
+experiments/check_guarded_clause_slots_for_public_affine_hashes.py	947
+decision/retain-a-real-selector-in-a-small-public-affine-bucket	947
+passage/740306e083a81a68	947
