@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:49 UTC · One parity on the merged matching choices
+
+[The rank-one projection](branches/a-reused-parity-on-the-merged-serial-prism-guard.md) recovered a 750-bit nonconstant group for one target and only the marked constant for the other. Both numbered returns checked all 2,407,070,594 measured comparisons with repeated clauses implicit. The original thermal pair law follows from the paid scan. The general theorem uses deterministic parity matching. An executable recognizes the growing controls by removing the parities forced on small sides of two-edge cuts.
+
 ## December 13, 19:48 UTC · Recovering the charge from three-bit tables
 
 [Multiplying inferred partitions](branches/recovering-a-modular-charge-without-the-clause-chart.md) rejects both wrong signs on the 899-label and growing ternary inputs without supplied clause names or charge graphs. A common signed solution still exists for two odd sectors. Testing one tentative bit at every possible location separates those sectors and recovers the mark. The original numbering and prescribed-address hypothesis remain.

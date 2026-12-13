@@ -1,5 +1,7 @@
 # Signed exact-one choices at a merged serial prism marker
 
+[One additional parity](a-reused-parity-on-the-merged-serial-prism-guard.md) on the two-use names still admits a deterministic matching witness after eliminating the private affine coordinates. The original sampler retains every group weight.
+
 **Result, family 947.** The projection to private starts works on every retained pattern of the [unpadded serial merge](exact-two-name-sampling-after-one-serial-prism-cycle-merge.md). Its last signed formula can still be hard. On the following nonaffine subclass, the [numbered reader](../experiments/signed_exact_one_choices_at_the_merged_prism_marker.py) decides survival, recovers a priced group when one exists and samples the two original names exactly in expected polynomial time. Require each remaining scope to have three distinct names and three allowed words obtained by flipping one coordinate of a common center. Each name must occur on two scopes. The incidence signs may disagree. The merged guard supplies the constraints and the name map. No graph, signs, word or answer bit is supplied.
 
 ## What the projection always preserves

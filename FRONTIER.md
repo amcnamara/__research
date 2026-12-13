@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:49 UTC · When parity survives the matching projection
+
+[The nonplanar rim family](branches/a-reused-parity-on-the-merged-serial-prism-guard.md#linearly-many-reused-choices) forces one bit despite both targets solving the vertex equations. All edges occur. Six matchings defeat any affine sign adjustment on the positive sector. Sixty-three ten-vertex checks remove 315 marked choices in the largest projected execution. The broader question is exact sampling from imperfect viability decisions on promised inputs.
+
 ## December 13, 19:48 UTC · When no one record fixes the charge
 
 [Two odd tori](branches/recovering-a-modular-charge-without-the-clause-chart.md#why-a-split-can-change-the-answer) defeat simultaneous modular tests until one tentative bit selects a sector. Test whether sharing many demand sites between the two moduli preserves the wrong bit even after recomputation on each individual record. Check the private indicators and the honest first attainable demand on the same encoding.

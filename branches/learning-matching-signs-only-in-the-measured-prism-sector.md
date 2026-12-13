@@ -1,5 +1,7 @@
 # Learning matching signs only in the measured prism sector
 
+[Six conflicting signs on a serial image](a-reused-parity-on-the-merged-serial-prism-guard.md#a-noncut-bit-invisible-to-the-degree-equations) defeat this sign fit even though one extra parity is decidable by deterministic matching. The latter test supplies a witness for the serial sampler.
+
 **Result for family 947.** The two unobserved names [come with the signed clauses, frame pins and actual disjoint measured pairs](deciding-sat-from-two-unobserved-physical-names-of-a-planar-prism.md). Use the [two-use matching reduction](signed-two-use-prism-ports-as-general-perfect-matchings.md) with the [additional measured parity rows](planar-matchings-with-parities-on-reused-prism-ports.md). Keep the homogeneous old prism, survival of at least one original minimum and the registered temperature. This test drops planarity. On each recovered shore with a perfect matching before the extra equations, assume the following condition.
 
 Order the vertices. For a perfect matching \(M\), let \(Q(M)\) be the parity of pairs of edges with interleaving endpoints. After grouping equal or opposite indicators and eliminating degree equations, let \(L(M)=\bigoplus_{e\in M}\ell_e\) have \(k\) coordinates, with measured target \(b\). There must exist binary \(c,a_e\) such that

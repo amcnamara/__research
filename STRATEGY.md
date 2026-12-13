@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:49 UTC · Match once after projecting the affine rows
+
+[Eliminate the private names](branches/a-reused-parity-on-the-merged-serial-prism-guard.md#project-the-signed-input), including their offsets. One parity on the surviving signed choices suffices for the deterministic Correct Parity Matching theorem. An acquired matching gives one group for the original serial sampler. At higher ranks a mistaken declaration of absence can distort the sampled bit. Test whether fresh noisy decisions alone can preserve the law.
+
 ## December 13, 19:48 UTC · Reuse record bits for multiplication
 
 [The three-bit projection](branches/recovering-a-modular-charge-without-the-clause-chart.md#what-the-unknown-tables-force) can certify that one indicator equals the product of the other two. Two tags forced by one another give identical scalar unknowns. Summing the resulting linear equations transports the field charge using at most one unknown per diagonal bit. The earlier unconditioned real Gram table misses this step.
