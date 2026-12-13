@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:26 UTC · Locating the measured matching pieces
+
+[Three or more simultaneous attachments](branches/many-matching-attachments-from-the-measured-prism-rows.md) can remove the growing parity rank left by every nested two-edge chain. The same search finds no pieces in a three-edge-connected graph. The next discriminating test needs a way to recover the larger interfaces and their signed weights from the measurements while keeping the same original sampling objective.
+
 ## December 13, 01:25 UTC · One parity versus an unsigned majority
 
 The [absorbed graph law](branches/absorbing-incidence-weights-on-measured-prism-pairs.md) grants recovered unit weights through degree five and a bounded majority transfer at degree six. On the same measured object one free name per offered pair is jointly fair. Acquiring a quarter-accurate majority at degree six remains the substantive hypothesis. The finite five-vote comparison establishes no optimal arity.

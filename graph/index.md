@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Price private parities on many attachments of a recovered matching graph](../branches/many-matching-attachments-from-the-measured-prism-rows.md). Exact summation survives signed or forbidden terminal states. A connected grid has growing true rank on every two-edge chain and a persistent XOR shift.
+
 [Restoring the complete logical word](../branches/how-long-can-a-restored-prism-draw-keep-branching.md) depends on the activity-two branch kernel and the fast product-root race. Comparing just the active choices would overweight every positive excess by a factor above 5,983,272 on the same two numbered inputs. The implementation compares logical words after restoring all private choices.
 
 Family 947. [Acquire weighted ideals of a two-dimensional order](../branches/weighted-ideals-from-contradictory-occupation-signs-in-the-measured-prism.md) recovers the true implication signs where no common occupation value works. The exact sampler retains all multiplicities below the maximal elements. It prices both old shores and the thermal remainder on the measured SAT prism.

@@ -13281,3 +13281,11 @@ experiments/check_restored_words_after_branching_on_unequal_prism_shores.py	947
 lean/BranchingPrismExponentialTail.lean	947
 decision/how-long-can-a-restored-prism-draw-keep-branching	947
 passage/0271d4dff16fd3c6	947
+branches/many-matching-attachments-from-the-measured-prism-rows.md	947
+lean/ObservedMatchingArmGap.lean	947
+experiments/recovering_many_planar_matching_attachments_from_prism_parity_rows.py	947
+experiments/check_attached_planar_matchings_on_numbered_prism_shores.py	947
+experiments/check_acquired_matching_stars_on_independently_measured_prism_ladders.py	947
+experiments/check_signed_terminal_weights_at_measured_matching_stars.py	947
+decision/recovering-many-planar-matching-attachments-from-numbered-prism-parities	947
+passage/a7721381c26320e8	947

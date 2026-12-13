@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:26 UTC · Many measured matching attachments
+
+The [attachment sampler](branches/many-matching-attachments-from-the-measured-prism-rows.md) at 5d4a0a6f recovered a central graph with independent private parity checks and one shared check. On 240 and 504 services it paid for two binary coordinates at a time. Every chain of two-edge cuts needs growing attained rank. The limiting XOR changes from 2/5 to 3/5 when one sign flips. The compact 1,829-pair check gave 2/3 and 1/3 on both layouts. Only the second bare draw passed the literal cutoff.
+
 ## December 13 UTC · Branching work inside the prism sampler
 
 [The restored-word check](branches/how-long-can-a-restored-prism-draw-keep-branching.md) verifies the activity-two draw across unequal shores, including one with no active variables but 7,232,409 logical completions. The sum of calls and product attempts has an exponential tail on scale K², where K is the smallest power of two covering both residual core sizes. This concerns sampling the conditioned law. One of the four checked words missed the literal SAT cutoff.
