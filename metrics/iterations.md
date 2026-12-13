@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 08:28 UTC · [Every label at four contacts](branches/every-marker-on-one-prism-triangle-with-four-closed-contacts.md), family 947. Pilot 19bfa7f9. About 13 active minutes with two on reuse. First mass comparison at 41 seconds and joint inequality by minute four. Old residuals have no closed edges. Their 240 remaining labels need a solo orbit. New controls include 54 actual edge labels. All 2,052 exact probabilities and 1,380 graph comparisons passed. The two signed frames gave physical XOR 15/31 versus a coin near 0.52903. Clean archives f075d41f and acdfe70b include five Lean checks. Proof a2ef9a80.
+
 December 13, 08:27 UTC · Family 947. [Fixed-row audit](../branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md). About five active minutes, one prior. Clean 89b8e278 rebuilt the two kernels from the incidence rows, tested both shift signs and counted the common-mode fibers. Independent entropy proof 2b848d3a.
 
 December 13, 08:25 UTC · Family 947. [Distinct pinned syndromes](../branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md). Signed 9b5ff7f7, 2e5a7a84, 00c250b3 and f93313b9 with clarification c4f25c26. About 16 active minutes including two on prior work. Five addresses have seven joint lifts. The global cap keeps 12 slopes per address, the local cap 12/14/14/13/13. Exact correction after noisy verification gives $1/5$ each. Lean 4.19 trust zero checked finite repetitions and integer correction. Both marked shifts preserve all five outputs through 264 sites.

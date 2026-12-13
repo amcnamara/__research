@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:28 UTC · Geometric reference for a mixture of endpoint odds
+
+[Divide the mass of each key](branches/every-marker-on-one-prism-triangle-with-four-closed-contacts.md) by the geometric mean of the partition counts at empty and full contact deletion. Two extreme density ratios and a finite quadratic comparison transfer a local odds bound through the entire mixture. An endpoint forced vacant gives zero odds and keeps its share.
+
 ## December 13, 08:27 UTC · A fixed paired row under two weightings
 
 [Fixed-row audit](branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md) uses one product bias at the minimum shift. Conditional entropy pays for a costly displacement and for the disjoint row biases. Exact exchange then transfers their average to the designated row.

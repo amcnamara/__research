@@ -14225,3 +14225,10 @@ branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md	947
 experiments/check_the_fixed_paired_row_by_kernel_cosets.py	947
 decision/one-entropy-budget-for-a-paired-row-with-many-short-lifts	947
 passage/2e0e80326edc8300	947
+branches/every-marker-on-one-prism-triangle-with-four-closed-contacts.md	947
+experiments/two_closed_orbits_beside_four_prism_contacts.py	947
+experiments/check_the_two_prism_names_on_an_edge_between_closed_orbits.py	947
+lean/TwoClosedPrismOrbits.lean	947
+experiments/check_every_marker_at_four_prism_contacts.py	947
+decision/every-marker-on-one-prism-triangle-with-four-closed-contacts	947
+passage/5613dde681ca1782	947

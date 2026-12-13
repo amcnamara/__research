@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Read every label with four surviving prism contacts](../branches/every-marker-on-one-prism-triangle-with-four-closed-contacts.md), family 947. A geometric reference and a finite test of the weighted endpoint means give a classical quarter sampler at every tap with one exception at degree six. The five-contact comparison already reaches hardness at a boundary label.
+
 [Fixed-row audit](../branches/one-entropy-budget-for-a-paired-row-with-many-short-lifts.md) separated address and preimage weights with a kernel-coset enumerator. The fixed marginal has the desired asymptotic margin.
 
 Family 947. [Projected sampling after pins](../branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md) gives an exact draw on distinct paired syndromes in expected polynomial time from one batch of bounded-error SAT decisions and a rare use of their descriptions. A nonempty pin with a displayed pair still preserves the one-row decision gap.
