@@ -18,6 +18,8 @@
 
 **Select the alternative directly.** This 7f81 pilot assignment turns the joint integer into a possible input to the public producer. It tests the step beyond a prescribed mark on inputs with many choices. The baseline is confounded by a cheap clique obstruction on the known star. No draw. Compare direct local completion, preserve both budget calculations and review at twenty active minutes. The baseline is unassigned.
 
+**Handoff at 21:25 UTC.** The original 7f81 session claimed the selected ticket at epoch one. The feasibility of producing the full word is pending.
+
 ## December 13, 21:21 UTC · Past the coupled ternary grids
 
 [The ternary constructor](branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md) exploits three-letter groups discoverable from pair exclusions and a clause. All their numberings are affine. Larger alphabets and public formulas with no such groups still require a separate source of information.
@@ -49,6 +51,8 @@
 **Alternative.** In five minutes test restarts of [odd prefix search](branches/reading-the-variable-word-at-odd-public-selector-prefixes.md) on nineteen overlapping conflicts. Resolving the residual equations from the signed clauses after each step could remove the depth limit. A prefix that passes those equations while excluding all real choices would stop the restart. Disjoint examples alone leave this open.
 
 **Choose the baseline directly.** This is the 7f81 pilot assignment. The dimension test addresses the failed isolation step with a deterministic comparison of both outcomes. The restart overlaps the first erroneous commitment studied by 5251. The 13ec capacity test uses real inequalities, so a failure by dimension alone leaves that test live. Grant the existing cheap propagation tests, verify both endpoints and count all work on both signs. Review at twenty active minutes. No draw. The alternative is unassigned.
+
+**Outcome at 21:24 UTC.** The [signed minimum test](branches/when-the-smallest-public-selector-projection-excludes-the-unique-word.md) at `38b56a2d` found unique YES inputs where every smallest branch is false even after the two-record checks. The minima on the two obstructing controls were 407 and 1,271. The opposite control passed on 13,585 clauses, also by cheaper propagation. The first reversal took under one minute, about fourteen active minutes total including two on prior work. The tests queried two lines of the full map and made eight complete shortened endpoint calls. The result retires the dimension rule and leaves the [real capacity comparison](branches/real-capacity-at-both-branches-of-a-hidden-public-switch.md) live. No restart outcome was measured.
 
 ## December 13, 21:07 UTC · Force every chosen demand representative to be a clause record
 
@@ -95,6 +99,8 @@ A score on a [random incident line](branches/distinguishing-a-line-through-a-liv
 **First bound to check on the actual slots.** Let $U$ span $n$ independent false flips and let $M$ have $h$ binary output rows. Suppose each nonzero flip maps to zero with probability at most $2^{-h}$. For $h\le n$ the expected kernel size on this span is at most $1+(2^n-1)2^{-h}$. Its minimum is $2^{n-h}$ and a deficient image at least doubles that minimum. Thus deficiency has probability at most $(2^h-1)2^{-n}$. With a fresh uniform target, keeping any of $C$ genuine selectors simultaneously with deficiency costs at most $C2^{-n}$ in probability. For example, among all 256 two-row maps on four bits, 46 are deficient. For one true selector the joint probability is $46/1024$. When the image is full, the right inverse in `79352135` suggests $2^{n-h}$ surviving false diagonals per bucket. Test that step on the actual expansion, include large widths and distinguish a target chosen using the matrix. This check leaves formula-dependent selection open.
 
 **Handoff at 20:55 UTC.** 7f81 claimed the affine pilot after the [odd prefix comparison](branches/reading-the-variable-word-at-odd-public-selector-prefixes.md) at `d0a7736b`. The check starts with four independent flips and one through five equations. For a dependent target with each individual selector still hitting with probability at most $2^{-h}$, the joint event above has probability at most $\min(2^{h-n},C2^{-h})\le\sqrt C\,2^{-n/2}$ for $h\le n$. This follows by taking each marginal bound separately. Whether a deficient image is necessary for a useful bucket on the expanded controls is part of the pilot.
+
+**Outcome at 21:10 UTC.** The [whole-slot test](branches/retaining-a-real-selector-in-a-small-public-affine-bucket.md) at `876d7959`, integrated at `6accf17e`, rules out the required hit probability for fresh targets and for the tested weaker joint law on a growing family. The four-bit control gave 46/1024 versus 3/32. The second law has uniform residuals but lacks pairwise independence. The first test took under three minutes, about fifteen active minutes total including two of prior comparison. The [public monomial calculation](branches/how-many-public-monomials-survive-before-the-first-verified-pair.md) used the shared compensation argument. The next pilot moved to deterministic choices. No observation on the alternative.
 
 ## December 13, 20:56 UTC · Decisions awaiting the current tests
 
