@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:02 UTC · Tighter budgets for six contacts with both targets closed
+
+[Six-contact calibration](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md) moves the price of using a hypothetical sampler at six contacts. The 66-level minimum concerns separation from the two boundary values alone. A sampler on the whole family remains open.
+
 ## December 13, 18:56 UTC · A growing first flip at the coupled marker
 
 [Independent complement-cycle check](branches/the-two-numbered-cubic-guards-by-complement-cycles.md) supplies a fixed starting rule to challenge on reduced coupled inputs. A long alternating circuit absorbs all pentagons on a growing family. Its construction order is supplied, and finding a successful order from unmarked contacts remains open.

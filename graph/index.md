@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Six-contact calibration](../branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md) checks incidence counts, both marker signs and independent adaptive thresholds. The sharper 80-level comparison drops the trial multiplier from 2,500 to 15.
+
 Family 947. [One global capacity test](../branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md) rules out the wrong prescribed bit on the regular pigeon family. The $N/8$ budget forces a cube, and the local tables of that cube must admit one positive semidefinite matrix. The phase is exact on this certified domain.
 
 [Growing first flip](../branches/the-two-numbered-cubic-guards-by-complement-cycles.md) verifies the 36/0 odds and tests six-cycle recovery, a ten-cycle exception and an unbounded first-move requirement from the matching outside every pentagon.

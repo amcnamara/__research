@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:02 UTC · Tighter budgets for six contacts with both targets closed
+
+[Six-contact calibration](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md) recovered the four weights directly at 39 and 1,155 flags. With the actual 80 levels even $1/4096$ heat leaves margin above $0.0006$ at the original cut. The coarse endpoints alone would lose this guarantee.
+
 ## December 13, 18:58 UTC · A prescribed bit despite 28,257 surviving choices
 
 [The two marker orientations](branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md) of the guarded pigeon family have a deterministic polynomial reader given only the numbered matrix, syndrome and marked column. Affine elimination and a global count rule out the wrong sign even after many partial pins remain locally viable. The guarantee includes exponentially many perturbations at the original $N/8$ budget. It does not cover all reached syndromes.

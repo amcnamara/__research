@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:02 UTC · Tighter budgets for six contacts with both targets closed
+
+[Six-contact calibration](branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md) uses $0.31534$ and 15 times the earlier trials at 80 final levels, replacing the 2,500 multiplier. A 66-level alternative uses $5^{14}$ fewer terminal copies per branch and 1,600 times the base trials.
+
 ## December 13, 18:58 UTC · Test all the local choices against the same matrix
 
 [Use the repeated coordinates](branches/a-global-capacity-test-at-one-prescribed-cubic-syndrome.md#a-testable-projection-from-the-written-checks) to verify an affine projection of the entire received coset. A rank-two flattening already costs too much at a single short representative. Test the remaining diagonal bits by binary elimination and impose the resulting real first and second moment identities together. This detects total demand 24 on 23 unit capacities without finding pigeon labels in advance.
