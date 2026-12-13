@@ -193,3 +193,50 @@ def test_marker(tensor, marker, bit, primes=(3, 5)):
     except EmptyTable:
         return False
     return all(eliminate(e+p+l, q)[0] for q in primes)
+
+
+def trial_order(tables):
+    """Try the busiest exclusive pairs first, then every remaining bit."""
+    from collections import Counter
+    residual, _ = reduce_tables(tables)
+    count = Counter(i for s in residual for i in s)
+    pairs = sorted((-(count[s[0]]+count[s[1]]), s) for s, g in residual.items()
+                   if len(s) == 2 and set(g) == {(1, 0), (0, 1)})
+    seen = set()
+    for price, s in pairs:
+        for i in s:
+            if i not in seen:
+                yield i, -price
+                seen.add(i)
+    for i in sorted({i for s in tables for i in s}-seen):
+        yield i, 0
+
+
+def one_split(tables, primes=(3, 5), *, shorten=False):
+    """Reject only for a sound unit in both branches of the same split.
+
+    Input is the trial marker's tables. An empty list indicates that
+    local propagation already rejected. None means inconclusive.
+    """
+    try:
+        for i, price in trial_order(tables):
+            both = []
+            for bit in (0, 1):
+                try:
+                    trial = tables.copy()
+                    record(trial, (i,), [(bit,)])
+                    e, a, l = collect(trial, shorten=shorten)
+                    for q in primes:
+                        ok, rank = eliminate(e+a+l, q)
+                        if not ok:
+                            both.append((bit, q, rank))
+                            break
+                    else:
+                        break
+                except EmptyTable:
+                    both.append((bit, None, 0))
+            if len(both) == 2:
+                return i, price, both
+    except EmptyTable:
+        return []
+    return None
