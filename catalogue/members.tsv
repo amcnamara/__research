@@ -14356,3 +14356,8 @@ experiments/check_named_targets_at_six_closed_prism_contacts.py	947
 lean/SixClosedPrismContacts.lean	947
 decision/six-path-contacts-at-two-closed-prism-endpoints	947
 passage/f78c51390f8ccbd9	947
+branches/one-changing-voter-and-the-shared-hall-restriction.md	040
+experiments/check_hall_voting_holes_at_the_shared_first_mask.py	040
+lean/HallVoterCoordinate.lean	040
+decision/forcing-one-voting-tag-across-all-the-five-block-hall-holes	040
+passage/50efd4612fcccf2a	040

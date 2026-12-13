@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 18:55 UTC · Below the shared Hall mask
+
+[The 605 comparisons](branches/one-changing-voter-and-the-shared-hall-restriction.md) cover first masks 485, 500 and 484 in the prescribed opening. Test further first-block losses or a joint tail price drop before proposing a full 27-run policy.
+
 ## Coupled edge colorings at the three-cycle marker
 
 **December 13 · Five-hour investigation.** Give joint parity one funded iteration on the cubic edge-coloring family. From the original numbered input, frame, signed measurements and two addresses, seek a uniform polynomial-time quantum draw with total variation at most $1/4$. The two parity layers on the same cubic graph are linked by one disjoint binary clause per edge. The marked primary count is $55{,}902^{2|V|}C(G)$ against one default, where $C(G)$ counts labeled three-edge-colorings. This family alone suffices for the implication from $P=\mathrm{BQP}$ to $P=NP$ if the sampler works on its full image. Both proof objectives are open. [Derivation, replay and limits](metrics/reuse-trial.md#two-binary-flows-at-the-three-cycle-marker)

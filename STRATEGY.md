@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 18:55 UTC · Follow one changing voter through the restrictions
+
+[One exception per box](branches/one-changing-voter-and-the-shared-hall-restriction.md) forces a nonconstant common answer to depend on one physical hole choice. Fixing its intersection with each opposite hole tests two different demands on the same exception.
+
 ## December 13, 18:53 UTC · Weigh both occupations and the forced vacancy
 
 [Put five branches on each endpoint and six on each other contact](branches/six-path-contacts-at-two-closed-prism-endpoints.md). In the empty suffix all six can be occupied subject to one edge. In the full suffix all six must be vacant. The changing weights reinforce each other, separating the true XOR means by more than 0.50022. The old coarse heat allowance loses this gap. Use the registered tail.

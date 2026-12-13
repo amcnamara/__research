@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 18:55 UTC · The first shared Hall mask rules out 1,159 pairs of voting rules
+
+[Each branch has 42 choices](branches/one-changing-voter-and-the-shared-hall-restriction.md). Of their ordered pairs, 605 satisfy all direct comparisons and required high triples at the first shared restriction. The five-block gap remains 27 versus 28 runs.
+
 ## December 13, 18:53 UTC · Two adjacent closed targets at six contacts
 
 [One full suffix and one empty suffix](branches/six-path-contacts-at-two-closed-prism-endpoints.md) turn quarter-accurate sampling into a relative counting algorithm at six contacts, even with a single exceptional triangle and maximum closed degree six. A uniform polynomial quantum sampler for the two named bits or the XOR on this promise exists exactly if $\mathrm{NP}\subseteq\mathrm{BQP}$. Both marked endpoints are among the six contacts. At five there is a classical draw. The sampler at six and both project objectives remain open.
