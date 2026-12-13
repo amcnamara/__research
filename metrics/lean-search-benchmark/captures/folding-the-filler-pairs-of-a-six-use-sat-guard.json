@@ -1,0 +1,13 @@
+{
+  "id": "folding-the-filler-pairs-of-a-six-use-sat-guard",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "def site (i : Nat) := if i < 3 then 0 else if i < 6 then 1 else i / 2 - 1\nt r : Nat\nht : 10 ≤ t\nhr : r ≤ t\n⊢ let d := t / 2\n  let a := site r\n  let b := site (r + t + 1)\n  a < d ∧ a + 2 ≤ b ∧ b < t ∧ (b = d - 1 ∨ (d ≤ b ∧ a ≤ b - d + 1 ∧ b - d ≤ a + 1))",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-two-forced-walks-in-a-six-occurrence-prism-guard",
+    "captured_at": "2026-12-13T06:53:08+00:00",
+    "head": "d68f5fbbd5125b5e1a66e83b73586e9de32b253d"
+  }
+}
