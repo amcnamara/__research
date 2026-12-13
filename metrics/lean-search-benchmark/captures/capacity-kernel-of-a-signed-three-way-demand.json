@@ -1,0 +1,13 @@
+{
+  "id": "capacity-kernel-of-a-signed-three-way-demand",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a symmetric bilinear form B over the reals on V, B(v,v) ≥ 0, e representing the all-ones vector and x an independent transversal with B(e,e)=9t, B(x,e)=3t, B(x,x)=t, prove B(y, 3 • x - e)=0 for every y. A strictly positive form excludes a nonconstant transversal, and otherwise the nonconstant part belongs to the kernel.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/using-public-capacity-to-remove-false-switches-before-monomial-search",
+    "captured_at": "2026-12-13T21:18:04+00:00",
+    "head": "d0d254b62450eda139778386743126572b3bd23b"
+  }
+}
