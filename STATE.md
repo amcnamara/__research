@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:40 UTC · One address or two on the original matrix
+
+[Freeing only the copied total](branches/two-unpinned-syndrome-rows-and-a-public-pad-shift.md) on the first syndrome makes a second eligible address equivalent to satisfiability. The known pair uses the zero word and one public pad site. The row law is constant zero or a fair bit. Any fixed error below $1/4$ gives the decision. At equality a quarter coin works if the sampler may propose an invalid address.
+
 ## December 13, 08:39 UTC · Mixed marker at six contacts
 
 [A passive star](branches/a-passive-star-at-a-six-contact-prism-marker.md) transfers the independent-set count to two exposed names where an open path meets a live orbit. At degree six with one exceptional triangle the mixed marker has a classical quarter sampler through five distinct surviving contacts. With exactly six, uniform quantum quarter sampling is equivalent to NP containment in BQP. Neither this containment nor the project objectives are resolved.

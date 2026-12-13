@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two unpinned total rows](../branches/two-unpinned-syndrome-rows-and-a-public-pad-shift.md) give a one-address versus two-address decision on the original protected SAT matrix. A single public pad column supplies the shift and the known pair. The quarter-error endpoint depends on whether invalid proposals are permitted.
+
 [Read a passive center at the sixth prism contact](../branches/a-passive-star-at-a-six-contact-prism-marker.md), family 947. In the one-exceptional-triangle system of closed degree six, this mixed tap turns from a classical quarter sampler at five into an NP containment test at six. The large comparison uses the original thermal law and charges every expansion.
 
 Family 040. [Two returns to a live first block after five Hall squares](../branches/two-returns-to-a-live-first-hall-block.md). The shared comparison survives while the common nonvoter exit fails.

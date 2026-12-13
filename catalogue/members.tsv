@@ -14266,3 +14266,8 @@ experiments/check_both_named_signs_of_a_passive_prism_star.py	947
 lean/PassivePrismStar.lean	947
 decision/a-passive-star-at-a-six-contact-prism-marker	947
 passage/d7d9dbc4a1bbf71d	947
+experiments/check_two_free_syndrome_rows_under_a_spare_column_shift.py	947
+lean/TwoReleasedPrismRows.lean	947
+branches/two-unpinned-syndrome-rows-and-a-public-pad-shift.md	947
+decision/decide-a-second-paired-syndrome-with-two-rows-free	947
+passage/791ab188c21563ba	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:40 UTC · Use the normalization as a candidate first address
+
+[Shift by a single pad column](branches/two-unpinned-syndrome-rows-and-a-public-pad-shift.md#paying-for-both-lifts) and leave the copied total positions visible. Equalities in the two cores rule out partial activation. The normalized lift has room for the extra site on YES and exceeds twice the budget on NO.
+
 ## December 13, 08:39 UTC · Separate the measured vacancy from the signal
 
 [Keep a small independent star at the marked position](branches/a-passive-star-at-a-six-contact-prism-marker.md). When the path is inactive its center can still be selected. Pricing that branch restores a monotone comparison from the same five signal roots and an explicit margin after heat and sampler error.
