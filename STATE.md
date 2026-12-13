@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:39 UTC · Mixed marker at six contacts
+
+[A passive star](branches/a-passive-star-at-a-six-contact-prism-marker.md) transfers the independent-set count to two exposed names where an open path meets a live orbit. At degree six with one exceptional triangle the mixed marker has a classical quarter sampler through five distinct surviving contacts. With exactly six, uniform quantum quarter sampling is equivalent to NP containment in BQP. Neither this containment nor the project objectives are resolved.
+
 ## December 13, 08:36 UTC · Two live returns share the same remaining inputs
 
 [The two vote branches](branches/two-returns-to-a-live-first-hall-block.md) admit a 27-level comparison on 10,095 original inputs. Neither can always use the nonvoter to leave the live first block. The next mask 493 defeats the common choice, leaving the five-block optimum open.

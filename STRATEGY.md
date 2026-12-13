@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:39 UTC · Separate the measured vacancy from the signal
+
+[Keep a small independent star at the marked position](branches/a-passive-star-at-a-six-contact-prism-marker.md). When the path is inactive its center can still be selected. Pricing that branch restores a monotone comparison from the same five signal roots and an explicit margin after heat and sampler error.
+
 ## December 13, 08:36 UTC · Compare two copies of the same majority
 
 [Pair each voting triple](branches/two-returns-to-a-live-first-hall-block.md) with both nonvoter bits. A common orientation at the floor forces equality of at least seven of eight full reports. [Lean](lean/HallVoteDepartures.lean) checks the exclusion of the last tag given the local survivor tests.

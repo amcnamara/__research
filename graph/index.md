@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Read a passive center at the sixth prism contact](../branches/a-passive-star-at-a-six-contact-prism-marker.md), family 947. In the one-exceptional-triangle system of closed degree six, this mixed tap turns from a classical quarter sampler at five into an NP containment test at six. The large comparison uses the original thermal law and charges every expansion.
+
 Family 040. [Two returns to a live first block after five Hall squares](../branches/two-returns-to-a-live-first-hall-block.md). The shared comparison survives while the common nonvoter exit fails.
 
 Family 947. [Exact paired weights](../branches/one-paired-syndrome-row-on-exact-weight-shells.md) retain the public-shift one-row comparison at every balanced radius admitting the displayed displacement. A feasible weight-one mate can suppress the entire row gap.
