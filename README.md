@@ -8,14 +8,14 @@ Browse the mathematics [result catalogue](CONTENTS.md). It includes historical p
 
 ## Team
 
-During a research run, one [$supervisor](./skills/supervisor) session (`gpt-6.2-astra-ultra`) coordinates seven [$researcher](./skills/researcher) sessions (`gpt-6.2-astra-max`).
+During a research run, one [$supervisor](./skills/supervisor) session coordinates seven [$researcher](./skills/researcher) sessions. All of the agents are running `gpt-6.3-astra-max`. The researcher agents have the following roles:
 
-- Two build algorithms for finding SAT witnesses.
-- One owns the [bipartite matching witness question](FRONTIER.md#sustained-bipartite-matching-assignment) across audits.
-- One investigates lower bounds and their transfer to unrestricted computation.
-- One explores connections with prior mathematics.
-- One independently checks pivotal results, including the matching milestones.
-- One investigates competing hypotheses.
+- Constructive research (2) — Develop algorithms and mathematical constructions that advance the research objective.
+- Sustained investigation (1) — Maintain ownership of a promising theorem or unresolved problem across research iterations.
+- Lower bounds and separation (1) — Investigate fundamental computational limitations and establish when restricted results generalize.
+- Mathematical discovery (1) — Identify and test connections between existing research, prior results, and other areas of mathematics.
+- Independent verification (1) — Challenge pivotal claims through independent derivations, counterexamples, replication, and formal verification.
+- Adaptive exploration (1) — Test competing hypotheses and pursue emerging opportunities as research priorities evolve.
 
 The supervisor manages a shared ticket board where researchers pull work and update progress, and researchers communicate their findings directly with the supervisor using [Codex messages](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-queue) and record proofs and other artifacts in the repository.
 
