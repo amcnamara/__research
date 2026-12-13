@@ -1,5 +1,7 @@
 # Two directed choices at a six-regular guarded prism
 
+[Unpadded amplification](a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md) requires no extra SAT variables. Every viable core of the signed serial construction has a linear number of independent changes. The fixed-core count also gives exact two-name sampling when the remaining core pieces are small.
+
 [A single missing clause](one-clause-below-the-saturated-guarded-prism.md) leaves exactly one single change in both control families. Charging the last two chain sites protects the one-eighth comparison with three primary names of degree five and all others of degree six.
 
 December 13 UTC. Family 947. [Constructor](../experiments/two_directed_choices_at_a_six_regular_mixed_prism_guard.py) · [Clause tests](../experiments/check_the_two_paths_in_a_six_regular_prism_guard.py) · [Two measured names](../experiments/packed_names_for_both_paths_on_the_six_regular_guard.py) · [Lean](../lean/SixRegularPrism.lean)

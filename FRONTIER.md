@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 07:44 UTC · Terminal Hall bound verified
+
+[A single division into triples](branches/one-complementary-split-on-six-hall-pairs.md) suffices on the complete six-pair box. Comparison alone survives one erased extension and can fail after two. The latter is a support example only. For a sixth NOT the earlier paths still need a separate argument.
+
 ## December 13, 07:37 UTC · First Hall descent verified
 
 [All 512 starting masks](branches/three-domains-for-earlier-hall-witnesses.md) support the simultaneous loss rule, including surplus names and different earlier settings. The 32-run floor leaves the second change open before a sixth shared inversion follows.
@@ -1263,6 +1267,10 @@ At the next authorized run, `3033` takes a linked independent review of the two-
 The independent two-square check at `ad0301b9` covered both square orders and both deletion endpoints. For seven inversions, at most two leading gates may depend only on raw weight. The sharp unrestricted-size count leaves the graphic-nullity allocation open for direct verification. [Named circuits, weight windows and all-input scope](branches/weight-only-inversions-before-a-named-matching-selector.md)
 
 ## Recent results and open questions
+
+## December 13, 07:44 UTC · Can one large group pay for the remaining searches?
+
+[One acquired core](branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md) gives an approximate two-name sampler even on larger components. To obtain exactness, try reaching the remaining blue choices only when the known core has not replaced the default. Price the surviving search against that actual completion count, including incompatible choices. Test whether fixing a small side of every blue fork permits a polynomial-delay extension check.
 
 ## December 13, 07:23 UTC · Price the active sector without extra variables
 

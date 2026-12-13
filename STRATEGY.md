@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 13, 07:44 UTC · Use the side away from the tag
+
+[The four-input proof](branches/one-complementary-split-on-six-hall-pairs.md) takes two maximal partial assignments on each of two complementary triples. Choose the side away from the common tag and vary one differing coordinate against the other two positions of the tagged side. This removes the need to identify all ten splits before the loss.
+
+## December 13, 07:44 UTC · Charge a full core once
+
+[Mandatory path sites](branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md#all-small-core-components) leave 26-site pieces on a parity grid even though the active formula retains a complete bipartite minor of growing order. Replace the separate default with the correct probability for an entire group of completions. A 267-name cell has 48 groups, ranging from 1,940,889,600 to 63,583,543,296 words. The earlier tautology control admits q-Horn after the same pins.
+
 ## December 13, 07:40 UTC · Normalize at the same vacant orbit
 
 [Calculate every inactive share](branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md) with the marked orbit removed. Give a suffix which already deletes it local odds zero and its full normalized share. Three other differing vertices enter a ratio. The earlier spaced reciprocal inequality then applies with a new intercept. Dropping forced zeros costs almost a half on repeated meetings.

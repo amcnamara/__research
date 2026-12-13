@@ -1,5 +1,9 @@
 # Mathematical dependency graph
 
+[One Hall split](../branches/one-complementary-split-on-six-hall-pairs.md) gives a 27-run terminal corner from the seven-corner condition. Independent raw comparisons exclude every nonconstant class cut on all ten divisions.
+
+Family 947. [One viable route pair](../branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md) uses [the signed lock and fixed-core count](../branches/which-prism-guard-words-use-the-same-two-paths.md) and the [calibrated first replacement](../branches/reading-the-guarded-sat-marker-after-both-prism-splits.md). It gives unpadded amplification and a recovered exact rule on small core components.
+
 [Read a path and a closed orbit at the same prism marker](../branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md), family 947. Keeping every inactive suffix in the conditional average gives classical error below 0.24519 on four contacts at degree six. A repeated meeting tests the forced-zero contribution.
 
 [Closed Hall domains](../branches/three-domains-for-earlier-hall-witnesses.md) give the exact certificate cover at $3^h$ by incompatible earlier extensions of 63. The six-block first descent earns 32 runs.

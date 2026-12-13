@@ -14094,3 +14094,14 @@ experiments/check_signed_prism_names_at_a_repeated_orbit.py	947
 lean/MixedPrismTap.lean	947
 decision/sample-a-prism-marker-where-one-path-meets-a-closed-orbit	947
 passage/59c99ba589cf5aa1	947
+branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md	947
+experiments/reading_a_single_viable_pair_in_an_unpadded_six_use_prism_guard.py	947
+experiments/check_unpadded_six_use_routes_and_high_width_contacts.py	947
+lean/SerialPrismPoolMoves.lean	947
+decision/pricing-a-single-viable-route-pair-in-an-unpadded-six-use-prism-guard	947
+passage/1331ab69037cf0a7	947
+branches/one-complementary-split-on-six-hall-pairs.md	040
+experiments/check_one_split_on_six_hall_pairs.py	040
+lean/OneSplitOnSixHallPairs.lean	040
+decision/one-complementary-split-on-six-hall-pairs	040
+passage/dc1237fa99db6e3c	040

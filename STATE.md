@@ -1,5 +1,13 @@
 # Research state
 
+## December 13, 07:44 UTC · Four partial assignments force the Hall loss
+
+[One split](branches/one-complementary-split-on-six-hall-pairs.md) verifies the 27-run bound on the full terminal box. Every one of 4,536 genuine nineteen-name choices can be lost at price four on an appropriate sign. Lean checked the reduction from the seven-corner hypotheses.
+
+## December 13, 07:44 UTC · One viable pair already amplifies the unpadded guard
+
+On [the serial six-use image](branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md), every active core permits $k$ independent changes with $n\le96k+53$. Thus deciding viability suffices for arbitrary inverse-polynomial joint accuracy even with no extra input variables. Small components after mandatory pins give exact expected polynomial time. The unrestricted one-sixth comparison still requires the SAT decision.
+
 ## December 13, 07:40 UTC · A marker shared by a path and an orbit
 
 [Keep all inactive suffixes](branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md) to obtain a classical two-name sampler below 0.24519 total variation at degree six with four surviving contacts and one exceptional triangle. It reads joint absence, including at repeated meetings where the marked position can be off while its partner is already forbidden. The five-contact implication for a path-activation mark is separate.

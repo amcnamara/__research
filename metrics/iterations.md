@@ -1,5 +1,9 @@
 # Iteration ledger
 
+December 13, 07:44 UTC · Family 040. [A terminal box on six pairs](../branches/one-complementary-split-on-six-hall-pairs.md). About seven active minutes including one on prior work. Clean signed archives checked 511 cuts, 75,264 completions, 4,536 legal nineteen-sets and Lean 4.19 at trust zero. No earlier path to the full box is assumed.
+
+December 13, 07:44 UTC · Family 947. [Unpadded serial guards](../branches/a-single-viable-pair-in-an-unpadded-six-use-prism-guard.md). Signed b7078c20, 8cc773a4, 327c199a and 8c35bb5a. About 19 active minutes including one on prior results. Three Lean checks at trust zero, 144 scrambled controls, five complete bipartite minors through side eight and 48 predecoded named lifts over eight service replays. The 107-site counts remain 11,234 and 6,806.
+
 December 13, 07:40 UTC · [Reading the mixed contact](branches/reading-a-path-and-a-closed-orbit-at-the-same-prism-marker.md), family 947. Pilot d06c9aea. About nine active minutes with one on reuse. First exact comparison in 57 seconds. Orbit repeated on the same path gave masses 3,14,3 versus 3,10,5. Dropping zero rows erred by 0.48112 at 64 meetings. Another 144 positions from the prior refusals were accepted exactly. Two decoded frames gave 1/3 physical XOR one after correcting the test expectation for the ordinary singleton sign. Three archive checks at e86cf9c4, including the Lean reuse of `spaced_width`. Proof 82f40896.
 
 December 13, 07:37 UTC · Family 040. [Testing all earlier destinations](../branches/three-domains-for-earlier-hall-witnesses.md). About nine active minutes including one on prior work. Direct raw subsets matched all 19,605 current settings. A clean archive tested 729 stable families and a real nineteen-name voluntary change. Lean 4.19 checked injectivity from the local reset and incompatibility rules at trust zero.
