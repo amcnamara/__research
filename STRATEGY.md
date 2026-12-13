@@ -1,5 +1,7 @@
 # Research strategy
 
+For [large measured antichains](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md), sum each site outside a cover of the Hasse diagram before sampling. Keep the exact price of each retained mask. If the resulting weight is log-supermodular, cardinality slack and minimization against Hamming distance preserve a constant acceptance probability. An explicit support description is needed when values can vanish.
+
 ## December 13 UTC · Preserve the first-index swap
 
 [The cubic check](branches/why-an-absent-prism-label-stays-active-after-contraction.md) separates the field-distance calculation from the reason a contracted slice needs two independent columns. A seven-label instance still satisfies all block and conflict tests after losing symmetry, yet its contraction is rank one. Keep symmetry as a coordinate equality throughout the encoder.

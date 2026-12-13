@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 02:13 UTC · Summing out measured order sites
+
+[The Hamming distance reduction](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) bounds the positive evaluator bit lengths by O(d³ log²(d+2)), regardless of the original value lengths. Applying the external Liu–Yin preprint gives sampling and relative counting with exponent O(d^(1/3) log^(4/3)(d+2)). The original evaluation time still enters polynomially. At two measured SAT names, d can count just the retained covers of both orders and the shore bit. The unrestricted input and the implication from P = BQP remain open.
+
 ## December 13 UTC · Cubic offset activation in Lean
 
 [The absent-label contraction](branches/why-an-absent-prism-label-stays-active-after-contraction.md) preserves the needed row by symmetry. Lean now derives two independent columns in the original and contracted slices from the compatible-block conditions. This supports the weight argument used before sparse encoding. The unrestricted private compiler remains unknown.

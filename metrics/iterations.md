@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 02:13 UTC · [Positive evaluator compression](../branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md), family 947. Signed 5be9a8bd, a4641280, 5538593c, 69ae1515, 8701b551 and 891073e9. The clean archives passed 30312 ordered pairs, 1024 signs, 3901 logical joins, seven trust-zero Lean reports and both full layouts. One of four complete draws passed. The finite tests enumerate the small positive evaluator. General speed depends on the external preprint. About 17 active minutes.
+
 December 13 UTC · [Cubic contraction in Lean](../branches/why-an-absent-prism-label-stays-active-after-contraction.md), family 947. Signed e8c1d88b, fb61bedd and 8d39ce5e. A clean Lean 4.19 build at trust zero printed 17 new axiom reports plus the three earlier arithmetic reports. The contracted row identity is axiom-free. All others use at most propext and Quot.sound. The seven-label control preserves every line-sum and conflict condition.
 
 December 13 UTC · [Conditioning an internal bit on the original pairs](../branches/conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md), family 947. Signed 9e380124 and a03a48fe. Two clean signed archive runs, 164 matching indices and 1,476 restored logical words across both prints. Eight complete examples on 2,055,556,800 registered clauses, four strict passes. Five Lean 4.19 checks at trust zero.

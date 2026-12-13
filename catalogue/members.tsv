@@ -13404,3 +13404,10 @@ lean/CubicPrismActivation.lean	947
 lean/AsymmetricPrismSlice.lean	947
 decision/why-an-absent-prism-label-stays-active-after-contraction	947
 passage/493994e2d12410cd	947
+branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md	947
+experiments/compressing_log_supermodular_weights_with_hamming_distance.py	947
+experiments/sampling_the_measured_prism_after_summing_independent_sites.py	947
+experiments/check_hamming_compression_of_measured_prism_orders.py	947
+lean/HammingOrderCompression.lean	947
+decision/compressing-positive-log-supermodular-weights-beyond-measured-cut-costs	947
+passage/b6e55e54e45b89f5	947

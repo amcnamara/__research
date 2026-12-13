@@ -1,5 +1,7 @@
 # Cancelling opposing prices in the measured SAT prism
 
+[The general evaluator reduction](compressing-positive-log-supermodular-weights-by-hamming-distance.md) removes the same bit-length dependence after summing out sites. It applies even when the retained logarithm has genuine terms of arity above two, and does not require a pairwise graph for the remaining weight.
+
 **Result, family 947.** Grant the external November 2026 Liu–Yin preprint [Theorem 1.2(i)](https://arxiv.org/pdf/2611.06657v1#page=4) and [Theorem A.1](https://arxiv.org/pdf/2611.06657v1#page=39). Take the [acquired implication class](bipartite-counts-from-two-occupied-shores-of-a-measured-sat-prism.md) of measured homogeneous numbered prisms. The signed input consists of the original clauses, observed frame, signed disjoint pairs and the two unobserved names. Each old shore must reduce to a priced implication order or be certified empty. At least one survives. Let \(d\) be the sum of the surviving condensed order sizes plus one if both survive. With printed length \(M\) and requested rational TV accuracy \(0<\epsilon<1\), the [sampler](../experiments/cancelling_large_exponents_in_measured_prism_orders.py) has bit cost
 \[
   \exp\big(O(d^{1/3}\log^{4/3}(d+2))\big)

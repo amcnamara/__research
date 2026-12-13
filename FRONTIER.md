@@ -681,6 +681,10 @@ The independent two-square check at `ad0301b9` covered both square orders and bo
 
 ## Recent results and open questions
 
+## December 13, 02:13 UTC · Positive evaluator size and measured sites
+
+[Sampling the small cover](branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) reduces a tested 146-site combined model to 10 sites. One unmeasured probe returned ground odds 43 to 24 or 43 to 96, verified in both layouts. In the growing family some retained laws require many auxiliary Boolean sites in any pairwise model at high precision. The model lower bound leaves open a direct algorithm for the two-name observable. The sampling exponent uses the external Liu–Yin result.
+
 **December 13 UTC.** [Both column witnesses](branches/why-an-absent-prism-label-stays-active-after-contraction.md) for the sparse affine route now follow in Lean from the binary tensor and absent-label hypotheses. The remaining mathematical steps include the field distance, total encoded weight and the transformation to regular sparse checks. This does not settle the conditional objective.
 
 **December 13 UTC.** [A new observation on a ladder](branches/conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md) changes the physical law by variation 1 − 2⁻¹⁴ even after conditioning its logical bit. The exact edit is available on an otherwise untouched bundle. Overlapping old observations or a rare requested total still require a separate analysis.

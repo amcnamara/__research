@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Compressing log-supermodular evaluators by Hamming distance](../branches/compressing-positive-log-supermodular-weights-by-hamming-distance.md) restores exact weights by acceptance after integer submodular minimization. The exponential factor in the external sampling theorem can use the size of the retained cover. A sign-pattern count prices pairwise representations even with extra hidden sites.
+
 [The surviving absent-label row](../branches/why-an-absent-prism-label-stays-active-after-contraction.md) bridges the compatible-label tensors at 07c55192 to both uses of the column union inequality in CubicPrismOffset. A concrete asymmetric tensor retains two real selectors and zero diagonal totals yet loses that row.
 
 [The internal ladder pin](../branches/conditioning-an-internal-prism-bit-at-fifteen-new-name-pairs.md) compares the four-terminal sampler with independent disjoint edge subsets and a direct census of all 18 service interiors. At a canceled coefficient a fresh signed numerator recovers a 1 to 2 split. The physical correction preserves the rest of the exterior.
