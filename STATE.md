@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 20:39 UTC · Public field values tested in all selector slots
+
+[Simultaneous pinning](branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md) changes the interpolation verdict on small literal cases. On growing guarded YES formulas it still admits every field symbol of the proper binary degree at each nonconstant point. Some fixed false diagonals survive any joint test of at most a small constant times $L/\log Q$ evaluations. Enough independent evaluations with one common tensor force a genuine selection. Choosing their values efficiently remains open.
+
 ## December 13, 20:31 UTC · One signed sum from the written checks
 
 [Both fixed signings and the growing token family](branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md) now have a polynomial decision at the prescribed ordered address. Thirteen free demands leave 2,730 and 1,430 wrong vectors separately and none jointly. Fourteen admit one joint wrong vector, breaking protection. Forty-three leave totals 14 and 29 against the verified interval 15 through 28. The numerical large tests use mandatory projected rows. The full matrix transfer is proved.

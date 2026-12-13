@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 20:39 UTC · Count how many field pins share one tensor
+
+[Use one legal correction per set of field evaluations](branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md). On a guarded SAT source the same false diagonal survives even after imposing each symbol in every remaining slot. Squaring in the reduced evaluation ring gives the joint image of the swapped variables. This retires single-point field filtering as a general public producer. Another method must explain how it acquires consistent values or avoids that list requirement.
+
 ## December 13, 20:31 UTC · Prove the dimension of the projected equations
 
 [Exchange two sites](branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md#finding-the-expression-without-being-told-it) after satisfying one graph and moving the other defect. Every admissible interior weight supplies all exchanges in the relevant field. The projected row is therefore unique up to a scalar. Normalizing at a common label handles individual flips and the offset of the signed count. The real upper and lower bounds must refer to those same literals.

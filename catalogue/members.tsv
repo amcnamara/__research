@@ -14730,3 +14730,9 @@ experiments/check_field_ablation_on_every_numbered_demand_interval.py	947
 branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md	947
 decision/recover-one-bounded-integer-from-both-numbered-charge-projections	947
 passage/783bc07d4db722ee	947
+branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md	947
+experiments/pinning_public_field_lists_through_all_selector_slots.py	947
+experiments/check_false_diagonals_at_the_public_guarded_field_slots.py	947
+lean/FixedFieldPin.lean	947
+decision/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor	947
+passage/ee38c4ffffaa4593	947

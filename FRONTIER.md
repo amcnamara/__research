@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 20:39 UTC · Which selector tests must share a witness
+
+[Pinning a symbol in all other slots](branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md) leaves strength at most $1+\log_2 Q$ on growing guarded YES formulas. At one false diagonal, a linear fraction of the binary label count in simultaneous equations can be necessary. Any direct use of the [field-list decoder](branches/verifying-a-public-pair-without-a-supplied-lift.md#a-test-for-lists-of-field-values) must obtain stronger lists or a consistent global prediction. Generating an actual verified pair still suffices.
+
 ## December 13, 20:31 UTC · When the projected equation is no longer unique
 
 [The shared total](branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md) resolves both ordered growing signs at the prescribed address. A distinct question is whether two high-dimensional projected spaces still reveal a common signed direction on the same support. Known signs reduce to row membership and logarithmic rank allows enumeration. Any recovered direction must still give a decisive integer interval.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Pin entire field symbols in every remaining slot](../branches/pinning-field-symbols-in-every-fiber-of-the-public-selector-tensor.md), family 947. The obstruction survives a fixed false diagonal across many different joint tests. At fixed order a growing guarded source needs $\Theta(L/\log Q)$ evaluations imposed on one tensor to rule out that diagonal. Separate lists fall below the interpolation criterion.
+
 Family 947. [One numbered integer](../branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md) combines the two field projections and the real range on one identified tuple. Exchanged assignments fix the signs, including an unknown common complement. Either prime alone leaves the wrong answer on every stride interval of the original order.
 
 [Public support correction](../branches/what-one-more-incorrect-chain-costs-the-public-pair.md) compares direct splitting to correction, with one false positive crossing the original weight threshold and a 400-error case restored by the list.
