@@ -1,0 +1,13 @@
+{
+  "id": "pinned-syndrome-two-totals-on-one-tap",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem tap (a b c u v q : Bool) :\n ((a ^^ u ^^ v) = q ∧ (b ^^ u ^^ v) = false ∧ (c ^^ u ^^ v) = false ∧\n    (a ^^ b ^^ c) = false) ↔ (a = false ∧ b = q ∧ c = q ∧ (u ^^ v) = q)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-inclusive-quarter-on-two-released-syndrome-rows",
+    "captured_at": "2026-12-13T08:44:24+00:00",
+    "head": "0d969c5f81997c5b313f164c75c7a07d4f6fef4f"
+  }
+}
