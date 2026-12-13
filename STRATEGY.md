@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 06:22 UTC · Keep a common restriction when earlier losses differ
+
+For the [two-by-two continuation](branches/two-different-deletions-before-a-common-hall-restriction.md), report 13 at mask 3 cannot lose a single common edge at price one below both predecessors 7 and 11. The simultaneous certificates occur in a 72-point partial table. Choose different losses leaving 5 and 10, then restrict 3 to the empty mask below both. [Lean](lean/DescendingHallCompanions.lean) verifies this rule, additive product closure and the descent under explicit grid hypotheses.
+
 ## December 13, 06:21 UTC · Count conflicts between legal moves about both constants
 
 [Single and paired changes](branches/the-guarded-prism-when-both-constant-words-satisfy.md#counting-only-dangerous-pairs) at the signed prism guard give inverse-polynomial error classically at any fixed average degree below six. A mixed triple blocks one individual flip on one side and contributes at most one conflict edge on the other. At maximum degree five the reader certifies at least $n/36$ jointly usable changes. The one-clause control at 73,948 spins improves its bound from $97/1152$ to $43/1152$ at both tap signs.

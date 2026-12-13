@@ -13853,3 +13853,8 @@ experiments/check_the_one_sixth_guarded_prism_marker.py	947
 lean/TwoConstantPrism.lean	947
 decision/pricing-the-guarded-marker-when-both-constant-words-satisfy	947
 passage/e23a7a9c471bf26a	947
+branches/two-different-deletions-before-a-common-hall-restriction.md	040
+experiments/check_different_companion_deletions_on_two_rooted_hall_blocks.py	040
+lean/DescendingHallCompanions.lean	040
+decision/testing-one-two-by-two-companion-beside-two-rooted-hall-blocks	040
+passage/f1e3fcdac723429d	040

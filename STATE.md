@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 06:22 UTC · The fifth Hall inversion on side ten
+
+[Two aligned doubles with smaller companions](branches/two-different-deletions-before-a-common-hall-restriction.md) require exactly $14+3m+t$ runs for $m$ independent two-by-two blocks and $t$ independent single cells. At $m=1,t=0$ one 32-input circuit attains 17 runs with five shared NOTs and 8,533 entries including opposite name rails. Both complete words passed 5,981,976 clauses apiece. Reusing the first word after the final change failed exactly clause 5,981,424.
+
 ## December 13, 06:21 UTC · Two known solutions set a one-sixth marker threshold
 
 [Both constant primary words](branches/the-guarded-prism-when-both-constant-words-satisfy.md) give a classical polynomial-time sampler strictly below $1/6$ joint error on every finite guard that admits them. At exactly seven uses each, even a uniform inverse-polynomial improvement would put SAT in BQP. The reduction has connected, proper mixed triples with distinct scopes. Each of the two signed measurement controls has 540 primary names and 207,360 labels. The true floor odds against one default are two and four. No such improved general sampler is supplied.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [Two different deletions before a common Hall restriction](../branches/two-different-deletions-before-a-common-hall-restriction.md). The exact $14+3m+t$ price beside two ff77 roots reaches five NOTs at side ten. The product proof permits a different loss above each corner.
+
 Family 947. [Two constants in the signed guard](../branches/the-guarded-prism-when-both-constant-words-satisfy.md) give the one-sixth threshold after [both prism splits](../branches/reading-the-guarded-sat-marker-after-both-prism-splits.md). The seven-use transfer multiplies only additional assignments. The opposing degree-five bound uses simultaneous moves and the original heat correction.
 
 [Transmit the SAT marker on one cycle of paired prism contacts](../branches/measuring-a-sat-path-on-one-cycle-of-paired-prism-contacts.md), family 947. An exact four-flag transition bounds all unwanted arms after composition. A single transposition on the shift by two gives a separate explicit example. Uniform quantum sampling of the two untouched names below half is equivalent to NP containment in BQP at any fixed positive tolerance.

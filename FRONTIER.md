@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 06:22 UTC · Restore square intersections on the free blocks
+
+The [companion descent](branches/two-different-deletions-before-a-common-hall-restriction.md) closes the cost of arbitrarily many two-by-two permissions beside two ff77 roots. The free side-four pair with at least two switches still lacks a uniform lower bound. Check which square intersections break the [surviving line table](branches/a-triangle-against-a-square-before-the-hall-switch.md) even after the reports can be chosen again. The side-three pair permits a genuine return.
+
 ## December 13, 06:11 UTC · Include missing squares on the two free side-four blocks
 
 [All 961 line pairs](branches/a-triangle-against-a-square-before-the-hall-switch.md) accept a table capped at $15+t$ on the residual even with both switch orders, every aligned double and 319 overfull local reports. Restoring the square constraints breaks its empty-switch slice. The claim of $18+t$ runs remains open at $t\ge2$. The [eleven-run example](branches/a-return-saves-one-inversion-on-two-three-by-three-hall-blocks.md) also rules out a direct appeal to additivity on smaller free blocks. A separate open test uses a two-by-two companion that has different legal deletions at two previous settings.
