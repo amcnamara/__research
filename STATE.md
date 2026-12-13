@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 08:24 UTC · Five square reports leave at most three targeted losses before a change of block
+
+[The majority table](branches/a-majority-after-the-last-of-five-hall-squares.md) passes 1,052,672 triple tests and all level comparisons on 162,883,840 inputs. Its names cannot extend at 27 runs if it keeps serving the first block until empty. The full optimum stays between 27 and 28.
+
 ## December 13, 08:21 UTC · Empty fork masks across all thermal trials
 
 [Serial scan audit](branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md) verified the disjoint mask counts from signed rows. The five-unit control has 31 empty initial masks and one core with 89,411,558,400 completions. Its mean mask starts per decision-only floor call are 32/131.

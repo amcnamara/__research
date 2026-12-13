@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 08:24 UTC · Hold the same four punctures throughout the first block's losses
+
+[The initial majority](branches/a-majority-after-the-last-of-five-hall-squares.md) can lose at equal price in either direction. Select the tail by its height at the empty first block. [Lean](lean/FiveHallVotes.lean) bounds the number of further targeted losses until a tag must change even with a live first block.
+
 ## December 13, 08:21 UTC · Empty fork masks across all thermal trials
 
 [Serial scan audit](branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md) accounts for thermal restarts by dividing per-trial work by success probability. The additive three in the initial population absorbs the extra calls at the registered strength.

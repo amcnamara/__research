@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 08:24 UTC · Can both vote-dependent exits share a lower continuation?
+
+[At first mask 485 or 500](branches/a-majority-after-the-last-of-five-hall-squares.md) test how leaving a live block interacts with later returns and the same high tail. Grant the upper labels only at prices four and five. Keep the five-singleton threshold separate from an additive conjecture.
+
 ## December 13, 08:21 UTC · Empty fork masks across all thermal trials
 
 [Serial scan audit](branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md) gives a sharp bound on every fixed positive integer moment of mask starts. One positive unit forces exponential variance at bounded mean in the published decision-only order. No entire-word draw follows.

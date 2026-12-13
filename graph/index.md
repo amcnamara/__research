@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [A majority on five Hall squares and the compulsory early change of block](../branches/a-majority-after-the-last-of-five-hall-squares.md). Extended labels pass all tested comparisons, while exhaustion with the same tail forces at least 28 runs.
+
 [Serial scan audit](../branches/how-many-empty-fork-masks-an-exact-prism-draw-visits.md) independently counted active cores and verified both signed offsets through thermal retries. The first half of the serial masks can be empty on a one-unit input.
 
 Family 947. [One orientation for unbounded selector contacts](../branches/recovering-one-horn-orientation-for-many-selector-prism-attachments.md) combines signed subsumption with an interior forest that remains valid after arbitrary occurrence deletion. The least-model search works at all primary prefixes despite exponential visible patterns and nonbinary projections.

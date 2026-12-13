@@ -14209,3 +14209,8 @@ experiments/check_the_full_thermal_retry_charge_for_a_serial_prism.py	947
 experiments/check_higher_moments_of_empty_prism_fork_scans.py	947
 decision/how-many-empty-fork-masks-an-exact-prism-draw-visits	947
 passage/cac567f934722dd9	947
+branches/a-majority-after-the-last-of-five-hall-squares.md	040
+experiments/check_majority_at_the_last_square_of_five_hall_blocks.py	040
+lean/FiveHallVotes.lean	040
+decision/testing-whether-five-free-hall-blocks-need-the-third-extra-run	040
+passage/02172bd6c7500632	040
