@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 21:23 UTC · Read shared axes by decreasing multiplicity
+
+[Quotient the affine forms by the literal pairs](branches/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts.md). A shared pair coordinate always enters a greedy basis before any combination involving it. The three-term expansions therefore isolate the variable triples. Two simultaneous axis replacements can change the apparent corner, but ordinary and terminal chain clauses resolve every such choice on the growing charge examples.
+
 ## December 13, 21:21 UTC · Check whole carrier records
 
 [Test each discovered triple against the global field equations](branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md#what-is-recovered). One digit can be fixed even when all three indicator coordinates vary. Given the resulting trit tables, ordinary affine elimination ties the public constructor.

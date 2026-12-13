@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Reading the charge after all conflicts are erased](../branches/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts.md) on the free single and pair relaxation gives the two signed residues and token interval on identical observed labels. A four-clause collision separates that reconstruction from identifying every signed row of an arbitrary formula.
+
 [Coupled ternary grids](../branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md) link [the larger unit closure](../branches/what-the-first-random-label-costs-on-public-prism-equations.md) to the [affine trit dictionary](../branches/mixed-characteristic-masks-of-live-trits.md). [Lean](../lean/TernaryShiftRecovery.lean) checks the torus inverse using commuting translations.
 
 Family 947. [Repeated demand terms](../branches/three-copies-of-a-demand-site-in-one-bounded-integer.md) let one integer read both graph families. Three copies per site suffice with full support and two with omissions. A split at five defeats the earlier product cutoff on the same written inputs.

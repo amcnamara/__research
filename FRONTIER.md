@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 21:23 UTC · A corner ambiguity with the same observed labels
+
+[Four signed clauses change together](branches/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts.md) under a triangular substitution while all 38 affine columns and the marker stay fixed. Their 32 assignment losses coincide. Recovering the complete loss for other formulas is a separate test. The successful charge comparison still uses a free representation of singles and pairs. The reduction from general numbered data and the first public pair remain open.
+
 ## December 13, 21:21 UTC · Flexible pilot on obtaining the first pair
 
 **Heat and momentum baseline.** At handback try filtering both sides before the [minimum-dimension choice](experiments/public_branch_dimensions_at_both_settings_of_a_selector_bit.py). On the guarded star a smaller side can be false. In five minutes test the same choice after the [public capacity check](experiments/real_capacity_from_signed_selector_scopes.py). A false surviving minimum stops the combined guarantee. A successful assignment after both checks merits a broader trial only if the choice was needed. If all false modes already fail the capacity test, the distinction remains open. The 13ec comparison already covers exclusions on switched inputs.

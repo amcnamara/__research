@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 21:23 UTC · The shared sum survives erasing every conflict
+
+[On the sparse affine promise](branches/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts.md), anonymous columns and the marker recovered all 121,297 distinct forbidden settings after deleting 2,568,615 pair conflicts at 43 sites. A second affine change preserved the same signed expression in the observed coordinates. The interval kept 15 or 28 on the honest settings and excluded 14 and 29 on both wrong trials.
+
 ## December 13, 21:21 UTC · Recover all signed trits when a switch pin stalls
 
 [Projecting to actual one-of-three records](branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md) produces the unique SAT word and a verified public pair on a growing family. Individual affine bits leave two free coefficients per grid position. The earlier larger-closure rule misses even with the correct switch and every shifted copy merged.

@@ -14898,3 +14898,11 @@ branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md	9
 experiments/check_shifted_ternary_grids_on_public_prism_rows.py	947
 decision/testing-public-ternary-charge-recovery-when-neither-switch-branch-propagates	947
 passage/956b69d555f39f41	947
+branches/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts.md	947
+experiments/quotient_planes_in_anonymous_diagonal_forms.py	947
+experiments/check_quotient_planes_from_only_shuffled_forms.py	947
+experiments/signed_corners_of_unmarked_affine_planes.py	947
+experiments/check_charge_decisions_without_pair_conflicts.py	947
+lean/ThreeEdgeBasis.lean	947
+decision/reading-the-shuffled-charge-support-from-affine-forms-without-pair-conflicts	947
+passage/21f84ca6b9d3e1e9	947
