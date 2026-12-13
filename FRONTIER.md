@@ -1,5 +1,13 @@
 # Research frontier
 
+## December 13, 21:21 UTC · Flexible pilot on obtaining the first pair
+
+**Heat and momentum baseline.** At handback try filtering both sides before the [minimum-dimension choice](experiments/public_branch_dimensions_at_both_settings_of_a_selector_bit.py). On the guarded star a smaller side can be false. In five minutes test the same choice after the [public capacity check](experiments/real_capacity_from_signed_selector_scopes.py). A false surviving minimum stops the combined guarantee. A successful assignment after both checks merits a broader trial only if the choice was needed. If all false modes already fail the capacity test, the distinction remains open. The 13ec comparison already covers exclusions on switched inputs.
+
+**Alternative.** Give 7f81 `obtaining-both-public-addresses-after-recovering-a-numbered-demand-sum`. In five minutes start from shuffled signed clauses on the [growing token family](branches/one-bounded-integer-from-the-numbered-cubic-syndrome.md). Grant the [two small eliminations](branches/one-numbered-demand-support-in-two-independent-eliminations.md) and test whether a surviving aggregate buys a complete assignment without any named marker, graph or supplied demand list. Require both physical verifications on positives and polynomial cost on either outcome. One invalid extension would refute that lifting rule. A solution using the hidden token order would leave the test open. The other common-sum tests decide or orient a marked expression. The growing-prime test has a separate alphabet target.
+
+**Select the alternative directly.** This 7f81 pilot assignment turns the joint integer into a possible input to the public producer. It tests the step beyond a prescribed mark on inputs with many choices. The baseline is confounded by a cheap clique obstruction on the known star. No draw. Compare direct local completion, preserve both budget calculations and review at twenty active minutes. The baseline is unassigned.
+
 ## December 13, 21:21 UTC · Past the coupled ternary grids
 
 [The ternary constructor](branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md) exploits three-letter groups discoverable from pair exclusions and a clause. All their numberings are affine. Larger alphabets and public formulas with no such groups still require a separate source of information.
