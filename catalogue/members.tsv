@@ -15211,3 +15211,10 @@ experiments/checking_public_row_products_against_rejected_cycle_sums.py	947
 lean/AffineSupportFromPairsOfRejectedWords.lean	947
 decision/separating-a-mixed-public-condition-by-triple-sums-of-rejected-words	947
 passage/e4cb94b72622520b	947
+branches/recovering-paired-demand-signs-when-only-normalized-diagonals-remain.md	947
+experiments/paired_token_banks_from_the_normalized_diagonal_alone.py	947
+experiments/check_the_normalized_paired_rows_with_hidden_link_reversals.py	947
+lean/HiddenLinkOrientation.lean	947
+experiments/check_the_first_modulus_on_the_paired_demand_printer.py	947
+decision/recovering-paired-demand-signs-when-only-normalized-diagonals-remain	947
+passage/27cee822d76199e9	947

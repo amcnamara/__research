@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 22:35 UTC · Recover links before orienting the sum
+
+[Partition the leaves by their affine dependencies](branches/recovering-paired-demand-signs-when-only-normalized-diagonals-remain.md) and retain one fewer coordinate per row. The unmated columns in their span with the sites identify links and collisions. Orient at the five-color shifts, propagate the link signs, and use the number of reversed sites modulo thirty. Whole-group reversal preserves both field residues.
+
 [Multiply two evaluations by a polar column](branches/reading-a-mixed-public-equation-from-affine-support-identities.md#a-linear-consequence-from-an-arbitrary-odd-sum). The identities on row selectors telescope along any odd sum of rejected assignments ending in a genuine word. Linear elimination on supports of size at most three suffices irrespective of the number of summands. Other methods can still find words when this calculation has no mask.
 
 ## December 13, 22:34 UTC · List a mixed filter at fixed rank

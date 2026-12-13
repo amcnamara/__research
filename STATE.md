@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 22:35 UTC · One effective total after paired link reversals
+
+[Normalized diagonal forms and the marker alone](branches/recovering-paired-demand-signs-when-only-normalized-diagonals-remain.md) recover every token list, hit, partner exclusion and site reversal in the paired printer. Two signings gave effective totals 45 and 58. Four complete zero-loss words had raw counts 15 or 75, and 28 or 88. Both wrong markers failed the same interval test.
+
 ## December 13, 22:34 UTC · Long sums expose a public condition
 
 [The affine support of a product](branches/reading-a-mixed-public-equation-from-affine-support-identities.md) gives a cubic calculation recovering the hidden output functional if any accepted word lies in the affine hull of the rejected base words. The computation uses no supplied examples. Odd cycles need arbitrarily long sums for that criterion. Signed 4,604-clause controls at growing rank gave words and a first verified pair by the existing split. Pure product presentations can defeat the separating calculation.

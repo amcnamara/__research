@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 22:35 UTC · Which positions survive the missing graph
+
+[The paired test](branches/recovering-paired-demand-signs-when-only-normalized-diagonals-remain.md) works on the unpinned diagonal forms. At the ordered entrance any permutation of the internal labels still forces a modulus witness at the first 103-site field and for all sufficiently large paired inputs. The finite check used restricted forms and exact field arithmetic. The public first pair and arbitrary physical relabeling remain open.
+
 [When the affine hull meets a true word](branches/reading-a-mixed-public-equation-from-affine-support-identities.md), the public coefficient test works at unbounded codimension. At 352 and 348 clauses the five generator products defeat every linear consequence common to products. The separate fixed-rank list succeeds on both. Test direct assignment recovery when this obstruction and the number of missing dimensions grow together.
 
 ## December 13, 22:34 UTC · List a mixed filter at fixed rank
