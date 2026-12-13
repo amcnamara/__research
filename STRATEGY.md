@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 13, 07:00 UTC · Charge the complete decision on the two names
+
+Retain the [combined rule](branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md) and the [binary component extension](branches/branching-on-a-recovered-binary-component-with-few-allowed-assignments.md). When a large group can be replaced by a polynomial list of its effects, first show how to find that list from the received clauses, how to reject an unaffordable search and how to test an arbitrary original prefix. A satisfying residual may have many private completions. Enumerating only one per effect would change the sample. Use the original primary prefix tree and the first-replacement law.
+
+Separate efficient prediction from sector counting. On mixed clauses, compare the guaranteed number of legal changes with the requested accuracy before searching for assignments. On open paths, optimize a relative weight only after removing shared conditions. Keep the two [fixed-order phase](branches/the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md) questions separate. Large support for paired inputs constrains a reduction. Decoding a typical received word needs control of errors on overlapping lines.
+
 ## December 13, 07:12 UTC · Compress the identical columns before bounding overlap
 
 [Parity replacement on the free pairs](branches/the-entropy-of-arbitrary-pairs-of-reached-sat-syndromes.md) leaves at most two pad bits plus the tensor dimension to pay for alternative representatives. Two binary balls at minimum normalized distance now give matching exponential rates. This permits arbitrary address pairs, beyond common shifts preserving all real lifts.
