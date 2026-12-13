@@ -13131,3 +13131,9 @@ experiments/general_graph_perfect_matching_counts_for_prism_ports.py	947
 experiments/check_general_matching_marked_updates.py	947
 decision/sampling-signed-two-use-prism-ports-by-general-perfect-matchings	947
 passage/bfc2fe944fcaeb52	947
+branches/linear-coupling-between-recovered-quadratic-sat-factors.md	001
+experiments/linear_couplings_of_hidden_quadratic_sat_factors.py	001
+experiments/check_linear_couplings_of_hidden_quadratic_sat_factors.py	001
+lean/CoupledQuadraticPairCycle.lean	001
+decision/recover-original-sat-witnesses-at-small-linear-cut-ranks	001
+passage/913440c458778698	001

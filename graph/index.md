@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Linear couplings between recovered quadratic factors](../branches/linear-coupling-between-recovered-quadratic-sat-factors.md) allow exact original SAT counts and witnesses via incoming and outgoing linear values. Every scalar site already has a Schur witness when coupled arbitrarily to other scalar sites. A pair with a missing output has a full-row cycle obstruction at width four, verified on both target signs. Family 001.
+
 Family 947. [Signed two-use ports](../branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) reduce ground counting on both shores to unweighted perfect matchings with local multiplicity factors. A ten-bundle check gives a ground XOR probability of 2/5 on each original printer. The growing sampler invokes the external general matching FPRAS.
 
 Family 947. [Exact mixed-table sampling](../branches/exact-sampling-without-a-count-on-mixed-prism-blocks.md) uses the projected pair law, a sharper derivative bound and a collision of independent ground draws. [Signed continuations](../branches/which-centered-prism-observations-survive-a-further-exact-one-constraint.md) separate centered pair fits from the triple and test the conditional calculation against both original clause formats.

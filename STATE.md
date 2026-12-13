@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 00:37 UTC · Coupling the arithmetic factors
+
+[Two-way messages on recovered polar factors](branches/linear-coupling-between-recovered-quadratic-sat-factors.md) count and restore original signed SAT witnesses at logarithmic cut width and local output dimension. The new method retains global rank 20 at width four. At ten sites the two targets on 2,808 triples gave 1,536 and zero words. On the dense scalar family a cheaper Schur construction already found a witness. The unrestricted quantum sign estimator remains open.
+
 ## December 13, 00:34 UTC · Signed ports and parity on the two old shores
 
 The [signed two-use construction](branches/signed-two-use-prism-ports-as-general-perfect-matchings.md) at 15804486 acquires unweighted general matching graphs from the measured numbered input. Both signs and the shore multiplicities survive. With the external LM-GPM counting theorem, this gives a polynomial expected-time classical sampler for the complete ordinary law on the recognized family. Flipping one observed target moved the two-name ground XOR probability from 13/17 to zero in both layouts. A ten-bundle parity gave 2/5. Two bare draws exceeded the native cutoff. The exact tests exercised small minors and the local updates, leaving the asymptotic mixing bound external.
