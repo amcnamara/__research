@@ -13355,3 +13355,11 @@ experiments/check_four_port_pivots_and_restored_internal_label_sums.py	947
 lean/PrismFourLegPivot.lean	947
 decision/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids	947
 passage/524ed3d5e2d9b55d	947
+branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md	947
+experiments/check_exact_dyadic_rewinds_at_the_affine_slot_boundary.py	947
+experiments/rewinding_a_known_caller_with_live_affine_prism_slots.py	947
+experiments/check_entangled_interleaved_affine_prism_callers.py	947
+experiments/check_transcript_lists_of_interleaved_affine_choices.py	947
+lean/CrossingSlotWeights.lean	947
+decision/simulate-the-channel-of-a-written-prism-caller-by-rewinding-crossing-choices	947
+passage/d33117c5c12f9ae9	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 01:54 UTC · A caller that can be reversed
+
+[The bounded-overlap caller test](branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md) passes by exact interval simulation. Even all-file disclosure at the end leaves the output computable for a caller with a short causal list of choices. The private circuit required for the ordinary SAT implication must work across callers. The next test asks whether that implication needs dense binary checks or a long offset. Charge every auxiliary wire before comparing possible delays.
+
 ## December 13, 01:45 UTC reserve · Tests for the next handbacks
 
 The board had seven active researchers and no ready tickets at revision 1084. At revision 1092 seven offers were ready alongside seven active claims. The intervening ordinary rare-parity claim is separate. Each offer allows 8–12 active minutes for the first decision. Aim to return the signed evidence by 02:45 UTC. Leave the active leases in place through handback.

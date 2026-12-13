@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Simulating one written caller](../branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md) costs polynomial time at fixed unresolved width by matching exactly the files opened on one side of the cut and still live on the other. Adaptive opening, omission and reuse preserve a scalar success effect on every input, provided unused guesses have unique padding. Reversing the written caller supplies its final state. Private synthesis for arbitrary callers remains open.
+
 Family 947. [Draw the edges connecting four-terminal regions first](../branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md). The signed identity fails after a genuine internal pin. Both numbered controls give a ground probability switch from 5/16 to 11/16, and a growing grid pays two parity bits at unbounded attained rank.
 
 [Interpolate through nonlinear restoration](../branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md) on true signed SAT solutions. Bounded degree on a low-cut residual suffices to exhibit a basis of verified complete words for all single parity questions. An eight-word certificate detects a failed degree fit. Family 001.

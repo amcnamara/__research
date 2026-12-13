@@ -1,5 +1,7 @@
 # Research strategy
 
+For [interleaved file choices](branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md), divide the caller in time. Fix an incoming file as concrete data and check its class only at the ancestor responsible for it. Force every unused guess to zero, including slots reopened later. Otherwise the filtering probability can depend on the unknown user state. A short causal list of eventual classes can also suffice even at unbounded overlap.
+
 For [four terminal contacts](branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md) find the square components and reduce all private parity rows before testing each signed table. Unrank the edges outside those interiors first. After they are fixed use suffix Walsh products to sample the residual shared labels jointly, then restore each original interior by its own planar matching sums.
 
 For a [restored observation](branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md) on a low-cut product, propagate representatives for degree 2d and test each quadratic back-substitution for degree d by interpolation on those actual solutions. Include every free digit. An inconsistent degree fit has a certificate of real parameter points and a detected coordinate. Exact filtered counts and sampling at exponentially rare signs require further arguments.

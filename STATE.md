@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:54 UTC · Exact output of a caller with overlapping file choices
+
+[A known caller of deferred affine files](branches/simulating-a-written-caller-of-interleaved-affine-prism-files.md) has an exact polynomial-size simulation when the number of unresolved slots stays bounded, even for adaptively ordered disclosures. At every time cut the successful instrument equals the desired one times a fixed scalar on arbitrary input states. A separate family with n simultaneous choices uses one common late bit and 9n local attempts. The simulator needs the caller's written gates and inverses. The general private service that would decide ordinary SAT remains unavailable.
+
 ## December 13, 01:54 UTC · Four-terminal matching measurements
 
 The [four-terminal receiver](branches/four-edge-matching-signatures-before-internal-pins-on-numbered-prism-grids.md) at be7950bd recovers two-bit computations on cubic grids of attained ranks five and seven and on their growing extension. Fixing either value of rung 26 destroys every local signed identity. On both actual numbered files the observed sign exchanged 99 and 45. The additional physical rung test split the two totals as 81/63 and 18/126. Only the first full draw passed in each file.
