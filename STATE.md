@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 19:04 UTC · One transferable assignment under the six-block switch
+
+[The two overlapping Hall triples](branches/how-many-hall-profiles-transfer-between-two-triples.md) can have no common ordinary assignment on 236. Adding the complementary 145 test forces one with the earlier terminal levels. Both switch orders still leave 33 versus 34 runs open.
+
 ## December 13, 19:03 UTC · One quadratic block on the coupled coloring guard
 
 [Both selector solvers](branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md) recover the 312-clause control, with 9,534,477,525,804 marked words. The two 904-name controls have 54 distinct directions at cographic cap 39. The quadratic routine has width zero but one rank-18 block, giving 36 or zero colorings by enumeration. All 508,667,114 measured pairs per control passed the numbered replay at each polarity, using exact lane groups and the known frame. The repeated native clauses are implicit.

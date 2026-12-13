@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 040. [How many Hall profiles transfer between two triples](../branches/how-many-hall-profiles-transfer-between-two-triples.md). One common ordinary assignment is tight on 236 after adjoining its complement to the overlapping tests.
+
 [Coupled selectors](../branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md) join the [signed private weights](../branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md) to the cographic and quadratic comparators. [The centroid lemma](../lean/CoupledFlowCentroid.lean) prevents any polar splitting on three-edge-connected cubic inputs. A cut tree controls affine pinning. The two signs and the eight-cycle control distinguish a representation failure from colorability.
 
 [Six-contact calibration](../branches/calibrating-the-six-closed-prism-contacts-at-the-true-temperature.md) checks incidence counts, both marker signs and independent adaptive thresholds. The sharper 80-level comparison drops the trial multiplier from 2,500 to 15.

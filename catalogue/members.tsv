@@ -14387,3 +14387,8 @@ experiments/check_the_classical_solvers_at_the_coupled_prism_marker.py	947
 lean/CoupledFlowCentroid.lean	947
 decision/testing-the-classical-solvers-on-the-recovered-coupled-coloring-guard	947
 passage/6dd9e27a45a020e0	947
+branches/how-many-hall-profiles-transfer-between-two-triples.md	040
+experiments/check_two_triples_linked_across_the_hall_switch.py	040
+lean/PairedHallProjections.lean	040
+decision/linking-two-different-triples-across-the-six-block-hall-switch	040
+passage/b7d8a3872d65fc67	040

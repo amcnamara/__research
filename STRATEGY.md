@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 13, 19:04 UTC · Intersect the complementary switched Hall tests
+
+[An ordinary parent](branches/how-many-hall-profiles-transfer-between-two-triples.md) at the second puncture rules out a switched high at the first unless the combined prefix was omitted. [Lean](lean/PairedHallProjections.lean) checks the equal-level comparison.
+
 ## December 13, 19:03 UTC · Price the largest local block separately from the interface
 
 [The polar calculation](branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md#why-the-polar-block-cannot-split) gives a single block on both coupled flows of any simple three-edge-connected cubic graph. Lean checks the decisive determinant argument. On cyclically five-edge-connected graphs with $v\ge10$ vertices, restricting by fewer than $(v-2)/98$ independent affine conditions still leaves too many directions for the cographic solver. Charge any further implied pins and identify the operation that changes the representation before retrying these two tests.

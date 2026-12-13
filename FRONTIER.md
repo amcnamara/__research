@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 13, 19:04 UTC · A second Hall profile after the switch
+
+[The 972-input table](branches/how-many-hall-profiles-transfer-between-two-triples.md) passes thirteen projections on both layers with just one assignment transferable on 236. It fails 156 for every possible high answer. Allow all retained replies to change before deciding whether the earlier level pattern suffices.
+
 ## December 13, 19:03 UTC · A positive reduced control after both representation tests fail
 
 [Generalized Petersen graphs](branches/where-the-classical-solvers-stop-on-coupled-edge-colorings.md#a-growing-reduced-control-with-a-cheap-classical-solution) of parameters $h^2-1,h$ for even $h\ge8$ have girth eight and growing grid minors. Eight-cycle incidence recovers a matching. One flip leaves two even cycles. The signed input test returned full primary words through 69,933 clauses. Grant this cheap coloring and the established Castagna–Prins result. A uniform decision or direct joint sampler on unrestricted reduced inputs remains open.
