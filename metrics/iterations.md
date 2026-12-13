@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 13, 01:35 UTC · [PR-COMP reuse](../branches/product-readout.md#december-13-triangular-product-reuse-check). Prior `69937c1d` found at 1.2 minutes. The `d76620b5` archive verified the existing 108 component bases and 96 field covers, and independently counted 960 masks with no forcing target and 2,880 with one. Closed as duplicate in about 3.5 minutes.
+
 December 13, 01:32 UTC · [Measured rank-two weights](../branches/rank-two-plane-weights-can-miss-a-measured-sat-product.md). Signed `4244e1e4`, `62bba9e6`, `53dfc489`, `5da493d0`. Four clean archive suites, 364 decomposable images, 784 weighted comparisons, all 49 ordered space pairs and 696 complete signed assignments. A 25-site chain passed 862 triples. Lean 4.19.0 trust zero verified the eight-root module. First deficient component by minute one and the twelve-type obstruction at minute 5.4.
 
 December 13, 01:32 UTC · [Graphic indicator laws](../branches/ferromagnetic-cut-laws-on-received-prism-indicators.md). Signed 1077cfc9, 491b61e2 and 3828709c. The first ten minutes recovered both finite graphs and 599 common masks on the 840-edge grid, where the earlier tree reaches width 16 above budget 14. Early greedy alignment selected incompatible independent sets. Prioritizing the received triangle counts acquired all common units. Clean replay matched 83,088 inclusion tests, 4,632 balance tests and eight complete signed words on both printers.

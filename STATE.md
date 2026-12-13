@@ -1,5 +1,9 @@
 # Research state
 
+## December 13, 01:35 UTC · Earlier coverage of triangular field products
+
+[PR-COMP](branches/product-readout.md#pr-comp-degree-preserving-composition-and-deterministic-witnesses) already recovers the affine span of witnesses for the proposed triangular case. The signed chart and pullback compose directly. The local 3,840-case check is a confirmation.
+
 ## December 13, 01:32 UTC · What a rank-two evaluation sees
 
 [Rank-two plane weights](branches/rank-two-plane-weights-can-miss-a-measured-sat-product.md) give an exact polynomial-time evaluation of the corrected legal sum, including translations. A fixed choice independent of the coefficients detects a random feasible chain on 2r+1 sites with probability at most (11/12)^r. The failure extends to scalar-feedback lists. The chain has an easy witness from its equations. Instance-dependent choices for general products remain open.

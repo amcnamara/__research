@@ -13302,3 +13302,6 @@ lean/MeasuredAffinePlaneKernel.lean	001
 experiments/check_visible_measured_products_in_a_signed_rank_two_chain.py	001
 decision/price-rank-two-plane-weights-for-one-measured-sat-product	001
 passage/a5279e3f816dccfa	001
+experiments/check_forced_bits_of_one_four_element_product.py	815
+decision/recheck-pr-comp-for-measured-triangular-four-element-products	815
+passage/b295ff4f3076e745	815

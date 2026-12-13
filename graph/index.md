@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[PR-COMP on triangular four-element products](../branches/product-readout.md#december-13-triangular-product-reuse-check) covers the proposed affine basis by direct composition with the earlier signed reader. Local forces checked separately. Prior coverage, family 815.
+
 [Classify rank-two plane weights](../branches/rank-two-plane-weights-can-miss-a-measured-sat-product.md) on a measured field product. One legal parity is evaluable, but exponentially many coefficient-independent tests may be needed even though the union spans. The twelve small tests give a signed chain with an easy assignment. Family 001.
 
 [Sparse graphic generators](../branches/ferromagnetic-cut-laws-on-received-prism-indicators.md) give an exact prism sampler by labelled graph recognition, monotone bonds and direct products of insertion probabilities. A shared-basis alternative needs at most two expected draws on the growing grid. Every cell contributes one necessary extra rank to any two-use linear base on the same pair letters.
