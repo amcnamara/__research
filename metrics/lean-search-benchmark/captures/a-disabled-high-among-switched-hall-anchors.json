@@ -1,0 +1,13 @@
+{
+  "id": "a-disabled-high-among-switched-hall-anchors",
+  "family": "040",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a family of enabled binary Hall labels forced constant on every refinement fixing a live bit, remove the inactive antipode. If the remaining extensions intersect through shared live bits, show all labels coincide. What if an enabled guard can kill that common ordinary label?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-untouched-terminal-when-all-live-hall-answers-are-switched",
+    "captured_at": "2026-12-13T19:50:22+00:00",
+    "head": "7fd0651badf1a0c29d46735eb18ac0a703d6162f"
+  }
+}
