@@ -1,0 +1,13 @@
+{
+  "id": "odd-complement-repairs-after-prescribing-matching-ports",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a list of independent perfect matching completion choices (good, bad) with 21 * good ≤ 83 * bad for each fixed port mask, show that the number W of tuples hitting at most k bad blocks satisfies 208^m * W ≤ 2^k * 187^m * total, where m is the length. A bad block leaves a closed odd cycle in the complementary two-factor.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/sampling-the-coupled-coloring-marker-after-reducing-the-cubic-graph",
+    "captured_at": "2026-12-13T18:46:18+00:00",
+    "head": "8eff0e85e753ad3ce83a2a4257795b9e03ada1e9"
+  }
+}
