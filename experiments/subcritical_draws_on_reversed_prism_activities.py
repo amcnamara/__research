@@ -83,9 +83,9 @@ def _demand(v,active,pairs,rng,work):
             return False
 
 
-def normalized(v,active,pairs,rng,work):
+def normalized(v,active,pairs,rng,work,request=_demand):
     """Occupation divided by mu/(1+mu), with an explicit stack for long chains."""
-    pending = [_demand(v,active,pairs,rng,work)]
+    pending = [request(v,active,pairs,rng,work)]
     value = None
     while pending:
         try:
@@ -94,24 +94,27 @@ def normalized(v,active,pairs,rng,work):
             pending.pop()
             value = reply.value
         else:
-            pending.append(_demand(u,env,pairs,rng,work))
+            pending.append(request(u,env,pairs,rng,work))
             value = None
     return value
 
 
-def primary_bit(v,active,pairs,rng,work,scale=F(1)):
+def primary_bit(v,active,pairs,rng,work,scale=F(1),request=_demand):
     mu = active[v]
     work.roots += 1
     return (toss(scale*mu/(1+mu),rng)
-            and normalized(v,active,pairs,rng,work))
+            and normalized(v,active,pairs,rng,work,request))
 
 
 class BranchKernel:
     """The receiver supplies folded unaries and distinct, loop-free, oriented pairs."""
+    limit = 2
+    request = staticmethod(_demand)
+
     def __init__(self,weights,edges):
         edges=tuple(edges)
-        if any(x<=0 or y<0 or y>2*x for x,y in weights.values()):
-            raise ValueError("recovered activity outside [0,2]")
+        if any(x<=0 or y<0 or y>self.limit*x for x,y in weights.values()):
+            raise ValueError(f"recovered activity outside [0,{self.limit}]")
         if any(u==v for u,v,t in edges):
             raise ValueError("fold loops into the supplied unaries")
         self.scale,_,self.pairs=prepare_tables({v:(1,1) for v in weights},edges)
@@ -122,7 +125,7 @@ class BranchKernel:
         active=self.active.copy()
         result={}
         for v in self.active:
-            bit=int(primary_bit(v,active,self.pairs,rng,work))
+            bit=int(primary_bit(v,active,self.pairs,rng,work,request=self.request))
             if not condition(v,bit,active,self.pairs):
                 raise ArithmeticError("a forbidden branch was chosen")
             result[v]=bit
@@ -138,7 +141,7 @@ class BranchKernel:
         def sample(index):
             v,env=environments[index]
             work.scaled += 1
-            return primary_bit(v,env,self.pairs,rng,work,F(3,2))
+            return primary_bit(v,env,self.pairs,rng,work,F(self.limit+1,self.limit),self.request)
         return sample
 
 

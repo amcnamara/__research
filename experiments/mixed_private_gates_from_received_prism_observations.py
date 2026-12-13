@@ -51,8 +51,8 @@ def eliminate_private(roots,tables):
         active.remove(v)
 
 
-def orient_core(roots,factors,kernel_type=ExactPairs):
-    """Infer one common heavy corner per endpoint from all its combined pair tables."""
+def group_core(roots,factors):
+    """Combine parallel pairs in one order before choosing any vertex signs."""
     scalar = 1
     unary = {v:[1,1] for v in roots}
     binary = defaultdict(lambda:[1,1,1,1])
@@ -71,6 +71,12 @@ def orient_core(roots,factors,kernel_type=ExactPairs):
             raise ValueError("surviving row has more than two active neighbors")
     if not scalar or any(not any(w) for w in unary.values()):
         raise EmptyShore("a constant or unary factor vanishes")
+    return scalar,unary,binary
+
+
+def orient_core(roots,factors,kernel_type=ExactPairs):
+    """Infer one common heavy corner per endpoint from all its combined pair tables."""
+    scalar,unary,binary = group_core(roots,factors)
     frame = {}
     edges = []
     for (u,v),table in sorted(binary.items()):
