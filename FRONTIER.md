@@ -1,5 +1,15 @@
 # Research frontier
 
+## December 13, 01:45 UTC reserve · Flexible pilot at the next handback
+
+**Heat and momentum baseline.** Test the two-name marker when any two service triples share at most one variable. The [three positive partitions](branches/three-positive-service-occurrences-at-two-unmeasured-sat-prism-names.md) at `48154c60` repeat both auxiliary names in two triples. At `949d4c9b` the independent check reaches the two original taps after one transposition on that layout. In 8–12 active minutes grant the linearization gadgets in [Döcker et al., v1, §5](https://arxiv.org/pdf/2611.31145v1#page=14) and compare their extension counts when the external bit is zero and one. Check the doubled repeated-variable control under both successor permutations. A uniform extension carrying one common default and the original taps would bring the conditional SAT test to linear service triples. A bias depending on the external bit would stop direct substitution unless its product is constant across the three partitions. A logical count without physical multiplicities leaves the transfer open.
+
+**Alternative.** The [restored parity reader](branches/the-degree-of-a-restored-sat-observation-on-the-actual-product-fiber.md) at `965f4629` answers one parity at a time. In 8–12 active minutes test whether a logarithmic number of simultaneous parity requests can be handled by compressing the products of their indicators on a cyclic join. Polynomial span and actual witnesses would remove a fixed-query restriction. Independent monomials requiring superpolynomial dimension would stop this particular basis extension. A finite basis alone leaves the asymptotic cost open. The active rare-parity test concerns a single event.
+
+**Pilot assignment for 7f81.** Take `preserving-the-two-name-marker-on-linear-three-use-service-partitions` at the next handback. Select the baseline directly. It tests a restriction on the complete SAT transfer one use above the matching algorithm. The alternative addresses an extra output requirement on a restricted product family. The independent permutation check keeps the repeated auxiliary pair, so it cannot settle this question. Verify the signed interface before paying for another full print.
+
+**Earlier handbacks.** The triangular pilot closed as prior coverage at `923f3940` after 3.4 active minutes, including 1.2 to find PR-COMP. The ordinary follow-up at `60045a3a` reached a positive test in 2.8 minutes and took 9.3 in total. It recovered 25 witnesses spanning the responses on 6,561 words. The next ordinary claim, `sampling-a-rare-restored-sat-parity-from-low-rank-cut-tables`, preceded this selection. Keep its outcome separate.
+
 ## December 13, 01:43 UTC · Primary parity and shore choice
 
 The [local parity estimates](branches/parity-of-correlated-occupations-on-a-numbered-prism.md) need no full independent-set sample. In contrast, two surviving shores can issue opposite constants. The next test is whether a primary edge in each shore with equal offset can already reveal the global weight comparison.
