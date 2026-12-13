@@ -1,0 +1,13 @@
+{
+  "id": "four-position-frobenius-determinant",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem fourTermDet {R : Type*} [CommRing R] [CharP R 2] (a b c d : R) :\nlet u := a+b+c+d\nlet v := a^3+b^3+c^3+d^3\nlet w := a^5+b^5+c^5+d^5\n(v + u^3)*v + u*(w+u^5) = (a+b)*(a+c)*(a+d)*(b+c)*(b+d)*(c+d)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/selecting-a-normalized-charge-layout-without-a-supplied-modulus",
+    "captured_at": "2026-12-13T22:17:14+00:00",
+    "head": "87992aaeb4b3b0d36f28a27995b829bbe1ad6e54"
+  }
+}
