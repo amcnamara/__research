@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:39 UTC · Hidden Horn cost on unbounded-degree systems
+
+[The affine quotient](branches/the-hidden-horn-budget-after-merging-affine-copies.md) gives fixed-parameter search at the hidden Horn deletion cost when every pair of positions belongs to at most one triple. On two mixed 923-row inputs it established infeasibility and returned a verified word respectively. Choosing a basis with the same deletion bound encodes Hitting Set on unrestricted inputs. The conditional and unconditional objectives remain open.
+
 ## December 14, 16:38 UTC · Coherent cost of a heralded collision test
 
 [With the whole attempt and its inverse](branches/coherent-collision-testing-at-the-original-herald-rate.md), testing the public cubic collision probability at scale $`1/k`$ and a fixed large contrast costs $`\Theta(k^{1/3}/\sqrt{p_0})`$ calls in the worst case at sufficiently large field width. The rate parameter $`p_0`$ prices the original herald. The test leaves arbitrary private work in place. It assumes the preparation is available.

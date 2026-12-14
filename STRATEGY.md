@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:39 UTC · Count free affine coordinates before deletion
+
+[The local rank bound](branches/the-hidden-horn-budget-after-merging-affine-copies.md#local-rank-and-global-cancellations) charges two extra deletions per excess nonlinear dimension. Merge pins and complementary copies, enumerate the remaining affine support by dimension and subtract those choices from the Horn budget. This covers unbounded maximum degree even on a chain without forced literals.
+
 ## December 14, 16:38 UTC · Charge the work retained at a failed herald
 
 [The product collision walk](branches/coherent-collision-testing-at-the-original-herald-rate.md) bounds the probability of a false stop by counting slots whose removal can clear the mark. To test the inverse rate dependence, vary every oracle column through a small rotation and expand query products only to the degree needed in Kutin’s collision proof.

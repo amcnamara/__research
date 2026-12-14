@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Hidden Horn search after merging affine copies](../branches/the-hidden-horn-budget-after-merging-affine-copies.md) succeeds under a rank bound or a repeated-pair cover. The best hidden deletion certificate has the exact Hitting Set cost even when all clauses are prime and every trigger can be disabled at once.
+
 Family 885. [Coherent collision test](../branches/coherent-collision-testing-at-the-original-herald-rate.md) with [retained clock and index](../experiments/the_full_attempt_in_a_cubic_collision_walk.py), [phase average](../lean/HeraldedCollisionWalk.lean) and [fixed-space truncation](../experiments/small_rotations_in_a_public_cubic_query_obstruction.py). Both graph laws give positive collision rates.
 
 [The cubic matching construction](../branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) Family 947. Verify twin-hole indicators and complete a path replacement with odd attachments. At maximum degree three the linear degree and exponential size lower bounds hold even with matching deficit two.

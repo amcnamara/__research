@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:39 UTC · What a hidden Horn solver can bypass
+
+[One cheap public zero](branches/the-hidden-horn-budget-after-merging-affine-copies.md#a-parameter-preserving-obstruction-to-finding-a-basis-first) coexists with the exact Hitting Set optimum over all admissible bases. Unrestricted fixed-parameter witness search remains open. A test that changes the word decision where the projected rank loss grows would bypass this certificate requirement.
+
 ## December 14, 16:38 UTC · Check the role of the inverse in cubic testing
 
 [The coherent collision price](branches/coherent-collision-testing-at-the-original-herald-rate.md) uses the preparation inverse. Compare forward access alone with copies at the actual tape dimension. A fixed rejection branch and positive amplitudes can keep superpositions of different successful sample counts, so treating each count as classical needs proof.

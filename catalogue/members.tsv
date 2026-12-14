@@ -16415,3 +16415,11 @@ experiments/small_rotations_in_a_public_cubic_query_obstruction.py	885
 lean/HeraldedCollisionWalk.lean	885
 decision/testing-public-cubic-collisions-with-coherent-herald-access	885
 passage/ef5e60a2a481858d	885
+branches/the-hidden-horn-budget-after-merging-affine-copies.md	947
+experiments/reducing_aliased_coordinates_of_hidden_horn_constraints.py	947
+experiments/check_public_horn_search_after_quotienting_the_affine_rows.py	947
+experiments/check_hitting_sets_among_generating_hidden_horn_presentations.py	947
+lean/ScopeRankAfterIdentifyingAffineConstraints.lean	947
+experiments/check_hidden_horn_growth_without_pinned_literals.py	947
+decision/finding-an-extending-word-at-the-hidden-horn-deletion-cost	947
+passage/05cc0f973087df52	947
