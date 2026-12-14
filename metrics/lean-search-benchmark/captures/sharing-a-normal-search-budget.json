@@ -1,0 +1,13 @@
+{
+  "id": "sharing-a-normal-search-budget",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over Nat: for a sequence of positive branching factors, List.prod s ≤ b iff recursion reducing b by b / factor never drops below 1. At each depth sum of surviving budgets ≤ root budget by Nat.div_mul_le_self. Also equality of linear maps on every binary even subset implies equal coordinate coefficients via pair probes.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-first-restriction-when-the-hidden-flags-clear-in-order",
+    "captured_at": "2026-12-14T09:30:55+00:00",
+    "head": "7b5948092c25378d8023faa433b59737c4a3387d"
+  }
+}
