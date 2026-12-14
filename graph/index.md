@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Joint passage from sparse hot systems](../branches/ten-sparse-hot-states-under-fourier-permutations-on-the-native-sat-lift.md) uses the [dispersed decoder](../branches/coherent-dispersed-error-preparation-on-the-sparse-signed-sat-lift.md), the [rewrite bound](../branches/coherent-syndrome-rewrites-before-a-marked-sat-word.md) and a [kernel check](../lean/SparseWalshStarTilt.lean) of the two signed moment estimates.
+
 Family 947. [Ordered controlled rotations](../branches/testing-connected-witness-moves-across-mounted-copy-cycles.md) act across all mounted copy cycles. The gain over dephasing has a cheap classical parity sampler. For arbitrary one-pass controls a conditional row draw and a [bounded swap](../lean/ControlledPrefixReadout.lean) estimate prefix probabilities, sufficient for ordinary randomized listing of heavy source words.
 
 Family 947. [Dense field reports on a wrong switch](../branches/how-many-native-field-totals-detect-the-missing-pigeon.md) require one prime-thirteen entry per twelve pigeons, rounded up, when the final comparison is exact feasibility of the reports on partial matchings. The proof permits local field changes after cancellation.

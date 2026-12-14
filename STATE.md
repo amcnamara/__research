@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:51 UTC · Coherent processing at both sparse hot activities
+
+[Up to ten sparse circuit outputs](branches/ten-sparse-hot-states-under-fourier-permutations-on-the-native-sat-lift.md) have exponentially small joint probability of heralding and passing the signed native SAT verifier within the proved frequency and edit budgets. The statement covers arbitrary Fourier permutations. Both numbered controls show a finite coherence gain that a classical permutation can match.
+
 ## December 14, 08:50 UTC · Source prefixes on a connected physical sweep
 
 [Overlapping rotations](branches/testing-connected-witness-moves-across-mounted-copy-cycles.md) raise endpoint success from $1/1024$ to $1/4$ on a ten-variable unique witness. Correcting the same discrepancies classically in order gives $1/512$. Propagating the actual parities solves the family deterministically. More generally, an ordered pass touching each bit once, with arbitrary controls from the other bits and clean work, permits classical listing of heavy source words from computationally tractable input.

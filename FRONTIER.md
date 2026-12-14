@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:51 UTC · A wider quantum transformation would need new controls
+
+[The sparse hot comparison](branches/ten-sparse-hot-states-under-fourier-permutations-on-the-native-sat-lift.md#joint-bound-and-limitations) permits substantial coherent growth at both available activities. A measured site word can still be replaced by a different preimage of its retained profile. The bound charges this operation only within the stated translation budget. Preparing the colder passing distribution remains open.
+
 ## December 14, 08:50 UTC · Price any work state that survives a controlled sweep
 
 [The mounted one-pass comparison](branches/testing-connected-witness-moves-across-mounted-copy-cycles.md) grants controls reading every other source bit. A new candidate needs a step beyond the classical reverse calculation. Track which work states can coincide when histories merge and whether a short shared work register still permits a backward sample. The verified success premise on every isolated formula remains open.

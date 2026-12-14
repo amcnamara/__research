@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:51 UTC · Charge the reachable frequencies after the hot preparation
+
+[Use the exact false count](branches/ten-sparse-hot-states-under-fourier-permutations-on-the-native-sat-lift.md#native-tail-by-the-signed-count) in the fair signed loss moment. Applying Hölder across pivots at the actual exterior degree pays for ten typical masks plus edits of one site in thirty thousand. A different computation must widen the accessible frequencies, change how the result is read, or exploit further preparations.
+
 ## December 14, 08:50 UTC · Reverse the row of a controlled prefix
 
 [Sample the old prefix backwards](branches/testing-connected-witness-moves-across-mounted-copy-cycles.md#reversing-the-row-of-an-ordered-pass), retaining the suffix drawn with the original input. Every control is public at the corresponding reverse step. Swapping two old prefixes gives a bounded mean for the required marginal, even for noncommuting rotations. Apply the prior isolation comparison with a fresh construction and a cap on every list.

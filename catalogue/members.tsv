@@ -15348,3 +15348,8 @@ experiments/controlled_sweeps_across_mounted_copy_cycles.py	947
 lean/ControlledPrefixReadout.lean	947
 decision/testing-connected-witness-moves-across-mounted-copy-cycles	947
 passage/ca4c2ca26ed94d21	947
+branches/ten-sparse-hot-states-under-fourier-permutations-on-the-native-sat-lift.md	947
+experiments/check_sparse_coherent_walsh_outputs_on_native_sat_stars.py	947
+lean/SparseWalshStarTilt.lean	947
+decision/testing-the-sparse-quantum-preparation-against-native-passage-after-rotations	947
+passage/ca014c6645fa322f	947
