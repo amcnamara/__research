@@ -16512,3 +16512,9 @@ experiments/controlled_positive_attempts_across_all_insertion_counts.py	885
 lean/CoherentAuxiliaryRow.lean	885
 decision/testing-controlled-forward-queries-with-a-fixed-positive-preparation-phase	885
 passage/dab2e0d3544e8d64	885
+branches/column-degree-on-planted-trials-at-every-positive-shift.md	947
+experiments/degree_of_a_common_planted_column_factor.py	947
+lean/ConditioningLowDegreeActivationFactors.lean	947
+experiments/check_degree_under_rare_and_null_conditioning.py	947
+decision/testing-the-fourier-degree-of-activation-factors-at-arbitrary-positive-shifts	947
+passage/3760ff62dbdd84ec	947

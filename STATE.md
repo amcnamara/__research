@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:05 UTC · Common degree for all positive shifts
+
+[The planted trial test](branches/column-degree-on-planted-trials-at-every-positive-shift.md) requires $`\Omega(N/(d\log N))`$ independent Fourier directions above degree $d$ in every selection of maximal feasible lifts of a polynomial-size common body. This holds for $`3\le d\le c\sqrt N`$, with no lower bound on the positive shift. At shift zero the unshifted count has a polynomial cubic dictionary.
+
 ## December 14, 17:02 UTC · Fixed positive phase under control
 
 [Controlled forward queries](branches/controlled-forward-queries-to-a-positive-cubic-attempt.md) still cost $`\Theta(\sqrt{k}/p)`$ in the positive cubic test on the same promised laws and field widths. The first column has its exact phase relative to bypass. The tester must work for every unitary completion. The proof uses no uncontrolled query simulation.

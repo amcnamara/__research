@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:05 UTC · Count the directions after cancellation
+
+[Common column degree](branches/column-degree-on-planted-trials-at-every-positive-shift.md) is stable under conditioning on events of arbitrarily small positive mass. A vertex argument bounds how many low-degree mixtures can arise from a small space of higher coefficients. This concerns the functions of the assignment indexing the columns, distinct from the number of hidden coordinates.
+
 ## December 14, 17:02 UTC · Separate the two sources of coherent interference
 
 [The controlled comparison](branches/controlled-forward-queries-to-a-positive-cubic-attempt.md) keeps interference at equal height in the Boolean subset lattice. Apply Parseval at one auxiliary support that suppresses repeated labels and one that suppresses lower heights. The remaining mixed contribution has a small direct bound.

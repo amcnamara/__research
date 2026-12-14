@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:05 UTC · Try changing planted signs after the exposure
+
+[At unrestricted positive margins](branches/column-degree-on-planted-trials-at-every-positive-shift.md) the current proof forces some degree at least of order $`\sqrt N`$ in polynomial-size common bodies. The literal signs may also vary on the false public masks. Test whether the same signs work for all the conditional sums, charging the entire tree.
+
 ## December 14, 17:02 UTC · An output question after the query comparison
 
 [Controlled positive preparations](branches/controlled-forward-queries-to-a-positive-cubic-attempt.md) settle the forward query comparison under unknown completion. A different output question gives each site a fresh common parity challenge after the flags have been retained. Can the information cost survive if only an exclusive-or of local replies is tested and the full cubic output never appears?
