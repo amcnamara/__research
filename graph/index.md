@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Private demand readout with damage](../branches/how-much-damage-can-a-private-demand-word-hide.md) survives a positive loss fraction even with corrupted header bits. At the strict $`3/32`$ target one assignment works on every mask.
+
 [Banded energy comparison](../branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md) checks the two retained arcs through negative and positive times. One binomial cutoff gives exponentially accurate Fourier truncation for both coefficients. Banded energy comparison removes the isolation assumption in the spectral step.
 
 Family 947. [The cost of interleaving supplied local orders](../branches/which-crossing-affine-tests-survive-an-interleaving.md) can stay at one when crossing rank grows. The same gap can persist between individually optimal local choices.

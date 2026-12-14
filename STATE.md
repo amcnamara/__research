@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:07 UTC · Small losses still reveal the masks
+
+[The private-word check](branches/how-much-damage-can-a-private-demand-word-hide.md) permits a failed clause in two million and still requires $`\Theta(N^2)`$ classical or coherent reads for constant error. All logical data are given. At the strict $`3/32`$ cutoff a single complete assignment independent of the masks succeeds. On 5,533,042 clauses the stale losses are 0, 135 and 135. The optimal common worst loss against either individual edit is 68.
+
 ## December 14, 11:07 UTC · The retained SAT walk has a cold spectral cutoff without isolated checks
 
 [Banded energy comparison](branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md) verifies both arcs on 432 direct five-site vectors and 18 vectors from three full checks on 179 sites. The low-energy mass at adjacent temperatures is exponentially small for arbitrary diagonal phases on any linear number of retained checks of bounded incidence meeting pairwise in at most one site. Full passage still uses the parent phase and geometry conditions.

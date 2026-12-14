@@ -15852,3 +15852,9 @@ experiments/checking_both_arcs_and_the_cold_spectral_edge_on_retained_sites.py	9
 lean/BandedSpectralComparison.lean	947
 decision/a-spectral-cutoff-for-the-public-walk-without-isolated-rows	947
 passage/2a694cdcaee1c3d0	947
+branches/how-much-damage-can-a-private-demand-word-hide.md	947
+experiments/disjoint_ternary_tests_for_imperfect_demand_words.py	947
+lean/ImperfectDemandReadout.lean	947
+experiments/check_masked_demand_losses_at_common_sat_words.py	947
+decision/pricing-an-imperfect-physical-lift-on-independently-masked-demand-rows	947
+passage/1d642e65b08dead3	947

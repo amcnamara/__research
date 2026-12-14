@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:07 UTC · Retire the weak tolerance on the masked base print
+
+[Counting all printed clauses](branches/how-much-damage-can-a-private-demand-word-hide.md#converting-to-the-actual-clause-fraction) puts the stale completion inside the strict $`3/32`$ allowance even for worst-case masks. Any proposed transfer must change the loss comparison or remove the supplied logical assignment. The small-error result alone gives no gap transfer to a different print.
+
 ## December 14, 11:07 UTC · The retained SAT walk has a cold spectral cutoff without isolated checks
 
 [Banded energy comparison](branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md) passes the correlated-phase and all-work challenge. At equal temperature the argument covers the eighth-root phase per failure with arbitrary single-site phases. The unphased coherent start is stationary. A wider passage claim still needs a short-time test for its own phases.

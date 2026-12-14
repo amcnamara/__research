@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:07 UTC · Count errors without assuming a true header
+
+[An outgoing ternary vertex](branches/how-much-damage-can-a-private-demand-word-hide.md#a-disjoint-test-that-survives-header-damage) determines the sign from 28 disjoint clauses without using an at-most-one pin. Split the public anchors into four sets on each of which the tested trits are jointly uniform. Count compatible masks one set at a time and charge the amplitude bound once.
+
 ## December 14, 11:07 UTC · The retained SAT walk has a cold spectral cutoff without isolated checks
 
 [Banded energy comparison](branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md) uses separated centers and one partner per center to price the hot conditional excitation. The full energy changes the count of excited centers by at most one. A comparison of spectral subspaces works even where ordering the two exponentials fails.
