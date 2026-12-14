@@ -1,0 +1,13 @@
+{
+  "id": "unequal-budgets-for-two-late-mask-moments",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For any finite family of rectangles with subprobability weights w and bounded real multipliers F, bound |Σ w F c| by the weight of zero rectangles plus η when c is a character average with bias ≤η on nonzero rectangles. Deduce the analogous η² term for two independent masks, retaining ordered pairs. Given m≥1, M,d,u₁,u₂≥0, L≤m, u₁≤M, m u₂≤M and M L≤d+2√(d u₂)+u₁, prove M(L−3)≤d.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/shortening-the-fresh-cubic-parity-challenge-after-the-herald",
+    "captured_at": "2026-12-14T17:22:16+00:00",
+    "head": "b52fc16a15e0bf23bb9df2699353f8703367e3c2"
+  }
+}
