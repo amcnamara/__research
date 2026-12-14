@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:56 UTC · Preserve the incidence translation
+
+[Match the menus to one another](branches/which-graphic-menu-differences-allow-an-actual-choice.md#pairing-is-necessary-even-at-zero-demand) as well as to one token per odd label. A prescribed parity condition on each vertex is an allowed factor. In particular, covering just the odd tokens can miss an obstruction even when there are none. Use all pair differences so that any graph realization supplies the endpoint shift for each choice set.
+
 ## December 14, 15:56 UTC · Count possible outputs before naming messages
 
 [Fix a representative prefix](branches/counting-translated-gap-images-instead-of-crossing-records.md#three-ways-to-pay) using the projector weights. Quotient suffix contributions by the image of the intervening flags. The effective direction may depend on that prefix. Average the numbers of cosets and the allowed differences separately before taking the square root. Computing both ranks takes polynomial time per supplied row. Enumerating all rows can remain expensive.

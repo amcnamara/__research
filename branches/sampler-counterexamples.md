@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The unequal sides of the bipartite choice graph](which-graphic-menu-differences-allow-an-actual-choice.md#direct-and-signed-comparisons) can rule out every selection even when all requested parities are even. Both 83,397-clause negative prints reject. Reusing the positive primary word and expanding its helpers on the opposite target lost 22 clauses on either sign.
+
 [The round trip on a cubic tape](what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) has two opposite sends at every cut and graph success one ninth. Each leading projection by itself preserves the entire successful amplitude. Projecting both erases it. Dephasing raises success to one third but invalidates the individual comparisons.
 
 [Exclusive choices with mixed parity demands](choosing-a-witness-by-matching-hidden-odd-demands.md#a-hard-wrong-pin-with-an-easy-word) separate polynomial-time public matching from bounded binary polynomial-calculus rejection. On five holes both 27,607-clause signs give a verified word on one child and six demands against five slots on the other.

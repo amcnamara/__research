@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Match choices without a common origin](../branches/which-graphic-menu-differences-allow-an-actual-choice.md) after the public extraction of local menus. Quotient periods, then map every pair difference to a labelled edge. The resulting choices ask for an ordinary perfect matching with one additional vertex per odd target.
+
 Family 885. [Cubic labels across translated gap images](../branches/counting-translated-gap-images-instead-of-crossing-records.md) uses a [weighted quadratic sum](../lean/TranslatedGapRows.lean) and [connected subfield tests](../experiments/counting_translated_gap_images_instead_of_crossing_records.py). The sampled prefix distinguishes compatible records from the full set of names.
 
 Family 885. [Occupied transmission spectra](../branches/what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) use [a commuting readout](../lean/CommutingWireReadout.lean) or projections chosen from the classical past. [The round trip and adaptive tests](../experiments/occupied_quantum_messages_before_a_cubic_readout.py) distinguish the original marginal from separate final insertions.

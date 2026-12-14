@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:56 UTC · Choice menus without a common origin
+
+[Graphic menu differences](branches/which-graphic-menu-differences-allow-an-actual-choice.md) at `3204d2685` suffice for a public word after the earlier local recovery. Project away periods, realize the remaining labelled edges and retain the vertex translation of each menu. Pairing the unused choices proves both positive and negative cases missed by the common-origin method. All 32 signed inputs through 83,397 clauses passed. A general witness procedure remains open.
+
 ## December 14, 15:56 UTC · A smaller cost for distinguishable cubic permissions
 
 [Translated gap images](branches/counting-translated-gap-images-instead-of-crossing-records.md) can replace the later action at each common prefix row. The 512 visible records determine all 511 labels spanning 32 coordinates. Each of two rows nevertheless sees one image across the full suffix cube. Changing only the decoder columns for the intervening flags gives 256 compatible images per row with the same state, guards, cuts and success probability. These are conditional counts on measured tapes.

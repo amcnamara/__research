@@ -16255,3 +16255,11 @@ experiments/counting_translated_gap_images_instead_of_crossing_records.py	885
 lean/TranslatedGapRows.lean	885
 decision/counting-translated-gap-images-instead-of-crossing-records	885
 passage/9d35e09919496ed0	885
+branches/which-graphic-menu-differences-allow-an-actual-choice.md	947
+experiments/matching_nonrooted_menus_by_their_graphic_differences.py	947
+experiments/nonrooted_choices_on_faces_and_cubic_graphs.py	947
+experiments/checking_the_printed_losses_after_matching_graphic_choices.py	947
+experiments/comparing_every_small_graphic_choice_after_periods.py	947
+lean/ContractingChoicePeriods.lean	947
+decision/matching-hidden-choice-menus-without-a-common-empty-label	947
+passage/6864a38ee5ee9180	947

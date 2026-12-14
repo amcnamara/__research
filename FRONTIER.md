@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:56 UTC · When the difference columns carry an extra bit
+
+[The graphic calculation](branches/which-graphic-menu-differences-allow-an-actual-choice.md) uses an injective map on difference columns after removing periods. Try projecting away one unmarked direction and keeping that test on matching edges. Charge the public acquisition of the direction, including failed trials. [Compressed triple recovery](experiments/recovering_forced_triples_from_compressed_polar_equations.py) is a separate question when the parities have already been eliminated.
+
 ## December 14, 15:52 UTC · How many messages must be tested together?
 
 [The two-send failure](branches/what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) passes every single deletion. Test whether preserving the unnormalized successful vector under every double insertion suffices, then compare the relevant subset size with approximation of the Boolean OR function. Charge the actual message routing and success probability.
