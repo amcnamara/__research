@@ -1,0 +1,13 @@
+{
+  "id": "two-branches-of-a-constrained-fourier-draw",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem split_weight {ι : Type*} [Fintype ι] (x y : ι → ℤ) :\n    (∑ i, (x i + y i)^2) + (∑ i, (x i - y i)^2) =\n    2 * (∑ i, ((x i)^2 + (y i)^2))",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/sampling-a-fixed-threshold-of-dependent-public-characters",
+    "captured_at": "2026-12-14T11:08:27+00:00",
+    "head": "389ecb6c24b6196b1d3258659554e5bb985088f7"
+  }
+}
