@@ -1,0 +1,13 @@
+{
+  "id": "excluding-a-second-early-flag-when-two-extra-products-move",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On Boolean ordered guards with two extra products assume every nonzero column of derivatives has rank at least three. An early coordinate flip can change only its own row and the two extras, whose fixed labels are shared across the prefix. Show there cannot be two active early flags, then inject the displacement classes into the four first coefficient bits modulo periods.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/acquiring-three-independent-derivatives-after-two-hidden-products",
+    "captured_at": "2026-12-14T10:22:21+00:00",
+    "head": "f70b5703727f4c47ee8b2c4d081180143766dffd"
+  }
+}
