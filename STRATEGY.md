@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:22 UTC · Use one cutoff across all sends
+
+[Phase every wire](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) in its own true eigenbasis. Integrated squared tails of the coherent frequency sums equal the original marginal entropy bill. Averaging through one threshold gives a contraction with bounded product expansion. The sharp cutoff can increase norm.
+
 ## December 14, 17:20 UTC · Retain the linear information charge at a rare parity bias
 
 [The joint miss estimate](branches/adding-the-misses-of-one-late-parity-challenge.md) sums the two moments before bounding interference. Use the discarded work vector in the mixed term, keep the signed observable averaged over masks and fix the cuts before the challenge.

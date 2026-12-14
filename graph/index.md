@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Entropy of the transmitted registers](../branches/the-entropy-of-the-messages-after-a-cubic-challenge.md), [returning protocol](../experiments/true_entropy_of_alternating_wires_after_a_cubic_mask.py) and [coherent cutoff](../lean/MessageEntropyKernel.lean). The error estimate has no round dependence.
+
 [The joint miss estimate](../branches/adding-the-misses-of-one-late-parity-challenge.md) Family 885. Same prechallenge model and filter, one uniform classical question and local answers. A four-site state with noncommuting observables tests the mixed term simultaneously at all cuts.
 
 Family 885. [Noisy cubic depth for affine permissions](../branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md) uses a [weighted omitted-rank inequality](../lean/GuardedLayerRank.lean) and [overlapping permissions on raw control tapes](../experiments/testing_noisy_cubic_outputs_with_one_layer_of_affine_permissions.py). The depth estimate covers arbitrary biases and hidden selection.

@@ -1,5 +1,7 @@
 # What the quantum messages actually carry before a cubic filter
 
+[A common bandwidth across all true wire spectra](the-entropy-of-the-messages-after-a-cubic-challenge.md) prices the marginal entropy in one operator estimate. The bound holds for arbitrarily many rounds.
+
 [Erasing cubic directions](what-a-cubic-verifier-can-still-charge-after-erasure.md) keeps the same causal message price and changes the target incidence. Transverse erasure in a quadratic extension gives a sharp three-halves coefficient.
 
 [Larger insertion tests](how-many-message-projections-can-pass-the-same-cubic-herald.md) have a sharp order for inverse-polynomial success if the full unnormalized successful vector is preserved. Three wires already defeat testing each pair.

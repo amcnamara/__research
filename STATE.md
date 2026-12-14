@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:22 UTC · Actual entropy after the question
+
+[Arbitrarily many sends after a cubic mask](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) cost total marginal entropy $`\Omega(\beta^2 h^2)`$ on the retained law at small input tails and logarithmic fees negligible against spread $h$. On uniform inputs a weak coherent return attains that order even at inverse-polynomial bias $`\beta`$. Sending before selection has a different price.
+
 ## December 14, 17:20 UTC · Retain the linear information charge at a rare parity bias
 
 [The joint miss estimate](branches/adding-the-misses-of-one-late-parity-challenge.md) charges missed histories over all cuts even if they are identical. At retention $p$, bias $`\beta`$ and list parameter $`\zeta=p\beta/m^2`$, tails plus true message losses cost at least $`p\beta(L-2)`$ for information deficit $L$. Sites must reply locally after the mask.

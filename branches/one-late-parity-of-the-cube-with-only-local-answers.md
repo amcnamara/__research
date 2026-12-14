@@ -1,5 +1,7 @@
 # One late parity of the cube with only local answers
 
+[Messages after the question](the-entropy-of-the-messages-after-a-cubic-challenge.md) change the dependence on bias. A small coherent return branch attains the quadratic order for marginal entropy.
+
 A fresh classical mask can replace the entire cubic output in a tape information test. Suppose the retained field input has min entropy $h$, the retention rate is $p$ and the correlation of the replies with the requested parity is $`\beta\gt0`$. For open flags, no communication and rank allowance $R$, the sum $`\Delta`$ of the input squared Schmidt tails satisfies
 
 ```math

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:22 UTC · Information gained by a receiver
+
+[Actual marginal entropies](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) give a sharp squared-bias lower bound. Conditional mutual information with the input reference can be smaller. On independent uniform inputs test the weak correlation against a fresh mask, allowing an interactive protocol and charging any computation run backwards on a changed state.
+
 ## December 14, 17:20 UTC · Retain the linear information charge at a rare parity bias
 
 [The joint miss estimate](branches/adding-the-misses-of-one-late-parity-challenge.md) gives a positive floor of $`1522\beta`$ after normalizing by retention at $`\beta=2^{-256}`$ on the 4097-bit control, where the previous uniform two-list allowance is inconclusive. Choosing a cut after seeing the challenge raises the positive mass to one half on a product input.

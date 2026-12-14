@@ -16576,3 +16576,8 @@ experiments/adding_the_misses_of_one_late_parity_challenge.py	885
 lean/ManyLateParityMisses.lean	885
 decision/adding-the-misses-of-one-late-parity-challenge	885
 passage/8b92b9fb1ca8748b	885
+branches/the-entropy-of-the-messages-after-a-cubic-challenge.md	885
+experiments/true_entropy_of_alternating_wires_after_a_cubic_mask.py	885
+lean/MessageEntropyKernel.lean	885
+decision/charging-the-actual-entropy-of-many-messages-after-a-cubic-challenge	885
+passage/70e04f51f730dae0	885
