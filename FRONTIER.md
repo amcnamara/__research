@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:25 UTC · Acquire the ordered sites before invoking propagation
+
+[The verifier](branches/one-lookahead-at-a-sorted-demand-link.md#replays) needs the marker and signed site values. An acquisition argument must infer a compatible choice from the public formula, bound its success before any conditioning and pay for failed trials. Repeating the endpoint test on more fixed choices leaves this operation open.
+
 ## December 14, 12:25 UTC · Verify the signed clock at every power and after every released direction
 
 [Every integer power of the common SAT clock](branches/checking-every-power-of-the-shared-signed-sat-clock.md) confirms that the shared return governs a spectral diagnostic. The growing input still needs full energy calibration, and the typical verified hit at this stop remains exponentially small in a positive power of size.

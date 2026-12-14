@@ -16170,3 +16170,9 @@ experiments/check_integer_powers_and_all_directions_of_the_shared_clock.py	947
 lean/CommonClockTiming.lean	947
 decision/checking-every-power-of-the-shared-signed-sat-clock	947
 passage/ac37f2b98a7a6885	947
+branches/one-lookahead-at-a-sorted-demand-link.md	947
+experiments/failed_literals_for_selected_demand_sites.py	947
+lean/SortedDemandLink.lean	947
+experiments/check_failed_literals_for_selected_demand_sites.py	947
+decision/testing-unit-propagation-from-the-selected-demand-sites	947
+passage/b63a76faa0ac65b7	947

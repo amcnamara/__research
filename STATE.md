@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:25 UTC · A literal completion check from supplied ordered sites
+
+[The local verifier](branches/one-lookahead-at-a-sorted-demand-link.md) fills the selected SAT word or rejects a wrong total by failed literals at the ends of each ordered link. The raw worst-case depth beyond unit propagation is two. One redundant clause drops it to one. Both 3,062,660-bit words agreed with the independent rank construction. Finding the sites from the formula remains open.
+
 ## December 14, 12:25 UTC · Verify the signed clock at every power and after every released direction
 
 [Every integer power of the common SAT clock](branches/checking-every-power-of-the-shared-signed-sat-clock.md) certifies all 2,268 integer powers on 239 sites throughout both fitted boxes. Direct movement and reflection with all outcomes give high ground probability but about .472437 native passage. Each of the eight sectors has complete words at losses 826 and 828.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:25 UTC · Use temporary assumptions only where the gate needs them
+
+[Packet leaf elimination](branches/one-lookahead-at-a-sorted-demand-link.md#why-a-packet-needs-only-its-two-extreme-tests) is ordinary unit propagation when every driver is set. Test the two extreme remaining output weights by one literal at a time. Each failed literal proves one bit. On repeated pairs ordinary propagation with no temporary assumptions instead needs linearly many new clauses, even allowing cross-pair clauses.
+
 ## December 14, 12:25 UTC · Verify the signed clock at every power and after every released direction
 
 [Every integer power of the common SAT clock](branches/checking-every-power-of-the-shared-signed-sat-clock.md) uses the square root of incoming energy to control integer rounding. Independent absolute timing changes up to $`2^{-53}`$ preserve the two finite lists. At 27 fractional bits one power changes even though 26 and 28 bits reproduce the list.
