@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:14 UTC · Paired choices in a hidden parity witness
+
+[Propagating both occurrences of a shared site](branches/when-two-selectors-share-a-parity-component.md) decides each admissible signed activation input in fixed-parameter time in the hidden Horn deletion budget and the measured loss of rank on identifying the two roles. At zero loss, both growing comparisons through sixteen pairs used zero guesses. The bare budget remains open. Both project objectives are unchanged.
+
 ## December 14, 17:00 UTC · Recovering one hidden parity and proving an even matching obstruction
 
 **The public reader can now recover one extra parity without being told which one.** At 16:00 the [graphic reader](branches/which-graphic-menu-differences-allow-an-actual-choice.md) required the differences of available choices to be graph edges in some coordinates. In the same mixed quadratic or signed clause family, local recovery must still provide explicit lists, an additive target and a lift back to the input. [One hidden parity](branches/one-hidden-parity-in-the-differences-between-public-choices.md) at `5b5433bbd` permits all even-cycle difference matroids. Complete the distinct columns by admissible pair sums. A nongraphic terminal representation must have an odd cycle, and shortcuts produce its odd loop as an actual column. Try these columns, test the quotient and lift a matching of the required parity. The polynomial guarantee uses Guenin–Heo recognition and Correct Parity Matching. The executable trials use smaller substitutes. **The class guarantees are unchanged.** A uniform first choice on every satisfiable reduction input at the required success and cost is still missing. We have neither implication from the external premise $P=BQP$ nor an unconditional resolution.

@@ -16533,3 +16533,9 @@ experiments/a_late_cubic_parity_and_an_early_correlated_filter.py	885
 lean/LateCubicParity.lean	885
 decision/testing-a-single-late-parity-of-the-cubic-output-with-local-answers	885
 passage/28c4f6ffe608a571	885
+branches/when-two-selectors-share-a-parity-component.md	947
+experiments/coupled_parity_selectors_on_an_activated_cubic_list.py	947
+experiments/check_two_shared_selector_sites_at_a_hidden_horn_budget.py	947
+lean/PairPropagationInAnActivatedParityList.lean	947
+decision/keeping-shared-selectors-consistent-in-a-hidden-parity-witness	947
+passage/1cf771f611eb876f	947

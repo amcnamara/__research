@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two selectors per endpoint component](../branches/when-two-selectors-share-a-parity-component.md) permit a propagation test after a rank cover. The measured loss is zero on growing forced paths. The unpinned counterexample isolates an unbounded cost for this cover.
+
 Family 885. [One late cubic parity](../branches/one-late-parity-of-the-cube-with-only-local-answers.md), [weighted rectangles](../lean/LateCubicParity.lean) and [ordered observables on correlated flags](../experiments/a_late_cubic_parity_and_an_early_correlated_filter.py). Early retention and local responses suffice. The Bell control separates a simultaneous readout.
 
 [The biased projection](../branches/a-biased-projection-for-the-half-rate-cubic-test.md) Family 885. Grant the character transfer, verify both changes of law and optimize the projection against its inverse image to reduce the logarithmic loss.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:14 UTC · Keep the unsplit affine consequences
+
+[At hidden cost two](branches/when-two-selectors-share-a-parity-component.md#a-loss-that-changes-the-required-cover), the split cover price grows without bound while every site can take both values. The original products reveal one shared parity that controls all the new parts. Recovering its effect before selecting defaults might remove this obstruction.
+
 ## December 14, 17:12 UTC · Crossing the tape after the question
 
 [Without late communication](branches/one-late-parity-of-the-cube-with-only-local-answers.md), the cubic answer correlation has a sharp linear price. A different test would charge the actual marginal entropy of messages sent after seeing the mask. Preserve interference across repeated sends and count their original transmission costs.
