@@ -1,0 +1,13 @@
+{
+  "id": "three-agreeing-pairs-find-an-external-connection",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Three matched pairs of entries have distinct full vectors on each side, with equal projected XORs of their endpoint units. A repeated unit on one side is absent from the other and no unit appears three times on either side. Show every pair has identical endpoints.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-marked-ports-from-four-slot-dependencies-before-the-graphic-quotient",
+    "captured_at": "2026-12-14T17:05:52+00:00",
+    "head": "728c6803e960de1860a7ca73162bdd5fc9fb8e72"
+  }
+}
