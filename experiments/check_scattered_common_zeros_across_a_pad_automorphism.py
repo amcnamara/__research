@@ -89,11 +89,17 @@ def instance(q, order, no_overlap=False):
 
 def check():
     order = wiring()
-    actual = {i: frozenset(j for j, a in enumerate(order) if a//M == i) for i in range(D)}
-    unlabelled = {q: frozenset(actual[i] for i in P[q]) for q in (3, 5)}
+    # Only graph positions agree between the arms. In particular the
+    # quinary free pads are scattered across the ternary zero pads.
+    across = iter(Random(81103).sample(range(M*6, M*21), M*15))
+    orders = {3: order, 5: [next(across) if i//M in P[3] else i for i in order]}
+    actual = {q: {i: frozenset(j for j, a in enumerate(perm) if a//M == i)
+                  for i in range(D)} for q, perm in orders.items()}
+    assert not set(actual[3][i] for i in P[3]) & set(actual[5][i] for i in P[3])
+    unlabelled = {q: frozenset(actual[q][i] for i in P[q]) for q in (3, 5)}
     unions = {q: frozenset().union(*unlabelled[q]) for q in (3, 5)}
-    inputs = {q: instance(q, order) for q in (3, 5)}
-    names = {q: physical_signatures(q, inputs[q][0], N, M, 1, unions[q], unions[8-q])
+    inputs = {q: instance(q, orders[q]) for q in (3, 5)}
+    names = {q: physical_signatures(q, inputs[q][0], N, M, 1, unions[q])
              for q in (3, 5)}
     early = match_supports(names[3], names[5])
     assert len(early) == 6 and all(len(x & y) == 1 for x, y in early.items())
@@ -110,12 +116,12 @@ def check():
     for q in (3, 5):
         H, data = inputs[q]
         print(q, "reading")
-        got = read_arm(q, H, D, M, 1, 4, K, P[q], unlabelled[q], unlabelled[8-q])
+        got = read_arm(q, H, D, M, 1, 4, K, P[q], unlabelled[q])
         readers[q] = got
         print(q, "attempt", got.attempts, "graph supports", list(map(len, got.terms)))
         assert got.attempts == 1
-        assert all(set(got.pads[i]) == actual[shifted(i) if q == 3 else i] for i in P[q])
-        names = {C: next(i for i in range(6) if C <= actual[i]) for C in got.terms}
+        assert all(set(got.pads[i]) == actual[q][shifted(i) if q == 3 else i] for i in P[q])
+        names = {C: next(i for i in range(6) if C <= actual[q][i]) for C in got.terms}
         assert len(names) == 6 and set(names.values()) == set(range(6))
         received = []
         for word, truth in data:

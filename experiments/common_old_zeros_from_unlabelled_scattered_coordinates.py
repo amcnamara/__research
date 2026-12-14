@@ -4,7 +4,7 @@ Each pad input is an unordered collection of unordered sets of physical
 column numbers. The public set of pad evaluation points has no pairing
 with these sets. All non-pad sites can share a single unknown permutation.
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import combinations, permutations
@@ -152,7 +152,31 @@ class ScatteredReading:
         return value(self.free), {C: value(t) for C, t in self.terms.items()}
 
 
-def read_arm(q, H, d, m, ell, s1, k, public, sets, opposite):
+def scalar_part(rows, m, low, high, b, top, q):
+    """Componentwise majority removes the need to pair the padding at all."""
+    if len(rows) < 2*m+1:
+        raise ValueError("too few repeated scalar witnesses")
+    t = rows[0]
+    samples = [plus(q, t.value, w.value, -1) for w in rows[:2*m+1]]
+
+    def locate(parts, size):
+        zero = (0,)*size
+        seen = []
+        for pos in set().union(*(a.keys() for a in parts)):
+            x, votes = Counter(a.get(pos, zero) for a in parts).most_common(1)[0]
+            if votes <= m:
+                raise ValueError("no strict majority")
+            if x != zero:
+                seen.append(x)
+        if len(seen) > 1:
+            raise ValueError("scalar tagged at multiple sites")
+        return seen[0] if seen else zero
+
+    return (t.raw, locate([low(x[:b]) for x in samples], b)
+            + locate([high(x[b:]) for x in samples], top))
+
+
+def read_arm(q, H, d, m, ell, s1, k, public, sets, opposite=None):
     """Build a reader using unnamed pad sets. No off-pad permutation is input."""
     H = tuple(map(tuple, H))
     V = basis(q, H, d*m)
@@ -187,13 +211,8 @@ def read_arm(q, H, d, m, ell, s1, k, public, sets, opposite):
         if any(f.name):
             groups[f.name].append(f)
             support[f] = frozenset(coords[i] for i, x in enumerate(f.raw) if x)
-    # The other prime's zero pads are free scalar pads for this prime.
-    # Their physical sets identify three different owners of this scalar.
-    t, v, w = (next(f for f in support if support[f] <= set(g))
-               for g in tuple(opposite)[:3])
-    if t.name != v.name or t.name != w.name:
-        raise ValueError("pad disagreement")
-    del groups[t.name]
+    repeated, = [name for name in groups if len(groups[name]) > m]
+    scalar = groups.pop(repeated)
 
     low = splitter(q, s1, b)
     high = splitter(q, s2, top)
@@ -203,7 +222,13 @@ def read_arm(q, H, d, m, ell, s1, k, public, sets, opposite):
         hi = intersection(high(x[b:]), high(y[b:])) or (0,)*top
         return f.raw, lo+hi
 
-    free = recover(t, plus(q, t.value, v.value, -1), plus(q, t.value, w.value, -1))
+    if opposite is None:
+        free = scalar_part(scalar, m, low, high, b, top, q)
+    else:
+        # Optional shortcut if the other arm also names the same pad blocks.
+        t, v, w = (next(f for f in scalar if support[f] <= set(g))
+                   for g in tuple(opposite)[:3])
+        free = recover(t, plus(q, t.value, v.value, -1), plus(q, t.value, w.value, -1))
     terms = {}
     for name, rows in groups.items():
         f = rows[0]
@@ -220,8 +245,8 @@ def read_arm(q, H, d, m, ell, s1, k, public, sets, opposite):
     return ScatteredReading(q, H, pads, attempts, coords, chart, p, terms, free)
 
 
-def physical_signatures(q, H, n, m, ell, zero_union, opposite_union):
-    """Match before any address trial. Only the two unions of columns are used."""
+def physical_signatures(q, H, n, m, ell, zero_union, opposite_union=None):
+    """Find active graph supports from the arm's own union of pad columns."""
     coords = tuple(i for i in range(n) if i not in zero_union)
     cut = basis(q, (tuple(h[j] for j in coords) for h in H), len(coords))
     L = private_rows(q, cut, m)
@@ -231,7 +256,9 @@ def physical_signatures(q, H, n, m, ell, zero_union, opposite_union):
     for t in signals(q, L, cut, ()):
         if any(t.name):
             groups[t.name].update(coords[i] for i, a in enumerate(t.raw) if a)
-    pad, = [C for C in groups.values() if not C.isdisjoint(opposite_union)]
+    pad, = [C for C in groups.values() if len(C) > m]
+    if opposite_union is not None and pad.isdisjoint(opposite_union):
+        raise ValueError("inconsistent pad unions")
     return tuple(frozenset(C) for C in groups.values() if C is not pad)
 
 
