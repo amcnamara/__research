@@ -1,0 +1,13 @@
+{
+  "id": "forcing-paid-cuts-in-a-likelihood-gap",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "m n A : ℕ, u v w : ℕ → ℕ, u 0 = v m = 0, ∀ 0 ≤ i ≤ j ≤ m, 6*(n+A) ≤ 3 * max (u i) (v j) + (j-i), ∀ 0 < k < m, min m (min (u k) (min (v k) (max (u k) (v k) / 2))) ≤ w k + A. Show (3*n-1)^2 ≤ 2 * ∑ j : Fin (m+1), w j using the likelihood layer count.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/measuring-information-between-cubic-partial-totals-before-selection",
+    "captured_at": "2026-12-14T16:03:26+00:00",
+    "head": "b33ef14309bac6990ec092af5258439091224aa2"
+  }
+}
