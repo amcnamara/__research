@@ -1,0 +1,13 @@
+{
+  "id": "preserving-the-complete-character-under-work-only-controls",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A work measurement has finitely many Kraus matrices K_i on the site and residual work, satisfies Σ_i K_i† K_i=I and each K_i intertwines the same conserved character projector P before and after it. If every continuation from child i has total effect P, prove that the adaptive sum of their pullbacks is P, so complete mass is conserved on every character across every schedule.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-incoming-isolated-plane-after-short-direction-releases",
+    "captured_at": "2026-12-14T11:46:39+00:00",
+    "head": "bd4c847134e643f2462abe0ee197995b423f9fd1"
+  }
+}
