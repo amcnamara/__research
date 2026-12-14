@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Hidden private column signs](../branches/recovering-a-signed-constant-from-the-private-norm-coset.md) allow deterministic recovery of full-support representatives under a rank test. At the two primes respectively, ten and nine changes to the scaled generator realize a construction guaranteeing this test at all sizes.
+
 Family 947. [Recover the physical rank and clear it](../branches/removing-the-rank-register-from-a-balanced-demand-word.md) on the coherent uniform state. The reversible maps preserve the original assignment and leave preparation separate. Raw replays cover both header modes and independent site permutations.
 
 Family 947. [Crossing Schmidt supports](../branches/changing-the-wire-order-between-compressed-dense-scores.md) charge the squared tail of a union at product rank. The [wire reader](../experiments/changing_the_wire_order_between_compressed_dense_scores.py) keeps every measured label through an explicit permutation. [The Lean check](../lean/CrossingSchmidtSupports.lean) includes the row norm sum and fractional trace argument.

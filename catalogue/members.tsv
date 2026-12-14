@@ -16109,3 +16109,10 @@ lean/BalancedDemandRank.lean	947
 experiments/check_rank_cleanup_on_balanced_demand_words.py	947
 decision/erasing-the-physical-rank-register-of-a-balanced-demand-witness	947
 passage/f7108da1a97b057b	947
+branches/recovering-a-signed-constant-from-the-private-norm-coset.md	947
+experiments/lifting_signed_demand_words_by_coordinatewise_squares.py	947
+experiments/check_signed_private_lifts_of_a_norm_graph_coloring.py	947
+experiments/separating_the_mixed_norm_products_by_private_signs.py	947
+lean/TailSquaresOfASignedDemandCoset.lean	947
+decision/lifting-a-graph-coloring-without-the-private-norm-column-signs	947
+passage/098d51c97e93a15a	947

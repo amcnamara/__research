@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:08 UTC · Recover the private components for the inverse
+
+[The reverse operation](branches/recovering-a-signed-constant-from-the-private-norm-coset.md) still receives block membership and an aligned graph. Test whether private rows of weight above half a block identify one component per measured edge on the anonymous inputs. Check whether any detached reserve needs an edge assignment at all.
+
 ## December 14, 12:06 UTC · Select one completion without adding variables
 
 The [balanced inverse](branches/removing-the-rank-register-from-a-balanced-demand-word.md#invert-every-choice) retains every old word under projection and therefore needs a rank. If that retention condition is dropped, can fixed extra clauses on existing wires isolate exactly one complete SAT word per cover, preserving every marker and history? Charge the original token choices, link weights and all packet cycles.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:08 UTC · Separate mixed terms from pure products
+
+[The signed coset](branches/recovering-a-signed-constant-from-the-private-norm-coset.md#solve-for-the-linear-terms) can be corrected by solving for the mixed coefficients alone. Remove the support of the two-site changes before multiplying rows. Restore the reserve afterwards, filling a zero endpoint at every move without losing any filled site.
+
 ## December 14, 12:06 UTC · Separate the conversion from its input state
 
 Use [the physical exchange](branches/removing-the-rank-register-from-a-balanced-demand-word.md#remove-only-an-independent-register) on both trial signs and retain the measured SAT verifier. Equal conditional probabilities do not force coherent independence. Opposite phases on half the ranks of one cover destroy its interference with the other. On a true uniform state, the exact exchange and finite rank conversion avoid any postselection.
