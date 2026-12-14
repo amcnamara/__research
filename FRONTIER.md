@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:56 UTC · Retire the printed low-moment hiding mechanism
+
+[The public scan](branches/testing-a-public-sign-circuit-for-the-hidden-fourier-word.md) already obtains a verified word from this generator with high probability. The sign-only separation still allows small decoded marginals to be estimated. For a proposed producer on every SAT input, test those marginals on the same instance after adding public redundant witness coordinates.
+
 ## December 14, 10:56 UTC · Recovering the order before mixed affine tests
 
 [Ordering a hidden polar space](branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md) pays one branch per excess dimension. The total can grow on independent polar summands of individually bounded excess. Recover their support decomposition from the public equations, then price the rank of crossing affine conditions and solve one actual instance. A split obtained from a supplied chart would leave the public acquisition unresolved.

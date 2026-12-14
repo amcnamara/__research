@@ -15808,3 +15808,8 @@ experiments/checking_jump_counts_by_enumerating_liftable_supports.py	947
 experiments/checking_the_readout_after_recovering_mixed_polar_families.py	947
 decision/finding-one-public-word-under-mixed-affine-readouts-of-hidden-guards	947
 passage/4bf14e9e6b8187b1	947
+branches/testing-a-public-sign-circuit-for-the-hidden-fourier-word.md	947
+experiments/testing_a_public_sign_circuit_for_the_hidden_fourier_word.py	947
+lean/FiniteFourierSamplingCosts.lean	947
+decision/testing-a-public-sign-circuit-for-the-hidden-fourier-word	947
+passage/bebd212603064030	947

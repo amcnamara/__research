@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:56 UTC · Audit the description as well as sign access
+
+[Condition on all the printed indices](branches/testing-a-public-sign-circuit-for-the-hidden-fourier-word.md#three-access-tests). Their empirical kernel suffices for the chosen-sign argument. Their multiplicities also give a direct public search. With fresh Gaussian coefficients the whole averaged label law has a classical sampler by the arcsine expansion, whereas conditioning on the coefficients can change that law.
+
 ## December 14, 10:56 UTC · Recovering the order before mixed affine tests
 
 [Keep both affine signs of every pivot label](branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md#recover-the-actual-lifts-and-pay-only-for-two-new-dimensions). Every product polar appears in one of these linear families. Add a single new normal whenever possible. Once the span is saturated, branch over families for a two-dimensional extension. A common normal then recovers every representative in that family. This step precedes the unary insertion cost at 39c7663ac.

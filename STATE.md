@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:56 UTC · What the printed Fourier terms reveal
+
+[The bounded sign generator](branches/testing-a-public-sign-circuit-for-the-hidden-fourier-word.md) retains the hidden-word obstruction for a polynomial sign-query budget set before the file size. Public inspection of the very same terms recovers the answer with high probability. On the full six-bit test 2,720 printed terms already name the unique solution. An exceptional threshold gets it only through a three-character parity.
+
 ## December 14, 10:56 UTC · Recovering the order before mixed affine tests
 
 [Group the liftable product planes](branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md) by the normals found using polar contraction. At bounded excess of normal dimension over polar dimension, a hidden acyclic one-guard order with logarithmically many extra affine equations can be recovered and searched in randomized polynomial time. Both chart changes can be hidden. The supplied-order calculation gives a checked word with probability at least three quarters on each covered YES. Under the external premise $`\mathrm P=\mathrm{BQP}`$ the ordered decisions also give deterministic search. The promise on the given span is essential.
