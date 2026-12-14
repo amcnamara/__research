@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:24 UTC · Common zeros with a deterministic power bound
+
+[Quadratic norms](branches/deterministic-common-zeros-with-polynomial-check-support.md) preserve and decode every original pair with independent noise at both primes. For fixed positive integer $c$, both kernels have dimension $`N/100`$ and every nonzero check has weight above $`N^{c/(4c+2)}/64`$. The existence of a covering pair stays NP-complete with a public support test. The scaled lengths 3,423,000 and 3,912,000 returned zero and 2,389 holes in the tested assignments. Projection and the clique obstruction rule out every assignment to the latter. Seven Lean lemmas check arithmetic and projection given the estimates.
+
 ## December 14, 11:22 UTC · Fair controls and distinct graph outputs
 
 [The probability bound](branches/fair-control-mass-on-a-cubic-ordered-image.md) uses short dependencies among affine decoder columns. It excludes appreciable success spread over exponentially many cubic labels on explicit high-nullity decoders, even allowing arbitrary final filtering. Requiring a valid label can be easy when all success mass is on one label.

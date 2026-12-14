@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two character sums on one table](../branches/deterministic-common-zeros-with-polynomial-check-support.md) give a deterministic reduction with a public minimum check support above $`N^{c/(4c+2)}/64`$ for every fixed positive integer $c$. Independent reserve corrections preserve every old common zero outside their prefixes. The scaled two-graph run uses all coordinates of the factored matrices.
+
 Family 885. [Fair controls on the cubic graph](../branches/fair-control-mass-on-a-cubic-ordered-image.md) give little dispersed success when few short dependencies survive on each of a bounded number of effective decoder slices. The estimate prices each tape before conditioning.
 
 Family 885. [Field lists and retained guard suffixes](../branches/short-activity-lists-on-recovered-guard-orders.md) distinguish universal tapes from deterministic lists on the recovered order. A list chosen before the last quadratic suffices at polynomially many live states.

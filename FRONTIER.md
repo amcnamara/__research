@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:24 UTC · From public norms to a fixed activation header
+
+[The polynomial-support construction](branches/deterministic-common-zeros-with-polynomial-check-support.md#exact-rate-and-projection) carries prescribed affine targets. Check that the old activation and prefix equations can keep their actual numbered positions, with the same costs under every formula and every history. Check the logarithmic table first. Even with this transfer, finding a covering pair on demand or supplying the protected marker remains open.
+
 ## December 14, 11:22 UTC · The remaining fair-control probability question
 
 [The sliced estimate](branches/fair-control-mass-on-a-cubic-ordered-image.md) leaves arbitrary affine decoders with many short dependencies. Changing a single permission inside a time step can destroy injectivity after freezing other lanes even when the original columns agree. The open case needs a bound on successful tapes or a dispersed counterexample with those dependencies.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:24 UTC · Use one norm table in both directions
+
+The [extension-field sum](branches/deterministic-common-zeros-with-polynomial-check-support.md#extension-field-counts-the-holes) counts how many coordinates vanish together before reserve changes. Composing the quadratics with an additive polynomial on the base field bounds all dependencies of their columns. Both estimates apply to every old input of the given length, so no selection of good draws is needed for this support exponent. Keep the larger linear guarantee of the random construction separate.
+
 ## December 14, 11:22 UTC · Count enabled prefixes on frozen slices
 
 [Freeze controls outside a group](branches/fair-control-mass-on-a-cubic-ordered-image.md#interleaving-many-private-lifts) and recompute the resulting decoder. At a cut with $r$ enabled flags each physical prefix has mass $`2^{-r}`$ conditional on its suffix tape. A projection inequality joins the retained label lists across groups.
