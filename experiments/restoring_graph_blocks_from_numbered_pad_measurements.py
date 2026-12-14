@@ -101,10 +101,15 @@ def private_rows(q, W, m):
     width = len(W[0])
 
     def candidates():
-        for w in W:
-            if sum(map(bool, w)) <= m:
+        rows = [(w, sum(map(bool, w))) for w in W]
+        for w, weight in rows:
+            if weight <= m:
                 yield w
-        for x, y in combinations(W, 2):
+        for (x, wx), (y, wy) in combinations(rows, 2):
+            # Two short rows are already in the span. A difference of
+            # weights is a lower bound for every two-row combination.
+            if max(wx, wy) <= m or abs(wx-wy) > m:
+                continue
             for a in range(1, q):
                 w = plus(q, x, y, a)
                 if sum(map(bool, w)) <= m:
@@ -123,7 +128,8 @@ class Signal:
 def signals(q, L, W, lifts):
     ans = []
     for t in basis(q, L, len(W[0])):
-        code = tuple(dot(r, t) % q for r in W)
+        supp = [(i, a) for i, a in enumerate(t) if a]
+        code = tuple(sum(r[i]*a for i, a in supp) % q for r in W)
         factor = pow(next((x for x in code if x), 1), -1, q)
         raw = tuple(x*factor % q for x in t)
         ans.append(Signal(tuple(x*factor % q for x in code),

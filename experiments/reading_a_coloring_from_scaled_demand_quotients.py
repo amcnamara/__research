@@ -62,8 +62,18 @@ def read_arm(q, rows, word):
     free = labels[pad[0]]
     n = len(rows)-len(basis(q, rays, len(rows)))
     del rays[pad[0]]
-    if n < 12:
+    return chart_from_rays(q, n, rays, labels, free)[0]
+
+
+def chart_from_rays(q, n, rays, labels, free, required=12):
+    """Return the old graph and the scale for each oriented difference.
+
+    The complete reader uses the twelve-clique requirement. A separate
+    projection can omit pad copies once it has isolated its graph rays.
+    """
+    if required < 3 or n < required:
         raise ValueError("missing clique")
+    height = len(next(iter(rays)))
 
     # In a simple graph another ray in a two-edge span completes a triangle.
     cols = {v: x for x, v in rays.items()}
@@ -97,12 +107,12 @@ def read_arm(q, rows, word):
                 raise ValueError("reused label")
             chart[e] = (i, j)
     if set(chart) != set(cols) or len(basis(q, [cols[e] for e in spokes],
-                                           len(rows))) != len(rows)-n+1:
+                                           height)) != height-n+1:
         raise ValueError("invalid spoke rank or edge list")
 
     # Consistent relative scales are forced at the reference triangle of
     # each spoke. Validate both the complete row identity and the word.
-    potentials = [(0,)*len(rows), cols[ab]]
+    potentials = [(0,)*height, cols[ab]]
     values = [0, labels[cols[ab]]]
     for e in spokes[1:]:
         target = cols[neighbors[ab][e]]
@@ -114,17 +124,19 @@ def read_arm(q, rows, word):
         potentials.append(tuple(k*a % q for a in cols[e]))
         values.append(k*labels[cols[e]] % q)
     degree = [0]*n
+    scales = {}
     for e, (i, j) in chart.items():
         x, lead = norm(q, add(q, potentials[j], potentials[i], -1))
         if x != cols[e] or (values[j]-values[i]-lead*labels[x]) % q:
             raise ValueError("edge column or supplied word disagrees")
+        scales[e] = lead
         degree[i] += 1
         degree[j] += 1
     full = tuple(i for i, k in enumerate(degree) if k == n-1)
-    if len(full) < 12:
+    if len(full) < required:
         raise ValueError("not a twelve-clique join")
     return Arm(chart, full, tuple(i for i in range(n) if i not in full),
-               tuple(values), free)
+               tuple(values), free), scales
 
 
 def requested(arm):
