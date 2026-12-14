@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:58 UTC · The price of overlapping affine covers
+
+[The price of overlapping affine covers](branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md) reaches the sharp weight bound for ordered gates. A selector of a violated clause can have constant certificates and many valid answers. Can simultaneous equations with one unique answer on every Boolean word supply the same transfer without a gate order?
+
 ## December 14, 16:56 UTC · Test nonlinear input processing separately
 
 [The two-control cube](branches/hidden-coordinates-for-a-public-forced-trial-at-any-margin.md) is easy after taking conjunctions of pairs of supplied permissions. The all-margin dimension proof uses affine input only. On the planted rows the next question is whether a degree restriction on the common factors forces large size without a prescribed loss.

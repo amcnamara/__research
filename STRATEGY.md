@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:58 UTC · The price of overlapping affine covers
+
+[The price of overlapping affine covers](branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md) uses an actual parent degree when multiplying after cancellation. At the first nonlinear gate both operand tests together reduce every surviving codimension. Check the last split before charging two tests. Size still depends on the full name count.
+
 ## December 14, 16:56 UTC · Charge freely chosen permissions
 
 [Count hidden variables](branches/hidden-coordinates-for-a-public-forced-trial-at-any-margin.md) after fixing the supplied binary input. With polynomially many inequalities, exact feasibility on the cube costs $`\Theta(n^3/\log n)`$ hidden variables. Allowing either input sign and requiring only forced answers reduces this to $`\Theta(n/\log n)`$. An internal permission bounded by the supplied bit is still a variable.

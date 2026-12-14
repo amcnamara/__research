@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:58 UTC · The price of overlapping affine covers
+
+[The price of overlapping affine covers](branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md) preserves linear degree on even matching graphs and signed choices despite arbitrary depth and sublinear AND count. A joint affine cover of sublinear codimension suffices even with more ANDs. Both literal Hall traces replayed at degree twelve on the six-bit control.
+
 ## December 14, 16:56 UTC · Real dimension of a first public choice
 
 [One cube of public trials](branches/hidden-coordinates-for-a-public-forced-trial-at-any-margin.md) has exact zero-hidden inequality costs $`2^{t^3-1}`$ for exact feasibility or monotone forced choice and $`2^t`$ for unrestricted signs on the forced promise. Here $`n=7t-4`$. Every activation at ten names passed both signs. The bounds admit unbounded precision.

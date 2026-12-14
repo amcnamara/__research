@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The price of overlapping affine covers](../branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md). A single weight per dynamic line gives an additive degree transfer. For acyclic gates the sharp worst weight cost is $`2c-1`$ at positive joint codimension $c$.
+
 Family 947. [Hidden variables for a forced public trial](../branches/hidden-coordinates-for-a-public-forced-trial-at-any-margin.md) gives tight zero-hidden counts and a matching grouping construction for exact versus forced decisions. The same activation cube distinguishes signs with no margin hypothesis.
 
 Family 947. [Both selector signs on a hidden activation list](../branches/choosing-between-two-parity-graphs-without-finding-the-hidden-basis.md) are recoverable modulo unconditional equations. A rank cover and a component flip supply a public witness test, including a growing family with no cheap maximal-list deletion.

@@ -16482,3 +16482,8 @@ lean/HidingTwoDifferentForcedTrials.lean	947
 experiments/check_hidden_variables_on_public_permission_trials.py	947
 decision/counting-hidden-variables-for-activation-decisions-at-every-margin	947
 passage/ac3ac9ee7af8021a	947
+experiments/weighting_the_reused_products_of_a_signed_hall_proof.py	947
+lean/AffineCellProofTransport.lean	947
+branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md	947
+decision/weight-reused-binary-proof-lines-on-a-joint-affine-cover	947
+passage/c5dcd094812b7b84	947
