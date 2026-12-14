@@ -12,7 +12,7 @@ Fix the size, history, query and trial bit. Allow all masks on the $m$ proper si
 
 Use one common polyhedron and designate a zero face for each clause, given by a nonnegative affine slack. Accept a mask exactly when the faces it activates have nonempty intersection. The test receives no assigned sites. Equations are free for the facet count. For polynomial bit cost count the entire description. One can equally allow pins as owners with two unit constraints per variable if correctness is required on that larger lattice. For the ordinary histories it suffices to certify the clause test for each fixed prefix. A single all-mask solver with one extra dummy query can also implement each pin by activating the four clauses enforcing it on any two other names.
 
-Index columns by assignments $x$ extending the public pins. Write $`v(x)\in\{0,1\}^$``$ for their violation vectors, and use as rows every mask $F$ having no extension. Put
+Index columns by assignments $x$ extending the public pins. Write $`v(x)\in\{0,1\}^m`$ for their violation vectors, and use as rows every mask $F$ having no extension. Put
 
 ```math
  H_{F,x}=\sum_{i\in F}v_i(x),\qquad J_{F,x}=1 .
