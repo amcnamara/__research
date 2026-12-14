@@ -1,0 +1,13 @@
+{
+  "id": "charge-a-coherent-row-by-an-auxiliary-support",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a finite family of pairwise orthogonal vectors v i in a complex inner product space, real coefficients a i and b i with |a i| ≤ u |b i| and arbitrary vectors e i, assume ∑ i, ‖b i • v i + e i‖² ≤ 1 and ∑ i, ‖e i‖² ≤ δ². Prove ‖∑ i, a i • v i‖ ≤ u * (1+δ) for u, δ ≥ 0. This transfers an auxiliary Parseval estimate to a coherent row at fixed repetition and incidence deficits.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-controlled-forward-queries-with-a-fixed-positive-preparation-phase",
+    "captured_at": "2026-12-14T16:54:00+00:00",
+    "head": "deeb4e136652865dc1707264060e37d1abf498ff"
+  }
+}
