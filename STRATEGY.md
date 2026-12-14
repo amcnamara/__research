@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:41 UTC · Move the error into the offset
+
+[Classify successful words by their error](branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md#why-the-prices-stay-unconditioned). For each offset run the exact tree code with the same unfiltered edge prices. Scale thresholds with the rarity of that offset and average the actual prices before bounding them. One unknown bit error can span the entire field under linear closure. In the separate affine support calculation use the Fourier support of the union of vertical cosets to cancel the size of the vertical space.
+
 ## December 14, 16:39 UTC · Exponential binary proofs on even matching graphs
 
 [Exponential binary proofs on even matching graphs](branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md) uses the same source variables on two incidence copies. Each vertical edge equals one minus the load at the corresponding hole. Simulate that affine multiplication directly, account for both signs of every edge, then apply the size theorem in the target. The local conditions implement exact occupancy. The real linear vertex encoding also transfers.

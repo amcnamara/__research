@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:41 UTC · Unknown errors in measured cubic verification
+
+[Only the retained error entropy](branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md) is needed to extend the measured tree and path costs. With retained input entropy $H$, error entropy $h$ and $`g=1+\log_2(m/p)+h=o(H)`$, the unfiltered tree cost is at least $`(3/2-o(1))pH\log_2(H/g)`$. A separate affine rank test with $V$ possible errors and $`H=b-o(b)`$ requires $`b-\log_2 V-o(b)`$ vertical directions for $`\log_2 V\le(1-\delta)b`$ at fixed $`\delta\gt0`$. Linear hashing supplies the matching leading rank for coverage.
+
 ## December 14, 16:39 UTC · Exponential binary proofs on even matching graphs
 
 [Exponential binary proofs on even matching graphs](branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md) establishes linear degree and exponential ordinary polynomial calculus size for the published indicator encoding over characteristic two. The connected balanced graphs have maximum degree five and admit every required vertex parity together. [The linked check](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) supplies connected cubic examples. This answers the stated question in Section 6.3 of Austrin and Risse. Priority remains open and the class question is unchanged.

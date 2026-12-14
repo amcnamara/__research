@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:41 UTC · Unknown error positions and biased flags
+
+[An affine series of independent biased flags](branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md#independent-biased-flags) can pass a cubic test with a fixed relative error below half only exponentially rarely when its largest unfiltered input mass has nearly the uniform exponent. Can the same restriction use high retained Shannon entropy at nonnegligible success? A uniform input with constant second output succeeds half the time already at the middle radius on odd field dimension.
+
 ## December 14, 16:39 UTC · Exponential binary proofs on even matching graphs
 
 [Exponential binary proofs on even matching graphs](branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md) resolves the ordinary matching size test in the proof complexity investigation. Exponential size survives on connected balanced bipartite graphs. The all-vertex parity assignment fails at exactly two overloaded holes. An extra edge repairs the matching. [The signed graphic writer](branches/a-cubic-proof-for-odd-components-without-odd-labels.md) still uses fresh counting gates, which this lower bound does not cover.

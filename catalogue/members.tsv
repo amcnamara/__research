@@ -16429,3 +16429,8 @@ lean/ExactOneOnTwinHoles.lean	947
 branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md	947
 decision/bound-ordinary-binary-refutation-size-on-even-matching-graphs	947
 passage/065fc5fa1d5d108b	947
+branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md	885
+experiments/testing_hamming_errors_in_the_second_cubic_coordinate_on_a_tree.py	885
+lean/CubicErrorFourier.lean	885
+decision/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree	885
+passage/93fd52e8333e03cf	885
