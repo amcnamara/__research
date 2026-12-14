@@ -1,0 +1,13 @@
+{
+  "id": "weight-cut-two-children",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a symmetric submodular cut function f and a bag B, suppose w is supported on the complement with w(Z) at most f(Z minus B). A cut Z with f(Z) strictly less than both w(Z) and w(complement Z) must cut B into two nonempty sides each of smaller f value. Prove the splitting step for arbitrary Boolean set indicators.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-a-product-tree-through-private-affine-restrictions",
+    "captured_at": "2026-12-14T12:06:00+00:00",
+    "head": "c7bae7e6b8f797c4039674f72a807effa6b2d889"
+  }
+}
