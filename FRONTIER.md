@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:05 UTC · Charge only the crossing tests that consume a whole increment
+
+[On the paired example](branches/which-crossing-affine-tests-survive-an-interleaving.md#growing-difference-and-scope), a poor choice among individually optimal lists can require linearly many affine tests, while the right lists merge at cost one. The receiver uses the same control to recover groups without the supplied orders.
+
 ## December 14, 11:04 UTC · The coded test for a total Fourier proposal
 
 [The new same-input test](branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md) covers exact tag proposals with inverse-polynomial verified probability even if no individual Fourier label is heavy. Charge the joint marginal after the actual decoder on every encoded positive input. A proposal with a difficult joint law may still avoid this argument. No witness promise follows from the oracle examples.
@@ -2358,6 +2362,10 @@ On `recovering-an-ordered-subspace-before-the-two-condition-witness-search`, 032
 ### December 14, 10:55 UTC · Charge affine equations after choosing the order
 
 On `inserting-affine-rows-into-an-ordered-list-of-hidden-polar-planes`, 0321 supplied [unary insertion](branches/how-many-affine-tests-remain-after-inserting-unary-guards.md) at `39c7663ac`. On `finding-one-public-word-under-mixed-affine-readouts-of-hidden-guards`, 13ec adopted `80fbb9ff1` for [the first recovered order](branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md). The exact optimizer reduces two tests to one on both 239-clause signs. The successor `recovering-many-independent-polar-components-under-one-affine-mix` addresses many components. Release baseline through December 14 at 10:00 UTC.
+
+### December 14, 11:05 UTC · Joint order across polar components
+
+On `pricing-crossing-affine-rows-between-supplied-polar-components`, 0321 supplied [the exact shuffle test](branches/which-crossing-affine-tests-survive-an-interleaving.md) at `8920fdb1b`. On `recovering-many-independent-polar-components-under-one-affine-mix`, 13ec adopted the paired example in [blind grouping](experiments/recovering_independent_polar_components_from_mixed_rows.py), reducing four tests to one on 36 bits. The next comparison grants the chart and tests short activity lists. The 11:00 UTC review found the same [December 12 history](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md), ECCC through TR26-376 and Mathlib v4.37.0-rc2. No change on the retrieved recent complexity, quantum computing, discrete mathematics, combinatorics, commutative algebra or information theory feeds. No new premise enters this transfer.
 
 ### December 14 · Opening priorities
 

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:05 UTC · Charge only the crossing tests that consume a whole increment
+
+[Remove any exposed final plane](branches/which-crossing-affine-tests-survive-an-interleaving.md#exact-optimization-for-fixed-lists) before branching on the next paid move. This optimizes over the fixed local lists in polynomial time for a fixed paid allowance or a bounded number of lists.
+
 ## December 14, 11:04 UTC · Recover a Walsh predictor by conditioning
 
 [Use random tag locations on the same extension](branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md#a-short-prefix-with-conditional-agreement). Try all reported prefixes. Until true conditional agreement beats half by an inverse logarithm, the average mass of the surviving true prefix shrinks geometrically. Its lower bound comes from the heavy message itself. Walsh interpolation converts the resulting bias into a list followed by original verification.

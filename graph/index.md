@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The cost of interleaving supplied local orders](../branches/which-crossing-affine-tests-survive-an-interleaving.md) can stay at one when crossing rank grows. The same gap can persist between individually optimal local choices.
+
 Family 947. [Recover a coded SAT message](../branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md) from short joint probabilities. [Lean survival bound](../lean/CodedWitnessPins.lean) and [the correlated affine errors](../experiments/recovering_coded_sat_witnesses_from_small_joint_marginals.py) separate a weak raw score from a useful conditional one on the same tag register.
 
 Family 885. [Terminal pairs on unary guard trees](../branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md) admit deterministic search by grouping paths and forbidding incompatible prefixes. Both orientations of a unary guard are allowed.

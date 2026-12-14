@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:05 UTC · Charge only the crossing tests that consume a whole increment
+
+[Supplied orders of independent components](branches/which-crossing-affine-tests-survive-an-interleaving.md) can sometimes be interleaved at constant affine cost with unbounded crossing rank. Other instances force every crossing test. At two components there are even locally optimal orders whose best possible shuffle loses a test.
+
 ## December 14, 11:04 UTC · Short joint probabilities on one coded SAT input
 
 [Heavy message recovery](branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md) lists every exact coded message of mass at least $p$ from joint probabilities of at most $`\lceil\log_2(1/p)\rceil+1`$ tag bits. The other outputs may be arbitrarily correlated or invalid. After isolation this would put SAT in RP for a uniform inverse-polynomial proposal with those classical estimates, including the public disjoint-product readout. The necessary proposal remains unknown.
