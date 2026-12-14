@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:37 UTC · A fixed sequence of dense scores
+
+[The correlated input construction](branches/sampling-a-dense-score-on-an-already-correlated-state.md) samples the complete output of a fixed number of quadratic sign phases at bounded real cut rank, with intervening local unitaries. Supply the initial matrix product in the common order. On two successive phases the uniform suffix panel gives a quarter at each positive verifier, while both state-dependent panels recover unit mass.
+
 ## December 14, 11:35 UTC · Two arbitrary copies of each decoder column
 
 [The fair cubic law](branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md) on a doubled basis with arbitrary interleaving has joint success at most $`2^{-\Omega(b/\log^3 b)}`$ if the largest valid conditional label has mass exponentially small in $b$. Concentration on one successful atom is allowed.

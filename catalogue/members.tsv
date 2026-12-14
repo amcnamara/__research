@@ -15976,3 +15976,8 @@ lean/FrozenControlsAndPairedOutputs.lean	885
 branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md	885
 decision/price-dispersed-cubic-mass-with-arbitrary-interleavings-of-twins	885
 passage/cae2dcffa7e02ac1	885
+branches/sampling-a-dense-score-on-an-already-correlated-state.md	947
+experiments/sampling_a_dense_score_on_an_already_correlated_state.py	947
+lean/SuffixPanelWeights.lean	947
+decision/sampling-a-dense-score-on-an-already-correlated-state	947
+passage/16194c8f3adf4580	947

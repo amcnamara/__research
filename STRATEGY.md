@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:37 UTC · Use the two sides of the same amplitude matrix
+
+[The right support projector](branches/sampling-a-dense-score-on-an-already-correlated-state.md#two-measures-at-one-cut) controls every conditional suffix. The left projector charges total disagreement to the ordinary suffix marginal even when some individual conditional is completely wrong. Build the next phase against the current approximate state and add its norm cost.
+
 ## December 14, 11:35 UTC · Two different freezes for paired columns
 
 [Freeze the later controls](branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md#the-two-freezes) to recover the earlier flags uniquely from a valid label. The short list leaves very few enabled early flags except on rare tapes. Pin these physical values next and charge all remaining tapes at the original denominator.

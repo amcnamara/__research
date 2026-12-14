@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:37 UTC · Repeated dense scores can grow the intermediate bond
+
+[At fixed depth](branches/sampling-a-dense-score-on-an-already-correlated-state.md) the diagram widths multiply to a polynomial. For growing depth an argument using compression would have to control the error of truncating an approximate trajectory when only the true states have small tails. The present cost recurrence does not do this.
+
 ## December 14, 11:35 UTC · What changes beyond the doubled basis
 
 [The paired argument](branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md) needs just one uniformly injective control slice and an independent raw residual. Greedy independent columns always give the first part. A dependent residual requires further accounting for the number of sparse settings or a rank bound on its surviving labels.
