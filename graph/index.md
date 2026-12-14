@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Join guard words on a supplied tree](../branches/guarded-permissions-in-both-directions-of-a-tree-cut.md) with changes crossing both ways and up to three known quadratic tests in the executable comparison.
+
 [Cut one global coupling before ordering the hidden components](../branches/one-global-quadratic-on-many-hidden-guard-components.md). A shared plane factor gives a short list of alternative hyperplanes. The geometry and the two possible affine signs leave at most three actual quadratic rows. Short affine relations still suffice to group the pieces.
 
 [The frozen-boundary test](../branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md) proves the frozen-label commutator in Lean and sharpens the exponential score comparison for cut signed walks. The two-sided comparison holds for the fixed continuous terms. Only an upper bound returns through the positive domination steps.

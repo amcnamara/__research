@@ -15999,3 +15999,12 @@ experiments/testing_global_quadratics_on_locally_ordered_signed_components.py	94
 lean/ExchangingPolarPartnerHyperplanes.lean	947
 decision/finding-one-quadratic-that-joins-many-hidden-guard-components	947
 passage/6b9c0ffc03354d60	947
+branches/guarded-permissions-in-both-directions-of-a-tree-cut.md	947
+experiments/guard_witness_lists_on_a_tree_of_permission_cuts.py	947
+lean/JoiningGuardEvaluations.lean	947
+experiments/check_guard_trees_by_exact_local_words.py	947
+experiments/pricing_every_variable_order_on_connected_guard_cuts.py	947
+experiments/check_quadratic_tensors_on_two_way_guard_cuts.py	947
+experiments/replaying_global_guard_filters_on_two_supplied_trees.py	947
+decision/joining-guard-witness-lists-on-a-tree-of-permission-cuts	947
+passage/4d85809d6501567f	947

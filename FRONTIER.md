@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:44 UTC · Guard conditions across a tree cut
+
+[The tree width guarantee](branches/guarded-permissions-in-both-directions-of-a-tree-cut.md) still needs the actual presentation and a suitable decomposition. Fixed width permits acquisition on the displayed sites. A logarithmic width assumption alone does not supply this step. After one local restriction, guard coordinates can become dependent.
+
 ## December 14, 11:42 UTC · One global quadratic across many hidden components
 
 [Local loss and global cost](branches/one-global-quadratic-on-many-hidden-guard-components.md#paying-for-actual-lifts) differ when every hidden component has already lost an affine coordinate. Test recovery from those restricted rows alone. A constant cost per component cannot simply be added to the global readout count. Try local witness lists indexed by the crossing affine syndrome.

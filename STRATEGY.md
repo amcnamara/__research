@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:44 UTC · Guard conditions across a tree cut
+
+[Use both directions of a cut](branches/guarded-permissions-in-both-directions-of-a-tree-cut.md#the-state-at-a-cut) to retain viable permission values. Keep quadratic evaluations for a single later test, or tensor the evaluations of a fixed number of known tests. Check compatible pairs directly at the root when only one word is required.
+
 ## December 14, 11:42 UTC · One global quadratic across many hidden components
 
 [Inspect the simple planes sharing one line](branches/one-global-quadratic-on-many-hidden-guard-components.md#which-coefficient-to-try). If an exterior plane meets more than two independent groups, a second exterior plane forces a common factor. Read coordinates of the other factors using a basis of the unaffected normals first. A shear proves one candidate gives a suitable decomposition. Retain actual products by paying for both affine signs and complete the missing tests after local search.

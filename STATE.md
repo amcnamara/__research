@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:44 UTC · Guard conditions across a tree cut
+
+[Tree joins](branches/guarded-permissions-in-both-directions-of-a-tree-cut.md) give deterministic search with a supplied flag chart, logarithmic bi-cut-rank and logarithmically many affine tests, even with cycles. Both supplied trees handled the receiver’s three remaining quadratic tests on 25 and 43 bits. Every serial variable order needs superpolynomially many states to recognize all words on a separate family.
+
 ## December 14, 11:42 UTC · One global quadratic across many hidden components
 
 [The public reader](branches/one-global-quadratic-on-many-hidden-guard-components.md) recovers a guard order after one additional quadratic equation joins any number of groups of bounded polar excess. The base has one affine guard per flag and logarithmic bounds on both extra affine rows and crossing rank. A deterministic chart leaves at most three quadratic tests and logarithmically many affine tests. On the promise a randomized polynomial trial returns a verified word with probability at least three quarters on YES. No result for unrestricted SAT follows.
