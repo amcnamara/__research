@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:56 UTC · Test nonlinear input processing separately
+
+[The two-control cube](branches/hidden-coordinates-for-a-public-forced-trial-at-any-margin.md) is easy after taking conjunctions of pairs of supplied permissions. The all-margin dimension proof uses affine input only. On the planted rows the next question is whether a degree restriction on the common factors forces large size without a prescribed loss.
+
 ## December 14, 16:53 UTC · A constraint on reusing parity endpoints
 
 [The exact five-position example](branches/choosing-between-two-parity-graphs-without-finding-the-hidden-basis.md#two-shared-positions-can-invalidate-a-word) is empty but independent copies permit a word of index 34. One shared position in each endpoint component can be reconciled by a component flip. More general role reuse and complementary corners on all three positions are outside the result.

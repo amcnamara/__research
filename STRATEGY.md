@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:56 UTC · Charge freely chosen permissions
+
+[Count hidden variables](branches/hidden-coordinates-for-a-public-forced-trial-at-any-margin.md) after fixing the supplied binary input. With polynomially many inequalities, exact feasibility on the cube costs $`\Theta(n^3/\log n)`$ hidden variables. Allowing either input sign and requiring only forced answers reduces this to $`\Theta(n/\log n)`$. An internal permission bounded by the supplied bit is still a variable.
+
 ## December 14, 16:53 UTC · Recover a span for each sign
 
 [Compare the two evaluations](branches/choosing-between-two-parity-graphs-without-finding-the-hidden-basis.md#the-sign-information-that-survives-cancellation) modulo the unconditional affine equations before choosing a cover. This removes the need for a cheap generating basis even when both selector settings impose linked parities and the rank excess grows. In the seven-part control the budget drops from eight to zero.

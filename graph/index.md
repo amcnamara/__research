@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Hidden variables for a forced public trial](../branches/hidden-coordinates-for-a-public-forced-trial-at-any-margin.md) gives tight zero-hidden counts and a matching grouping construction for exact versus forced decisions. The same activation cube distinguishes signs with no margin hypothesis.
+
 Family 947. [Both selector signs on a hidden activation list](../branches/choosing-between-two-parity-graphs-without-finding-the-hidden-basis.md) are recoverable modulo unconditional equations. A rank cover and a component flip supply a public witness test, including a growing family with no cheap maximal-list deletion.
 
 Family 885. [Half-rate entropy for independent flags](../branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md) uses [weighted decoupling on two copies](../lean/BiasedCubicCopies.lean) and [exact biased flag comparisons](../experiments/testing_high_retained_input_entropy_on_biased_cubic_flags.py). The same estimate forces dependence on every high-rate retained law with mean error bounded away from half.

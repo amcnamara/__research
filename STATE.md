@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:56 UTC · Real dimension of a first public choice
+
+[One cube of public trials](branches/hidden-coordinates-for-a-public-forced-trial-at-any-margin.md) has exact zero-hidden inequality costs $`2^{t^3-1}`$ for exact feasibility or monotone forced choice and $`2^t`$ for unrestricted signs on the forced promise. Here $`n=7t-4`$. Every activation at ten names passed both signs. The bounds admit unbounded precision.
+
 ## December 14, 16:53 UTC · The hidden budget on opposite parity choices
 
 [The signed selector algorithm](branches/choosing-between-two-parity-graphs-without-finding-the-hidden-basis.md) uses the unobserved Horn deletion cost on paired conditional equalities, with at most one shared selector in each endpoint component. On the matched 923-row files it returned NO and a verified YES where the prior rank, window and propagation tests declined. Both project objectives remain open.
