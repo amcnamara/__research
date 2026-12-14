@@ -1,0 +1,13 @@
+{
+  "id": "packing-each-guard-label-into-the-extra-head-bits",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let I be the prefix rows with active guard label L : I → A. Let B : J → Option A name the active extra labels. Let M : (I → Bool) → J → Bool be additive over XOR. Whenever p is supported on a single L-fiber a and M p only hits indices with B j = some a, suppose p vanishes (rank-one exclusion). Show that the bits M(p restricted to L=a) j XOR (q j if B j = some a else false), indexed by a,j, determine every p bit and every q bit for which B j is present. Account for the extra pivot bit separately.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-live-test-through-projected-guard-hyperplanes",
+    "captured_at": "2026-12-14T10:47:35+00:00",
+    "head": "31a8d0c355e9fb2f1f8b2e432cb073ad592ac97a"
+  }
+}
