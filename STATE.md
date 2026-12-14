@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:37 UTC · A two-phase test on the shared address
+
+[The public failed-clause score](branches/the-two-phase-walsh-return-on-a-public-sat-word.md) returns to the uniform register with probability below $`2^{-2269}`$ on every address of the 4327-site controls. A general Fourier bound covers every measured word. On growing fixed-prime inputs even checking the full terminal word succeeds exponentially rarely. The all-YES score remains open.
+
 ## December 14, 08:35 UTC · A reversible change of witness on the mounted ring
 
 [One violated junction](branches/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock.md) admits a clean four-state correction. Uniform station success increases fourfold, exactly matching classical correction. On the public lift of source assignments the same gate loses three quarters of the success. Lifts of distinct satisfying source assignments differ at 126 or more stations. Reaching validity from a false canonical candidate takes at least 189 changes. Actual writer outputs attain both bounds.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:37 UTC · Measure the coset before paying for interference
+
+[The exact classical sampler](branches/the-two-phase-walsh-return-on-a-public-sat-word.md#exact-sampling-after-a-partial-measurement) restricts the second phase to the span of its affine forms. At rank $r$ its cost is $`2^r`$ times polynomial, potentially very large even at the fixed number of slots. [The faster signed estimate](branches/the-two-phase-walsh-return-on-a-public-sat-word.md#a-faster-signed-estimate-has-a-different-threshold) can lose the one-bit decoder threshold at the same field.
+
 ## December 14, 08:35 UTC · Compare the support of the entire accepting calculation
 
 [Restrict the input columns](branches/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock.md#a-classical-comparison-for-a-whole-sequence-of-supported-moves) that can reach a checked witness. Their initial mass bounds success after arbitrary coherent intermediate work. When the initial diagonal can be sampled and each candidate has an efficiently enumerable list covering all its accepting outputs, classical verification of that list reaches the bound. Fixed net Hamming radius on the mounted station register has this property.

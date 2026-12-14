@@ -15307,3 +15307,10 @@ experiments/EmitMountedRingWitnesses.lean	947
 lean/InteriorClockAcceptance.lean	947
 decision/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock	947
 passage/b5d50e218110b64f	947
+branches/the-two-phase-walsh-return-on-a-public-sat-word.md	947
+experiments/failed_clause_walsh_return_at_a_shared_chain_address.py	947
+experiments/check_the_two_phase_return_on_the_fixed_prime_matrix.py	947
+experiments/sector_sampling_of_the_two_phase_public_return.py	947
+lean/TwoPhaseAffineReturn.lean	947
+decision/testing-two-public-chain-phases-with-the-failed-clause-score	947
+passage/c0af3d526ce2c407	947

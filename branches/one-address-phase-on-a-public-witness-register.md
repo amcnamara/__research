@@ -1,5 +1,7 @@
 # One address phase on a public witness register
 
+[Two phases around a Walsh transform](the-two-phase-walsh-return-on-a-public-sat-word.md) give a Forrelation amplitude. Affine restrictions bound the Fourier norm of the last sign alone. The public failed-clause version misses the return threshold on every sufficiently long input. A new public circuit would need to change the preparation or the measured effect.
+
 **A successful score can be evidence that the preparation already finds witnesses.** For the padded chain of [a7af9324](reading-a-public-pair-from-an-unanchored-active-chain.md), we can test this implication even if the preparation is entangled, the candidate distribution is unknown, and the final measurement mixes candidates coherently. The charge is the number of candidates that can couple to any one candidate in the measurement, or a bound on an absolute sum below. One local readout after a long computation can have a large charge.
 
 This is a working argument for the quantum assignment. It uses the binary support padding in the earlier note and the distinction between a common detector and separately optimized measurements in the [physical archive](https://github.com/amcnamara/__research/blob/6c3ed0f04041872febae2b20dc2c00b5c89150d9/research/quantum-cut-readout.md). The [one-query polynomial method](https://arxiv.org/pdf/quant-ph/9802049#page=4) gives quadratic dependence on the queried signs. The step to scrutinize here is the conditional correlation of those signs under a *single shared address*.

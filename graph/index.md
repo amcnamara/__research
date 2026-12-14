@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The two-phase public return](../branches/the-two-phase-walsh-return-on-a-public-sat-word.md) uses the [shared address](../branches/one-address-phase-on-a-public-witness-register.md). [Lean](../lean/TwoPhaseAffineReturn.lean) verifies the affine restriction and squared return bounds. An exact [coset sampler](../experiments/sector_sampling_of_the_two_phase_public_return.py) preserves the [one-bit comparison](../branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) at the original field.
+
 Family 947. [A local move at a failed mounted junction](../branches/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock.md) attains a fourfold gain on uniform stations. Classical repair ties it and the normalized source loses mass. The occurrence count gives sharp distances 126 and 189. [Lean](../lean/InteriorClockAcceptance.lean) verifies the support inequality and the gate charges.
 
 Family 947. [Preserve the degree along a path](../branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md) by checking parity sums of translations. The unrestricted criterion uses the dimensions of spaces of evaluations. Public recovery on linked quadrics separates hyperplane retractions from more general steps.

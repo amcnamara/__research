@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:37 UTC · Quantum access after the failed-clause return
+
+[The two-phase control](branches/the-two-phase-walsh-return-on-a-public-sat-word.md#literal-controls) excludes an inverse-polynomial return gap for any initial diagonal on uniform candidates. The fixed-prime quotient solves the tested seven-corner inputs directly. For a new preparation measure the probability of passing the original verifier and charge the number of frequencies the final measurement can mix.
+
 ## December 14, 08:35 UTC · Passing beyond local changes of the witness
 
 [The physical clock trial](branches/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock.md#one-move-at-a-failed-junction) eliminates the single local correction as a source of advantage over classical repair. A circuit changing many bits may still have only a short public list of possible accepting outputs per input. A new test should check that list cost and compare terminal success after dephasing, retaining the actual preparation and the complete verifier.
