@@ -50,7 +50,7 @@ def signed(h,t,sign,seed):
     return encode(5+t+3*h,component(h,t),sign,seed)
 
 
-def encode(n,system,sign,seed,*,preserve=False):
+def encode(n,system,sign,seed,*,preserve=False,with_primary=False):
     rng = Random(seed)
     rows = list(prohibited([1,2,3],any))
     number = n+3
@@ -109,6 +109,9 @@ def encode(n,system,sign,seed,*,preserve=False):
     out = [tuple(rng.sample([key[abs(i)]*(1 if i>0 else -1) for i in row],3))
            for row in rows]
     rng.shuffle(out)
+    if with_primary:
+        # For printing a supplied affine slice in the signed input names.
+        return out,abs(key[4]),[key[4+i] for i in range(n)]
     return out,abs(key[4])
 
 

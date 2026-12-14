@@ -1,0 +1,13 @@
+{
+  "id": "checking-all-shifts-on-a-single-active-clique",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On Boolean coordinates indexed by i, suppose translating by a fixed vector w carries each vector of weight at most one to another such vector and all translated occupied coordinates force their local test. With at least two indices, w is zero and all local tests hold. Can the two conclusions be proved directly?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/solving-the-translation-test-on-the-first-nested-active-slice",
+    "captured_at": "2026-12-14T09:25:19+00:00",
+    "head": "7c9776c4027a2ff7e19d8fac7a1a84cee9f2f8a0"
+  }
+}
