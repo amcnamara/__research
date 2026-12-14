@@ -1,0 +1,13 @@
+{
+  "id": "four-solutions-of-a-frobenius-plane",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let K be a field and let T : K × K →ₗ[K] K × K. Show that a finite collection of pairs v satisfying T v = (v.1 ^ 2, v.2 ^ 2) has cardinality ≤ 4, assuming characteristic two. This bounds the simultaneous polar fibers of two directions of a projected cubic graph.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-erased-output-directions-in-the-cubic-entropy-test",
+    "captured_at": "2026-12-14T16:07:40+00:00",
+    "head": "869c2c6aeb4a0d30516d9706bc8d77680ba5c059"
+  }
+}
