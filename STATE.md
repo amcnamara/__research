@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:53 UTC · The complete decoded relation
+
+[A walk through accepted outputs](branches/short-moves-between-all-accepted-ordered-outputs.md) excludes an affine decoder for exponentially many cubic graph points on polynomial-size ordered flags with logarithmically many bounded-degree tests, even with a constant multiple of additional distinct outputs. Logarithmically many decoder AND gates and an unknown affine basis are allowed. A decision routine or a reader of one witness does not need to represent this set.
+
 ## December 14, 10:50 UTC · How often a projected guard trial keeps the lower budget
 
 [The projected guard audit](branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) verified the fixed-count transfer on 384 projected masks per signed input. All retained the same live words. Only 67 children met the smaller budget. For $h$ extra rows and difference rank $r$ the proof needs at most $`h2^{r-1}+1`$ independent projected bits, attained for every admissible pair.

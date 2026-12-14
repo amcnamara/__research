@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:53 UTC · Compare first controls on all suffixes
+
+[Minimum successful prefixes](branches/short-moves-between-all-accepted-ordered-outputs.md#the-first-prefix-that-works) equal their controls and have linearly independent response functions. Compute a common list by successive affine substitutions. Replacing each prefix connects all accepted words. Consecutive first visits in a spanning tree tour price errors by their number of distinct decoded values.
+
 ## December 14, 10:50 UTC · How often a projected guard trial keeps the lower budget
 
 [The projected guard audit](branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) charges prefix guards and early extra heads to the same label. With no rank-one direction, the other heads must distinguish all flips sharing that label. At minimum nonzero rank three the cap drops to $`2^h`$ bits for $h$ extras.

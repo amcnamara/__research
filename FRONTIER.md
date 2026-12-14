@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:53 UTC · Distinct false outputs and sampling
+
+[The support lower bound](branches/short-moves-between-all-accepted-ordered-outputs.md#private-gates-and-the-whole-sat-relation) covers even an unknown order, provided one representation must produce a large valid set at constant output precision. Extra private flags can concentrate probability on one of four labels without changing that set. A sampling claim would need to control this multiplicity or use a different invariant.
+
 ## December 14, 10:50 UTC · How often a projected guard trial keeps the lower budget
 
 [The projected guard audit](branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) shows that uniformly drawing a mask in the designated projection can lose the reduced promise even with every one-step coordinate restriction. A single-block choice succeeds on that family. Finding an effective selection on general inputs could reduce the dependence on the number of extra rows.

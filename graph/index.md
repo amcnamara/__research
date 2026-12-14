@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Ordered output supports](../branches/short-moves-between-all-accepted-ordered-outputs.md) require many distinct differences to cover a Sidon relation, even when a constant multiple of additional outputs is tolerated. A minimum-control list connects all feasible words.
+
 [The projected guard audit](../branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) verifies the exact live sets by truth tables and the remaining unknown budget by strict chains of translation periods. The sharp projection size leaves deterministic enumeration for a fixed number of extra rows intact.
 
 Family 947. [Two shortening passes](../branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md) recover all block positions from seven suitable names and the remaining unaddressed zero pads. Two names leave the tested puncture uninformative.
