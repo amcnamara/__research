@@ -1,0 +1,13 @@
+{
+  "id": "aligning-translated-choice-faces",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If equal binary edge sums identify unordered endpoints among distinct labels, a translation preserving a face with three distinct labels is zero. Odd occurrence in a list of selected labels requires an occurrence.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-public-guard-branch-beyond-bounded-degree-contradictions",
+    "captured_at": "2026-12-14T15:39:16+00:00",
+    "head": "efb25b952a02a9ad5279cb31f40407eeaf3abbde"
+  }
+}
