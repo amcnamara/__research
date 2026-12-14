@@ -1,0 +1,13 @@
+{
+  "id": "parking-one-unsatisfied-charge-packet",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "import Std\n\nnamespace ParkingOneUnsatisfiedChargePacket\n\n/-- Each adjacent pair sees opposite bits on its q links. The terminal\n    dummy jump must send zero modulo q, so no final output bits are needed. -/\ndef wired (q a : Nat) : List Nat → Prop\n  | [] => a % q = 0\n  | x :: xs => ∃ j < q, (a+x+j)%q = 0 ∧ wired q (q-j) xs\n\ntheorem total (q a : Nat) (h : q = 3 ∨ q = 5) (xs : List Nat) :\n    wired q a xs ↔ (a + xs.sum)%q = 0 := by\n  sorry\n\n/-- Any chosen position can absorb the entire defect. The same link bits\n    then satisfy every other position with its original local charge. -/\ntheorem park (q x : Nat) (h : q = 3 ∨ q = 5) (pre post : List Nat) :\n    ∃ d < q, wired q 0 (pre ++ ((x+d) :: post)) := by\n  sorry\n\nend ParkingOneUnsatisfiedChargePacket",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-anonymous-charge-lines-without-a-global-satisfying-word",
+    "captured_at": "2026-12-14T09:42:53+00:00",
+    "head": "ee2a34fad123f759d18694bee35457d63065a474"
+  }
+}
