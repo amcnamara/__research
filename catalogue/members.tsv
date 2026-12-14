@@ -15694,3 +15694,9 @@ experiments/finding_a_verified_pair_after_one_walsh_comparison.py	947
 lean/TwoPositiveLabelsForOneFourierSample.lean	947
 decision/finding-a-verified-pair-after-a-noisy-quantum-comparison	947
 passage/c3b727b1cdbdfe0e	947
+branches/one-private-demand-block-behind-a-numbered-clause.md	947
+experiments/one_demand_block_per_numbered_clause.py	947
+lean/FixedSignedCopies.lean	947
+experiments/check_private_blocks_on_a_fixed_signed_clause_layout.py	947
+decision/reading-one-physical-clause-from-a-private-demand-block	947
+passage/56616919fae71262	947

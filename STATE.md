@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:31 UTC · All variable addresses stay fixed when a demand multiplier changes
+
+[The signed clause reader](branches/one-private-demand-block-behind-a-numbered-clause.md) at `d7aee9e0` gives $`\Omega(D)`$ classical and coherent lookups to decide the enlarged base SAT instance on $D$ blocks. Every private symbol can be read in $`2s`$ calls, where $s$ is its digit count. All unsigned triples agreed at both tested lengths, ten assignments passed full signed checks and 530 numbered reads recovered 53 symbols on the scaled layout. This concerns base-clause queries. Neither a forced mark nor an unrestricted computation bound follows.
+
 ## December 14, 10:29 UTC · Verified search through a Fourier endpoint
 
 [An actual verified pair](branches/finding-a-verified-pair-after-a-noisy-quantum-comparison.md) can be recovered by classical sign queries when at most polynomially many rows or columns have a noticeable fraction of passing partners and the corrected measurement succeeds sufficiently often. The unrestricted comparison and verified Fourier search reduce to each other. A hidden affine set gives a lower bound for query access alone. The argument leaves the public descriptions available for a stronger test.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:31 UTC · Can public check combinations hide a multiplier from scattered clause calls?
+
+Grant [the fixed signed layout](branches/one-private-demand-block-behind-a-numbered-clause.md) at `81a378afd`. In the common-zero comparison add $d$ public ternary anchors with old value zero and retain quinary cover there. Charge each changed anchor against the independent probability estimate. Test whether random combinations of the public anchor equations keep every sparse observation of each residual row independent of its multiplier, even after observing portions of many rows. Stop at a collective leak or a matching retrieval bound.
+
 ## December 14, 10:29 UTC · Many frequencies for one verified word
 
 [The incidence criterion](branches/finding-a-verified-pair-after-a-noisy-quantum-comparison.md#classical-algorithm-and-bounds) can miss a single old witness with many address preimages. Grant affine projection by evaluating autocorrelations on transposed masks. Test quadratic decoding against controlled affine maps and a spread quadratic on independent pairs before claiming an implication for public formulas.

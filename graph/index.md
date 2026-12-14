@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Fixed signed clause positions](../branches/one-private-demand-block-behind-a-numbered-clause.md) transfer $`\Omega(D)`$ classical and coherent reads to the base SAT instance. Ten assignments pass, and 530 probes recover all 53 hidden multipliers in the scaled example. The required operation is feasibility of the enlarged system.
+
 Family 947. [An accepted endpoint and a uniform partner](../branches/finding-a-verified-pair-after-a-noisy-quantum-comparison.md) suffice up to a constant factor after the corrected comparison. [Opposite signs](../lean/TwoPositiveLabelsForOneFourierSample.lean) also let the comparison retain verified Fourier search. An affine support gives a chosen-query lower bound even with positive signs required on both labels.
 
 Family 947. [Four coefficient bits suffice at the first rank-three guard](../branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md). A path has no smaller nonzero derivative, and direct kernel search gives two separated tests.

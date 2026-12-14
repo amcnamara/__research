@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:31 UTC · Charge both addresses and literal signs
+
+[Fixed positive and negative copies](branches/one-private-demand-block-behind-a-numbered-clause.md) remove the whole-prefix length dependence of the earlier clause stream. Any slot reads at most one private multiplier. The unmasked digit rows still reveal that multiplier from $`2s`$ public anchor positions. A stronger lower bound needs to control what many partial row observations can reveal together.
+
 ## December 14, 10:29 UTC · Pay for both directions of a verified search
 
 [Bound the pair probability](branches/finding-a-verified-pair-after-a-noisy-quantum-comparison.md#a-uniform-partner-is-enough) by a mixture of uniform labels and one Fourier endpoint with an independent partner. Test actual partners on a classical list of endpoints. In the reverse direction append an address with four values on each side. Opposite amplitudes cancel the nuisance term in the squared sum, preserving at least a thirty-second of the verified Fourier probability.
