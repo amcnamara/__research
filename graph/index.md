@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Switch connectivity after one forced edge](../branches/which-matching-switches-remain-after-pinning-one-crossing.md) can fail on a brick or brace. Marked matching on the forced branch can be unrestricted despite linear unpinned diameter.
+
 Family 885. [A short public challenge for a cubic parity](../branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md) uses [unequal first and second moment budgets](../lean/ShortCubicChallenge.lean) and [actual seeded mask comparisons](../experiments/shortening_the_fresh_cubic_parity_challenge_after_the_herald.py). An explicit common isotropic subspace obstructs lists that ignore the target bias.
 
 Family 947. [Adaptive parity depth and spectral sparsity](../branches/affine-query-and-spectral-costs-of-common-activation-factors.md) distinguishes original nonnegative slacks from arbitrary signed lift coordinates, with a 47-name shifted-count control and 166,656 tested affine marginals.

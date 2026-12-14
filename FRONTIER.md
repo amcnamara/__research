@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:31 UTC · Test switches after fixing the crossing edge
+
+[A graph with 2,904 matchings](branches/which-matching-switches-remain-after-pinning-one-crossing.md#when-every-root-needs-a-pin) has one switch component but all three roots of its tight-cut tree require an unsupported boundary call. Direct switches on the whole graph give all four totals there. Can the same global certificate be acquired from the public support in cases with several such pieces?
+
 ## December 14, 17:31 UTC · What makes a short list sufficient?
 
 [Short local parity questions](branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md) admit a polynomial list sized for the target bias. The heaviest masks can all be answered perfectly on a product tape using a common totally isotropic input subspace. The resulting lower bound matches logarithmic seed order but leaves a gap in list length. The short-mask estimate grants no messages after the question. The [separate message price](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) keeps the uniform challenge.

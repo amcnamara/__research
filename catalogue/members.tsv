@@ -16592,3 +16592,10 @@ experiments/shortening_the_fresh_cubic_parity_challenge_after_the_herald.py	885
 lean/ShortCubicChallenge.lean	885
 decision/shortening-the-fresh-cubic-parity-challenge-after-the-herald	885
 passage/d1ce10d22272ffe8	885
+branches/which-matching-switches-remain-after-pinning-one-crossing.md	947
+experiments/matching_two_parities_after_fixing_a_boundary_edge.py	947
+experiments/testing_both_pins_of_a_switch_connected_matching_piece.py	947
+lean/WalkingTheHubPastMatchedPairs.lean	947
+experiments/testing_every_root_after_two_hub_replacements.py	947
+decision/testing-two-matching-marks-after-pinning-a-boundary-edge	947
+passage/e374534773512109	947

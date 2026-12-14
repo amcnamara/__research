@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:31 UTC · Test switches after fixing the crossing edge
+
+[One boundary edge](branches/which-matching-switches-remain-after-pinning-one-crossing.md) can leave arbitrary two-bit perfect matching inside a matching-covered piece with no nontrivial tight cuts and linear switch diameter. An adjacent pair of universal vertices connects all matchings by four-edge switches. Forcing the edge between those vertices recovers the old graph. The pin also occurs across a genuine tight cut.
+
 ## December 14, 17:31 UTC · A logarithmic fresh challenge for the local cubic parity
 
 [Short public masks](branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md) preserve the linear tail charge with no communication after the question. For polynomial size and rank parameters and a prescribed inverse polynomial lower bound on retention times bias, a logarithmic fresh seed suffices. Every fixed polynomial list fails the positive charge at some inverse polynomial bias. A basis already permits bias one half on a product tape of entropy half the width.

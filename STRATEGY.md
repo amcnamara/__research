@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:31 UTC · Test switches after fixing the crossing edge
+
+[Certify the actual residual graph](branches/which-matching-switches-remain-after-pinning-one-crossing.md#the-actual-local-computation) on each call from a tight-cut tree. A single piece with a proof only for unpinned switches can be placed at the root. The bipartite one-bit calculation uses a shortest odd closed walk after contracting a reference matching. The general polynomial bound uses Correct Parity Matching.
+
 ## December 14, 17:31 UTC · Budget the two mask averages separately
 
 [Average the rectangle test](branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md#the-two-different-rectangle-errors) after bounding the ordered local products for each pair of independent seeds. A nonclosing rectangle costs at most the mask bias on the first test and its square on the second. The first moment can spend one site count more than the squared norm when applying the [aggregate estimate](branches/adding-the-misses-of-one-late-parity-challenge.md). The mixed term can exceed what remains after paying the full tail.
