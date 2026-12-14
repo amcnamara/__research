@@ -16318,3 +16318,9 @@ experiments/cubic_fibers_from_the_radical_of_the_restricted_map.py	947
 lean/LastBitByPolarContraction.lean	947
 decision/cubic-fibers-from-the-radical-of-the-restricted-map	947
 passage/23bb1c7678c978fe	947
+branches/integer-overlap-at-a-switched-parity-on-the-public-blocks.md	947
+experiments/unsigned_support_failure_in_three_demand_marginals.py	947
+lean/SignedMarginalParity.lean	947
+experiments/check_unsigned_support_failure_in_three_demand_marginals.py	947
+decision/lifting-integer-marginals-through-the-public-demand-projections	947
+passage/56131ddab9e3c255	947

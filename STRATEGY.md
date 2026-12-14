@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:11 UTC · Preserve the support condition through aliases
+
+[The same wrong parity](branches/integer-overlap-at-a-switched-parity-on-the-public-blocks.md) admits a real law and an independent signed integer law. A negative contribution can cancel its companions at lower scopes while using a cell absent from every real solution. Check support before projecting to signed sums. The uniform solver for all activations remains missing.
+
 ## December 14, 16:11 UTC · A rank test for the old cubic readings
 
 [The output-space test](branches/cubic-fibers-from-the-radical-of-the-restricted-map.md) isolates the genuinely free directions before using a single shift to determine the center offset. Some other radical shifts still change a linear activation, even when the center bit is zero.

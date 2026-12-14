@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:11 UTC · Integer support changes the public parity decision
+
+[Signed and real block overlap](branches/integer-overlap-at-a-switched-parity-on-the-public-blocks.md) separately pass one false trial. Supported integer tables at three blocks recover every bit on ternary parity systems. All 551,300 raw triples in the five-name signed census agreed. Two true 4,890,000-position words passed both field lifts. [Code](experiments/check_unsigned_support_failure_in_three_demand_marginals.py) and Lean replayed cleanly at `ca482a02d`. The existing random CSP obstruction transfers to unrestricted activations.
+
 ## December 14, 16:11 UTC · A rank test for the old cubic readings
 
 [The output-space test](branches/cubic-fibers-from-the-radical-of-the-restricted-map.md) recovers the old readings from two rank tests on a legal mixed quadratic map. Every accepted reading lifts to one full coset. The last-bit separation passed Lean at trust zero. The two signed marker controls preserve 43 and 32 accepted readings respectively.

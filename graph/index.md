@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Supported integer block overlap](../branches/integer-overlap-at-a-switched-parity-on-the-public-blocks.md) recovers ternary parity assignments. Separate real and integer feasibility can both hold on the same wrong pin.
+
 Family 947. [The output-space test](../branches/cubic-fibers-from-the-radical-of-the-restricted-map.md) checks the center selection and the right inverses of the activated cubic reader. Equal cosets do not force a unique labeling.
 
 Family 947. [Extract an unmarked parity over graphic choices](../branches/one-hidden-parity-in-the-differences-between-public-choices.md). A polynomial number of even-cycle recognition queries exposes a usable projection column. Matching with one prescribed bit preserves duplicates and all four entries of a projected affine square.

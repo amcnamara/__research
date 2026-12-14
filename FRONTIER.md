@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:11 UTC · Price a decision guarantee on the public input
+
+[Supported integer tables](branches/integer-overlap-at-a-switched-parity-on-the-public-blocks.md) read off the parity pin and all source bits. Transferred random CSP examples still pass both pins through a linear number of blocks. Compare the cost of a common formulation for Boolean activation feasibility with existing bounds for optimizing a witness polytope. Retain the difference between those input models.
+
 ## December 14, 16:11 UTC · A rank test for the old cubic readings
 
 [The output-space test](branches/cubic-fibers-from-the-radical-of-the-restricted-map.md) checks the input to the ordered cubic reader under every transverse slicing choice. Equal fibers leave a separate origin-recognition problem, as at `b33ef1430`. The general cubic witness task stays open.
