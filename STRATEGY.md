@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:59 UTC · Finding a witness after removing all linear constraints
+
+[Select two independent families](branches/forced-triples-and-sparse-choice-paths-on-a-parity-quotient.md#a-basis-and-independent-zero-factors-at-the-same-time) by matroid intersection when rank-two selectors include extra products. The hidden true basis proves that the public list contains a basis with independent zero factors. No need to tell which of the five products on four faces was originally absent.
+
 ## December 14, 15:59 UTC · The depth of the signed counting gates
 
 [The depth of the signed counting gates](branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md) is controlled by convolving over holes. During a change of label prefix, cancel the two cubic expressions for the same product before multiplying by another list. This avoids a mixed convolution and 590 extra ternaries at five holes.

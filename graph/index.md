@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Select a row basis and independent zero factors together](../branches/forced-triples-and-sparse-choice-paths-on-a-parity-quotient.md) on forced triples with a three-slot cut bound. Separate restoration covers sparse rooted paths.
+
 Family 947. [The depth of the signed counting gates](../branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md) grows logarithmically for degree-three binary proofs. Polynomially many printed gates suffice for the forced positive bit, wrong contradiction and open pin.
 
 Family 947. [Three visible blocks](../branches/consistent-laws-on-three-visible-demand-blocks.md) force the switched graph bit with local probabilities. Packing gives Boolean levels within two spare blocks. The parity obstruction survives real consistency.

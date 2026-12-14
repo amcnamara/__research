@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:59 UTC · Finding a witness after removing all linear constraints
+
+[Compressed choice paths](branches/forced-triples-and-sparse-choice-paths-on-a-parity-quotient.md) permit arbitrary ordering when each charged label occurs in at least three slots with an empty choice. For forced triples with at least three triples crossing every label cut, a separate polynomial recovery selects independent factors from a basis of equations after substitution. Both signs passed on 9,099 clauses.
+
 ## December 14, 15:59 UTC · The depth of the signed counting gates
 
 [The depth of the signed counting gates](branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md) must grow logarithmically to make the three target proofs constant degree. Counting by hole attains degree three with that many product layers. At five holes the checked extension adds 2,750 ternaries to each sign and changes all three degree-three results. This comparison supplies the affine chart to the proof writer. Witness search and the class objectives remain separate.

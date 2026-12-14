@@ -16274,3 +16274,10 @@ lean/BinaryHoleReassociation.lean	947
 branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md	947
 decision/compile-the-signed-hole-count-at-each-product-depth	947
 passage/ed1d05ac991972dc	947
+branches/forced-triples-and-sparse-choice-paths-on-a-parity-quotient.md	947
+experiments/recovering_forced_triples_from_compressed_polar_equations.py	947
+experiments/selecting_two_independent_families_of_hidden_triple_factors.py	947
+experiments/check_sparse_paths_and_forced_faces_after_deleting_parities.py	947
+lean/ConditionedTripleCorner.lean	947
+decision/recovering-sparse-choice-paths-after-eliminating-label-parities	947
+passage/ecd93d5c31f9d718	947

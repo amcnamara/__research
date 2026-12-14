@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:59 UTC · Finding a witness after removing all linear constraints
+
+[Prism menus](branches/forced-triples-and-sparse-choice-paths-on-a-parity-quotient.md#a-genuine-obstruction-to-listing) admit exponentially many simple polars after all affine readouts have been substituted. Can one recover the common direction and a word directly on the quotient? [Graphic matching](branches/which-graphic-menu-differences-allow-an-actual-choice.md) works before substitution.
+
 ## December 14, 15:59 UTC · The depth of the signed counting gates
 
 [The depth of the signed counting gates](branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md) leaves a separate input question. Obtain the needed indicator forms from a signed file alone, then certify an actual deficient subset even when the total number of holes suffices.
