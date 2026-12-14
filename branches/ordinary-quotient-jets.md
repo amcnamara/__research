@@ -3,18 +3,18 @@
 ## QJ-TRACE. A divided-difference trace equals the whole Euclidean quotient
 
 For any univariate polynomial H over a field of characteristic two and any odd L, put B=X^L+1. In the constant algebra A=K[Z]/(Z^L+1) one has
-$$
+```math
     H\mathbin{\rm div} B
-     =\operatorname{Tr}_{A/K}\left(Z\,\frac{H(X)-H(Z)}{X-Z}\right).
-$$
+     =\mathop{\mathrm{Tr}}\nolimits_{A/K}\left(Z\,\frac{H(X)-H(Z)}{X-Z}\right).
+```
 The divided difference has a division-free circuit of size O(size H), by retaining both gate values and propagating intermediate differences. The trace acts coefficientwise in the free X and may also retain other parameters. Indeed on H=X^e the difference is Σ_(j<e) X^(e−1−j)Z^j. Over the splitting field the trace is the sum on simple roots and Tr(Z^(j+1)) is 1 exactly at multiples of L. The resulting sum Σ_(1≤k≤floor(e/L))X^(e−kL) is exactly the ordinary polynomial quotient. This formula also proves the statement for nonzero remainders. Thus a short divided-difference circuit suffices; contraction of this *particular* cyclic trace is the cost. For the actual weighted CE inputs even evaluating this quotient at X=0 recovers parity-SAT, and low-order evaluation on exactly divisible negatives behaves differently. [Coefficient probes](cyclic-coefficient-probes.md) · [Primitive traces](cyclic-quotient-descent.md)
 
 ## QJ-HC. The arbitrary-remainder problem already exposes the hard formal polynomial
 
 Fix a parsimonious bounded-width gate encoding of the directed Hamiltonian cycles on the complete directed graph with k vertices. The edge variables specify the circuit's data input, and each accepted edge choice has a unique gate extension. A deterministic verifier checks that indegrees and outdegrees equal one and that all vertices lie in the one cycle through a distinguished vertex. It thus accepts each directed Hamiltonian cycle exactly once, with no root or traversal multiplicity. Compile this *fixed family* to H and B by the original CE constructor. Introduce one independent formal weight Y_i per data edge and define
-$$
+```math
  W=X^{L/r}\prod_{i\ {\rm data}}(1+B_i(z_i)(1+Y_i)).
-$$
+```
 Each mark occurs once. The constant terms in X of **both** the ordinary remainder and the Euclidean quotient of W H by B equal the Hamiltonian cycle polynomial. The identity holds formally over F₂[Y] by the same fiber trace as CR-DETECT, or term by term in the squarefree weights. In particular the actual univariate compiler, one short external weight and a carry already suffice. EXT-HC-PERM, the November 24 manuscript, provisionally lower bounds the degree-k component border circuit size of Hamiltonian cycle in every fixed characteristic by exp(Ω((log k)²/(log log k)²)). Substituting X=0 gives the corresponding ordinary exact circuit lower bound for each of the two multivariate outputs (even when the circuit's formal X-degree can be enormous). The numerator W H has a polynomial-size division-free circuit; the input description and graph compiler have polynomial size in k. On these positive inputs division has a nonzero remainder. On every negative input the exact quotient of W H is just W times the exact quotient of H. Thus these statements do not give a lower bound on the negative certificates. [External lower bound and precise model](https://raw.githubusercontent.com/openai/math/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/intro.tex) · [Earlier formal sign-polynomial distinction](paired-grassmann-signs.md)
 
 ## QJ-LOCAL. Every bounded-order local observation of an exact quotient is inexpensive

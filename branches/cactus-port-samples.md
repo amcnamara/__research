@@ -13,9 +13,9 @@ Suppose each biconnected block has internal maximum degree at most D. Every vert
 ## CP-SAMPLE. A universal list of actual spins
 
 For any d,t there is an explicit list S(d,t) of at most 2^{O(t)}(d+1)^2 binary vectors meeting every nonempty affine subspace of codimension at most t. For d=0 use zero. Otherwise choose a binary extension field with size q>(2^t−1)(d−1), at least two, and let l be any nonzero binary linear functional on it. Include the vectors
-$$
+```math
                (l(a), l(ab),\ldots,l(ab^{d-1}))\qquad(a,b\in\mathbb F_q).
-$$
+```
 For s≤t linearly independent binary equations, view their coefficient rows as polynomials of degree less than d. Every nonzero binary combination gives a nonzero polynomial. The union of their root sets has size at most (2^s−1)(d−1). At a field point b outside this union, the s evaluations are linearly independent over the binary field. The pairing (a,c)↦l(ac) is nondegenerate, so varying a meets every prescribed right-hand side. The list includes zero. Construction of the extension itself is within the claimed bound, for example by trial division of monic binary candidates of logarithmic degree. One may enumerate the whole d-bit space when it is smaller.
 
 For every originally nonzero spin in the pruned solution, keep its own k output bits and the value of every dot product with a currently nonzero neighbor across their edge. With all other spins fixed these are at most t=k+(k+1)D linear equations on this spin. They have the present spin as a solution. Replace it by a vector in S(d_i,t) satisfying them. Leave any zero spin zero. Guard and readout values are preserved at every step. No new nonzero site is introduced, so the neighbor bound continues to hold along the sequential replacements. Thus the lists at all sites can be fixed before the solution is known. This identifies a finite-domain problem of size 2^{O((k+1)(D+1))} times a polynomial per site.

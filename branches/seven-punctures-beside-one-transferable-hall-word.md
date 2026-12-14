@@ -12,9 +12,9 @@ For each choice of three positions vary their symbols between $P,Q$, fixing all 
 
 ## Necessary costs with one transferable assignment
 
-By [the complement argument](how-many-hall-profiles-transfer-between-two-triples.md#why-the-complement-forces-one), any enabled high of 236 other than $PPP$ has a common ordinary reply on the paid enabled extensions. Consequently at least one assignment transfers. If only one transfers, $PPP$ is high and uses $S$. Of its eight binary extensions two were omitted and one is unpaid. **All five paid extensions must use $S$** on enabling, by the level-27 tie.
+By [the complement argument](how-many-hall-profiles-transfer-between-two-triples.md#why-the-complement-forces-one), any enabled high of 236 other than $PPP$ has a common ordinary reply on the paid enabled extensions. Consequently at least one assignment transfers. If only one transfers, $PPP$ is high and uses $S$. Of its eight binary extensions two were omitted and one is unpaid. **All five paid extensions must use $`S`$** on enabling, by the level-27 tie.
 
-Fix a candidate ordinary twenty-set $U$. Each of the seven nontransferable assignments has a paid extension lacking $U$ from both layers. One terminal projects to only one assignment. Hence **at least seven of the 58 paid terminals omit $U$**. If we can choose any ordinary reply available across the layers at each paid terminal, the minimum sum of Hamming distances to $U$ is at least fourteen. Distinct twenty-sets differ by at least two bits. No transfer cost or edit charge is imposed on the unpaid entries in this comparison.
+Fix a candidate ordinary twenty-set $U$. Each of the seven nontransferable assignments has a paid extension lacking $U$ from both layers. One terminal projects to only one assignment. Hence **at least seven of the 58 paid terminals omit $`U`$**. If we can choose any ordinary reply available across the layers at each paid terminal, the minimum sum of Hamming distances to $U$ is at least fourteen. Distinct twenty-sets differ by at least two bits. No transfer cost or edit charge is imposed on the unpaid entries in this comparison.
 
 ## Simultaneous attainment
 

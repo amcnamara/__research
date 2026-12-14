@@ -1,6 +1,6 @@
 # The same prism marker with different activation weights
 
-The [triangle compiler](reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md) gives one default and exactly $2^{p+2n+15m}$ labelled extensions **per satisfying assignment**. The count includes all unused contacts. Here is an independent check from the received triples. The extension count depends on the placement of the spare contacts. Changing three singleton images can leave every two-contact boundary count and every possible real path intact while reversing a bias on those paths.
+The [triangle compiler](reading-the-sat-marker-on-disjoint-triangles-of-paired-prism-contacts.md) gives one default and exactly $`2^{p+2n+15m}`$ labelled extensions **per satisfying assignment**. The count includes all unused contacts. Here is an independent check from the received triples. The extension count depends on the placement of the spare contacts. Changing three singleton images can leave every two-contact boundary count and every possible real path intact while reversing a bias on those paths.
 
 The input to the replay is a shuffled list of labelled triples in three renamed alphabets. The probes are label indices. I grant the [numbered receiver](receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md), the supplied frame and the common multiplicities before and after the three-class split. The checks here are at the labelled floor. They do not regenerate either microscopic file or estimate its warm correction.
 
@@ -24,7 +24,7 @@ Of the $s=p+3n+17m$ selected real flags, each covers two distinct targets. One c
 ```
 spare covered targets. Here the $17m$ term in $s$ comprises eight variable positions and nine clause positions per clause. The latter are two chosen forks with entrance, exit and merge plus three padded tests. With no real activation no spare target is covered.
 
-The fifteen cases used 1,347,921 local rotation choices. The 94 final representatives include fifteen defaults and 79 marked assignments. For every sign pattern of a three-variable clause the seven assignments split $4,2,1$ by first true position, each with $2^{22}$ extensions at $p=1$. The clauses $(1,1,-2),(-1,-1,2)$ have keys $00,11$ only, with $2^{35}$ each. Two opposite tripled one-variable clauses leave only the default. The four-variable, four-clause test has ten marked keys of $2^{72}$ each at $p=4$, with peak table size 7,794. Both marker signs were retained together.
+The fifteen cases used 1,347,921 local rotation choices. The 94 final representatives include fifteen defaults and 79 marked assignments. For every sign pattern of a three-variable clause the seven assignments split $4,2,1$ by first true position, each with $`2^{22}`$ extensions at $p=1$. The clauses $(1,1,-2),(-1,-1,2)$ have keys $00,11$ only, with $`2^{35}`$ each. Two opposite tripled one-variable clauses leave only the default. The four-variable, four-clause test has ten marked keys of $`2^{72}`$ each at $p=4$, with peak table size 7,794. Both marker signs were retained together.
 
 ## Three images change the conditional law
 
@@ -36,7 +36,7 @@ Use the ten triangles of the one-variable case with no clauses and one padding p
 | Favor one | At $(3,22,24)$ replace $(18,22,8)$ with $(8,18,22)$ | $4,12$ |
 | Favor zero | At $(4,21,25)$ replace $(21,7,25)$ with $(7,25,21)$ | $12,4$ |
 
-Enumerate the $4^{10}$ ways to take one paired flag or none per triangle. Internal singleton requirements determine every other bit except the two exposed ones. For each packet the following table accounts for every open filling.
+Enumerate the $`4^{10}`$ ways to take one paired flag or none per triangle. Internal singleton requirements determine every other bit except the two exposed ones. For each packet the following table accounts for every open filling.
 
 | $(i,o)$ | Real mask and multiplicity |
 |---|---|
@@ -51,13 +51,13 @@ In particular all three boundary matrices are
 ```
 They agree even on the support of real masks at each boundary. Among all 406 transpositions fixing the return contact, 356 respect contact simplicity. Of those, 87 preserve the two closed paths, one default and total 17, and **all 87** keep the $8,8$ split. This proves minimality of three changed singleton images from this original with the return held fixed. A general permutation cannot change just one image. The alterations are in the broader permutation promise and need not be outputs of the original SAT compiler.
 
-Join $r$ packets by sending each outgoing contact to the next packet's incoming vertex, cyclically. Each open packet was connected, and the paired components stay triangles. On the ring the boundary bits must all coincide, since the open table forbids a rise. The fourteen possible extra suffix fillings therefore never occur. The count of the two marker sectors is $1:16^r$ in every arrangement. The inverse marker exchanges these counts. Conditional on activation, the primary bits are independent, choosing one with probability $b/16$ at each packet. Thus external boundary counts support an exact marker draw but cannot restore the primary law.
+Join $r$ packets by sending each outgoing contact to the next packet's incoming vertex, cyclically. Each open packet was connected, and the paired components stay triangles. On the ring the boundary bits must all coincide, since the open table forbids a rise. The fourteen possible extra suffix fillings therefore never occur. The count of the two marker sectors is $`1:16^r`$ in every arrangement. The inverse marker exchanges these counts. Conditional on activation, the primary bits are independent, choosing one with probability $b/16$ at each packet. Thus external boundary counts support an exact marker draw but cannot restore the primary law.
 
 For example the two opposite arrangements at seven packets give total variation $1759/2048$ between their activated primary laws. Each has the same feasible primary words. At 31 packets the distance exceeds $0.99$. These distances are computed by summing the absolute differences of the two binomial masses and dividing by two.
 
 More generally a reader seeing only the boundary matrices and feasible real masks has the same output distribution for all $2^r$ assignments of the two favored signs. Averaging over translations by binary words gives the uniform output without increasing worst-case total variation, by convexity and the symmetry of the targets. Its exact minimax error is
 ```math
-\operatorname{TV}\bigl(\operatorname{Bin}(r,1/2),\operatorname{Bin}(r,1/4)\bigr).
+\mathop{\mathrm{TV}}\nolimits\bigl(\mathop{\mathrm{Bin}}\nolimits(r,1/2),\mathop{\mathrm{Bin}}\nolimits(r,1/4)\bigr).
 ```
 It tends to one by separating the counts at $3r/8$. This loss concerns a sampler asked for the activated primary word. The full numbered inputs distinguish the altered contacts. With each packet identified one can read the signs and sample all primary bits, then select local completions uniformly.
 

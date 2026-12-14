@@ -13,12 +13,12 @@ Each center's square matrix Mᵢ in this sample admits invertible left and right
 ## TC-PERTURB. Evaluate all summands by small bordered determinants
 
 For a term W choose a center L whose intersection with W has codimension t≤k. There is a linear isomorphism L→W fixing that intersection, obtained by extending its basis on each side. In the fixed basis of L, the n columns spanning W can therefore be taken to equal the n center basis columns plus an ambient rank-t update X Yᵀ. All these matrices can be constructed by Gaussian elimination. Nonzero volumes in a given n-space coincide over the binary field. On the query H the update becomes (HX)Yᵀ. Apply the normalization of Mᵢ to it, obtaining D+UVᵀ. For j=n−c−rᵢ>k the determinant vanishes. Otherwise divide U,V rows into the pivot part (subscript 1) and the remaining j rows (subscript 0). Over F₂ the determinant equals
-$$
+```math
        \det\begin{pmatrix}
-           0_{j\times j}&U_0\\
+           0_{j\times j}&U_0\\[0pt]
            V_0^\top&I_t+V_1^\top U_1
        \end{pmatrix}.
-$$
+```
 Border the original determinant by I_t and eliminate the leading unit block of D to get this formula. The remaining matrix has order ≤2k. The XOR of all term values on this stratum is consequently a polynomial of degree O(k+1) in a fixed number of independent Haar matrices and their inverses and in ordinary independent uniform bits. Input polynomial size controls its evaluation cost even when many summands use the same basis directions. The two different normalizations for the two centers act on the SAME random columns throughout.
 
 Use LG-TEST with total distributional error and polynomial-generator error each ≤ε/2. It deterministically estimates the probability of this entire bit under the specified stratum. Sum with the exact rank probabilities; their sum one keeps additive error ≤ε. For k=0 the small bordered determinant can be empty and equals one. The time is bounded by a fixed parameter function times L to a parameter-dependent exponent for printed input length L. For ordinary source Hamming balls and constant k the enumeration costs O(n^{k+1}) membership work. This supplies an estimate also when the balls are antipodal and each contains polynomially many words, which a bound on the number of words or on a single radius need not cover.

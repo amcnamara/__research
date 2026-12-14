@@ -11,15 +11,15 @@ Thus the first finite failure times across all two-output cubic maps have a fini
 ## CK-QUADRIC. The only missing moment is a quadratic identity
 
 GM-TENSOR succeeds unless
-$$
+```math
           (f_1+b)(f_2+a)=Q
-$$
+```
 on the Boolean cube for some affine functions a,b and a quadratic Q. In fact failure is exactly an identity expressing f₁f₂ as a quadratic in the inputs plus an affine multiple of each output. Completing the product gives the displayed formula, and expansion gives the converse. Find one identity by linear elimination on square-free coefficient vectors, including those of products of degrees up to six. There are polynomially many such monomials. The same coefficient test certifies a successful GM separation in the compact ANF representation. If actual evaluation weights are desired, restrict evaluation rows to inputs of Hamming weight at most six. Evaluations there determine every polynomial of degree at most six, by the triangular subset expansion, so linear duality on this polynomial-size set gives the required graph weights. Write F=f₁+b and G=f₂+a. They are simultaneously one precisely on Q=1.
 
 For later use, suppose a quadratic Q has polar rank 2m. If P is a Boolean polynomial of degree e<m vanishing on Q=1, then
-$$
+```math
                       P=(1+Q)H,\qquad \deg H\le e-2,
-$$
+```
 with H=0 if e<2. To see this, take the highest-degree forms in the square-free Boolean degree filtration. Its associated graded algebra is the exterior algebra in characteristic two. In a polar basis the degree-two form q of Q is the sum of products of m disjoint pairs. Multiplication by q squares to zero. Its kernel in any exterior degree below m is exactly its image there. Indeed partition the exterior monomial basis by which pairs contribute exactly one member and which one, and also fix the variables in the radical. The remaining pair positions are each empty or full. On that sector the differential is exterior multiplication by the sum of the full-pair generators, which has zero homology if at least one such position is available. A change of basis makes that sum one generator, whose kernel equals its image. A sector with no available pair has degree at least m. Now QP=0 in the Boolean ring. Its top potential coefficient gives q times the top form of P equal to zero. Subtract (1+Q) times a lift of its exterior preimage, preserving the vanishing condition and lowering the degree. Induction proves the formula.
 
 When m≥4, apply this annihilator identity to 1+F and 1+G to write F=1+(1+Q)l and G=1+(1+Q)k for affine l,k. The pair l=k=0 has no solution on Q=0, since there F=G=1 would give Q=1. If it had any solution, its solution set would be a flat of codimension at most two contained in Q=1. Restricting an alternating form to a codimension-c direction loses at most 2c ranks, so such a flat is impossible. An inconsistent pair of affine equations supplies constants α,β with αl+βk=1 identically. Consequently αF+βG equals Q plus a constant. Choose it as the first output, adjusting the constant, and choose an independent second row. On Q=0 the latter is affine by the formulas for F,G. Cancel that affine form globally. The target (0,1) is now missing. All affine multipliers and constants can be found by coefficient comparison.

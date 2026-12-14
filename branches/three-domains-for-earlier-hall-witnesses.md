@@ -16,13 +16,13 @@ Number the nine unreversed positive permissions from bit zero in row order. The 
 
 This all-submask definition gives a monotone price. For any smaller input, an optimizing report at the larger one either remains legal with fewer adversary options or is lost at the smaller input itself. Since any loss deletes a required permission, its price is at most that of the corresponding single deletion. This recovers the single-deletion value. Larger reports add loss options compared to each contained four-set. The numbers at prices zero through five are 247, 96, 81, 60, 27 and 1.
 
-Write $D(x,w)$ for the legal submask moves losing $w$ at exactly one price unit. The comparison is simultaneous. Choose $a\in D(x,w)$ **before** seeing any earlier $y\supseteq x$ with $p(y)\le p(x)+1$. For each tested $y$ separately one must be able to choose $b\in D(y,w)$ with $a\subseteq b$. Equal prices matter in products. Direct moves must permit iteration.
+Write $D(x,w)$ for the legal submask moves losing $w$ at exactly one price unit. The comparison is simultaneous. Choose $`a\in D(x,w)`$ **before** seeing any earlier $`y\supseteq x`$ with $`p(y)\le p(x)+1`$. For each tested $y$ separately one must be able to choose $`b\in D(y,w)`$ with $`a\subseteq b`$. Equal prices matter in products. Direct moves must permit iteration.
 
 For example $D(504,46)$ consists of 248, 440, 472 and 496. Earlier 505 permits only 248 and 472. Earlier 508 permits only 440 and 496. At initial 508 the first earlier setting cannot occur, and report 39 at 508 can only move to 504. At initial 511 the two earlier settings exclude 504 as a current mask.
 
 ## Every earlier submask through a fixed root
 
-Fix $g$. Begin with all submasks of $g$ as the candidate current set $C$. Simultaneously delete every $x\in C$ with some legal report lacking a direct move back into $C$ compatible with every earlier $y$ through $g$. For the parent's rule permit every $b$ through $g$. For the more restrictive variant permit only $b\in C\cup B$ for a fixed exceptional set $B$. The tested earlier settings $y$ do not shrink. Decreasing $C$ cannot restore a deleted option, so this computes the greatest possible current set by finite descent.
+Fix $g$. Begin with all submasks of $g$ as the candidate current set $C$. Simultaneously delete every $`x\in C`$ with some legal report lacking a direct move back into $C$ compatible with every earlier $y$ through $g$. For the parent's rule permit every $b$ through $g$. For the more restrictive variant permit only $`b\in C\cup B`$ for a fixed exceptional set $B$. The tested earlier settings $y$ do not shrink. Decreasing $C$ cannot restore a deleted option, so this computes the greatest possible current set by finite descent.
 
 With arbitrary earlier destinations, all 512 roots survive. There are 19,605 current settings in total, with 6,117 exact and 85 surplus reports requiring 21,192 and 121 earlier comparisons respectively. A separate comparison with `reach` at `b53bd176` matched every individual set. With $B$ empty, 19,433 settings remain and **only root 511 fails**. Both fixed points are unchanged by excluding surplus reports.
 

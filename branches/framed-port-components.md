@@ -21,13 +21,13 @@ Group the connected rank-two components by their actual subspaces U of the physi
 ## FC-CENTER. Fixed separators with singular pieces
 
 Allow a supplied central set B of h sites containing all named core terminals and additionally selected helper separator sites. Off B, suppose every connected component has incidence rank r≤2 into B, counting its edges to the separators too. For each component factor its incidence as FQ, with F of size h by r. With Q attach r logical ports of zero mutual adjacency and enumerate all their Lagrangian relations L by FB-TWO. The physical relation from this component is
-$$
+```math
         M(L)=\{(x,Fv):(F^Tx,v)\in L\}\quad (x\in\mathbb F_2^h).
-$$
+```
 This follows directly from the neighbor equations at the component and at the central sites. Start from the graph relation on the central adjacency alone. To append another measured component with relation V, replace a partial relation W by
-$$
+```math
         W*V=\{(x,y+z):(x,y)\in W,\ (x,z)\in V\}.
-$$
+```
 Each operation is exact since the interiors are disjoint and see the same central input. Each partial relation is Lagrangian by product-line elimination on the combined graph. Equivalently its domain is the intersection of the two input domains and its vertical space is the sum of their perpendiculars. Deduplicate the represented subspaces and keep one actual measurement history per state. There are at most 2^{O(h²)} binary subspaces of dimension h on 2h bits, and explicit composition can enumerate vectors in time 2^{O(h)} per candidate state pair. At completion try the three line choices on each separator, restrict and project, then test for a full-domain terminal graph with the requested off-diagonals. The individual framed-target proof justifies this last test in both directions. The total bound is 2^{O(h²)} times a polynomial in the input. Any fixed number of separators may alternatively be found by trying vertex tuples. The singular component relations are part of this procedure, since a graph relation on the final terminals need not have been full-domain at the larger interface.
 
 ## FC-HARD. A sharp component-rank boundary with growing terminal count

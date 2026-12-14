@@ -11,15 +11,15 @@ We repeatedly use a sparse ordinary division rule. For an explicit list D=Σ c_e
 Compute Q_f=(f^q+f)/B by this rule: taking q-th powers simply multiplies each old exponent by q, and the two lists cancel after reduction by separability. Compute Q_E=EH/B by first applying sparse division to E(1+f), then multiplying the resulting circuit by Σ_{i<q−1} f^i. The first numerator reduces to zero since E selects precisely the trivial tag.
 
 For each j<m compute coefficients a_{jk}(Y) for k=0,…,d−1 satisfying
-$$
- \sum_{k<d} a_{jk}(Y) Y^{i2^k}=\delta_{ij}\pmod{\Phi_r(Y)}
- \quad(0\le i<m),\qquad a_{jk}(1)=0.
-$$
+```math
+ \sum_{k\lt d} a_{jk}(Y) Y^{i2^k}=\delta_{ij}\pmod{\Phi_r(Y)}
+ \quad(0\le i\lt m),\qquad a_{jk}(1)=0.
+```
 All irreducible factors of Φ_r have degree d. In each corresponding field the first m powers of its primitive tag are binary-linearly independent since m≤d, so their Moore matrix has full row rank (using the first m Frobenius powers already suffices). CRT gives simultaneous solutions. For explicit synthesis use ordinary binary Gaussian elimination with the r−1 coefficients per unknown, reducing tag powers modulo Φ_r. Choose representatives vanishing at one by adding Φ_r when necessary; Φ_r(1)=1. This takes polynomial time, with each coefficient polynomial having at most r taps. Define W_j=Σ_k a_{jk}(Y) f^{2^k}. On the primitive tags it equals v_j by the Moore equations and binary idempotence; at the trivial tag it is zero. Consequently D_j=(S v_j+W_j)/B is obtainable by sparse ordinary division: every Frobenius shift f^{2^k} is a sparse list, and each multiplier a_{jk} is sparse. We have the formal polynomial identity
-$$
+```math
  \boxed{\frac{H v_j}{B}=
-    Q_E v_j+H D_j+Q_f\sum_{k<d} a_{jk}(Y) f^{2^k-1}.}
-$$
+    Q_E v_j+H D_j+Q_f\sum_{k\lt d} a_{jk}(Y) f^{2^k-1}.}
+```
 Indeed H f=f^q+f and S+E=1. This produces the quotient even on satisfiable inputs, where H itself is not divisible. If the source violation polynomial is substituted literally into the coordinate masks before exponent reduction, its unreduced and reduced versions differ by a sparse multiple of B, since a bounded-width clause multiplies only boundedly many sparse tap lists. Multiply the known quotient of this difference by H to obtain the literal version as well. Each coordinate mask b_i has (b_i²+b_i)/B computed by the same sparse division. All divisions in these displayed mathematical identities have now been discharged by explicit quotient circuits.
 
 ## IQ-IPS. Transfer arbitrary circuit proofs, including through added clauses
@@ -35,17 +35,17 @@ By the established simulation of Extended Frege by IPS, short Extended Frege pro
 Suppose the old formula has a supplied quotient circuit Q_o over the binary field for its own compiled polynomial f_o, modulus B_o=T^{L_o}+1 and tag degree d_o. Add arbitrary bounded-width clauses and append any new variables, retaining the old coordinate primes for the old variables. This agrees with the deterministic compiler when variables are appended in order; a common indexing is part of this transfer. The old tag r_o may be different from the new tag and may even coincide with a newly used coordinate prime. Write q_o=2^{d_o}. Construct the field K of degree d_o with a primitive r_o-th root γ, by factoring Φ_{r_o} over the fixed binary field, or deterministic Berlekamp splitting over that field. Its bit dimension is polynomial.
 
 For each old prime p use the new geometric coordinate z_p=X^{L/p}. Put
-$$
+```math
  T=\gamma^{(L_o/r_o)^{-1}\bmod r_o}
       \prod_{p\ {\rm old}} z_p^{(L_o/p)^{-1}\bmod p}.
-$$
+```
 This is one scalar times one power of X. On every new L-th root its old tag is γ and every old coordinate is exactly z_p, by CRT. Consequently B_o(T)/B has a short sparse-division circuit. Also f_o(T), which remains sparse after this monomial substitution, agrees modulo B with the sum of γ^i times the corresponding old violations as read in the **new** list, including inactive old coordinates. Their sparse difference has a short ordinary quotient. Multiply that relation by H and apply IQ-EXTRACT to the relevant new violations to get a short circuit C_o for H f_o(T)/B.
 
 The old certificate identity now gives the new formal quotient in two terms:
-$$
+```math
        \frac{H}{B}=H\,\frac{B_o(T)}B\, Q_o(T)
                     + C_o f_o(T)^{q_o-2}.
-$$
+```
 This follows by expanding B_o(T)Q_o(T)=1+f_o(T)^{q_o−1}. Simulate every K gate by its d_o binary coordinate circuits with the explicit field multiplication table and take the coefficient of one in a basis containing one. The resulting binary circuit computes the same quotient: H and B have binary coefficients, and uniqueness of polynomial division forces the quotient into the base field. The conversion is polynomial in the combined descriptions. This gives a native proof-extension theorem even if the origin of the old quotient is unknown.
 
 One further gluing rule covers a polynomial-size decision tree of restrictions. For each leaf retain the variables with the common prime indexing and express its branch tests as added unit clauses. Let C_leaf be the product of the old coordinate literal masks selecting that branch (true literal gives b_i or 1+b_i), as ordinary polynomials. Their sum over the leaves is exactly one formally by the split identity b_i+(1+b_i)=1. In the preceding argument replace H by H C_leaf. Original violations now have quotient C_leaf times IQ-EXTRACT's quotient. For each leaf-only contrary unit its product with C_leaf contains b_i(1+b_i), which has a short sparse quotient; other literal factors are carried as circuits. Thus a supplied leaf quotient transfers to H C_leaf/B, even if its own tag changed, and summing proves the root quotient. Field simulation happens separately per leaf. The overhead is polynomial in the *printed tree and leaf certificates*; a large implicit branch tree has not been eliminated.

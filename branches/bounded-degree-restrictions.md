@@ -23,9 +23,9 @@ Define Y to consist of robust maps for which all supplied homogeneous-type coupl
 ## BR-SPARSE. Constructively converting a supplied oblique restriction to coordinate support
 
 Suppose a known affine input substitution gives g(u)=f(a+Tu) on r bits. Put a fresh binary mask e_i on coordinate i of the substituted input, including its constant. As a function of e, every coefficient of the restricted Boolean polynomial in u has degree at most d. This follows either by expansion or by Möbius inversion of its Boolean evaluations on u. Impose equality with the original g on each output coefficient of degree at least two. Their number is
-$$
+```math
                     M=h\sum_{j=2}^{\min(r,d)}{r\choose j}.
-$$
+```
 The product of those M equality indicators is a polynomial Q(e) of degree at most dM. At e=1 it is one. Every nonzero Boolean polynomial of degree at most s has a nonzero evaluation of weight at most s, by squarefree Möbius inversion. Applying this with s=dM gives a coordinate set S of size at most dM on which the masked substitution reproduces g up to an explicitly computable affine summand. This summand can be absorbed into an affine coupling. If literal equality is needed, include the constant and linear coefficients in M. The resulting input map from r coordinates need not be injective; existence and witness transfer only require a map.
 
 A constructive reduction avoids trying all n^s masks. Given an accepted mask with more than s positions, separate its support into s+1 nonempty portions. Setting all positions in each portion to one common trial bit gives a nonzero Boolean function on s+1 bits of degree at most s. Its XOR over the cube vanishes, so a proper subcollection of the portions also accepts. Shrink to such a subcollection and repeat. Try at most 2^{s+1} masks per iteration and make at most n reductions. Evaluating a mask requires at most 2^r circuit evaluations, or coefficient substitution for explicit polynomials. Thus the dependence on n is polynomial with an exponent independent of d,r,h given the oblique map. If s=0 all masks qualify. This argument needs no external tensor theorem.

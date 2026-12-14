@@ -8,13 +8,13 @@ December 13 UTC · Family 947 · [Receiver](../experiments/choosing_the_selector
 
 Use the [same measured input and signed inversion](eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md#reuse-and-input). This includes the calibrated frame, comparisons with their outcomes, tap sign, unique default and unique labelled lift for every marked primary word. Keep earlier successes including the [common Horn orientation](recovering-one-horn-orientation-for-many-selector-prism-attachments.md), first on the whole guard and then on each independent component. Grant the previous attachment solver, implication test, ordinary pair projection and the first-replacement rule.
 
-In one remaining component of literal volume $L$, try each group of names connected by the unit and binary clauses, and their union. Call the proposed selectors $S$. As before, require every row entirely on $S$ to be short and split all other rows by incidence on the remaining names. A piece $i$ has private interior $B_i$ and selector ends $A_i$. Require
+In one remaining component of literal volume $L$, try each group of names connected by the unit and binary clauses, and their union. Call the proposed selectors $S$. As before, require every row entirely on $S$ to be short and split all other rows by incidence on the remaining names. A piece $i$ has private interior $`B_i`$ and selector ends $`A_i`$. Require
 ```math
  2^{|A_i|}\le L
 ```
 separately for each piece. Compile a [local extension forest](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md) for every full assignment of the ends, preserving all private names even if restricted rows disappear. Require every compilation to succeed. Each trial has polynomial cost.
 
-Let $T_i$ be the end assignments admitting local extension **before any private pin**. An empty table certifies infeasibility. Otherwise take every pair of end positions, allowing a repeated position for a unit. Forbid each pair of values missing from the projection of $T_i$. Compare the resulting binary formula with $T_i$ on every end assignment. Require exact agreement. With no ends just test nonemptiness. The accepted system is the conjunction of these forbidden-pair clauses and the original short selector clauses. It recognizes exactly the selector words admitting simultaneous extensions, since the interiors are disjoint. A failed exactness test only rejects the trial.
+Let $`T_i`$ be the end assignments admitting local extension **before any private pin**. An empty table certifies infeasibility. Otherwise take every pair of end positions, allowing a repeated position for a unit. Forbid each pair of values missing from the projection of $`T_i`$. Compare the resulting binary formula with $`T_i`$ on every end assignment. Require exact agreement. With no ends just test nonemptiness. The accepted system is the conjunction of these forbidden-pair clauses and the original short selector clauses. It recognizes exactly the selector words admitting simultaneous extensions, since the interiors are disjoint. A failed exactness test only rejects the trial.
 
 Now put all newly selected names first. Within each of the two groups sort by recovered name, retaining every unused name in the second group. At each prefix:
 
@@ -43,15 +43,15 @@ Minus denotes negation. All scopes are distinct triples within the cell and ever
 
 At zero, three false selectors would forbid every group from being constant zero. Any true selector frees its group to take that role. At one, $A$ can always be zero. Thus the unpinned table is universal. Fixing just $d=0$ reveals the full ternary OR with all three pair projections still universal.
 
-After fixing the ends, the forest compiler has one extra possible ternary $(-d,-A_0,-A_1)$ beyond the core. In a current connected piece, any remaining core triples form a product of three nonempty sides of sizes at most three. If there are $p$ such triples, choosing a bit on a side of minimum size $s$ removes at least $p/s$ from the ternary count on each branch. The extra row contributes at most one. For $s=1$ the two children have at most the extra row apiece. For $s=2$ use $p\ge4$, and for $s=3$ use $p=27$. In all cases, writing $j$ for the presence of the extra ternary, the strict release of budget follows from
+After fixing the ends, the forest compiler has one extra possible ternary $`(-d,-A_0,-A_1)`$ beyond the core. In a current connected piece, any remaining core triples form a product of three nonempty sides of sizes at most three. If there are $p$ such triples, choosing a bit on a side of minimum size $s$ removes at least $p/s$ from the ternary count on each branch. The extra row contributes at most one. For $s=1$ the two children have at most the extra row apiece. For $s=2$ use $`p\ge4`$, and for $s=3$ use $p=27$. In all cases, writing $j$ for the presence of the extra ternary, the strict release of budget follows from
 ```math
- 2P(p-p/s+j)<P(p+j),\qquad P(t)=t(2t-1).
+ 2P(p-p/s+j)\lt P(p+j),\qquad P(t)=t(2t-1).
 ```
 With only the extra row left, split any of its bits. With no ternary, all clauses are short. The argument continues after any successful split. Empty rows mean genuine failure for that branch, since all selectors of the local table have been fixed.
 
 ## A fixed connected bank for each input size
 
-Use $2n$ selectors $x_i$ and three helpers for $n\ge3$. Join all selectors by short rows $(z,x_i)$ and a directed implication triangle through $z$ and the other two helpers. Assigning the three helpers one admits every selector word. Attach one independent release cell at each of the eight signings of each triple from the first $n$ selectors. Also use $n$ cells whose contacts are the three negative literals starting at positions $n+1$ through $2n$ of the cyclic list of $2n$ selectors. Thus
+Use $2n$ selectors $`x_i`$ and three helpers for $`n\ge3`$. Join all selectors by short rows $`(z,x_i)`$ and a directed implication triangle through $z$ and the other two helpers. Assigning the three helpers one admits every selector word. Attach one independent release cell at each of the eight signings of each triple from the first $n$ selectors. Also use $n$ cells whose contacts are the three negative literals starting at positions $n+1$ through $2n$ of the cyclic list of $2n$ selectors. Thus
 ```math
  m=8\binom n3+n.
 ```
@@ -73,17 +73,17 @@ Use three selectors and the same short rows. Replace each release attachment by 
 ```math
  (a,A_0,A_1),\quad(b,B_0,B_1),\quad(c,C_0,C_1),\quad(a,C_0,C_2).
 ```
-Its unpinned projection is $a\lor b$. If both are false, all three groups must be nonzero. If one is true, use its group for zero and make the others constant one. Take the four literal triples
+Its unpinned projection is $`a\lor b`$. If both are false, all three groups must be nonzero. If one is true, use its group for zero and make the others constant one. Take the four literal triples
 ```math
  (1,2,3),\quad(-1,-2,3),\quad(-1,2,-3),\quad(1,-2,-3).
 ```
-Their projections together forbid all four pairs on the first two selectors. Change the second literal of the first triple to negative, changing a **single** contact. This removes precisely one prohibition and permits $x_1=x_2=0$, either $x_3$, with helpers one. Directly enumerating the 42 choices in each cell and multiplying at each common selector setting gives 119,570 marked choices, against zero before the edit.
+Their projections together forbid all four pairs on the first two selectors. Change the second literal of the first triple to negative, changing a **single** contact. This removes precisely one prohibition and permits $`x_1=x_2=0`$, either $`x_3`$, with helpers one. Directly enumerating the 42 choices in each cell and multiplying at each common selector setting gives 119,570 marked choices, against zero before the edit.
 
 The previous common-orientation test declines on both signs. The [adaptive comparison](../experiments/check_selector_first_prism_guard_order.py) grants the earlier reset rule and the deletion solver with active subsumption. With both constant initial orientations it finds the positive word, but on the negative it declines after three or four resets. A conflict can retain the third literal even though that selector is irrelevant to the projected relation. The new test extracts the binary exclusions directly from the unpinned tables.
 
 ## Normalization and checks
 
-For $W$ marked words with one unmarked default, use [first replacement and the positive-temperature race](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md#the-returned-pair). Each successive marked word replaces the default with probability $1/(j+1)$ on visit $j$. Survival after $j$ visits is $1/(j+1)$ regardless of the order. Expected visits are at most $1+\log(1+W)$ with at most one additional exhaustion test. The off-floor arm takes a fresh test for floor zero. The recovered tap inversion assigns the sectors to the physical XOR and a fair bit completes the pair. This gives exact expected-polynomial sampling under the inherited temperature hypotheses. The deterministic-budget coin retains strict joint variation below $1/4$ under the checked short-coin bound.
+For $W$ marked words with one unmarked default, use [first replacement and the positive-temperature race](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md#the-returned-pair). Each successive marked word replaces the default with probability $1/(j+1)$ on visit $j$. Survival after $j$ visits is $1/(j+1)$ regardless of the order. Expected visits are at most $`1+\log(1+W)`$ with at most one additional exhaustion test. The off-floor arm takes a fresh test for floor zero. The recovered tap inversion assigns the sectors to the physical XOR and a fair bit completes the pair. This gives exact expected-polynomial sampling under the inherited temperature hypotheses. The deterministic-budget coin retains strict joint variation below $1/4$ under the checked short-coin bound.
 
 * [All 278 relations](../experiments/check_selector_first_prism_guard_order.py) of arities zero through three give 188 exact binary descriptions, including empty tables. Every refused table has an explicit failed majority test. The earlier list already solves the unextended eight-cell case at $n=3$. We retain that success.
 * On the extended bank at $n=3$, the [fixed shuffled program](../experiments/check_private_release_prefixes_in_scrambled_prism_names.py) has 56,277 labels. Of 256 private settings on the eight core releases, 255 lift to marked words and exactly one fails. The last three releases are left unpinned. Setting them all to one always suffices when the first eight permit a word. The old requirement of 186 pins exceeds 16. Another received control uses six selectors and seven cells, one positive triple and six cyclic negative triples. It has 36,225 labels and requires 119 against 16. The primary check at $n=4$ uses 36 cells and 371 names.

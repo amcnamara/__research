@@ -6,7 +6,7 @@
 
 The [independent replay](../experiments/check_one_numbered_demand_support_by_two_independent_eliminations.py) takes signed ternaries on the numbered **true** variable labels of `Demands(k)` or `Demands(k, spread=14)` at side ten. For SAT variable $i$ the zero-based diagonal label is $2i-1$. The program uses one-based names when writing signed literals. The only distinguished variable passed to the Boolean pin test is $y$, variable two. It runs in the original numbering and after a common random permutation of the diagonal names, sorting literals and shuffling the clauses. Group lookup, edge order, alphabet coordinates, the constant site and the graph are absent from the elimination. Generator data are used to construct controls and to check the recovered support afterwards.
 
-Here is a separate sufficient certificate from the **ordered** written $M,s,p,t$ with $t=N/8$. Grant the [validated projection and trial tables](a-global-capacity-test-at-one-prescribed-cubic-syndrome.md#deriving-the-local-tables). For a candidate pin $z_p=\beta$, every short solution has $a_i=T_{iii}$ and passes each trial on at most three labels, with $T_{ijk}=a_iT_{jjk}$ imposed for each tried $i$ and all $j,k$. A contradiction in these tables already discards the pin.
+Here is a separate sufficient certificate from the **ordered** written $M,s,p,t$ with $t=N/8$. Grant the [validated projection and trial tables](a-global-capacity-test-at-one-prescribed-cubic-syndrome.md#deriving-the-local-tables). For a candidate pin $`z_p=\beta`$, every short solution has $`a_i=T_{iii}`$ and passes each trial on at most three labels, with $`T_{ijk}=a_iT_{jjk}`$ imposed for each tried $i$ and all $j,k$. A contradiction in these tables already discards the pin.
 
 * Generate candidate signed rows on the ordered labels by the public grammar. Try both constants, both schedules and the allowed sizes fitting $L$. Here a size means the side of the torus with the other printer parameters fixed. This is a polynomial template list. It does not search arbitrary label permutations.
 * Require the falsifying setting of **each** proposed clause to be absent from its trial table under the same pin. Require that the opposing value of the proposed $y$ is absent as well. Leave a candidate unused if a required check fails. An inconsistency among validated necessary conditions suffices to reject the pin even if the guessed interpretation is wrong.
@@ -28,7 +28,7 @@ Verify every table explicitly in these coordinates. Fit
 
 There is one fit per table. All $q^2$ allowed tuples satisfy it, so the equation describes exactly the allowed tuples. A signed shift clause has a negative input indicator, a positive output indicator and one signed control bit. The two polarities give a deterministic output for each input and bit. Fit the same form on the $2q$ possibilities with $w$ the **actual Boolean site**, not a new field variable for each occurrence. These fits again characterize the full table on the stated domain.
 
-In each field, the 200 addition tables and $n+2$ shift tables give $201+n$ symbol pivots. Eliminate all symbols independently. Each single remaining row has zero constant and equal nonzero coefficients. Divide by their common value, then compare the **sets of IDs**. In the original numbering both have precisely the true labels for variables $1,6,7,\ldots,n+6$. The unit clauses after padding and marker substitution give $b=y=\beta$ and last bit $k$. Consequently both rows apply to the same integer
+In each field, the 200 addition tables and $n+2$ shift tables give $201+n$ symbol pivots. Eliminate all symbols independently. Each single remaining row has zero constant and equal nonzero coefficients. Divide by their common value, then compare the **sets of IDs**. In the original numbering both have precisely the true labels for variables $`1,6,7,\ldots,n+6`$. The unit clauses after padding and marker substitution give $`b=y=\beta`$ and last bit $k$. Consequently both rows apply to the same integer
 
 ```math
       S=\beta+k+\sum_{i=6}^{n+5}x_i,\qquad
@@ -36,13 +36,13 @@ In each field, the 200 addition tables and $n+2$ shift tables give $201+n$ symbo
       3\mid S,\quad 5\mid S .
 ```
 
-For $n=13$ the existing [Lean lemma `opposite`](../lean/ConditionedAffineCharacterGram.lean) yields $\beta=k$. At $\beta\ne k$ this is just the absence of a multiple of fifteen between one and fourteen inclusive.
+For $n=13$ the existing [Lean lemma `opposite`](../lean/ConditionedAffineCharacterGram.lean) yields $`\beta=k`$. At $`\beta\ne k`$ this is just the absence of a multiple of fifteen between one and fourteen inclusive.
 
 ## Counts and full extensions
 
 The counts are for demand vectors, with each freely selected vector counted once regardless of flow multiplicity. The replay enumerates the projection and back-substitutes a whole satisfying word for **each** surviving vector on each intended input. Free field columns take zero in the fitted coordinates. Unit propagation fixes prefix bits. Remaining dummy bits take zero. The final check rereads every signed clause.
 
-| Free sites | $(k,\beta)$ | Modulo three | Modulo five | Joint |
+| Free sites | $`(k,\beta)`$ | Modulo three | Modulo five | Joint |
 |---|---|---:|---:|---:|
 | 13 | $(0,0)$ or $(1,1)$ | 2731 | 1574 | 1 |
 | 13 | $(0,1)$ or $(1,0)$ | 2730 | 1430 | 0 |
@@ -52,7 +52,7 @@ The counts are for demand vectors, with each freely selected vector counted once
 
 The first print has 3,964 variables and 33,151 clauses. The second has 3,976 variables and 33,195 clauses. On either opposite pin in the latter, all fourteen free bits equal one and $S=15$. The reconstructed words in the original numbering, one byte per SAT variable in increasing order, have SHA-256 `573c960c1af704b9febf597d1d2b094e958640017ed25e88339057896b8993f1` for $k=0$ and `526979a01b54f56d0c9564f72a3e19160d1d8dbc82113e77393ba7cce27f0db4` for $k=1$.
 
-For the changed-support check, replace the first free bit in just the ten order-five shift clauses by a private dummy. Its padding clause is always true. Each field still sees thirteen free bits, twelve in common. At the wrong mark let their common weight be $w$ and the two remaining bits be $u,v$. Then $1+w+u$ is divisible by three and $1+w+v$ by five. The possible $(w,u,v)$ are $(4,1,0)$ and $(8,0,1)$. Thus $\binom{12}{4}+\binom{12}{8}=990$ vectors survive jointly. On the union, each individual count doubles. The checker also restores a full satisfying assignment per changed case. Equal list lengths and the two separate rejection counts would have missed this fault.
+For the changed-support check, replace the first free bit in just the ten order-five shift clauses by a private dummy. Its padding clause is always true. Each field still sees thirteen free bits, twelve in common. At the wrong mark let their common weight be $w$ and the two remaining bits be $u,v$. Then $1+w+u$ is divisible by three and $1+w+v$ by five. The possible $(w,u,v)$ are $(4,1,0)$ and $(8,0,1)$. Thus $`\binom{12}{4}+\binom{12}{8}=990`$ vectors survive jointly. On the union, each individual count doubles. The checker also restores a full satisfying assignment per changed case. Equal list lengths and the two separate rejection counts would have missed this fault.
 
 ## Verification
 

@@ -1,23 +1,23 @@
 # Disagreement after separate trims of the two signed SAT banks
 
-At a fixed left question, let \(c_i\) bound the surviving mass of each sign in tile \(i\). Write \(s=\sum_i c_i\). The two signs may keep different masses \(a_i,b_i\) in that tile, with the same total \(k=\sum_i a_i=\sum_i b_i\). For arbitrary nonnegative real masses on a finite tile set, the independent ordered-pair counts satisfy
-\[
+At a fixed left question, let $`c_i`$ bound the surviving mass of each sign in tile $i$. Write $`s=\sum_i c_i`$. The two signs may keep different masses $`a_i,b_i`$ in that tile, with the same total $`k=\sum_i a_i=\sum_i b_i`$. For arbitrary nonnegative real masses on a finite tile set, the independent ordered-pair counts satisfy
+```math
  \frac{\sum_{i\ne j}a_i b_j}{k}
  \;\le\;
  \frac{\sum_{i\ne j}c_i c_j}{s}.
-\]
+```
 Both quotients have value zero when their denominator is zero. The products retain the multiplicity of each ordered pair. The result applies after every coordinate has been aggregated by tile, even when one sign has lost an entire tile. Lean declarations `ordered_pairs`, `disagreement_le` and `off_diagonal_le` prove the counting identity and inequality in namespace `SeparatelyTrimmedSignedBanks`. [Lean source](../lean/SeparatelyTrimmedSignedBanks.lean) · [Signed-bank application](signed-bank-disagreement-on-the-two-permutation-sat-source.md)
 
 ## The one-tile comparison
 
-Put \(a,b,c\) for the masses in one tile and \(k-a,k-b,s-c\) for the complementary masses. Exchanging the tile with its complement and interchanging signs lets us take \(2c\le s\) and \(a\le b\). The ordered disagreement across this cut has numerator \(D=a(k-b)+(k-a)b\). If \(2b\le k\), then \(2b(k-b)-D=(b-a)(k-2b)\ge0\). The required comparison follows from the exact identity
-\[
+Put $a,b,c$ for the masses in one tile and $k-a,k-b,s-c$ for the complementary masses. Exchanging the tile with its complement and interchanging signs lets us take $`2c\le s`$ and $`a\le b`$. The ordered disagreement across this cut has numerator $D=a(k-b)+(k-a)b$. If $`2b\le k`$, then $`2b(k-b)-D=(b-a)(k-2b)\ge0`$. The required comparison follows from the exact identity
+```math
  k c(s-c)-s b(k-b)
  =bc[(s-c)-(k-b)]+(k-b)(s-c)(c-b)\ge0 .
-\]
-Each summand uses a coordinatewise bound on a retained mass. If \(2b\ge k\), then \(D=kb+a(k-2b)\le kc\), and \(skc\le2kc(s-c)\). Thus \(sD\le2kc(s-c)\) in both cases. Summing over all tiles counts each ordered mismatch twice. The resulting division-free inequality also covers empty banks. The Lean proof uses these sign comparisons directly. [Binary and finite-sum proofs](../lean/SeparatelyTrimmedSignedBanks.lean)
+```
+Each summand uses a coordinatewise bound on a retained mass. If $`2b\ge k`$, then $`D=kb+a(k-2b)\le kc`$, and $`skc\le2kc(s-c)`$. Thus $`sD\le2kc(s-c)`$ in both cases. Summing over all tiles counts each ordered mismatch twice. The resulting division-free inequality also covers empty banks. The Lean proof uses these sign comparisons directly. [Binary and finite-sum proofs](../lean/SeparatelyTrimmedSignedBanks.lean)
 
-The two-tile example \(c=(1,1),a=(1,0),b=(0,1)\) has price one both before and after trimming. Conditional disagreement rises from \(1/2\) to \(1\). For five distinct indexed incidence records and a changed subset of size \(b\), the number of ordered pairs of distinct positions touching a change is exactly \(25-(5-b)^2-b\le8b\). The first subtraction removes pairs of unchanged records and the second removes the changed diagonal. Lean checks the literal set identity for all 32 subsets, including the empty and full subsets. [Sharp example and five-record declarations](../lean/SeparatelyTrimmedSignedBanks.lean)
+The two-tile example $c=(1,1),a=(1,0),b=(0,1)$ has price one both before and after trimming. Conditional disagreement rises from $1/2$ to $1$. For five distinct indexed incidence records and a changed subset of size $b$, the number of ordered pairs of distinct positions touching a change is exactly $`25-(5-b)^2-b\le8b`$. The first subtraction removes pairs of unchanged records and the second removes the changed diagonal. Lean checks the literal set identity for all 32 subsets, including the empty and full subsets. [Sharp example and five-record declarations](../lean/SeparatelyTrimmedSignedBanks.lean)
 
 ## Applying the count on a complete numbered print
 

@@ -6,15 +6,15 @@ There are connected satisfiable signed OR formulas on $9k$ names and $15k$ claus
 
 For each $(a,b,c)$ in $(1,2,3),(4,5,6),(7,8,9)$, take the four OR clauses
 
-$$
+```math
 (-a,b,c),\quad(-a,b,-c),\quad(-a,-b,c),\quad(-a,-b,-c).
-$$
+```
 
 Append $(-1,-4,-7),(2,-5,-8),(3,-6,-9)$. Minus denotes a negated literal. The all-zero word satisfies the original formula. Each four-row packet always has exactly one monochromatic triple, since precisely one choice of signs on its tail entries agrees with its head on both entries. Its OR loss is exactly the unsigned head bit. These two identities hold for every value of the tail bits.
 
-Write $H(x)$ for the signed NAE loss and $V(x)$ for original OR loss. The identity $H(x)=V(x)+V(\bar x)$ counts the all-false and all-true rows. The minimum $H$ is 3. Here is the entire tie census from the 512 words.
+Write $H(x)$ for the signed NAE loss and $V(x)$ for original OR loss. The identity $`H(x)=V(x)+V(\bar x)`$ counts the all-false and all-true rows. The minimum $H$ is 3. Here is the entire tie census from the 512 words.
 
-| Minimum NAE loss | OR losses $V(x),V(\bar x)$ | Number of oriented words |
+| Minimum NAE loss | OR losses $`V(x),V(\bar x)`$ | Number of oriented words |
 |---|---|---:|
 | 3 | 1, 2 | 108 |
 | 3 | 2, 1 | 108 |
@@ -23,15 +23,15 @@ Write $H(x)$ for the signed NAE loss and $V(x)$ for original OR loss. The identi
 
 Take $k$ copies in a ring. In each row of the form $(2,-5,-8)$, use name 8 from the following copy, with indices modulo $k$. All names still occur five times and the resulting incidence graph is connected. The $3k$ appended triples are disjoint in their names and cover all $9k$ sites. The $3k$ packets contribute the same $3k$ monochromatic rows at every word. Thus $H=3k$ exactly when every appended triple is nonmonochromatic. Each appended head triple then has one or two set bits, and each set head pays one original packet row. Every appended triple passes OR at such a word.
 
-Each of the $2k$ tail triples has six choices. A head triple has three choices with one set head and three with two. Consequently the exact number of optimizers with $V=k+j$ and $V(\bar x)=2k-j$ is $108^k\binom{k}{j}$, for $0\le j\le k$. In particular all $216^k$ optimizers miss the original threshold, even when the output procedure knows the original loss of every tie.
+Each of the $2k$ tail triples has six choices. A head triple has three choices with one set head and three with two. Consequently the exact number of optimizers with $V=k+j$ and $`V(\bar x)=2k-j`$ is $`108^k\binom{k}{j}`$, for $`0\le j\le k`$. In particular all $216^k$ optimizers miss the original threshold, even when the output procedure knows the original loss of every tie.
 
 At an arbitrary word, each all-zero head triple pays one extra NAE failure. Every other head triple contains a set head and pays at least one OR failure in its packets. Therefore
 
-$$
+```math
 H(x)\ge3k,\qquad H(x)+V(x)\ge4k .
-$$
+```
 
-For every $s=0,\ldots,k$, set all three heads to zero in $s$ cells and just the first head to one in the rest. All tail bits can be zero. This gives $(H,V)=(3k+s,k-s)$, so the minimum NAE excess permitting $V<15k/16$ is exactly $\lfloor k/16\rfloor+1$. On the Pareto boundary it takes $k$ extra monochromatic rows to reach perfect OR. The signed-majority rule also reaches perfect OR from a shuffled, switched input. Each head occurs with only its preferred sign, and the two positive and two negative packet occurrences of each tail leave its sole appended occurrence decisive.
+For every $`s=0,\ldots,k`$, set all three heads to zero in $s$ cells and just the first head to one in the rest. All tail bits can be zero. This gives $(H,V)=(3k+s,k-s)$, so the minimum NAE excess permitting $`V<15k/16`$ is exactly $`\lfloor k/16\rfloor+1`$. On the Pareto boundary it takes $k$ extra monochromatic rows to reach perfect OR. The signed-majority rule also reaches perfect OR from a shuffled, switched input. Each head occurs with only its preferred sign, and the two positive and two negative packet occurrences of each tail leave its sole appended occurrence decisive.
 
 ## Complete printed words and related results
 

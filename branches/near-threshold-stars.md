@@ -9,9 +9,9 @@ Write y for the center spin and x_i for the leaf spins, with equations x_i^T K_i
 Choose an inclusion-minimal collection of m leaves whose readout images span V. Order them arbitrarily. At provider i project its readout modulo the sum of *later provider images*, and call the row space of the resulting local map H_i of rank h_i. Every h_i is positive by minimality and their sum is k_L. A spin y in A allows every desired leaf contribution in this successive construction if K_i y is outside H_i or zero for each provider. Indeed the one homogeneous guard then preserves the full projected image. Assign leaves in order by Gaussian elimination and use no other leaves. If V=0 all leaves may be zero.
 
 For a uniform center in A the probability of falling in H_i minus zero is at most
-$$
-              (2^{h_i}-1) 2^{h_0-\operatorname{rank}K_i}.
-$$
+```math
+              (2^{h_i}-1) 2^{h_0-\mathop{\mathrm{rank}}\nolimits K_i}.
+```
 The affine input restriction costs at most h_0 ranks, and an individual image point has mass zero or the reciprocal of the image size. When the sum of these bounds is less than one a witness is constructible in polynomial time. Restrict a free center coordinate to whichever value gives a smaller sum of *actual conditional probabilities*. Each probability is the difference of two affine-fiber probabilities, for membership in H_i and membership at zero. Elimination computes both exactly. Continue until all coordinates are fixed; the final number of violated sufficient tests is below one. This method does not sample candidate centers.
 
 For m≥2 and integer h_i≥1, the ratio of the sum of (2^h_i−1) to 2 raised to the sum of h_i is at most m/2^m. It equals that value at all h_i=1. Raising any one h_i increases the numerator by 2^h_i, at most the current numerator since at least one other h_j is positive, while the denominator doubles. Thus when each provider join has rank at least k−g the union bound is at most m 2^(g−m). In particular for g=1 every m≥3 gives a witness. For arbitrary g≥0 the simple threshold m≥2g+4 suffices.
@@ -33,9 +33,9 @@ The [checker](../experiments/near_threshold_stars.py) compares the center and ex
 ## NS-GENERATE. A quadratic parameterization with no leaf guards
 
 There is also a 2^k times polynomial decision and witness algorithm on *all* saturated stars, independent of join ranks. For a leaf with mark b=K_i y, its allowed spins constitute the kernel of b. For every support T of size one or two take the vector
-$$
+```math
                    g_T(b)=(1+\textstyle\sum_{a\in T} b_a)1_T .
-$$
+```
 It is always in that kernel. The nonzero generators include every unit at a zero coordinate and every pair of equal one coordinates. They span the whole kernel, including when b=0. Choose fresh binary coefficients for these generators on each leaf and express its spin as their weighted sum. This parameterization is onto at each fixed center. Each spin coordinate has degree at most two in the center and the fresh variables. The center is unconstrained except through the k output tests, since its guard is the sum of all leaf guards. Substitution therefore leaves only k quadratic equations. Fourier expansion over their k output bits and signed quadratic elimination give the exact number of *parameters* at a target. Coordinate self-reduction constructs parameters and then original spins. Multiple parameterizations of one spin are harmless for existence. This gives a separate bound from the rank-deficit algorithm.
 
 On a rooted forest of join blocks every edge form must itself vanish, by adding the block equations on a side of that edge, and these edge conditions suffice. Parameterize root spins directly. Apply the same generator at each child using the mark received from its parent. The polynomial degree of each coordinate grows by at most one per edge of root distance, since every new parameter is fresh and the new mark is linear in parent spins. The depth-one case recovers the star above. At depth D this gives an explicit polynomial-size circuit for every readout of degree at most D+1. The Boolean product of the k readout indicators has degree at most k(D+1). A multilinear Boolean polynomial of degree d is nonzero somewhere precisely when it is nonzero on some assignment of Hamming weight at most d, by the subset form of Möbius inversion. Testing this list on the parameter circuit gives deterministic N^{O(k(D+1)+1)} search on arbitrary join forests of bounded depth. It allows unbounded local port dimensions and arbitrary coupled readouts, and makes explicit the degree growth that prevents this argument from solving deep trees at fixed rank.

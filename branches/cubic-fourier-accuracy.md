@@ -7,17 +7,17 @@ Iteration 16. Given a sparse squarefree cubic f on N binary variables, write Z(f
 Parsimoniously write an arbitrary Boolean circuit's accepting assignments as the solutions of explicit binary quadratic equations Q_i(w)=0 on m bits, using one bit for each gate value and a final acceptance pin. Each original accepting word extends uniquely. The number of equations and the combined number of their monomials are O(m) for a bounded-fan-in circuit. Write D(w)=(1,w). For each i find a vector of affine forms L_i(w) such that L_i(w)·D(w)=Q_i(w), by assigning each monomial to one of its factors.
 
 Choose r independent controls t_j and r vectors z_j of m+1 bits each. Put v=(w,t,z), n=m+r(m+2), and define a quadratic map π(v) by the following output coordinates:
-$$
+```math
       w,\qquad z_j+t_j D(w),\qquad L_i(w)\cdot z_j \quad(1\le j\le r,\text{ all }i).
-$$
+```
 After conditioning on the w and the middle coordinates, write the latter as a_j. Necessarily z_j=a_j+t_jD(w). The last coordinates are then L_i(w)·a_j+t_j Q_i(w). If any Q_i(w) is one, all t_j are determined and each nonempty fiber over this w is a singleton. If the equations all vanish then the entire r-bit parameter t is free and every nonempty fiber over w is an affine r-flat. All fibers have one of these two dimensions. The representation of π takes O(rm+m) monomials, including the constant term of D. Additional unused output coordinates can be removed.
 
 Let u have one bit per displayed coordinate of π and set f(u,v)=u·π(v). This is a cubic polynomial which is separately affine in u, in w, and in the group (t,z). Its sparse list has O(rm+m) monomials and N=O(rm+m) input bits. This construction supplies the equations and coefficients; the fiber partition itself can encode SAT.
 
 For the phase F=(−1)^f, its normalized Walsh coefficient at (a,b) equals 2^(−n) times the sum of (−1)^{b·v} over π(v)=a, by summing over u. Summing the fourth powers over b counts the ordered zero-sum quadruples in that fiber times 2^(−3n). An affine space of size s has s³ ordered zero-sum quadruples. Consequently if S is the number of satisfying w,
-$$
+```math
               Z(f)=2^{-2n}\left(1+(4^r-1)\frac{S}{2^m}\right).
-$$
+```
 Indeed each v in a singleton contributes one to the sum of fiber-size squares over v and each v in an r-flat contributes 4^r. The fourth Walsh moment equals the second Gowers norm to the fourth power by Fourier orthogonality; it is the mean product of the phase on an affine square. [Walsh identity, Exercise 18](https://terrytao.wordpress.com/2010/04/23/254b-notes-3-linear-patterns/)
 
 ## FA-ACCURACY. Exact arithmetic, approximation and an equivalent target

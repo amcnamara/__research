@@ -7,16 +7,16 @@ A linear-size mixed 3-CNF can have an unbounded public interface whose feasible 
 Let Ax=b be a system over a fixed prime field, with bounded row arity. A variable takes a field value or a wildcard. An incident wildcard exempts a row, and an all-numeric row must hold. Let s_e be the Boolean wildcard indicator. Use explicit one-hot symbol indicators and, in each row j, one Boolean T_{jt} for each allowed local tuple t. Define it as the conjunction of its symbol indicators and require at least one allowed tuple. Use ordinary Boolean gates of fan-in two and their truth-table CNF clauses. Enforce one symbol by pairwise exclusions and an OR tree. All added row variables are functions of that row's incident symbols. The cost per row is bounded in terms of the prime and the arity. Triplication and occurrence splitting with directed copy implications gives the ordinary mixed 3-CNF. Exposed bits use one named occurrence as representative.
 
 For every λ with λA=0 and λb≠0 in the field, let H(λ) be the union of variable scopes of rows whose λ_j is nonzero. In the annotated formula there is a polynomial-size cutting-planes derivation of
-$$
+```math
                     \sum_{e\in H(\lambda)}s_e\ \geq\ 1.
-$$
+```
 Here cutting planes (CP) starts with the usual Boolean variable bounds and the sum-of-true-literals inequality for each clause. It takes nonnegative integer combinations and divides all divisible left-hand coefficients by a positive integer while rounding the right-hand lower bound upward.
 
 Represent A,b,λ by their integer residues from zero through p−1. Let u_e be the integer symbol value, a linear expression in the one-hot indicators taking value zero at a wildcard. On each allowed row tuple take R_{jt} to be the least nonnegative residue of A_j u(t)−b_j, and K_{jt} its integer quotient after subtracting R_{jt}. Put R_j=Σ_t R_{jt}T_{jt} and K_j=Σ_t K_{jt}T_{jt}. The following are fixed local consequences of the table:
-$$
+```math
  A_j u-b_j=pK_j+R_j,\qquad
- 0\le R_j\le(p-1)\sum_{e\in\operatorname{scope}(j)}s_e .
-$$
+ 0\le R_j\le(p-1)\sum_{e\in\mathop{\mathrm{scope}}\nolimits(j)}s_e .
+```
 A numeric allowed row has zero residue. A nonzero residue is at most p−1 and has a wildcard in its row. All coefficients are bounded constants here.
 
 For precision, a valid integer inequality on a fixed Boolean table has a constant-size CP proof from its complete local gate clauses. For a complete assignment α write d_α for the number of mismatched bits. To prove L≥b take M larger than the total coefficient magnitudes and the whole possible deficit. Derive L+M d_α≥b. At a satisfying α this follows from the bounds on each literal, since moving one bit changes L by at most M. At a nonsatisfying α a falsified clause gives d_α≥1, and the trivial lower bound on L suffices. Combine the cases for one bit x: from T+Mx≥0 and T+M(1−x)≥0 obtain T≥−c for a constant c by summing and dividing by two. While c≥1, combine either case with M−1 copies of T≥−c and divide by M to get T+x≥1−c and T+(1−x)≥1−c. Summing and dividing by two gives T≥1−c. Repeat to get T≥0, and eliminate the remaining bits. All this work depends only on the constant local table. In an occurrence-split CNF the path of implications between two copies gives their one-direction inequality by summation. A return path gives the reverse inequality. Transfer the original clauses to representatives with these inequalities before deriving the local consequences. Even explicit separate paths for every occurrence have polynomial total cost and use no division.
@@ -59,9 +59,9 @@ Use the realization of CC-SEPARATE with unsigned binary incidence matrix H of th
 The charged dual vectors on the paid columns are precisely the edge sets J of graphs having odd degree at every vertex, the V-joins. Indeed Hx=s is exactly their defining parity condition, and every auxiliary dual role is uniquely determined by x. Hence a public word S extends if and only if it meets every V-join. Equivalently, the graph on the edges outside S has an odd-order connected component. Any odd component forbids an all-odd spanning edge set. On an even component, pair its vertices and take the symmetric difference of tree paths joining the pairs to obtain one. In particular feasible S are precisely the supersets of cuts δ(U) with |U| odd. Each fixed word admits a linear-time connectivity test in the underlying graph, followed if required by a polynomial-time primal numerical solve and row-table evaluation in the expanded formula.
 
 Let D be the convex hull of the V-join indicators plus the nonnegative orthant. On the paid face the unbounded charge region is
-$$
+```math
  B=\{q\ge0:q(J)\ge1\text{ for every V-join }J\}.
-$$
+```
 The odd-cut and V-join blocking theorem identifies B with the convex hull of the odd-cut indicators plus the nonnegative orthant. Consequently the bounded charge region P=B∩[0,1]^m is exactly the convex hull of the feasible public words. To see the effect of the box explicitly, express a point q in it as the mean u of odd cuts plus a nonnegative vector. In each random cut, augment each absent edge e with probability (q_e−u_e)/(1−u_e) when u_e<1. This gives feasible words with mean q. Conversely each feasible word lies in B. Any q in B remains in B when clipped coordinatewise at one, since every nonzero coefficient in a join test is one. Thus B=P+ℝ⁺ᵐ. [Edmonds and Johnson, 1973](https://doi.org/10.1007/BF01580113) · [Cevallos, Weltge and Zenklusen, §5.7](https://arxiv.org/pdf/1712.02176)
 
 **One linear formulation.** Every extended formulation of P has at least 2^{Ω(n)} inequalities, even with unrestricted auxiliary variables and coefficients. For completeness, adding m nonnegative slacks to an r-inequality formulation of P gives one for B. Blocking a nonempty upward-closed polyhedron adds at most m+1 inequalities. Indeed if its lift is Cq+Ey≥f with affine equations freely retained, the requirement min x·q≥1 for x≥0 is equivalent by linear-programming duality to the existence of u≥0 with Cᵀu=x, Eᵀu=0 and fᵀu≥1. Any additional equations have free dual multipliers. The blocker of B is D: a separating functional for a nonnegative point outside the closed upward dominant D is nonnegative and has a strictly positive minimum on D, so rescaling supplies a violated test. The minimum-coordinate-sum face of D is exactly the perfect matching polytope. At least h edges are needed to give every vertex odd degree, and equality occurs precisely for a perfect matching and zero added slack. Rothvoß's lower bound on this face proves the claim, amounting to 2^{Ω(√N)} for the actual mixed input size N. This also bounds the full-dimensional-coordinate charge region or integral wildcard hull before fixing the unpaid stars, since the pinned polytope is a face. [Rothvoß, JACM 2017](https://arxiv.org/abs/1311.2369)
@@ -73,10 +73,10 @@ Complementing the coordinates identifies P with the specific odd-component polyt
 ## CC-DISTANCE. Linear integrality gap after linearly many projected Sherali–Adams rounds
 
 Take binary matrices X and Z on m coordinates satisfying XZᵀ=0. Suppose both
-$$
- d_1=\min\{|x|:x\in\ker X\setminus\operatorname{row}Z\},\qquad
- d_2=\min\{|v|:v\in\ker Z\setminus\operatorname{row}X\}
-$$
+```math
+ d_1=\min\{|x|:x\in\ker X\setminus\mathop{\mathrm{row}}\nolimits Z\},\qquad
+ d_2=\min\{|v|:v\in\ker Z\setminus\mathop{\mathrm{row}}\nolimits X\}
+```
 are finite. Choose z in ker Z outside row X, obtainable by a linear solve. Use the physical realization of CC-SEPARATE to impose Xx=0 and z·x=h in the dual roles, with h selected by the unit charge. Fix all unpaid stars to zero as above. The number of physical variables and clauses is O(m+nnz(X)) after removing empty rows. The final parity for z can be dense but contributes only O(m) ternary checks. The charged supports on paid coordinates are exactly the supports of x with Xx=0 and z·x=1. Such x exist since z lies outside row X. Each has size at least d₁ since z annihilates row Z.
 
 A paid mask S extends exactly when it contains the support of a vector in z+row X. Indeed, it fails to hit a charge if and only if on the complement U there is an x_U in ker X_U with z_U·x_U=1. The absence of this witness is equivalent by binary linear duality to z_U being in row X_U. Extending the row combination back to all coordinates gives the claimed representative supported on S. Every such representative is in ker Z outside row X, so every feasible mask has weight at least d₂. This argument also yields a direct polynomial-time test for each supplied mask.

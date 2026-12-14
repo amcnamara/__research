@@ -4,7 +4,7 @@
 
 ## Why four suffice
 
-Let $n\ge4$. Each observation is the restriction of the same total order to a subset of at least four distinct labels. The orientation is unknown and the first two and last two places within each restriction are unordered. Say a pair is compared strictly if its labels occur in distinct parts of this list. Assume every four labels lie together in an observation.
+Let $`n\ge4`$. Each observation is the restriction of the same total order to a subset of at least four distinct labels. The orientation is unknown and the first two and last two places within each restriction are unordered. Say a pair is compared strictly if its labels occur in distinct parts of this list. Assume every four labels lie together in an observation.
 
 Two observations sharing a triple compare at least one pair of that triple strictly in both. Indeed each can tie at most one of its three pairs. This determines their relative orientation. To connect arbitrary observations, choose a triple in each. Change one label at a time to take the first triple to the second. The union of consecutive triples fits into some observation. The sequence of these bridging observations, starting and ending with the given observations, has at least a triple at every overlap. Consequently the direction choices are unique up to simultaneous reversal.
 
@@ -18,12 +18,12 @@ On labels zero through five take all four-sets except those containing 2 and 3 t
 
 For comparison, on seven labels all six-subsets in alternating directions give eight orders. Two four-label paths on 0123 and 2345 meet only at a tied pair. There are 112 orders and the connected test declines before pricing the ties.
 
-Here is a linear-size growing family. Put $m\ge2$ adjacent pairs in sequence between banks of $3m$ ordinary labels each, for $8m$ labels. For each pair and bit $b$, include these two paths in increasing order.
+Here is a linear-size growing family. Put $`m\ge2`$ adjacent pairs in sequence between banks of $3m$ ordinary labels each, for $8m$ labels. For each pair and bit $b$, include these two paths in increasing order.
 
 * Take the entire left bank, member $b$ of every earlier pair, and both members of this pair.
 * Take both members of this pair, member $b$ of every later pair, and the entire right bank.
 
-Also include both banks together with one member per pair, selected by each affine binary function of the distinct pair indices written on $\lceil\log_2 m\rceil$ bits. There are at most $4m$ such extra paths. Three labels with two in one pair are covered by a path from the first group. For up to three different pair indices, affine binary functions realize all requested choices. The indices augmented by a leading one are independent, since a single vector or a triple has odd first coordinate sum and distinct vectors do not cancel in pairs. Thus every triple occurs. All orientations connect via the common ordinary banks. Whenever a designated pair occurs in full it is a tied end. The $2^m$ independent swaps and their reversals survive. The check verifies through 72 labels and 68 paths, including 1,024 distinct compatible orders there. No exponential cost of decoding the marked bit follows.
+Also include both banks together with one member per pair, selected by each affine binary function of the distinct pair indices written on $`\lceil\log_2 m\rceil`$ bits. There are at most $4m$ such extra paths. Three labels with two in one pair are covered by a path from the first group. For up to three different pair indices, affine binary functions realize all requested choices. The indices augmented by a leading one are independent, since a single vector or a triple has odd first coordinate sum and distinct vectors do not cancel in pairs. Thus every triple occurs. All orientations connect via the common ordinary banks. Whenever a designated pair occurs in full it is a tied end. The $2^m$ independent swaps and their reversals survive. The check verifies through 72 labels and 68 paths, including 1,024 distinct compatible orders there. No exponential cost of decoding the marked bit follows.
 
 ## A changed support and the physical pin
 
@@ -35,9 +35,9 @@ Use [the cubic printer](../experiments/three_sparse_checks_for_affine_prism_disc
 
 Add the first $k$ supports of the list `0134567, 234567`, for $k=0,1,2$. The initial pair of seven-element sets covers every triple missing one of 3 and 4. The prefix and suffix cover the rest. No path strictly compares 3 and 4 at $k=0$. One extra support forces the comparison. Two extra supports ensure four-coverage, since they also cover every quadruple with both 3 and 4 and one position from each side.
 
-Take two further checks 035 and 356, or use 1235 and 012356 to make **all** checks have size at least four. The second choice adds the implied parity 012 to each of the two checks. Indeed in the homogeneous system the prefix and suffix imply both outer three-bit parities equal the parity of 34. The seven-element rows now give $x_3=x_4=0$, so both outer parities vanish. These extra checks preserve the tie at $k=0$.
+Take two further checks 035 and 356, or use 1235 and 012356 to make **all** checks have size at least four. The second choice adds the implied parity 012 to each of the two checks. Indeed in the homogeneous system the prefix and suffix imply both outer three-bit parities equal the parity of 34. The seven-element rows now give $`x_3=x_4=0`$, so both outer parities vanish. These extra checks preserve the tie at $k=0$.
 
-Use the marked output $x_0+x_3$ over the binary field. Changing it requires $x_0=1$, at least one of $x_1,x_2$ equal to one, and $x_5=x_6=1$ by the two further checks. The kernel change on 0156 really works in all six systems. In `TernaryLift.regular` the two copies of every repeated data bit already cost at least eight times the repetition length, above twice the printed budget. The marked kernel change is possible and expensive.
+Use the marked output $`x_0+x_3`$ over the binary field. Changing it requires $`x_0=1`$, at least one of $`x_1,x_2`$ equal to one, and $`x_5=x_6=1`$ by the two further checks. The kernel change on 0156 really works in all six systems. In `TernaryLift.regular` the two copies of every repeated data bit already cost at least eight times the repetition length, above twice the printed budget. The marked kernel change is possible and expensive.
 
 Independently permute the columns and rows, sorting each triple, then give [the incidence reader](../experiments/reading_the_repeated_tensor_incidence_on_two_permuted_shores.py) the new rows, syndrome and marked column only. Use weight-one words supported either on the moved marker or on the moved first data column. Enumerate all 40,320 orders on the recovered names before comparing to the known permutation. Each accepted list equals the full compatible set, including the true order and its reversal. In the refusal cases those two orders also survive. The two recovered copies of every long support agree with the printer.
 

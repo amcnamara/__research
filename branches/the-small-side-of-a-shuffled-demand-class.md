@@ -31,18 +31,18 @@ The replay prices two genuine 43-leaf chains and a fully occupied 30-site contro
 
 Equality under a convenient distribution alone would be insufficient for a lower bound. Here is a second calculation on the actual clauses, using necessary equations of the binary trial reader.
 
-Write $d_x=T_{xxx}$ and $M_{xy}=T_{xxy}=T_{xyy}$. The last identity follows by summing one slot over the block of each label, using within-block conflicts. For literal $x$ in a clause and any label $t$,
+Write $`d_x=T_{xxx}`$ and $`M_{xy}=T_{xxy}=T_{xyy}`$. The last identity follows by summing one slot over the block of each label, using within-block conflicts. For literal $x$ in a clause and any label $t$,
 
 ```math
            M_{xt}=\sum_{R\ {\rm assigning}\ x} M_{Rt},
            \qquad d_x=\sum_{R\ {\rm assigning}\ x}d_R .
 ```
 
-For the first, sum $T_{Rxt}$ over the clause block. Incompatible entries vanish. A compatible record $R$ forces $x$ so $T_{Rxt}=M_{Rt}$ by summing over the two literal choices. Take $t=x$ and use $M_{Rx}=d_R$ in the compatible case to obtain the second.
+For the first, sum $`T_{Rxt}`$ over the clause block. Incompatible entries vanish. A compatible record $R$ forces $x$ so $`T_{Rxt}=M_{Rt}`$ by summing over the two literal choices. Take $t=x$ and use $`M_{Rx}=d_R`$ in the compatible case to obtain the second.
 
 Use the fixed zero shift of the edge controlled by variable 1 at marker zero. The pad is fixed false. Keep only its 58 signed clauses and their literal blocks.
 
-1. A trial fixing one Boolean variable pins the chosen literal to one in the trial equations, even when expressed by pinning the opposite to zero. Every inconsistent record $R$ then has $M_{Rt}=0$ for every $t$ by conflict with the pinned literal. A permanently zero record has this property as well.
+1. A trial fixing one Boolean variable pins the chosen literal to one in the trial equations, even when expressed by pinning the opposite to zero. Every inconsistent record $R$ then has $`M_{Rt}=0`$ for every $t$ by conflict with the pinned literal. A permanently zero record has this property as well.
 2. Project once by the first identity. A literal with no supporting records in one incident clause has all its second moments zero. Every other record assigning that literal now has zero **diagonal**. This last step alone is insufficient to discard the record at second order.
 3. Eliminate the diagonal variables over the binary field using those zeros, the block totals one and the second identity. Any record that vanishes for both pin values is permanently zero. Indeed its pair with the tested literal cannot admit the record value one. Only then use this zero at second order in further tests.
 
@@ -60,7 +60,7 @@ Take each original `Injections` input at $k=15$, with 886,405 diagonal labels. G
 
 Each link is read at false pad and the indicated demand bit, forcing the leaf absent. All other labels receive a common shuffled order. Only the 1,980,324 sparse binary masks reach [the support finder](../experiments/shuffled_diagonal_supports_of_shared_demands.py). The [fast joined comparison](../experiments/check_shared_demand_supports_without_a_literal_chart.py) also uses 120,244 literal-exclusion and pin tables for its separate field and interval stages. This grants the same additional information as the parent comparison. It does not implement the astronomical numbered matrix in memory.
 
-The recovered IDs are exactly 0 through 42. The first event is variable 18 at zero. Both field eliminations give signs $+1,-1,+1,\ldots$ on the representatives. Complementing the negative terms yields the **same** integer $V=43-W$ at both primes, where $W$ counts original ones. The residues are $43+\kappa+\beta$ modulo 3 and 5. The independent token test gives interval $[15,28]$ with 1,290 incident labels and 27,090 conflicts.
+The recovered IDs are exactly 0 through 42. The first event is variable 18 at zero. Both field eliminations give signs $`+1,-1,+1,\ldots`$ on the representatives. Complementing the negative terms yields the **same** integer $V=43-W$ at both primes, where $W$ counts original ones. The residues are $`43+\kappa+\beta`$ modulo 3 and 5. The independent token test gives interval $`[15,28]`$ with 1,290 incident labels and 27,090 conflicts.
 
 | Fixed sign | Marker | Both residues | After capacity |
 |---:|---:|---|---|

@@ -46,19 +46,23 @@ For a growing zero/one/many control with genuinely interacting factors, start wi
 Let t be the number of sites on both shores together, e=|E|, and S_k the number of satisfying pairs of k-bit vector lists before optional extra pins. For a binary matrix M supported in E define
 A_r(c)=Σ_{rank M=r}(−1)^⟨M,c⟩ and put G_k(c)=2^(e−kt)S_k. Fourier expansion of the cell equality indicators gives
 
-$$G_k(c)=\sum_r A_r(c)2^{-kr}.$$
+```math
+G_k(c)=\sum_r A_r(c)2^{-kr}.
+```
 
 Indeed each coordinate pair of the primitive vectors supplies the mean sign of one bilinear form. Averaging first over one side gives 2^(−rank M). The k independent copies multiply. These are rank characters of an explicitly masked matrix space; the classical rank-metric association scheme on the full matrix space gives related character identities. [Delsarte, 1978](https://doi.org/10.1016/0097-3165%2878%2990015-8)
 
 There are at most 2^(rt) matrices of rank r, by factorization through r coordinates. Thus for k≥t+d with d≥1,
 
-$$|G_k(c)-1|\leq \frac{2^{-d}}{1-2^{-d}}.$$
+```math
+|G_k(c)-1|\leq \frac{2^{-d}}{1-2^{-d}}.
+```
 
 This is uniform over the prescribed labels and observation patterns. For large d, a label-blind answer closely approximates every inflated-dimension count. In particular this inflation alone cannot transfer the original width-two decision gap to a fixed relative-accuracy oracle call on these larger counts. Exact values behave differently. At c=0 the first coefficient A₁(0) is the number of nonempty complete bipartite rectangles in E, since each nonzero binary rank-one matrix has exactly one such support. Taking k=2t+4 gives
-$$
+```math
   0\le2^k(G_k(0)-1)-A_1(0)\le
        2^{2t-k}/(1-2^{t-k})<1/2.
-$$
+```
 Rounding therefore determines A₁(0) from a single exact S_k. Independent sets of a bipartite graph with a,b vertices in its shores are precisely the rectangles in its bipartite complement together with the 2^a+2^b−1 choices using at most one shore. Thus exact counts at these inflated widths and all-zero labels are #P-hard by a single polynomial-time metric reduction, even though setting every vector to zero certifies feasibility on every input. Empty sites can be included with the known factor 2^k each. Absolute error below 2^(−k−2) on G_k is also enough at this width. This is a sufficient precision; the argument does not prove it necessary for arbitrary algorithms. [Provan and Ball, 1983](https://epubs.siam.org/doi/10.1137/0212053)
 
 The [rank and colour checker](../experiments/dot_product_rank_characters.py) verifies actual signed coefficients and high-width rounding on 728 labelled partial matrices. It recovers and contracts shuffled gate clauses on grids of sides 4, 6 and 10, giving six, one and zero witnesses at each size. The independent forest checker exhausts 384 reconstructions and counts at dimensions one through three, including a branched support, and compares rank-k orbit sizes through k=7. These checks sample the constructions; the asymptotic and hardness claims use the written arguments.

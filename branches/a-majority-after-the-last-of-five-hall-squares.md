@@ -14,7 +14,7 @@ For a positive input let $p$ be the sum of the dynamic block prices. The true he
 
 A full block costs five. Its nine single punctures and eighteen aligned double punctures cost four. Start with all five masks at these two prices. Then also allow any positive first mask, of which there are 265. The [verifier and explicit table](../experiments/check_majority_at_the_last_square_of_five_hall_blocks.py) use the following rule.
 
-1. In order, take the first block allowing the square on cells 0, 1, 3 and 4. Its local answer is 27. Give it level $27-i$ for block index $i=0,\ldots,4$.
+1. In order, take the first block allowing the square on cells 0, 1, 3 and 4. Its local answer is 27. Give it level $27-i$ for block index $`i=0,\ldots,4`$.
 2. With no square left, blocks 2 through 4 in one-based order vote. A hole at 0 or 4 alone within the square votes zero. One at 1 or 3 alone votes one. An aligned pair within the square gives no vote. A choice is resolved when at least two votes agree. Losing permissions can erase votes but cannot flip them. Block 5 has no vote.
 3. With first mask at price four, use its hole within 0 or 4 and that hole's favorite whenever neither 1 nor 3 is missing. Otherwise, on resolved vote 0 or 1, try the respective favorite 54 or 45 of holes 0 and 4. Give any of these successful choices level 22. Failing this, use the favorite of the missing hole at 1 or 3, respectively 46 or 53, at level 21.
 

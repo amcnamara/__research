@@ -23,9 +23,9 @@ To decide a target coset a+K moved by this action form its union with Φ_g(a)+K.
 ## PS-UNITS. Recover the whole sitewise linear group
 
 The physically meaningful maps used above require no supplied field structure. Compute the unital algebra
-$$
+```math
        B=\{(Q_1,\ldots,Q_n)\in M_2(\mathbb F_2)^n:\ QK\subseteq K\}
-$$
+```
 by binary linear equations. Its dimension is at most 4n. Its units are exactly the tuples invertible at every coordinate. Indeed such a tuple is an invertible action on the whole finite physical space, and an inverse is a positive power, hence belongs to B. We give a polynomial construction of a generating set.
 
 For each site project onto B_i⊆M₂(F₂). This is an algebra with at most sixteen elements. Enumerate its maximal proper two-sided ideals and the resulting simple quotients. Pull the kernels of each quotient map back to B and remove duplicate kernels by Gaussian elimination. Distinct maximal two-sided ideals are comaximal; the map to the product of these simple quotients is surjective by the Chinese remainder argument for pairwise comaximal two-sided ideals. For example to isolate one factor, products of elements congruent to one in that factor and zero in each of the other factors give its coordinate idempotent modulo the common kernel.
@@ -41,11 +41,11 @@ If K is preserved by a product Q of local order-three matrices, then Q²+Q+I=0 o
 In the quaternary chart every shared binary dimension is even: restrictions and kernels are quaternary linear spaces. An indecomposable K has no cut with b_K=0. Hence two missing even states would contradict PS-SPLIT, and a missing state cannot constitute an order-three orbit. Every even logical state actually occurs. This applies to arbitrary dense readouts: from the supplied graph and three equations on x compute K={(x,Ax):Px=0}, its affine target, and the local algebra. Work for exact pins can instead start after affine shortening. To generate ordinary graph inputs from these codes, SC-FACTOR's normalization on any supplied even affine coset returns a simple graph and three independent affine readouts with exactly the same guarded solutions. Therefore the witness algorithm operates in the graph's original input measure in either presentation.
 
 A concrete strict nine-site direction has the following three F₄ generator rows, using 2=ω and 3=ω+1, ω²+ω+1=0:
-$$
+```math
  (1,0,0,2,2,3,1,2,0),\quad
  (0,1,0,2,2,1,0,3,3),\quad
  (0,0,1,1,2,0,3,2,3).
-$$
+```
 The rows are Hermitian-orthogonal including their self-products. The minimal shared dimensions on smaller shore sizes 1,2,3,4 are 2,4,4,6. The sitewise algebra B has binary dimension two and equals the scalar field F₄. It has no nontrivial idempotent, whereas a local CSS chart would make the physical projection onto all first axes an element of B distinct from zero and identity. Thus the previous local CSS test fails. The path solver after the physical order-three action constructs a word in each of the 36 even cosets.
 
 ## PS-WIDTH. The quaternary class survives all nontrivial cuts through order five
@@ -60,27 +60,27 @@ For arbitrarily large odd n there are three-logical-site quaternary codes with t
 For the proof put n=2t+3. Give the n-space over F₄ the standard nondegenerate Hermitian product, with involution x↦x², and choose a uniformly random totally singular t-space K. Under one quaternary coordinate per binary pair, the binary symplectic form is the trace of this Hermitian form. The binary orthogonal of a quaternary-linear space therefore equals its Hermitian orthogonal: vanishing of the trace against both v and ωv forces the full product to vanish.
 
 Let N(n,t) count the possible spaces. The number of nonzero singular vectors in a nondegenerate m-dimensional Hermitian space is
-$$
+```math
 s(m)=(4^m+(-2)^m)/2-1 .
-$$
+```
 Indeed such a form admits an orthonormal basis by Gram–Schmidt: unless the space is zero it has a vector of norm one, because norm zero identically would force the trace pairing, also on scalar multiples, to vanish. An orthonormal coordinate contributes norm one exactly when nonzero. The even-weight enumerator then gives the displayed formula. Each partial singular j-space has a nondegenerate Hermitian quotient of dimension n−2j in its orthogonal. Counting ordered bases gives
-$$
+```math
  N(n,t)=\frac{\prod_{j=0}^{t-1}4^j s(n-2j)}
                   {\prod_{j=0}^{t-1}(4^t-4^j)}
          =\Theta(2^{2nt-3t^2}).
-$$
+```
 The constants are absolute for 0≤2t≤n. After removing the powers of two, the denominator factors are 1−4⁻ʲ for j≥1 and the numerator factors are 1+(−1/2)ᵐ−2/4ᵐ for m≥2, drawn without repetition. Both products are bounded above and away from zero.
 
 For each fixed nonzero anisotropic v the probability that K lies in v-perp is N(n−1,t)/N(n,t). For isotropic v the numerator becomes N(n−2,t−1)+4ᵗN(n−2,t). The first term counts spaces containing v. The others project injectively to v-perp/⟨v⟩ and are graphs of linear functionals into its radical line after choosing a vector-space section. Each probability is O(2⁻²ᵗ) for n=2t+3. The expected number of words of weight between one and n/10 in K-perp is at most
-$$
+```math
  O(2^{-2t})\sum_{1\le j\le n/10}{n\choose j}3^j=o(1),
-$$
+```
 because H₂(1/10)+(log₂3)/10<1. With probability tending to one, every site set X of size at most n/10 has full projection of K (by duality), and supports no nonzero word of K since K⊆K-perp. Thus b_K(X)=2|X| there.
 
 For a fixed larger cut, write x=|X|, y=n−x with both x,y≥n/10. Suppose b_K(X)≤4 and write k,l for the dimensions over F₄ of the spaces supported by the two shores. Then b_K(X)=2(t−k−l). The local deficits x−2k and y−2l are nonnegative and sum to 3+b_K(X)≤7. After choosing the two locally supported spaces, the remaining t−k−l≤2 directions form a subspace of the Hermitian quotient of their orthogonal by their sum, of dimension at most seven. There are only constantly many extensions. The number of bad K is at most a constant times the sum of N(x,k)N(y,l) over these boundedly many deficits. As k=(x−O(1))/2 and l=(y−O(1))/2, division by N(n,t) bounds the probability by
-$$
+```math
  2^{(x^2+y^2-n^2)/4+O(n)}=2^{-xy/2+O(n)}.
-$$
+```
 A union bound over at most 2ⁿ cuts tends to zero. This proves the first two properties. In any subcubic branch decomposition there is an edge with a side of size between n/20 and n/10 up to rounding: root at a leaf and take a lowest subtree larger than n/10, then its larger child. That edge has shared dimension linear in n by the small-cut calculation.
 
 Finally in a local CSS chart K=U×V. In that chart the scalar ω acts at each coordinate by an order-three binary matrix, both of whose off-diagonal entries equal one. Applying it to (u,0) and (0,v) gives U⊆V and V⊆U respectively. Thus U=V=C is binary self-orthogonal of dimension t. Its number of possible ordered sequences of independent generators is at most the product of 2^(n−j) for 0≤j<t, by orthogonality to the preceding generators. Dividing by |GL(t,2)| bounds the number of C by O(2^(nt−3t²/2+t/2)). Including every local change of coordinates multiplies this by at most 6ⁿ. The result is 2^(n²/8+O(n)), negligible against N(n,t)=2^(n²/4+O(n)). Hence all properties hold simultaneously with probability tending to one. Randomness is used only in the existence proof. Recognition of a physical quaternary symmetry and witness construction on a given instance are deterministic.

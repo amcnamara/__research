@@ -7,16 +7,16 @@ Iteration 16. Given a simple graph and three arbitrary affine binary readouts of
 More generally let Z=z₀+S be an affine space of m-site binary pairs (x,y) given by linear equations. Suppose its direction S is symplectically isotropic, its dimension is m−e, and xᵀy is zero throughout Z. We seek a word for which every local pair avoids 11. If e≤3 and S admits a local CSS presentation, the answer and a full word can be recovered in deterministic polynomial time. The empty fiber rejects. The displayed parity condition is automatic on linear or affine restrictions of an alternating graph space. On an independently supplied space it can also be tested by expanding the quadratic on a basis.
 
 Use the local binary isomorphisms Q from the recognition theorem to make QS=U×V where U,V are binary subspaces with U orthogonal to V. At every site use the affine map h↦Q_i h+11+Q_i11. This fixes 11 and permutes the three allowed states. Therefore it preserves each Boolean product x_i y_i exactly, even on words violating some guards. Its effect on the given affine space is to produce (a+U)×(b+V). Constancy of the total quadratic on this product gives
-$$
+```math
                     a\cdot b=0,\qquad a\in V^\perp,\qquad b\in U^\perp .
-$$
+```
 The returned bases and one corrected origin determine these objects by elimination. The preprint's Theorem 1 constructs the local maps on an independent generator presentation of any isotropic S in O(m⁴) binary operations. Its statement explicitly covers proper stabilizer subspaces and gives the two pure row spaces. [Wang and Krastanov, arXiv:2610.28737v1 (October 20, 2026), Theorem 1](https://arxiv.org/html/2610.28737v1#S2)
 
 Choose a matrix R whose e columns represent a basis of V-perp modulo U. Form the length-m+e binary cycle code and its full dual
-$$
+```math
  C=\{(u+Rp,p):u\in U,\ p\in\mathbb F_2^e\},\qquad
  C^\perp=\{(d,R^T d):d\in U^\perp\}.
-$$
+```
 The formula for the dual follows by pairing against (u,0) and (Rp,p). Choose p₀ with a+Rp₀ in U and put q₀=Rᵀb. On the last e named coordinates prescribe cycle and cocycle words p₀,q₀. These prescriptions give exactly the original two affine cosets on the ordinary coordinates: within U-perp the kernel of Rᵀ is precisely V. Also p₀·q₀=a·b=0. By changing the basis of the e-dimensional quotient and the corresponding dual coordinates, ensure the two named words have disjoint support. If they are both nonzero, take p₀ as the first basis direction, complete it to a basis of the kernel of q₀, and end with a direction on which q₀ is one. Then p₀ is first-unit and q₀ last-unit. If either is zero the two supports are already disjoint.
 
 A parity-check matrix for C is found by Gaussian elimination. MT-THREE now determines whether disjoint words of C and C-perp realize the e≤3 named local states. Project a successful pair onto the m sites and undo the sitewise affine maps to recover a legal original word. This construction requires no local-CSS chart on a full graph extending S, and no compatibility between the original first and second components of the dense readouts.
@@ -26,9 +26,9 @@ A parity-check matrix for C is found by Gaussian elimination. MT-THREE now deter
 For an alternating graph matrix A and any prescribed three-bit readout P x=d, first check affine consistency. Take the graph word w=(x,Ax) with x in the solution flat, and S={(x,Ax):Px=0}. It is isotropic, all its translated graph words have xᵀAx=0, and e equals rank P. Apply SC-FIBER. Readouts involving both x and Ax can be substituted into the same equations. This gives a recognizable sufficient class for unrestricted three-readout data; matrices and affine constants may be fully dense.
 
 For a set T of arbitrarily many named graph sites with specified *exact* legal local states, first solve the two linear coordinate conditions at every name. Project that affine solution space onto the m helper sites H after deleting the fixed coordinates. Its direction is
-$$
+```math
              S_H=\{(v,A_{HH}v):\ A_{TH}v=0\}.
-$$
+```
 It is isotropic, the dimension defect is e=rank(A_TH), and the parity of local products is zero because the fixed legal terminal sites each contribute zero. The recognition test now concerns S_H alone. Thus even an unbounded number of named states is allowed at terminal incidence rank at most three when this shortened code is locally CSS. At three named sites the rank condition holds automatically. More generally, additional linear readouts raise the defect by exactly their rank restricted to the above kernel, after testing consistency and eliminating the pinned coordinates.
 
 This short-code test also works at the median bag in MT-MEDIAN. Its outcome depends on the helper adjacency and the kernel of the terminal-incidence matrix. Arbitrarily changing edges between the named vertices preserves the test. So does changing terminal incidence by invertible row operations, provided the target equations themselves are evaluated on the changed graph. In particular if changing only named-to-named edges yields a graph locally equivalent to bipartite, shortening the graph space at the names retains its CSS conversion: zero local directions stay zero, and shortening a CSS product acts separately on its two factors.

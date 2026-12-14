@@ -10,15 +10,15 @@ This improves the initial one-site reduction at 1/8192 and explains the full con
 ## PM-LOCAL. Effective limiting range for a path with free controls
 
 Set c=(A+1)/A and η=c²−1. A radius-R template is the path of 2R edges around its center, with either allowed field at every site and at most one demand 1. Temporarily let each edge's control bit be chosen independently, and leave the path ends free. For a template P let m(P,u) be its center-zero probability at control word u. Put
-$$
+```math
  a_R=\tfrac12\max_P(\max_u m(P,u)-\min_u m(P,u)).
-$$
+```
 These are finite rational transfer-matrix computations. Changing the two endpoint spins can change the center probability by at most 2η^R at a fixed word. Indeed in a positive Markov chain conditioned on the opposite end, a one-step transition weights each outcome by the edge entry times a common future message. On changing its starting state the normalized likelihood ratios lie in [c⁻²,c²]. The total variation distance is at most η. Applying this bound successively contracts the dependence on one endpoint by η^R. Reverse the chain for the other endpoint. Taking mixtures covers free or correlated outside boundaries with the same path interior. The result is uniform over fields and frozen control words.
 
 All larger templates restrict to a radius-R template and every radius-R template extends to every greater radius. Using the two extremizing words and extending their controls independently proves |a_S−a_R|≤2η^R for S≥R. Hence e*=lim a_R exists and |e*−a_R|≤2η^R. With symmetric unaries, a left-to-center message with preceding weighted vector w updates to A sum(w) plus w[d+t] if true and w[d] if false. A right-to-center message becomes A sum(w) plus w[s−d] if true and 1[s=d]sum(w) if false. Multiply the two messages and the central unary to form the final probability. This yields the exact radius-six value
-$$
+```math
  a_6=4924734529577367728481/10802779019404833402162176.
-$$
+```
 The certified error around this rational is 2((342/341)²−1)^6, less than 9 times 10 to the minus 14. In particular e*>1/3000. [Exact local enumeration](../experiments/positive_marginal_accuracy.py)
 
 ## PM-ENDPOINT. The contribution of one known word suffices at the limiting accuracy
@@ -26,9 +26,9 @@ The certified error around this rational is 2((342/341)²−1)^6, less than 9 ti
 On an n-edge input compute l,u, the minimum and maximum frozen probabilities over all **independent** control bits without requiring feasibility of the pattern on the source clauses. This takes polynomial time even for very long rings. A false edge has rank one, with a weight at its left spin and no dependence on its right spin. Once the nearest preceding and succeeding false edges around the named site are known, every control in the intervening segment is true and everything outside the segment cancels from its marginal. The case with only one false edge makes one open chain with the two appropriate fields. It therefore suffices to inspect the all-true word and all words with one or two false edges and the other edges true. There are O(n²) words, and one exact ternary transfer product per word suffices. Fixed-assignment weights have O(n) bits here.
 
 For n large, a path of radius R=floor((n−1)/2) around the named site has distinct endpoints. Applying PM-LOCAL to any frozen ring shows (u−l)/2 ≤ a_R+2η^R ≤ e*+4η^R. Small cycles can be computed exactly by enumerating their participating Boolean bits. To attain the limiting error exactly, also compute p₀, the actual frozen probability at the all-zero Boolean word. The Gibbs mass of this particular word after ignoring unused source bits is at least
-$$
+```math
     δ_n=2^{-3n}c^{-n}.
-$$
+```
 Indeed at most 3n Boolean bits occur, and the integrated ternary weights for any two words differ by a factor at most c^n, by termwise comparison with the same positive unaries. The true marginal lies in the interval with endpoints δ_n p₀+(1−δ_n)l and δ_n p₀+(1−δ_n)u. Output its exact midpoint. Its worst possible error is at most (1−δ_n)(e*+4η^R). Since √η < 1/(8c), the last correction 4η^R is at most δ_n/3000 for all sufficiently large n. A uniform implementation checks this last rational inequality, enumerating exactly in the finitely many smaller sizes for which it fails. The midpoint thus has error at most e* on every input. Merely using a fixed-radius truncation would instead approach the endpoint from above.
 
 ## PM-SWITCH. Any finite pair of local responses can be selected by SAT

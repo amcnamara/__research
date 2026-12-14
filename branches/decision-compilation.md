@@ -11,9 +11,9 @@ This syntax has a checkable partition. One automatic choice on an unannotated fo
 Fix the residual assignment. A private extension exists exactly when a matching covers all left vertices using its live resources. Indeed select one true incident edge per demand in an extension. The negative clauses enforce distinct resources. Conversely set just the matched edge variables to one. In particular exponentially many internal witnesses can be discarded.
 
 Write P for the free resources, E for the guarded resources, and m for the number of left demands. For a resource subset S let ν(S) be the maximum cardinality of a matching using S. This is the rank function of the transversal matroid on the right vertices. For completeness, matchable right sets are hereditary, and to augment a smaller matchable right set by an element of a larger one, take the symmetric difference of matchings covering exactly those sets. Some alternating path starts in the larger set outside the smaller and ends at a left vertex unused by the smaller matching. Flipping that path augments it without dropping any smaller-set endpoint. Thus the usual matroid rank and contraction rules apply. Reject the block if ν(P∪E)<m. Otherwise define
-$$
+```math
        r(S)=ν(P∪S)-ν(P),\qquad d=m-ν(P),\qquad S\subseteq E .
-$$
+```
 This is the contraction by P restricted to E. A set of live resources extends precisely when its rank is d. The rank oracle costs one polynomial-time bipartite matching calculation per call. If d=0 the whole block disappears, independently of every guard.
 
 **Decompose before computing signatures.** Select a basis B of the contracted matroid greedily. For each nonbasis element e, join it to each b in B for which B−b+e still has full rank. The connected components of this graph give a direct sum decomposition; isolated loops and coloops are allowed. Indeed each e lies in the span of its own fundamental circuit minus e, which consists precisely of its neighbors in B. This is also valid for a loop with no neighbors. Hence for every component I its basis part B∩I spans it, and the ranks of the components sum to |B|. Uniting independently chosen bases of all components spans E and has |B| elements, so is independent. The rank of any subset now adds over components, by extending its independent parts to local bases. All tests are polynomial matching calls. Ignore rank-zero components.
@@ -21,21 +21,21 @@ This is the contraction by P restricted to E. A set of live resources extends pr
 For a remaining component I of rank dᵢ, let Qᵢ be its distinct signed guard literals. One literal q can activate a whole class E(q) of resources in I. For a set A of literal names, use ρ(A)=r(union of E(q) for q in A), computed inside I. Define cl(A) by adding every name whose resource class lies in the matroid span of this union. This operation preserves ρ and is idempotent. Signed names can temporarily be regarded as independent activation switches for constructing the signature. Substituting the actual correlated Boolean literals at the end is exact.
 
 Enumerate all reachable closed sets K with ρ(K)<dᵢ. Begin at cl(∅), and, for each such K, add one absent literal and close, ignoring full-rank results and previously seen sets. Every deficient closure is enumerated by adding a generating set one name at a time. The number fᵢ examined is bounded by
-$$
+```math
  f_i\ \le\ \min\!\left(2^{|Q_i|},\ \sum_{j=0}^{d_i-1}{|Q_i|\choose j}\right).
-$$
+```
 Each strict addition raises integral rank by at least one, so a deficient closure has a generating set of at most dᵢ−1 names even when a single guard raises rank by several units. Record one clause
-$$
+```math
                      \bigvee_{q\in Q_i\setminus K} q
-$$
+```
 for each inclusion-maximal deficient closure K. Full-rank activation meets every recorded complement. A deficient active set is contained in its own deficient closure and then in a maximal one, so fails a recorded clause. Substitute the actual signed literals, discard tautologies and subsumed clauses, and propagate units. This describes the exact existential projection, including correlated guards and arbitrary further restrictions on the residual variables. Distinct residual assignments can have different private witness multiplicities.
 
 The compilation uses polynomial time per enumerated closure and polynomial time in total output size for removing subsumed clauses. It is uniformly polynomial, without a promise, if one fixes a polynomial work cap per block and retains an entire unprocessed block in its original clauses when its cap expires. All bounded-component-rank classes with a fixed rank bound have an explicit polynomial cap from the displayed estimate. The computable number of closures can give a smaller cost at higher ranks. For a rank-one component there is just one deficient closure and one guard disjunction. The number of private demands, resource incidences and repeated guards in that component does not appear in this clause. To recover one original witness from a residual satisfying assignment, run the matching algorithm at the corresponding live resources in each removed block.
 
 **Explicit table cost.** Split any projected clause of width s≥4 into s−2 ordinary triples using the standard private chain. In order, use the clauses (l₁∨l₂∨z₁), (¬zⱼ∨lⱼ₊₂∨zⱼ₊₁) for 1≤j≤s−4, and (¬zₛ₋₃∨lₛ₋₁∨lₛ). When all original literals are false this forces all z's true and then rejects; a true literal permits an extension, for example by setting zⱼ to one exactly when the first j+1 literals are all false. Simplify constants, units, tautologies and repeats. Apply EX-TABLE's three-site gadget to each residual triple and the one-site implication/OR table to each binary clause. For this actual output the indexed maximum deficiency equals
-$$
-  D=\max_{J}\left[\sum_{C\in J} (|C|-1)-|\operatorname{vars}(J)|\right] ,
-$$
+```math
+  D=\max_{J}\left[\sum_{C\in J} (|C|-1)-|\mathop{\mathrm{vars}}\nolimits(J)|\right] ,
+```
 where J runs through the remaining binary and ternary clauses, including any new chain variables in the variable count; empty J contributes zero. In the triple gadget a singleton site can be dropped and a pair completed without decreasing deficiency as in EX-TABLE. Each binary site has no private direction and contributes exactly its two variable normals. Hence a maximizing site subset takes all or none of each gadget, giving the formula. For unit propagation, a contradiction or a completely decided instance can be emitted as a constant reject/accept table. D is polynomially computable by making |C|−1 copies of each clause in the variable-incidence bipartite graph and measuring maximum Hall deficiency by matching. At an optimal deficient subset, all copies of a represented clause may be included without increasing its neighborhood. The residual solver takes deterministic 2ᴰ poly(L') time on output length L'. This is a many-one transformation to a network, available before solving the residual. [EX-TABLE and EX-TREE](existential-encodings.md)
 
 ## DC-TORUS. A large minimally unsatisfiable core and a nonconstant interface

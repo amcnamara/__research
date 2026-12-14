@@ -7,14 +7,14 @@ Iteration 30. The original width-three ternary ring admits an exact constant-alp
 For an s-element alphabet use the symmetric doubly stochastic channel K_s=(1−ρ)J/s+ρI, with ρ=1/4 at s=2 and ρ=2/11 at s=3. Introduce a private hidden tuple, one coordinate for each of the r≤3 distinct underlying Boolean bits and the two ternary spins. Connect it to the r+2 real sites by the corresponding channels on their coordinates. A hidden unary W_h reproduces the desired table T after summing the tuple precisely when W_h=(⊗K_s⁻¹)T. The constant 341 in T survives inversion unchanged. Repeated literals and tautologies can first be simplified. Constant controls can be handled by the same formulas without any Boolean sites.
 
 Here is direct positivity accounting. At hidden ternary labels s,t and demand d, put
-$$
+```math
  X=1/3+(\mathbf1_{s=t+d}−1/3)/(2/11)^2,\qquad
  Y=1/3+(\mathbf1_{s=d}−1/3)/(2/11).
-$$
+```
 The true controlled edge is 341 plus an equality, the false edge is 341 plus a one-site delta. These formulas follow by deconvolving one or two ternary channels. On the hidden Boolean tuple let B be the product over the r false-literal indicators after deconvolution. Each factor is 5/2 if the hidden bit falsifies that literal and −3/2 otherwise. The required unary at this tuple is therefore
-$$
+```math
                         W_h=341+X+B(Y-X).
-$$
+```
 For r=0,1,2,3 and all four equality/one-site event patterns the minimum is 71/4, attained at r=3. This is a finite check of rational scalar endpoints: B=(5/2)^(r−j)(−3/2)^j for 0≤j≤r, X is 41/2 or −39/4, and Y is 4 or −3/2. Always-true and always-false cases simply use 341+X or 341+Y. Thus the representation is strictly positive on every permitted local state. Negative intermediate deconvolution coefficients do not enter any interaction or Gibbs weight.
 
 The channel diagonal/off-diagonal ratio is 5/3 for either alphabet. On a tuple-to-site edge it compares only that tuple coordinate to the visible value. A common finite spin alphabet with symmetric matrices as in the cited result can be used: take disjoint types of labels for the visible states and the hidden tuples (padding missing tuple positions), with unused labels excluded by unary support. Extend each coordinate reading to the common alphabet in any way, and put a symmetric edge weight 5 if the two readings agree and 3 otherwise. Use the same map on both ends, setting it to the actual specified coordinate on tuple labels and the visible spin value on the applicable special labels. Normalize each edge by its known channel factor. A tuple state's incident connections thus exactly equal the original channels. The matrices are strictly positive on the entire larger alphabet; prescribed nonnegative unary supports are permitted. Their largest cross-ratio is ≤(5/3)², giving Birkhoff coefficient ≤1/4. If a ring of length one reuses the same ternary site twice, it can be summed directly by width three; otherwise the two endpoint incidences are distinct.

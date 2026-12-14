@@ -5,9 +5,9 @@ Iteration 16. Three prescribed positive vertices in an arbitrary bipartite graph
 ## MT-MINOR. Local states are an interval of named minor relations
 
 Let A be any binary matrix on column set E, let C=ker A, and let C-perp be its row space. Seek disjoint binary words c in C and d in C-perp. On a named set T prescribe c|T=s and d|T=t, with the two supports disjoint. The other local states are unrestricted subject to disjointness. The exact criterion, in any named-set size, is existence of a minor on precisely T whose binary dependency space K satisfies
-$$
+```math
                       s\in K\subseteq t^\perp .
-$$
+```
 
 Indeed for a disjoint witness contract the set X of ordinary elements with c_i=1 and delete all other ordinary elements. Contraction of X takes column vectors modulo their span. The named sum A_T s lies in that span, so s is a dependency after contraction. The functional producing d vanishes on those contracted columns and realizes t on the surviving names, so t lies in the row space of the minor. Conversely, given a partition into contracted X and deleted Y realizing the indicated minor, solve A_X c_X=A_T s, take c_Y=0, and solve for a linear functional h satisfying h(A_X)=0, h(A_T)=t. Put d=hA. The two words have disjoint supports since their ordinary nonzero parts are confined to X and Y, respectively. Both systems are consistent by the criterion and supply full witnesses. Contracted sets can be dependent, and zero and parallel columns are allowed.
 
@@ -40,18 +40,18 @@ A pin-free shore sends all three possible states on its marker. Selection zero o
 Take the minimal subtree of the split tree joining the three pinned leaves. It has one degree-three node, their median; a pinned leaf incident with a bag contributes its own local condition. Each of the other bags on this subtree touches at most two directions leading to pins. At such a bag compute its table on these one or two named positions, leaving all off-subtree marker positions unrestricted. A fixed legal state at position i is a single affine readout on a legal word: state 10 requires x_i=1, state 01 requires (Ax)_i=1, and state 00 requires x_i+(Ax)_i=0. The unmarked SYM-TWO algorithm constructs a witness or rejects any two such readouts on an *arbitrary* graph. Compute messages toward the median by matching transposed states along these paths. The three incident directions at the median now each give a subset of the three marker states (or the one specified state of a named leaf). Enumerate their at most 27 combinations, using an exact triple oracle on this bag. Empty allowed sets reject; unrestricted positions can be omitted. Save one realizing witness per table entry and glue back through the tree. Thus every unstructured graph reduces to its median prime bag, or to a directly solvable clique/star bag, with arbitrary structure allowed on all other branches. [Two-readout path algorithm](affine-tables.md)
 
 The class is strictly larger than requiring the entire graph to have a bipartite local-complementation representative. Use two six-cycle bags with marker 0, and locally complement at 0 in the second bag before gluing. A six-cycle has no split (in every cut with both shores of size at least two there are two independent crossing rows); local complementation preserves binary cut ranks. This is a reduced pair of prime bags, each admitting a bipartite representative. The glued graph has ten rows, encoded by binary neighbor masks with the least significant bit at vertex zero:
-$$
+```math
                  (546,5,10,20,552,593,160,320,640,305).
-$$
+```
 The binary CSS recognition equations reject it, as checked independently on this matrix. Its two pieces and all their graph words are verified directly in the companion script. The argument also allows any number of arbitrarily large non-CSS bags away from the median.
 
 ## MT-READ. Dense separately specified readouts at combined rank three
 
 For arbitrary binary C and C-perp the same algorithm handles r independent cycle readouts P and h independent cocycle readouts Q whenever r+h≤3. Mixed affine acceptance conditions on those readouts can be handled by trying their at most eight possible joint values. Compute ranks on the actual two code spaces and retain independent row representatives. For the given matrices consider the binary representation
-$$
+```math
        \widetilde A=
        \begin{pmatrix}A&0&AQ^T\\P&I_r&0\end{pmatrix}.
-$$
+```
 For target cycle readout s and cocycle readout t prescribe the r middle column states to (s_j,0) and the h last states to (0,t_j). Any extending cycle has old coordinates c in C and middle bits Pc by the two block rows. The prescribed zero cocycle bits on the middle columns force the lower row multipliers to zero, so the old cocycle is d=yA and its last bits are Qdᵀ. Conversely any legal original pair with the requested readouts extends with those prescribed coordinates. The construction adds only r rows and r+h columns. Actual arbitrary readout rank three on the mixed old words can require larger combined rank; the dense corollary prices the sum of the two ranks.
 
 ## MT-PAIRS. The remaining dense case needs one four-name minor type

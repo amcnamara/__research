@@ -20,7 +20,7 @@ Delete any cell $u$ of $U$ in A while leaving the other two blocks full. The lev
 
 At every pair of holes $(u,v)$ in $U$ and $V$ the level is at most fourteen. Block C is full, so it is at least $4+4+6=14$. The same comparisons connect the whole product through aligned steps and through every price-four restriction of either puncture. Both local tags A and B are excluded. Let $W$ be the required cycle of the common C answer.
 
-Delete any cell of $W$ as well. **Every corner in $U\times V\times W$ has level twelve or thirteen.** Its price sum is twelve. Its three ancestors lost three successive reports. Emptying one large block entirely need not leave a selector of cost eleven. No [two-block optimal phase](three-changes-of-block-in-eleven-hall-runs.md) is assumed here.
+Delete any cell of $W$ as well. **Every corner in $`U\times V\times W`$ has level twelve or thirteen.** Its price sum is twelve. Its three ancestors lost three successive reports. Emptying one large block entirely need not leave a selector of cost eleven. No [two-block optimal phase](three-changes-of-block-in-eleven-hall-runs.md) is assumed here.
 
 ## One cube and an adjacent cube
 

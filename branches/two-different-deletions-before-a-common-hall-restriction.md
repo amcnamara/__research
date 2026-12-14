@@ -1,6 +1,6 @@
 # Two different deletions before a common Hall restriction
 
-**Exactly $14+3m+t$ runs suffice and are necessary** for two rooted blocks, $m$ freely variable two-by-two blocks and $t$ independent single cells. The minimum number of shared NOTs for naming a Hall clique is $\lceil\log_2(14+3m+t)\rceil$. With just one two-by-two block the fifth NOT is compulsory at side ten. The [three independent cells](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) reach that threshold at side eleven.
+**Exactly $14+3m+t$ runs suffice and are necessary** for two rooted blocks, $m$ freely variable two-by-two blocks and $t$ independent single cells. The minimum number of shared NOTs for naming a Hall clique is $`\lceil\log_2(14+3m+t)\rceil`$. With just one two-by-two block the fifth NOT is compulsory at side ten. The [three independent cells](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) reach that threshold at side eleven.
 
 ## Permissions and reports
 
@@ -12,7 +12,7 @@ A run is an interval of identical reports in a descending positive chain. Let $L
 
 ## A loss that extends to earlier inputs
 
-Write $a\le x$ for a restriction, allowing more than one deletion. For every legal word $w$ at $x$ require a choice $a\le x$ losing $w$ with $p(a)+1=p(x)$. Require in addition
+Write $`a\le x`$ for a restriction, allowing more than one deletion. For every legal word $w$ at $x$ require a choice $`a\le x`$ losing $w$ with $p(a)+1=p(x)$. Require in addition
 
 ```math
 \forall y\ge x\text{ with } p(y)\le p(x)+1,\quad
@@ -36,7 +36,7 @@ The peaks are the three masks missing one last-row cell from the three-by-three 
 Consider two rows of peaks in one factor against all three columns of peaks in another. Let $x$ be all remaining blocks, including any independent permissions from the projection. At each corner and each horizontal or vertical intersection the floor is $B(x)=8+p(x)$. Call equality cheap and a level above it high. A corner is covered at $x$ if either
 
 1. its own level is at most $B(x)+1$, or
-2. there exists $y\ge x$ with $p(y)=p(x)+1$ where all three incident intersections are cheap.
+2. there exists $`y\ge x`$ with $p(y)=p(x)+1$ where all three incident intersections are cheap.
 
 In the second case their reports coincide. Every horizontal intersection meets the vertical one at the same floor. A high incident intersection at $x$ must read the corner's direct report or the common earlier report, by equality of levels.
 
@@ -46,7 +46,7 @@ Choose $a$ as in the rule. Every corner stays covered.
 
 * When all incident intersections were cheap, the old setting $x$ itself certifies the corner at $a$.
 * A direct corner touching a high intersection loses $w$, hence stays directly bounded.
-* For a corner certified from $y$ and touching a high intersection, all three intersections at $y$ used $w$. Pass to its own $b$ given by the rule. Their levels fall, their floors fall by one, and they stay cheap. Since $a\le b$ and $p(b)=p(a)+1$, this gives the needed earlier certificate.
+* For a corner certified from $y$ and touching a high intersection, all three intersections at $y$ used $w$. Pass to its own $b$ given by the rule. Their levels fall, their floors fall by one, and they stay cheap. Since $`a\le b`$ and $p(b)=p(a)+1$, this gives the needed earlier certificate.
 
 Iteration to zero contradicts the forced companion report. Hence some corner costs at least $10+p(x)$.
 
@@ -67,7 +67,7 @@ The [checker](../experiments/check_different_companion_deletions_on_two_rooted_h
 | 11 | $R$ gets 10, 13. | 11, 13 |
 | 3 | $e,f$ get 11, 13. | 10, 13 |
 
-The high reports along $15\to7\to3$ are 14, 7 and 13. At 7 the corner $e$ uses its certificate at 15. While going to 3, restrict that certificate to 11. At 3 the only earlier certificate shown for $e$ comes from 11 and that for $f$ from 7. All six corners are covered. The replacement at $e$ from 7 to 3 is voluntary, with both raw eleven-sets ff7 and ffd00 still legal. This is a partial table. Its continuation is ruled out by the descent, which needs both earlier choices and the common restriction to zero. All 17 legal local reports, including the surplus case, passed 33 earlier-setting tests.
+The high reports along $`15\to7\to3`$ are 14, 7 and 13. At 7 the corner $e$ uses its certificate at 15. While going to 3, restrict that certificate to 11. At 3 the only earlier certificate shown for $e$ comes from 11 and that for $f$ from 7. All six corners are covered. The replacement at $e$ from 7 to 3 is voluntary, with both raw eleven-sets ff7 and ffd00 still legal. This is a partial table. Its continuation is ruled out by the descent, which needs both earlier choices and the common restriction to zero. All 17 legal local reports, including the surplus case, passed 33 earlier-setting tests.
 
 ## Actual inversion and word costs
 

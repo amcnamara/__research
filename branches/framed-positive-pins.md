@@ -1,12 +1,12 @@
 # A pendant edge retains the coordinate of a positive terminal under vertex-minors
 
 Iteration 13. Let G be an ordinary simple graph, T its specified terminals. We ask if some induced-even set contains T. Attach to each t in T a fresh pendant vertex l(t). Write G* for this graph. For any graph H on exactly T, write H* for the graph formed by adding the same named pendants. The following equivalence uses the standard **labelled vertex-minor** relation: local complementation is allowed anywhere, including at the retained terminals and pendants, while none of the retained names may be deleted or permuted.
-$$
+```math
  G\text{ admits an induced-even set containing }T
  \quad\Longleftrightarrow\quad
  H^*\text{ is a labelled vertex-minor of }G^*
  \text{ for some all-even }H\text{ on }T.
-$$
+```
 For three pins the only targets are three disjoint named edges and a triangle with one pendant edge at each vertex. This gives an exact reduction from the unrestricted ordinary three-readout problem to **two particular six-vertex rooted tests**. A polynomial algorithm for those two tests on arbitrary graphs would settle that restricted SAT model. [Three-readout graph model](terminal-pfaffian-minors.md)
 
 ## FR-PINS. Arbitrary three rows become three positive pins
@@ -18,18 +18,18 @@ Now add three mandatory vertices with columns of adjacencies to the old vertices
 ## FR-FRAME. Tracking a local coordinate through arbitrary operations
 
 At every site write its local pair as (x_i,p_i) where p=Ax is the parity of the selected neighbors. Feasibility excludes only the pair (1,1). If a vertex u with adjacency column a is locally complemented, the new matrix is A'=A+aa^T+diag(a). On all graph words the following affine bijection holds:
-$$
+```math
  x'=x+e_u(p_u+1),\qquad p'=A'x'=p+a\odot x+a .
-$$
+```
 At u the first coordinate is changed by p_u+1; at each neighbor the second is changed by x_i+1. Both operations permute the three allowed states and fix (1,1). On the centered pairs (x_i+1,p_i+1) they are invertible linear maps at each individual site. Deletion lifts in reverse by setting the deleted x to zero, preserving both old local coordinates at every remaining site. Consequently every reachable final graph word lifts to an initial graph word; on a retained site its original centered coordinates are a fixed invertible linear function of its final centered pair. This statement holds on all graph words, with feasibility preserved when the final word is legal.
 
 In the forward direction extend any original solution by zero on the pendants. Eliminate an ordinary nonterminal with x=0 by deletion. If it has x=1 then p=0; locally complement there to make x zero and delete. Other x bits are unchanged, and the pendant edges stay private since none of their ends is a pivot. The remaining graph is H* with all original terminals selected and all leaves zero. Hence H has even degrees.
 
 Conversely suppose a labelled vertex-minor sequence ends at H*. The original leaf relation x_t=p_l holds on every initial graph word. By the transport just proved, on every final graph word it gives equality of a nonzero binary linear functional of the centered pair at t and a nonzero functional of the centered pair at l. The first functional is the original x_t+1. In H* the four arguments of these functions are
-$$
+```math
        1+x_t,\quad 1+x_l+\sum_{s\sim_H t} x_s,
        \qquad 1+x_l,\quad 1+x_t .
-$$
+```
 If t has any H-neighbor, varying that neighbor's x while keeping x_t,x_l fixed forces the coefficient of the second argument at t to vanish. Its first coefficient must be one. Thus choosing the final x_t=1 forces the original pin to be selected, irrespective of how often the minor sequence complemented at either end of its pendant edge.
 
 In a nontrivial component of H take every core terminal and no leaves. This is feasible because H has even degrees. At an isolated t the component in H* is a single edge. Choosing neither endpoint or just one realizes all three allowed states at t, hence all three nonzero centered pairs. The transported nonzero functional vanishes at one of them. Independently choose that word for each isolated component. The lifted word is feasible on G* with every original terminal selected. All original pendant bits must then be zero, by the degree guard at the pendant, and can be discarded. If a minor operation sequence is supplied this argument reconstructs a witness by explicit binary operations.

@@ -40,14 +40,14 @@ Replace only the target's row bits by fresh independent fair bits, one row at a 
 Before replacement the exponent of the product sign is a binary linear function of the uniform form origin in the current row, plus a term independent of that origin. Its coefficient in field coordinates is
 
 ```math
- \sum_{j<L}\sum_{s<m} t_{sj}\,w_s\,(a_0+c_s b)^{e_j},
+ \sum_{j\lt L}\sum_{s\lt m} t_{sj}\,w_s\,(a_0+c_s b)^{e_j},
  \qquad
  t_s={\bf1}_{s\in T_v}v+{\bf1}_{s\in T_x}x+{\bf1}_{s\in T_y}y .
 ```
 
 Here $a_0,b$ are the independent point origin and slope. The weight is one in a front row and $`w_s=\xi^s`$ in the final row with independent uniform $`\xi`$. The form slope in a front row affects only the additive term. At a target slot $t_s$ cannot vanish by the span condition.
 
-Choose $j$ with a nonzero column of $t$. Terms at other indices have distinct total degrees in $a_0,b$. Specialize $`\xi=1`$ when needed. In degree $e_j$, the coefficients of $`a_0^{e_j-i} b^i`$ for $`0\le i<m`$ are $`\sum_s t_{sj}c_s^i`$ because the low ten exponent bits are ones. At least one coefficient is nonzero by the Vandermonde determinant. Thus the field polynomial before specialization is nonzero. Uniform root counting bounds its chance of vanishing by $(K-1)/q$ in a front row and $(K-1+m-1)/q$ in the last row. Off that event the average over the form origin is zero. Summing the costs proves the claim since the final fair target has independent column products with mean $2^{-d}$.
+Choose $j$ with a nonzero column of $t$. Terms at other indices have distinct total degrees in $a_0,b$. Specialize $`\xi=1`$ when needed. In degree $e_j$, the coefficients of $`a_0^{e_j-i} b^i`$ for $`0\le i\lt m`$ are $`\sum_s t_{sj}c_s^i`$ because the low ten exponent bits are ones. At least one coefficient is nonzero by the Vandermonde determinant. Thus the field polynomial before specialization is nonzero. Uniform root counting bounds its chance of vanishing by $(K-1)/q$ in a front row and $(K-1+m-1)/q$ in the last row. Off that event the average over the form origin is zero. Summing the costs proves the claim since the final fair target has independent column products with mean $2^{-d}$.
 
 Apply the claim also with $f=1$. The identity $`{\bf1}_{C_v=1}=(1-\chi_v)/2`$ now gives
 

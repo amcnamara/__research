@@ -5,30 +5,30 @@ Iteration 18. Under a checkable condition on binary affine wildcard blocks, Gaus
 ## CP-DUAL. Recovering the second affine space
 
 Start from a connected system Ax=b over the binary field. A wildcard exempts each row where its column has nonzero coefficient; a numeric-only variable cannot be starred. Let E index the paid wildcard positions and put
-$$
+```math
                     L=\{\lambda:\lambda A=0,\ \lambda b=1\}.
-$$
+```
 For e∈E the charged activity h_e(λ) is the Boolean OR of the λ coordinates at the rows incident to e. Suppose L is nonempty. One can recognize whether h_e is affine on L, and compute it if so, by projecting L onto those rows. If the affine image omits zero, the activity is identically one. If the image contains zero, the activity is affine exactly when the image rank is at most one: rank zero is constant and rank one gives a single nonzero test. At rank ≥2 the zero-density on L is a strictly positive fraction at most one quarter, impossible for an affine Boolean function. Gaussian elimination therefore computes the whole vector h and its affine image D=d+U whenever all the positions pass. In particular every binary paid column of degree two passes because its two dual row coordinates agree on L. This includes the paid positions in CC-BLOCKER. The criterion can hold even when the full numerical cokernel has unbounded dimension.
 
 For S⊆E, the retained numerical rows have a solution precisely when every support in D meets S, by charge duality. This is equivalent to the following witness condition:
-$$
+```math
               \exists x\text{ supported on }S:\quad x\perp U,\quad x\cdot d=1 .
-$$
+```
 Indeed failure to meet all supports means d restricted to S lies in the restriction of U. A separating linear functional on S exists precisely in the complementary case. Let X denote the displayed affine coset without the support restriction. When L is empty the block needs no wildcard. When 0∈D no paid wildcard mask can work; it rejects even with all resources available. Otherwise both affine spaces are nonempty and exclude zero. Their supporting inequalities need not be listed. Any constructed S also yields a full private witness by solving the numeric rows untouched by S. The columns of S vanish on those rows.
 
 ## CP-PACK. The joint public inequality and its exact recognition class
 
 Suppose k nontrivial blocks use the same paid resource set E, with at most c_e blocks able to star e. The blocks may have different private matrices. Check by elimination whether their recovered X coincide after indexing by resources. For public reservations c_e can depend on the public word; first compute X for unrestricted paid positions, then evaluate capacities. Build the binary matroid M on E plus a new name p whose cycle space is
-$$
+```math
        \{(v,0):v\in X-X\}\ \cup\ \{(x,1):x\in X\}.
-$$
+```
 A kernel-basis parity-check matrix gives an explicit representation. Every cycle with p present contains a circuit with p; repeatedly delete other circuits from a binary cycle or decompose it as an edge-disjoint union of circuits. Conversely such a circuit gives a word of X after removing p. The inclusion-minimal feasible resource sets are consequently the circuits through p with p deleted. The cocycles through p are exactly the words (y,1) with y∈D. To see the latter, the conditions are y⊥(X−X) and y·x₀=1 for any x₀∈X. Since X−X=U-perp∩d-perp, they give precisely y∈d+U. Minimal obstructions correspond to cocircuits through p. Components of M disjoint from p may be discarded.
 
 A feasible simultaneous mask for every block exists exactly when k such circuits can be packed within the capacities. In particular every solution obeys the **joint** inequalities
-$$
+```math
                       \sum_{e:y_e=1} c_e\ \geq\ k
                       \qquad (y\in D).
-$$
+```
 For integral nonnegative capacities these inequalities are sufficient for every choice of c and every demand k if and only if the connected component of p has the integral max-flow min-cut property at p. Seymour's characterization for binary matroids is exclusion of an F₇* minor retaining that particular element. Truemper's polynomial algorithm recognizes the condition and finds an extreme integral maximum packing. This applies to arbitrary k and arbitrary interaction width, including regular matroids and the rooted Fano matroid F₇. One may cap each capacity at k for decision and expand at most k circuits for the actual input blocks. Assign one accepted packed circuit to each block and solve its private numerical rows as above. A p-loop or coloop would make one of the earlier trivial affine cases occur. This use of a rooted max-flow algorithm does not assert that it decides arbitrary non-MFMC instances at individual capacities. [Seymour, 1977 characterization](https://doi.org/10.1016/0095-8956(77)90031-4) · [Truemper, 1987 polynomial recognition and maximum flow](https://doi.org/10.1287/moor.12.1.72) · [Bixby and Rajan, definitions and fixed-element scope, pp. 1–2](https://repository.rice.edu/bitstreams/d6c03104-7a34-4a6b-aea0-cc2bed0e99cb/download)
 
 A graphic example can use any graph with terminals s,t. Take X to be the s,t-joins, realized by Hx equal to their incidence boundary with each numeric x_e forced zero unless its paid position is starred. Adding p is adding the ordinary edge st. With k copies the joint condition becomes availability of k edge-disjoint terminal paths. Two internally separate length-two terminal paths accept two blocks when fully available. Reserving an edge of either path then rejects jointly while each block separately still has a path. The k parallel-path family has a complete block interaction graph for unbounded k. For a nonregular example take the six binary columns 1,…,6 of height three and charge 7. The augmented seven-column matroid is F₇ and the disjoint pairs (1,6),(2,5),(3,4) realize demand three at unit capacities.

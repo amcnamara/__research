@@ -7,25 +7,25 @@
 Suppose the edges of a connected graph H partition into a spanning tree T and a spanning forest F with two components, with an even number of graph edges crossing the cut between them. This partition constructs a nonzero two-bit assignment with any prescribed balanced vertex boundary b. Write U for one shore. Choose a nonzero linear functional ℓ on the two-bit space that kills the vector sum of b over U. Such a functional exists even when that sum is nonzero. In this first coordinate, prescribe 1 on every edge of T. The residual demand has zero sum on both components of F, since every cut edge belongs to T and their number is even. Solve for this coordinate on F, for example by eliminating leaves. Independently choose a complementary coordinate, prescribe 1 on F, and solve on the connected T. The two coordinates give the required boundary and every edge is nonzero. The same reasoning with two disjoint spanning trees works on any graph containing them, with unused edges given arbitrary nonzero values before solving.
 
 A Laman graph on n vertices has 2n−3 edges, and every vertex subset S of size at least two induces at most 2|S|−3 edges. Choose a vertex subset inducing a tight graph H of minimum size among those with at least three vertices. This can be found deterministically. For each triple of vertices, force it into S and minimize
-$$
+```math
        (n+1)(2|S|-|E(S)|)+|S|.
-$$
+```
 This is a minimum cut computation. Use vertex objects of cost 2(n+1)+1 and edge objects of reward n+1, with a selected edge object requiring both its vertex objects. The standard source/sink closure construction enforces each requirement with capacity larger than total finite capacity, and does the same for the three forced vertices. At optimum every eligible edge object is selected. The full graph is tight, so the first term attains its minimum 3(n+1) for every triple. Keep the smallest tight answer. No proper vertex subset of the resulting H of size ≥3 is tight.
 
 Contract H to a vertex and discard its internal edges. The quotient graph is a union of two disjoint spanning trees, with the trivial singleton case allowed. For any subset J of quotient edges, apply |X|≤2r(X)−1 to the original edge set X consisting of J and all H edges. This inequality follows from Laman sparsity on each nonempty connected component. The rank gain from J is its graphic rank after contraction. Since H is tight, |J|≤2r(J) in the quotient. Its entire edge count is twice its rank. Edmonds' forest partition gives both trees in polynomial time. Solve the demand there, aggregating H's demands at its contracted vertex. The resulting residual demand on H is balanced. It remains to build the even-cut partition on this minimal H.
 
 **An even-degree vertex.** If H has a vertex v of even degree, take U={v}. Force all edges of the star of v into T. For a set J of edges outside U, consider its connected components on the outside vertex set, including singleton vertices. An outside component C touched by p≥1 star edges loses p−1 ranks among those star edges when J is contracted. With r(C)=|C|−1 and m(C) the number of chosen J edges there, Laman sparsity on C∪{v} gives
-$$
+```math
                   2r(C)-m(C)\ge p-1.
-$$
+```
 Untouched components have nonnegative slack. Summing shows |J|≤r₁(J)+r₂(J), where the first graphic rank contracts the forced star and the second is ordinary graphic rank outside U. In detail, if s is the star size and μ counts the ranks lost when contracting J, then r₁(J)=r(J∪star)−s=r(J)−μ. The matroid partition theorem therefore decomposes every outside edge into the two indicated forests, T completed over the star and F disjoint from it. The bounds |T|≤|V(H)|−1 and |F|≤|V(H)|−2 sum to the full number of edges, so both are equalities. F has precisely the required isolated vertex and a tree on its complement. The cut has even size.
 
 **All degrees odd.** Take any adjacent pair u,v, and let U={u,v}. There is no triangle in H: it would be a proper tight subgraph, while the triangle H itself has even degrees. The cut D between U and its complement is therefore a forest consisting of two stars with disjoint outside leaves. Force D into T and put uv in F. Both outside endpoints and unused vertices are retained when counting components. Again partition the remaining outside edges using graphic rank after contracting D for T and ordinary graphic rank on the outside for F.
 
 For a subset J of the outside edges, contract each of its connected components C. Let p(C) count all D edges incident to C, and let j(C) be the number of centers from {u,v} incident to C. In the resulting two-center multigraph the cycle rank of D is
-$$
+```math
   \mu = \sum_{C:j(C)>0} (p(C)-j(C))+\max(0,h-1),
-$$
+```
 where h counts the components touching both centers. Removing parallel duplicates leaves h length-two paths between the centers and otherwise only leaves. When j(C)=1, sparsity on C and its one incident center gives slack 2r(C)−m(C)≥p(C)−1. When j(C)=2, include u,v and their edge. Sparsity gives slack at least p(C)−2, and at least p(C)−1 whenever C∪U is proper, by the minimal choice of H. If h≥2 then each such union is proper, so the available extra units pay for all h−1 cycles. For h≤1 there is no extra cycle. Thus 2r(J)−|J|≥μ. As in the singleton case, r(J)−μ is the residual rank for T, proving the partition inequality on every J. Restore uv to F and D to T. The same edge-count equality makes T spanning and F the union of the edge on U and a spanning tree outside. The size of D is deg(u)+deg(v)−2 and is even.
 
 This completes the constructive existence proof. The choice of T and F depends only on H, so the same trees answer all subsequent boundary queries by linear elimination. The original graph may have many proper tight pieces, arbitrarily high treewidth or arbitrarily large girth. Only one minimum nontrivial tight H is needed, because its quotient already has the two-tree solution.

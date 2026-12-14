@@ -26,20 +26,20 @@ In a proper edge coloring with three colors the complement of any color class is
 
 ```math
 \begin{aligned}
- D &= \min |H\setminus Z|,\\
- W &= \min (2|H\mathbin{\triangle}Z|+|q\mathbin{\triangle}p|),\\
+ D &= \min |H\setminus Z|,\\[0pt]
+ W &= \min (2|H\mathbin{\triangle}Z|+|q\mathbin{\triangle}p|),\\[0pt]
  F &= \min_{q=p}|H\setminus Z|.
 \end{aligned}
 ```
 
-Every internal odd cycle must receive an edge, since retaining all its edges in the complement leaves its vertices saturated. Different closed cycles are disjoint. For a fixed target the identity $2|H|+|q|=2|Z|+|p|=44$ gives
+Every internal odd cycle must receive an edge, since retaining all its edges in the complement leaves its vertices saturated. Different closed cycles are disjoint. For a fixed target the identity $`2|H|+|q|=2|Z|+|p|=44`$ gives
 
 ```math
  2|H\mathbin{\triangle} Z|+|q\mathbin{\triangle}p|
  =4|H\setminus Z|+2|q\setminus p|.
 ```
 
-Thus $4D\le W\le4F$. Summing the quantity before minimizing counts each new internal edge four times and each new joining edge twice at each end. The sum of $W/4$ is therefore a lower bound on **all** insertions. Similarly the sums of $D$ and $F$ suffice in the first and third budget models.
+Thus $`4D\le W\le4F`$. Summing the quantity before minimizing counts each new internal edge four times and each new joining edge twice at each end. The sum of $W/4$ is therefore a lower bound on **all** insertions. Similarly the sums of $D$ and $F$ suffice in the first and third budget models.
 
 The checker takes all three minima for each of the 1,129 defective restrictions. Each clean restriction witnesses its own zero. Comparing the 32 means separately yields the following minimizing rows. Each pair gives the cost and its frequency.
 
@@ -51,16 +51,16 @@ The checker takes all three minima for each of the 1,129 defective restrictions.
 
 ## The distribution of joining edges
 
-For any one of the integer costs $X$, put $L_p(z)=\mathbb E[z^X\mid p]$. For $0<z<1$ and integer costs from independent interiors,
+For any one of the integer costs $X$, put $`L_p(z)=\mathbb E[z^X\mid p]`$. For $`0\lt z<1`$ and integer costs from independent interiors,
 
 ```math
  \Pr\left[\sum_i X_i\le rm\ \middle|\ p_1,\ldots,p_m\right]
  \le \left(\max_p L_p(z)/z^r\right)^m .
 ```
 
-For $r$ below all 32 means, every ratio equals one at $z=1$ with strictly positive derivative there. Finiteness gives a common $z<1$ with all ratios below one. The replay verifies strict inequalities at $255/256$ for the concrete rates in the first table, using $r=2$ in quarter units for $W$.
+For $r$ below all 32 means, every ratio equals one at $z=1$ with strictly positive derivative there. Finiteness gives a common $`z<1`$ with all ratios below one. The replay verifies strict inequalities at $255/256$ for the concrete rates in the first table, using $r=2$ in quarter units for $W$.
 
-These estimates survive averaging over any distribution of the original joining edges. In a uniform full matching, the weight of an exterior is proportional to the **product of its interior counts**, since the local lists form a Cartesian product. For the complete host on seven vertices, assign ports in increasing order of the neighboring vertex. Select the 15 edges among vertices zero through five arbitrarily and use the last vertex to restore even incidences. The last parity is automatic. These are exactly the $2^{15}$ feasible exteriors. Summing the products for all interiors and for clean interiors gives
+These estimates survive averaging over any distribution of the original joining edges. In a uniform full matching, the weight of an exterior is proportional to the **product of its interior counts**, since the local lists form a Cartesian product. For the complete host on seven vertices, assign ports in increasing order of the neighboring vertex. Select the 15 edges among vertices zero through five arbitrarily and use the last vertex to restore even incidences. The last parity is automatic. These are exactly the $`2^{15}`$ feasible exteriors. Summing the products for all interiors and for clean interiors gives
 
 ```math
  \Pr[\text{no internal defect}]

@@ -2,13 +2,13 @@
 
 This project is an experiment on how to scale up automated research beyond a single agent while coordinating progress towards a [broad research goal](./GOAL.md). A ticket queue is used for prioritizing work and codex messages are used for coordination between the supervisor and researcher agents. Intermediate results are classified into a taxonomy and embedding space that make searching previous lemmas more robust during goal refinement. For more details on how the agents are structured to work together effectively see the `Team` section below.
 
-Explore the [research dashboard](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence.
+Explore the [research dashboard](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence. For long files that exceed GitHub’s preview limit, [read the equations with their surrounding paragraphs](graph/math/README.md).
 
 Browse the mathematics [result catalogue](CONTENTS.md). It includes historical proofs, unsuccessful attempts, experiments, and Lean sources.
 
 ## Team
 
-During a research run, one [$supervisor](./skills/supervisor) session coordinates eight [$researcher](./skills/researcher) sessions. All of the agents are running `gpt-6.3-astra-max`.
+During a research run, one [`$supervisor`](./skills/supervisor) session coordinates eight [`$researcher`](./skills/researcher) sessions. All of the agents are running `gpt-6.3-astra-max`.
 
 - Constructive research (2) — Develop algorithms and mathematical constructions that advance the research objective.
 - Sustained investigation (1) — Maintain ownership of a promising theorem or unresolved problem across research iterations.

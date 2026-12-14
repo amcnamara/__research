@@ -21,9 +21,9 @@ Every connected rank-r region supplies at least (r+1)2^(r−1) different full sy
 Apply CS-COMPRESS. On r independent helpers, a nonsingular measurement with selected set I gives a matrix whose image is exactly the span of its selected tags. Thus one recovers I from the matrix, and a left inverse on those independent tags recovers B⁻¹ and then the chosen diagonal. Distinct nonsingular choices give distinct responses.
 
 Write t(G) for the count of products of local lines transverse to the graph space, meaning their intersection with the graph space is zero. Once the x=0 lines delete their sites, the remaining choices correspond precisely to the nonsingular principal blocks A[I]+D. Every m-vertex graph has t(G)≥2^m: for each I the determinant of A[I]+D as a multilinear polynomial in the diagonal bits contains the product of all the bits with coefficient one, so it is nonzero at some binary input. For a nonisolated v the three choices of its line give the exact recurrence t(G)=t(G_Z)+t(G_Y)+t(G_X) for its three reductions above. Indeed restricting the line and projecting away v loses no nonzero graph word supported only there: such a word would have x=e_v and a nonzero neighbor coordinate. After the listed local changes of coordinates the restricted graph spaces are the three smaller graph spaces, and changes at remaining sites permute all their lines. At least two of those graphs are connected. Induction from t(K₁)=2 gives
-$$
+```math
 t(G)\ \ge\ 2r2^{r-2}+2^{r-1}=(r+1)2^{r-1}
-$$
+```
 for a connected graph on r≥2 vertices.
 
 The count t is the classical binary Eulerian-vector count of the associated isotropic system. The three-child recurrence above is the binary specialization of Bahramgiri and Beigi, Corollary 7.1, with its proof included here. Their Theorem 7.3 gives the unrestricted binary bounds 2^(r−1)≤t(G)≤3^r. The connected bound here is used after port-preserving compression to count distinct response matrices. [Bahramgiri and Beigi, *Enumerating the Classes of Local Equivalency in Graphs*, §§7–7.1 (2007)](https://arxiv.org/pdf/math/0702267)

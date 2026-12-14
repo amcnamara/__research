@@ -12,13 +12,13 @@ A puncture deletes one cell of a full block. In each varying block fix two holes
 
 ## A bound using only pairs of coordinates
 
-Let $S$ be any family of distinct binary profiles on $d\ge 2$ varying blocks. Assume every two coordinates realize all four settings, and each symbol occurs at least three times at each coordinate. Keep any other three-by-three blocks at fixed inputs $x$ of total price $p(x)$. Then
+Let $S$ be any family of distinct binary profiles on $`d\ge 2`$ varying blocks. Assume every two coordinates realize all four settings, and each symbol occurs at least three times at each coordinate. Keep any other three-by-three blocks at fixed inputs $x$ of total price $p(x)$. Then
 
 ```math
 \max_{s\in S} L(s,x) \ge 4d+p(x)+2.
 ```
 
-Use the [covered-corner comparison](a-common-switch-on-three-hall-blocks.md#reading-one-companion-answer) with **all unordered pairs of distinct profiles** as edges. At $x$ the floor is $B(x)=4d+p(x)$. A pair is low if its intersection has level $B(x)$, and high otherwise. A profile is covered if it has level at most $B(x)+1$, or if at some earlier $y\supseteq x$ of price $p(x)+1$ all its incident pairs are low. Suppose every profile is covered.
+Use the [covered-corner comparison](a-common-switch-on-three-hall-blocks.md#reading-one-companion-answer) with **all unordered pairs of distinct profiles** as edges. At $x$ the floor is $B(x)=4d+p(x)$. A pair is low if its intersection has level $B(x)$, and high otherwise. A profile is covered if it has level at most $B(x)+1$, or if at some earlier $`y\supseteq x`$ of price $p(x)+1$ all its incident pairs are low. Suppose every profile is covered.
 
 All low pairs agree wherever their intersections still specify a single puncture. Indeed if two low intersections fix opposite values at one coordinate, intersect all other coordinates of those two inputs, keeping the disputed coordinate unchanged on each side. This preserves every local price and gives two simultaneous equalities at aligned punctures. Choose a binary orientation $o$ agreeing with all these fixed values. The orientation need not be a member of $S$.
 
@@ -32,7 +32,7 @@ In particular **seven of eight corners of any binary triple suffice**, since sev
 
 ## Ten complementary splits
 
-Suppose all 64 corners on six aligned pairs have $L\le26$. All partial profiles are restrictions of such corners. Call a partial profile maximal here when it has level 26. Two compatible maximal profiles have the same report. A common extending corner costs at most 26 and hence preserves each report.
+Suppose all 64 corners on six aligned pairs have $`L\le26`$. All partial profiles are restrictions of such corners. Call a partial profile maximal here when it has level 26. Two compatible maximal profiles have the same report. A common extending corner costs at most 26 and hence preserves each report.
 
 For a triple $T$ of positions consider assignments on $T$ with double deletions elsewhere. At least two assignments are maximal. Otherwise seven of eight cost at most 25, contradicting the preceding bound with three fixed companions of total price twelve. In particular there is a position in $T$ taking both values among its maximal assignments.
 

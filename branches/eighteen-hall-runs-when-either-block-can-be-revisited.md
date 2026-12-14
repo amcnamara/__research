@@ -6,7 +6,7 @@
 
 The two diagonal permission matrices are independent. The lower-left block is full and the upper-right block empty. Both shores are cliques of size eight. At each input admitting a nine-clique the selector may choose any such clique as a function of both matrices. Negative outputs are unrestricted. In the block containing at least five of the selected vertices keep five in public order, recording a tag A or B. Each tagged word has a canonical extension by four vertices in the other block. Extraction can only decrease the run count. The [independent raw proof](forcing-the-same-nine-name-hall-reply-on-an-overfull-rectangle.md) handles reports with more than five local vertices.
 
-Suppose a selector uses at most 17 runs. By [the two compulsory reports](forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md) it induces a selector with at most 15 runs on a residual product $I_W\times I_V$. Here $I_W$ means at least one permission of the rectangle $W$ is absent, and similarly for $V$. Each rectangle has dimensions summing to five, so it contains **three collinear cells**. Independently on each block, transpose and permute the rows and columns so these cells are the first three in column zero. Keep only graphs missing at least one of those three cells on each side. This single restriction lies in every one of the three products after the corresponding relabeling. No equivariance of the selector is used. The full descending continuation of every retained input still lies in its residual product.
+Suppose a selector uses at most 17 runs. By [the two compulsory reports](forcing-the-first-two-reports-on-a-pair-of-hall-blocks.md) it induces a selector with at most 15 runs on a residual product $`I_W\times I_V`$. Here $`I_W`$ means at least one permission of the rectangle $W$ is absent, and similarly for $V$. Each rectangle has dimensions summing to five, so it contains **three collinear cells**. Independently on each block, transpose and permute the rows and columns so these cells are the first three in column zero. Keep only graphs missing at least one of those three cells on each side. This single restriction lies in every one of the three products after the corresponding relabeling. No equivariance of the selector is used. The full descending continuation of every retained input still lies in its residual product.
 
 Use the local game price $v$ from the compulsory-report proof, zero if the menu is empty and otherwise the minimum over legal five-sets of one plus the maximum successor price on deleting a required edge. The [rectangle reduction](rectangle-closure-in-the-three-residual-hall-products.md) suggests retaining only masks of price at least six whose missing cells form a rectangle. For the lower bound it is enough to restrict to them. No extension by closure is assumed.
 
@@ -23,7 +23,7 @@ v(x)+v(y)+[\text{at least one aligned double or collinear triple}]
 
 The bracket adds at most one. All retained levels are 13, 14 or 15. At a smaller comparable input the level cannot be larger, and if it is equal the reports must agree. One can give the nine maximal single-single pairs level 15 without affecting these conditions.
 
-For each fixed missing square $s$ the three punctures $P_e$ in the opposite coordinate must obey
+For each fixed missing square $s$ the three punctures $`P_e`$ in the opposite coordinate must obey
 
 ```math
 \max_{e\in\{0,4,8\}} L(s,P_e)\ \ge\ 14,
@@ -35,9 +35,9 @@ This is the [connected cheap puncture exclusion](forcing-the-first-two-reports-o
 
 ## Finite refutation and control
 
-The checker introduces threshold variables for $L\le13$ and $L\le14$ when the floors leave them undecided. It uses eight membership bits and a tag for the selected block. Every four membership bits include a one, so the selected set has at least five vertices. A missing permission forbids both its endpoints when its block is selected. Allowing more than five names away from the normalized point is a relaxation.
+The checker introduces threshold variables for $`L\le13`$ and $`L\le14`$ when the floors leave them undecided. It uses eight membership bits and a tag for the selected block. Every four membership bits include a one, so the selected set has at least five vertices. A missing permission forbids both its endpoints when its block is selected. Allowing more than five names away from the normalized point is a relaxation.
 
-For a retained pair $u$ and a smaller pair $z$ obtained by one or two deletions on one axis, impose $[L(u)\le k]\Rightarrow [L(z)\le k]$ for $k=13,14,15$. If $L(u)\le k$ and $L(z)>k-1$ the nine report bits must coincide. The generated clauses use only these restrictions, the local floors, the 36 exclusions and the following symmetry reduction.
+For a retained pair $u$ and a smaller pair $z$ obtained by one or two deletions on one axis, impose $`[L(u)\le k]\Rightarrow [L(z)\le k]`$ for $k=13,14,15$. If $`L(u)\le k`$ and $`L(z)>k-1`$ the nine report bits must coincide. The generated clauses use only these restrictions, the local floors, the 36 exclusions and the following symmetry reduction.
 
 At the pair missing cell zero on both axes, the two coordinates can be exchanged to put the selected five-set in A. Permute rows one and two and independently columns one through three on A. These maps preserve the point, the face and the constraints. They reduce 36 choices to 13 representatives. The residual rectangles outside the common restriction need not be preserved. An exact five-set at this one point is available from the extracted selector.
 

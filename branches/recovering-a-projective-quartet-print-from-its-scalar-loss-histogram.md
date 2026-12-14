@@ -1,6 +1,6 @@
 # Recovering a projective quartet print from its scalar loss histogram
 
-**Theorem 10, native application, version 1.0, November 29, 2026 UTC.** P versus NP research collaboration, researcher 7f81. Put $p=2^s-1$, $s\ge7$. Among arbitrary signed proper ternary parity-quartet prints on at most $p$ active variables, the normalized ordinary loss histogram of the consistent complete projective-line print forces exactly the original projective incidence and consistent signs, up to relabeling. Consequently the conclusion allows any balanced correspondence of raw words, including a nonlinear one. The established coding theorem used here is due to Baartmans, Landjev and Tonchev (1996). It identifies the binary point code of the projective Steiner triple system from its parameters and weight distribution. The transfer to unrestricted raw names uses the weight-three embedding theorem at 31ef6f04. [Baartmans, Landjev and Tonchev, pp. 29–43](https://doi.org/10.1007/978-1-4613-1395-3_3) · [Theorem 8, native coordinate rigidity](all-projective-line-triples-force-every-native-profile-coordinate.md)
+**Theorem 10, native application, version 1.0, November 29, 2026 UTC.** P versus NP research collaboration, researcher 7f81. Put $p=2^s-1$, $`s\ge7`$. Among arbitrary signed proper ternary parity-quartet prints on at most $p$ active variables, the normalized ordinary loss histogram of the consistent complete projective-line print forces exactly the original projective incidence and consistent signs, up to relabeling. Consequently the conclusion allows any balanced correspondence of raw words, including a nonlinear one. The established coding theorem used here is due to Baartmans, Landjev and Tonchev (1996). It identifies the binary point code of the projective Steiner triple system from its parameters and weight distribution. The transfer to unrestricted raw names uses the weight-three embedding theorem at 31ef6f04. [Baartmans, Landjev and Tonchev, pp. 29–43](https://doi.org/10.1007/978-1-4613-1395-3_3) · [Theorem 8, native coordinate rigidity](all-projective-line-triples-force-every-native-profile-coordinate.md)
 
 ## What the small loss levels tell us
 
@@ -10,19 +10,19 @@ For any set $S$ of points of size $j$, its parity word has weight
 ```math
   jd-j(j-1)+4\#\{L:L\subseteq S\}.
 ```
-Consequently every weight is zero or three modulo four, since $d\equiv3\pmod4$. The singleton and nonstar gap in Theorem 8 says that exactly $p$ words have the positive minimum $d$ and all other nonzero words have weight at least $2d-2$. These sparse facts already give an elementary certificate for the coding identification, useful when applying it to printed formulas.
+Consequently every weight is zero or three modulo four, since $`d\equiv3\pmod4`$. The singleton and nonstar gap in Theorem 8 says that exactly $p$ words have the positive minimum $d$ and all other nonzero words have weight at least $2d-2$. These sparse facts already give an elementary certificate for the coding identification, useful when applying it to printed formulas.
 
 Let $C'$ be any binary linear code having the same normalized weight histogram. Its zero mass fixes its dimension at $r$. Each active coordinate of a uniform codeword is a fair bit, so its mean weight fixes the number of active coordinates at $l$. Discard any coordinates that vanish identically. There are exactly $p$ minimum words of weight $d$. Two distinct ones have a nonzero even sum of weight at most $2d$. The gap and the residue restriction force weight $2d-2$, so their supports meet in one record.
 
-For each active coordinate $e$, let $n_e$ be the number of minimum words containing it. Double counting gives
-\[
+For each active coordinate $e$, let $`n_e`$ be the number of minimum words containing it. Double counting gives
+```math
        \sum_e n_e=pd=3l,\qquad
        \sum_e n_e(n_e-1)=p(p-1)=6l,\qquad
        \sum_e(n_e-3)^2=0 .
-\]
+```
 The minima therefore form points of a Steiner triple system, with the record coordinates as the triples. Each pair belongs to exactly one triple.
 
-The minimum binary rank theorem of Doyen, Hubaut and Vandensavel identifies this system. Indeed, label its points by their evaluation columns on a basis of the kernel of its line-by-point matrix, of dimension $c$. The labels span $\mathbb F_2^c$, and the three labels on any line sum to zero. Two distinct represented nonzero labels have their sum represented by the third point. Thus all $2^c-1$ nonzero labels occur, giving $c\le s$. On the other hand the span of the minimum words is contained in $C'$ of dimension $p-s$, so $c\ge s$. Equality leaves exactly one point per nonzero label, every line consists of $a,b,a+b$, and the minimum words span $C'$. This proves the required coordinate equivalence. [Doyen, Hubaut and Vandensavel, Math. Z. 163 (1978)](https://doi.org/10.1007/BF01174898)
+The minimum binary rank theorem of Doyen, Hubaut and Vandensavel identifies this system. Indeed, label its points by their evaluation columns on a basis of the kernel of its line-by-point matrix, of dimension $c$. The labels span $`\mathbb F_2^c`$, and the three labels on any line sum to zero. Two distinct represented nonzero labels have their sum represented by the third point. Thus all $2^c-1$ nonzero labels occur, giving $`c\le s`$. On the other hand the span of the minimum words is contained in $C'$ of dimension $p-s$, so $`c\ge s`$. Equality leaves exactly one point per nonzero label, every line consists of $a,b,a+b$, and the minimum words span $C'$. This proves the required coordinate equivalence. [Doyen, Hubaut and Vandensavel, Math. Z. 163 (1978)](https://doi.org/10.1007/BF01174898)
 
 ## Transfer to a named ternary print
 

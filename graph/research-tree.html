@@ -11867,7 +11867,7 @@ const markdown=markdownit({html:false}).use(mdItPluginTex.tex,{
  delimiters:'all',mathFence:true,
  render(tex,display){
   const tag=display?'div':'span';
-  return '<'+tag+' data-tex>'+esc(tex)+'</'+tag+'>';
+  return '<'+tag+' data-tex>'+esc(readableTeX(tex))+'</'+tag+'>';
  }
 });
 // Research prose joins math to words, as in "$p_q$th powers". Follow the usual
@@ -11889,6 +11889,33 @@ markdown.inline.ruler.at('math_inline_dollar',(state,silent)=>{
  state.pos=pattern.lastIndex;
  return true;
 });
+// Historical proofs keep their original source bytes. Repair only the displayed TeX.
+function readableTeX(tex){
+ tex=tex.replace(/\\texttt\{[^{}]*\}/g,word=>word.replace(/(?<!\\)_/g,'\\_'))
+        .replace(/\\ceil\b(?=[^]*\\rceil\b)/g,'\\lceil');
+ // A split row has just one alignment point. Multiple equation pairs need aligned.
+ if(tex.includes('\\begin{split}')&&/^[^\n&]*&[^&\n]*&/m.test(tex.replace(/\\&/g,''))){
+  tex=tex.replace(/\\(begin|end)\{split\}/g,'\\$1{aligned}');
+ }
+ return tex;
+}
+function readableMarkdown(src){
+ // Old list continuations lost their display entirely when the delimiters were flush left.
+ const fence=String.fromCharCode(96).repeat(3);
+ return src.replace(/^((?:[-*]|\d+\.) [^\n]*)\n(\\\[|\$\$)\n((?:[^\n]+\n){1,12}?)(\\\]|\$\$)$/gm,(match,head,left,body,right)=>{
+  if(left.startsWith('$')!==right.startsWith('$'))return match;
+  const pad=' '.repeat(head.indexOf(' ')+1);
+  return head+'\n'+pad+fence+'math\n'+body.replace(/^(?=.)/gm,pad)+pad+fence;
+ }).replaceAll('{\rm even}', '\\mathrm{even}')
+   .replaceAll('$\\min$i,j$$', '$\\min(i,j)$')
+   .replaceAll('degree-$$D-3$$ polynomial remain admissible since $w$D-3$+3\\le2k$', 'polynomial of degree $D-3$ remain admissible since $w(D-3)+3\\le2k$')
+   .replace(/^\|[^\n]*\\[^\n]*$/gm,row=>row
+    .replaceAll('2^{-|U|/4}', '2^{-\\lvert U\\rvert/4}')
+    .replaceAll('s=Me,\\ |e|\\le t', 's=Me,\\ \\lvert e\\rvert\\le t')
+    .replaceAll('\\max_J(2|J|-|\\mathrm{vars}(J)|)', '\\max_J(2\\lvert J\\rvert-\\lvert\\mathrm{vars}(J)\\rvert)')
+    .replaceAll('(1/\\sqrt D). With independent', '\\(1/\\sqrt D\\). With independent')
+    .replaceAll('(2.817120-30/(4\\sqrt D)>2.81315)', '\\(2.817120-30/(4\\sqrt D)>2.81315\\)'));
+}
 function sourceHref(href,env){
  if(/^(?:[a-z][\w+.-]*:|\/\/)/i.test(href))return citationHref(href);
  const root=new URL(repoWeb+'/blob/'+env.revision+'/');
@@ -11953,7 +11980,7 @@ function archiveProse(src,path){
    .replace(/five-hour (run|board)/g,'SAT witness investigation');
 }
 function markdownUI(src,env,reference,crumb,title){
- const tokens=markdown.parse(archiveProse(src,env.path),env),blocks=[],headings=[],slugs=new Set();
+ const tokens=markdown.parse(readableMarkdown(archiveProse(src,env.path)),env),blocks=[],headings=[],slugs=new Set();
  for(const [index,token] of tokens.entries()){
   if(token.level!==0||!token.map||token.type==='inline')continue;
   const heading=token.type==='heading_open',line=token.map[0]+1;

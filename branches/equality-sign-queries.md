@@ -11,17 +11,17 @@ Let F be a CNF; use width three for the complexity statement. Give each literal 
 For the first block, cyclically order the occurrences of each source variable. Let the two columns for x_i be e_i and e_next(i), for zero and one respectively. A selection has full rank precisely when each directed cycle selects either all stationary edges or all successor edges. Indeed, after selecting one successor, the next column cannot select its own row, which would duplicate that successor. Propagation forces the whole cycle. A singleton cycle allows both choices as it should. Thus the first determinant is 1 exactly on consistent source words.
 
 In the second block, cyclically order the positions of each clause. If the value of y_i satisfies its literal, choose e_i. If it falsifies its literal, choose e_i+e_next(i), with addition over F₂. At a fixed clause its determinant is
-$$
+```math
                       1+\prod_{i\ \text{in clause}} [\text{literal }i\text{ false}].
-$$
+```
 For length at least two the identity and the full cycle are the only contributing permutations. At length one the false column is zero and the same formula holds. Different clauses use disjoint rows. Hence each source word contributes precisely one nonsingular E_N transversal if it satisfies F and none otherwise. This is parsimonious **over the integers** for the count of nonsingular transversals, before taking the parity. Isolated source variables, if deliberately retained, can receive their own tautological clause (z or ¬z), preserving the factor two. The construction has linear sparse size.
 
 All nonzero columns have weight one or two. Interpret a singleton as an edge to a root and a weight-two column as an ordinary undirected edge. With a loop for a zero column this is a graphic binary representation by reduced incidence. In the first block each row occurs in at most two columns. In a clause block each row occurs at its own two options and at its predecessor's false option, hence at most three. The underlying simple graph after deleting the root even has maximum degree two, consisting of isolated vertices and the separate clause cycles (or single edges). Arbitrary coupling comes from the pairs of literal options, while individual graphic basis tests are ordinary spanning-tree tests. Thus counting nonsingular E_N witnesses is #P-complete, existence is NP-complete, and exact sign evaluation is ⊕P-complete on this family of sparse graphic queries. Membership follows by guessing N bits and checking a binary determinant. Hardness uses the standard parsimonious CNF representation of accepting computations by deterministically extended gates.
 
 For a fixed query H put its four columns at occurrence i equal to a_i,b_i,c_i,d_i with the two selectable pairs (a_i,b_i),(c_i,d_i). The sign bit is equally the coefficient of t_1⋯t_N in the Pfaffian of the alternating matrix
-$$
+```math
    \sum_i t_i\big(a_i b_i^T+b_i a_i^T+c_i d_i^T+d_i c_i^T\big).
-$$
+```
 The coefficient rule follows by choosing one pair contribution from each i in the perfect-matching expansion of the Pfaffian. For one ordered collection of pairs the multilinear cross-coefficient equals their determinant, as is seen by assigning both endpoints of each chosen pair to distinct rows in every order. This avoids division by a factorial in characteristic two. A general efficient evaluator of this coefficient, even with the stated sparse vectors and rank at most four per summand, would therefore compute parity-SAT. If each summand has just one selectable pair the coefficient is the determinant of their concatenated matrix and is computable by elimination.
 
 ## EQ-RANDOM. What this proves under random queries

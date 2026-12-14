@@ -7,9 +7,9 @@ Family 947. December 13 UTC, flexible choice f860647b.
 Use the [numbered three-cycle prism input](receiving-colored-joins-at-the-numbered-three-cycle-prism-marker.md) with the paired triangle representation, one exceptional triangle, and maximum degree six in the simple graph on surviving closed orbits. The queried flag is fixed. Its targets are one open path position and one live closed orbit. Their joint vacancy, up to a known complement, is read by the two exposed names.
 
 * When the paths together touch **at most five** distinct surviving closed orbits, the [common inactive distribution](one-inactive-distribution-at-five-closed-prism-contacts.md) gives a classical polynomial sampler at total variation below $0.2493$.
-* For **six** such orbits, a uniform polynomial-time quantum sampler at total variation at most $1/4$ exists if and only if $\mathrm{NP}\subseteq\mathrm{BQP}$. This holds for the two names or just their XOR. The forward implication uses exactly six, each touched once, with no disabled orbits. The converse also covers larger numbers of contacts.
+* For **six** such orbits, a uniform polynomial-time quantum sampler at total variation at most $1/4$ exists if and only if $`\mathrm{NP}\subseteq\mathrm{BQP}`$. This holds for the two names or just their XOR. The forward implication uses exactly six, each touched once, with no disabled orbits. The converse also covers larger numbers of contacts.
 
-Under the external premise $\mathrm{P}=\mathrm{BQP}$ the six-contact sampler would therefore imply $\mathrm{P}=\mathrm{NP}$. Its existence and the project objectives remain open. This is the linear service image with the specified measurement, with no further assumption of provenance from a guarded translator. [All markers at four contacts](every-marker-on-one-prism-triangle-with-four-closed-contacts.md) and the [five-contact exceptional-boundary comparison](one-exceptional-triangle-at-the-degree-six-prism-marker.md) address different promises.
+Under the external premise $`\mathrm{P}=\mathrm{BQP}`$ the six-contact sampler would therefore imply $`\mathrm{P}=\mathrm{NP}`$. Its existence and the project objectives remain open. This is the linear service image with the specified measurement, with no further assumption of provenance from a guarded translator. [All markers at four contacts](every-marker-on-one-prism-triangle-with-four-closed-contacts.md) and the [five-contact exceptional-boundary comparison](one-exceptional-triangle-at-the-degree-six-prism-marker.md) address different promises.
 
 ## Construction and count
 
@@ -25,7 +25,7 @@ The suffix lemma for lengths $(6,6,4)$ permits only these cases.
 | --- | --- | --- | ---: | ---: |
 | Empty | $(0,0,0)$ | vacant | 0 | $64 Z^5$ |
 | Empty | $(0,0,0)$ | occupied | 1 | $Z^5$ |
-| $A$ | $(6,0,j)$ for each $0\le j\le4$ | vacant | 1 | $64 D^5$ each |
+| $A$ | $(6,0,j)$ for each $`0\le j\le4`$ | vacant | 1 | $64 D^5$ each |
 
 Indeed $B$ would force both ends of $Y$ on. At $C$ the full $W$ has an empty terminal pair. An empty boundary forces every path empty. At $A$ the terminal pair of $Y$ is empty and every suffix on $W$ works. All six contacts on $X$ then require vacancy. The center can still be occupied at the empty boundary, and that alternative contributes to the denominator. Each independent set in a legal suffix gives one labelled rotation selection. Thus the exact ground probability of joint vacancy is
 
@@ -38,17 +38,17 @@ At the old five-root mixed tap the numerator contains $D/Z$ as an additional sig
 
 ## Margins and reduction
 
-At $r=0.065$ and $r=0.73$ the joint vacancy is respectively about $0.21436093$ and $0.74722733$. Thus $r\le0.065$ gives physical XOR one with probability above $0.7856$, and $r\ge0.73$ gives it below $0.2528$. The inherited [calibrated thermal allowance](one-exceptional-triangle-at-the-degree-six-prism-marker.md) is below $1/4096$ on every comparison. Charge this in addition to the sampler's quarter, in total less than $0.2503$. Compare the empirical frequency of ones to $13/25$. On the separated sides the mean is respectively above $0.535$ and below $0.505$.
+At $r=0.065$ and $r=0.73$ the joint vacancy is respectively about $0.21436093$ and $0.74722733$. Thus $`r\le0.065`$ gives physical XOR one with probability above $0.7856$, and $`r\ge0.73`$ gives it below $0.2528$. The inherited [calibrated thermal allowance](one-exceptional-triangle-at-the-degree-six-prism-marker.md) is below $1/4096$ on every comparison. Charge this in addition to the sampler's quarter, in total less than $0.2503$. Compare the empirical frequency of ones to $13/25$. On the separated sides the mean is respectively above $0.535$ and below $0.505$.
 
 Use the [previous insertion proof](one-exceptional-triangle-at-the-degree-six-prism-marker.md#relative-counts-and-the-conditional-implication), including its comb, square attachment, amplifier, treatment of intermediate odds, precision and degree-six hardness transfer. At every threshold replace the activation probe by this mixed probe and use the same orientation for choosing the next interval. The code keeps the previous bound $J$ on the number of decisions and replaces the former sufficient repetition count $m$ at each decision by
 
 ```math
  \left\lceil m/9\right\rceil
- =\left\lceil\frac{\operatorname{bitlength}(\lceil J/\delta\rceil)}
+ =\left\lceil\frac{\mathop{\mathrm{bitlength}}\nolimits(\lceil J/\delta\rceil)}
                           {2(0.015)^2}\right\rceil .
 ```
 
-Here $\delta$ is the overall permitted failure probability. The old schedule used margin $0.005$. The new margin and fresh independent draws give conditional error at most $\delta/J$ by Hoeffding on separated decisions. Every transition-band answer remains admissible. This compares sufficient schedules at different thresholds, without claiming an optimal number of draws. Consequently a polynomial-time quantum two-name or XOR sampler on this promise would give quantum relative counts on the same simple six-regular inputs and the stated containment. The reverse direction is the parent comparison's amplified hashing and fair-orientation procedure unchanged.
+Here $`\delta`$ is the overall permitted failure probability. The old schedule used margin $0.005$. The new margin and fresh independent draws give conditional error at most $`\delta/J`$ by Hoeffding on separated decisions. Every transition-band answer remains admissible. This compares sufficient schedules at different thresholds, without claiming an optimal number of draws. Consequently a polynomial-time quantum two-name or XOR sampler on this promise would give quantum relative counts on the same simple six-regular inputs and the stated containment. The reverse direction is the parent comparison's amplified hashing and fair-orientation procedure unchanged.
 
 ## Pricing the received comparison
 
@@ -59,7 +59,7 @@ One signal of $E$ edges costs $E+1$ triangles for the exclusions and root. Add t
  P=N(7(2N+31)+6)/2.
 ```
 
-Each table entry acquires the same multiplier $2^V3^{M-3V}2^{29(N-2-4V)-14}$. The two orientations given XOR have equal counts. Charge $570P$ or $750P$ numbered clauses, $90N$ pins, $30(2+4V)+14$ disjoint measured pairs and two tap names. The inherited `physical` wrapper uses the new `Passive.program`, expands each occurrence and passes only these four received fields to the candidate sampler. Signal depth is logarithmic in inverse precision. The five disjoint expansions and the entire print remain polynomial. The counting transfer needs no sample from any selected floor key.
+Each table entry acquires the same multiplier $`2^V3^{M-3V}2^{29(N-2-4V)-14}`$. The two orientations given XOR have equal counts. Charge $570P$ or $750P$ numbered clauses, $90N$ pins, $30(2+4V)+14$ disjoint measured pairs and two tap names. The inherited `physical` wrapper uses the new `Passive.program`, expands each occurrence and passes only these four received fields to the candidate sampler. Signal depth is logarithmic in inverse precision. The five disjoint expansions and the entire print remain polynomial. The counting transfer needs no sample from any selected floor key.
 
 ## Reproduction and limits
 
@@ -76,12 +76,12 @@ Each sign was tested for every row above. The labelled path recurrence reconstru
 
 A smaller measured test retained a single doubled-edge signal, one leaf and two free suffix positions. Its three masses were $12,6,3$. The old coin's joint absence interval covered $6/21$ and its label interval covered the appropriate signed probability. At each sign the actual predecoded measurement frame had 184,756 bundles, 583,274 pairs, and floor XOR counts $(6,15)$ times the common factor. Taps were $(295409,295410)$ and $(293399,293400)$. Two forced sectors and one positive-temperature draw on each frame gave six full exterior lifts. Every energy, observation and forced XOR checked. The measured tests started after clause decoding. No full registered print or sampler at the hard calibration was run.
 
-At threshold $3/4$ and tolerance $1/128$ on a triangle, the depth is 100 and the charged input has about $8.50\cdot10^{154}$ pivots. This size was evaluated with integers. The insertion simulation used exact reference counts and outward propagation through the amplifier. It allowed arbitrary choices between the two certified extremes and fed integral replies just beyond the safety margins. At error $1/5$ and failure $1/10$ the counts of comparisons and charged draws are as follows.
+At threshold $3/4$ and tolerance $1/128$ on a triangle, the depth is 100 and the charged input has about $`8.50\cdot10^{154}`$ pivots. This size was evaluated with integers. The insertion simulation used exact reference counts and outward propagation through the amplifier. It allowed arbitrary choices between the two certified extremes and fed integral replies just beyond the safety margins. At error $1/5$ and failure $1/10$ the counts of comparisons and charged draws are as follows.
 
 | Graph | Exact count | Estimate | Decisions | Transition choices | Draws |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| $K_7$ | 8 | 8.00437 | 546 | 0 | 15,773,394 |
-| $K_{6,6}$ | 127 | 127.03907 | 1,008 | 8 | 31,360,896 |
-| Two disjoint $K_7$ | 64 | 64.02605 | 1,176 | 8 | 36,587,712 |
+| $`K_7`$ | 8 | 8.00437 | 546 | 0 | 15,773,394 |
+| $`K_{6,6}`$ | 127 | 127.03907 | 1,008 | 8 | 31,360,896 |
+| Two disjoint $`K_7`$ | 64 | 64.02605 | 1,176 | 8 | 36,587,712 |
 
 [Lean 4.19.0](../lean/PassivePrismStar.lean) at trust zero imports [OnePrismTriangle](../lean/OnePrismTriangle.lean). Compile that module first into a temporary `LEAN_PATH`. The new `readout` and `robust` use `propext`, `Classical.choice` and `Quot.sound`. The inequalities `lowOdds` and `highOdds` use `propext` and `Quot.sound`. These verify the three possible modes, the cleared fifth-power inequalities for arbitrary admissible counts and the common-denominator perturbation bound. The geometry, calibration and complexity transfer use the arguments above.

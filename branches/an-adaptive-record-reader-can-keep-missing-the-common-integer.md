@@ -1,6 +1,6 @@
 # An adaptive record reader can keep missing the common integer
 
-**A growing number of record trials can miss a forced sign.** On both signings below there is one online reply strategy against every sequence of at most $\lfloor k/4\rfloor$ queries. A query can expose a whole variable or clause block, including its private indicators. Every transcript along the way has witnesses for the [binary and Gram tests](a-global-capacity-test-at-one-prescribed-cubic-syndrome.md), the [numbered modular transports](recovering-a-modular-charge-without-the-clause-chart.md) and the [exposed integer tables with recomputed rejection equations](when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md). Yet the marker on that path is wrong.
+**A growing number of record trials can miss a forced sign.** On both signings below there is one online reply strategy against every sequence of at most $`\lfloor k/4\rfloor`$ queries. A query can expose a whole variable or clause block, including its private indicators. Every transcript along the way has witnesses for the [binary and Gram tests](a-global-capacity-test-at-one-prescribed-cubic-syndrome.md), the [numbered modular transports](recovering-a-modular-charge-without-the-clause-chart.md) and the [exposed integer tables with recomputed rejection equations](when-recomputing-the-rejected-sat-projections-preserves-a-wrong-pin.md). Yet the marker on that path is wrong.
 
 On a supplied description the answer follows immediately by applying both residues to **one bounded integer**. This is a lower bound on adaptive record depth for the stated tests. It gives no running time lower bound for an unrestricted reader. In particular the two congruences can be used together without trying every tuple of local labels.
 
@@ -13,17 +13,17 @@ Take a positive multiple $k$ of fifteen. Set
  h=2\lceil 3(t+3)/2\rceil .
 ```
 
-Use the two [odd charge graphs](thirteen-shared-demands-survive-every-single-record.md) of side $h$ with the same physical controls in both, now in the order $b,x_1,\ldots,x_n,\kappa$. Two padded implications identify marker $y$ with $b$. One signed clause fixes $\kappa$. For demand $j$ counted from zero, put $r=j\bmod h$ and use the vertex
+Use the two [odd charge graphs](thirteen-shared-demands-survive-every-single-record.md) of side $h$ with the same physical controls in both, now in the order $`b,x_1,\ldots,x_n,\kappa`$. Two padded implications identify marker $y$ with $b$. One signed clause fixes $`\kappa`$. For demand $j$ counted from zero, put $`r=j\bmod h`$ and use the vertex
 
 ```math
        (r,\,2\lfloor j/h\rfloor+(r\bmod2),\,r\bmod2)
 ```
 
-as its source. This vertex has role zero. Shift the outgoing edge to its role-three neighbor. These edges have distinct ends, and at most four demands occupy any one row since $2k+15\le4h$. In each field, local conservation with that shift means that the real outgoing flow minus incoming flow equals the demand. Unmarked vertices have demand zero.
+as its source. This vertex has role zero. Shift the outgoing edge to its role-three neighbor. These edges have distinct ends, and at most four demands occupy any one row since $`2k+15\le4h`$. In each field, local conservation with that shift means that the real outgoing flow minus incoming flow equals the demand. Unmarked vertices have demand zero.
 
-For each Boolean sign $s$, add $k$ distinguishable tokens, each choosing a single site of sign $s$. For each token form an exactly-one list of its $n$ choice bits using the disjoint running OR clauses of the [constructor](../experiments/two_injections_for_growing_cubic_charge_demands.py). Include a padded implication from a choice at site $i$ to $x_i=s$. Exclude each pair of same-sign tokens from choosing the same site, one padded clause per pair and site. There is no running count down a column. A prefix bit belongs to only one token.
+For each Boolean sign $s$, add $k$ distinguishable tokens, each choosing a single site of sign $s$. For each token form an exactly-one list of its $n$ choice bits using the disjoint running OR clauses of the [constructor](../experiments/two_injections_for_growing_cubic_charge_demands.py). Include a padded implication from a choice at site $i$ to $`x_i=s`$. Exclude each pair of same-sign tokens from choosing the same site, one padded clause per pair and site. There is no running count down a column. A prefix bit belongs to only one token.
 
-Retain $t+4$ disjoint swapped free segments before the tokens and duplicate a padding exclusion if necessary for odd block count. Each segment uses $4M$ bits with $M=32+4\cdot\mathrm{bitlength}(k)$. This suffices for the [free-bit argument](integer-marginals-and-every-rejected-cubic-sat-address.md#why-all-the-actual-rejection-equations-hold). Indeed $h\le 2k$, $n\le 3k$, $M\le4k$. The constructor uses fewer than 500 variables plus clauses per torus vertex, at most $8M(t+4)$ segment entries counting variables and clauses, and at most $14kn+nk^2$ token entries. Thus the number $L$ of diagonal labels is below $2^{18}k^3$ and the even field degree for $Q\ge64L$ fits $M$. The pair exclusions alone give $L=\Theta(k^3)$.
+Retain $t+4$ disjoint swapped free segments before the tokens and duplicate a padding exclusion if necessary for odd block count. Each segment uses $4M$ bits with $`M=32+4\cdot\mathrm{bitlength}(k)`$. This suffices for the [free-bit argument](integer-marginals-and-every-rejected-cubic-sat-address.md#why-all-the-actual-rejection-equations-hold). Indeed $`h\le 2k`$, $`n\le 3k`$, $`M\le4k`$. The constructor uses fewer than 500 variables plus clauses per torus vertex, at most $8M(t+4)$ segment entries counting variables and clauses, and at most $14kn+nk^2$ token entries. Thus the number $L$ of diagonal labels is below $`2^{18}k^3`$ and the even field degree for $`Q\ge64L`$ fits $M$. The pair exclusions alone give $`L=\Theta(k^3)`$.
 
 Exactly the following totals are possible for the tokens. Each sign must have enough sites, and any such sites admit injections. Summing the flow equations in both graphs then requires
 
@@ -32,7 +32,7 @@ Exactly the following totals are possible for the tokens. Each sign must have en
           b+\kappa+w\equiv0\pmod{15}.
 ```
 
-Consequently $b=\kappa$ and $w=k+13\kappa$. A spanning tree in each graph realizes these demands. At the opposite mark the total is strictly between $k$ and $k+15$. As in the [thirteen-site construction](thirteen-shared-demands-survive-every-single-record.md#one-common-source-for-the-two-moduli), the prescribed syndrome of the regular three-check print is reached at budget $N/8$ and its marked kernel distance exceeds $N/4$.
+Consequently $`b=\kappa`$ and $`w=k+13\kappa`$. A spanning tree in each graph realizes these demands. At the opposite mark the total is strictly between $k$ and $k+15$. As in the [thirteen-site construction](thirteen-shared-demands-survive-every-single-record.md#one-common-source-for-the-two-moduli), the prescribed syndrome of the regular three-check print is reached at budget $N/8$ and its marked kernel distance exceeds $N/4$.
 
 ## Responding before the next question is known
 
@@ -61,7 +61,7 @@ Apply the [conditioned construction](thirteen-shared-demands-survive-every-singl
 * Recomputing an individual trial cannot remove a value from this invariant whenever one further query fits. The same reasoning by induction applies to nested trials with at most $t$ simultaneous openings. The witnesses only need to agree on the retained transcript. A different completion may witness a different trial. The integer rejection calculation on the supplied chart still has a wholly free segment after $t$ openings and three extra pins. Unmentioned free bits can be fixed to zero for this calculation. Both possible values of each such bit extend the retained transcript.
 * In the [numbered layout comparison](a-moving-charge-survives-every-numbered-cubic-layout.md#no-other-tested-layout-recovers-the-sign) the last free pair in the regular print is unchanged. The wrong normalized lift and the honest lift differ at the first label, and the swapped free segment against a constant padding label still spans the field. Hence the comparison forces the same encoder up to zero padding. The binary, modular and real witnesses apply on every admitted layout. The separate rejection test uses the actual named blocks.
 
-Thus no fixed list of hidden individual labels, even revisited adaptively within this budget, guarantees elimination by these tests on the growing family. The depth bound is $\Omega(L^{1/3})$. The provisional flows are devices for constructing local witnesses. They fail a physical clause at any nonzero defect.
+Thus no fixed list of hidden individual labels, even revisited adaptively within this budget, guarantees elimination by these tests on the growing family. The depth bound is $`\Omega(L^{1/3})`$. The provisional flows are devices for constructing local witnesses. They fail a physical clause at any nonzero defect.
 
 ## Replays
 

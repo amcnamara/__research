@@ -23,10 +23,10 @@ Let g(z) be a binary output word with m coordinates, each of normal degree at mo
 Let e=⌈log₂ K⌉. The evaluations of squarefree monomials of degree at most e span all binary functions on A. To isolate a point a∈A, choose e independent random *samples* of a uniform linear functional, allowing linearly dependent choices. Require each to take its value at a. Each of the remaining at most K−1 points passes with probability 2^{-e}, so the expected number of other points passing is strictly below one. Some choice isolates a, and its flat indicator has degree at most e. This existence argument will only justify a rank bound; the algorithm enumerates no random choices.
 
 For monomials p,q through degree e compute the two families of matrices
-$$
+```math
  G_{pq}=\sum_{a\in A}p(a)q(a),\qquad
  (G_i)_{pq}=\sum_{a\in A}p(a)q(a)a_i.
-$$
+```
 Each sum is computable as the normal moment of a polynomial of degree at most d(2e+1). If given a promised degree circuit, interpolate this product directly through that degree instead of distributing an expression with possibly repeated factors. Denote the rectangular degree-e evaluation matrix on A by V (monomials as rows, points as columns). We have G=VVᵀ and G_i=V diag(a_i) Vᵀ. Full column rank of V implies rank G=|A|. Select independent rows of G, giving a square nonsingular evaluation submatrix S on those monomial rows. Restrict G and G_i to the corresponding principal submatrices. Then G_i G^{-1}=S diag(a_i) S^{-1}. All these maps commute and are simultaneously diagonalizable over the binary field.
 
 Successively split each current nonzero common eigenspace into its zero and one eigenspaces for the next coordinate by linear elimination. The splits are direct, so at most |A| spaces survive at any stage. After m stages their joint eigenvalues give exactly the distinct words in A. Matrix dimensions, interpolation and the NS-DEGREE moment cost give the asserted bound. This procedure recovers only words with odd multiplicity. Any one suffices when all decoded witnesses are valid. The support bound can also be used as a running-time parameter for finding just one verifiable output without being supplied: try increasing e, skip a singular chosen principal submatrix, keep the eigenspace tests and verify candidates in the source relation. The correct degree is eventually reached; even below it the surviving eigenspaces have total dimension at most the initial matrix dimension since the two kernels at each split intersect trivially.
@@ -60,9 +60,9 @@ For every fixed odd prime p, deciding whether the number of witnesses of an unpi
 A coupling-independent weighted replacement for the binary parity identity fails in characteristic different from two. Let t≥2, and let w(z,y) have values in any field of characteristic zero or odd characteristic. Allow arbitrary joint weights, including weights correlating all sites, supported on locally permitted words. If for every **zero-self** coupling B the sum of w(z,b+Bz) over z is independent of b, then w is identically zero. The constant is allowed to depend on B.
 
 Use the ordinary Walsh characters with values ±1 in the coefficient field. Their transforms are invertible because the cube orders are powers of two. For a character λ on the outputs with nonzero entries on at least two different sites, target independence forces
-$$
+```math
  0=\sum_{z,y} w(z,y)(-1)^{\lambda y+(\lambda B)z}.
-$$
+```
 At every source site j an output site other than j lies in the support of λ. Its free off-diagonal block lets λB take any desired three-bit covector at source j. Choices for different j use disjoint columns. Thus the displayed sum vanishes for all normal frequencies. Fourier inversion in z shows that for each fixed z the y-Fourier support of w(z,·) uses at most one site per character. It is therefore a sum of a constant and functions of single site values.
 
 For fixed z, its admissible y form a product of proper local subsets. At each admissible y, change two different sites to locally forbidden values, first separately and then jointly. All three changed words have weight zero. A sum of single-site functions has zero mixed second difference on these four words, hence the original weight is zero as well. This proves the assertion. In particular there is no universal matrix-independent integer sign or odd-prime weight realizing a nonzero constant degree by summing on fibers. Weights chosen from the coupling, topological reductions with extra output types, and nonuniform residues per target require separate arguments.

@@ -13,19 +13,19 @@ On a satisfying labeling, activate precisely the chosen symbols. Conversely, fro
 ## BO-MOMENT. One local kernel dimension per passed test
 
 Write S(w) for the number of passed tests. For each affine test q(w)=0 form the scalar matrix [q(w)]. For a product test ab=0 use the matrix
-$$
+```math
  B_{ab}(w)=\begin{pmatrix}1&a\\ b&0\end{pmatrix}.
-$$
+```
 Each matrix has nullity one when its test passes and zero when it fails. For the second matrix its first column is nonzero and its determinant is ab. A product with a=b still satisfies this calculation. Fix a positive integer k. Form the block diagonal A(w) containing k copies of every local matrix. It is square of dimension B=k(V+2F) and has nullity kS(w). Define n=m+B and the quadratic map
-$$
+```math
  \pi(w,x)=(w,A(w)x),\quad x\in\mathbb F_2^B.
-$$
+```
 The cubic is f(u,w,x)=u·π(w,x), with u of length n, so N=2n. A proof bit w enters its own tag and at most k(1+dL) more monomials. Every u or x bit enters at most max(L+1,3) monomials. All terms contain one u and at most one bit from each of the w,x groups. Each local block is printed by listing its entries, so the work and number of monomials after the PCP step are O(kM) at fixed alphabet and d.
 
 Every nonempty fiber over a tagged w is an affine subspace of size 2^{kS(w)}. To obtain the fourth moment, average the phase against a Walsh character and sum over u. The normalized Fourier coefficient at (a,b) becomes 2^{-n} times the signed character sum on the fiber π^{-1}(a). Summing its fourth power over b gives 2^{-3n} times the number of ordered zero-sum quadruples in that fiber. An affine fiber of size s contributes s³ such quadruples. Regrouping by first point in each quadruple yields the exact identity
-$$
+```math
                   Z(f)=2^{-2n}\mathbb E_w 4^{k S(w)} .
-$$
+```
 This positive enumerator records the whole satisfaction histogram at a fixed parameter. In particular the rank average of the untagged, separately affine phase u'·A(w)x also has the simpler exact expression 2^{-B} E_w 2^{kS(w)} by summing over u' of length B.
 
 A YES input has Z at least 2^{-2n-m+2kM}. A NO input has Z at most 2^{-2n+2k(1−δ)M}. Choose a fixed k with 2kδ≥L+2. The logarithms of these thresholds differ by at least 2M, and N≤2(L+2k)M. Choosing rational c>0 with 2cN<2M leaves disjoint approximation intervals. For example compare the logarithm returned to the integer exponent −2n−m+2kM−M, which is at distance at least M from either true threshold. The same gap argument applies to the ordinary rank average with a larger fixed k and the adjusted thresholds. Polynomial-time estimation on all of these bounded-occurrence cubics within 2^{cN} therefore implies P=NP. The converse follows from the positive #P fourth-moment predicate and Stockmeyer approximate counting under P=NP. The constants need only be fixed once from the PCP parameters. The number of bits is O(s(log s)^{O(1)}) using the short-PCP construction above. [General counting predicate and converse](cubic-fourier-accuracy.md#fa-accuracy-exact-arithmetic-approximation-and-an-equivalent-target)

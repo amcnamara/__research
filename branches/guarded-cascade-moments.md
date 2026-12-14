@@ -1,17 +1,17 @@
 # Which shared-variable information survives a directed guarded continuation
 
 Iteration 14. An exterior word z may belong to an arbitrary family E. Attach arbitrarily many private Boolean variables x subject to directed affine guards
-$$
+```math
                   x_i((Ax)_i+m_i(z))=0,
-$$
+```
 where the marks m are affine in z and the internal A can be nonsymmetric. There are k affine readouts shared across (z,x). The exterior has no new guards depending on x. Two exterior families are indistinguishable by **all** such continuations exactly when they meet the same affine flats of codimension at most k. This applies to a single joint readout budget across the entire continuation. When z is unrestricted, a universal list of size 2^{O(k)}(dim z+1)^2 suffices to choose it, even with dense correlations in its marks. Structured exterior domains can require order (dim z)^k actual representatives. [Earlier affine sections](flat-identification.md) · [Reciprocal context and pin compression barrier](pin-broadcast.md)
 
 ## GC-FLAT. Exact equivalence against arbitrary private continuations
 
 Fix any locally feasible (z₀,x₀), writing S for the support of x₀. On S take a binary diagonal D such that B=A[S]+D is invertible. Successively choose diagonal entries to make the leading principal determinants one. The next coefficient of the new diagonal entry is the preceding determinant, so this works without symmetry. Give every exterior word an extension
-$$
+```math
         x_S(z)=\mathbf1+B^{-1}(m_S(z)+m_S(z_0)),\qquad x_{\bar S}(z)=0 .
-$$
+```
 The entries of x(z) are affine. At any entry that stays one, the self-diagonal term applied to x_S(z)+1 vanishes, and A[S]1=m_S(z₀) proves its guard. All other guards hold at zero. This section passes through the original witness. Any k affine readouts pull back to at most k affine equations in z. Therefore every accepted exterior word lies on a wholly accepted affine flat of codimension at most k, relative to the full exterior cube before intersecting E. This proof also permits an arbitrary affine constant in the readouts. Earlier FI-COMPONENT constructs a covering family of such sections by recursive support deletions. Here no enumeration of sections or supports is required.
 
 If E and E' meet precisely the same such flats, every feasible continuation over E has an accepted section flat meeting E', and the reverse follows symmetrically. Conversely take a distinguishing flat, omit all private variables, and use its at most k equations as readouts. Thus the equivalence is exact. With unrestricted exterior variables apply the constructive affine-flat sample CP-SAMPLE once in their full dimension. For each sampled point run the local decision/search routine for its now fixed marks and induced readouts. A hit produces a witness. The total is 2^{O(k)} times a polynomial in exterior dimension times the local cost. Neither the number of private blocks nor the rank of the exterior-to-private matrix is in this exponential; their evaluation and internal search still have to be paid for. More generally the same result applies to any supplied affine exterior space after parametrization. [Universal sample](cactus-port-samples.md)

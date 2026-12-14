@@ -8,13 +8,13 @@ There are two cliques on eighteen vertices each. In their cross matrix the six d
 
 As in [the ordered extraction](hall-witness-switches-on-ordered-triangular-block-hosts.md), extract the unique decisive block and a local four-set by a fixed order, even when more names come from that block. Any change of this answer implies a change of the actual word. Order inputs by inclusion of permissions. Write $L$ for the maximum number of runs of identical extracted answers on a descending positive chain from a given input, including its initial run. It weakly decreases on restriction, strictly on any change. The selector can depend on every input bit, can change while a previous answer remains valid, and can return to any previous block.
 
-Assume for contradiction that $L\le32$ at the top. We use the following [earlier two replies](one-missing-prefix-on-six-aligned-hall-pairs.md#two-later-answers-from-the-original-full-blocks) and the [independent prefix check](which-prefix-families-avoid-the-sixth-hall-loss.md).
+Assume for contradiction that $`L\le32`$ at the top. We use the following [earlier two replies](one-missing-prefix-on-six-aligned-hall-pairs.md#two-later-answers-from-the-original-full-blocks) and the [independent prefix check](which-prefix-families-avoid-the-sixth-hall-loss.md).
 
-* Order the blocks by the six selected losses. In each block two alternative punctures $P_1,P_2$ delete aligned cells, with masks 510 and 509 after relabeling. Their common restriction $D=508$ and both punctures have price four. The full mask $F=511$ has price five.
+* Order the blocks by the six selected losses. In each block two alternative punctures $`P_1,P_2`$ delete aligned cells, with masks 510 and 509 after relabeling. Their common restriction $D=508$ and both punctures have price four. The full mask $F=511$ has price five.
 * Omit the five-position prefixes starting with 1111. The remaining thirty prefixes $x$ have inputs $A(x)$ with the first five punctures and the last block still full. Each costs at most 27. There is an answer $H$ on the last block such that for every pair of the five positions, one setting of the pair gives $H$ on all its remaining extensions. Both punctures of the last block lose $H$.
-* An input with the first five positions all at $D$ and the last still full costs at least $5\cdot4+5+1=26$ by the [full-block bound](a-restricted-descent-before-six-free-hall-blocks.md#which-settings-must-survive-a-deletion).
+* An input with the first five positions all at $D$ and the last still full costs at least $`5\cdot4+5+1=26`$ by the [full-block bound](a-restricted-descent-before-six-free-hall-blocks.md#which-settings-must-survive-a-deletion).
 
-Call $x$ **paid** if $L(A(x))\le26$ or its name is $H$. Each paid prefix has both terminal costs at most 26. For every pair of the first five positions some setting has exclusively paid extensions among the thirty. We impose no other condition on which prefixes are paid. In particular there is no assumption that the set of unpaid prefixes is inclusion-maximal.
+Call $x$ **paid** if $`L(A(x))\le26`$ or its name is $H$. Each paid prefix has both terminal costs at most 26. For every pair of the first five positions some setting has exclusively paid extensions among the thirty. We impose no other condition on which prefixes are paid. In particular there is no assumption that the set of unpaid prefixes is inclusion-maximal.
 
 ## A common name at the earlier intersection
 
@@ -25,7 +25,7 @@ Consider any test input $t$ of level at least 26 below all terminal extensions i
 1. all substituted labels in $C$ agree,
 2. if there is a paid member, this label must be the actual name at $t$.
 
-Indeed every paid extension has level 26 and reads the name at $t$. For an unpaid prefix $x$ in $C$ and a paid prefix $y$ there, form the intersection $r$ of $A(x)$ and $A(y)$. We have $t\le r$ and $a\le r$. If $A(y)$ has level at most 26 then so does $r$. Otherwise it reports $H$, whereas $A(x)$ does not, so $r$ cannot have level 27 either. Hence $a,r,t$ all have level 26 and their names are identical by the two comparisons with $r$. This forces $W$ on the whole set. If there is no paid extension all labels agree by definition.
+Indeed every paid extension has level 26 and reads the name at $t$. For an unpaid prefix $x$ in $C$ and a paid prefix $y$ there, form the intersection $r$ of $A(x)$ and $A(y)$. We have $`t\le r`$ and $`a\le r`$. If $A(y)$ has level at most 26 then so does $r$. Otherwise it reports $H$, whereas $A(x)$ does not, so $r$ cannot have level 27 either. Hence $a,r,t$ all have level 26 and their names are identical by the two comparisons with $r$. This forces $W$ on the whole set. If there is no paid extension all labels agree by definition.
 
 The [Lean proof](../lean/VirtualHallAnswer.lean) checks the assertion at any threshold $k$, here 26. The two comparisons through $r$ avoid assuming that $a$ and $t$ are comparable. No physical choice, order, or symmetry is imposed at an unpaid terminal.
 

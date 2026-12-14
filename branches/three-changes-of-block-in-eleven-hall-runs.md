@@ -6,7 +6,7 @@ There is a rigid constraint at the first two deletions. The first two reports mu
 
 ## What the original reports allow
 
-The row and column shores are cliques on six names each. Cross permissions form an ordered pair of arbitrary $3\times3$ matrices, with all cells below the block diagonal allowed and all above it forbidden. Inputs are the eighteen free bits. Each positive output names any seven-clique. Negative outputs may be arbitrary throughout the lower bound. Run length here counts consecutive constant segments of the **full named output**, on positive chains formed by deleting permissions. Count a change of block separately whenever the selected diagonal block changes. A change of names inside one block contributes to the run count alone.
+The row and column shores are cliques on six names each. Cross permissions form an ordered pair of arbitrary $`3\times3`$ matrices, with all cells below the block diagonal allowed and all above it forbidden. Inputs are the eighteen free bits. Each positive output names any seven-clique. Negative outputs may be arbitrary throughout the lower bound. Run length here counts consecutive constant segments of the **full named output**, on positive chains formed by deleting permissions. Count a change of block separately whenever the selected diagonal block changes. A change of names inside one block contributes to the run count alone.
 
 In any legal seven-set the first used row block equals the last used column block by the order and the size. This tag supplies at least four vertices, possibly more. Trimming its local report deterministically to four can only decrease the number of runs and keeps the tag. Conversely, a four-set extends by taking all earlier columns and all later rows. The [independent reader](../experiments/check_three_changes_of_block_in_eleven_hall_runs.py) tests all 792 original sets before using this simplification. Exactly 72 can occur, with 30 using just four local names. We use the entire required rectangle of every actual report when forcing the first deletions.
 
@@ -32,16 +32,16 @@ The stripe checker selects all vertex covers in (1), pruning a prefix only when 
 
 ```math
 \begin{pmatrix}
-u&u&u&u\\
-u&v&u&v\\
-v&v&v&v\\
+u&u&u&u\\[0pt]
+u&v&u&v\\[0pt]
+v&v&v&v\\[0pt]
 u&v&u&v
 \end{pmatrix}
 \qquad\text{or}\qquad
 \begin{pmatrix}
-u&u&u&u\\
-u&v&u&v\\
-v&v&v&v\\
+u&u&u&u\\[0pt]
+u&v&u&v\\[0pt]
+v&v&v&v\\[0pt]
 v&u&v&u
 \end{pmatrix}.
 ```
@@ -50,7 +50,7 @@ In particular both original rectangles were squares and used exactly four local 
 
 ### A restriction that separates the phases
 
-For the right matrix, set cyclic cell indices to $0,1,4,3$ in row-major order. The row favorites are $54,46,45,53$ in six-bit local vertex numbering with rows first. The nineteen by eight mask product in `check_the_compulsory_stripes_in_eleven_hall_runs.py` contains these punctures and lies below their pairs. On this restriction alone choose any legal local four-set at each point with either tag, enforcing the right matrix at just the sixteen corners. All 152 points are positive. Use a level between the price sum and nine, with no further cap. Each cover has a flag forced when the upper report differs from the lower. Require weak decrease and a strict decrease under this flag. The binary threshold array encodes $L\ge k$ with fixed truth at and below the floor and fixed falsehood at ten. Comparisons through covers suffice.
+For the right matrix, set cyclic cell indices to $0,1,4,3$ in row-major order. The row favorites are $54,46,45,53$ in six-bit local vertex numbering with rows first. The nineteen by eight mask product in `check_the_compulsory_stripes_in_eleven_hall_runs.py` contains these punctures and lies below their pairs. On this restriction alone choose any legal local four-set at each point with either tag, enforcing the right matrix at just the sixteen corners. All 152 points are positive. Use a level between the price sum and nine, with no further cap. Each cover has a flag forced when the upper report differs from the lower. Require weak decrease and a strict decrease under this flag. The binary threshold array encodes $`L\ge k`$ with fixed truth at and below the floor and fixed falsehood at ten. Comparisons through covers suffice.
 
 This is necessary under any full solution, by trimming and keeping its original levels. The resulting 2,519-variable formula has 17,887 clauses. A replay of 1,341 additions with 4,934 positive unit hints ends in the empty clause. For the left matrix the checker satisfies the same clauses except for the four changed corner prescriptions by restricting a complete new selector and computing the heights on this suborder. There is no assumption about how soon a change is made. In particular one cannot identify two parallel low edges merely because they touch a corner. Their common restriction can lose another unit of price. The eight left-matrix variants are attained by the legal permutations and the two orientations below.
 
@@ -58,8 +58,8 @@ This is necessary under any full solution, by trimming and keeping its original 
 
 Here is the common step. Hold the companion fixed. Take a collection of peaks reporting the active block and all their restrictions where the active block remains feasible. Suppose this local domain by itself needs height at least $r$ on some peak and the companion-only point has level $z$. If every peak has level strictly less than $r+z$, **two more tag changes occur below some peak**. Indeed, if all choices persist in the active block, every level on the domain is at least $z+1$ by erasing that block. Subtracting $z$ gives a local positive ranking of cost less than $r$, impossible. So some descendant abandons that block while it is still feasible. Erase the companion to force the return.
 
-* Some puncture of the first square has level at least five with B empty, by the aligned-pair rule. Fix this A input. The one peak with B full reports B at ten. Use $r=6$ for B and $z\ge5$. The two further changes follow the initial A to B step. This proves the unconditional three-change minimum for optimal rules.
-* If the corners report A, choose a B puncture of the second square with B-only cost at least five. Use all four A punctures as peaks. Their union of lower cones on A needs $r=5$ somewhere by the aligned-pair rule. Each corner costs nine and $z\ge5$. The two further changes now follow an A to B to A prefix. This gives four.
+* Some puncture of the first square has level at least five with B empty, by the aligned-pair rule. Fix this A input. The one peak with B full reports B at ten. Use $r=6$ for B and $`z\ge5`$. The two further changes follow the initial A to B step. This proves the unconditional three-change minimum for optimal rules.
+* If the corners report A, choose a B puncture of the second square with B-only cost at least five. Use all four A punctures as peaks. Their union of lower cones on A needs $r=5$ somewhere by the aligned-pair rule. Each corner costs nine and $`z\ge5`$. The two further changes now follow an A to B to A prefix. This gives four.
 
 Both arguments concern a worst chain for tag changes. They do not require that the same chain also maximize changes of individual names. [TwoFurtherHallSwitches.two_changes](../lean/TwoFurtherHallSwitches.lean) checks the common argument from the stated local lower bound, peak cover, active and companion restrictions, tag and level laws. It uses `propext`, `Classical.choice` and `Quot.sound`. The grid classification, finite prices, clause translation, RUP replay and circuit tests are separate executable or mathematical checks.
 

@@ -24,12 +24,12 @@ For every selection the first service row, in one-based labels $(946,947,948)$, 
 
 ## Adversarial error at the separated endpoints
 
-Using the parent multiplicities, put $s=(1+r)^5$ for root odds $r$. The fraction of XOR ones at the floor is $(320+s)/(320+65s)$, decreasing in $s$. The [calibrated heat error](one-exceptional-triangle-at-the-degree-six-prism-marker.md#relative-counts-and-the-conditional-implication) is below $2^{-217}$, enough to preserve the quoted $0.7856$ and $0.2528$ physical bounds. For the decision test use the looser total error $e=1/4+1/4096$. Direct rational comparisons give
+Using the parent multiplicities, put $s=(1+r)^5$ for root odds $r$. The fraction of XOR ones at the floor is $(320+s)/(320+65s)$, decreasing in $s$. The [calibrated heat error](one-exceptional-triangle-at-the-degree-six-prism-marker.md#relative-counts-and-the-conditional-implication) is below $`2^{-217}`$, enough to preserve the quoted $0.7856$ and $0.2528$ physical bounds. For the decision test use the looser total error $e=1/4+1/4096$. Direct rational comparisons give
 
 ```math
 \begin{aligned}
  r=13/200 &: \quad \frac{102838427732293}{130897802599045}-e
-      >0.53539>13/25+3/200,\\
+      >0.53539>13/25+3/200,\\[0pt]
  r=73/100 &: \quad \frac{3354963892093}{13272652986045}+e
       <0.50302<13/25-3/200 .
 \end{aligned}

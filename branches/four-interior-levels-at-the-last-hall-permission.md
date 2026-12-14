@@ -4,7 +4,7 @@ The six corner levels and all eighteen reports together can lose the answer to a
 
 ## Which terminal data are retained
 
-Use the three price-four peaks 3777, 5777, 6777 in hexadecimal, with row-major permissions. For the row block let $a,b$ be the first two peaks. For the column block let $p,q,r$ be the three in order. Write $s=a\cap b$ and abbreviate a column intersection by juxtaposition. The eighteen points are
+Use the three price-four peaks 3777, 5777, 6777 in hexadecimal, with row-major permissions. For the row block let $a,b$ be the first two peaks. For the column block let $p,q,r$ be the three in order. Write $`s=a\cap b`$ and abbreviate a column intersection by juxtaposition. The eighteen points are
 
 ```math
 \{a,b,s\}\times\{p,q,r,pq,pr,qr\}.

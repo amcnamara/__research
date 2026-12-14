@@ -5,11 +5,11 @@ Iteration 23. From a width-three CNF one obtains a sparse rational bivariate pol
 ## RC-PAIR. A complex primitive-root encoding without extension-field tags
 
 Use distinct odd primes p₁,…,pₙ of polynomial numerical magnitude and put L=∏pᵢ. Write ζ for a specified primitive L-th root. For each prime set d=L/p, write χ for its quadratic character and define
-$$
+```math
 D_p(X,Y)=\frac{\chi(-1)}{p}
   \left(\sum_{a=1}^{p-1}\chi(a)X^{da}\right)
   \left(\sum_{b=1}^{p-1}\chi(b)Y^{db}\right).
-$$
+```
 For units t,s modulo L, the two factors at (ζᵗ,ζˢ) are χ(t)g and χ(s)g for the same local quadratic Gauss sum g. Its square equals χ(−1)p. One direct proof is to conjugate the sum, giving its conjugate χ(−1)g, and use geometric-series orthogonality to compute |g|²=p. Thus D_p equals χ(ts) at the primitive pair. The local signs vary independently by CRT; for each fixed s every sign word has exactly φ(L)/2ⁿ choices of t.
 
 For each literal choose the sign making (1±D_p)/2 its falsity indicator. Multiply the at most three factors for each clause, and sum over clauses. The sparse bivariate rational coefficient list, after reducing exponents modulo L in both positions, has polynomial bit length; each clause multiplies at most three polynomial-sized lists and each coefficient has polynomial bit length even after combining terms. For each primitive pair F is exactly the number of violated clauses. Each row and column of its primitive evaluation matrix therefore has exactly φ(L)·#SAT/2ⁿ zeros. The pair construction is independent of Dirichlet-GRH, finite-characteristic zero testing and numerical cancellation. The absolute mathematical gap in its minimum is one. An explicit unit t gives a polynomial-size certificate for a root, and 3SAT gives NP-completeness of deciding existence even with the displayed numerical promises. The relative sign formula uses a standard quadratic Gauss sum. [Gauss-sum identity, Conrad, §2](https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gausssums.pdf)
@@ -19,16 +19,16 @@ Equivalently, view F as a polynomial in X with coefficients given as sparse expr
 ## RC-ORBIT. Recognize small projective coefficient orbits from the sparse input
 
 For a rational Laurent polynomial T in k variables at independent primitive roots of the same factored L, universal vanishing is deterministically decidable in time polynomial in its sparse encoding for fixed k. Write T=ΣᵢcᵢZ^{eᵢ}. The sum of its squared absolute values is
-$$
+```math
 \sum_{i,j} c_i c_j \prod_{h=1}^k c_L(e_{ih}-e_{jh}),\qquad
 c_L(a)=\sum_{u\in(\mathbb Z/L)^\times}\zeta^{ua}.
-$$
+```
 At squarefree L the rational integer c_L(a) is the product of p−1 over primes p dividing a and −1 over the others. This follows by CRT and the sum of the nonconstant p-th roots. The norm is zero precisely when all evaluations vanish. Rational arithmetic and its bit lengths are polynomial. At one specified relative shift u apply the one-variable norm to F(T,Tᵘ). Vanishing at (ζ,ζᵘ) is equivalent to vanishing on all conjugate pairs (ζᵛ,ζᵘᵛ).
 
 For each unit u regard F(X,ζᵘ) as a vector indexed by primitive X. Identify two nonzero vectors when they differ by a nonzero scalar, and give the zero vector its own class. These are equivalence classes of actual values. To compare u and v, test zero vectors first. Otherwise test the universal identity
-$$
+```math
  F(X,Y^u) F(X',Y^v)-F(X',Y^u)F(X,Y^v)=0
-$$
+```
 on three independent primitive roots. Testing at Y=ζ and all X,X' would suffice by rational Galois conjugacy, hence the norm implements exactly this comparison. This test accounts for all cancellations after reduction by the cyclotomic polynomials. Conjugating Y and permuting the X rows simultaneously shows that the full unit group acts on the equivalence classes by multiplication of u. Enumerate the orbit by breadth-first traversal, retaining a representative for each projective vector. For the smooth prime list, generators are obtained deterministically by trial in each finite residue group and CRT, with cost polynomial in Σp. At each representative test F(ζ,ζᵘ)=0. Members of the same projective class agree on this zero test. All pairs reduce by simultaneous conjugacy to this search.
 
 If the actual orbit has h elements, the running time is polynomial in h and the sparse input including Σp, with no supplied field or symmetry group. For a prescribed cap H, traversal either completes or proves that h>H. Coefficients in a polynomial-degree subfield suffice for a small orbit; common cyclotomic scalar factors can have arbitrarily larger coefficient fields without increasing h. Conversely the RC-PAIR sum of n separate unary violation indicators has a unique minimum sign word. Adding the constant one makes it strictly positive with the same unique minimizer. Its coefficient orbit has exactly 2ⁿ projective classes in both versions, since translating the signs shifts the minimizer and positive proportional profiles permute the same finite multiset of values with scale one.

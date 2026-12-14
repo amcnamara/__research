@@ -22,11 +22,11 @@ Use the earlier amplified instances, with the switch $z$ read at the private pos
 ```math
  (z,s_z,\neg b),\qquad s_z=b-z.
 ```
-These values are available as first-class slots by taking the corresponding first-split edges. The three default-zero quantities $z,s_z,b$ and the primary bits $A,B,y$ vanish on the separate guard default. Select distinct slots for the following tests. In the middle row one can use the actual tap as one of the two images, exchanging the two opposite rails instead on the inverted print.
+These values are available as first-class slots by taking the corresponding first-split edges. The three default-zero quantities $`z,s_z,b`$ and the primary bits $A,B,y$ vanish on the separate guard default. Select distinct slots for the following tests. In the middle row one can use the actual tap as one of the two images, exchanging the two opposite rails instead on the inverted print.
 
 | Equality | Constant words kept | Nonconstant words kept |
 |---|---|---|
-| $s_z=A$ | neither | $z=0$ |
+| $`s_z=A`$ | neither | $z=0$ |
 | $b=y$ | all one | $y=1$ |
 | $B=z$ | both | $z=0$ |
 
@@ -34,15 +34,15 @@ On nonconstant words $AB=10$ and $b=1$. The blue fork precludes $y=z=1$, so all 
 
 ## The original two-name law
 
-Let $W$ count the surviving primary words and let $N$ count the logical spins. The default survives once at XOR zero, all surviving primary words once each at XOR one, after cancelling the same [logical and physical factors](two-directed-choices-at-the-six-regular-guarded-prism.md#transfer-to-the-signed-pair). In particular the circuit still has three uses per source and two service edges per source. No extra factor rewards traversing the long cycle twice. The first name is fair conditional on the XOR. The registered positive-temperature probability of XOR one lies within $2^{-13N-217}$ of $W/(1+W)$.
+Let $W$ count the surviving primary words and let $N$ count the logical spins. The default survives once at XOR zero, all surviving primary words once each at XOR one, after cancelling the same [logical and physical factors](two-directed-choices-at-the-six-regular-guarded-prism.md#transfer-to-the-signed-pair). In particular the circuit still has three uses per source and two service edges per source. No extra factor rewards traversing the long cycle twice. The first name is fair conditional on the XOR. The registered positive-temperature probability of XOR one lies within $`2^{-13N-217}`$ of $W/(1+W)$.
 
-To find $c$, restore the precursor, use the signed inverse on its input guard and evaluate both constant words on the recovered slots. For any promised input with this $c$, one has $c\le W\le 2^N$. Write $r_c=1/(2(c+1))$. Use the XOR probability
+To find $c$, restore the precursor, use the signed inverse on its input guard and evaluate both constant words on the recovered slots. For any promised input with this $c$, one has $`c\le W\le 2^N`$. Write $`r_c=1/(2(c+1))`$. Use the XOR probability
 ```math
  1-r_c-2^{-(N+3)}.
 ```
-At the lower endpoint the downward shift more than pays for the thermal error. At the upper endpoint the unused distance $1/(2^N+1)$ exceeds the shift plus the same error. This proves strict error below $r_c$ at each finite size. A rational Bernoulli draw takes expected polynomial time. A bounded-time rounding within $2^{-(N+5)}$ also fits.
+At the lower endpoint the downward shift more than pays for the thermal error. At the upper endpoint the unused distance $1/(2^N+1)$ exceeds the shift plus the same error. This proves strict error below $`r_c`$ at each finite size. A rational Bernoulli draw takes expected polynomial time. A bounded-time rounding within $`2^{-(N+5)}`$ also fits.
 
-On NO the center of the thermal interval is $c/(c+1)$. On YES it is at least $1-6^{-k}$. Choose $k$ on the original amplification schedule growing at least linearly in the SAT length. As the complete input has polynomial length, any inverse-polynomial improvement over $r_c$ separates the mean XOR from $1-r_c$ on opposite sides by an inverse polynomial. Independent repetitions decide SAT with bounded error. The [weighted approximate-counting converse](reading-a-serial-prism-branch-with-two-unobserved-names.md#normalization-and-decision) again applies if SAT is in BQP. This is a sampling equivalence. It does not settle the premise or yield an unconditional complexity separation.
+On NO the center of the thermal interval is $c/(c+1)$. On YES it is at least $`1-6^{-k}`$. Choose $k$ on the original amplification schedule growing at least linearly in the SAT length. As the complete input has polynomial length, any inverse-polynomial improvement over $`r_c`$ separates the mean XOR from $`1-r_c`$ on opposite sides by an inverse polynomial. Independent repetitions decide SAT with bounded error. The [weighted approximate-counting converse](reading-a-serial-prism-branch-with-two-unobserved-names.md#normalization-and-decision) again applies if SAT is in BQP. This is a sampling equivalence. It does not settle the premise or yield an unconditional complexity separation.
 
 ## Why preserving a nonconstant assignment changes the conclusion
 
@@ -54,7 +54,7 @@ This part applies to any last-to-first transposition in the stated serial image.
 
 Consequently at most six primary coordinates suffice to keep the equality true, provided the new word still passes the original clauses. Fix one surviving nonconstant word and its route core. In each pool the admissible switches form independent sets on the eligible sites. The initial exit forces the first site ordinary. A switched head requires a compatible fixed successor. Consecutive switches are forbidden by the ordinary predecessor of their first run. Every other live restriction between switches comes from an inactive head with two pool successors. Each site occurs in at most three such pairs by the sorted doubled list, so its closed neighborhood contains at most six sites, including the site itself.
 
-Keep one lock filling, losing a factor of four. Of the at most six tested coordinates, any ineligible pool sites are automatically fixed. For the remaining tested pool sites $T$ use their witnessed values. Delete from an arbitrary independent set all vertices in the union of their closed neighborhoods, then insert just the witnessed switches in $T$. These are compatible with each other and have no surviving neighbors. Outside the cleared set the original independent set is recovered. Thus a factor of at most $2^{6|T|}$ is lost.
+Keep one lock filling, losing a factor of four. Of the at most six tested coordinates, any ineligible pool sites are automatically fixed. For the remaining tested pool sites $T$ use their witnessed values. Delete from an arbitrary independent set all vertices in the union of their closed neighborhoods, then insert just the witnessed switches in $T$. These are compatible with each other and have no surviving neighbors. Outside the cleared set the original independent set is recovered. Thus a factor of at most $`2^{6|T|}`$ is lost.
 
 [SerialPrismContactPins.repair](../lean/SerialPrismContactPins.lean) verifies this last counting step with the existing independent-set definition, conditional on the graph hypotheses. The pinned Lean 4.19.0 build at mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` passed with trust zero. Its reported axioms are propext, Classical.choice and Quot.sound. From [the full active core bound](paying-for-unknown-blue-forks-from-one-viable-prism-core.md#every-active-core-pays-for-all-masks), for $f$ blue forks and $L$ literal sites one thus retains at least
 ```math

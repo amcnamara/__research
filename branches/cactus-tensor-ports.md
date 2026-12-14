@@ -11,9 +11,9 @@ View a connected one-attachment piece as a linear map from its attachment bit in
 ## CA-CYCLE. Removing the tree restriction
 
 In a cubic cactus the distinct cycle blocks are vertex-disjoint. Collapse each cycle to a single node. The bridges and isolated noncycle vertices form a tree of blocks. A cycle has 2k vertices, alternating variables and clauses, with k≥2 for a simple incidence graph. Each vertex has one remaining port for its third edge. In cyclic order denote these port bits by xᵢ at a variable and zᵢ at the following clause. The open cycle tensor is one exactly on
-$$
+```math
       x_i+x_{i+1}\le1,\qquad z_i=1-x_i-x_{i+1}
-$$
+```
 with cyclic indices, and zero elsewhere. The equality node determines its two internal bits; there is exactly one internal extension on the indicated boundary words.
 
 Every one-port flattening of this cycle has rank two. Each value occurs, and the other ports determine the omitted one. For zᵢ this follows from its two neighboring variables. For xᵢ it follows from the preceding constraint and variable. Across two adjacent ports xᵢ,zᵢ versus the rest, exactly the three values (0,0),(0,1),(1,0) occur. They have disjoint nonempty sets of completions because the other ports determine both xᵢ and zᵢ. This flattening has rank three, including on a four-cycle.

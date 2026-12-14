@@ -3,9 +3,9 @@
 ## GR-CONTRACT. An arbitrary exterior contraction has a sharp density bound
 
 For an alternating n-form T over F₂ let D(T) be the probability that its value on n independent uniform row vectors is one. Write p_n=∏_(j=1)^n(1−2^(−j)), p_0=1, and d(T)=D(T)/p_n. Then
-$$
+```math
                   d(T)\ \ge\ d(\iota_v T)
-$$
+```
 for any v, including directions that combine arbitrarily many physical literal labels. The factor before normalization is sharp, attained on a nonzero decomposable form with nonzero contraction. The assertion also treats n=1 with a scalar contraction.
 
 For v nonzero decompose each random row as w_i+s_i v, where all w_i are independent uniform in a complement and s_i are independent unbiased scalars. By alternation the result is an affine linear function of the s_i. Its coefficients on these bits are the (n−1)-minors of the restriction of A=ι_v T to the row map w. Whenever one is nonzero, the conditional probability is exactly one half. These coefficients form an alternating (n−1)-form on F₂^n whose law is invariant under row operations. Conditional on its being nonzero, it is one on a uniform ordered basis of a uniform hyperplane with probability 2^(n−1)/(2^n−1): in n dimensions this exterior power is the dual determinant representation of the vector space, and the chosen hyperplane has nonzero pairing precisely when it omits the nonzero corresponding vector. The fixed first n−1 coordinate rows have the same probability by invariance. Their unconditional expectation is exactly D(A); the extra v component has no effect on A. Consequently D(T)≥(1−2^(−n))D(A). For decomposable forms D=p_n whenever their factors are independent, proving sharpness.

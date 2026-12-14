@@ -13,15 +13,15 @@ Conversely the forward construction of FR-BELL from an ordinary witness uses onl
 ## FT-KERNEL. The exact nonlinear coordinate test
 
 For k=3 put w_ijh=det(z_i,z_j,z_h), with coefficients indexed by unordered triples and repeated indices giving zero. Local compatibility implies the linear equations
-$$
+```math
                \sum_h A_{ih} w_{ijh}=0\qquad (i\ne j).
-$$
+```
 Their binary kernel K is computable with polynomially many bits. For a *decomposable* w with w_T=1 they are sufficient: det(z_i,z_j,(Az)_i)=0 for every j, and the rows span the whole 3-space. Hence the field and the site row are dependent. Decomposability can be checked directly in the terminal chart: the coordinates indexed by two terminals and one arbitrary site reconstruct its three row entries after normalization; compute and compare every three-by-three minor. This gives an exact 2^d times polynomial decision on a nonempty affine slice w_T=1 of dimension d, with a constructive plane and subsequent graph reductions. It does not assume that one arbitrary vector in the kernel is decomposable.
 
 A six-vertex counterexample to the linear test has adjacency rows (62,49,41,21,11,7) and T=(0,1,2), with binary bits numbered from zero. The last vertex is the inert triangle switch. Before adding it, vertex 0 is universal on a four-vertex path with endpoints 1,2. With all three pins selected, each endpoint forces its one neighbor on that path. Both internal path vertices now have degree three. Hence the answer is no. Nevertheless the following w with w_012=1 satisfies every linear equation; the listed unordered triples have coefficient one and all others zero:
-$$
+```math
   012,013,024,035,045,123,124,135,245,345 .
-$$
+```
 This also exhibits a coordinate missed by the span of all compatible decomposable trivectors despite lying in the support of the linear kernel. On the normalized terminal chart there are just 8³ assignments to the three remaining sites; they independently confirm the obstruction.
 
 ## FT-ALL. The same prime family defeats all linear three-plane recodings

@@ -4,16 +4,16 @@ On three named variables the parallel SAT circuit returns a valid flagged assign
 
 ## What a fresh reader gets after a pilot
 
-Fix the formula, its witness set of size $K>0$, the pilot and its selected depth $d$. Write $N=2^n$, $b=2^{n-d}$, and $Z$ for the number of those witnesses in the zero-prefix cell of a fresh uniform affine bijection of the binary cube. Two-transitivity gives
+Fix the formula, its witness set of size $`K>0`$, the pilot and its selected depth $d$. Write $N=2^n$, $`b=2^{n-d}`$, and $Z$ for the number of those witnesses in the zero-prefix cell of a fresh uniform affine bijection of the binary cube. Two-transitivity gives
 
-$$
+```math
  E Z=Kb/N=\lambda,\qquad
  E[Z(Z-1)]=K(K-1)b(b-1)/(N(N-1)).
-$$
+```
 
-For integral $Z$, the indicator of $Z=1$ dominates $Z-Z(Z-1)$ pointwise. At an unclipped calibrated level with $1/8\le\lambda\le1/2$, a single reader therefore has success probability at least $\lambda(1-\lambda)\ge7/64$. At the clipped level $d=n$, the exact answer is $K/N$, at least $1/8$ under the pilot guarantee. With $R$ fresh independent readers the conditional success is $1-(1-\Pr[Z=1])^R$. For a fixed library sampled through its fair index, success is the fraction of its indexed lists containing a singleton. The proof of simultaneous coverage uses a union bound to fix that library before seeing the formula.
+For integral $Z$, the indicator of $Z=1$ dominates $Z-Z(Z-1)$ pointwise. At an unclipped calibrated level with $`1/8\le\lambda\le1/2`$, a single reader therefore has success probability at least $`\lambda(1-\lambda)\ge7/64`$. At the clipped level $d=n$, the exact answer is $K/N$, at least $1/8$ under the pilot guarantee. With $R$ fresh independent readers the conditional success is $`1-(1-\Pr[Z=1])^R`$. For a fixed library sampled through its fair index, success is the fraction of its indexed lists containing a singleton. The proof of simultaneous coverage uses a union bound to fix that library before seeing the formula.
 
-Even at a calibrated mean the entire distribution can depend on witness geometry. In a six-dimensional cube take $d=4$ and the four witnesses $\{0,1,2,3\}$ or $\{0,1,2,4\}$, numbered in binary. The fresh cell is uniform among the 10,416 affine planes. Enumerating them gives respective singleton probabilities $20/93$ and $187/868$ at the same mean $1/4$. A separate dependence test uses a single pilot on a singleton witness. Reusing that pilot for the reader succeeds only when the witness maps to zero, with probability $2^{-n}$. If the pilot stops at $J<n$, the next cell is empty by construction. At $n=9$ an independent reader at that same selected depth succeeds with probability $43691/131072$ averaged over pilots. The single-pilot comparison tests reuse and carries no simultaneous calibration guarantee.
+Even at a calibrated mean the entire distribution can depend on witness geometry. In a six-dimensional cube take $d=4$ and the four witnesses $`\{0,1,2,3\}`$ or $`\{0,1,2,4\}`$, numbered in binary. The fresh cell is uniform among the 10,416 affine planes. Enumerating them gives respective singleton probabilities $20/93$ and $187/868$ at the same mean $1/4$. A separate dependence test uses a single pilot on a singleton witness. Reusing that pilot for the reader succeeds only when the witness maps to zero, with probability $`2^{-n}`$. If the pilot stops at $`J\lt n`$, the next cell is empty by construction. At $n=9$ an independent reader at that same selected depth succeeds with probability $43691/131072$ averaged over pilots. The single-pilot comparison tests reuse and carries no simultaneous calibration guarantee.
 
 ## The received query positions and output words
 

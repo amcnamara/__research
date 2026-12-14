@@ -7,9 +7,9 @@ The graph of a polynomial is the predicate Y=F(X). A field program can test it o
 Let F be a degree-d polynomial in m inputs over a field K with d≥1. Each run of a verifier starts from the input field coordinates, field constants, arbitrary private randomness and a fixed tuple of r Boolean witnesses. It may perform at most s arithmetic operations and zero tests on field expressions, adapting to previous results. Allow any fixed sequence of existential and universal quantifiers over the r bits, with deterministic Boolean control for a fixed random seed. Randomness is drawn outside these quantifiers. The sole way for a field datum to influence a Boolean control bit is an equality test. On each path, division-free arithmetic has multiplicative depth h, so every tested polynomial has degree at most D=2^h. Scalar affine operations may be used at depth zero. We charge operations implementing an affine form by their ordinary circuit cost.
 
 Let U⊂K have H distinct elements. Suppose the verifier accepts with probability at least b on every (x,F(x)) with x∈U^m, and at most a<b on every (x,y) in U^{m+1} with y≠F(x). If
-$$
+```math
                 H(b-a)> 2^r s(d+1)D+1,
-$$
+```
 some individual path computes a nonzero polynomial R(X,Y) divisible by Y−F(X) in K[X,Y]. The path supplies a circuit of size O(s) for R with its witnessed constants. The same argument holds over a common field extension for all computed constants.
 
 Fix a random seed. For each of the 2^r witness tuples, run the program formally twice. The ambient run takes a test as zero precisely for a polynomial identity in K[X,Y]. The graph run takes it as zero precisely when it vanishes after substituting Y=F(X). On uniformly random graph input (x,F(x)) a particular generic graph path can deviate only at one of its ≤s formally nonzero tests. Substitution raises their degree to at most dD. The univariate root bound and induction on the number of variables give probability at most sdD/H of such a deviation. The union over all witness tuples ensures that the entire quantified verdict changes with probability at most 2^r sdD/H. On independent uniform ambient input the analogous bound is 2^r sD/H. An ambient sample satisfies y=F(x) with probability at most 1/H.
@@ -21,9 +21,9 @@ Average these bounds over the random seed. The graph's generic acceptance probab
 ## FG-PREDICT. Coarse scalar predictions give ordinary circuits in any characteristic
 
 Suppose instead that each path takes only X and outputs at most k field elements, expressed by the field registers on that path. Let E be any specified set of possible additive errors. For uniform X in U^m and independent randomness, permit the most helpful choice among all 2^r Boolean witness tuples and k returned register values. If some returned value differs from F(X) by an element of E with probability
-$$
+```math
        \gamma > \frac{2^r}{H}\left(sD+k|E|\max(d,D)\right),
-$$
+```
 then F itself has an ordinary division-free arithmetic circuit of size O(s+1), over the field used by the successful path. This conclusion holds even in fixed characteristic two. No power or quotient of F is extracted.
 
 For each seed and tuple, follow the generic path on X. Outside an sD/H fraction, all actual choices agree with it. Write C_i(X) for its at most k scalar outputs. If none of the polynomials C_i−e−F is identically zero, with e∈E, their combined zero probability is at most k|E|max(d,D)/H. Union over the witnesses and average over seeds. A higher success probability forces one actual generic path and a single error e for which C_i−e=F formally. The corresponding register and final constant subtraction are the claimed circuit. A set of nonzero multiplicative errors works as well, using C_i−eF and a final scalar division. The cardinality of the error set counts in the probability calculation even when it is too large to enumerate. The conclusion is existential and gives no uniform procedure to find that register.
@@ -35,13 +35,13 @@ For example, on F_{2^B} in a supplied binary basis, a Hamming error of at most �
 Write R=(Y−F)^e S with S(X,F(X)) nonzero. If the positive integer e is nonzero in K, then a homogeneous F of degree d has a degree-d border circuit of size O((s+1)(d+1)² log(2+d)) over the algebraic closure. The argument below also returns the whole degree-at-most-d polynomial by extracting all Taylor components at a shift. For characteristic zero, Bürgisser's established general theorem gives a polynomial border bound even for arbitrary factors, arbitrarily high multiplicity and randomized algebraic decision over the full field. We use a direct argument for this linear graph factor, including prime fields when the multiplicity is invertible. [Bürgisser, *The Complexity of Factors of Multivariate Polynomials*, FoCM 2004, author revision correcting Theorem 5.7](https://arxiv.org/abs/1812.06828)
 
 Choose a constant vector A over the algebraic closure with S(A,F(A))≠0. Use two formal variables t and ε and put W=A+tX. Start at Y₀=F(A)+ε. One multiplicity-corrected Newton update is
-$$
+```math
         Y' = Y-eR(W,Y)/R_Y(W,Y).
-$$
+```
 If Δ=Y−F(W), cancellation in the rational-function field gives
-$$
+```math
           Y'-F(W)=\frac{\Delta^2 S_Y(W,Y)}{eS(W,Y)+\Delta S_Y(W,Y)}.
-$$
+```
 The denominator on the right has nonzero constant coefficient at (t,ε)=(0,0). Thus an error of total (t,ε)-adic order 2^j rises to order at least 2^{j+1}. After each update add b_j ε^{2^{j+1}} with b_j a generic field constant. This preserves the accuracy and keeps the next actual denominator R_Y(A,Y(0,ε)) nonzero as an element of K̄(ε). To arrange this, the reduced denominator is a unit and S(A,F(A))≠0. At most one choice of b_j makes Y(0,ε) identically equal to F(A); all other nearby branches are units in the formal ε neighborhood. The initial actual denominator is likewise nonzero. The b_j may be fixed nonuniformly.
 
 Implement the actual arithmetic and the derivative circuit in K̄(ε)[t]/(t^{d+1}). The derivative is obtained by propagating one formal partial derivative through each gate, with constant overhead. Each division is by a t-series whose constant coefficient is a nonzero scalar independent of X. Its inverse truncated to order d is computed by triangular convolution, taking O((d+1)²) field operations. Addition and multiplication of truncated arrays cost at most the same. After j iterations with 2^j>d, take coefficient t^d. The error has no term of total order at most d, so this coefficient is regular in ε and tends to [t^d]F(A+tX)=F(X) for homogeneous F. Each output array entry is computed by a division-free circuit with scalars in K̄(ε), using ordinary scalar inverses for constant terms. This is a border circuit in the specified degree-component sense. Truncation acts on a single variable throughout. For general F, obtain [t^i] for i≤d and sum after translating back by A.
@@ -59,9 +59,9 @@ There is also a direct reduction from claimed-value testing to zero-preserving e
 ## FG-DIGIT. Sharp loss at the Boolean interface
 
 For any univariate Boolean predicate on H field elements with both truth values attained at least L times, a deterministic quantified verifier in this model satisfies 2^r sD≥L. For each witness tuple its generic one-variable path has at most sD exceptional roots. Outside their union its verdict is constant, even after all Boolean quantifiers. A bounded-error randomized extension for balanced predicates loses only a constant factor by averaging over the two truth classes. In particular over F_{2^B}, even a single nonzero coordinate Tr(βx) has two fibers of size 2^{B−1}. Deterministically,
-$$
+```math
                      r+h+\log_2 s\ \ge\ B-1.
-$$
+```
 The trace polynomial Σ_{j=0}^{B−1}(βX)^{2^j} reaches the test by B−1 successive squarings. Its degree 2^{B−1} is minimal for a polynomial realizing that Boolean coordinate because the polynomial of degree below 2^B representing a field function is unique. At the other extreme, B−1 Boolean guesses select a member of the trace-zero hyperplane in a fixed binary basis, after which one equality test suffices. The same lower bound up to one bit applies to parity of the standard integer representative in odd prime fields. This quantifies the cost of interpreting bit access as field operations.
 
 Two uses of Frobenius affect different steps. X^{2^B}−X vanishes on the whole finite field without any formal identity, at depth B. Independently, raising every comparison polynomial to the p-th power in characteristic p preserves its numerical verdict even over the algebraic closure and makes its graph factor's multiplicity divisible by p. Then the multiplicity-corrected formula in FG-ROOT loses its unit denominator. The characteristic-zero conclusion and the all-large-prime conclusion explicitly avoid that assumption on an arbitrary small-characteristic extension tester.

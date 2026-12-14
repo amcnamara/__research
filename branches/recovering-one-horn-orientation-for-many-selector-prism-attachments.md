@@ -10,13 +10,13 @@ Start with the [two-selector reader](eliminating-two-selector-boundaries-in-a-nu
 ```math
  G_i(x)\ \lor\ R_i(y).
 ```
-Here $G_i$ is the disjunction of selector literals in that row and $R_i$ is its remaining clause. At selector word $x$ call the occurrence active when $G_i(x)$ is false. There is no limit on the number of selectors of a part.
+Here $`G_i`$ is the disjunction of selector literals in that row and $`R_i`$ is its remaining clause. At selector word $x$ call the occurrence active when $`G_i(x)`$ is false. There is no limit on the number of selectors of a part.
 
 Grant the [earlier adaptive search](learning-guard-clauses-from-raw-implications.md#an-adaptive-search-for-a-common-horn-orientation) and its pair restrictions for Horn renaming. That separator used implications inside the local problem. Here the local problems need to handle nonbinary rows, arbitrary deletions of occurrences and changing assignments on their own names. The new test certifies the orientation before the first query and can drop some otherwise conflicting pairs.
 
 ## Reusing an interior search
 
-Compile the list of **all** $R_i$ in the part using the [two-sign budget](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md) with a change at a failed branch. Keep occurrence indices. At the root and in each restriction retain every empty row's index as a blocker, then partition all other surviving rows and compile them even if the blocker list is nonempty. A satisfied row has disappeared entirely, with no blocker. Try a q-Horn chart on each piece. Otherwise split at the first name in the established order for which both signs' lists of pieces together strictly decrease the total price
+Compile the list of **all** $`R_i`$ in the part using the [two-sign budget](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md) with a change at a failed branch. Keep occurrence indices. At the root and in each restriction retain every empty row's index as a blocker, then partition all other surviving rows and compile them even if the blocker list is nonempty. A satisfied row has disappeared entirely, with no blocker. Try a q-Horn chart on each piece. Otherwise split at the first name in the established order for which both signs' lists of pieces together strictly decrease the total price
 ```math
  P(e)=e(2e-1),\qquad e=\sum_i\max(0,|R_i|-2).
 ```
@@ -26,26 +26,26 @@ At a query keep just the active occurrence indices. A stored blocker list forbid
 
 ## A simultaneous orientation
 
-Write $h_a$ for the raw bit deemed high on selector $a$. Call a signed literal helpful when it holds at high. Use 2-SAT on the $h_a$ to forbid the following pairs of simultaneous helpful literals on distinct names.
+Write $`h_a`$ for the raw bit deemed high on selector $a$. Call a signed literal helpful when it holds at high. Use 2-SAT on the $`h_a`$ to forbid the following pairs of simultaneous helpful literals on distinct names.
 
-* Any two in one short selector clause or one gate $G_i$.
-* Any one in $G_i$ and one in $G_j$ in the same part when the **signed literal sets** of $R_i,R_j$ are incomparable under inclusion.
+* Any two in one short selector clause or one gate $`G_i`$.
+* Any one in $`G_i`$ and one in $`G_j`$ in the same part when the **signed literal sets** of $`R_i,R_j`$ are incomparable under inclusion.
 
 A repeated literal needs one test against each other name. Opposite literals on the same name can never both be helpful. This is a sufficient, polynomially recognizable condition. Compare also a coarser test that drops the incomparability condition and checks every pair in each part.
 
 Given any pins, initialize the selector bits to low. Include selector pins as ordinary units. Check pure selector clauses, then solve the interiors at the current word and the given private pins. On an interior failure take active tails in order of increasing size, breaking ties by occurrence. Keep a tail only if no kept tail is contained in it. The kept tails are incomparable and every active tail contains a kept one. Consequently the disjunction of the **gates of the kept rows** must hold in every feasible assignment at these pins. Indeed, if all those gates remain false then the new interior must satisfy every kept tail. That would also satisfy every formerly active tail, contradicting this failure. This argument needs only the current pins and does not transfer a conflict to a later, differently pinned query.
 
-The failed clause, whether pure or obtained in this way, is false now and has at most one helpful literal. Every feasible word above the current one must raise that literal's selector. With no helpful literal there is no such word. Inductively every feasible assignment lies above the current word, so this gives exact failure or forces progress. After at most $|S|$ promotions one final check suffices. On success join the selected local witnesses and retain all free primaries. Rejecting a proposed orientation itself makes no assertion of unsatisfiability.
+The failed clause, whether pure or obtained in this way, is false now and has at most one helpful literal. Every feasible word above the current one must raise that literal's selector. With no helpful literal there is no such word. Inductively every feasible assignment lies above the current word, so this gives exact failure or forces progress. After at most $`|S|`$ promotions one final check suffices. On success join the selected local witnesses and retain all free primaries. Rejecting a proposed orientation itself makes no assertion of unsatisfiability.
 
 [`PrismHornSubsumption`](../lean/PrismHornSubsumption.lean) verifies `promotion`, `uniqueHead` and `noHead` without axioms. The premises specify a failed pinned interior, active covering occurrences, and an upper feasible word. The promotion proof extracts a missed signed row from the hypothetical interior and a rising selector in a kept occurrence. Forest construction, the orientation test and the sampler are separate arguments.
 
-Traverse the original primary prefixes using these tests, including names that lose all their constraints. Each input word has its own marked completion. With $W$ such words the floor masses are proportional to $(1,W)$ after the tap inversion. Use the inherited [first replacement and thermal correction](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md#the-returned-pair). The expected number of outputs visited is at most $1+\log(1+W)$ with one possible exhaustion test. The independent floor-zero call in the off-floor arm and the fair final bit are retained. This gives the exact normalized pair at the registered positive temperature and the earlier strict quarter variation guarantee for the short coin under its stated bound. Neither version needs $W$ as input.
+Traverse the original primary prefixes using these tests, including names that lose all their constraints. Each input word has its own marked completion. With $W$ such words the floor masses are proportional to $(1,W)$ after the tap inversion. Use the inherited [first replacement and thermal correction](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md#the-returned-pair). The expected number of outputs visited is at most $`1+\log(1+W)`$ with one possible exhaustion test. The independent floor-zero call in the off-floor arm and the fair final bit are retained. This gives the exact normalized pair at the registered positive temperature and the earlier strict quarter variation guarantee for the short coin under its stated bound. Neither version needs $W$ as input.
 
 ## A growing refusal of the earlier readers
 
-The [test](../experiments/check_horn_search_across_many_prism_selectors.py) uses $k\ge4$ selectors $y_i$ on a cycle. Include $(z,-y_i)$ for each $i$ and a directed implication triangle through $z$ and two more helpers. Thus $z=1$ is possible with every selector pattern. As usual a row denotes a disjunction and minus negates a literal.
+The [test](../experiments/check_horn_search_across_many_prism_selectors.py) uses $`k\ge4`$ selectors $`y_i`$ on a cycle. Include $`(z,-y_i)`$ for each $i$ and a directed implication triangle through $z$ and two more helpers. Thus $z=1$ is possible with every selector pattern. As usual a row denotes a disjunction and minus negates a literal.
 
-For each edge $b=y_i,c=y_{i+1}$ take an independent [42-word cell](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md#a-connected-family-with-an-oversized-child-at-every-scale) with three groups $A,B,C$ of size three indexed from zero. The 27 core rows use one name of each group, all positive when the three indices sum to zero modulo three and all negative otherwise. Add
+For each edge $`b=y_i,c=y_{i+1}`$ take an independent [42-word cell](paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md#a-connected-family-with-an-oversized-child-at-every-scale) with three groups $A,B,C$ of size three indexed from zero. The 27 core rows use one name of each group, all positive when the three indices sum to zero modulo three and all negative otherwise. Add
 ```math
  (y_j,A_0,A_1)\quad(j\ne i,i+1),\quad
  (-b,B_0,B_1),\quad(-c,C_0,C_1).
@@ -54,17 +54,17 @@ For each of $w$ independent private pairs $u,v$ add
 ```math
  (-b,-B_0,u),\qquad (-b,-u,v),\qquad (-b,-v,B_0).
 ```
-At $b=1$ both private bits copy $B_0$. At zero both disappear. Use two more cells. In the first use $(y_1,X_0,X_1)$ on each group $X$. In the last use $(-y_1,X_0,X_1)$ on each group. On the positive instance only, negate $A_0$ in this last contact.
+At $b=1$ both private bits copy $`B_0`$. At zero both disappear. Use two more cells. In the first use $`(y_1,X_0,X_1)`$ on each group $X$. In the last use $`(-y_1,X_0,X_1)`$ on each group. On the positive instance only, negate $`A_0`$ in this last contact.
 
 The deletion test always compiles. In a partly restricted core, all remaining ternary rows form a complete product with each side of size at most three. All other rows are short after removing selectors. If a product remains, splitting a bit on a smallest side leaves at most $2e/3$ excess on each sign. The sum of the two prices is strictly smaller than the old price, even ignoring further separation. This argument applies afresh after any earlier successful split. When a side empties all components have short rows only.
 
-Use raw one as high on the $y_i$ and raw zero on the helpers. All the helpful off-edge contacts within a cell have the same signed tail. The two endpoint gates and all the extra private gates there are unhelpful. The special cells each see only one selector. These choices pass the static test. In contrast, if $H$ selectors have raw one high, the total number of helpful distinct selector names summed over the $k$ ordinary parts is
+Use raw one as high on the $`y_i`$ and raw zero on the helpers. All the helpful off-edge contacts within a cell have the same signed tail. The two endpoint gates and all the extra private gates there are unhelpful. The special cells each see only one selector. These choices pass the static test. In contrast, if $H$ selectors have raw one high, the total number of helpful distinct selector names summed over the $k$ ordinary parts is
 ```math
  H(k-2)+2(k-H)=(k-4)H+2k>k.
 ```
 Thus the coarser test fails for every orientation.
 
-Let $T(a,b,c)$ count internal words of a core when the first pair of each group must have a one unless the corresponding argument is one. In lexicographic order the counts are $0,11,11,25,11,25,25,42$. This follows from the 42 assignments, each having a constant-zero and a constant-one group. The first special cell forces $y_1=1$ and hence all helpers are one. The last forbids that on the negative input. On the positive input its eleven choices have $A$ constant zero. An ordinary cell forbids exactly the case of both endpoints one and some other selector zero. This condition on the selectors is not preserved by coordinatewise majority. Take each endpoint alone and then all selectors together. So even with auxiliary names it cannot be represented by binary clauses, since taking majority of three witnesses preserves every binary clause.
+Let $T(a,b,c)$ count internal words of a core when the first pair of each group must have a one unless the corresponding argument is one. In lexicographic order the counts are $0,11,11,25,11,25,25,42$. This follows from the 42 assignments, each having a constant-zero and a constant-one group. The first special cell forces $`y_1=1`$ and hence all helpers are one. The last forbids that on the negative input. On the positive input its eleven choices have $A$ constant zero. An ordinary cell forbids exactly the case of both endpoints one and some other selector zero. This condition on the selectors is not preserved by coordinatewise majority. Take each endpoint alone and then all selectors together. So even with auxiliary names it cannot be represented by binary clauses, since taking majority of three witnesses preserves every binary clause.
 
 Thus the permitted positive selector settings are all ones and all independent subsets of the cycle containing vertex one. For such a setting the marked weight is
 ```math

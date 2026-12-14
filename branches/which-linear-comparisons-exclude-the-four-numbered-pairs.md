@@ -4,7 +4,7 @@ This linked audit of [the two simultaneous counts](two-missing-residues-after-ev
 
 ## Fix the first total
 
-Freeze the auxiliary counts at sixty. For excess counts $0\le a\le7$, $0\le b,c\le8$, put $x=a+b$, $y=a-b+c$. With fixed sign $\kappa$ and marker trial $\beta$ the two rows require $x$ and $y+4(\beta+\kappa)$ to vanish modulo fifteen. At fixed $x$ write $b=x-a$. Then
+Freeze the auxiliary counts at sixty. For excess counts $`0\le a\le7`$, $`0\le b,c\le8`$, put $x=a+b$, $y=a-b+c$. With fixed sign $`\kappa`$ and marker trial $`\beta`$ the two rows require $x$ and $`y+4(\beta+\kappa)`$ to vanish modulo fifteen. At fixed $x$ write $b=x-a$. Then
 
 ```math
  \max(0,x-8)\le a\le\min(7,x),\qquad y=2a-x+c .
@@ -16,34 +16,34 @@ The possible integer $y$ fill the interval
  I_x=[\max(-x,x-16),\,\min(x+8,22-x)] .
 ```
 
-Indeed successive choices of $a$ shift a length-eight interval by two. The identical bounds hold over the reals. Only $x=0,15$ can pass. Their sections are $[0,8]$ and $[-1,7]$. On a wrong trial the allowed second values $-4,11$ miss both sections. On a correct trial the two hits are $(0,7\kappa)$ and $(15,7\kappa)$. My first check expected only the endpoint word exhibited by the generator. Both placements lift to complete words at each sign.
+Indeed successive choices of $a$ shift a length-eight interval by two. The identical bounds hold over the reals. Only $x=0,15$ can pass. Their sections are $`[0,8]`$ and $`[-1,7]`$. On a wrong trial the allowed second values $-4,11$ miss both sections. On a correct trial the two hits are $`(0,7\kappa)`$ and $`(15,7\kappa)`$. My first check expected only the endpoint word exhibited by the generator. Both placements lift to complete words at each sign.
 
 ## Exact directions for an interval comparison
 
-Let $D_+$ consist of $(0,-4)$ and $(15,11)$, and $D_-$ of $(0,11)$ and $(15,-4)$. Both diagonals have midpoint $(15/2,7/2)$, the center of the placement image. A vertical direction keeps all four. Otherwise normalize the tested form to $x+s y$. Its width is
+Let $`D_+`$ consist of $(0,-4)$ and $(15,11)$, and $`D_-`$ of $(0,11)$ and $(15,-4)$. Both diagonals have midpoint $(15/2,7/2)$, the center of the placement image. A vertical direction keeps all four. Otherwise normalize the tested form to $x+s y$. Its width is
 
 ```math
  W(s)=7|1+s|+8|1-s|+8|s|.
 ```
 
-The coefficients of $a,b,c$ give these three terms. Because the intervals are centered together, a diagonal survives exactly when $15|1\pm s|\le W(s)$ with its own sign. Substitution on the pieces cut by $-1,0,1$ gives the complete result.
+The coefficients of $a,b,c$ give these three terms. Because the intervals are centered together, a diagonal survives exactly when $`15|1\pm s|\le W(s)`$ with its own sign. Substitution on the pieces cut by $-1,0,1$ gives the complete result.
 
 | Slope | Candidates kept |
 | --- | --- |
-| $0<s<2$ | $D_-$ |
-| $-7/4<s<0$ | $D_+$ |
+| $`0\lt s<2`$ | $`D_-`$ |
+| $`-7/4\lt s<0`$ | $`D_+`$ |
 | All other slopes, including the endpoints | Both |
 
 Thus a family of directions rejects exactly when it meets both open ranges. Sum and difference work. The slopes concern the exact image. They do not give a precision guarantee for an approximate test arbitrarily close to a boundary. The original integer tests at slopes one and minus one retain their proved precision.
 
 ## Exact attainment after the same two coordinate tests
 
-Instead ask whether a candidate's value of $p x+q y$ occurs on an integer placement. Here $p,q$ are integers. **One such comparison first suffices at $\max(|p|,|q|)=13$.** Simultaneous negation lets us assume $p\ge0$. An axis alone keeps all four. Suppose $1\le p,|q|\le12$.
+Instead ask whether a candidate's value of $p x+q y$ occurs on an integer placement. Here $p,q$ are integers. **One such comparison first suffices at $`\max(|p|,|q|)=13`$.** Simultaneous negation lets us assume $`p\ge0`$. An axis alone keeps all four. Suppose $`1\le p,|q|\le12`$.
 
-* If $q>0$, the point $(q,11-p)$ has the value of $(0,11)$. In the displayed section $I_q$ its second coordinate is valid except at $(p,q)=(1,1)$. There use $(2,9)$.
-* If $q=-r<0$, use $(r,p-4)$ for the value of $(0,-4)$. The exceptions from $I_r$ are $(p,r)=(1,1),(1,2),(2,1)$. In each case $(2r,2p-4)$ works.
+* If $`q>0`$, the point $(q,11-p)$ has the value of $(0,11)$. In the displayed section $`I_q`$ its second coordinate is valid except at $(p,q)=(1,1)$. There use $(2,9)$.
+* If $`q=-r<0`$, use $(r,p-4)$ for the value of $(0,-4)$. The exceptions from $`I_r`$ are $(p,r)=(1,1),(1,2),(2,1)$. In each case $(2r,2p-4)$ works.
 
-For $13x+y$ the minimum is zero. The candidate value $-4$ is impossible. To realize eleven, $x=0$ gives at most eight and $x\ge1$ gives at least $12x$. Reflection about the midpoint excludes the other two values. The checker tests all 377 nonzero pairs with $0\le p\le13$ and $|q|\le13$. Only $(13,1)$ and $(1,13)$ reject. This uses equality to the value of one of four **already fixed** pairs. A single modular row alone still has a placement.
+For $13x+y$ the minimum is zero. The candidate value $-4$ is impossible. To realize eleven, $x=0$ gives at most eight and $`x\ge1`$ gives at least $12x$. Reflection about the midpoint excludes the other two values. The checker tests all 377 nonzero pairs with $`0\le p\le13`$ and $`|q|\le13`$. Only $(13,1)$ and $(1,13)$ reject. This uses equality to the value of one of four **already fixed** pairs. A single modular row alone still has a placement.
 
 ## Numbered check
 

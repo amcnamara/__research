@@ -9,15 +9,15 @@ Take a topologically ordered system on Boolean bits u₁,…,u_m of AND gates u_
 If necessary bound fanout at constant overhead *per wire* using binary copy trees. A copy has equation w=u AND c with a new private Boolean input c pinned to one. Each internal bit feeds at most two children, the fresh inputs make all copy gates distinct, and the ordinary gates otherwise use their own copies as required. Starting with bounded fan-in the total size stays linear. These copies preserve proof complexity under a literal substitution: assign each copy its source bit and c the constant one. In the other direction propagate the derived equality w=u down each tree and transport the original gate axioms across equality. Thus one can assume each bit is used in boundedly many gates. In what follows m includes all ordinary, copy and pinned bits.
 
 Use independent formal integer exponent vectors A_i, one for each bit. For g=(i,j,z) put
-$$
+```math
         M_g=2A_i+A_j,\qquad B_g=M_g-2A_z .
-$$
+```
 An input atom is one of the A_i (carrying the bit u_i) or B_g (carrying fixed one). All atoms are distinct: the marker's coefficient at its own later output is negative, and the last such output distinguishes two different markers. The M_g are distinct by the choice of signatures.
 
 **Claim.** Among *all* ordered pairs (v,w) of input atoms, the keys 2v+w have exactly the collisions
-$$
+```math
       2A_i+A_j=2A_z+B_g
-$$
+```
 for the gates g. Each of these bins has two terms; every other occupied bin has one. This statement includes all products of two fixed markers and all unmeasured coordinates.
 
 If two different pairs contain a common marker with the same weight 1,2 or 3, cancellation leaves at most one atom on each side of equal weight, hence identical atoms. Otherwise take the latest output z at which the marker weights differ, and let its weight be larger by δ on the left. At coordinate A_z all earlier markers contribute zero. Any common higher marker has already canceled. The raw variable weight at A_z on the left must exceed that on the right by 2δ. The full left pair has weight three, of which at least one belongs to the marker, so δ=1 and the left pair consists exactly of weight-two A_z and weight-one B_g. The right has no B_g. Replacing this left pair by 2A_i+A_j leaves either two raw variable pairs, which have identical positions by independence, or a marker still on the right. In the latter case the same argument against a raw variable pair makes it the tagged pair of a gate with the same M_g, hence of the same gate, which was excluded. No further collisions can occur.
@@ -25,9 +25,9 @@ If two different pairs contain a common marker with the same weight 1,2 or 3, ca
 Realize the keys by positive integer exponents. List all nonzero formal differences between distinct keys (O(m⁴) in total). Since each A_i occurs in O(1) atoms by bounded fanout, at most O(m³) of the four-atom differences involve any one coordinate: specify its atom and position, then the remaining three atoms. Go through the coordinates in order; at the last nonzero coordinate of any listed difference, at most one integer would make it vanish. Choose s_i among the first O(m³) positive integers avoiding these values. The greedy algorithm is deterministic polynomial time. The same proof works without bounded fanout at O(m⁴) width. Every atom has formal coefficient sum one. Translate all s_i by a common D=2 max s_i+1 before evaluating the A_i so that every marker position is positive. All keys are shifted by 3D, their equalities survive exactly, and the maximum realized key remains O(m³). Distinct input atom positions follow as well, by comparing keys with the same first atom.
 
 Take the smallest h=3·7^r strictly larger than the maximum key and use the power basis with modulus
-$$
+```math
               F_h(T)=T^{3\cdot7^r}+T^{7^r}+1.
-$$
+```
 It is irreducible. Each root α has α^(7^r) a root of T³+T+1 of multiplicative order seven, so α has order 7^(r+1). The order of 2 modulo 7^(r+1) is 3·7^r: 2 has order three mod seven, and v₇(8^k−1)=1+v₇(k) follows by the geometric sum for k prime to seven and binomial expansion after each seventh power. The orbit of α under squaring thus has length h. Field degree is O(m³), with no irreducibility search. Since h is odd, gcd(3,2^h−1)=1 and the cube is a permutation.
 
 Pin x to have u_i at positions A_i, one at the markers, and zero elsewhere, adding all source bit pins at their A_i. All products of live terms in x²x have exponents below h, so no reduction modulo F_h occurs on this input mask. At M_g the output bit is u_i u_j+u_z with u_i²=u_i for a NOT. Pin it to zero for an AND or one for a NOT. Each source solution now has one and only one point on this slice. The useful stronger property is that every *unmeasured* bit of the output is 0, 1, a bit, or an individual product of two source bits. The unpinned quadratic coordinates have no sums hidden among them.
@@ -51,28 +51,28 @@ For the reverse simulation derive zero for each dead AND product from its pinned
 Use the previous linear-size bounded-width Boolean CNFs whose same unsatisfiable public-word fiber requires linear polynomial-calculus degree over every field. The underlying mismatched-characteristic expander lower bounds are those of Buss, Grigoriev, Impagliazzo and Pitassi. Each source CNF with N variables and O(N) clauses becomes a linear-size AND/NOT circuit: check each clause by a bounded-size gadget and pin its satisfaction flag to one. Alternatively aggregate these flags by a tree of ANDs and pin the root. Merge duplicates and make copies as above. Every output of a clause-local gate is a constant-degree function of that clause's literals. In a substitution back to the CNF, assign all nonlocal AND aggregators one, each copy its original value, and each private one-input its required constant. Every projected initial equation follows in constant degree by the same fixed-scope cube argument from at most one clause (the aggregate parents with two clause flags can use both clauses). Thus a degree d refutation of the gate system gives a CNF refutation of degree O(d+1). It follows that the *gate system on O(N) variables* requires degree Ω(N) over every field. The Boolean PC size–degree theorem on this small source system gives total ordinary PC monomial size exp(Ω(N)). The subsequent monomial substitution is essential, since applying the size–degree inequality only to the large ambient field system would introduce the much larger number of ambient variables in the denominator. [Hard CNFs and their Tseitin reductions](charged-cut-proofs.md) · [Buss et al., JCSS 2001](https://www.sciencedirect.com/science/article/pii/S0022000000917264) · [Impagliazzo–Pudlák–Sgall, size–degree](https://eccc.weizmann.ac.il/report/1997/042/)
 
 GM-PC transfers these lower bounds to the coordinate-masked Gold graphs in characteristic two and to the same raw Boolean cube circuits over **all** coefficient fields:
-$$
+```math
     \deg_{\rm PC}=\Omega(h^{1/3}),\qquad
-    \operatorname{size}_{\rm PC}=\exp(\Omega(h^{1/3})).
-$$
+    \mathop{\mathrm{size}}\nolimits_{\rm PC}=\exp(\Omega(h^{1/3})).
+```
 The size is superpolynomial in the literal circuit length because that length is polynomial in h. A certificate recording all sparse monomials in a refutation cannot therefore certify all negative slices in polynomial size. The reduction uses the particular coefficients encoding verifier gates; a recognizable witness for a different mask, inversion of an entirely specified output, and the APN derivative bound all address different tests. The sparse-size transfer is for ordinary PC. Formal complementary variables for the unpinned y_j would substitute to 1−u_i u_j and can expand exponentially in a high-degree line, so this argument gives only the degree transfer for that extension. The result also leaves open proofs with succinct circuit lines or arbitrary extra helper gates.
 
 ## GM-INVERSE. The actual Bézout multiplier has high binary degree
 
 Let S and T be the two coordinate flats of a hard negative slice, and put q=2^h. For an affine flat V define its ordinary vanishing polynomial over K by
-$$
+```math
             L_V(Z)=\prod_{v\in V}(Z-v).
-$$
+```
 This is a linearized polynomial plus a constant. For a direction U start with L_{\{0\}}(Z)=Z and extend one basis vector at a time by
-$$
+```math
  L_{U+\langle w\rangle}(Z)=L_U(Z)^2+L_U(w)L_U(Z).
-$$
+```
 A final translation gives the affine version. This computes the O(h) field coefficients in polynomial bit time from the literal masks. Since L_T(Z) is affine F₂-linear in Z with zero set T, it is a K-linear combination of the individual output coordinate-pin discrepancies: the coefficient for a basis direction is the underlying linear map evaluated at that direction. In particular H(X)=L_T(X³) has only a constant and Frobenius shifts of X³ as monomials.
 
 There is no common root of L_S(X) and H(X) even in the algebraic closure: every root of the former already belongs to S. In every univariate Bézout identity A L_S+B H=1 the coefficient B must agree on S with the same function
-$$
+```math
                          R(x)=1/H(x).
-$$
+```
 Its algebraic degree as a K-valued Boolean function of the independent *free bits on S* is Ω(m) on the hard families. To prove this, substitute the physical input from GM-COLLISION with pinned variables assigned their fixed constants. The residual H is a K-linear combination of the degree-two source gate equations, with fixed bits already substituted. Those specialized gate equations follow from the gate equations and individual pins in degree two by replacing each occurrence of a pinned bit. Thus the source has a degree-two derivation of H=0. If R had Boolean degree d on the free cube, multiply this line by the multilinear polynomial for R, one monomial at a time. The resulting line has degree at most d+2 and equals 1 upon multilinear reduction, since H(x)R(x)=1 on every point. The reductions use only Boolean axioms without increasing degree. This would give a degree-max(d+2,2) source refutation over the extension field K. GM-LOWER uses a family hard over that field too, proving the claim. In particular some actual output coordinate of the reciprocal function has the same lower bound.
 
 A monomial X^e for e≥0, evaluated on S, has Boolean degree at most the number of one-bits of e, since Frobenius powers are linear on K and restriction to S is affine. Hence *every* univariate representation agreeing with B on S, whatever it does outside S, uses a nonzero exponent with Ω(m) one-bits, and has ordinary degree at least 2^Ω(m). This applies in particular to the unique Euclidean inverse modulo L_S of degree less than |S|. It also applies to a Bézout certificate permitting an additional multiple of X^q−X. No support-size bound on the multipliers is assumed. Equivalently, reduction of exponents modulo the field equation cannot restore low binary weight throughout any such expression.

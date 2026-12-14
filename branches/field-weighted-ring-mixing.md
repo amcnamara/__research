@@ -9,10 +9,10 @@ Let m be the number of ternary sites, k the clause width, and W=1024. Normalize 
 Each Fᵢ is L¹ Lipschitz with constant θ=6/(W−1), using the inequality for nonnegative arrays ||a/|a|₁−b/|b|₁||₁ ≤ 2||a−b||₁/min(|a|₁,|b|₁), the factor 1/W from the kernel and max hᵢ≤3. With aᵢ=hᵢ/3 its distance to the reference also satisfies ||Fᵢ(w)−aᵢ||₁≤8/(W−1), since the kernel's output is within 4/(3W) of uniform in L¹. All estimates hold for arbitrary controls.
 
 Iterate these updates backwards around the ring indefinitely. Strict contraction yields a unique periodic normalized message at each site. The product of its m normalizers is the Perron eigenvalue Λ of the positive transfer product, since the starting message is recovered after one cycle. Write log Λ as a sum of local potentials ψ_(i,l) by telescoping the lookahead at site i. For length one take log zᵢ(a_(i+1)); for length l≥2 replace the length-(l−1) approximation by the one obtained by one more F update at its right boundary, initialized at the next reference a. The potential uses only l cyclically consecutive clauses from i through i+l−1. Ring repetitions at l>m are allowed. The previous bounds give
-$$
+```math
  ||ψ_{i,1}||_∞≤δᵢ/(W−1),\qquad
  ||ψ_{i,l}||_∞≤ 2δᵢ θ^{l-1}/(W−1)\quad(l≥2).
-$$
+```
 The second follows by moving the altered boundary through l−2 updates and the final log factor. Absolute convergence is uniform.
 
 The actual integrated weight uses the trace in place of Λ. Its logarithm equals log Λ plus a global term of sup norm ≤4η^m for m≥1, η=(342/341)²−1. To see this choose positive periodic Perron columns and use diagonal similarity at each edge to form stochastic transitions on consecutive sites. In row convention each normalized row uses the same right suffix weight and the physical edge numbers between 341 and 342; its comparison to any other row has likelihood ratios in [1/(1+η),1+η]. The diagonal factors hᵢ on the row cancel on normalization. Multiplying these stochastic matrices gives a matrix similar to the original product divided by Λ: explicitly propagate the positive columns backwards, dividing each row by the corresponding left-end column entry. The product’s Dobrushin contraction coefficient is at most η^m by composition, so the two other eigenvalues have absolute value ≤η^m. For complex eigenvalues this follows as well from the spectral radius bound on powers on the real zero-sum subspace of the transpose. Hence the trace/Λ differs from one by at most 2η^m, giving the stated log bound. The positive columns used for stochastic row normalization correspond to the right eigenvectors in the usual matrix convention.
@@ -20,11 +20,11 @@ The actual integrated weight uses the trace in place of Λ. Its logarithm equals
 ## FW-LOAD. A checkable rapid-mixing criterion
 
 For a participating Boolean bit v let E(v) be the list of its clause positions. If a clause repeats a bit, count it only once there. For N participating bits define
-$$
+```math
  L_v=4Nη^m+\frac{2k}{W-1}
       \sum_{e\in E(v)}\sum_{l\ge1} l θ^{l-1}
                  \sum_{j=0}^{l-1} δ_{e-j}.
-$$
+```
 Indices are cyclic. If max_v L_v≤1−κ for κ>0, the random-scan exact single-Boolean heat bath reaches total variation ε from any start in at most ceiling((N/κ) log(N/ε)) updates for N≥1. With no Boolean inputs use direct transfer. Each conditional is a ratio of two exact ternary transfer products, so sampling one rational transition takes expected polynomial bit time. One final exact conditional draw on the physical cycle supplies the full positive Gibbs law to the same total variation error. All expressions for the load have elementary rational evaluation. For example, the coefficient of δ_(e−j) for j≥0 before folding the cycle is Σ_(l>j) lθ^(l−1), an explicit affine function of j times θ^j. Sum each residue class modulo m by two geometric series.
 
 For a log-weight summand ψ on a set B of source bits, the influence between distinct u,v in B on a Bernoulli heat-bath conditional is at most ||ψ||∞: the mixed difference in the log odds costs 4||ψ||∞ and the logistic derivative is at most 1/4. Sum the bounds symmetrically over the summands, taking min(1,.) if needed. Each length-l contribution involves at most kl sites; for a fixed occurrence e of v there are at most l possible starts counting multiplicity as e−j, 0≤j<l. The trace term contributes at most 4Nη^m to the sum. This proves the displayed upper bound on both row and column influence sums. Couple neighboring configurations by updating the same site and maximal coupling. Updating their discrepancy removes it; updating another site creates one at the corresponding influence cost. Expected Hamming distance contracts by at least 1−κ/N per step in the sense that its new expectation is at most this factor times the original distance. Path coupling and Markov's inequality give the time bound.

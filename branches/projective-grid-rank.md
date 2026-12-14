@@ -9,26 +9,26 @@ These statements concern maximizing stratum dimension across all dimension vecto
 Let Q be a finite acyclic quiver, with parallel arrows allowed. At each vertex v the input supplies a vector space of dimension d_v and linear maps along the arrows. Put D=Σd_v. The tensor has s local x-vectors per vertex, s local y-covectors, and distinct third scalars for each sampled pairing through a vertex identity or an arrow. Write GR for the codimension in the first two groups of their common zero-pair locus. Test that the map from the direct sum of the source spaces of all incoming arrows to the space at v is injective, for every v. This test is equivalent to projectivity over the path algebra. Indeed one can choose a complement to the incoming image at each v. Propagating bases of these complements along directed paths gives a direct decomposition into the standard path projectives. Conversely their path bases have independent incoming images. Write t_v=d_v−Σ_{u→v}d_u.
 
 For integer vacancies 0≤l_v≤d_v define
-$$
+```math
  F(l)=\sum_v l_v(t_v-l_v)+\sum_{u\to v}l_ul_v .
-$$
+```
 For s≥max d_v, the exact answer is
-$$
-                     \operatorname{GR}=sD-\max_l F(l).
-$$
+```math
+                     \mathop{\mathrm{GR}}\nolimits=sD-\max_l F(l).
+```
 
 First fix dimensions e_v of a submodule. The inherited incoming span has dimension a_v=Σ_{u→v} e_u independently of the upstream choices. A submodule exists exactly when a_v≤e_v≤d_v at every vertex. In topological order its parameter space is an iterated Grassmannian bundle whose expansion at v chooses an (e_v−a_v)-space in a (d_v−a_v)-space. This gives dimension Σ_v(e_v−a_v)(d_v−e_v)=F(d−e).
 
 The maximum of F over the whole box is realized by a submodule dimension vector. Choose a maximizer with largest Σl_v. The needed inequalities are l_v≤t_v+Σ_{u→v}l_u. If one fails at v there is an incoming u with l_u<d_u because l_v≤d_v=t_v+Σd_u. At every violating site its vacancy is strictly greater than every predecessor vacancy. Continue backward through unsaturated predecessors until reaching a nonviolating u immediately before a violating v. The search terminates by acyclicity, since sources meet the inequality. Increasing l_u by one changes F by
-$$
+```math
          t_u+\sum_{w\to u}l_w+\sum_{u\to w}l_w-2l_u-1\ \geq\ 0 .
-$$
+```
 Here the first two terms total at least l_u, and one successor has l_v≥l_u+1. This contradicts the tie rule. Thus the maximum submodule dimension is precisely the box maximum.
 
 To evaluate the original sparse grid, let r_v be the dimension of the span of the s samples x at v. Given the predecessors, their incoming image has dimension a_v=Σ_{u→v}r_u. Let h_v be its intersection dimension with the r_v-space at v. Such r_v-spaces form a stratum of dimension h_v(a_v−h_v)+(r_v−h_v)(d_v−r_v). Indeed choose the h_v-plane in the incoming image, the (r_v−h_v)-plane in its quotient, and the graph of a map into the incoming image modulo the intersection. Spanning x-tuples contribute sr_v, and y-tuples annihilating both spans contribute s(d_v−r_v−a_v+h_v). Topological order gives the total by summing these dimensions. After subtracting sD and the formal expression Σ(r_v−a_v)(d_v−r_v)=F(d−r), the residue is
-$$
+```math
                     \sum_v(a_v-h_v)(h_v+d_v-r_v-s)\leq0 .
-$$
+```
 For a maximizing submodule vector, take the sample spans to be the submodule itself, so h_v=a_v. Every such submodule is spanned locally since s≥d_v. This attains equality and proves the formula without adding any path compositions to the sparse grid.
 
 For computation encode l_v by d_v nested threshold bits. Then l_v²=Σ_{i=1}^{d_v}(2i−1)[l_v≥i], and each arrow product becomes a sum of positive two-bit products. Make one positive-profit vertex for each such product, permissible only when both contributing threshold bits are selected. Add threshold-chain implications and use unary profits t_v−2i+1 at the threshold vertices. A maximum-weight closed set includes every available positive product. Multiplying the original profits by D+1 and adding one per selected threshold implements the tie rule. This is one ordinary s–t cut: source-to-positive and negative-to-sink capacities are the respective absolute profits, and each implication has capacity larger than the sum of positive profits. There are O(D+Σ_{u→v}d_ud_v) nodes and a polynomial number of bits. The method needs no bound on quiver type, degree, number of vertices or individual ranks beyond their explicit matrix encoding. Taking duals and reversing all arrows gives the same algorithm for injective path-algebra modules.
@@ -36,10 +36,10 @@ For computation encode l_v by d_v nested threshold bits. Then l_v²=Σ_{i=1}^{d_
 ## PG-CLOSED. Generation by complete multiplication tables
 
 More generally let a finite-dimensional algebra acting on a supplied module M have mutually orthogonal vertex projectors summing to the identity. List a basis of each image block e_w A e_v as local grid operators, so the span is closed under multiplication. For a tuple of local x-samples, take its generated submodule W. Within a fixed W the generating tuples form a nonempty open subset of ∏_v W_v^s whenever generation is possible, by the rank criterion for the coordinate columns and their specified operator images. The allowed y-tuples are exactly the independent annihilators of each W_v. Thus the dimension of the zero-pair variety is
-$$
+```math
        sD+\max_e \dim\{W\leq M:\dim W=e,\ W\text{ generated by }s
                                   \text{ samples per site}\}.
-$$
+```
 The loci with each generated rank vector are locally closed; on a constant-rank chart the span map to the product of Grassmannians is regular. The Grassmannian fibers of tuples have constant dimension sD, which justifies the dimension sum. If s≥max d_v all submodules enter.
 
 For hereditary projectives the complete multiplication grid needs only d_v≤2s+1 for every v. A submodule with vector e is generated locally by s samples exactly when its new dimensions p_v=e_v−Σ_{u→v} e_u are at most s. For the feasible maximizing vacancy vector constructed above, suppose p_v≥s+1. Then l_v≤d_v−p_v≤s. Increasing l_v by one is allowed in the box and changes F by p_v−l_v−1+Σ_{v→w}l_w≥0, again contradicting the maximum-vacancy tie rule. Thus the same minimum cut computes the exact rank. At a single isolated (2s+2)-dimensional vertex, the unrestricted optimum uses dimension s+1 and strictly exceeds the s-generator optimum.
@@ -51,10 +51,10 @@ Use the bounded-degree graph construction of LG-PORT with L=1. For each undirect
 Let P_z=B e_z with the path convention that its components are paths starting at z. For an auxiliary a, rad P_a is P_v, where v is the target, since the only first arrow g_a may be followed by every outgoing arrow of v. For a real u, rad P_u is the direct sum of the auxiliary simples on its outgoing arrows. Hence the global dimension of B is at most two, and exactly two when an outgoing relation occurs, since the affected auxiliary simple is nonprojective. Use cubic graphs, so every center has incoming and outgoing auxiliaries.
 
 Each center v contributes a thin summand M(v): its real coordinate, the second coordinate at every incoming auxiliary and the first at each outgoing auxiliary. Every nonzero arrow lies in exactly one summand. Nonzero maps on each connected support are identities in those coordinates, so End M(v) is the field. For I the set of incoming auxiliaries of v there is a projective resolution
-$$
+```math
   0\longrightarrow P_v^{|I|-1}\longrightarrow
        \bigoplus_{a\in I}P_a\longrightarrow M(v)\longrightarrow0.
-$$
+```
 The last map identifies the copies of the radical P_v and is an isomorphism on the auxiliary tops. Its kernel is generated by the differences against a fixed copy of P_v. Applying Hom_B(−,M), each component of the restriction map onto Hom_B(P_v,M) is the difference of two g_a evaluations. Set the reference input to zero and choose the other inputs independently using surjectivity of g_a. This proves Ext¹_B(M,M)=0 and pd_B M≤1. Reversing arrows, interchanging the two directed copies over every undirected edge, and dualizing exchanges the source-line and target-quotient maps. Hence id_B M≤1 as well. The direct sum decomposition, resolutions and arrow matrices are all explicit.
 
 ## PG-HARD. One faithful indecomposable projective-injective
@@ -66,9 +66,9 @@ Now adjoin a sink using the lower triangular algebra C with diagonal blocks R,k 
 A submodule of T with source one is full. If the sink is zero it must be zero, since the supplied functionals separate every old vector. With source zero and sink one, arbitrary B-submodules of M occur. On a fixed dimension vector the real center subspaces are fixed spins. Each auxiliary contributes a point, a full projective line when an unconstrained line is requested, or emptiness. The conditions are only fixed containments and quotient kernels; hence the nonempty varieties, also with their natural Grassmannian scheme structures, are smooth products of projective lines. The largest dimension among all vectors is the graph's maximum cut K by LG-PORT: for a spin pair that differs, exactly one of the two oriented auxiliary choices allows a free line.
 
 The matrix basis of C acting on T extends the above O(n)-element basis of B by a source and sink projector, source-to-M coordinate units, coordinate evaluations M-to-sink, and the direct source-to-sink unit. All operator bases are block-local, every off-diagonal element is a single matrix unit and every projector has at most two entries. The displayed span is closed under multiplication. The module has dimension D'=n+4m+2 and every local dimension is at most two. At local sample width two PG-CLOSED gives exactly
-$$
-                   \operatorname{GR}=2D'-K .
-$$
+```math
+                   \mathop{\mathrm{GR}}\nolimits=2D'-K .
+```
 The first two tensor modes have size 2D' each and the third has four variables per basis operator. The number of variables N and listed terms is O(n) on cubic graphs. The endpoint coordinates at the newly added source and sink can have linear occurrence count; the basis and total encoding remain linear up to index writing. Consequently exact rank and two-sided additive cN estimation, for some fixed c>0, are NP-hard on these supplied projective-injectives by the established cubic Max Cut gap used in LG-GEOMETRY. A full multiplication table, if requested instead of the faithful sparse block matrices, is also computable in polynomial time. The assertion varies the algebra with the input. It concerns geometric rank; no claim about finite-field bias follows just from these dimensions. [Berman and Karpinski, bounded-degree Max Cut gap, Theorems 9–10](https://theory.cs.uni-bonn.de/ftp/reports/cs-reports/2001/85230-CS.pdf)
 
 For cubic graphs of fixed order, even the module and algebra dimensions and the dimensions of **all** powers of the algebra radical agree. More explicitly, write a=2m for the number of directed auxiliaries, d=n+2a for the old dimension and H=Σ_v deg(v)² for its number of length-two paths. The dimensions of B and C are n+3a+H and n+3a+H+2d+3. The C-radical dimensions at powers 1 through 4 are 2a+H+2d+1, H+2(d−a)+1, 2a+1, and 1. For these counts, the old M has a auxiliary second-coordinate top directions, d−a directions generated after one radical application, and a auxiliary first-coordinate directions after two; its dual has the reversed filtration of the same sizes. The surviving direct source-to-sink unit occurs at every radical power through four. The Loewy data therefore agree on K₃,₃ and the triangular prism: both new modules have dimension 44, both algebras dimension 201, and the four radical dimensions are 175,103,37,1. Their tensor geometric ranks are 79 and 81. Disjoint unions of t copies in the base, still using just one common added source and sink, give an additive 2t discrepancy while each compared module remains a single faithful projective-injective with the same listed invariants.

@@ -8,7 +8,7 @@ For the particular forty-eight paid terminals at 2c1fda33, **two tests of the sa
 
 Number row and column vertices from zero, with column bits shifted by 18. Above the six diagonal three-by-three blocks the cross matrix is zero, below them it is one. A nineteen-set must meet both shores. Its earliest row block cannot precede its latest column block. Strictly separating them gives at most eighteen vertices in total, so both indices equal one decisive tag. This leaves fifteen possible vertices outside the tag. At least four come from its six vertices.
 
-In the tag, first take rows in order and then columns in order. Extract the first four and record the tag. Each answer with $i$ vertices inside the tag has $\binom{15}{19-i}$ choices outside, since all outside cross permissions are fixed ones. On the full input this gives
+In the tag, first take rows in order and then columns in order. Extract the first four and record the tag. Each answer with $i$ vertices inside the tag has $`\binom{15}{19-i}`$ choices outside, since all outside cross permissions are fixed ones. On the full input this gives
 
 ```math
 6\left(15+6\cdot15+105\right)=1260
@@ -20,7 +20,7 @@ Use symbols 1 and 2 for punctures 510 and 509. Write $D=508$ for the common doub
 
 ## Which levels are equal
 
-Use the [earlier prefix coverage](which-prefix-families-avoid-the-sixth-hall-loss.md). The level $L$ counts constant runs of the extracted report on descending positive chains including the first run. For $b\le c$ write $w$ for that report. The inequality
+Use the [earlier prefix coverage](which-prefix-families-avoid-the-sixth-hall-loss.md). The level $L$ counts constant runs of the extracted report on descending positive chains including the first run. For $`b\le c`$ write $w$ for that report. The inequality
 
 ```math
 L(b)+[w(b)\ne w(c)]\le L(c)
@@ -30,7 +30,7 @@ holds by prepending $c$. It makes no charges for changes invisible to the extrac
 
 Under the proposed cap 32 there are thirty retained prefixes outside 1111 followed by either symbol. Let $A(x)$ be the prefix input with the sixth block full. Its level is at most 27. A paid prefix has level at most 26 or reports the prior last-block choice $H$ lost on either terminal puncture. Thus a paid terminal has level at most 26. Each of the ten pairs of coordinates has a setting whose retained extensions are all paid.
 
-Let $a=(D,D,D,D,D,F)$ with level at least 26 by the full-block bound, and $W=w(a)$. Suppose a test $t$ of level at least 26 lies below two terminals with distinct payment statuses, one on prefix $x$ unpaid and the other on $y$ paid. Their prefix intersection $r=A(x)\cap A(y)$ contains both $a$ and $t$. The unpaid prefix at 27 reports something other than $H$. If $A(y)$ is at 27 it must report $H$, so $r$ cannot be at 27. If $A(y)$ costs at most 26, so does $r$ directly. Thus
+Let $a=(D,D,D,D,D,F)$ with level at least 26 by the full-block bound, and $W=w(a)$. Suppose a test $t$ of level at least 26 lies below two terminals with distinct payment statuses, one on prefix $x$ unpaid and the other on $y$ paid. Their prefix intersection $`r=A(x)\cap A(y)`$ contains both $a$ and $t$. The unpaid prefix at 27 reports something other than $H$. If $A(y)$ is at 27 it must report $H$, so $r$ cannot be at 27. If $A(y)$ costs at most 26, so does $r$ directly. Thus
 
 ```math
 26\le L(a),L(t)\le L(r)\le26.

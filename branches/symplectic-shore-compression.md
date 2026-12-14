@@ -11,16 +11,16 @@ Here “at least two [or three] sites on either side” means the lower bound ho
 ## SH-PORT. One logical state space on either shore
 
 Write V_X for the binary symplectic coordinate space of one shore, K_X=S∩V_X, and e_X=|X|−dim K_X. Define Y, K_Y and e_Y likewise. The shared dimension
-$$
+```math
  b=\dim S-\dim K_X-\dim K_Y
  =\dim\pi_XS+\dim\pi_YS-\dim S
-$$
+```
 satisfies e_X+e_Y=3+b. On each shore all the projected directions lie in K_X-perp for the symplectic pairing. Modulo K_X they have dimension b, so b≤2e_X; the analogous bound holds for Y. The global quotient S/(K_X⊕K_Y) identifies affine port labels p in a common b-dimensional binary affine space. For fixed p the two affine cosets on X and Y vary independently. Gaussian elimination gives their independent directions and affine representatives and reconstructs a global word from any pair with matching p.
 
 On one shore the *full* logical port space before restriction to the actual b-dimensional affine interface is
-$$
+```math
                      E_X=(a_X+K_X^\perp)/K_X .
-$$
+```
 The function Q([w])=q(w) is well-defined there. In fact for k∈K_X, q(k)=⟨a_X,k⟩, by considering the global words a and a+k. For w∈a_X+K_X-perp this gives q(w+k)=q(w). The polar bilinear form on the directions of E_X is nondegenerate, induced by the symplectic form on K_X-perp/K_X. Its dimension is 2e_X. The restricted Q values on the two shores equal each other for every actual interface state p.
 
 The affine quadratic Q is equivalent to the standard q on e_X binary pairs and has exactly (4^{e_X}+2^{e_X})/2 even states. For the sign count, use the character expansion for the indicator of a_X+K_X-perp. The sum over all w on X of (−1)^{q(w)+⟨w,k⟩} is 2^{|X|}(−1)^{q(k)}, by translation and the product of the one-site sums. Thus the sign sum on a_X+K_X-perp is 2^{|X|}, since (−1)^{q(k)+⟨a_X,k⟩}=1 throughout K_X. Dividing by |K_X| gives 2^{e_X}. To obtain an explicit chart at the small port dimensions here, select a symplectic basis of the direction space. Q differs from standard quadratic in this chart by an affine linear function. Translation of the origin absorbs its linear part by nondegeneracy; the positive sign sum forces the residual constant to be zero. All coordinate transformations on bounded-size port spaces can also be enumerated. Affine isometries act transitively on the even states: for any even u, the map v↦u+v+⟨u,v⟩u preserves q and sends 0 to u.

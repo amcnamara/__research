@@ -5,9 +5,9 @@ Iteration 28. Given any fixed total variation tolerance δ>0, a deterministic po
 ## LG-SHEAR. A four-shear block with a precisely counted large component
 
 First let n=2m. Over the binary field write x(A) for the block matrix with diagonal I, upper-right A and lower-left zero, and y(B) for the corresponding lower shear. Draw independent uniform m-square arrays A,B,C,D. Form g=x(A)y(B)x(C)y(D). Both g and its inverse have entry degree at most four because the inverse of every shear is itself. Condition for analysis on C and S=I+BC both being invertible. This event has probability p_m², bounded below by (9/32)². Given invertible C, multiplication by C permutes the matrix space, so S and C are now independent uniform invertibles. The right-bottom block of g is S, the right-top block is C+AS and the left-bottom block is B+SD. The latter two blocks are conditionally independent uniform arrays even given C and S. The upper-left Schur complement with respect to S equals
-$$
+```math
  P=I+C S^{-1}B = C S^{-1} C^{-1}.
-$$
+```
 The first equality follows on removing the outer shears; the second uses B=(S+I)C⁻¹. Thus P is a uniform conjugate of S⁻¹.
 
 Let μ be this conditional distribution and use probability densities with respect to Haar probability on the finite group. For Haar on the chart where S is invertible, the two off-diagonal blocks are independent uniform arrays and P,S are independent Haar in GL_m(2). This chart has probability p_m²/p_(2m) by direct count. Relative to that conditional Haar law the squared L² norm of μ's density is k(GL_m(2)), the number of conjugacy classes. Indeed for given S the relative density of P is the centralizer size on one conjugacy class, zero elsewhere. Its second moment is that centralizer size, whose mean over S counts classes. Relative to full Haar the squared norm is at most (32/9)² k(GL_m(2)). We use the established bound k(GL_m(2))≤2^m. The Feit–Fine generating series also gives the weaker O(2^m) estimate sufficient here. [Fulman and Guralnick, bounds on conjugacy classes, Proposition 3.5](https://dornsife.usc.edu/jason-fulman/wp-content/uploads/sites/224/2023/06/bounded.pdf)
@@ -17,9 +17,9 @@ Every nontrivial complex representation of GL_n(2) has dimension at least 2^(n�
 ## LG-MIX. A constant number of independent blocks at fixed accuracy
 
 For two probability densities on a finite group whose smallest nontrivial representation dimension is d, the centered L² norm of their convolution is at most the product of their centered L² norms divided by √d. We use normalized Haar measure. This is the Babai–Nikolov–Pyber convolution bound. Arbitrary probability measures convolved on either side contract L² and preserve the constant density. In a product containing three independent good four-shear blocks, even with arbitrary independent laws between or outside them, apply the bound twice. The centered norm is at most
-$$
+```math
  (32/9)^3 2^{3m/2}/(2^{2m-1}-1).
-$$
+```
 This tends to zero as O(2^(−m/2)). [Babai, Nikolov and Pyber, Product growth and mixing in finite groups, Theorem 1](https://people.cs.uchicago.edu/~laci/papers/bnp-soda08.pdf)
 
 Draw b independent four-shear blocks with no tests, and multiply them. Their good indicators are independent, and conditional on the indicators the factors are still independent. Good has probability at least (9/32)². Choose b=b(δ) so the probability of fewer than three good factors is ≤δ/2. With m above an explicit threshold depending on δ the preceding L² estimate implies total variation ≤δ/2 on the other patterns. Every entry of the full product and its inverse has degree ≤4b. No invertibility tests on the sampled binary arrays are part of this sampler. For finitely many smaller dimensions enumerate GL_n(2), take uniform bits indexing a list in which each element occurs equally often up to rounding one count, and table-lookup the element and its inverse. Enough bits give any prescribed δ. This is bounded-degree Boolean interpolation and bounded work as a function of δ.

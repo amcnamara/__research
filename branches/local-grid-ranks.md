@@ -7,9 +7,9 @@ Iteration 17. An ordinary homogeneous trilinear form with zero-one coefficients 
 Take a graph with n vertices, m edges, maximum degree Δ, and let K be its maximum cut. Place a one-dimensional space at each vertex. For each edge install L copies of each directed orientation. Each directed copy b→c uses its own two-dimensional auxiliary A, a map from b into the line E spanned by the first basis vector of A, and a map from A onto c with kernel E. The total sum of space dimensions is d=n+4Lm. A compatible system of subspaces puts 0 or the full space at each real vertex, giving spins b in {0,1}. At an auxiliary choose any subspace containing E when the source spin is 1 and contained in E when the target spin is 0. A free auxiliary, occurring at (0,1), is the disjoint union of two points and a projective line. The other three cases consist of two, one and two points for (0,0),(1,0),(1,1), respectively.
 
 Thus over a finite field of size q the exact number of subspace systems is
-$$
+```math
                  4^{Lm}\sum_b ((q+3)/4)^{L\,\mathrm{cut}(b)} .
-$$
+```
 Over an algebraic closure the maximal dimension of their union of Grassmannians is LK, by the same product description. The highest coefficient of its point polynomial at L=1 is 4^(m−K) times the number of oriented spin words attaining K. Its value at q=1 is 4^(Lm)2^n for every underlying graph. The formula also gives the topological Euler characteristic over the complex numbers by the cell decomposition. This example needs only spaces of dimensions one and two, with the maps specified as matrix units.
 
 At every node v take s first-group vectors x_{vi} and s second-group covectors y_{vj}. For every i,j give an independent third-group scalar to y_{vj}x_{vi}. For each arrow a:v→w and every i,j give another third scalar to y_{wj}a x_{vi}. Sum these products, giving a trilinear tensor T. This is the matrix grid on the direct sum of all vertex spaces with their projectors and the arrow matrices. Its first two dimensions are sd each, and the third dimension is s²(n+6Lm). Every third variable occurs at most twice. The first and second occurrences are bounded in terms of s,L,Δ. At fixed constants the number of variables, listed terms and construction time up to index writing are linear in n+m. A finite-field *bias* is the mean of a nontrivial additive character on the tensor. Averaging the third group counts the fraction of first/second pairs annihilating all listed bilinear equations.
@@ -19,24 +19,24 @@ At every node v take s first-group vectors x_{vi} and s second-group covectors y
 Use geometric rank defined as the codimension over an algebraic closure of the locus of annihilating first/second pairs. At a real vertex the s-by-s zero-product equations allow exactly the strata X (some x nonzero, all y zero), Y (all x zero, some y nonzero), and empty (both zero). Their dimensions are s,s,0. On a directed auxiliary let p=1 if its source is X, q'=1 if its target is Y. Denote by U the span of its x samples. Then U⊆E when q'=1, and its y samples annihilate U plus E when p=1. A fixed span of dimension k≤s has x-sample stratum dimension sk. The y dimension is s(2−dim(U+pE)). The U parameter itself has dimension one only for a varying line. If p=q'=0 this gives maximum 2s+1. Otherwise at most 2s is possible, realized at U=E; when p=1 a line varying away from E loses s dimensions before gaining its single parameter. This works over all algebraic closures for s≥1.
 
 With no empty centers, independent auxiliary dimensions give exactly sd+L cut(b) for each center stratum. With e empty centers, complete them arbitrarily to X or Y. At most 2LΔe directed auxiliary states can lose their one free parameter in the completion. The existing centers gained se dimensions. Hence for s≥2LΔ the maximal dimension is sd+LK, including every stratum with empties. Subtracting from ambient dimension 2sd gives the exact identity
-$$
+```math
                               \mathrm{GR}(T)=sd-LK .
-$$
+```
 For cubic graphs L=1,s=6 suffice, and the exhibited scalar monomial occurrences on the first and second groups are bounded by 24. This is an NP-hard exact geometric-rank calculation already on a zero-one sparse family in any characteristic. Berman and Karpinski's constant gap for cubic Max Cut also gives NP-hard two-sided additive cN estimation for some c>0, and hence a fixed multiplicative gap near one. The input-size convention for N counts scalar variables in all three groups. No general complexity upper bound for algebraic geometry is needed for this implication. On this particular graph-described family P=NP would supply the exact cut. [Geometric rank definition, Kopparty–Moshkovitz–Zuiddam, CCC 2020](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2020.35) · [Bounded-degree gap, Berman–Karpinski, Theorems 9–10 and explicit amplifiers](https://theory.cs.uni-bonn.de/ftp/reports/cs-reports/2001/85230-CS.pdf)
 
 ## LG-BIAS. Counting the binary strata with a constant number of samples
 
 Put M=2^s. Each nonempty center has M−1 choices and an empty center has one. Divide each auxiliary count by M². In the (p,q') order above its complete table is
-$$
+```math
     W=\begin{pmatrix}
-     5-6/M+2/M^2&2-1/M\\
+     5-6/M+2/M^2&2-1/M\\[0pt]
      2-1/M&1
     \end{pmatrix}.
-$$
+```
 For a fixed k-dimensional U, count spanning x samples by 1, M−1, (M−1)(M−2) for k=0,1,2. There are three binary lines, and there are M^(2−dim(U+pE)) allowed y samples. Summing gives the table. In the sector without empty centers each edge pair of orientations gives weight D₀=(2−1/M)² for equal spins, and W₀₀ for different spins. Let R_s=W₀₀/D₀, which tends to 5/4 and exceeds one for M>1. After dividing the full annihilating-pair count by M^(4Lm)(M−1)^n D₀^(Lm), it is bounded below by
-$$
+```math
                             P=\sum_b R_s^{L\,\mathrm{cut}(b)}
-$$
+```
 and above by P(1+5^(2LΔ)/(M−1))^n. To see the upper bound, fill every empty spin with one fixed value. For a specified set of e empties, the map to complete spin words is injective. Each empty center costs 1/(M−1) and at most 2LΔ affected auxiliary factors can increase by at most 5 each. Sum this bound over the empty set choices. The bias is the annihilating-pair count divided by M^(2d); all normalizations are known positive rational numbers.
 
 Use a cubic Max Cut gap K_yes−K_no≥δn with its known thresholds and fixed δ>0. Choose L so that Lδ log₂(6/5)>3, then take s large enough that R_s≥6/5 and log₂(1+5^(2LΔ)/(M−1))≤1/2. Both are absolute constants. P lies between R_s^(LK) and 2^n R_s^(LK), so the promised yes/no normalized counts differ by a factor at least 2^(3n/2). The same holds for the bias after restoring the known scaling for each instance. Thus even with bounded occurrences in **all three groups**, the ordinary homogeneous tensor bias is NP-hard to estimate within factor 2^(cN) for some c>0, or its negative base-two log (analytic rank) within additive cN. Conversely P=NP gives constant-factor bias approximation by Stockmeyer since the positive scaled bias counts binary annihilating pairs. This result concerns ordinary trilinear bias. HF-LOCAL proves a different result for the fourth moment of a homogeneous cubic sign.

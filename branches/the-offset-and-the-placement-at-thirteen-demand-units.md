@@ -6,7 +6,7 @@ This independent check of the [single-count result](which-single-integer-counts-
 
 In the [numbered generator](../experiments/two_centered_tests_and_a_mixed_charge_with_thirteen_units.py) take one pair of auxiliary groups. Use both fixed signs and the two marker trials on each print. Sum the packet equations over the integers along each linked sequence. The two occurrences of a link bit contribute $x+(1-x)=1$. Each junction therefore adds $q$ to the constant. Keep this term and the additive one from every actually complemented literal. In particular the fourth copy coefficient at five and the one copy coefficient at three act on the very same numbered variables. Enumerating the affine spans, constants included, gives exactly the two projected spaces from the signed template method, of sizes nine and twenty-five.
 
-Independently mix each pair of rows by an invertible matrix in its field, append a redundant negative row, permute the numbered sites and groups and try all sixteen reversals of the four groups. Give these inputs to [one](../experiments/one_decisive_count_from_independent_demand_intervals.py). To check its answer, enumerate the multipliers for the two original uncentered equations $u z+u_0=v z+v_0=0$ at each prime. Use only the coefficient constraint $\alpha u+\beta v=w$ on the returned vector. There is exactly one multiplier pair. The independently computed residue is
+Independently mix each pair of rows by an invertible matrix in its field, append a redundant negative row, permute the numbered sites and groups and try all sixteen reversals of the four groups. Give these inputs to [one](../experiments/one_decisive_count_from_independent_demand_intervals.py). To check its answer, enumerate the multipliers for the two original uncentered equations $`u z+u_0=v z+v_0=0`$ at each prime. Use only the coefficient constraint $`\alpha u+\beta v=w`$ on the returned vector. There is exactly one multiplier pair. The independently computed residue is
 
 ```math
      \sum_i \max(0,-w_i) - \alpha u_0-\beta v_0 \pmod q.
@@ -26,7 +26,7 @@ All 96 exclusions used both residues correctly. The last row needs individual si
 
 ## Holes even with coprime coefficients
 
-On the whole-group wrong trial write $a=A-60$ and $b=B-60$. At $E=R=60$ the excess constraint is $a+4b\equiv-1\pmod {15}$ with $0\le a\le9$ and $0\le b\le1$. Take multiplier $j$ and the representative $h$ of $4j$ in $[-7,7]$. Subtract the known integer translation of the count, including rigid terms and complemented copies. The resulting total $ja+hb$ must be $-j$ modulo fifteen. For the nonzero multipliers up to sign, enumerating twenty pairs gives these numbers of **distinct** congruent values.
+On the whole-group wrong trial write $a=A-60$ and $b=B-60$. At $E=R=60$ the excess constraint is $`a+4b\equiv-1\pmod {15}`$ with $`0\le a\le9`$ and $`0\le b\le1`$. Take multiplier $j$ and the representative $h$ of $4j$ in $`[-7,7]`$. Subtract the known integer translation of the count, including rigid terms and complemented copies. The resulting total $ja+hb$ must be $-j$ modulo fifteen. For the nonzero multipliers up to sign, enumerating twenty pairs gives these numbers of **distinct** congruent values.
 
 | $j$ | $h$ | In the real interval | On placements |
 | ---: | ---: | ---: | ---: |

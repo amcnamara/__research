@@ -4,14 +4,14 @@ This checks the denominator in [the five-contact estimate](one-inactive-distribu
 
 ## Why forced keys retain their weight
 
-Let $v$ be the marked closed orbit in the surviving graph $G$. For an inactive marked path position, group suffix keys by the deleted set $D$ after also pinning $v$ vacant. Let $n_D$ be their count and $l_D$ the number that allow $v$ to turn on. Write $Z$ for the number of independent sets and $N(v)$ for the neighbors of $v$. The contributions to the vacant and occupied bins are exactly
+Let $v$ be the marked closed orbit in the surviving graph $G$. For an inactive marked path position, group suffix keys by the deleted set $D$ after also pinning $v$ vacant. Let $`n_D`$ be their count and $`l_D`$ the number that allow $v$ to turn on. Write $Z$ for the number of independent sets and $N(v)$ for the neighbors of $v$. The contributions to the vacant and occupied bins are exactly
 ```math
  B_D=n_D Z(G-D),\qquad
  C_D=l_D Z(G-D-N(v)).
 ```
-Every key gives the same choices after pinning $v$ vacant. For a live key, adjoining $v$ to an independent set avoiding its neighbors gives each occupied choice once. A forced key has no such choices. Thus the odds multiplying the common vacant weight are scaled by $l_D/n_D$, even when $l_D=0$.
+Every key gives the same choices after pinning $v$ vacant. For a live key, adjoining $v$ to an independent set avoiding its neighbors gives each occupied choice once. A forced key has no such choices. Thus the odds multiplying the common vacant weight are scaled by $`l_D/n_D`$, even when $`l_D=0`$.
 
-Let $A$ count choices with the path position active, which force $v$ off. Set $M=A$ if positive and otherwise take the all-off key's vacant count. With $m=A/M$, $w_D=B_D/M$ and $q_D=C_D/B_D$, the joint absence probability is
+Let $A$ count choices with the path position active, which force $v$ off. Set $M=A$ if positive and otherwise take the all-off key's vacant count. With $m=A/M$, $`w_D=B_D/M`$ and $`q_D=C_D/B_D`$, the joint absence probability is
 ```math
  \frac{\sum_D w_D}{m+\sum_D w_D(1+q_D)}.
 ```

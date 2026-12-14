@@ -6,7 +6,7 @@ There is a sharp limitation on a more restricted use of the real tests. Keep jus
 
 ## A root with at most one departure
 
-Keep the [separate charge tori](one-decisive-direction-across-disconnected-demand-groups.md#instance-and-the-received-information) of the cyclic example, with $m\ge3$ pools, $43$ sites at the root, $30$ per ordinary pool, and fifteen tokens per sign per pool. Let $k=15m$. A placement designates a distinct site for each token, with the designated sign at that site. In a pool we interpret the raw variables either directly or with all signs reversed. The root uses the direct orientation in the construction. Reverse the links at any subset of ordinary pools and leave all the field clauses unchanged.
+Keep the [separate charge tori](one-decisive-direction-across-disconnected-demand-groups.md#instance-and-the-received-information) of the cyclic example, with $`m\ge3`$ pools, $43$ sites at the root, $30$ per ordinary pool, and fifteen tokens per sign per pool. Let $k=15m$. A placement designates a distinct site for each token, with the designated sign at that site. In a pool we interpret the raw variables either directly or with all signs reversed. The root uses the direct orientation in the construction. Reverse the links at any subset of ordinary pools and leave all the field clauses unchanged.
 
 Use these [new lists](../experiments/check_anonymous_charges_with_one_root_departure.py) at `b41ec677`.
 
@@ -14,9 +14,9 @@ Use these [new lists](../experiments/check_anonymous_charges_with_one_root_depar
 * Partition the ordinary pools into two nonempty parts. For each sign the root has one mobile token per part. Such a token can go to any pool in its part or stay home. The other thirteen tokens of that sign must stay home.
 * Print the outward destinations of each mobile token first in its private prefix order. For each of the six pairs of last outward prefix bits print the padded negative binary clause forbidding both. All other within-segment orders are arbitrary. Each ordinary pool sees exactly one entering root token per sign. No token sees all the sites.
 
-The collision lists alone have quadratic total length at the root. The diagonal length $L$ is of order $m^2$. The scalar field degree still fits the free segments of the earlier construction. For example the number of leaves is at most $73\cdot 30m+60m$, at most $43(15m)^2+30m\cdot 16^2$ collision rows suffice, and the fixed side-ten modules have bounded size. The [module printer](../experiments/crossed_charge_graphs_with_separate_token_pools.py) and the same five free segments give $64L<2^{30+4\,\mathrm{bitlength}(15m)}$. These are ordinary signed three-variable clauses with the original pad.
+The collision lists alone have quadratic total length at the root. The diagonal length $L$ is of order $m^2$. The scalar field degree still fits the free segments of the earlier construction. For example the number of leaves is at most $`73\cdot 30m+60m`$, at most $`43(15m)^2+30m\cdot 16^2`$ collision rows suffice, and the fixed side-ten modules have bounded size. The [module printer](../experiments/crossed_charge_graphs_with_separate_token_pools.py) and the same five free segments give $`64L<2^{30+4\,\mathrm{bitlength}(15m)}`$. These are ordinary signed three-variable clauses with the original pad.
 
-Write $\kappa$ for the fixed sign and $\beta$ for the trial mark. Placing every token locally still permits $k+13\kappa$ positives with $15+13\kappa$ of them at the root. This gives both honest words. On the wrong trial the full sum has to be $-1$ modulo fifteen while lying between $k$ and $k+13$, which is impossible. The [exact field projection argument](one-decisive-direction-across-disconnected-demand-groups.md#the-exact-two-field-projections) uses only local placements and swaps within pools. It carries over unchanged. Thus each prime separately gives just the corresponding group sums, in the chosen literal representatives. So does the [real witness argument](one-decisive-direction-across-disconnected-demand-groups.md#keeping-the-real-constraints) for any actual token placement. All new controls may be fixed literally before choosing the independent moving defects on the tori.
+Write $`\kappa`$ for the fixed sign and $`\beta`$ for the trial mark. Placing every token locally still permits $`k+13\kappa`$ positives with $`15+13\kappa`$ of them at the root. This gives both honest words. On the wrong trial the full sum has to be $-1$ modulo fifteen while lying between $k$ and $k+13$, which is impossible. The [exact field projection argument](one-decisive-direction-across-disconnected-demand-groups.md#the-exact-two-field-projections) uses only local placements and swaps within pools. It carries over unchanged. Thus each prime separately gives just the corresponding group sums, in the chosen literal representatives. So does the [real witness argument](one-decisive-direction-across-disconnected-demand-groups.md#keeping-the-real-constraints) for any actual token placement. All new controls may be fixed literally before choosing the independent moving defects on the tori.
 
 ## Reading the signs directly from the original tables
 
@@ -45,23 +45,23 @@ The [old verifier](../experiments/signs_and_capacities_from_overlapping_token_li
 
 Grant a fixed raw literal representative per site, the projected field spaces and the root and group partition. The unknown orientation reverses an arbitrary subset of the $m-1$ ordinary pools in the token links alone. It never changes the given projections at the wrong mark. A query specifies one integer expression in the site bits whose value follows modulo each prime from the projections. Return, simultaneously for all its compatible integer values, the acceptance bits of the [rounded real test](../experiments/global_moment_test_for_a_prescribed_cubic_syndrome.py) at the **wrong** mark. Each test adds just one scalar equation, and is reset before the next. This grants the entire set of successful counts, including later ones that the actual ascending loop skips. It does not grant intermediate failure types, elapsed times, off-list probes, site pins or joint equations.
 
-Use one occurrence per distinct site for free. Every occurrence after the first at a site is an extra term. Opposite bits and record aliases count at their actual site. For a coefficient $a$ the least possible charge is $\max(0,|a|-1)$, allowing constants. This differs from bounding the maximum individual multiplicity or treating different record names as fresh sites. For a finite search with uniform hidden orientation the goal is to find an exclusion of the wrong trial.
+Use one occurrence per distinct site for free. Every occurrence after the first at a site is an extra term. Opposite bits and record aliases count at their actual site. For a coefficient $a$ the least possible charge is $`\max(0,|a|-1)`$, allowing constants. This differs from bounding the maximum individual multiplicity or treating different record names as fresh sites. For a finite search with uniform hidden orientation the goal is to find an exclusion of the wrong trial.
 
 ### Both real bounds for a partial query
 
 First take one signed copy of every site in some $t$ groups, in any orientation allowed by the field equations. Denote the proposed count by $Y$ and its midpoint baseline by $K=15t$. Let $r$ be one if the root is included and zero otherwise. Signs in this argument are relative to the true orientation in the token links. Define $F$ as the total mass of root departures and $H$ as the mass of all entries into the root from other pools.
 
-The inequalities below allow $\gamma=1/(2(L+1)^2)$ in the matrix diagonal. Set $e=3L\gamma$. Work in the original site and leaf coordinates inside the proof. The [column identity](two-real-capacities-for-one-numbered-demand.md#one-real-interval) subtracts any subset of the hits of the required sign from its site literal. The expected square of that difference equals its mean. The loss in a sum of these inequalities is bounded by $\gamma$ times the sum of squared coefficient norms. For any one side's site columns this sum is at most $2(30m+13)+L$. To sum both polarities in the root it is at most $3\cdot43+L$.
+The inequalities below allow $`\gamma=1/(2(L+1)^2)`$ in the matrix diagonal. Set $`e=3L\gamma`$. Work in the original site and leaf coordinates inside the proof. The [column identity](two-real-capacities-for-one-numbered-demand.md#one-real-interval) subtracts any subset of the hits of the required sign from its site literal. The expected square of that difference equals its mean. The loss in a sum of these inequalities is bounded by $`\gamma`$ times the sum of squared coefficient norms. For any one side's site columns this sum is at most $2(30m+13)+L$. To sum both polarities in the root it is at most $`3\cdot43+L`$.
 
-* The four outward prefixes are disjoint. The direction one minus their sum has squared norm five, giving $F\le1+e$. The prefix equations give the sums of the actual outside leaves.
-* Charging all root choices by site gives $30-F+H\le43+e$, so $H\le14+2e$.
-* Only count hits of each selected group's own sign that stay in their home pool. The selected mass that left home is at most $H+rF+e$, since each of the at most $L$ discarded mover marginals is at least $-\gamma$. The kept columns give the lower bound below. Apply the same argument to the opposite choices for the upper bound.
+* The four outward prefixes are disjoint. The direction one minus their sum has squared norm five, giving $`F\le1+e`$. The prefix equations give the sums of the actual outside leaves.
+* Charging all root choices by site gives $`30-F+H\le43+e`$, so $`H\le14+2e`$.
+* Only count hits of each selected group's own sign that stay in their home pool. The selected mass that left home is at most $H+rF+e$, since each of the at most $L$ discarded mover marginals is at least $`-\gamma`$. The kept columns give the lower bound below. Apply the same argument to the opposite choices for the upper bound.
 
 ```math
            K-14-r-5e\ \le Y\le\ K+13r+14+r+5e.
 ```
 
-If the groups include the root and just one ordinary group, and the two orientations agree, every hit of the chosen sign from the pair stays within it apart from root departures. Charging those hits gives the sharper $29-3e\le Y\le44+3e$. On **all** groups with one common orientation the original unrestricted column sum gives $K-e\le Y\le K+13+e$.
+If the groups include the root and just one ordinary group, and the two orientations agree, every hit of the chosen sign from the pair stays within it apart from root departures. Charging those hits gives the sharper $`29-3e\le Y\le44+3e`$. On **all** groups with one common orientation the original unrestricted column sum gives $`K-e\le Y\le K+13+e`$.
 
 These calculations use the original affine tables after permanent fixing, including the binary exclusions of outward prefixes and their disjoint running sums. No extra row recognized by a heuristic is required. When the query gives the actual integer $Y$, one may drop the error before taking the modular list. For a weighted query below, round only after including the other terms.
 
@@ -74,15 +74,15 @@ In each pool the site coefficients must have one common residue modulo fifteen, 
        p=\sum_i\max(d_i,0),\quad q=\sum_i\max(-d_i,0).
 ```
 
-Here $x_i$ is the fixed raw literal. A shift $d_i$ costs at least $13|d_i|$ extra occurrences, since a nonzero shift changes the coefficient from a number of magnitude at most one by $15d_i$. Hence $p+q\le2$. All moment coordinates of a literal lie between $-\gamma$ and $1+2\gamma$ from its two squared forms. The additional loss after allowing shifts from $-15q$ to $15p$ is at most $60\gamma$. As $5e+60\gamma<1$, none of these errors enlarges the integer range by a whole unit.
+Here $`x_i`$ is the fixed raw literal. A shift $`d_i`$ costs at least $`13|d_i|`$ extra occurrences, since a nonzero shift changes the coefficient from a number of magnitude at most one by $`15d_i`$. Hence $`p+q\le2`$. All moment coordinates of a literal lie between $`-\gamma`$ and $`1+2\gamma`$ from its two squared forms. The additional loss after allowing shifts from $-15q$ to $15p$ is at most $`60\gamma`$. As $`5e+60\gamma<1`$, none of these errors enlarges the integer range by a whole unit.
 
 The candidate list requires $Z=K-r+15z$ for an integer $z$, since the root and its complement both have residue fourteen and every other pool contributes zero. The **entire success pattern** is as follows.
 
 | Groups selected by $Y$ | Exactly the $z$ accepted |
 |---|---|
-| Root absent | $-q\le z\le p$ |
-| Root present, with an omitted group or a relative reversal | $-q\le z\le p+1$ |
-| All groups in one common orientation | $1-q\le z\le p$ |
+| Root absent | $`-q\le z\le p`$ |
+| Root present, with an omitted group or a relative reversal | $`-q\le z\le p+1`$ |
+| All groups in one common orientation | $`1-q\le z\le p`$ |
 
 The bounds prove necessity. For sufficiency we can prescribe up to two site bits at either end of each interval. The following placements have at least fourteen sites of each sign in every pool. All designated sites can be permuted within their pool. Choose the bits so that the shift is $-15q$ at the lower end and $15p$ at the upper end.
 
@@ -92,14 +92,14 @@ The bounds prove necessity. For sufficiency we can prescribe up to two site bits
 
 Each endpoint placement has a real Gram witness, even when its integral residual itself misses the required congruence. Convex combinations of the witnesses supply all intermediate real totals on the same tables, including the stated compatible integers. In particular the third line gives an empty list just when $p=q=0$. This is why it matters that the observation is a real relaxation.
 
-A displayed direction can therefore have an exceptional response on **at most one** of the $2^{m-1}$ hidden orientations, after normalizing the root sign. Fixing the algorithm's random coins and following the nonexceptional replies shows probability at most $B/2^{m-1}$ of obtaining an exclusion with $B$ adaptive queries under the uniform law. A final untested guess adds at most one more candidate. This is a restriction on observations at a single mark. It does not charge the time to read the raw channels or rule out reading them directly.
+A displayed direction can therefore have an exceptional response on **at most one** of the $`2^{m-1}`$ hidden orientations, after normalizing the root sign. Fixing the algorithm's random coins and following the nonexceptional replies shows probability at most $`B/2^{m-1}`$ of obtaining an exclusion with $B$ adaptive queries under the uniform law. A final untested guess adds at most one more candidate. This is a restriction on observations at a single mark. It does not charge the time to read the raw channels or rule out reading them directly.
 
 
 ## Three ways past this restriction
 
 The [three modes](../experiments/comparing_gram_totals_before_and_after_one_group_is_doubled.py) at `54615c53` take a proposed support and group the order-three columns up to sign. The root is the unique group of size 43. In each block use a tentative orientation fixed by its first column. For each ordinary group compare that orientation with the root's. Let $R$ and $T$ denote their two selected counts.
 
-* **Exactly thirty extra terms.** Test $R+2T=29$ at the wrong mark. This is on the verified list. If the signs agree, $R+T\ge29-3e$ and $T\ge1-5e$, excluding 29. Otherwise send eight negative tokens of the ordinary pool to the root and fill the resulting ordinary vacancies positively. Calling the selected root sign positive, we have $R=15$ and $T=7$. This proves sufficiency of thirty and the sharp threshold for polynomially many queries at the wrong mark.
+* **Exactly thirty extra terms.** Test $R+2T=29$ at the wrong mark. This is on the verified list. If the signs agree, $`R+T\ge29-3e`$ and $`T\ge1-5e`$, excluding 29. Otherwise send eight negative tokens of the ordinary pool to the root and fill the resulting ordinary vacancies positively. Calling the selected root sign positive, we have $R=15$ and $T=7$. This proves sufficiency of thirty and the sharp threshold for polynomially many queries at the wrong mark.
 * **One off-list query.** Instead test $R+T=28$. Equal signs are excluded. On opposite signs do the same with two departures from the ordinary pool, giving $R=15$ and $T=13$.
 * **The honest mark.** The root projection has residue 0 or 13 there, depending on its orientation and the fixed sign. Use $R+T=15$ in the first case and $R+T=58$ in the second. Both are on the corresponding list. Equal signs fail the tighter bound. On opposite signs send one positive root token out and fourteen negative ordinary tokens back. Fill every ordinary vacancy positively, giving $R=14$ and $T=1$. Complement to get 58. This uses the one permitted root exit. The tori can have the local defects allowed by the real screen even when the trial mark itself is honest.
 

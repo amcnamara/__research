@@ -5,23 +5,23 @@ The prime-two algebra carrying the norm-four Euler coefficient is explicitly the
 ## LE-CHART. An integral local chart from the displayed equations
 
 Use the n Boolean literal pairs and the rank-c query of the quotient construction. Put s=n+c, let M be the odd product of the literal primes, and let R_k=ℤ/2ᵏ. Define
-$$
+```math
        U_k=R_k[u]/(u^2-u-M^2).
-$$
+```
 This quadratic is irreducible modulo two with nonzero derivative. Its reduction is F₄, and u↦1−u gives the nonidentity automorphism. Let A_F over R_k be the Boolean flag and verifier algebra alone, including one true literal per pair, idempotence and the original acceptance constraints or deterministic gate equations. For literal flags b_j the actual added coordinates obey (1−b_j)t_j=0 and b_j f_j(t_j)=0 with f_j(T)=T²−T+a_j and integral a_j=(1−q_j*)/4. The c independent base roots use the same monic shape with their specified constants. The distinguished u is present in the scheme on every component.
 
 In U_k choose the unique root ρ_j of f_j with ρ_j≡(a_j mod 2)u modulo two. A simple-root Newton step doubles precision and terminates in O(log(k+1)) steps. The inverse of its unit derivative may be computed by multiplying its conjugate and dividing by the odd scalar norm in R_k. Thus two k-bit coefficients in 1,u suffice throughout. The other root is 1−ρ_j and δ_j=1−2ρ_j is a unit. In particular Frobenius fixes each chosen root when a_j is even and exchanges the two when a_j is odd, by uniqueness from their reductions.
 
 Let E be the displayed quotient algebra after the selected base change over R_k. There is a presentation-level isomorphism
-$$
+```math
  E\simeq (A_F\otimes_{R_k} U_k)[z_1,\ldots,z_s]/
                (z_i^2-z_i:i\le s).
-$$
+```
 For each original variable use one free idempotent z_i on its two disjoint active charts and substitute
-$$
+```math
         t_j=b_j(\rho_j+\delta_j z_i),\qquad
         z_i=\sum_{j\in\{(i,0),(i,1)\}}\delta_j^{-1}(t_j-b_j\rho_j).
-$$
+```
 On b_j=0 its term vanishes. On the complementary active chart the quadratic is the product (T−ρ_j)(T−ρ_j−δ_j), so after dividing by δ_j² it becomes z_i(z_i−1)=0. This works over rings with nilpotents: the complementary flags as idempotents give a product decomposition of the whole algebra. Every query root has the same change of coordinate with b_j=1 and its own free z. These mutually inverse maps fix all the original flags, all verifier gates and u. Their written expressions are polynomial in the original input and k; the precision is charged in bits, not log k. The consistent simple roots give the same isomorphism over ℤ₂ by inverse limit.
 
 At k=1 this has the especially short forward substitution t_j=b_j(z_i+(a_j mod 2)u). The bit z_i is fixed by the Frobenius operator. At each k the unique lift of residue Frobenius on this finite étale algebra likewise fixes the flags and z_i and sends u to 1−u. This follows directly from the displayed product and simple-root uniqueness. Conditional on a given complete Boolean assignment satisfying F, the integral local algebra is therefore 2ˢ copies of U_k, each with the specified involution. Conditional on *any partially pinned public word*, use the same isomorphism after applying those pins to A_F. At fixed n,c the unmarked isomorphism type at every precision is determined completely by the number of witnesses; relative to a public Boolean boundary it is determined by the witness counts in its individual fibers. This includes ramification data, residue Frobenius, all tensor or exterior operations on the resulting abstract local module, and the 2-adic point lifts. It is a statement about their information; extracting the dimension from the succinct equations still counts the satisfying assignments.
@@ -47,13 +47,13 @@ For proofs whose lines are division-free arithmetic *circuits*, the same obstruc
 In a special fiber a *closed point* here is one two-element Frobenius cycle. Its labels are (x,z), where x is a satisfying assignment and z ranges over s=n+c independent bits. Allow the observation boundary at each x to read up to r≤s affine combinations of z. The combinations, their offsets and the allowed observed values can all depend on x. All surviving closed points still admit a free action of a single abstract group G=(ℤ/2)^(s−r) preserving every boundary value. Indeed at each x choose an injective map from G into the common kernel of its observed linear forms, and translate z by that image. There is no need to compute these embeddings to prove divisibility.
 
 Suppose the arithmetic statistic counts a finite family of configurations on surviving closed points, equivariantly under these translations. Each counted configuration has a nonempty canonically determined support of exactly d distinct closed points (repetitions and extra labels in the configuration are allowed). If a subgroup H fixes a configuration, its support is a union of H-orbits, each of size |H| by freeness. Therefore |H| divides d, and every orbit of configurations has cardinality divisible by
-$$
+```math
                  2^{\max(0,\,s-r-v_2(d))}.
-$$
+```
 The same holds for invariant integer-weighted sums. If different supports of sizes 1 through D are allowed, all these contributions vanish modulo 2^ℓ whenever
-$$
+```math
                    r+\lfloor\log_2 D\rfloor+\ell\le s .
-$$
+```
 This includes ordered or unordered flags, repeated multisets (effective divisors) and counts in invariant subfamilies. Supports bounded by norm degree can be converted using degree two for every closed point. For configurations of *geometric* points and constraints blind to the common quadratic conjugate, include the simultaneous involution on u as one extra free translation dimension; this remains true for counting Frobenius-fixed configurations since the translations commute with it. Any zero-support baseline must be independently specified for a comparison with the empty scheme. A claimed operation that branches on whether the entire scheme is empty before producing its zero-support term is already using the decision to be computed.
 
 This bound is sharp. On one satisfying word pin r independent affine fiber values, leaving exactly 2^(s−r) closed points. Count unordered d-element subsets for 1≤d≤2^(s−r). Their number has valuation exactly s−r−v₂(d), since (2^t choose d)=(2^t/d)(2^t−1 choose d−1), and all binomial coefficients in row 2^t−1 are odd. In particular the precision/support tradeoff is attained at every power-of-two support. On many words, the lower bound works despite arbitrary full access to original flags, provided the tested configuration language respects the unobserved fiber translations. Adaptively chosen probes obeying the same bound at every step reveal only their zero-support baselines modulo the specified power. This restricts these numerical probes; an algorithm may still reason about the given clauses directly, use higher precision, or perform a nonequivariant test on more fiber coordinates.

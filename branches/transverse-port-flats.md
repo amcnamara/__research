@@ -11,9 +11,9 @@ Start with any such L containing w. If K∩L has nonzero h, take a site i with h
 ## TF-CAP. Every attainable label has a whole affine flat through it
 
 Let B be an affine isotropic space on an abstract standard 2k-dimensional logical port and m ordinary two-bit sites, of dimension k+m−d, with total quadratic zero. Externally impose the physical guard excluding 11 at every ordinary site. The individual logical sites have no guard at this stage. Write U for the set of attainable logical states. They all have even total quadratic. With K the physically supported subspace of the direction of B at fixed logical state, apply TF-AXES to a witness (p,w). After the modification w' the affine intersection
-$$
+```math
                     B\cap (E_k\oplus L)
-$$
+```
 still contains (p,w') and has dimension at least k−d because the added constraints have codimension m. Its direction has zero kernel on projection to E_k since K∩L=0. Thus its projection is an affine flat through p of dimension at least k−d lying entirely in U. It is totally even. The lower bound for d≤k is sharp already with m=0 by taking any affine totally even (k−d)-flat as B itself.
 
 The full-interface relation associated with a defect-k physical shore is a special instance with d=0: take B to be the pairs consisting of a word in a+K-perp and its logical coset, in standard hyperbolic port coordinates as in SH-PORT. The dimension is m+k and the two quadratic values agree. Hence each attainable logical label lies on a full k-dimensional even affine flat of attainable labels. This also follows constructively from one physical representative. The port dimension cannot exceed k on a totally even affine flat because its direction is isotropic.

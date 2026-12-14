@@ -11,4 +11,4 @@ The independent single-procedure runs both recovered block length one and all 51
 | Bare | 34,959,240 | 3 / 3 | 4 / 4 |
 | Decorated | 45,999,000 | 3 / 3 | 4 / 4 |
 
-The finite cutoff is \(45P/16=172496.25\). The old conditional center, coherent fit and previous SAT-only fallback also cost four on this source. Literal majority costs 2,815. These measurements distinguish positive objective values among passing finite words. The complete-law passage separation uses the separately padded family under its stated precision and promise scope. [Complete-law comparison](positive-old-sat-loss-on-opposite-sides-of-the-odd-word-cutoff.md)
+The finite cutoff is $45P/16=172496.25$. The old conditional center, coherent fit and previous SAT-only fallback also cost four on this source. Literal majority costs 2,815. These measurements distinguish positive objective values among passing finite words. The complete-law passage separation uses the separately padded family under its stated precision and promise scope. [Complete-law comparison](positive-old-sat-loss-on-opposite-sides-of-the-odd-word-cutoff.md)

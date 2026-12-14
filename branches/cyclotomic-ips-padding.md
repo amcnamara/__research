@@ -1,9 +1,9 @@
 # The original smooth quotient is exactly IPS with fixed cyclotomic axioms
 
 Iteration 26. On the actual binary sparse CE compiler of an n-variable Boolean formula F, the size of its shortest ordinary division-free quotient is polynomially equivalent to the size of the shortest binary circuit IPS refutation of F with the following **fixed, satisfiable, disjoint** equations adjoined:
-$$
+```math
         P_i(Z_i)=1+Z_i+\cdots+Z_i^{p_i-1}=0,\qquad 1\le i\le n.
-$$
+```
 The p_i are the first primes congruent to seven modulo eight used by CE. The new Z_i are field indeterminates; Boolean axioms belong only to the original Boolean variables. These ordinary polynomial equations have common geometric solutions for every n independently of F. No irreducible factor, common field presentation, supplied algebraic constants, or new tag axiom is needed in the proof format. Both transformations are uniform and polynomial in the source and the given certificate. [Actual CE compiler](cyclic-euler-norms.md) · [Forward quotient operators](cyclic-ideal-certificates.md) · [Why the direct field section is expensive](cyclic-quotient-descent.md)
 
 ## PA-FORWARD. Map the entire padding ideal to masked ordinary quotients
@@ -13,23 +13,23 @@ Let B=X^L+1, H=1+f^(2^d−1), y=X^(L/r), z_i=X^(L/p_i). Substitute Z_i=z_i, u_i=
 ## PA-REVERSE. Local algebra coordinates instead of a compositum
 
 For the proof calculation only construct the tag field K of degree d with a primitive r-th root γ. In every other coordinate work with the formal Z_i and the displayed padding equations. Set b=B_i(Z_i) and take a fixed nonsquare ν modulo p_i, found by search. In F₂[Z_i]/P_i, b is binary on every geometric point and b(Z_i^ν)=1+b(Z_i). Define
-$$
+```math
       a_{i,0}=(1+b)Z_i+b Z_i^\nu,\qquad a_{i,1}=a_{i,0}^{\nu}.
-$$
+```
 Each value of a_(i,0) on that local root set is primitive and has residue-mask bit zero; its ν-th power has bit one. This is a quotient-ring identity since P_i is separable. The use of one formal root per site works across *all* its possible Frobenius orbits, even when the primitive cyclotomic polynomial splits. Select reduced representatives of degree below p_i.
 
 All one-coordinate reductions have **explicit ordinary ideal multipliers** of polynomial circuit size. To compute a power modulo P_i retain a reduced remainder at each repeated squaring/multiplication, along with a circuit for (full value minus remainder)/P_i. The product update uses R_a R_b, its explicit dense Euclidean division by P_i at degree below 2p_i, and the two old differences, one multiplied by the full other operand. Addition is linear. Exponent bit length and p_i are polynomial. This applies equally to traces, residue masks, and all scalar powers of a_(i,t). No operation on the tensor product of different local fields is performed.
 
 Write c_j=(L/j)^(-1) mod j for each factor j, and use the Boolean selector J_i(v,w)=(1+u_i)v+u_i w. Introduce the ordinary circuit
-$$
+```math
           T=\gamma^{c_r}\prod_i J_i(a_{i,0}^{c_{p_i}},a_{i,1}^{c_{p_i}}).
-$$
+```
 With respect to the padding and Boolean generators, T^L=1, T^(L/r)=γ, and T^(L/p_i)=J_i(a_(i,0),a_(i,1)), each with a short shared-coefficient ideal proof. For details, expand a power of the product as the product of its powers by the Frobenius or ordinary multiplicative law. Work with one factor at a time using J(v,w)J(c,e)=J(vc,we)+(u_i²+u_i)(v+w)(c+e). Repeated squaring with this product identity, followed by the one-site polynomial reductions above, gives each required interpolant and a proof of the discrepancy. Modulo the local P_i each a_(i,t) has order p_i on every component. The CRT exponents therefore eliminate all factors except the indicated one. Telescope the product differences. The operations construct coefficient circuits, and use the certified identities as polynomial equalities rather than assuming the constraints pointwise.
 
 For the same reason the inactive masks under substitution are zero, the source bit masks are u_i, and the tag is fixed and nontrivial. Replacing reduced compiler addresses by the unreduced literal expressions costs multiples of T^L+1 with short geometric quotients. It follows that B(T) has a small coefficient presentation in the padding and Boolean ideals and that f(T) differs from its γ-power-weighted sum of source clause violations by such a presentation. Both B(T) and f(T) thus have polynomial-size presentations in the full augmented ideal. Given any actual binary quotient Q with BQ=1+f^(2^d−1), combine these presentations by
-$$
+```math
                    1=Q(T) B(T)+ f(T)^{2^d-2} f(T).
-$$
+```
 Only K was used for coefficients. Simulate each scalar gate by d binary coordinate circuits in a basis containing 1. The ordinary indeterminates u_i,Z_i have coefficient 1 in that basis, as do the coefficients of every original generator. Taking the first coordinate of the resulting identity gives ordinary binary IPS on the augmented system. Circuit sharing includes the one copy of Q(T). This proves the converse without paying the degree of a fully active compositum.
 
 ## PA-PRIMES. Which extra constants the proof system supplies

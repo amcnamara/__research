@@ -8,7 +8,7 @@ Grant the [mixed-payment opening and the earlier-intersection comparison](when-t
 
 Write $A$ for the enabled label, actual on paid terminals, virtual from the five doubles and full sixth block on all unpaid ones. When this label is the switch $S$, use the ordinary disabled color $B$ from the same source. Grant [the two high-row tests](the-antipode-of-six-switched-hall-answers.md#two-types-of-label) including equality on virtual extensions, and [the paid switched witness](one-sided-hall-switches-and-the-eighteen-guard-families.md#the-constraint-on-a-more-general-opening) for each guard family. In particular at an enabled high all extensions agree on $A$, and a single paid extension makes this the actual answer. A wholly unpaid row retains equality while waiving the exclusion. Each test has at least two high rows in each layer.
 
-Choose one live symbol $b_i$ at every position, with enabled height at least 26 when every other mask is $D$. Suppose all six give the identical extracted ordinary answer $W$, tagged at $j$. Then its four names are legal on $D$, by taking a live position other than $j$. In local bit order the losses are
+Choose one live symbol $`b_i`$ at every position, with enabled height at least 26 when every other mask is $D$. Suppose all six give the identical extracted ordinary answer $W$, tagged at $j$. Then its four names are legal on $D$, by taking a live position other than $j$. In local bit order the losses are
 
 | Four names as a bit mask | Losing guards |
 |---|---|
@@ -21,11 +21,11 @@ Fix any listed loss $g$, with source $a=P$ for 506 or 502 and $a=Q$ for 381. Wor
 
 ## A shared exceptional point
 
-If $a=b_j$, the [compatible loss lemma](when-two-live-hall-names-force-the-switch.md#an-ordinary-live-answer-and-its-possible-loss) already forces $S$ except at most once. Otherwise, for each $i$ other than $j$, restrict to this half with symbol $b_i$ at $i$. The same lemma gives a common value except at most once on each slice. Any two slices share at least four retained points, hence have the same common value $U$.
+If $`a=b_j`$, the [compatible loss lemma](when-two-live-hall-names-force-the-switch.md#an-ordinary-live-answer-and-its-possible-loss) already forces $S$ except at most once. Otherwise, for each $i$ other than $j$, restrict to this half with symbol $`b_i`$ at $i$. The same lemma gives a common value except at most once on each slice. Any two slices share at least four retained points, hence have the same common value $U$.
 
-For each $k$ other than $j$, choose a symbol $d_k$ with enabled height at least 26 when $j$ has mask $g$ and every remaining mask is $D$. Such a symbol exists by the aligned-pair bound. Prescribe $a$ at $j$, $b_i$ at $i$ and $d_k$ at $k$, allowing $i=k$ if consistent. Leave the other positions at $D$. Disagreement of the extensions caps this enabled height at 26. It is therefore exactly 26 with answer $W$, by comparison with the live input at $i$. Applying $g$ would lower it to at most 25, impossible above the chosen input at $k$. These extensions agree, and there are at least four of them, so their answer is $U$.
+For each $k$ other than $j$, choose a symbol $`d_k`$ with enabled height at least 26 when $j$ has mask $g$ and every remaining mask is $D$. Such a symbol exists by the aligned-pair bound. Prescribe $a$ at $j$, $`b_i`$ at $i$ and $`d_k`$ at $k$, allowing $i=k$ if consistent. Leave the other positions at $D$. Disagreement of the extensions caps this enabled height at 26. It is therefore exactly 26 with answer $W$, by comparison with the live input at $i$. Applying $g$ would lower it to at most 25, impossible above the chosen input at $k$. These extensions agree, and there are at least four of them, so their answer is $U$.
 
-Every retained terminal of the half except $z$ has at least one live hit. Thus the only other possible exception avoids every $d_k$. The five choices are shared by all the slices.
+Every retained terminal of the half except $z$ has at least one live hit. Thus the only other possible exception avoids every $`d_k`$. The five choices are shared by all the slices.
 
 ## Why the common value must be the switch
 

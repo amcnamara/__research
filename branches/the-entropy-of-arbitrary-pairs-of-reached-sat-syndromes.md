@@ -7,7 +7,7 @@ On the [affine-sampled regular print](the-forced-sat-phase-at-any-fixed-rate-of-
  I_\sigma=\mathcal R\cap(\mathcal R+\sigma),\qquad t=N/8.
 ```
 
-Here $M$ is the explicit square matrix of size $N$ and $\sigma$ is its public normalized SAT target. At fixed order $d$ there is a constant $\gamma_d>0$ such that, for all sufficiently large instances,
+Here $M$ is the explicit square matrix of size $N$ and $`\sigma`$ is its public normalized SAT target. At fixed order $d$ there is a constant $`\gamma_d>0`$ such that, for all sufficiently large instances,
 
 ```math
  |I_\sigma| \le 2^{-\gamma_d N}|\mathcal R|.
@@ -15,7 +15,7 @@ Here $M$ is the explicit square matrix of size $N$ and $\sigma$ is its public no
 
 On satisfiable instances the intersection is large in absolute terms. At the one-percent setting of e2fa3010, $d=20$, the limiting deficit per position lies between 0.0002650981 and 0.0003694404. This bound applies to all accumulation points.
 
-The [earlier upper bound](spreading-a-forced-sat-comparison-over-reached-syndromes.md#optimality-for-shifts-keeping-every-lift-short) required each physical shift to work for **every** real selection. Here either representative may depend on the other, on the address, or on an unbounded computation. Only the public difference $\sigma$ is fixed. The maximum entropy of **addresses** participating in such pairs is $\log_2|I_\sigma|$ if the intersection is nonempty. Arbitrary nonuniform or coherent choices cannot increase the min-entropy beyond log support. A uniform distribution on all these addresses reaches the bound information-theoretically. Choosing one orientation of each distinct pair costs one further bit when $\sigma\ne0$. This gives neither an efficient preparation algorithm nor a lower bound on algorithms using other comparisons.
+The [earlier upper bound](spreading-a-forced-sat-comparison-over-reached-syndromes.md#optimality-for-shifts-keeping-every-lift-short) required each physical shift to work for **every** real selection. Here either representative may depend on the other, on the address, or on an unbounded computation. Only the public difference $`\sigma`$ is fixed. The maximum entropy of **addresses** participating in such pairs is $`\log_2|I_\sigma|`$ if the intersection is nonempty. Arbitrary nonuniform or coherent choices cannot increase the min-entropy beyond log support. A uniform distribution on all these addresses reaches the bound information-theoretically. Choosing one orientation of each distinct pair costs one further bit when $`\sigma\ne0`$. This gives neither an efficient preparation algorithm nor a lower bound on algorithms using other comparisons.
 
 ## The quotient and the two-ball calculation
 
@@ -29,16 +29,16 @@ In each five-column group of the [regular compiler](three-sparse-checks-and-one-
 
 Indeed, at syndrome zero a tensor on $L$ labels specifies the dense word, both cores, all running bits and all triple layers. The taps vanish, and only the period-three circulant solutions can contribute up to two further bits. Every nonempty affine fiber of $M'$ then has exactly $2^b$ words.
 
-Write $D$ for the minimum reduced weight solving $M'z=\sigma$, with value infinity if inconsistent. It equals the minimum physical weight. For any $z$ of weight $j$ let $J(n,t,j)$ count the words $a$ with both $a$ and $a+z$ of weight at most $t$. Each pair of reached addresses gives at least one such $a$ for some $z$ of syndrome $\sigma$, by summing its **actual** two representatives. Conversely each such $a$ gives a pair. Thus $I_\sigma$ is empty exactly when $D>2t$. For sufficiency of $D\le 2t$, split a minimum support as evenly as possible.
+Write $D$ for the minimum reduced weight solving $`M'z=\sigma`$, with value infinity if inconsistent. It equals the minimum physical weight. For any $z$ of weight $j$ let $J(n,t,j)$ count the words $a$ with both $a$ and $a+z$ of weight at most $t$. Each pair of reached addresses gives at least one such $a$ for some $z$ of syndrome $`\sigma`$, by summing its **actual** two representatives. Conversely each such $a$ gives a pair. Thus $`I_\sigma`$ is empty exactly when $`D>2t`$. For sufficiency of $`D\le 2t`$, split a minimum support as evenly as possible.
 
-For a fixed difference, choose $i$ positions of its support for $a$, and at most $t-\max(i,j-i)$ positions outside it. Hence
+For a fixed difference, choose $i$ positions of its support for $a$, and at most $`t-\max(i,j-i)`$ positions outside it. Hence
 
 ```math
  J(n,t,j)=\sum_{i=0}^j\binom ji
        \sum_{s=0}^{t-\max(i,j-i)}\binom{n-j}{s}.
 ```
 
-An empty inner sum contributes zero. Increasing $j$ by one cannot increase $J$. Hold all other coordinates fixed, with distances $a,b$ to the two truncated centers. A differing coordinate admits the two distance pairs $(a,b+1)$ and $(a+1,b)$. An agreeing coordinate admits $(a,b)$ and $(a+1,b+1)$. If both former options fit then both latter fit, and if one former option fits at least one latter fits. Writing $V(n,t)$ for the size of a radius-$t$ ball, we obtain for $D\le 2t$
+An empty inner sum contributes zero. Increasing $j$ by one cannot increase $J$. Hold all other coordinates fixed, with distances $a,b$ to the two truncated centers. A differing coordinate admits the two distance pairs $(a,b+1)$ and $(a+1,b)$. An agreeing coordinate admits $(a,b)$ and $(a+1,b+1)$. If both former options fit then both latter fit, and if one former option fits at least one latter fits. Writing $V(n,t)$ for the size of a radius-$`t`$ ball, we obtain for $`D\le 2t`$
 
 ```math
  \frac{J(n,t,D)}{2^b}\le |I_\sigma|\le 2^b J(n,t,D),
@@ -50,28 +50,28 @@ The lower intersection bound uses one minimizing $z$ and charges the maximum num
 
 ### Exponential rate with finite errors
 
-Write $q=t/n<1/2$, $\rho=D/n$, and $h$ for binary entropy. Define
+Write $`q=t/n<1/2`$, $`\rho=D/n`$, and $h$ for binary entropy. Define
 
 ```math
  F(q,\rho)=h(q)-\rho-(1-\rho)
         h\left(\frac{q-\rho/2}{1-\rho}\right).
 ```
 
-For any $D\le 2t$ the loss $\Delta=\log_2|\mathcal R|-\log_2|I_\sigma|$ obeys
+For any $`D\le 2t`$ the loss $`\Delta=\log_2|\mathcal R|-\log_2|I_\sigma|`$ obeys
 
 ```math
  nF(q,\rho)-2b-\log_2(n+1)
- \ \le\ \Delta\ \le\
+ \ \le\ \Delta\ \le\space
  nF(q,\rho)+b+3\log_2(n+1).
 ```
 
-Indeed $J$ is at most $2^D$ times the outside ball of radius $t-\lceil D/2\rceil$. For the lower count take just $i=\lfloor D/2\rfloor$ and the outermost permitted layer outside the support. The usual binomial mode bounds cost at most one factor $n+1$ on each part. Rounding the outside radius down by half costs at most another factor $n+1$. For an odd distance the outside length $s=n-D$ satisfies $1\le s\le n-1$. By concavity and the elementary bound on binary entropy, the change in the exponent is at most $s h(1/(2s))\le\frac12\log_2(2\mathrm e s)\le\log_2(s+2)\le\log_2(n+1)$. Here $(s+2)^2\ge8s$. The ball $V$ uses the same mode bounds. This proves the stated errors.
+Indeed $J$ is at most $2^D$ times the outside ball of radius $`t-\lceil D/2\rceil`$. For the lower count take just $`i=\lfloor D/2\rfloor`$ and the outermost permitted layer outside the support. The usual binomial mode bounds cost at most one factor $n+1$ on each part. Rounding the outside radius down by half costs at most another factor $n+1$. For an odd distance the outside length $s=n-D$ satisfies $`1\le s\le n-1`$. By concavity and the elementary bound on binary entropy, the change in the exponent is at most $`s h(1/(2s))\le\frac12\log_2(2\mathrm e s)\le\log_2(s+2)\le\log_2(n+1)`$. Here $`(s+2)^2\ge8s`$. The ball $V$ uses the same mode bounds. This proves the stated errors.
 
-For $0<\rho\le2q$ strict concavity gives $F(q,\rho)>0$. It increases with $\rho$ and decreases with $q$. In the interior put $z=(q-\rho/2)/(1-\rho)<q$. The derivatives are $-1-\frac12\log_2(z(1-z))>0$ and $h'(q)-h'(z)<0$ respectively. This is the [earlier chain-corruption exponent](the-protected-phase-on-uniform-reached-syndromes.md), here evaluated on the minimum **normalized** shift.
+For $`0<\rho\le2q`$ strict concavity gives $`F(q,\rho)>0`$. It increases with $`\rho`$ and decreases with $q$. In the interior put $`z=(q-\rho/2)/(1-\rho)\lt q`$. The derivatives are $`-1-\frac12\log_2(z(1-z))>0`$ and $`h'(q)-h'(z)<0`$ respectively. This is the [earlier chain-corruption exponent](the-protected-phase-on-uniform-reached-syndromes.md), here evaluated on the minimum **normalized** shift.
 
 ## Every normalized difference costs linearly many positions
 
-Keep the precise [fixed affine-line encoder](the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md#deterministic-distance-amplification-by-affine-samples) of e2fa3010. Let $B=Q^{4d}$ be the number of dense coordinates before repeated layers, $m$ the number of sampled points, and $k=B^2$ the chain length. The normalized equation forces a nonzero order-$d$ tensor $T$. The scalar binary encoder has relative distance $63/128$ or better. The ordinary tensor product therefore gives relative weight at least
+Keep the precise [fixed affine-line encoder](the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md#deterministic-distance-amplification-by-affine-samples) of e2fa3010. Let $`B=Q^{4d}`$ be the number of dense coordinates before repeated layers, $m$ the number of sampled points, and $k=B^2$ the chain length. The normalized equation forces a nonzero order-$`d`$ tensor $T$. The scalar binary encoder has relative distance $63/128$ or better. The ordinary tensor product therefore gives relative weight at least
 
 ```math
  a=(63/128)^d
@@ -79,7 +79,7 @@ Keep the precise [fixed affine-line encoder](the-forced-sat-phase-at-any-fixed-r
 
 without using any compatibility, absence or marked-bit information. For instance a nonzero column in the first mode activates at least that scalar fraction of the encoded slices. Apply the same argument recursively to each nonzero slice.
 
-Before the last binary functional, the field-valued table $W$ has nonzero density $p\ge2a$. For uniformly enumerated origin and direction the $m$ distinct **slots** on the line are pairwise independent. Zero directions are included. The number $X$ of nonzero samples has moments
+Before the last binary functional, the field-valued table $W$ has nonzero density $`p\ge2a`$. For uniformly enumerated origin and direction the $m$ distinct **slots** on the line are pairwise independent. Zero directions are included. The number $X$ of nonzero samples has moments
 
 ```math
  \mathbb E X=mp,\qquad
@@ -94,17 +94,17 @@ At any hit the nonzero polynomial in the argument has at most $m-1$ roots and a 
  \ \ge\ \lambda_d=\frac{63}{64}\frac{ma}{1+2(m-1)a}>0.
 ```
 
-The zero forms omitted from long chains contribute nothing to this weight. Thus $D\ge kB\lambda_d$. This counts genuine normalized solutions, spurious ones, and any arbitrary XOR of two short representatives yielding the normalized target.
+The zero forms omitted from long chains contribute nothing to this weight. Thus $`D\ge kB\lambda_d`$. This counts genuine normalized solutions, spurious ones, and any arbitrary XOR of two short representatives yielding the normalized target.
 
-For fixed $d$ and the corresponding $m$, $N=kB+O(B^2)$, $G=O(B^2)$ and $b\le L^d+2=o(N)$. Hence $n/N$ tends to one, $q$ tends to $1/8$, and any nonempty intersection has
+For fixed $d$ and the corresponding $m$, $N=kB+O(B^2)$, $G=O(B^2)$ and $`b\le L^d+2=o(N)`$. Hence $n/N$ tends to one, $q$ tends to $1/8$, and any nonempty intersection has
 
 ```math
  \liminf \Delta/N\ \ge\ F(1/8,\lambda_d)>0 .
 ```
 
-The empty case needs no further estimate. On satisfiable instances one genuine lift gives $D\le kB\eta+O(B^2)$ where $\eta=m/2^d$, so the corresponding upper limit is at most $F(1/8,\eta)$. The proof concerns a fixed order as the source size grows. In particular it is consistent with choosing a **different** higher order for a smaller fixed rate of loss.
+The empty case needs no further estimate. On satisfiable instances one genuine lift gives $`D\le kB\eta+O(B^2)`$ where $`\eta=m/2^d`$, so the corresponding upper limit is at most $`F(1/8,\eta)`$. The proof concerns a fixed order as the source size grows. In particular it is consistent with choosing a **different** higher order for a smaller fixed rate of loss.
 
-On the [original cubic print](three-sparse-checks-and-one-changed-sign-in-the-affine-prism.md) no line sampler is needed. Use $a=(63/128)^3$, $B=Q^6$, $D\ge kBa$, $kB/N\ge16/17$, $n/N\ge679/680$ and $b\le L^3+2$. Then
+On the [original cubic print](three-sparse-checks-and-one-changed-sign-in-the-affine-prism.md) no line sampler is needed. Use $a=(63/128)^3$, $B=Q^6$, $`D\ge kBa`$, $`kB/N\ge16/17`$, $`n/N\ge679/680`$ and $`b\le L^3+2`$. Then
 
 ```math
  \frac{\Delta}{N}
@@ -112,7 +112,7 @@ On the [original cubic print](three-sparse-checks-and-one-changed-sign-in-the-af
  \ >\ 0.081 .
 ```
 
-The finite allowance follows from $N\ge4096 B$, $B\ge64^6$, $L^3\le\sqrt B/64^3$ and $\log_2(N+1)\le N/8192$. This covers nonempty normalized intersections on the growing cubic construction even when free pairs have positive limiting density.
+The finite allowance follows from $`N\ge4096 B`$, $`B\ge64^6`$, $`L^3\le\sqrt B/64^3`$ and $`\log_2(N+1)\le N/8192`$. This covers nonempty normalized intersections on the growing cubic construction even when free pairs have positive limiting density.
 
 ## Deciding whether there is a pair
 
@@ -120,7 +120,7 @@ On ordinary explicit binary matrices and targets, nonempty overlap is in NP by s
 
 Start from SAT and add a fresh input forced to a prescribed sign. Pad its unit clause with both signs of two fresh variables in all four combinations. Use the [guarded two-mode construction](the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md#protecting-a-designated-answer) with this input as the marked bit, guarding these clauses too. In the real mode the two signs can be tested by separate reductions. In the impossible pigeon mode the normalized tables of both marker values exist even when there is no real solution. Their difference ensures a nonzero marked kernel fiber, so the offset cannot be eliminated. On either side of SAT, at least one of the two marked labels is absent. Every homogeneous marked direction activates both labels, hence has printed weight above $2t$. Both reduction outputs meet the protection promise.
 
-* With a satisfying assignment the genuine lift has weight at most $t$, and the two packets in e2fa3010 already give a lower bound of $2^{N(h(1/8)-\epsilon)}$ distinct paired addresses.
+* With a satisfying assignment the genuine lift has weight at most $t$, and the two packets in e2fa3010 already give a lower bound of $`2^{N(h(1/8)-\epsilon)}`$ distinct paired addresses.
 * Without a satisfying assignment every label is absent. Every normalized solution is nonzero and activates at least one absent label. The [iterated activation and sampling bound](the-forced-sat-phase-at-any-fixed-rate-of-syndrome-entropy-loss.md#every-active-contraction-pays-again) gives binary weight at least $21B/64$, so its full repeated weight exceeds $2t$. The intersection is empty despite consistency of the linear equations.
 
 This yields NP-completeness of the ordinary nonempty-overlap question, and hardness on that promised subfamily. If the target is guaranteed reached, zero and the target already exhibit a pair of addresses. The quantitative loss theorem still applies. The decision reduction does not price the computation of the marked phase on a supplied reachable address.

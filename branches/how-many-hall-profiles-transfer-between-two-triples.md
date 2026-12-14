@@ -19,7 +19,7 @@ For a triple such as 236, vary positions 2, 3 and 6 over $P,Q$ and fix the other
 
 ## Repairing the first overlap
 
-At 234 with sixth $P$ the old disabled labels allowed just one high assignment. To be high a row needs all retained disabled terminal ancestors to agree at 26. For $PPP$ the first four $P$ exception removes both first-$P$ ancestors, leaving a common answer. For each of the other seven rows two retained ancestors use $U$ and two use $V$, the first-block lifts of local words 54 and 46. Thus at least two disabled terminal names must change to admit a second high.
+At 234 with sixth $P$ the old disabled labels allowed just one high assignment. To be high a row needs all retained disabled terminal ancestors to agree at 26. For $PPP$ the first four $P$ exception removes both first-$`P`$ ancestors, leaving a common answer. For each of the other seven rows two retained ancestors use $U$ and two use $V$, the first-block lifts of local words 54 and 46. Thus at least two disabled terminal names must change to admit a second high.
 
 Change the two disabled $P$ replies with prefixes $(P,P,Q,P,h)$ for $h=P,Q$ to $V$. Take level 26 and $V$ at the two disabled tests $(D,P,h,P,D,P)$. The [checker](../experiments/check_two_triples_linked_across_the_hall_switch.py) completes every shared comparison of 234 and 236 with all first and fifth masks held at $D$ and the remaining four allowed $P,Q,D$. It also carries the old retained terminals and partial earlier inputs. At 234 with sixth $P$ there are now two disabled highs and eight enabled highs. At 236 with fourth $D$ or $Q$, the enabled highs are disjoint from the disabled ones and **no assignment transfers**. The levels meet these particular tests. Other choices of triple can still fail.
 

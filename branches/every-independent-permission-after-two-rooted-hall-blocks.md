@@ -1,8 +1,8 @@
 # Every independent permission adds a run after two rooted Hall blocks
 
-**For every integer $t\ge0$ the exact number of positive runs is $14+t$.** The two ordered side-four blocks start at ff77 and each additional one-cell block is independently switchable. A named Hall selector requires exactly $\lceil\log_2(14+t)\rceil$ shared NOTs. The lower bound allows arbitrary negative outputs and the polynomial-size upper returns zero on them. In particular nineteen extra cells raise the optimum to six NOTs on side 27.
+**For every integer $`t\ge0`$ the exact number of positive runs is $14+t$.** The two ordered side-four blocks start at ff77 and each additional one-cell block is independently switchable. A named Hall selector requires exactly $`\lceil\log_2(14+t)\rceil`$ shared NOTs. The lower bound allows arbitrary negative outputs and the polynomial-size upper returns zero on them. In particular nineteen extra cells raise the optimum to six NOTs on side 27.
 
-The [starting theorem](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) established this for $t\le3$. Its terminal refutations grew with the switch cube. The [last switch comparison](four-interior-levels-at-the-last-hall-permission.md) shows why merely remembering the reports and corner levels loses feasible continuations. Here each corner can use its **own neighboring switch setting**. Deleting two different permissions in either order must give the same input, even for a selector whose choices depend arbitrarily on all the other permissions.
+The [starting theorem](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) established this for $`t\le3`$. Its terminal refutations grew with the switch cube. The [last switch comparison](four-interior-levels-at-the-last-hall-permission.md) shows why merely remembering the reports and corner levels loses feasible continuations. Here each corner can use its **own neighboring switch setting**. Deleting two different permissions in either order must give the same input, even for a selector whose choices depend arbitrarily on all the other permissions.
 
 ## Game and local facts
 
@@ -12,7 +12,7 @@ At each input let $L$ be the maximum number of runs starting there. It cannot ri
 
 Use the three price-four masks 3777, 5777, 6777 from the [peak computation](../experiments/check_two_peak_rows_and_three_columns_below_the_hall_doubles.py). Any two distinct peaks intersect at price four. Over all restrictions of each peak preserving price four, the unique common five-sets are respectively 55, 87, 103. Those are the three favorites.
 
-Choose two peaks as rows and three as columns, in independent blocks. Let $S$ be the available switches. Each corner has game floor $B(S)=8+|S|$. Call level $B$ **cheap**, levels at most $B+1$ **bounded**, and levels above $B$ **high**. The same floor applies at every horizontal or vertical meet, obtained by intersecting the two masks of one coordinate and keeping the other fixed. Also included are intersections of a vertical and an incident horizontal meet, where each coordinate is a pairwise intersection.
+Choose two peaks as rows and three as columns, in independent blocks. Let $S$ be the available switches. Each corner has game floor $`B(S)=8+|S|`$. Call level $B$ **cheap**, levels at most $B+1$ **bounded**, and levels above $B$ **high**. The same floor applies at every horizontal or vertical meet, obtained by intersecting the two masks of one coordinate and keeping the other fixed. Also included are intersections of a vertical and an incident horizontal meet, where each coordinate is a pairwise intersection.
 
 We need two local rules from the starting theorem.
 
@@ -40,9 +40,9 @@ Remove $x$. Each corner remains covered at $`S'=S\setminus\{x\}`$.
 
 * With no high incident meet, its three meets are cheap at $S$. They give the second kind of certificate with the newly missing switch $x$.
 * With a high incident meet and a direct certificate, the corner itself reported $x$. Its level drops, preserving the direct bound.
-* With a high incident meet and a certificate from $`S\cup\{j\}`$, the three cheap meets there all reported $x$. Indeed the high meet reads their common word at $S$. Delete $x$ at all three. Each level falls and each floor falls by exactly one, so all three remain cheap. As $j\notin S$ and $x\in S$, the new certifying setting is exactly $`S'\cup\{j\}`$.
+* With a high incident meet and a certificate from $`S\cup\{j\}`$, the three cheap meets there all reported $x$. Indeed the high meet reads their common word at $S$. Delete $x$ at all three. Each level falls and each floor falls by exactly one, so all three remain cheap. As $`j\notin S`$ and $`x\in S`$, the new certifying setting is exactly $`S'\cup\{j\}`$.
 
-This is the step that uses the other deletion order. No assumption of identical choices at different settings is required. Iterate to the empty set, where the same argument demands an available switch. Thus six covered corners are impossible. In particular on every such two-by-three grid **some corner has at least $10+|S|$ runs**. This is a uniform lower bound independent of any search in the switch cube.
+This is the step that uses the other deletion order. No assumption of identical choices at different settings is required. Iterate to the empty set, where the same argument demands an available switch. Thus six covered corners are impossible. In particular on every such two-by-three grid **some corner has at least $`10+|S|`$ runs**. This is a uniform lower bound independent of any search in the switch cube.
 
 [TwoHallRowsThroughArbitrarySwitches.lean](../lean/TwoHallRowsThroughArbitrarySwitches.lean) checks the induction at Lean 4.19.0 trust zero. The type of the switch set, its deletion operation, the level comparisons and the local laws are explicit parameters. Theorems `read` and `common` use propext and Quot.sound. Theorems `preserve`, `impossible` and `peak` also use Classical.choice. The local game facts and their interpretation on the numbered host are mathematical inputs to this formalization.
 
@@ -63,7 +63,7 @@ Here are the two local rules with those switches. The [direct check](../experime
 1. Take two distinct peaks with the same setting of their internal bit. Fix the remaining input arbitrarily, of game price $K$. If both are cheap, equality through their meet gives a common report, preserved under all same-price restrictions. For a report from the two peaks' block, the only possibility is 244 with the bit enabled. Deleting the bit invalidates it and lowers the floor by one at both peaks, leaving both cheap with the bit disabled. For any report from the companion, use its actual game to delete a required edge with price loss at most one. Both levels drop, so both stay cheap, and the companion price must drop exactly one. The companion after such a deletion may be outside the grid. This argument uses only its game price and report and still applies there. Descend in $K$ plus the first block's enabled bit. At zero neither case is possible.
 2. At two bounded points with different opposite peaks, a common local report must survive all equal-price restrictions of its own mask, since losing it makes both opposite peaks cheap at the same new companion. Consequently a nonswitch local source must still be the same favorite as before. The identical conclusion for one cheap meet retaining a peak follows from the table.
 
-These are exactly the local rules for the covering induction. The floor $8+|S|$ includes each enabled internal bit, and each permission can be deleted in either order on this grid. All six masks are positive even when both bits are off. Thus the corner conclusion holds with zero, one or two internal switches included in $S$.
+These are exactly the local rules for the covering induction. The floor $`8+|S|`$ includes each enabled internal bit, and each permission can be deleted in either order on this grid. All six masks are positive even when both bits are off. Thus the corner conclusion holds with zero, one or two internal switches included in $S$.
 
 ## Return to ff77
 
@@ -71,11 +71,11 @@ Let $D$ be ff77. Its price is six and its favorite is 124. The [aligned double l
 
 First, on $D$ against three peaks with $k$ switches, including the peak block's internal bit if enabled, some corner costs at least $12+k$. Otherwise the three levels are exactly $11+k$, including at the pairwise intersections and every price-preserving restriction of a peak. This forces a common word. Different favorites exclude a nonswitch choice from the peak side. A switch report, including 244 if present, reduces to the identical claim with one fewer switch, so induction from zero excludes it. The word must be 124 by the second local rule applied to $D$. Replacing $D$ by the three peaks with 0800 forces a drop to at most $10+k$. The actual grid with $k+1$ switches requires at least $11+k$ at one corner, a contradiction.
 
-Now assume $L(D,D,S)\le13+t$ for $t=|S|$. Again a singleton reduces to the smaller case. A chosen double must use its favorite 124, since the other double retains the extra unit on every price-six restriction. The same substitution produces three corners against $D$ with $t+1$ switches, each at most $12+t$, contradicting the preceding paragraph.
+Now assume $`L(D,D,S)\le13+t`$ for $`t=|S|`$. Again a singleton reduces to the smaller case. A chosen double must use its favorite 124, since the other double retains the extra unit on every price-six restriction. The same substitution produces three corners against $D$ with $t+1$ switches, each at most $12+t$, contradicting the preceding paragraph.
 
 This also supplies the two rooted bounds used at $t=0,1$ in [the free-pair calculation](a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md). The separate [finite proof through three](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md) verifies the reduced constraints directly.
 
-The [seven-run table for each rooted block](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md#upper-and-original-signed-words) followed by the first enabled singleton gives the matching upper. The positive rank thresholds add by sorting, merging total zero with one on the positive promise. The live bit clears both outputs on negatives. The shared threshold decoder and the inverse sort require $\lceil\log_2(14+t)\rceil$ NOTs and polynomially many gates. Conversely $q$ NOTs allow at most $2^q$ intervals of positive behavior on a chain, and an equal-weight named set must be constant in each. No bound on unrestricted matching computation follows. The two **fully free** blocks have a separate [one-switch result](a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md).
+The [seven-run table for each rooted block](fourteen-hall-runs-from-two-aligned-doubles-and-three-independent-permissions.md#upper-and-original-signed-words) followed by the first enabled singleton gives the matching upper. The positive rank thresholds add by sorting, merging total zero with one on the positive promise. The live bit clears both outputs on negatives. The shared threshold decoder and the inverse sort require $`\lceil\log_2(14+t)\rceil`$ NOTs and polynomially many gates. Conversely $q$ NOTs allow at most $2^q$ intervals of positive behavior on a chain, and an equal-weight named set must be constant in each. No bound on unrestricted matching computation follows. The two **fully free** blocks have a separate [one-switch result](a-nineteenth-hall-run-on-two-free-blocks-and-a-switch.md).
 
 ## Each deletion order alone can pass
 
@@ -85,13 +85,13 @@ Both single paths pass every comparison retained on the path. For the order $X,Y
 
 ## The 172 upper tables with more switches
 
-For every $k\ge2$ the last-switch family's 172 upper tables split into exactly **168 passing and four excluded** for the finite tests. Use the same cheap ideal $C$ as before. Relative to the one-switch table add $k-1$ to all upper levels. Use $X$ as its singleton and keep the exceptional column word 103. All interior cheap flags remain the same.
+For every $`k\ge2`$ the last-switch family's 172 upper tables split into exactly **168 passing and four excluded** for the finite tests. Use the same cheap ideal $C$ as before. Relative to the one-switch table add $k-1$ to all upper levels. Use $X$ as its singleton and keep the exceptional column word 103. All interior cheap flags remain the same.
 
 The four excluded ideals are exactly those containing all three intersections incident to $e$. Deleting $X$ preserves the five bounds and the cheap levels at those three intersections. At the new setting those three cheap intersections also remain cheap after deleting $X$ because they had reported it. In particular, at that new setting the three intersections were cheap one step above. The exceptional corner therefore has a certificate of the second kind, so all six corners are covered, impossible.
 
 For two switches, 22 maximal passing ideals have explicit tables on all four settings. The checker reads the compressed levels and signed words, verifies all legal labels, the horizontal, vertical and two-point constraints, and every comparable pair across the four slices, including precise switch identities. Raising some upper interior levels to remove cheap flags leaves each valid continuation usable for a smaller admitted ideal. The checker verifies all 168 directly. These tests are on the finite grid only.
 
-For $k>2$, treat all switches other than $X$ as one aggregate switch $Y$. For each available set $S$, let $\pi(S)$ be the effective enabled set of size at most two. Use the two-switch table, replacing a $Y$ report by the first available switch in the group. Increase each level by
+For $`k>2`$, treat all switches other than $X$ as one aggregate switch $Y$. For each available set $S$, let $`\pi(S)`$ be the effective enabled set of size at most two. Use the two-switch table, replacing a $Y$ report by the first available switch in the group. Increase each level by
 ```math
 |S|-|\pi(S)|.
 ```

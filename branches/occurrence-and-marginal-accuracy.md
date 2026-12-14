@@ -5,15 +5,15 @@ Iteration 30. Let e* denote the exact critical error for the named zero-color pr
 ## OA-UPPER. Integrate the guaranteed mass of a uniform local Boolean word
 
 Write c=342/341 and η=c²−1. On an n-edge cycle with at least five distinct sites take the radius-two path about the named spin. Let S be the Boolean variables occurring in those four controls; |S|≤12. At any fixed values of all other Boolean variables the integrated Gibbs odds of flipping one bit of occurrence ≤Δ lie between c^(−Δ) and c^Δ. This follows by comparing the same physical configurations termwise. Summing over any additional unfixed Boolean coordinates preserves both odds bounds. Therefore the marginal of the word on S gives each choice probability at least (1+c^Δ)^(−|S|). It contains a known fraction
-$$
+```math
              δ=(2/(1+c^Δ))^{12}
-$$
+```
 of the uniform distribution on S. The rest may be arbitrary. For every local assignment compute the free path's exact response and average these uniform responses, obtaining m₀. For any full Boolean word extending it, PM-LOCAL bounds the difference between this assigned response and the true frozen probability by 2η². The four clause signs need not be independent; the average enumerates the actual local Boolean inputs.
 
 Compute the exact unconstrained frozen extrema l,u on the full cycle by the two-reset algorithm. The true probability lies within radius
-$$
+```math
       δ·2η²+(1−δ)(u−l)/2
-$$
+```
 of δm₀+(1−δ)(l+u)/2: subtract the displayed uniform submeasure of the local-word marginal, retaining for each such word its actual conditional law of exterior Boolean variables. The full envelope satisfies (u−l)/2≤e*+4η^floor((n−1)/2). Because 2η²<1/10000 and e*>1/3000, this proves a uniform guarantee e*−δ/10000, after handling by direct enumeration the finitely many n for which 4η^floor((n−1)/2)>δ/10000. All tests use rational quantities and only the crude rational lower bound on e*. For fixed Δ this is polynomial time. The small-input branch can be large as a function of Δ. The strict gain uses just four local Boolean-controlled interactions and does not require rapid mixing of the full source.
 
 ## OA-LOWER. Occurrence accounting on the switch construction

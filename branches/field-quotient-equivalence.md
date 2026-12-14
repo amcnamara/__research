@@ -19,23 +19,23 @@ Conversely, take any circuit Q satisfying BQ=P. Substitute X=A(u). Each power A(
 Given n input variables and m width-three clauses take k a power of 7, at least max(n+1,m,2), and put h=3k, r=7k, M=2^k−1, L=rM. Since the order of 2 mod 7 is three and 3 does not divide k, r and M are coprime. In the field K=F₂[γ] with γ a root of D(Y)=Y^(3k)+Y^k+1, γ has order r and degree h by the explicit trinomial argument of GM-COLLISION. K contains K₀ of degree k, the fixed space of the k-th Frobenius, computed by binary linear algebra. All L-th roots lie in K. The integer L has polynomial bit length; no factorization of M is used. For X running through these roots, Y=X^M and Z=X^r run independently through the r-th roots and the nonzero subfield elements, respectively.
 
 Construct J(Y) modulo Y^r+1, equal to 1 on D and zero on its complementary factor, by extended Euclid. The complementary factor is coprime to D by oddness of r. Choose a basis e_0,…,e_(k−1) of K₀ with dual trace basis α_i. Each field coefficient α_i is a binary polynomial in γ of degree below h. On D, interpreted at Y, these field constants and the subfield basis are transported together by a Frobenius embedding. Give every bit a sparse binary readout
-$$
+```math
        b_i=J(Y)\sum_{t=0}^{k-1} (\alpha_i(Y)Z)^{2^t},
        \qquad 1\le i\le n.
-$$
+```
 Off D the readouts are zero. Reduce all addresses modulo L, or retain polynomial-bit addresses until each bounded-width multiplication finishes. On D all b_i are binary, and every word occurs even when it is all zero: take Z=e_0+Σ e_i u_i in the chart Y=γ. Let v_j be the clause-falsity product on these b's and set
-$$
+```math
            f=1+J(Y)\big(1+\sum_{j=0}^{m-1}Y^j v_j\big),
        \quad B=X^L+1,\quad H=1+f^{2^h-1}.
-$$
+```
 The compiled f is an ordinary sparse binary polynomial with polynomially many taps. On D the tag powers up through m−1 are binary-independent, and everywhere else f=1. Therefore B divides H exactly for a negative formula.
 
 The forward IPS simulation of IQ-EXTRACT works with S there replaced by J and its complement by 1+J. Solve the Moore equations modulo the single irreducible D and extend their coefficients by zero on the complementary factor. Each b_i²+b_i reduces to zero at all cyclic roots. The formal quotient of each such expression, and all other sparse differences in IQ-EXTRACT, is obtained by address reduction and a geometric sum. In particular H v_j/B has a short ordinary circuit on every instance. The original source IPS now supplies the quotient on a negative instance.
 
 For the converse construct a chart **as a circuit with certified differences**, not only as a list of roots. Let A=e_0+Σ_(i=1)^n e_i u_i, let a=M^(-1) mod r and b=r^(-1) mod M, and put W=γ^a A^b. In the Boolean quotient A^(2^k)=A, by Frobenius reduction of the linear form. Also Tr_(K₀/F₂)(α_0 A)=1 there. The latter trace polynomial has zero constant in A, so write it as A C(A) with a short circuit C. Then A^M+1 has a short ideal representation: use
-$$
+```math
  A^M+1=C(A)(A^{2^k}+A)+(A C(A)+1)(A^M+1).
-$$
+```
 Consequently W^M=γ, W^r=A and W^L=1 modulo the Boolean generators, each with explicit polynomial-size coefficient circuits by binary exponentiation and geometric sums. Indeed Mb is a multiple of M, rb is 1 modulo M, and γ^(aM)=γ. Substituting W in the compiled f therefore reduces to Σ γ^j v_j(u), with small certified differences at each gate. Address reductions in its construction can be reversed using the just-certified W^L+1. All bit readouts reduce by Frobenius to their original individual u_i. Thus both B(W) and f(W) have small circuit presentations in the source ideal. Given BQ=H, add their presentations multiplied by Q(W) and f(W)^(2^h−2), obtaining 1. Coordinate simulation in K of dimension h descends the certificate to F₂ as above.
 
 This gives a proof-complexity equivalence for literal univariate binary quotient circuits with only one fixed binomial divisor per input size. One may choose k by the total input-size bound and pad inessential bits, so the divisor need not disclose the clauses. Polynomial bounds on all these quotients would put UNSAT in MA by ordinary PIT; equivalence to IPS gives a more specific remaining obligation. The polynomial dimension is achieved by changing the conductor. Smooth factored squarefree L and a small simultaneous splitting field have not both been obtained here.
