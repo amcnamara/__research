@@ -1,0 +1,13 @@
+{
+  "id": "alternating-polar-translation-product-for-ordered-guards",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a characteristic-two commutative ring K with a symmetric bilinear form B on V, verify that multiplication (a,u,b)(c,v,d)=(ac,av+cu,ad+cb+B(u,v)) is commutative and associative and that (1,u,b)^2=(1,0,0) if B is alternating. Show that (1,x,Q(x)) is multiplicative for vector addition when Q has polar B. This implements the compressed response ring for a quadratic test.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-disjoint-quadratic-readouts-above-ordered-affine-guards",
+    "captured_at": "2026-12-14T10:28:24+00:00",
+    "head": "81a378afd580306efb898043b5ca2748689e9d99"
+  }
+}
