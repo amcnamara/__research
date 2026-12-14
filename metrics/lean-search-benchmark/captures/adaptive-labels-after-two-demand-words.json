@@ -1,0 +1,13 @@
+{
+  "id": "adaptive-labels-after-two-demand-words",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "variable {n w a b c x h t : ℕ}\n(hn : 16 ≤ n) (hw : 12+w=n) (ha : b ≤ a) (hb : c ≤ b) (hc : a+b+c=w)\n(v : a ≤ x) (unm : 3 * x ≤ w + 2)\n(touched : w ≤ x + h) (clique : 8 + h ≤ 2*t) (queries : h ≤ t)\n⊢ max (2*w/3) (4+(2*w/3+1)/2) ≤ t",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-a-verified-coloring-from-two-scaled-demand-quotients",
+    "captured_at": "2026-12-14T10:37:38+00:00",
+    "head": "e4a16cc1bda2c8cdb6e463a54e37929c96dc2d1f"
+  }
+}
