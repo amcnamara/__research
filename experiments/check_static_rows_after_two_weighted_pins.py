@@ -302,6 +302,39 @@ def check_operator(r, W):
         assert deg % 2 == int(t in (0, (1 << r)-1))
 
 
+def all_normals(n):
+    # All hyperplanes of a nonsingular even-rank binary quadratic.
+    U = range(1 << n)
+    Q = [sum((v >> i & 3) == 3 for i in range(0, n, 2)) % 2 for v in U]
+    R = [(2, sum((1 ^ Q[v]) << v for v in U))]
+    ref = mon(n)[1]
+    fail = loss(n, R, cube(n) ^ ref)
+    assert any(fail)
+    assert not any(loss(n, R, ref))
+
+    def pair(x, y):
+        return Q[x ^ y] ^ Q[x] ^ Q[y]
+
+    def change(x, u):
+        return x ^ (u if pair(x, u) ^ Q[u] ^ 1 else 0)
+
+    for v in U[1:]:
+        # Carry e_Z = 2 to v using the linear parts of at most two steps.
+        path = [2, v] if v != 2 else [2]
+        if v != 2 and not pair(2, v):
+            path.insert(1, next(k for k in U if pair(2, k) and pair(k, v)))
+        D = list(U)
+        for a, b in zip(path, path[1:]):
+            D = [change(x, a ^ b) for x in D]
+        assert len(set(D)) == len(U) and all(Q[x] == Q[D[x]] for x in U)
+        c = pair(v, D[0])
+        assert all(pair(v, D[x]) == ((x & 1) ^ c) for x in U)
+        target = sum((pair(v, x) ^ c) << x for x in U)
+        assert not any(loss(n, R, target))
+        assert loss(n, R, cube(n) ^ target) == fail
+    print("normal and both signs", n, len(U)-1, "adverse defect", fail)
+
+
 def growing():
     for r in range(1, 6):
         for flip in (0, 1):
@@ -327,5 +360,7 @@ if __name__ == "__main__":
     adverse()
     missing_second()
     growing()
+    for n in (4, 6, 8):
+        all_normals(n)
     for bits in [(), (0,), (1,), *product((0, 1), repeat=2)]:
         linked(bits)
