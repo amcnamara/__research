@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 14, 11:00 UTC · Separate a known test from the cost of finding it
+
+Use [recognition at a fixed allowance](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md) before treating a failed witness search as evidence against the guard model. Preserve the known indicator under every restriction. The [projected examples](branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) rule out relying on a typical projection when the allowance grows. Leave arbitrary logarithmic quadratic budgets open. [Internal matching tests](branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md) already encode colored clique.
+
+Invest next in **one hidden quadratic among many affine tests**. Grant a recovered order first and check that the known quadratic can be evaluated on the same surviving words. Then charge finding that order from mixed rows. A signed input outside both current promises with a verified word and a polynomial clock on either answer earns extension. If the added polar destroys the split or the only available order has large cut rank, isolate that failure before spending on better ordered sampling. For the quantum route, require a public proposal and a measured pass on the original verifier. A better intermediate spectrum alone leaves the decision unchanged.
+
 ## December 14, 11:11 UTC · Keep the full linear constraint through measurement
 
 [Restrict the threshold to attainable character evaluations](branches/sampling-a-fixed-threshold-of-dependent-public-characters.md#restrict-the-vector-before-measuring). Normalize that vector before taking its Walsh transform. Its projected law adds the correct amplitudes. Conditional cumulative rounding bounds the sign error under uniform codewords, and the signed Gram calculation gives integer intervals for the final draw.
