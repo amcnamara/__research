@@ -15732,3 +15732,13 @@ experiments/check_unary_chains_and_sparse_path_certificates.py	885
 branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md	885
 decision/classify-disjoint-quadratic-tests-on-unary-guard-forests	885
 passage/e9291e7d5c8de93f	885
+branches/reading-a-coloring-through-independently-scaled-old-edge-quotients.md	947
+experiments/reading_a_coloring_from_scaled_demand_quotients.py	947
+experiments/check_edge_matches_for_independently_scaled_old_quotients.py	947
+lean/TrustedEdgeMatchesForTwoScaledQuotients.lean	947
+branches/choosing-the-edge-matches-after-reading-two-given-words.md	947
+experiments/matching_scaled_edge_quotients_after_the_words_arrive.py	947
+experiments/check_matching_scaled_words_before_either_answer.py	947
+lean/MatchingLabelsAfterTheOldWords.lean	947
+decision/reading-a-verified-coloring-from-two-scaled-demand-quotients	947
+passage/1186761d455eda93	947

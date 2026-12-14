@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:41 UTC · Matching colors instead of vertices
+
+[The supplied pair](branches/choosing-the-edge-matches-after-reading-two-given-words.md#the-reader) needs only the transfer of ternary vertex values to the other chart. Match contacts that fix both vertex types and pair same-color clique vertices without learning their orientation. Matching all vertex identities is more expensive in the worst case.
+
 ## December 14, 10:39 UTC · Compress each quadratic by its polar form
 
 [The translation product](branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md#translation-rank-and-simultaneous-tests) prices each nonconstant readout by its polar rank plus two. A tensor of the compressed responses keeps one common control setting throughout. This can reduce a dense bipartite quadratic to dimension four. Arbitrary simultaneous matching tests can still encode the compatibility of every color pair.

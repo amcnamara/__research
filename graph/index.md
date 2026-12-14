@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Scaled projected graphs](../branches/reading-a-coloring-through-independently-scaled-old-edge-quotients.md) yield a checked coloring with shared edge labels. [Reading the words first](../branches/choosing-the-edge-matches-after-reading-two-given-words.md) attains the sharp adaptive label budget in one batch.
+
 Family 885. [Disjoint quadratic readouts](../branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md) give parameterized equivalence to Clique on unary guards even when every flag is paired once. A single private matching comparison has exact label capacity.
 
 Family 947. [Quadratic decoding of Fourier labels](../branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md) separates a switch between affine maps from many disjoint products at inverse-polynomial mass. [Conditional payment and parity decay](../lean/HiddenProductWord.lean) underlie a lower bound for lists with oracle access. At constant mass one product per bit permits a polynomial list, while long sums of products already allow the oracle obstruction.

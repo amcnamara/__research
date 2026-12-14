@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:41 UTC · Matched projected labels give a checked coloring
+
+[Odd-prime scale recovery](branches/reading-a-coloring-through-independently-scaled-old-edge-quotients.md) turns aligned old quotient words into a checked coloring on a recovered graph copy. Two admissible identifications of the same lists can give opposite cover verdicts. For at least 26 vertices the worst preselected matching price is the order minus thirteen. [Choosing after reading the words](branches/choosing-the-edge-matches-after-reading-two-given-words.md) reduces the price to the floor of two thirds of the order remaining after removing the twelve-clique. Both bounds are sharp for exact readers.
+
 ## December 14, 10:39 UTC · One test per pair of colors
 
 [Simultaneous quadratic tests](branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md) on unary guards are $`\mathrm{W}[1]`$-complete in the number of tests. The hard inputs need only positive chains with every position paired exactly once. The reverse reduction uses a minimum witness on at most twice as many positive ancestor paths as tests. The result leaves unrestricted algorithmic lower bounds open.

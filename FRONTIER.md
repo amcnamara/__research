@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:41 UTC · Recovering the order before projection
+
+[The matched-color test](branches/reading-a-coloring-through-independently-scaled-old-edge-quotients.md) begins with the old projections. Inside the amplified kernel, try using a labelled subset of old-zero blocks to infer every remaining evaluation point. A false point can be separated from the true one by a polynomial vanishing at one with prescribed value at the other. Test whether the old one-dimensional contribution can absorb that difference.
+
 ## December 14, 10:39 UTC · Where the matching endpoints occur
 
 [Positive unary chains](branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md#one-threshold-per-color) read internal positions to price all color pairs. The separate shallow construction reads terminal flags but uses two inputs on some guards. Distinguish both restrictions from the cost of recovering an order after the equations are mixed.
