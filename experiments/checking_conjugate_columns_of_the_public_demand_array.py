@@ -166,6 +166,15 @@ def large():
     assert np.array_equal(X, G) and exc == sorted(a | b)
 
 
+def margins(Q, rows, loss):
+    total = Q * (Q - 1)
+    parent = (total - 14 * rows * Q + 29) // 30
+    sharper = (total - 14 * rows * (Q - 1) + 29) // 30
+    result = (parent, parent - loss, sharper, sharper - loss)
+    print("Q", Q, "before/after losses, parent then sharpened", result)
+    return result
+
+
 def first_size():
     Q = 1 << 20
     poly = Q + 9
@@ -199,11 +208,12 @@ def first_size():
         A |= {v ^ x for x in A}
     assert len(A) == 32768 and 0 in A
     B = Q * (Q - 1) // 2
-    Z = (2 * B - 14 * len(A) * Q + 29) // 30
-    assert B == 549755289600 and Z == 20615808069 and B // 100 + 1 < Z
+    assert B == 549755289600
+    assert margins(256, 15, 40 + 312) == (384, 32, 391, 39)
+    assert margins(Q, len(A), B // 100 + 1) == (20615808069, 15118255172, 20615823360, 15118270463)
     for q in [3, 5]:
         assert 2 * ((Q - 1) + (q - 1) * len(A)) < q * (Q - 1)
-    print("production", Q, "row count", len(A), "hole floor", Z, "after reserve", Z - B // 100 - 1)
+    print("production", Q, "row count", len(A))
 
 
 if __name__ == "__main__":
