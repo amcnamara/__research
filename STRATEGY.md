@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:20 UTC · Split the old tree in the order of the new branches
+
+[Rejoin at most four subtrees](branches/converting-between-two-supplied-quantum-state-trees.md#constructing-the-cuts-and-the-factors) at a time. Residual projection is needed only on the resulting new children after an initial sweep. Each mixed old vertex appears at most once per target split. A new comparison requires two leaves in the target child and a third in its sibling, all in the same old cluster. Pass completed sibling representatives through fresh exterior samples before learning a quadratic sign.
+
 ## December 14, 12:18 UTC · Identify the tails and fill the rest independently
 
 [Intersect supports after removing two-site changes](branches/aligning-private-rows-to-graph-rays-with-no-block-names.md#identify-the-owner-of-every-tail). Each remaining private row and the visible columns of its edge occupy more than half a block. This labels every tail. The reserve sets at the two primes can remain unrelated in the construction of a covering pair.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:20 UTC · A different tree for each measured score
+
+[Tree tensor conversion](branches/converting-between-two-supplied-quantum-state-trees.md) constructs the target factors from just the old network and the new layout. Each charge comes from a cut in each of the two supplied trees. Under small summed true tails and fixed real interaction rank at the score cuts, the classical sampler follows a polynomial sequence of branching quadratic signs. Using the original exterior after a sibling merge can turn a certain verified word into a rejection.
+
 ## December 14, 12:18 UTC · Two anonymous norm matrices suffice for both witness translations
 
 [The recovered graph and its private rows](branches/aligning-private-rows-to-graph-rays-with-no-block-names.md) take a supplied three-coloring to two complete kernel words without block labels, sign data or quotient maps. The matrices share physical positions. The modified deterministic generator has this guarantee at every production size. The original scaled systems pass the required rank check.

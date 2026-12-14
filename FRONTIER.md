@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:20 UTC · Supplying useful tree layouts remains separate
+
+The [hierarchical tensor conversion](branches/converting-between-two-supplied-quantum-state-trees.md) removes the need to supply factors at each new score. For quantum access to a witness, the remaining questions include how to obtain the initial state, choose useful trees from the formula and prove success on the entire verified word. The classical bound applies even where a direct exchange sequence encounters a flat exponential spectrum. It uses true endpoint tails and by itself gives no test for obtaining them.
+
 ## December 14, 12:18 UTC · What the anonymous witness translations leave open
 
 [The deterministic norm graph](branches/aligning-private-rows-to-graph-rays-with-no-block-names.md) has a polynomial interpretation in both directions on the modified generator. The reader still needs a coloring on the graph it reports. Finding one from general inputs and proving mixed rank at every size of the original generator remain open.

@@ -16153,3 +16153,8 @@ experiments/check_physical_covers_after_hiding_every_norm_block.py	947
 lean/AnonymousPrivateTails.lean	947
 decision/lifting-a-coloring-on-two-anonymous-signed-norm-systems	947
 passage/c40c08df3e3f5bc9	947
+branches/converting-between-two-supplied-quantum-state-trees.md	947
+experiments/converting_between_two_supplied_quantum_state_trees.py	947
+lean/RestrictedTreeCrossings.lean	947
+decision/converting-between-two-supplied-quantum-state-trees	947
+passage/070d03dde8a63c86	947
