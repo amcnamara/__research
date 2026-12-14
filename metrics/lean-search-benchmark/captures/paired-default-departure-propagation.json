@@ -1,0 +1,13 @@
+{
+  "id": "paired-default-departure-propagation",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem propagates {α : Type*} (E : α → α → Prop) (p w : α → Bool)\n    (active : ∀ i j, E i j → xor (w i) (w j) = xor (p i) (p j))\n    {i j : α} (path : Relation.ReflTransGen E i j)\n    (forced : w i ≠ p i) : w j ≠ p j",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-shared-selectors-consistent-in-a-hidden-parity-witness",
+    "captured_at": "2026-12-14T17:10:36+00:00",
+    "head": "da61fd6c8a85a6c070ee0bda990a322d13884f55"
+  }
+}
