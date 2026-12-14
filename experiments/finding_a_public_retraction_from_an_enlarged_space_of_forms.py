@@ -8,7 +8,7 @@ from itertools import combinations
 
 from choosing_an_affine_retraction_of_mixed_public_equations import (
     acquire,affine_fold,apply,bits,candidates,degree,evaluate,insert,low,
-    normal,polars,product_term,restrict,saturated,solver,terminal,terms,units)
+    normal,polars,product_term,restrict,solver,terminal,terms,units)
 from recovering_public_patterns_for_hidden_trigger_products import (
     basis,directions,kernel)
 
@@ -81,7 +81,10 @@ def limited(n,F,bound):
     """Solve once the number of residual independent equations is bounded."""
     lifts = []
     while True:
-        R = saturated(n,F)
+        ts = terms(n,2)
+        pos = {t:i for i,t in enumerate(ts)}
+        rows = basis(sum(1<<pos[t] for t in f) for f in F)
+        R = [{ts[t.bit_length()-1] for t in bits(row)} for row in rows]
         if {0} in R:
             return None
         affine = [f for f in R if degree(f)==1]
@@ -101,7 +104,16 @@ def limited(n,F,bound):
         lifts.append(lift)
 
 
-def move(n,R,bound):
+def targets(labels,g):
+    """The one sets of distinct labels are disjoint. Force zero or one of them."""
+    rest = [f for f,_ in labels if f!=g]
+    if rest:
+        yield [g]+rest
+        for f in rest:
+            yield [g]+[p^({0} if p==f else set()) for p in rest]
+
+
+def move(n,R,bound,*,resolve=True):
     old = 0
     for v in candidates(n,R):
         old += 1
@@ -111,26 +123,31 @@ def move(n,R,bound):
     oldspaces = labels = 0
     for Q,A in extensions(n,R):
         oldspaces += 1
-        for g,a in atoms(n,R,Q):
+        cells = list(atoms(n,R,Q))
+        for g,a in cells:
             labels += 1
             # x=a+v solves this system iff v is a transverse shift in T
             # whose differences vanish at the one-set label.
             shifted = [f^({0} if evaluate(f,a) else set()) for f in R]
             pins = [set(bits(w))^({0} if (w&a).bit_count()%2 else set()) for w in A]
-            view = restrict(n,shifted,pins+[g])
-            if view is None:
-                continue
-            k,F,lift = view
-            y = limited(k,F,bound)
-            if y is None:
-                continue
-            v = lift(y)^a
-            assert evaluate(g,0)^evaluate(g,v)
-            return g,("translated",n,old,oldspaces,labels,len(Q),k,v)
+            options = [[g]]
+            if resolve:
+                options.extend(targets(cells,g))
+            for which,condition in enumerate(options):
+                view = restrict(n,shifted,pins+condition)
+                if view is None:
+                    continue
+                k,F,lift = view
+                y = limited(k,F,bound)
+                if y is None:
+                    continue
+                v = lift(y)^a
+                assert evaluate(g,0)^evaluate(g,v)
+                return g,("translated",n,old,oldspaces,labels,len(Q),which,k,v)
     return None,("no move",n,old,oldspaces,labels)
 
 
-def solve(n,F,*,allowance=2,last=1,shift_bound=1):
+def solve(n,F,*,allowance=2,last=1,shift_bound=1,resolve=True):
     """On any input 'outside' means no conclusion. All parameters are fixed."""
     F = original = tuple(map(frozenset,F))
     if min(n,last,shift_bound)<0 or any(t<0 or t.bit_length()>n or t.bit_count()>2
@@ -156,7 +173,7 @@ def solve(n,F,*,allowance=2,last=1,shift_bound=1):
                 raise ArithmeticError("wrong primary return")
             return "verified",x,log
         else:
-            g,trial = move(n,R,shift_bound)
+            g,trial = move(n,R,shift_bound,resolve=resolve)
             if g is None:
                 return "outside",None,log+[trial]
             log.append(trial+(sum(g),int(0 in g)))
