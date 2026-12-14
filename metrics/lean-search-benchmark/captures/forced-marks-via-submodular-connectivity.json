@@ -1,0 +1,13 @@
+{
+  "id": "forced-marks-via-submodular-connectivity",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Show that no connected pieces can straddle an order h cut in a matroid projected along h hidden marks if both sides contain terminals meeting a circuit of rank h on distinct projected components. Each separated component costs at least one, but losing t terminals costs at most t minus one units of attainable mark rank.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-the-first-direction-of-two-unmarked-choice-parities",
+    "captured_at": "2026-12-14T16:21:41+00:00",
+    "head": "8dbd2b356198890b6385bac05bbe02dd9ea48a2d"
+  }
+}
