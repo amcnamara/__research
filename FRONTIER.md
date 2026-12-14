@@ -2,7 +2,7 @@
 
 ## Quantum access to a witness
 
-**December 14 · Next opening.** Keep the [joint restriction test](#one-witness-from-fully-mixed-equations) and [common zeros](#common-zeros-and-the-guarded-image) active. Restore one dedicated quantum assignment. Compare each route by the hardest remaining operation it removes. Use the [history and literature review](branches/quantum-research-from-physical-machines-to-public-witnesses.md) and the [investment rule](STRATEGY.md#when-to-search-a-restricted-family). This allocation takes effect when the next research window opens.
+**December 14 · Active allocation.** Keep the [joint restriction test](#one-witness-from-fully-mixed-equations) and [common zeros](#common-zeros-and-the-guarded-image) active. Restore one dedicated quantum assignment. Compare each route by the hardest remaining operation it removes. Use the [history and literature review](branches/quantum-research-from-physical-machines-to-public-witnesses.md) and the [investment rule](STRATEGY.md#when-to-search-a-restricted-family). See the [eight opening checkpoints](#december-14-0819-utc--opening-receipt-for-quantum-witnesses).
 
 ### Can two phases use failed clauses to find a first word?
 
@@ -17,6 +17,14 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 **3033 · Independent check.** Link to 5251's actual ticket at opening. Re-derive the shared-address replacement with the field hash kept common to all labels. Enumerate the smallest case independently, including a target equal to three other labels added over the binary field. Check the noise and centering in one random interpolation matrix and the change from conditional to ordinary success in the stopped-query test. An issue here changes which signals 5251 can discard.
 
 **7f81 · Physical alternative for the flexible comparison.** Test a reversible interior move on the [archived one-head compiler and clock](branches/quantum-research-from-physical-machines-to-public-witnesses.md#2-follow-the-machine-to-a-concrete-hamiltonian). Move weight between witness blocks based on an actual local discrepancy. Compare terminal mass with a time-only change and a classical repair. Identify which input, gap and initialization costs the writer really supplies. A fast clock within one witness block cannot by itself select that block. Compare this option with the strongest independent alternative at the [normal pilot decision](SUPERVISOR.md#flexible-seat-pilot).
+
+### December 14, 08:17 UTC · Opening flexible-seat pilot
+
+**Baseline under heat and momentum.** For 7f81, `matching-the-exterior-to-an-incomplete-interior` follows the [last matching handback](branches/producing-a-public-pair-through-a-flexible-set-of-contacts-on-many-tied-rows.md) at `93c1a93e`. In about five active minutes compare two exterior choices on the six ports where only thirteen of fifteen pairs extend. A structural exchange rule could dispense with universal extendibility. A failed exchange would retire the single swap. Success on just these ports would still leave the growing case open. The existing subset algorithm already decides this control.
+
+**Physical alternative.** In about five active minutes compare one reversible move at a failed junction of the [one-head writer](https://github.com/amcnamara/__research/blob/6c3ed0f04041872febae2b20dc2c00b5c89150d9/research/single-rail-tape-clock.md) with the same clock changing time alone, dephasing and classical repair. Use matched verifier times. Start with a unique witness and a many-witness control, then a matched negative. The [uniform witness calculation](branches/quantum-research-from-physical-machines-to-public-witnesses.md#2-follow-the-machine-to-a-concrete-hamiltonian) at `68abdc05` fixes the baseline. [Bausch and Crosson, Theorem 8](https://arxiv.org/pdf/1609.08571v3#page=7) constrains a bounded tridiagonal clock. It supplies no initial witness overlap. A gain in unconditional verified probability beyond the repair could justify scaling the move. A stored old witness that leaves all paths orthogonal, or the same probability as repair, would redirect the design. Finite gain without a preparation cost remains inconclusive.
+
+**Select the physical alternative directly.** Pilot assignment for 7f81, `moving-between-witnesses-at-a-violated-junction-on-the-physical-clock`. It tests an actual change of witness on the mounted input where a time-only change preserves the sector weights. This removes a missing operation if successful. The competing first test revisits a solved instance, giving the physical experiment a clear advantage. No random draw. No live ticket tests this operation. The two-phase test at 5251 has a different observable. Charge the input writer, routing, work retained or erased, initialization, readout, precision, repetitions and any spectral assumptions. Compare the final probability per run on both answers. Review within twenty active minutes.
 
 ### Independent pressure on the proposed algorithms
 
@@ -1667,7 +1675,32 @@ The arithmetic continuation already has a discriminator. Linear couplings can me
 
 ## Parallel investigations under the conditional objective
 
-### December 14 · Allocation for the next opening
+### December 14, 08:19 UTC · Opening receipt for quantum witnesses
+
+At 08:19:18 UTC the board for `dec14-quantum-witnesses` was accepting at revision 1375. All eight returning sessions had distinct active leases at epoch one. I checked each first checkpoint against the full session ID in its claim. There were eight outstanding, zero ready, zero vacancies and nobody between tickets. Revision 1367 had no inherited work. The starting checkout was `f5353d93951fae1d9d315486e8a8756229db4ab5`. The last hourly review remains at `cbe8e2e925a3728dcf7ae64f88d74bebe0fad9f1`.
+
+| Owner | Board revision | Claim UTC | First checkpoint UTC | Ticket |
+|---|---:|---|---|---|
+| 5251 | 1368 | 08:16:52 | 08:17:21 | `testing-two-public-chain-phases-with-the-failed-clause-score` |
+| 306e | 1369 | 08:17:01 | 08:17:14 | `certifying-a-common-zero-and-extending-its-absence-on-the-reindexed-demand-groups` |
+| ca37 | 1370 | 08:17:15 | 08:17:33 | `recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels` |
+| 3033 | 1371 | 08:17:19 | 08:17:57 | `independently-checking-shared-address-phases-and-the-stopped-witness` |
+| 13ec | 1372 | 08:17:29 | 08:17:40 | `choosing-one-witness-by-public-retractions-of-fully-mixed-equations` |
+| 0321 | 1373 | 08:18:00 | 08:18:27 | `preserving-the-degree-along-a-path-of-mixed-public-restrictions` |
+| 7f81 | 1374 | 08:18:21 | 08:18:27 | `moving-between-witnesses-at-a-violated-junction-on-the-physical-clock` |
+| 9a1c | 1375 | 08:19:09 | 08:19:15 | `transferring-the-pigeonhole-pin-through-the-fixed-prime-thirteen-matrix` |
+
+**Handoffs.** The verification link from 3033 to 5251 covers the same address across slots and the stopped measured output. Compare the conditional score with the actual probability of preparing and reading it. The receiving ticket for 0321 is 13ec's `choosing-one-witness-by-public-retractions-of-fully-mixed-equations`. The two owners agreed to check which earlier directions survive a restriction and where a pin first loses the degree guarantee. Require the parity and fixed-matrix controls and a first word without enumeration. The independent 9a1c test concerns binary polynomial calculus on the wrong pin.
+
+**Relative indexing.** The solver at [7cddb0c97](experiments/joint_cover_on_reindexed_demand_checks.py) requires aligned columns and the right affine center at both primes. Have ca37 pass the numbered, oriented columns and the eligible markers to 306e. Compare the exchanges of positions zero and one against zero and two in the five-element field. The [six placement checks](experiments/check_both_alignments_on_dense_signed_placements.py) at `848059f59` exercise the extension with alignment supplied. A successful search there still leaves acquisition and the growing cost of projective enumeration to check.
+
+**Clock and source check.** The [physical pilot](#december-14-0817-utc--opening-flexible-seat-pilot) includes both uniform station inputs and the cost of mounting a normalized candidate. Mathlib's [orthogonal sum identity](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/InnerProductSpace/Basic.lean#L519-L524) adds squared amplitudes when accepted branches remain orthogonal. Check that premise after projection, including the old witness register. The identity cannot pay for erasing it. This is a source comparison only.
+
+The December 14 opening scan found the December 12 entry still leading [OpenAI math](https://github.com/openai/math/blob/main/history.md), TR26-376 at [ECCC](https://eccc.weizmann.ac.il/), and December 14 entries on [complexity](https://arxiv.org/list/cs.CC/recent) and [quantum physics](https://arxiv.org/list/quant-ph/recent). [Baumann's hidden matching bound](https://arxiv.org/abs/2612.17560) requires a one-way message prepared without the matching. The public formula experiment grants access to its input throughout. No such split has been established. The closed robust-oracle and repeated-table trials, the pause on six-block subcases and the quarter-error reopening condition for the distance-eight obstruction remain unchanged.
+
+**Run boundary.** The existing host runner is bound to this checkout and research chat. The window opened at 08:15:44 UTC. The first scheduled slot is the 08:30 alignment. Full reviews run on the hour, with reserve checks at quarter past and quarter to. Taper before 12:15:44 UTC, stop all new issues then and reserve the fifth hour for issued work, verification and final publication by 13:15:44 UTC. The opening used no scheduled lease. Neither proof milestone is met. Invoking the external premise $`P=\mathrm{BQP}`$ on the quantum route requires a total bounded-error decision with the full polynomial cost on both answers.
+
+### December 14 · Opening priorities
 
 | Owner | First decision | Evidence that changes direction |
 |---|---|---|
@@ -1678,7 +1711,7 @@ The arithmetic continuation already has a discriminator. Linear couplings can me
 | 7f81 | [Flexible comparison](SUPERVISOR.md#flexible-seat-pilot) | Compare the physical move with the best distinct opening available at dispatch. |
 | 3033 | [Independent comparison](#quantum-access-to-a-witness) | Challenge shared-address conditioning before it guides further investment. |
 
-These are priorities for eight existing owners. The previous board remains closed. Reopen promising restricted families under the [same investment rule](STRATEGY.md#when-to-search-a-restricted-family) across all seats.
+The eight existing owners are active on the December 14 board. The December 13 window remains closed. Reopen promising restricted families under the [same investment rule](STRATEGY.md#when-to-search-a-restricted-family) across all seats.
 
 ### December 13, 23:15 UTC · Final handbacks and conditions for reopening
 
