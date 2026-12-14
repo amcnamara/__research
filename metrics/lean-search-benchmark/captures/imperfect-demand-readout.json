@@ -1,0 +1,13 @@
+{
+  "id": "imperfect-demand-readout",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Without a common correct header, use the nonempty shifted ternary vertex and two nonempty neighbors to exclude the opposite sign on each source. Show that distinct endpoints incur total damage at least 270 per coefficient and that a good global loss implies a good block. Prove the volume and query exponents needed at average loss 45 in four such blocks.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-an-imperfect-physical-lift-on-independently-masked-demand-rows",
+    "captured_at": "2026-12-14T11:01:53+00:00",
+    "head": "57fd05735c9c508f84cb2aadeebb46571203c783"
+  }
+}

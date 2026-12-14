@@ -104,7 +104,7 @@ def replay(mode):
 
 
 def rates():
-    assert (129**40) < 2 * 128**40
+    assert (129**80) < 2 * 128**80
     for a, b in product(range(136), repeat=2):
         costs = (a + b, 135 - a + b, 270 - a - b)
         assert min(costs) >= 0 and costs[0] + costs[2] == 270
