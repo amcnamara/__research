@@ -1,0 +1,56 @@
+{
+  "format_version": 1,
+  "scope": "Supervisor local Lean-only lexical search",
+  "recorded_at_utc": "2026-12-14T10:05:09Z",
+  "source": {
+    "repository": "https://github.com/amcnamara/__research",
+    "commit": "1eda7fba73f0fd9beeba806fb50203c15f1930ff",
+    "lean_git_tree": "4fb1e8579fb376a6ff37603dfed1a5ee6cf42a17",
+    "file_count": 562,
+    "passage_count": 8473,
+    "ordered_passages_sha256": "2d4b8ee1e85c725b3787fd345c49d13a751731f359203943165da0f1ccdceb10",
+    "passage_encoding": "file_rows({'lean'}) in insertion order, each row a compact UTF-8 JSON array with ensure_ascii=False and one trailing LF",
+    "declaration_count": 4953,
+    "ordered_declarations_sha256": "205a19d55a4ed9aa3685871d45703d9dd2bf202c4fe2aa4a97e105addd0d22b4"
+  },
+  "retrieval": {
+    "entrypoint": "graph/search_archive.py",
+    "arguments": [
+      "--source",
+      "lean",
+      "--limit",
+      "5"
+    ],
+    "engine": "SQLite FTS5/BM25",
+    "python_version": "3.14.0",
+    "sqlite_version": "3.51.1",
+    "embedding_model": null,
+    "result_unit": "named Lean declaration",
+    "declaration_extractor": "graph/lean_declarations.py",
+    "extractor_blob": "811485cb5b3a06e7c0272435451f4a116a408ce2"
+  },
+  "queries": [
+    {
+      "query": "in a nested family of sets, every element of a later nonempty set equals the sole member of an earlier set",
+      "ranked_targets": [
+        "lean/OneAlternativeLawPerPrefixLength.lean:8",
+        "lean/InstalledAugmentingPathCertificates.lean:10",
+        "lean/CoupledFlowCentroid.lean:70",
+        "lean/PrismParityWindow.lean:8",
+        "lean/ProtectedPrismBanks.lean:12"
+      ],
+      "stdout_sha256": "e9e687eb38bd2b8b6607f088534a416a0de12fe1da8fab3488e0e1193c693266"
+    },
+    {
+      "query": "bucket nested occupied winner",
+      "ranked_targets": [
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/ProjectedSatPlacement.lean:19",
+        "lean/TwoOmissionsAtAPublicMatchingCut.lean:46",
+        "lean/PartialSignedCurrentReports.lean:13"
+      ],
+      "stdout_sha256": "9c2f7d402f2e999c19b02be3f683546a186e48c0d56da8b125c6343009918f3e"
+    }
+  ]
+}
