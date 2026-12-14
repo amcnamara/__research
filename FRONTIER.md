@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:58 UTC · Test whether integrality removes the parity obstruction
+
+[The split-edge parity trial](branches/consistent-laws-on-three-visible-demand-blocks.md) defeats real marginal consistency on the public pair. Test a signed integer law confined to the positive support, including its transfer to the observation tables. Existing coupled obstructions must be granted before drawing any unrestricted inference.
+
 ## December 14, 15:56 UTC · When the difference columns carry an extra bit
 
 [The graphic calculation](branches/which-graphic-menu-differences-allow-an-actual-choice.md) uses an injective map on difference columns after removing periods. Try projecting away one unmarked direction and keeping that test on matching edges. Charge the public acquisition of the direction, including failed trials. [Compressed triple recovery](experiments/recovering_forced_triples_from_compressed_polar_equations.py) is a separate question when the parities have already been eliminated.

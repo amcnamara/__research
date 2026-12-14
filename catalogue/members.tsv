@@ -16263,3 +16263,9 @@ experiments/comparing_every_small_graphic_choice_after_periods.py	947
 lean/ContractingChoicePeriods.lean	947
 decision/matching-hidden-choice-menus-without-a-common-empty-label	947
 passage/6864a38ee5ee9180	947
+branches/consistent-laws-on-three-visible-demand-blocks.md	947
+experiments/public_block_marginals_without_a_candidate.py	947
+lean/ThreeDirectionMarginals.lean	947
+experiments/check_public_block_marginals_without_a_candidate.py	947
+decision/testing-consistent-marginals-on-the-public-affine-blocks	947
+passage/3919ece410640daa	947

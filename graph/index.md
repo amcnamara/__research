@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Three visible blocks](../branches/consistent-laws-on-three-visible-demand-blocks.md) force the switched graph bit with local probabilities. Packing gives Boolean levels within two spare blocks. The parity obstruction survives real consistency.
+
 Family 947. [Match choices without a common origin](../branches/which-graphic-menu-differences-allow-an-actual-choice.md) after the public extraction of local menus. Quotient periods, then map every pair difference to a labelled edge. The resulting choices ask for an ordinary perfect matching with one additional vertex per odd target.
 
 Family 885. [Cubic labels across translated gap images](../branches/counting-translated-gap-images-instead-of-crossing-records.md) uses a [weighted quadratic sum](../lean/TranslatedGapRows.lean) and [connected subfield tests](../experiments/counting_translated_gap_images_instead_of_crossing_records.py). The sampled prefix distinguishes compatible records from the full set of names.

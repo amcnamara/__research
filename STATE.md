@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:58 UTC · Three-block probability laws before a witness
+
+[The public marginal test](branches/consistent-laws-on-three-visible-demand-blocks.md) forces the hard pigeonhole pin with at most six incident edges per hole. On the three-variable control, exact rational feasibility agrees with all 512 truth verdicts. The width comparison uses one signed event per triple and two spare blocks. Split-edge parity instances still pass on the wrong trial at a linear fraction of the original number of variables. Clean Python and Lean replay at `9ab24f310`.
+
 ## December 14, 15:56 UTC · Choice menus without a common origin
 
 [Graphic menu differences](branches/which-graphic-menu-differences-allow-an-actual-choice.md) at `3204d2685` suffice for a public word after the earlier local recovery. Project away periods, realize the remaining labelled edges and retain the vertex translation of each menu. Pairing the unused choices proves both positive and negative cases missed by the common-origin method. All 32 signed inputs through 83,397 clauses passed. A general witness procedure remains open.

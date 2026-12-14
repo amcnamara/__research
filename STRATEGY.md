@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:58 UTC · Price every observed block in an overlapping probability law
+
+[One data position](branches/consistent-laws-on-three-visible-demand-blocks.md) in each remaining block can disclose the entire old assignment law at exponential description cost. With a total budget of $m$ touched blocks and at least three whole blocks allowed, real consistency lies between Boolean levels $`3m-6`$ and $`3m`$ for $`m\ge6`$. A single global candidate is unnecessary for the switched graph decision.
+
 ## December 14, 15:56 UTC · Preserve the incidence translation
 
 [Match the menus to one another](branches/which-graphic-menu-differences-allow-an-actual-choice.md#pairing-is-necessary-even-at-zero-demand) as well as to one token per odd label. A prescribed parity condition on each vertex is an allowed factor. In particular, covering just the odd tokens can miss an obstruction even when there are none. Use all pair differences so that any graph realization supplies the endpoint shift for each choice set.
