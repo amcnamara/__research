@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:03 UTC · Check every affine and homogeneous pair and classify the three scalar tests
+
+[Scalar tests on the two demand fields](branches/checking-the-three-scalar-tests-on-the-two-demand-fields.md) uses the zero tag frequency separately, leaving at least 201, 48 and 94 occurrences of each required target in the three shortened sectors. Positive quinary nullity alone cannot force four lifts for every old system.
+
 ## December 14, 12:03 UTC · Keep every intermediate tape successful
 
 [Redraw successive blocks](branches/resampling-only-successful-tapes-on-the-cubic-graph.md#a-sweep-with-the-right-marginals) from the exact retained conditionals as a proof coupling. Pay the endpoint mutual information by dual total correlation. For any fixed final tape, the effective columns of one block depend only on its prefix. Enumerating sparse physical settings before pricing labels cancels the shared suffix offset when taking differences.

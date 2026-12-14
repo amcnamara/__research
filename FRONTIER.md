@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:03 UTC · Check every affine and homogeneous pair and classify the three scalar tests
+
+[Scalar tests on the two demand fields](branches/checking-the-three-scalar-tests-on-the-two-demand-fields.md) separates the three-position price from the four-lift bound. Counting physical words still requires an inverse for the extra registers.
+
 ## December 14, 12:03 UTC · Control distributions beyond the fair law
 
 [The retained sweep](branches/resampling-only-successful-tapes-on-the-cubic-graph.md) does not construct a conditional sampler. Larger polynomial lengths with positive failure remain open. A direct transfer to biased or adaptive controls would have to reprice the cuts using actual prefix probabilities, keeping the cost of enabled decisions separate from unused tape bits.

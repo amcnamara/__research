@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Scalar tests on the two demand fields](../branches/checking-the-three-scalar-tests-on-the-two-demand-fields.md) checks 27,337,500 word pairs by disjoint zero masks and classifies both families of minimal scalar triples.
+
 Family 885. [Resampling retained tapes](../branches/resampling-only-successful-tapes-on-the-cubic-graph.md) prices the information between two successful endpoints, allowing failures on the intervening independent path. Sparse settings on long blocks give a size bound at arbitrary guard depth.
 
 [Combine local words after many affine restrictions](../branches/after-one-private-coordinate-disappears-in-each-guard-component.md). Scalar actions recover the polar pieces before product selection. Strong internal affine relations take priority over weak crossing links. Independent tables keep one verified word per attainable partial syndrome even with one necessary product per group.

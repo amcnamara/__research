@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:03 UTC · Check every affine and homogeneous pair and classify the three scalar tests
+
+[Scalar tests on the two demand fields](branches/checking-the-three-scalar-tests-on-the-two-demand-fields.md) confirms one affine or four homogeneous lifts per old cover on the field equations. Three scalar columns are necessary in the fixed template, with exactly 24 triples up to separate scalings and reordering.
+
 ## December 14, 12:03 UTC · A size cost at positive rejection
 
 [The cubic graph](branches/resampling-only-successful-tapes-on-the-cubic-graph.md) requires $`\Omega(b^2\log b/\log\log b)`$ ordered fair flags to get linear conditional output entropy with constant success probability, even at unlimited depth with arbitrary final filtering. At inverse-polynomial success the bound is $`\Omega(b^2/\log\log b)`$. Negligible rejection is impossible at polynomial size for this representation.
