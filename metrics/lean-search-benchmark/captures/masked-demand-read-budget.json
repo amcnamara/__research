@@ -1,0 +1,13 @@
+{
+  "id": "masked-demand-read-budget",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Bound the remaining independent positions after adding d public anchors. Prove the cost of inspecting more than t heavy rows, counting only directly queried columns. Given a joint response law factoring into one mass per row with equal factors on light rows, prove the product depends only on the heavy symbols. Include the sparse-vector exponent bound.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row",
+    "captured_at": "2026-12-14T10:34:31+00:00",
+    "head": "408857b20ca148ec3218b385a5b2cc3280313f42"
+  }
+}
