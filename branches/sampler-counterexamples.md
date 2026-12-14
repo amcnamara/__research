@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The round trip on a cubic tape](what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) has two opposite sends at every cut and graph success one ninth. Each leading projection by itself preserves the entire successful amplitude. Projecting both erases it. Dephasing raises success to one third but invalidates the individual comparisons.
+
 [Exclusive choices with mixed parity demands](choosing-a-witness-by-matching-hidden-odd-demands.md#a-hard-wrong-pin-with-an-easy-word) separate polynomial-time public matching from bounded binary polynomial-calculus rejection. On five holes both 27,607-clause signs give a verified word on one child and six demands against five slots on the other.
 
 [Measured and coherent cubic continuations](what-crosses-a-cut-before-the-cubic-tape-is-read.md) distinguish joint retained information from the two separate costs. A center sending two masked words forces the joint term. On the rare coherent test, dephasing before the inverse rotations raises the retained mean quantum communication from less than one qubit to nearly the full field width.

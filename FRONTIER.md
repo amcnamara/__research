@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:52 UTC · How many messages must be tested together?
+
+[The two-send failure](branches/what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) passes every single deletion. Test whether preserving the unnormalized successful vector under every double insertion suffices, then compare the relevant subset size with approximation of the Boolean OR function. Charge the actual message routing and success probability.
+
 ## December 14, 15:51 UTC · Equivalent clauses and hidden signs
 
 [The ordered presentation](branches/reading-the-hidden-order-before-solving-an-interval-of-activated-clauses.md#recover-the-triple-supports-even-without-a-width-bound) gives an equivalent signed list in at most six bases, one preserving the exact triple supports. Two distinct activated lists can still give the same physical rows. Determine whether the origin of the hidden bits adds a useful search constraint when no ordering has small windows.

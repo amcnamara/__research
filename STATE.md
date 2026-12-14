@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:52 UTC · The part of the quantum message that crosses the cut
+
+[The occupied subspace](branches/what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) can replace the full wire dimension in the cubic entropy bound if the summed discarded masses come from the true sends. The sharp coefficient still holds for a product start. Retrospectively inserting each projection separately can preserve the entire successful output and still erase it when combined. This is an information bound for sampling.
+
 ## December 14, 15:51 UTC · Ordered witnesses beyond affine pruning
 
 [The triangular tensor](branches/reading-the-hidden-order-before-solving-an-interval-of-activated-clauses.md) in the recovered pair and triple rows reveals all later bits in order and a plane for the first two. At logarithmic interval width this gives a deterministic polynomial witness test. A one-sign change has zero versus one old witness, with every affine candidate surviving in both cases. General cubic search and the main proof are unchanged.

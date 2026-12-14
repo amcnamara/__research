@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:52 UTC · Apply a causal projector or check commutation
+
+[Ordered message tests](branches/what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) use the true earlier record and one joint unnormalized error bound. For a choice depending on a later record, require that the readout commute with all the chosen projections. The wire projections may fail to commute with one another.
+
 ## December 14, 15:51 UTC · Use the right inverse of the first equations
 
 [Contract a later polar against directions dual to the pair outputs](branches/reading-the-hidden-order-before-solving-an-interval-of-activated-clauses.md#use-the-duals-of-the-first-equations). The resulting tensor identifies the prefix and the line of its last bit. The same arbitrary basis used before the contraction failed the width-four scan on both members of the growing comparison from five bits onward.

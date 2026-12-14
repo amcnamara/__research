@@ -16245,3 +16245,8 @@ experiments/listing_the_active_triples_on_an_affinely_mixed_binary_map.py	947
 lean/LastFactorOfTriangularPolarTensor.lean	947
 decision/recovering-the-ordered-old-bits-of-an-affinely-hidden-activation-map	947
 passage/9d2cba0009527233	947
+branches/what-the-quantum-messages-actually-carry-before-a-cubic-filter.md	885
+experiments/occupied_quantum_messages_before_a_cubic_readout.py	885
+lean/CommutingWireReadout.lean	885
+decision/charging-the-true-message-spectra-across-a-coherent-cubic-continuation	885
+passage/12502b795cdf70b4	885

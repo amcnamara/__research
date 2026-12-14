@@ -1,5 +1,7 @@
 # What crosses a cut before the cubic tape is read?
 
+[Occupied wire subspaces](what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) can replace full message dimensions here by adding the summed probability discarded at the actual sends. This also identifies a failure of retrospective single-message tests.
+
 The [measured cubic bound](reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md) extends to a coherent continuation with local private work. Only two selected cuts are charged for communication. The quantum cost is averaged **after retention**. The classical cost uses **joint information**. Both qualifications matter even with a product input. With sublinear costs the sharp coefficient of two on the required squared Schmidt tails survives.
 
 ## Model and price
