@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Cubic labels across translated gap images](../branches/counting-translated-gap-images-instead-of-crossing-records.md) uses a [weighted quadratic sum](../lean/TranslatedGapRows.lean) and [connected subfield tests](../experiments/counting_translated_gap_images_instead_of_crossing_records.py). The sampled prefix distinguishes compatible records from the full set of names.
+
 Family 885. [Occupied transmission spectra](../branches/what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) use [a commuting readout](../lean/CommutingWireReadout.lean) or projections chosen from the classical past. [The round trip and adaptive tests](../experiments/occupied_quantum_messages_before_a_cubic_readout.py) distinguish the original marginal from separate final insertions.
 
 Family 947. [Read the ordered cubic factors](../branches/reading-the-hidden-order-before-solving-an-interval-of-activated-clauses.md) from one mixed quadratic map. Width four settles the growing comparison despite the lack of affine equations. A first-plane change and a separate change to the activated corners both preserve a full public relation.

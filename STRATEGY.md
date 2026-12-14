@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:56 UTC · Count possible outputs before naming messages
+
+[Fix a representative prefix](branches/counting-translated-gap-images-instead-of-crossing-records.md#three-ways-to-pay) using the projector weights. Quotient suffix contributions by the image of the intervening flags. The effective direction may depend on that prefix. Average the numbers of cosets and the allowed differences separately before taking the square root. Computing both ranks takes polynomial time per supplied row. Enumerating all rows can remain expensive.
+
 ## December 14, 15:52 UTC · Apply a causal projector or check commutation
 
 [Ordered message tests](branches/what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) use the true earlier record and one joint unnormalized error bound. For a choice depending on a later record, require that the readout commute with all the chosen projections. The wire projections may fail to commute with one another.

@@ -36,9 +36,9 @@
 
 [The charged continuation](branches/what-crosses-a-cut-before-the-cubic-tape-is-read.md) bounds entropy using the dimensions of the transmitted registers under selected transcripts. A large register may live almost entirely in a small subspace. Test compressing each message by its marginal spectrum on the true interactive trajectory, allowing dependence only on the paid classical past. Grant the archived sum-of-squares projection inequality. Check rare selected transmissions and feedback before extending the coefficient.
 
-## December 14, 15:40 UTC · Price the remaining cubic record
+## December 14, 15:56 UTC · Which information is paid before selection?
 
-[One later action](branches/compressing-cubic-crossings-by-their-actions-on-prefixes.md) suffices for the measured tape, resolving the earlier two-record question. At fixed cuts the later action may still range over exponentially many observable values. Compare the translated affine images seen by a common prefix row with the actual information about the output in that later action. A gain over the raw crossing rank alone would leave the information comparison open. A SAT application still needs a witness construction.
+[Two transverse planes](branches/counting-translated-gap-images-instead-of-crossing-records.md#a-connected-comparison-on-the-retained-law) resolve the comparison with the later action on the same retained tape. At these selected cuts the conditional entropy bound saves a growing number of bits even against the actual mutual information in that record. The proof uses a common prefix projector. An ordinary correlation bound before filtering would need to account for missed labels without this common measure. General witness preparation remains open.
 
 ## December 14, 12:26 UTC · Nine missing local lifts after two omissions
 

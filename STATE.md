@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:56 UTC · A smaller cost for distinguishable cubic permissions
+
+[Translated gap images](branches/counting-translated-gap-images-instead-of-crossing-records.md) can replace the later action at each common prefix row. The 512 visible records determine all 511 labels spanning 32 coordinates. Each of two rows nevertheless sees one image across the full suffix cube. Changing only the decoder columns for the intervening flags gives 256 compatible images per row with the same state, guards, cuts and success probability. These are conditional counts on measured tapes.
+
 ## December 14, 15:52 UTC · The part of the quantum message that crosses the cut
 
 [The occupied subspace](branches/what-the-quantum-messages-actually-carry-before-a-cubic-filter.md) can replace the full wire dimension in the cubic entropy bound if the summed discarded masses come from the true sends. The sharp coefficient still holds for a product start. Retrospectively inserting each projection separately can preserve the entire successful output and still erase it when combined. This is an information bound for sampling.

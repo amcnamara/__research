@@ -16250,3 +16250,8 @@ experiments/occupied_quantum_messages_before_a_cubic_readout.py	885
 lean/CommutingWireReadout.lean	885
 decision/charging-the-true-message-spectra-across-a-coherent-cubic-continuation	885
 passage/12502b795cdf70b4	885
+branches/counting-translated-gap-images-instead-of-crossing-records.md	885
+experiments/counting_translated_gap_images_instead_of_crossing_records.py	885
+lean/TranslatedGapRows.lean	885
+decision/counting-translated-gap-images-instead-of-crossing-records	885
+passage/9d35e09919496ed0	885
