@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:06 UTC · Both answers survive with every prefix gate visible
+
+[An ordered XOR circuit](branches/explicit-parity-prefixes-on-the-guarded-prime-host.md) on a positive fraction of the printed names still permits real moments of linear degree in the number of inner groups on either answer of the false switch. Larger blocks can preserve both growing gate degree and a growing order of the original law.
+
 ## December 14, 10:05 UTC · The marker survives the fixed comparison body
 
 [Two rounds on anonymous pairs](branches/recovering-the-fixed-activation-header-from-anonymous-demand-forms.md) recover both systems for the single and balanced selector headers, including inputs with no satisfying word. Among the conditioned forms, the quinary occurrence determines the active marker even if its orientation was withheld. The ordered pair chart is required by this proof. The local raw diagonals can lose the fixed-edge signatures.

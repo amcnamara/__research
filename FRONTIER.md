@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:06 UTC · When the order can depend on the incidence
+
+[The prefix proof](branches/explicit-parity-prefixes-on-the-guarded-prime-host.md#mixed-expansion) requires expansion jointly with the chosen blocks. A block that collects all three letters of many source rows can violate this condition. A different argument is needed for incidence-dependent orders and shared gates across them.
+
 ## December 14, 10:05 UTC · Aligning the recovered affine coordinates
 
 [Fixed-body recovery](branches/recovering-the-fixed-activation-header-from-anonymous-demand-forms.md) preserves a common signed partition, with arbitrary reversals of whole pools. For the ordered multiplier calibration, first grant the block and coordinate order while withholding each pool polarity. Test whether sign changes erase any of the information used to extract an old word.

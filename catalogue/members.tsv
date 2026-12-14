@@ -15612,3 +15612,8 @@ experiments/check_shuffled_kernels_across_fixed_selector_headers.py	947
 experiments/check_selector_signals_on_both_triple_activation_headers.py	947
 decision/recovering-the-fixed-activation-header-from-anonymous-demand-forms	947
 passage/fa89fe23476fc0cf	947
+lean/MixedArityPrivateSupports.lean	947
+experiments/check_five_group_parity_blocks_on_both_signed_prefixes.py	947
+branches/explicit-parity-prefixes-on-the-guarded-prime-host.md	947
+decision/retaining-real-moments-on-an-entire-ordered-parity-circuit	947
+passage/1fc3fab43a9e1f84	947
