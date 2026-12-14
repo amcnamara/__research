@@ -1,0 +1,13 @@
+{
+  "id": "summing-quadratic-repair-fibers-without-changing-degree",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let d be a natural and let f(s,t,z)=a(z)+s b(z)+t c(z)+st h(z) over the binary field on Boolean inputs. Assume a has degree ≤d, both b and c have degree ≤d, h has degree ≤j and j+2≤d. Given Q of degree ≤2, prove that the parity sum of f over the fiber st=Q(z) has degree ≤d. The map fixes old polynomials and sends every multiple of st+Q to zero. Include cases of degree below two via the zero coefficient of st.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-simultaneous-quadratic-repairs-on-a-shared-public-space",
+    "captured_at": "2026-12-14T08:50:34+00:00",
+    "head": "f043630813f5c361f46ef39afa3a8e89ebaf96d9"
+  }
+}
