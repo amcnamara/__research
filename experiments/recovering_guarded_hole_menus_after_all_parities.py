@@ -80,6 +80,11 @@ def recover(n,rows,log=None):
     grouped=path_masks(n,P,log)
     if grouped is None:
         return
+    return expand_slots(n,F,grouped,log)
+
+
+def expand_slots(n,F,grouped,log):
+    """Lift a spanning list of disjoint row groups to separate coordinates."""
     U=[]
     wide=[]
     for B,G in grouped:
@@ -102,6 +107,7 @@ def recover(n,rows,log=None):
     links=solver(U)[1]
     log.append(("slots",sorted(len(B) for B,G in grouped),len(links)))
     return len(U),wide+[set(bits(r)) for r in links],inverse,lambda x:apply(columns,x)
+
 
 def solve(n,rows):
     """The input has already lost every original parity row."""
