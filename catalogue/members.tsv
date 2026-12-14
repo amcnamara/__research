@@ -15484,3 +15484,8 @@ experiments/solving_one_prescribed_translation_on_nested_public_flags.py	947
 lean/TranslatingAnActiveClique.lean	947
 decision/solving-the-translation-test-on-the-first-nested-active-slice	947
 passage/46e9f90652f43cc2	947
+branches/a-nonlocal-affine-reflection-at-the-noisy-sat-projection.md	947
+experiments/two_conditional_reflections_at_the_noisy_sat_projection.py	947
+lean/AffineMirrorDraw.lean	947
+decision/pricing-a-nonlocal-affine-reflection-on-intermediate-noisy-sat-states	947
+passage/6dbe478bade0e439	947

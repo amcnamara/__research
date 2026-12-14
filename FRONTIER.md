@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:33 UTC · What the whole sequence can still achieve
+
+[The two nonlocal reflections](branches/a-nonlocal-affine-reflection-at-the-noisy-sat-projection.md#the-actual-reflection-cost) cannot be used in the tested way to achieve a small sum of step errors. Bound final native verification directly if a product does not need accurate intermediate states. That requires following the actual unnormalized output across calls.
+
 ## December 14, 09:30 UTC · A prescribed translation can encode the source problem
 
 [One prescribed shift](branches/one-prescribed-translation-on-a-nested-active-slice.md#which-choice-changes) leaves a smaller question for the public solver. Identify a useful normal or directly construct a checked witness without recovering the simultaneous translation. The hard instances for the translation itself have an easy active clique, even in mixed coordinates.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:33 UTC · Recover exposure before granting a redrawn site word
+
+[Couple positive reports to first crossings](branches/a-nonlocal-affine-reflection-at-the-noisy-sat-projection.md#reading-the-old-cut-from-the-reports). The report history can reconstruct a thinner common sample, even under adaptive reordering and repeated tries. Warming the remaining weights exposes enough rows to distinguish the phases. Conditional residuals need separate verification before reusing uniform affine draws.
+
 ## December 14, 09:30 UTC · A prescribed translation can encode the source problem
 
 [Clear a prescribed active slice](branches/one-prescribed-translation-on-a-nested-active-slice.md#remove-the-linear-directions) by projecting out its linear translation directions. Test for an affine flat of zeros on the residual. If that fails, allow direct assignment or a different normal. Exact static degree at every step does not justify insisting on one direction shared by all active words.

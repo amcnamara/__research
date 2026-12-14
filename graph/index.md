@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Nonlocal update on the noisy restriction](../branches/a-nonlocal-affine-reflection-at-the-noisy-sat-projection.md) compares [the previous affine heat bath](../branches/affine-heat-baths-and-fresh-rank-on-the-original-signed-sat-marks.md), the [two conditional gates](../experiments/two_conditional_reflections_at_the_noisy_sat_projection.py) and [the positive sampling identity](../lean/AffineMirrorDraw.lean). It also applies the independent angle check with its explicit disturbance charge.
+
 Family 947. [Test a prescribed translation](../branches/one-prescribed-translation-on-a-nested-active-slice.md) by eliminating its linear directions. Even zero static degree slack allows a hard shift problem with easily recoverable parent words.
 
 [The uneven Gibbs path check](../branches/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut.md) grants the common cut at `15e04bca7` and derives an angle bound from the two conditional log partitions. Thinning, complete rejection and a reversal test the incoming-state requirement. The fine limit of $`\pi`$ is sharp on the unrestricted Gibbs comparison.

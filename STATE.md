@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:33 UTC · Nonlocal affine reflections retain the noisy cut
+
+[On the expanding family](branches/a-nonlocal-affine-reflection-at-the-noisy-sat-projection.md) the standard hard subset and a class of adaptive reports predict which side of the intermediate cut the incoming site word occupies in equilibrium. Even granting the true conditional reflections fails to yield vanishing total projection error in the measured phase procedure. A classical draw matches the first reflected site law from the actual preceding draw.
+
 ## December 14, 09:30 UTC · A prescribed translation can encode the source problem
 
 [Choosing a common shift](branches/one-prescribed-translation-on-a-nested-active-slice.md) from a given active hull can encode positive one-in-three SAT, even when every vanishing polynomial has a static proof at its own degree. Both signs have easy parent witnesses. A separate polynomial calculation recovers shifts on three missed mixed examples.
