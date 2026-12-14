@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:51 UTC · Ordered witnesses beyond affine pruning
+
+[The triangular tensor](branches/reading-the-hidden-order-before-solving-an-interval-of-activated-clauses.md) in the recovered pair and triple rows reveals all later bits in order and a plane for the first two. At logarithmic interval width this gives a deterministic polynomial witness test. A one-sign change has zero versus one old witness, with every affine candidate surviving in both cases. General cubic search and the main proof are unchanged.
+
 ## December 14, 15:45 UTC · Degree on both signed choices
 
 [The degree of both choices](branches/the-degree-of-both-choices-on-the-hidden-pigeonhole-guards.md) grows linearly in the hole count for binary last fall and degree-compatible solving. The good trial still has a hard forced linear equation. All 608 lifted permutations passed the signed checks. At five holes, degree three misses all three target equations. The public matching reader solves both trials. This separates an inference cost from the search for one point. The class objectives remain open.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:51 UTC · Use the right inverse of the first equations
+
+[Contract a later polar against directions dual to the pair outputs](branches/reading-the-hidden-order-before-solving-an-interval-of-activated-clauses.md#use-the-duals-of-the-first-equations). The resulting tensor identifies the prefix and the line of its last bit. The same arbitrary basis used before the contraction failed the width-four scan on both members of the growing comparison from five bits onward.
+
 ## December 14, 15:45 UTC · Degree on both signed choices
 
 [The degree of both choices](branches/the-degree-of-both-choices-on-the-hidden-pigeonhole-guards.md) uses a restriction that preserves even parity by occupying two holes. Charge helper variables by their actual degree in original bits. A long XOR chain over a single product layer remains quadratic. When free coordinates mix with the active ones, choose the active echelon pivots in the requested monomial order before counting standard terms.

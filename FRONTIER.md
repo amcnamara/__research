@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:51 UTC · Equivalent clauses and hidden signs
+
+[The ordered presentation](branches/reading-the-hidden-order-before-solving-an-interval-of-activated-clauses.md#recover-the-triple-supports-even-without-a-width-bound) gives an equivalent signed list in at most six bases, one preserving the exact triple supports. Two distinct activated lists can still give the same physical rows. Determine whether the origin of the hidden bits adds a useful search constraint when no ordering has small windows.
+
 ## December 14, 15:45 UTC · Degree on both signed choices
 
 [The degree of both choices](branches/the-degree-of-both-choices-on-the-hidden-pigeonhole-guards.md) leaves the price of deliberately adding new counting gates to the signed input. Any proposed constant-degree implementation of the Hall comparison must account for the number of binary products along a path, its printed size and its use of the recovered labels.
