@@ -1,0 +1,13 @@
+{
+  "id": "covering-a-quadratic-pivot-with-two-transverse-sections",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let τ : X → X involutive. Given a,b : X → Bool with both flipped by τ and p=a*b, consider rows K_i invariant under τ. Show joint solvability with one more arbitrary test iff one of the two transverse zero sections has a solution of the K_i and extra test. When the extra test is absent either section suffices. Also prove that the derivative image of span(K,p,t) has independent pivots when the two differences are independent, so its kernel is span(K), using only function XOR.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-safe-factor-when-the-extra-readout-is-a-product",
+    "captured_at": "2026-12-14T10:09:46+00:00",
+    "head": "7cb0a4a0b968b351568c664e877e33ff9caf4eb3"
+  }
+}

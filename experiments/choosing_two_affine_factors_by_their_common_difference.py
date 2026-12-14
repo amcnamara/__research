@@ -6,7 +6,7 @@ by sets of monomial masks as in reading_a_quadratic_test_on_mixed_one_guard_equa
 from itertools import combinations
 from reading_a_quadratic_test_on_mixed_one_guard_equations import (
     factors,units,terms,basis,values,add,restrict,differ,product_basis,propose,
-    choose,acquire)
+    choose,acquire,separate)
 from recovering_public_patterns_for_hidden_trigger_products import (
     bits,apply,solver,kernel)
 from choosing_an_affine_retraction_of_mixed_public_equations import insert,saturated
@@ -123,13 +123,16 @@ def compressed(n,F,V):
     return [v for v,c in zip(V,cols) if insert(piv,c) is not None]
 
 
-def trials(n,F,power):
+def trials(n,F,power=0):
     seen=set()
     for V,plane in dirs(n,F,2):
         U=compressed(n,F,V)
         d=len(U)
-        small=1<<d <= (n+1)**power
-        for mask in (range(1,1<<d) if small else units(d)):
+        # A useful plane always has dimension at most three modulo periods.
+        small=d<=3 or (power and 1<<d <= (n+1)**power)
+        if not small:
+            continue
+        for mask in range(1,1<<d):
             v=apply(U,mask)
             code=tuple(column(F,v))
             if code not in seen and len(basis(code))==2:
@@ -137,7 +140,7 @@ def trials(n,F,power):
                 yield v,d,plane,small
 
 
-def solve(n,F,*,power=1,certify=False):
+def solve(n,F,*,power=0,certify=False):
     """One greedy chain, then polynomially many pairs. Failure is outside.
 
     With certify=True require a verified triangular kernel before the two tests.
@@ -158,7 +161,13 @@ def solve(n,F,*,power=1,certify=False):
         return "empty",None,trace
     F=products(n,F)
     if F is None:
-        return "outside",None,trace
+        data=separate(n,original)
+        if data is None:
+            return "outside",None,trace
+        T,f,mask,method=data
+        status,x,_=choose(n,T,f^{0},propose)
+        trace.append((method,mask,status))
+        return result(x) if x is not None else ("outside",None,trace)
     while F:
         v=first(n,F)
         if v is None:
