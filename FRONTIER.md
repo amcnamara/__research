@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:23 UTC · Distinguish parities of assignments from parities of clauses
+
+[The exact parity result](branches/affine-query-and-spectral-costs-of-common-activation-factors.md) allows arbitrary sums of assignment bits. A parity of all public clause permissions can have degree three over the binary field. Test a shared nonlinear probe space by restricting to a common affine subspace whose free coordinates can still host the forced trials.
+
 ## December 14, 17:22 UTC · Information gained by a receiver
 
 [Actual marginal entropies](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) give a sharp squared-bias lower bound. Conditional mutual information with the input reference can be smaller. On independent uniform inputs test the weak correlation against a fresh mask, allowing an interactive protocol and charging any computation run backwards on a changed state.

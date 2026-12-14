@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:23 UTC · Linear parity depth for an original slack
+
+[On the maximal assignment columns](branches/affine-query-and-spectral-costs-of-common-activation-factors.md), some original inequality slack of any polynomial common body answering the forced trials needs $`\Omega(N)`$ adaptive parity queries in every selection of lifts. Arbitrary signed lift coordinates have a separate log sparsity lower bound of $`\Omega(N^{3/4}/\sqrt{\log N})`$. Both allow every positive shift.
+
 ## December 14, 17:22 UTC · Actual entropy after the question
 
 [Arbitrarily many sends after a cubic mask](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) cost total marginal entropy $`\Omega(\beta^2 h^2)`$ on the retained law at small input tails and logarithmic fees negligible against spread $h$. On uniform inputs a weak coherent return attains that order even at inverse-polynomial bias $`\beta`$. Sending before selection has a different price.

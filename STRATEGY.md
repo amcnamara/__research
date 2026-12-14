@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:23 UTC · Intersect a leaf span before deleting queries
+
+[Common affine leaves](branches/affine-query-and-spectral-costs-of-common-activation-factors.md) must survive one common placement. Two individually lost queries can have a surviving sum. On one fixed row, logarithmic parity depth already finds a violated predicate, so an obstruction must charge sharing across rows.
+
 ## December 14, 17:22 UTC · Use one cutoff across all sends
 
 [Phase every wire](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) in its own true eigenbasis. Integrated squared tails of the coherent frequency sums equal the original marginal entropy bill. Averaging through one threshold gives a contraction with bounded product expansion. The sharp cutoff can increase norm.

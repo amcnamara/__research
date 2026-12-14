@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Adaptive parity depth and spectral sparsity](../branches/affine-query-and-spectral-costs-of-common-activation-factors.md) distinguishes original nonnegative slacks from arbitrary signed lift coordinates, with a 47-name shifted-count control and 166,656 tested affine marginals.
+
 Family 885. [Entropy of the transmitted registers](../branches/the-entropy-of-the-messages-after-a-cubic-challenge.md), [returning protocol](../experiments/true_entropy_of_alternating_wires_after_a_cubic_mask.py) and [coherent cutoff](../lean/MessageEntropyKernel.lean). The error estimate has no round dependence.
 
 [The joint miss estimate](../branches/adding-the-misses-of-one-late-parity-challenge.md) Family 885. Same prechallenge model and filter, one uniform classical question and local answers. A four-site state with noncommuting observables tests the mixed term simultaneously at all cuts.

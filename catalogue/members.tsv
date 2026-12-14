@@ -16581,3 +16581,9 @@ experiments/true_entropy_of_alternating_wires_after_a_cubic_mask.py	885
 lean/MessageEntropyKernel.lean	885
 decision/charging-the-actual-entropy-of-many-messages-after-a-cubic-challenge	885
 passage/70e04f51f730dae0	885
+branches/affine-query-and-spectral-costs-of-common-activation-factors.md	947
+experiments/affine_decisions_on_the_common_activation_factors.py	947
+lean/SupportsOnRestrictedParityLeaves.lean	947
+experiments/check_parity_leaves_on_planted_trials.py	947
+decision/testing-affine-parity-queries-on-the-columns-of-a-public-decision	947
+passage/2b5bd9c9d939346b	947
