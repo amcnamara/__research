@@ -1,0 +1,13 @@
+{
+  "id": "affine-extension-of-a-binary-cubic-on-an-existing-flat",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For Boolean functions affine on a subspace, adjoining a direction keeps the restriction affine if and only if the first difference along that direction is constant on that subspace. For a quadratic first difference, vanishing of all linear coefficients and all square-free quadratic coefficients is sufficient. Also bound the loss in free dimension when replacing the parity argument by a constructive linear restriction.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-a-shared-nonlinear-space-of-actual-public-clause-parities",
+    "captured_at": "2026-12-14T17:25:13+00:00",
+    "head": "e945ec49853fe8e5914e87d1a1dfd28ec858f2d5"
+  }
+}
