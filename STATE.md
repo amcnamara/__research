@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:29 UTC · A four-bit test with two extra products
+
+[If every nonzero derivative has rank at least three](branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md), the first useful image takes at most fifteen trials after periods. For a product-generated hidden ordered system with two extra products the kernel leaves two supplied quadratic tests. A dense path realizes the rank floor in every size from eight onwards.
+
 ## December 14, 10:26 UTC · Internal coordinate order removed
 
 [Block images](branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md) recover the exact old zero sets of supplied words, with independent invertible recodings inside ordered blocks. A triangle test verifies 1,456 old covers among 3,375 supplied pairs in each layout. In the shared signed-permutation case the all-one coefficient tuples also cover every raw position. The full proof needs the generated family and the evaluation order.

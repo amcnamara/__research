@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Four coefficient bits suffice at the first rank-three guard](../branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md). A path has no smaller nonzero derivative, and direct kernel search gives two separated tests.
+
 Family 947. [Block maps](../branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md) remove the internal order for the old joint zero test. A single hidden coordinate of the smaller ambiguous kernel can reverse that answer.
 
 [The rank-one path test](../branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md) checks the original row-space endpoint and turns the three-bit plane bound into exact recognition.

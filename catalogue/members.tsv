@@ -15684,3 +15684,8 @@ experiments/check_old_demand_zeros_without_any_internal_block_order.py	947
 lean/SeparatingOldCoordinatesThroughBlockImages.lean	947
 decision/separating-the-old-zero-set-after-permutations-inside-each-demand-block	947
 passage/746130d3405443e0	947
+branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md	947
+experiments/four_bits_at_the_first_rank_three_guard.py	947
+lean/FourBitsWithoutSmallDerivatives.lean	947
+decision/acquiring-three-independent-derivatives-after-two-hidden-products	947
+passage/21374384e89d6a4d	947

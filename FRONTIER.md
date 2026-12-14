@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:29 UTC · A four-bit test with two extra products
+
+[The rank-three control](branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md) reaches sixteen distinct columns at its first useful image on fourteen bits. Lower ranks can destroy projection injectivity. The receiving test at `064de7dad` uses the projected masks even in that case. Recognition of the hidden row structure before testing for a witness remains a separate obligation.
+
 ## December 14, 10:26 UTC · A common graph after the two quotients
 
 [The projected spaces](branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md) give independently scaled columns at each prime. Test whether matched labels recover a checked coloring on the joined graph. On independently permuted edges require two admissible incidences for any proposed ambiguity about the given word pair.
@@ -2201,6 +2205,10 @@ On `testing-whether-deleting-a-product-row-exposes-a-usable-readout`, 0321 suppl
 ### December 14, 10:17 UTC · Sharpness and formal scope of the guard projection
 
 On `finding-a-triangular-derivative-kernel-inside-a-large-direction-space`, 0321 supplied [the three-bit certificate and sharp example](branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md) at `11eb495fd`, `585a6d574` and `dee878751`. On `choosing-a-safe-factor-when-the-extra-readout-is-a-product`, 13ec used the joint bound in `afd42dae8` and `79f41484f`, removing every search above dimension three after common periods are removed. The next question is the second hidden condition.
+
+### December 14, 10:29 UTC · Two extra products with no lower ranks
+
+On `acquiring-three-independent-derivatives-after-two-hidden-products`, 0321 supplied [the four-bit certificate](branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md) at `13f81028d` and eight signed positives. On `keeping-a-known-test-through-two-hidden-quadratic-conditions`, 13ec takes two supplied conditions after rank three and also uses the repeated-label bound to test projected masks. The no-lower-rank transfer does not require that broader recursion.
 
 ### December 14 · Opening priorities
 

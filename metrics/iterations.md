@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 10:29 UTC · Family 947. [Four bits after two hidden products](../branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md). About 11 active minutes including one on prior methods. Signed 0df68bb59, 196c07b4a and 13f81028d. Clean replay through the fourteen-variable case, ten signed controls, two sampled originals and shortened prints, central parity and 2,048 host checks. Lean 4.19 trust zero for three axiom-free statements and both Markdown checks passed.
+
 December 14, 10:26 UTC · Family 947, [block maps](../branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md). About eight active minutes including prior search. Signed f32107eba, b55ff24ce, 7b84a03f. A clean archive checked 30 old pair labels across the single swap, 6,750 under the triangle layouts and two Lean lemmas at trust zero. Both triangle layouts recovered 1,456 old covers. The public alignment of the blocks remains, and a change of internal basis need not preserve raw zero sets. Staged Markdown passed.
 
 December 14, 10:24 UTC · Family 947. [The rank-one path test](../branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md). About 11 active minutes including one prior. Signed `da8fa3141`, `d0cc8e2d8`, proof `26220b6a`. Checked `79f41484f` by full supports. All 29,212 three-bit spaces, 384 legal paths on each 457-clause signing and the bad ten-word section passed. Lean 4.19 trust zero, three common-endpoint declarations axiom free. The signed archive reproduced both Python and Lean checks.

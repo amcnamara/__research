@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:29 UTC · A four-bit test with two extra products
+
+[Use both extra derivatives](branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md#a-projected-column-with-four-possible-positions) to rule out a second early active flag. Its sum with the first would have rank at most two. Project to the first coordinate in the fixed factors and check the entire remaining quotient.
+
 ## December 14, 10:26 UTC · Retain all local images
 
 [Spanning images](branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md#span-all-block-maps) allows the upper alphabet to contribute to the lower evaluation layer. Their combined span contains every new part and no old part. Restrict one check to each shortened block for the old label, at a scale that can vary across both blocks and primes.
