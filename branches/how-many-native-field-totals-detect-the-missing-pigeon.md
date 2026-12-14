@@ -15,23 +15,6 @@ Both fields together still require linearly many affine reports. In particular a
 
 ## What elimination sees
 
-Grant [Mikša and Nordström, Theorem 5.8, Definitions 4.21 to 4.26 and Lemma 4.30](https://jakobnordstrom.se/docs/publications/GeneralizedMethodPCdegreeJournal.pdf#page=27) and the [common local domain](mixed-field-local-communication-on-functional-pigeonholes.md). Let the left degree be three and the boundary expansion be at least $`\delta`$ through sets of size $s$. Put $`H=\delta s/6`$. Use # How many native field totals detect the missing pigeon
-
-Use the [wrong switch](the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md#the-wrong-switch) on $m$ pigeons and $m-1$ holes. Here the solver may work directly at prime thirteen, with **every letter and every row error as variables**. Allow unrestricted linear elimination within each field. Before the final comparison, allow any number of local changes of field with the support convention below. Work at bounded degree or below the specified linear threshold.
-
-Consider the following final test. Send a list of necessary equations, each an affine expression with a known value. Decide if **one partial matching** satisfies the list. It can be an arbitrary matching in the graph, possibly empty. Equivalently retain all the pair exclusions and run an exact joint feasibility test on these equations. This grants global use of the capacities and the map from graph bits to the print. The remaining pigeon demands must enter through the reports. An omission of a pigeon is a witness that the test can miss the contradiction, never a solution of the original instance.
-
-On a growing family, the exact minimum number of such reports at prime $p$ alone is
-
-```math
-                  \left\lceil \frac{m}{p-1}\right\rceil
-                  \qquad (p=2,13).
-```
-
-Both fields together still require linearly many affine reports. In particular a single simultaneous count at both primes distinguishes up to 25 pigeons. At 26 even two different weight lists, one in each field, admit an omission. One **integer** Hall comparison refutes at every size on the exposed graph. There is also a single-field lower bound for nonlinear reports.
-
-## What elimination sees
-
 Grant [Mikša and Nordström, Theorem 5.8, Definitions 4.21 to 4.26 and Lemma 4.30](https://jakobnordstrom.se/docs/publications/GeneralizedMethodPCdegreeJournal.pdf#page=27) and the [common local domain](mixed-field-local-communication-on-functional-pigeonholes.md). Let the left degree be three and the boundary expansion be at least $`\delta`$ through sets of size $s$. Put $`H=\delta s/6`$. Use $`x_e`$ as the edge bits. The raw Boolean clauses and pin map as in the earlier signed proof. In the native field use variables $Z$ for letters with their public origins $w$ and $E$ for errors. Impose field equations on each variable, the selected switch letter, and
 
 ```math
