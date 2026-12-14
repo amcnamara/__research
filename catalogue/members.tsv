@@ -15813,3 +15813,9 @@ experiments/testing_a_public_sign_circuit_for_the_hidden_fourier_word.py	947
 lean/FiniteFourierSamplingCosts.lean	947
 decision/testing-a-public-sign-circuit-for-the-hidden-fourier-word	947
 passage/bebd212603064030	947
+branches/what-every-complete-demand-word-discloses-about-the-masks.md	947
+experiments/reading_the_mask_from_a_complete_demand_word.py	947
+lean/DemandMaskReadout.lean	947
+experiments/check_distinct_full_words_under_hidden_demand_masks.py	947
+decision/recovering-private-coefficient-signs-from-any-complete-demand-word	947
+passage/6fb0eba19be34f71	947

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Every complete demand word discloses the masks](../branches/what-every-complete-demand-word-discloses-about-the-masks.md) proves $`\Theta(N^2)`$ clause reads even given a feasible logical solution, with an exact one-coefficient comparison on signed addresses.
+
 Family 947. [The printed sign circuit](../branches/testing-a-public-sign-circuit-for-the-hidden-fourier-word.md) exhibits simultaneous sign-query hiding and public exposure of the target. [The bounded generator](../experiments/testing_a_public_sign_circuit_for_the_hidden_fourier_word.py) pays for its corrections, integer coefficients and ties. The classical odd-parity sampler covers averaging over coefficients.
 
 [Recover an order before logarithmically many hidden affine tests](../branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md). Degree-two Pfaffian elimination gives a polar basis. Each liftable product has one of the resulting pivot labels. Saturating the normal span reduces the number of branching steps to the excess of its final dimension over the polar dimension.

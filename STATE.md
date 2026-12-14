@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:58 UTC · What the complete SAT answer reveals
+
+[The fixed-address decoder](branches/what-every-complete-demand-word-discloses-about-the-masks.md) recovers every independent mask from the private colors of any complete satisfying assignment. Given the logical answer and all multipliers, exact physical output still costs $`\Theta(N^2)`$ classical or coherent queries at constant error. The three short words agree logically and all pass 5,533,042 clauses apiece. One read gives worst-case success $`25/27`$ coherently versus $`2/3`$ classically in that example.
+
 ## December 14, 10:56 UTC · What the printed Fourier terms reveal
 
 [The bounded sign generator](branches/testing-a-public-sign-circuit-for-the-hidden-fourier-word.md) retains the hidden-word obstruction for a polynomial sign-query budget set before the file size. Public inspection of the very same terms recovers the answer with high probability. On the full six-bit test 2,720 printed terms already name the unique solution. An exceptional threshold gets it only through a three-character parity.

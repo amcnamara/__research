@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:58 UTC · How robust is private demand readout?
+
+[Exact recovery](branches/what-every-complete-demand-word-discloses-about-the-masks.md) relies on both color groups being legal at each tested port. Test whether the same masks still require quadratically many reads with a positive fraction of failed clauses. Price damage to common header bits separately and compare a stale complete word with the strict $`3/32`$ cutoff on all numbered clauses.
+
 ## December 14, 10:56 UTC · Retire the printed low-moment hiding mechanism
 
 [The public scan](branches/testing-a-public-sign-circuit-for-the-hidden-fourier-word.md) already obtains a verified word from this generator with high probability. The sign-only separation still allows small decoded marginals to be estimated. For a proposed producer on every SAT input, test those marginals on the same instance after adding public redundant witness coordinates.

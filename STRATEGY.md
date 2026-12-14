@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:58 UTC · Separate the cost of the private SAT bits
+
+[The character count](branches/what-every-complete-demand-word-discloses-about-the-masks.md#independent-input-dimension-and-the-two-read-bounds) uses one affine trit per variable coefficient despite all the repeated signs. At $`k/8`$ signed reads or fewer for $k$ independent hidden trits, a fixed complete output works on at most one input and the average success is at most $`(2/3)^k`$. Reading two signs on each pivot coefficient and then lifting the supplied answer gives a polynomial upper bound.
+
 ## December 14, 10:56 UTC · Audit the description as well as sign access
 
 [Condition on all the printed indices](branches/testing-a-public-sign-circuit-for-the-hidden-fourier-word.md#three-access-tests). Their empirical kernel suffices for the chosen-sign argument. Their multiplicities also give a direct public search. With fresh Gaussian coefficients the whole averaged label law has a classical sampler by the arcsine expansion, whereas conditioning on the coefficients can change that law.
