@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [One-way response classes on the measured cubic tape](../branches/compressing-cubic-crossings-by-their-actions-on-prefixes.md) and a [weighted count in Lean](../lean/OneCrossingCubicLabels.lean) replace two crossing vectors by one action. The [guard and spectral checks](../experiments/compressing_cubic_crossings_by_their_actions_on_prefixes.py) compare the pooled lists, measured words and affine images.
+
 Family 885. [The Schmidt tails of a measured cubic sampler](../branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md) pay for the gap between two listed partial sums. The sharp coefficient allows arbitrary filtering at the actual acceptance probability.
 
 Family 947. [Count full local lifts on any polar cut](../branches/the-cost-of-affine-tails-on-an-arbitrary-polar-cut.md) and refill the components before requiring a simple polar basis.

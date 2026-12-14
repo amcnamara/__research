@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:40 UTC · One crossing action for the measured cubic tape
+
+[The prefix test](branches/compressing-cubic-crossings-by-their-actions-on-prefixes.md) drops the earlier crossing record from the conditional entropy bound, even when every permission affects the output. The contribution from each intervening flag remains half a bit. With all permissions visible the 14-control test has 16 earlier actions, one later action and 64 retained words. The proof needs a common prefix measure. Arbitrary factorizations of two totals need not supply it.
+
 ## December 14 · Literature comparison for the next witness tests
 
 [Fixed polar data](branches/what-a-hidden-quadratic-map-tells-us-about-a-witness.md) at `720076cd9` give the same ordered quadratic coefficients and constants on every activation pattern of a given size. Changing linear terms alone suffices to carry arbitrary proper ternary clauses. The [check](experiments/check_fixed_polar_activation.py) passed 2,048 assignment and activation comparisons on three variables and 512 single-row comparisons on four. The degree sandwich uses ordinary dynamic binary polynomial calculus in the displayed coordinates. This is a comparison control, with no claim of priority. Neither class objective changed.

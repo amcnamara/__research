@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:40 UTC · Charge each possible output against many representative prefixes
+
+[Pool the suffix weights](branches/compressing-cubic-crossings-by-their-actions-on-prefixes.md#pooling-suffix-weights) across identical response rows. At a fixed earlier representative, solve the triangular prefix symbolically in the unknown gap flags. Each label uses representatives of large total projector weight. Double counting removes the need to name the earlier crossing or recover the actual representative. The proof is conditional on measurement before the guard computation.
+
 ## Compare the same question in other fields
 
 Before investing in a mathematical method, look for the problem under another field’s names and test the closest published result on the actual input. The [quadratic comparison](branches/what-a-hidden-quadratic-map-tells-us-about-a-witness.md) separates finding a common zero from recovering a change of variables and compares solving degree with proof degree. Charge unseen structure, preprocessing and attempts on negative inputs. Grant the strongest applicable result. Redirect known work to the first missing operation.

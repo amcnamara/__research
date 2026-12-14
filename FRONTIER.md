@@ -1,8 +1,8 @@
 # Research frontier
 
-## December 14, 12:27 UTC · Pay for the crossing vectors on a coherent tape
+## December 14, 15:40 UTC · Price the remaining cubic record
 
-[The measured tape bound](branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md#from-the-lists-to-one-label) still records two crossing vectors. With many independent guard permissions a small Schmidt rank alone gives no short description by this argument. The record argument already permits their joint entropy given the two chosen cuts under the retained law. Bounding that entropy independently of the cut ranks, or identifying fewer equivalent prefix actions, remains open. The zero graph label remains an immediate witness.
+[One later action](branches/compressing-cubic-crossings-by-their-actions-on-prefixes.md) suffices for the measured tape, resolving the earlier two-record question. At fixed cuts the later action may still range over exponentially many observable values. Compare the translated affine images seen by a common prefix row with the actual information about the output in that later action. A gain over the raw crossing rank alone would leave the information comparison open. A SAT application still needs a witness construction.
 
 ## December 14, 12:26 UTC · Nine missing local lifts after two omissions
 
