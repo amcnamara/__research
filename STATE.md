@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:42 UTC · Read the activated clauses from one mixed map
+
+[The affine part of a fixed polar family](branches/recovering-the-activated-cubic-system-from-one-hidden-map.md) reveals the entire active cubic span up to an old affine change, with a section lifting every solution to an original word. The matching test had already rejected both impossible controls. It declined three feasible inputs where the new reader returned verified words. This solves bounded affine residuals on this presentation. The main proof is unchanged.
+
 ## December 14, 15:41 UTC · Coherent processing before the cubic readout
 
 [The continuation bound](branches/what-crosses-a-cut-before-the-cubic-tape-is-read.md) retains the sharp tail requirement with arbitrary local work when the selected communication costs are sublinear. Charge the two transcripts jointly on success, with just the later guard action. A private masked pair makes each record separately independent of the label. The conditional mean number of qubits sent matters even on a product input. A single witness may still have zero entropy.

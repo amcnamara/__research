@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:42 UTC · Preserve the linear terms when projecting out a polar center
+
+[Filter by contraction before restricting](branches/recovering-the-activated-cubic-system-from-one-hidden-map.md#keep-the-structural-rows-free-of-activations). This removes all slack coefficients from the lifted structural rows. Correcting first the pair outputs and then the triple outputs recovers the exact activation functions from one map. A comparison allowing arbitrary affine corrections need not preserve the zeros.
+
 ## December 14, 15:41 UTC · Distinguish coherence from a recorded message
 
 [Fix each crossing transcript](branches/what-crosses-a-cut-before-the-cubic-tape-is-read.md) before expanding the quantum wires as a sum of products. Combine squared errors over those transcripts before conditioning on the event that the filter passed. The same prefix projector then pays for all earlier guard choices, by the [one-action argument](branches/compressing-cubic-crossings-by-their-actions-on-prefixes.md).

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:42 UTC · What order remains in the cubic presentation?
+
+[The recovered old subspace](branches/recovering-the-activated-cubic-system-from-one-hidden-map.md#recover-the-original-input-subspace) still permits an arbitrary affine basis. Test whether the structural products identify an order useful for interval constraints, even when the activation span has no useful affine equations. An unrestricted formula can still occur.
+
 ## December 14, 15:41 UTC · What information occupied each transmitted register?
 
 [The charged continuation](branches/what-crosses-a-cut-before-the-cubic-tape-is-read.md) bounds entropy using the dimensions of the transmitted registers under selected transcripts. A large register may live almost entirely in a small subspace. Test compressing each message by its marginal spectrum on the true interactive trajectory, allowing dependence only on the paid classical past. Grant the archived sum-of-squares projection inequality. Check rare selected transmissions and feedback before extending the coefficient.

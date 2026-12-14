@@ -16199,3 +16199,10 @@ experiments/charged_coherent_transcripts_on_the_cubic_tape.py	885
 lean/CoherentTapeCrossing.lean	885
 decision/charging-coherent-continuations-to-the-summed-schmidt-tails-of-a-cubic-tape	885
 passage/8db48396da504e9e	885
+branches/recovering-the-activated-cubic-system-from-one-hidden-map.md	947
+experiments/recovering_the_activated_cubic_system_from_one_hidden_map.py	947
+experiments/check_mixing_the_affine_information_in_a_fixed_polar_map.py	947
+experiments/compare_the_matching_reader_to_the_activated_cubic_span.py	947
+lean/FixedPolarActivationSpace.lean	947
+decision/recovering-the-activated-cubic-equations-from-one-mixed-binary-map	947
+passage/c238a541b6aa3bfb	947
