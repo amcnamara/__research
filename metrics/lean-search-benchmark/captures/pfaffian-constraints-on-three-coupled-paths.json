@@ -1,0 +1,13 @@
+{
+  "id": "pfaffian-constraints-on-three-coupled-paths",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On three parity-coupled paths over the Boolean ring, let Q=ab+ac+bc denote a repeated-edge Pfaffian. Derive ab = Q+aQ+bQ, then for the distinct-edge Pfaffian R=(u+v)(b+c)+dvc, prove cR+(u+v)bc=cu+(1+d)cv. If ef=pq on two different edges with ep=0 show that ef=0 using a cubic identity.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-semilocal-decomposition-on-coupled-guarded-hole-choices",
+    "captured_at": "2026-12-14T15:38:29+00:00",
+    "head": "b76b324293cab13bb8fa0fd0490e1426290e6bbb"
+  }
+}
