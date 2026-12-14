@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recover either mark and its companion without a supplied graph](../branches/two-hidden-parities-from-a-cut-between-choice-columns.md). Place one terminal in each projected component carrying the two circuits. Every minimum separation on those terminals exposes both hidden directions in its span intersection. Trial lists suffice for fixed dimension. A single remaining marked matching component can still require a joint test.
+
 Family 947. [A cubic proof for odd components without odd labels](../branches/a-cubic-proof-for-odd-components-without-odd-labels.md) recovers one parity from each odd component of a failed matching. Numbered files with zero odd requests and four surviving triangles give proofs at product depth one.
 
 Family 947. [The test for editing a Hall certificate](../branches/which-edits-preserve-a-public-hall-refutation.md) resolves all simultaneous deletions and all common sign changes separately for two cubic Hall proofs. Their edited words require no hidden chart for verification.

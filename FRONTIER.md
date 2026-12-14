@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:28 UTC · A connected quotient can hide the same two bits
+
+[The terminal cut](branches/two-hidden-parities-from-a-cut-between-choice-columns.md) requires distinct projected components. On a connected graph test the row space for short supports. They include vertex cuts at bounded degree. A row that sees a hidden bit should localize the affected menus by its crossing differences. Compare the exact matching residual after permitting every local period quotient.
+
 ## December 14, 16:27 UTC · A cubic proof for odd components without odd labels
 
 [A cubic proof for odd components without odd labels](branches/a-cubic-proof-for-odd-components-without-odd-labels.md) covers matching failure after successful labelled realization and the affine span test. Earlier exits and ordinary calculus size without gates are separate. The latter has a concrete even-order test by joining two copies of a sparse incidence graph at the holes.

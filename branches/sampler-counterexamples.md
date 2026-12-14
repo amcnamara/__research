@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two marked directions behind long paths](two-hidden-parities-from-a-cut-between-choice-columns.md#long-supports-and-a-failed-shortcut). Any usable plane on the two square families is forced. Increasing the path length $L$ requires at least $`2L`$ columns even for one nonzero mark. The thicker mixed tests have no equal cycle signatures after the private tips are removed, defeating the previous short series proposal. Rank cuts succeed. This excludes that candidate list only.
+
 [Intermediate entropy after subfield erasure](the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) attains the slope three by giving the cheap accepted term the same input prefix as the rejected component. Their superposition remains a single product state in the chosen basis.
 
 [Erasing the subfield of a quadratic extension](what-a-cubic-verifier-can-still-charge-after-erasure.md) accepts all open words with input in the subfield and zero second output. Erasing a noncube multiple instead accepts just zero on those same words.

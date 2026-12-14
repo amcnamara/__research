@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:28 UTC · Pay for a lost mark by the component it splits
+
+Guess one terminal from each of two circuits of marks. [Minimize rank sum](branches/two-hidden-parities-from-a-cut-between-choice-columns.md#terminal-circuits) by matroid intersection. Losing one terminal leaves a full basis on that side, so any split costs strictly more connectivity than it can save. The intersection of the minimizing original spans is the desired subspace. Validate the graphic quotient separately. If only one matching component varies in two independent directions, keep its joint requirement.
+
 ## December 14, 16:27 UTC · A cubic proof for odd components without odd labels
 
 [A cubic proof for odd components without odd labels](branches/a-cubic-proof-for-odd-components-without-odd-labels.md) uses a clique neighborhood to exclude every demand dummy from the Edmonds–Gallai barrier. Compute affine indicators on the original entries with one tag per place, then discharge the local products at formal degree three. The verifier checks the gate equations and polynomial trace without a graph.

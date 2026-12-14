@@ -16373,3 +16373,11 @@ experiments/check_signed_tutte_proofs_after_quotienting_choice_menus.py	947
 branches/a-cubic-proof-for-odd-components-without-odd-labels.md	947
 decision/derive-a-cubic-proof-from-the-public-graphic-barrier	947
 passage/84c290a0531facbf	947
+branches/two-hidden-parities-from-a-cut-between-choice-columns.md	947
+experiments/separating_a_hidden_plane_by_the_rank_between_choice_columns.py	947
+experiments/checking_two_unmarked_directions_on_long_choice_paths.py	947
+experiments/decoding_two_coupled_square_marks_from_signed_choices.py	947
+lean/TerminalCircuitsForceTheHiddenPlane.lean	947
+experiments/when_series_reduction_cannot_recover_the_two_marks.py	947
+decision/recovering-the-first-direction-of-two-unmarked-choice-parities	947
+passage/70e8d35a07b21807	947

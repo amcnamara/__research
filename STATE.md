@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:28 UTC · Recovering two unmarked parities
+
+[Two circuits on opposite sides](branches/two-hidden-parities-from-a-cut-between-choice-columns.md) expose the full hidden plane by deterministic minimum cuts of the labelled choice columns. Six projected components suffice when each triple separately carries all three nonzero marks. In dimension $h$ use two disjoint circuits of rank $h$ carried on different components. No partition or tree is supplied. The [matching step](experiments/retaining_both_marks_on_projected_choice_menus.py) retains both bits. Both signs through 142,538 clauses gave checked hits and exact exclusions on the bounded component tests.
+
 ## December 14, 16:27 UTC · A cubic proof for odd components without odd labels
 
 [A cubic proof for odd components without odd labels](branches/a-cubic-proof-for-odd-components-without-odd-labels.md) extends the physical proof writer through period removal and a failed nonrooted matching. A maximum matching at each single deletion locates a barrier consisting entirely of places. Four odd triangles force separate contributions across two places. On 39,865 clauses the two signs require 1,600 more clauses and one product layer each.
