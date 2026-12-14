@@ -16212,3 +16212,8 @@ lean/VisibleActivationCore.lean	947
 experiments/check_visible_clauses_on_two_fixed_demand_matrices.py	947
 decision/reading-the-first-forced-site-from-two-fixed-demand-matrices	947
 passage/19085bf60873ec53	947
+branches/approximate-psd-ranks-of-the-two-cubic-totals.md	885
+lean/DistinctLabelsAcrossACubicGap.lean	885
+experiments/check_cubic_totals_with_independent_psd_approximations.py	885
+decision/approximate-psd-ranks-of-the-two-cubic-totals	885
+passage/d37fcde7eb01dff3	885

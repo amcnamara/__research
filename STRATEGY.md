@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:43 UTC · What the two partial totals cost before a cubic filter
+
+[The conditional PSD calculation](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) uses separate positive semidefinite factorizations at each syndrome. Integrating over ranks gives a quadratic entropy charge. Retain the later permission alone when one common prefix projector is available. This is a sampling tool. A class conclusion would require a uniform witness transfer.
+
 ## December 14, 15:42 UTC · Compare visibility before invoking a completion rule
 
 [The public pin](branches/reading-one-forced-bit-through-private-demand-blocks.md) can be forced cheaply on a graph family with a high-degree wrong extension. The unrestricted three-block property already assumes a common nonvanishing candidate for all tests. Price the production of that candidate or test a weaker efficiently obtainable local distribution. Keep the number of blocks fixed across tests distinct from the number inspected per test.

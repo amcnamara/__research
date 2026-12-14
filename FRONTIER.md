@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:43 UTC · What the two partial totals cost before a cubic filter
+
+[The conditional PSD calculation](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) counts distinct retained labels once across the entire gap. It permits different conditional fits on each record, charging both selected records jointly. The original one-permission proof needs the common prefix measure. Whether the integrated coefficient is sharp stays open.
+
 ## December 14, 15:42 UTC · Produce the choices seen across the moving blocks
 
 [Three varying blocks](branches/reading-one-forced-bit-through-private-demand-blocks.md) enforce a witness across all activation patterns when they share one proposed word. Do consistent distributions suffice to choose the same forced pin on the signed graph examples, and what happens on a parity contradiction requiring many source variables at once? Grant the existing Boolean local reader.

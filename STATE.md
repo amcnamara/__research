@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:43 UTC · What the two partial totals cost before a cubic filter
+
+[The conditional PSD calculation](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) confirms the coherent cubic charge, including a lost outcome paid at its original probability. With both endpoint records priced, independent PSD approximations of the two partial totals suffice. For polynomial length and inverse polynomial success $p$, linear retained entropy $H$ and negligible records force summed entanglement of purification at least $`(2/3-o(1))pH^2`$.
+
 ## December 14, 15:42 UTC · The first public pin before any sites are given
 
 [The signed reader](branches/reading-one-forced-bit-through-private-demand-blocks.md) verified ten numberings of the twenty-variable switched graph and twenty successive choices. The wrong pin requires thirty fixed clause blocks even granting all sparse probes up to the private support guarantee. On every activation, moving triples recover a real witness from one passing candidate. Moving pairs always admit a candidate. Python and Lean replayed at `5404455df`. No general search algorithm follows.
