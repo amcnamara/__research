@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:37 UTC · Certifying a linear support bound on each draw
+
+[Repeating graph positions inside protected blocks](branches/a-common-zero-after-reindexing-the-two-demand-systems.md) proves deterministic hardness with a logarithmic support certificate. The second reduction gives linear support with high probability. Test whether checks in the dual of an outer evaluation code must occupy linearly many blocks of large local weight, and count the chance that fresh words remove the old simultaneous zero.
+
 ## December 14, 08:37 UTC · Quantum access after the failed-clause return
 
 [The two-phase control](branches/the-two-phase-walsh-return-on-a-public-sat-word.md#literal-controls) excludes an inverse-polynomial return gap for any initial diagonal on uniform candidates. The fixed-prime quotient solves the tested seven-corner inputs directly. For a new preparation measure the probability of passing the original verifier and charge the number of frequencies the final measurement can mix.

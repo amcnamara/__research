@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:37 UTC · Preserve the actual site partition in the common-zero test
+
+[The aligned decision](branches/a-common-zero-after-reindexing-the-two-demand-systems.md#large-check-supports-with-a-deterministic-test) remains NP-complete in the direction asking for a pair without a common zero, even at kernel rate $1/100$ with polynomially testable logarithmic minimum check support. Extend through the real token pools. A guessed split can preserve every field equation while precluding both injections. Finding one witness in protected inputs is a separate objective.
+
 ## December 14, 08:37 UTC · Measure the coset before paying for interference
 
 [The exact classical sampler](branches/the-two-phase-walsh-return-on-a-public-sat-word.md#exact-sampling-after-a-partial-measurement) restricts the second phase to the span of its affine forms. At rank $r$ its cost is $`2^r`$ times polynomial, potentially very large even at the fixed number of slots. [The faster signed estimate](branches/the-two-phase-walsh-return-on-a-public-sat-word.md#a-faster-signed-estimate-has-a-different-threshold) can lose the one-bit decoder threshold at the same field.

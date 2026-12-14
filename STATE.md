@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:37 UTC · The aligned kernels give zero or one opposite placement class
+
+[The two numbered exchanges](branches/a-common-zero-after-reindexing-the-two-demand-systems.md) at `959e2840` give zero and one uncovered projective pair. For the second exchange each recovered opposite assignment passes all 131,567,638 printed base clauses. That exchange is outside the protected promise. Tied columns can split the true capacities into 57 and 76, repaired with exactly six site changes given the actual pool boundaries. Five Lean declarations check the local equations and transfer.
+
 ## December 14, 08:37 UTC · A two-phase test on the shared address
 
 [The public failed-clause score](branches/the-two-phase-walsh-return-on-a-public-sat-word.md) returns to the uniform register with probability below $`2^{-2269}`$ on every address of the 4327-site controls. A general Fourier bound covers every measured word. On growing fixed-prime inputs even checking the full terminal word succeeds exponentially rarely. The all-YES score remains open.

@@ -15314,3 +15314,11 @@ experiments/sector_sampling_of_the_two_phase_public_return.py	947
 lean/TwoPhaseAffineReturn.lean	947
 decision/testing-two-public-chain-phases-with-the-failed-clause-score	947
 passage/c0af3d526ce2c407	947
+branches/a-common-zero-after-reindexing-the-two-demand-systems.md	947
+experiments/joint_cover_on_reindexed_demand_checks.py	947
+lean/CenteredGroupExcess.lean	947
+experiments/check_both_alignments_on_dense_signed_placements.py	947
+experiments/replay_common_zeros_from_tied_numbered_columns.py	947
+experiments/growing_check_support_at_a_common_demand_zero.py	947
+decision/certifying-a-common-zero-and-extending-its-absence-on-the-reindexed-demand-groups	947
+passage/d67632f12f7c9d93	947
