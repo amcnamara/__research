@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Controlled positive queries](controlled-forward-queries-to-a-positive-cubic-attempt.md) can distinguish the bypass expectation from its phase average. This affects the proof of the lower bound even on the same positive cubic laws.
+
 [Dense binary row ties](finding-dense-vertex-stars-in-a-space-of-binary-rows.md) reach five words per nonzero coset at the cap even for genuine choice menus. At equality in the large-shore cut test a seven-vertex marking exceeds the resulting total. On eight vertices before the line graph, changing the drawing can leave three attainable colors where the untransformed alternative had only one.
 
 [Positive cubic attempts](forward-cubic-attempts-with-a-common-positive-rejection.md) retain cross-count interference. Measuring the number of successes can hide a distinguishable difference between their ensembles.

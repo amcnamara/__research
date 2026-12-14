@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:02 UTC · Fixed positive phase under control
+
+[Controlled forward queries](branches/controlled-forward-queries-to-a-positive-cubic-attempt.md) still cost $`\Theta(\sqrt{k}/p)`$ in the positive cubic test on the same promised laws and field widths. The first column has its exact phase relative to bypass. The tester must work for every unitary completion. The proof uses no uncontrolled query simulation.
+
 ## December 14, 17:00 UTC · Recovering dense vertex stars
 
 [Truncate at graphic rank](branches/finding-dense-vertex-stars-in-a-space-of-binary-rows.md) to recover a regular projection directly from mixed columns, with no degree cap. Either long cuts weigh more than twice a star or all rows seeing a mark are heavier than a star, with only stars minimizing projected cuts in both cases. At most five competitors per nonzero coset suffice under the cut gap. Signed examples have eight ties and a genuinely missing total. The controls still admit cheaper completions after projection. The unrestricted decision and both class objectives remain open.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Controlled forward cost](../branches/controlled-forward-queries-to-a-positive-cubic-attempt.md) with [coherent insertion registers](../experiments/controlled_positive_attempts_across_all_insertion_counts.py) and [auxiliary row estimate](../lean/CoherentAuxiliaryRow.lean). A fixed positive phase remains observable on bypass, with no asymptotic speedup on the promised laws.
+
 Family 947. [Recovering dense vertex stars](../branches/finding-dense-vertex-stars-in-a-space-of-binary-rows.md) gives a labelled graph and a kernel by packing truncated bases and trimming tied cuts. A ball of low-weight switches has at most four qualifying neighbors outside the cut space. Growing examples separate enumeration by short row supports and by short column sums.
 
 [The restricted activation test](../branches/a-common-planting-after-discarding-true-activation-columns.md) Family 947. Preserve the nonnegative rank lower bound after arbitrary assignment and placement restrictions of sufficient density. The two-sided probability comparison is limited to common activated-face tests.

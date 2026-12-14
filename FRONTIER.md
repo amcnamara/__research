@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:02 UTC · An output question after the query comparison
+
+[Controlled positive preparations](branches/controlled-forward-queries-to-a-positive-cubic-attempt.md) settle the forward query comparison under unknown completion. A different output question gives each site a fresh common parity challenge after the flags have been retained. Can the information cost survive if only an exclusive-or of local replies is tested and the full cubic output never appears?
+
 ## December 14, 17:00 UTC · What survives regular projection
 
 [Dense recovery](branches/finding-dense-vertex-stars-in-a-space-of-binary-rows.md) succeeded with extra minimum rows and on growing diamond chains without bounded kernel sums. The complete examples still yield to two fixed matching edges, and a single forced crossing suffices on the enlarged chain. Test whether arbitrary two-mark matching survives density even after this check and independent menu switches.

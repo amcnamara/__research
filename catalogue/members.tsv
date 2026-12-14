@@ -16507,3 +16507,8 @@ experiments/pricing_extra_words_in_dense_choice_projections.py	947
 lean/LowRowsAroundOneSwitch.lean	947
 decision/recovering-two-marks-from-near-minimum-rows-of-a-dense-projection	947
 passage/8750d09fd6e1528d	947
+branches/controlled-forward-queries-to-a-positive-cubic-attempt.md	885
+experiments/controlled_positive_attempts_across_all_insertion_counts.py	885
+lean/CoherentAuxiliaryRow.lean	885
+decision/testing-controlled-forward-queries-with-a-fixed-positive-preparation-phase	885
+passage/dab2e0d3544e8d64	885

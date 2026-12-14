@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:02 UTC · Separate the two sources of coherent interference
+
+[The controlled comparison](branches/controlled-forward-queries-to-a-positive-cubic-attempt.md) keeps interference at equal height in the Boolean subset lattice. Apply Parseval at one auxiliary support that suppresses repeated labels and one that suppresses lower heights. The remaining mixed contribution has a small direct bound.
+
 ## December 14, 17:00 UTC · Separating graph recovery from two marked choices
 
 Use the [truncated basis test](branches/finding-dense-vertex-stars-in-a-space-of-binary-rows.md) when short-support enumeration costs too much. Check independent menu switches first. After extraction, grant the tight-cut test and measure the residual freedom on the actual returned projection. A different valid plane can change the number of remaining attainable marks.

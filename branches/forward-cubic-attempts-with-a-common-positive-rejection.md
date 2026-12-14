@@ -1,5 +1,7 @@
 # Forward cubic attempts with a common positive rejection
 
+[Coherent control with the prepared phase fixed](controlled-forward-queries-to-a-positive-cubic-attempt.md) has the same sharp order for these laws. It needs a separate comparison because bypass can measure the fixed phase.
+
 Consider the [cubic spread test](coherent-collision-testing-at-the-original-herald-rate.md) at parameter $`k\ge8`$. Require constant-error discrimination between close-pair probability $`C\ge1/k`$ and $`C\le2^{-24}/k`$ on retained labels. The rate $`p\gt0`$ can be known and identical on both sides. In a sufficiently wide field, independent measured attempts and even arbitrary joint measurements of prepared copies have the same worst-case order $`\Theta(\sqrt{k}/p)`$. Under the forward simulation theorem specified below this remains true with **forward queries alone**. All amplitudes of the hard prepared words are real and nonnegative. The entire preparation uses the actual $`3d`$-bit tape, with one fixed failed word.
 
 The [inverse-access test](coherent-collision-testing-at-the-original-herald-rate.md) instead uses $`O(k^{1/3}/\sqrt p)`$ queries and does not require controlled access to the unknown preparation. That comparison allows any completion of a preparation unitary. Here the lower bound concerns a tester required to work on every completion, with no inverse, controlled oracle, transpose or conjugate. The other columns need not be real or nonnegative.
