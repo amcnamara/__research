@@ -1,0 +1,13 @@
+{
+  "id": "visible-activation-core-on-demand-matrices",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A local affine observation retaining a fixed set of entire blocks and arbitrary small subsets of all others admits a global nonzero test vector iff the restricted old affine domain has a cover. Prove the abstract extension and its selected-clause unsatisfiability consequence.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-the-first-forced-site-from-two-fixed-demand-matrices",
+    "captured_at": "2026-12-14T15:33:36+00:00",
+    "head": "4a0cc493a09fc377612a851a5320217a7b2e51a8"
+  }
+}
