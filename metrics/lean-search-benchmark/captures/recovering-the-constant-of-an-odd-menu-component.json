@@ -1,0 +1,13 @@
+{
+  "id": "recovering-the-constant-of-an-odd-menu-component",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let local : I → V → Bool indicate that a menu uses a label of C. Suppose an affine functional L with one tag offset c i expresses local i on legal entries and has total at y equal dummy parity. On every retained menu local i is constant inC i, on removed menus inC i = false. For odd C prove ∃ b : I → Bool, (∀ i s, legal i s → xor (L s) (b i) = (removed i && local i s)) ∧ xor (L y) (sumBool sites b) = true.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/compiling-a-tutte-barrier-from-signed-graphic-choices",
+    "captured_at": "2026-12-14T16:21:05+00:00",
+    "head": "a1272a4b790af7e031b5224a91c28a0ee27fe4cd"
+  }
+}
