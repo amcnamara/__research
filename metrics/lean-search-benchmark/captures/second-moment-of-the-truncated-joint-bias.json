@@ -1,0 +1,13 @@
+{
+  "id": "second-moment-of-the-truncated-joint-bias",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a real function g of Walsh degree at most d on n independent fair signs, prove avg (g^4) ≤ 9^d * (avg (g^2))^2 and avg (g^2) ≤ 9^d * (avg |g|)^2 in Lean. Use the recursive Walsh polynomial representation g = a+x*b, degree of a at most d and of b at most d−1, zero coefficient of x when d=0. The latter estimate must apply to the signed projection of the joint density of the correctness bits, with no positivity or independence of their law.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-information-gained-by-the-receiver-of-a-late-cubic-challenge",
+    "captured_at": "2026-12-14T17:26:50+00:00",
+    "head": "95180c5b5b23a12e9968d68b5a2e606f597198ef"
+  }
+}
