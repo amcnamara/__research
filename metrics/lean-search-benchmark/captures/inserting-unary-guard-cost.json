@@ -1,0 +1,13 @@
+{
+  "id": "inserting-unary-guard-cost",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a finite filtration by planes with positive growth d at most two, let a be the affine intersection increment and u the number of used unary normals in this layer. Assume 0 ≤ u ≤ a ≤ d and u < d. Prove by induction on layers that the lost unary count plus the total quotient growth is at least the number of layers plus the number of two-dimensional quotient jumps, with equality at u = min(a,d-1). Adding constant rows or affine normals outside the polar support should not change the local identity.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/inserting-affine-rows-into-an-ordered-list-of-hidden-polar-planes",
+    "captured_at": "2026-12-14T10:49:29+00:00",
+    "head": "36e057dd5d413ca5226aa5352931600e8b247800"
+  }
+}
