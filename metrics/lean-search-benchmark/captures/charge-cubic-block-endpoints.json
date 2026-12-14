@@ -1,0 +1,13 @@
+{
+  "id": "charge-cubic-block-endpoints",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For one fixed template and a finite list of successful output paths with the same end, each adjacent change carries a nonzero difference from a common finite set. On graph labels each difference permits at most one unordered pair. Bound the number of possible starts by 1 plus the number of differences, using distinct first-hit edges of a radial tree. In Lean: with moves i : V → V and edge code D, path : Fin (q+1)→V, distance to final root strictly decreasing at chosen edges, show injectivity on nonroot vertices.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-size-cost-of-nearly-total-fair-cubic-sampling",
+    "captured_at": "2026-12-14T11:58:11+00:00",
+    "head": "3f4494ebc4038b470b42501d5b46d39fff89135d"
+  }
+}
