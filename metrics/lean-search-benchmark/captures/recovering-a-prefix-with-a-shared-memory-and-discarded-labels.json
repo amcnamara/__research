@@ -1,0 +1,13 @@
+{
+  "id": "recovering-a-prefix-with-a-shared-memory-and-discarded-labels",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem weighted_effect_swap {X : Type} [Fintype X] (q t : X → X → ℝ)\n    (nonneg : ∀ i j, 0 ≤ q i j) (symm : ∀ i j, t i j = t j i)\n    (bound : ∀ i j, t i j ^ 2 ≤ q i j * q j i) :\n    (∑ i, ∑ j, q i j * (2 * t i j / (q i j + q j i))) = ∑ i, ∑ j, t i j",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/estimating-mounted-witness-prefixes-with-a-shared-quantum-register",
+    "captured_at": "2026-12-14T08:53:35+00:00",
+    "head": "7337a0405467fcf3fe6d075a19e725d7d0e9dc9c"
+  }
+}
