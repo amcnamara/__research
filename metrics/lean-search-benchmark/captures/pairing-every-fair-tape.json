@@ -1,0 +1,13 @@
+{
+  "id": "pairing-every-fair-tape",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a finite fair-bit clock with complete periods and a short tail, swapping the right list on disjoint pairs of indices preserves the entire right-list multiset. Every original good pair remains covered when one member of each transposition can cover unilaterally on both arms. Prove the exact new cover and the two whole-list Perm claims for these exchanges.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-joint-prime-transport-on-the-original-fair-clock",
+    "captured_at": "2026-12-14T10:08:55+00:00",
+    "head": "7eb3c8985d7a8d907aa176cd9d913cea2d5acac4"
+  }
+}
