@@ -1,0 +1,13 @@
+{
+  "id": "confluence-of-rank-one-peels",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let S be a collection of Boolean rows on the original cube. If for some v all translated differences are 0 or a single nonzero function, delete the noninvariant rows. Show that any two terminating deletion sequences from the same S leave exactly the same original rows, without a promise on the original set.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-every-rank-one-peel-and-the-small-derivative-plane-on-mixed-guards",
+    "captured_at": "2026-12-14T10:21:07+00:00",
+    "head": "d395be106e4ba54be62c2b87e407a764d57c36f9"
+  }
+}
