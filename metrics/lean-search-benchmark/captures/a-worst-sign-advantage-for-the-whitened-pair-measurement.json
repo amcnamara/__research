@@ -1,0 +1,13 @@
+{
+  "id": "a-worst-sign-advantage-for-the-whitened-pair-measurement",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem bias_lower (s δ u v φ norm bias : ℝ)\n    (size : 2 ≤ s) (hd : 0 ≤ δ) (small : δ ≤ 3/5) (sq : 0 ≤ norm)\n    (identity : (s^2+2*s) * (bias-1/2) =\n      s^2/2*((1-δ)*(u^2+v^2)+(φ-δ*u*v)^2) + s/4*(norm-δ^2*(u^2+v^2))) :\n    1/2 ≤ bias",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported",
+    "captured_at": "2026-12-14T10:11:46+00:00",
+    "head": "807e998b4c2a2995b628938bb779f83444f20b1d"
+  }
+}
