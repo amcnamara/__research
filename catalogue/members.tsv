@@ -15405,3 +15405,6 @@ experiments/unsplit_mark_labels_and_native_loss_under_signed_sockets.py	947
 lean/UnsplitNativeEntropy.lean	947
 decision/testing-native-passage-after-coherent-rewrites-of-the-unsplit-marked-preparation	947
 passage/5f5ea7268c819fe4	947
+experiments/check_affine_marker_queries_on_signed_demand_rows.py	947
+experiments/finding_a_public_retraction_from_an_enlarged_space_of_forms.py	947
+experiments/one_common_pair_of_checks_for_all_affine_marker_queries.py	947
