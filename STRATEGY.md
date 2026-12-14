@@ -28,6 +28,10 @@
 
 [Ordered projection checks](branches/how-many-message-projections-can-pass-the-same-cubic-herald.md) give a bounded polynomial on the disk. Apply discrete reproduction to its coefficients to price the error on simultaneous projection. Signed subsets encoding the OR approximation dual then test this bound on actual wires with private work retained.
 
+## December 14, 16:00 UTC · Price the missing operation on the same signed input
+
+Give priority to a public procedure that obtains the [odd demands and their available slots](branches/choosing-a-witness-by-matching-hidden-odd-demands.md). A capacity test over the integers can bypass high binary proof degree. For a proposed simulation in polynomial calculus, charge every new name, the product depth and the information used to find the cut. For a proposed witness procedure, check the returned word directly. A decline cannot eliminate a choice. Preserve the separate quantum investigation where a change of layout or of the observed output could invalidate an information bound.
+
 ## December 14, 15:59 UTC · Free variables on the satisfiable parity branch
 
 [The free-variable calculation](branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md) allows an exact reduced basis check even in a non-graded order. Keep the degree-compatible hypothesis for the step from last fall and reduced basis degree to solving degree.
