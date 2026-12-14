@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:28 UTC · Group numerical prefixes by their responses
+
+[Extend only retained representatives](branches/sampling-dense-quadratic-signs-with-few-real-directions.md#learn-and-measure-on-a-bounded-clock). Test them all on the same suffixes. Bounds on realizable affine sign patterns keep each layer small. A comparison of the old and new representative on the still-unread suffix bounds the accumulated error, after which the integer Gram draw preserves interference.
+
 ## December 14, 11:27 UTC · Use projective points only within each alphabet
 
 [The anonymous comparison](branches/matching-the-same-graph-edge-through-two-unlabelled-pad-orders.md#recover-one-reading-by-two-cancellations) splits the two triangle cancellations on each projective line independently. A term absent from one layer is absent from both of its comparisons. The scalar repeated on padding needs only a majority across a bounded list of normalized representatives.

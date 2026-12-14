@@ -15940,3 +15940,7 @@ experiments/check_scattered_common_zeros_across_a_pad_automorphism.py	947
 lean/CommonSupportInScatteredOldMeasurements.lean	947
 decision/aligning-scattered-demand-coordinates-with-unlabelled-pads	947
 passage/9c4df16d1ba4f326	947
+branches/sampling-dense-quadratic-signs-with-few-real-directions.md	947
+experiments/sampling_dense_quadratic_signs_with_few_real_directions.py	947
+decision/sampling-dense-quadratic-signs-with-few-real-directions	947
+passage/2bdf1d0e18932b46	947

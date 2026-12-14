@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:28 UTC · Price the incoming law for successive dense phases
+
+[Uniform suffix probes](branches/sampling-dense-quadratic-signs-with-few-real-directions.md) can miss signs used by an earlier transform. For correlated input, check representative errors at each prefix against the actual conditional law. Do not charge only the number of sign patterns.
+
 ## December 14, 11:27 UTC · From an old graph cover to an actual pair
 
 [The old verdict](branches/matching-the-same-graph-edge-through-two-unlabelled-pad-orders.md) concerns the projected words. A simultaneous physical zero can remain. With labelled pad intervals, test whether the already known graph values admit a constructive pair of full words in the received kernels. Handle private units and any originally zero padding scalar explicitly.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:28 UTC · A dense sign phase on the uniform input
+
+[The measured dense quadratic sign](branches/sampling-dense-quadratic-signs-with-few-real-directions.md) admits a classical TV sampler at fixed real rank across successive cuts. It uses printed pair coefficients directly and arbitrary fields. Dense support may force large binary syndrome cuts in every tree. The guarantee starts from a uniform register.
+
 ## December 14, 11:27 UTC · Match old edges without naming their pads
 
 [The two measured graph supports](branches/matching-the-same-graph-edge-through-two-unlabelled-pad-orders.md) meet at a physical slot on every common edge. This matches edges before fitting any pad address. With the same graph permutation at the two primes, separate signs and even unrelated pad permutations, the reader recovers the old verdict of a supplied pair. The zero-pad partition per prime is supplied.
