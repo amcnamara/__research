@@ -1,0 +1,13 @@
+{
+  "id": "reconstructing-three-bits-from-signed-block-pairs",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Three aggregate signed directions, each joint triple over Z/15 with two-sum readouts in {0,1}, determine the three original Boolean values. Transfer the signed request inequality to the unary means of any consistent local distribution at width three.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-consistent-marginals-on-the-public-affine-blocks",
+    "captured_at": "2026-12-14T15:48:21+00:00",
+    "head": "6f3865039f0576b04aa509316a167e0e0db24cfd"
+  }
+}
