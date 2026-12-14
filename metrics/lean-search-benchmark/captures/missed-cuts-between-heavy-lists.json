@@ -1,0 +1,13 @@
+{
+  "id": "missed-cuts-between-heavy-lists",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For m>0, predicates A,B : Nat → Prop, with A 0 and B m, find i<j≤m such that A i and B j, and j−i ≤1+card {k∈(0,m):¬A k ∧ ¬B k}. Price an entropy code between these cuts by charging its length to the actual missed cuts. Also sum squared rank errors by Cauchy over the same cuts.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/locating-the-heavy-partial-sum-on-a-coherent-guard-tape",
+    "captured_at": "2026-12-14T12:16:37+00:00",
+    "head": "aff679c1ea9588b098bb8c97b5fb2c4218b812d4"
+  }
+}
