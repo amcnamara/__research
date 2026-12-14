@@ -1,0 +1,13 @@
+{
+  "id": "two-projection-block-positive-weight",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem crossingBlock (x c a b : ℝ)\n    (hx : 0 ≤ x) (hc : 0 ≤ c) (ha : 1 ≤ a) (hb : 1 ≤ b)\n    (hab : a+b=a*b)\n    (he : x^2 + (a+b-2)*x + 1 - (a+b)*c = 0) :\n    x ≤ c",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/changing-the-wire-order-between-compressed-dense-scores",
+    "captured_at": "2026-12-14T11:58:04+00:00",
+    "head": "3f4494ebc4038b470b42501d5b46d39fff89135d"
+  }
+}
