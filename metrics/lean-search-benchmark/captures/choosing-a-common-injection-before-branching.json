@@ -1,0 +1,13 @@
+{
+  "id": "choosing-a-common-injection-before-branching",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A finite family of weighted continuation trees over random injections. Every heavy node has outgoing positive weights summing above one. A choice must succeed for every sign branch. If the mean total weight reaching the depth cap over all factors and injections is below one, choose a single injection and adaptive continuations avoiding the cap for every factor.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-tiny-positive-shifts-on-planted-activation-rows",
+    "captured_at": "2026-12-14T16:35:33+00:00",
+    "head": "76b2dc7f37db9b870e27d03554e5dfe03a3799fd"
+  }
+}
