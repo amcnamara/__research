@@ -1,0 +1,52 @@
+# Recovering both field systems when no common word exists
+
+**Local charge balance suffices for the incidence proofs.** On the [direct affine printer](one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md) the numbered reader recovers both affine systems on one partition of the actual site labels, at both values of the visible marker. This holds even when both trials are impossible. It removes a use of global satisfiability in the [ternary](recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md) and [quinary](acquiring-both-demand-kernels-through-hidden-five-color-packets.md) arguments.
+
+Keep the prescribed [unit-row layout](selecting-a-normalized-charge-layout-without-a-supplied-modulus.md), the unpinned normalized space with all original conflicts, the two injection banks per pool and the direct fixed-false header. Every check row has a nonzero coefficient by full row rank in the fixed-matrix construction. Repeated pins mean distinct edge comparisons driven by the same fixed bit or its complement. The more elaborate selector clauses of the other header modes need a separate check.
+
+## Concentrating the unsatisfied equations
+
+Freeze the marker, legal injections and any consistent completion of the sites. Each check starts with $q$ initial shifts, for $q$ equal to three or five. Each nonzero term contributes at least 135 shifts. A chain therefore has at least four pieces of at most 40 body signals each. Each neighboring pair receives $q$ fresh links in one polarity on the left and in the other on the right.
+
+Write $`x_i`$ for the sum of the body bits of piece $i$ and $`j_i`$ for its outgoing positive links. At the endpoints take the fictitious outer link counts to be zero. The equation on one piece reads
+
+```math
+                    x_i-j_{i-1}+j_i=0\pmod q .
+```
+
+Every residue for $`j_i`$ is obtained by switching on that many actual fresh links. Thus all equations can be met exactly when the total is zero. More importantly, **any one selected piece can absorb the entire defect**. Change its body sum in the calculation by adding the negative total modulo $q$. Take the link values given by that corrected system and restore the original sum. All other equations hold with the real bits. [Lean](../lean/ParkingOneUnsatisfiedChargePacket.lean) checks both statements for arbitrarily long lists. The final dummy jump is constrained to zero. In particular any three chosen pieces anywhere can be made simultaneously balanced by leaving a different piece per chain available for the defect. This freedom presupposes that the links themselves have not been assigned.
+
+## Evaluating a line
+
+Two evaluations of the normalized space have different roles.
+
+1. At **arbitrary** fixed controls, including links, use the [moving-defect local laws](finding-the-shared-demand-support-after-the-numbered-labels-are-shuffled.md#why-extra-binary-consequences-are-safe). The fixed control has a single value wherever it occurs. Once the common bits and injections are held fixed, private flows in different tori are independent. Each observed label of a torus is read at one owner. Moving its defect in the large remaining component after at most six owners suffices to freeze up to three supported readings and still impose the cubic equations. Flow denominators are odd. Fixed bits, header and token records are evaluated literally.
+2. For a four-term split whose left tag belongs to a particular torus, balance that torus as above. Vary all its genuine flows and **keep every other component fixed**. Freeze one cubic witness on each other torus, using the local law there even if its total is wrong. Combine by the conditional product. On a monomial of degree at most three multiply the factors on the respective private label sets after evaluating common controls. Marginalization in any one block contracts that factor. A conflict across pieces would require incompatible readings of an already fixed bit, of which at least one has zero slice. Products agree under repeated indices. Equivalently these are the same odd-denominator local laws with an honest flow prescribed throughout the chosen torus. Every permanent fixing from the binary trials remains valid by the local support induction in step 1. We obtain genuine points of the normalized affine space for **every** selected flow. A diagonal from outside the torus is now constant as this flow varies, even if that constant came from a modular average.
+
+Hence the old mass arguments on the chosen torus apply to a four-term identity. At three, after absorbing constants the three repeated terms must cover the tag of mass one third with three points of mass one ninth. Deleting an owner and a nonincident edge, or deleting both endpoints, gives the same incidence and disjointness tests as before. The points form one line at one vertex. At five, first exclude a varying comparison as the final term by choosing its empty side in step 1. This needs only the other three readings together. The [two-point argument](identifying-disconnected-charge-groups-from-untyped-diagonal-forms.md#why-a-false-join-cannot-cross-modules) in step 2 forces both repeated terms to be points of this packet. Freezing only three labels would not by itself justify that argument.
+
+No additional mergers of terminal tags occur. Under step 1 distinct edges are pairwise independent given the controls, even when their shifts are fixed by the same pin. Different vertex readings matching on an incident edge still extend to the two-owner law. Both sides of a free control remain possible. The marker and links are free at this step, and a site can be left unused by its tokens. These are the witnesses against false equalities used in the two shift tests. The repeated pins therefore change the numbers of fixed comparisons, preserving the local multiplicity tests and the component argument.
+
+## Output in the original numbering
+
+Call [the public reader](../experiments/both_demand_kernels_without_color_or_link_indices.py) using `read` with `direct=True`, or `observed` with the same option at the intermediate list. The latter receives only unpinned forms and the marker form. The two charts are indexed by that marker, even when its coordinates are complemented in the check. They report the two systems of equations on $`w_i=T_i-59`$, where $`T_i`$ counts the true signed site events of pool $i$. A pool can reverse as a whole. This replaces $`T_i`$ by $`133-T_i`$ and $`w_i`$ by $`15-w_i`$, a simultaneous sign reversal at both primes.
+
+The Dense shortcut that orients every group at a nearby marker is omitted. A direct query uses the marker only in its leading shifts. Independent pool reversals suffice for coverage and for returning chosen site bits in their received convention. Color elimination gives the signed packet sums, and the link calculation above gives the full check rows with their constants. Acquisition uses polynomially many tests on the displayed input. Enumeration in the [finite checker](../experiments/check_anonymous_charge_lines_on_unsatisfiable_direct_prints.py) takes the product of the two affine-space sizes up to polynomial factors. It looks for two words with no shared zero, then takes the unique residues in $`[1,14]`$ and supplies that many plus 59 positive sites. A reversal exchanges the two banks. The earlier flow and injection argument proves extension. Recovering the full private layout or solving the unbounded joint search in polynomial time is still open.
+
+## Signed controls
+
+* [Exact cubic tables](../experiments/check_two_color_comparisons_on_one_fixed_label.py) for two comparisons sharing the pin and pad cover the three possible counts of fixed ones. All three ternary tests give six collapsed tags with multiplicities 14 and 3 on 284 labels. At five there are 940 labels with 46, 48 or 50 distinct forms. Each fixed one supplies two terminals with counts 24 and 6. Each fixed zero supplies one terminal with counts 27 and 9.
+* The two-pool experiment uses identity checks and one activation. In the source orientation the first residue is $`14+\beta`$ modulo fifteen and the second is ten or zero. The marker supplied to the reader is complemented. For each activation a shuffled affine restriction retains all 9,781,238 labels with multiplicities. The reader finds 1,600 ternary planes and 303 and 327 varying shifts respectively. Of 266 representatives, 116 are complemented. On all four trials the two returned spans agree in both directions with the original ones. The only passing trial has visible bit one and returned excesses four and thirteen. Its 93,736-bit restoration passes all 1,370,538 clauses.
+* The [three-variable input](../experiments/check_activations_across_two_affine_arms_on_true_clause_inputs.py) has all eight signed triples except the first, or all eight. It queries variable zero. Each print has 770 packets in 94 chains. Testing both marker values on both prints verifies 3,080 individual choices of links for a selected packet. Here the blind test is confined to packets 0 and 385 containing the query, and 21 containing the changed activation. Their 288,532 restricted entries include the active controls with their multiplicities. Both readers recover the correct local rows. Supply the remaining 767 packet rows, control names and site chart for this check. All four trials have 27 and 125 solutions on the separate arms. The joint counts are one and zero on mask 254, zero and zero on mask 255. The 3,062,637-bit word on the first trial passes all 40,615,714 clauses.
+
+The large tests use compressed affine restrictions. They do not construct the outer regular matrix. Private layout data for literal restoration are used only after the choices.
+
+```sh
+c++ -std=c++17 -O3 experiments/join_two_binary_pairs_for_a_charge_partition.cpp -o /tmp/charge_join
+PYTHONPATH=experiments python3 experiments/check_two_color_comparisons_on_one_fixed_label.py
+PYTHONPATH=experiments python3 experiments/check_anonymous_charge_lines_on_unsatisfiable_direct_prints.py /tmp/charge_join
+PYTHONPATH=experiments python3 experiments/check_activations_across_two_affine_arms_on_true_clause_inputs.py /tmp/charge_join
+lean +leanprover/lean4:v4.19.0 --trust=0 -DwarningAsError=true lean/ParkingOneUnsatisfiedChargePacket.lean
+```
+
+Lean 4.19 reports only `propext` and `Quot.sound` for `total` and `park`. The flow, incidence and public acquisition arguments are mathematical proofs outside those two declarations.
