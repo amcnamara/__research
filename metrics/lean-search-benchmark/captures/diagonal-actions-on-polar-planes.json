@@ -1,0 +1,13 @@
+{
+  "id": "diagonal-actions-on-polar-planes",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "When an action on the output forms of a binary simple alternating matrix makes another alternating matrix, show both independent factors are sent to themselves times one common bit. Use evaluation on two separating primary vectors.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-guard-components-after-a-private-affine-restriction-in-each",
+    "captured_at": "2026-12-14T11:55:18+00:00",
+    "head": "99899f2551fefc5b071ba4bb48768b693abfaa32"
+  }
+}
