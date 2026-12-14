@@ -15,6 +15,7 @@ from one_marked_row_comparison_at_every_lifted_pivot import row_marks
 from regular_socket_lifts_of_balanced_pivot_rows import SocketLift, parameters_at_rate
 from signed_cut_or_clique_forest_on_ordinary_triples import _physical_word
 from recovering_signed_five_row_paths import recover_printed_junctions
+from repeated_star_parities_in_the_signed_socket_lift import sizing
 
 
 def loss(x=F(1, 4), y=F(1, 4), m=15):
@@ -48,6 +49,11 @@ def constants():
         copies, length, budget = parameters_at_rate(stars, DEGREE, REPAIR, q, True, groups)
         P = stars*copies
         assert q*P >= 4+groups*(60*P+1).bit_length() and budget <= P*REPAIR
+        for separated in (False, True):
+            copies, length, budget = sizing(stars, groups, separated=separated)
+            P = stars*copies
+            assert q*P >= 6+groups*(60*P+1).bit_length() and budget <= P*REPAIR
+    print("standard, disjoint and separated group checks at three sizes")
     assert F(3, 2)*hi*M < F(45, 10**8)
     assert rate-F(45, 10**8) > F(2995, 10**7)
     p = F(1, 98304**2+1)
