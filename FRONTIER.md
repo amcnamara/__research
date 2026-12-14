@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:40 UTC · Which observations are needed for the two checks?
+
+[Token prefixes](branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md) give the true signs within each list using diagonal forms alone. The general receiver still forms both field spaces from the full tensor. Test whether diagonal observations alone distinguish the relative check wiring on the two exchanges. The visible literal header supplies the fixed sign on the sparse base comparison.
+
 ## December 14, 08:37 UTC · Certifying a linear support bound on each draw
 
 [Repeating graph positions inside protected blocks](branches/a-common-zero-after-reindexing-the-two-demand-systems.md) proves deterministic hardness with a logarithmic support certificate. The second reduction gives linear support with high probability. Test whether checks in the dual of an outer evaluation code must occupy linearly many blocks of large local weight, and count the chance that fresh words remove the old simultaneous zero.

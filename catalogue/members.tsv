@@ -15322,3 +15322,13 @@ experiments/replay_common_zeros_from_tied_numbered_columns.py	947
 experiments/growing_check_support_at_a_common_demand_zero.py	947
 decision/certifying-a-common-zero-and-extending-its-absence-on-the-reindexed-demand-groups	947
 passage/d67632f12f7c9d93	947
+branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md	947
+experiments/relative_indexing_of_numbered_common_zero_kernels.py	947
+experiments/check_the_relative_indexing_of_dense_numbered_rows.py	947
+experiments/two_numbered_demand_kernels_from_signed_streams.py	947
+experiments/check_streamed_acquisition_of_two_demand_kernels.py	947
+experiments/two_common_kernels_on_the_numbered_cubic_syndrome.py	947
+experiments/check_signed_pool_walks_on_normalized_token_forms.py	947
+lean/SignedTokenPrefix.lean	947
+decision/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels	947
+passage/5b125275eb5838e6	947

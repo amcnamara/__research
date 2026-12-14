@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:40 UTC · Preserve token incidence through common-zero tests
+
+[Whole-list reversal](branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md#shared-coordinates-and-the-center) negates the shifted count at both primes. Joint column classes can be split arbitrarily to decide coverage. Use the recovered lists to lift an answer to actual representatives. At the true marker the smaller affine coset suffices to search for a simultaneous endpoint placement.
+
 ## December 14, 08:37 UTC · Preserve the actual site partition in the common-zero test
 
 [The aligned decision](branches/a-common-zero-after-reindexing-the-two-demand-systems.md#large-check-supports-with-a-deterministic-test) remains NP-complete in the direction asking for a pair without a common zero, even at kernel rate $1/100$ with polynomially testable logarithmic minimum check support. Extend through the real token pools. A guessed split can preserve every field equation while precluding both injections. Finding one witness in protected inputs is a separate objective.

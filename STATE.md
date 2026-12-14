@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:40 UTC · One indexing for the two demand kernels
+
+[Recovering a complete token list](branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md) starts with the last leaf and finds one predecessor at a time. The ordered matrix projection now supplies both signed systems on the same representatives even with repeated or free columns. A separate flat clause replay recovered 110 groups at each exchange. The first exchange excludes the opposite mark and the second gives an actual second placement at both signs.
+
 ## December 14, 08:37 UTC · The aligned kernels give zero or one opposite placement class
 
 [The two numbered exchanges](branches/a-common-zero-after-reindexing-the-two-demand-systems.md) at `959e2840` give zero and one uncovered projective pair. For the second exchange each recovered opposite assignment passes all 131,567,638 printed base clauses. That exchange is outside the protected promise. Tied columns can split the true capacities into 57 and 76, repaired with exactly six site changes given the actual pool boundaries. Five Lean declarations check the local equations and transfer.

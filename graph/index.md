@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Aligned numbered kernels](../branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md) recover every token pool before the common-zero test. Of the two quinary exchanges only the second admits an opposite word.
+
 Family 947. [The common zero after reindexing](../branches/a-common-zero-after-reindexing-the-two-demand-systems.md) decides the two exchanges on 110 groups and extends both opposite words in the ambiguous case. Tied-column repair needs six edits. Short blocks preserve coloring hardness with certified logarithmic check support.
 
 Family 947. [The two-phase public return](../branches/the-two-phase-walsh-return-on-a-public-sat-word.md) uses the [shared address](../branches/one-address-phase-on-a-public-witness-register.md). [Lean](../lean/TwoPhaseAffineReturn.lean) verifies the affine restriction and squared return bounds. An exact [coset sampler](../experiments/sector_sampling_of_the_two_phase_public_return.py) preserves the [one-bit comparison](../branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) at the original field.
