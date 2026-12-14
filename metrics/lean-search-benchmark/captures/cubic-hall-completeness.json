@@ -1,0 +1,13 @@
+{
+  "id": "cubic-hall-completeness",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a family of commuting additive idempotents T i on an additive Boolean vector space, and a property P closed under addition that holds on every common Boolean eigenvector of the finite list of operators, show P v for every v. Avoid diagonalizing with an assumed eigenbasis. Needed for deriving all local zero products at degree three.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/compiling-a-hall-refutation-from-the-signed-input-without-a-choice-chart",
+    "captured_at": "2026-12-14T16:06:15+00:00",
+    "head": "f6d16acaea4ed58ce6e736c4a2d770e63b68cdbc"
+  }
+}
