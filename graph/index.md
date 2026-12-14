@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Price new affine links after a private pin](../branches/new-affine-links-after-one-guard-coordinate-is-lost.md) by the collapsed factors and keep the exact cut rank distinct from the price of unary guards.
+
 Family 885. [Depth and fair label entropy](../branches/fair-cubic-label-entropy-at-any-guard-width.md) uses conditional probabilities on affine layers. Full uniform sampling at total success has sharp depth, attained by a complete binary tree.
 
 Family 947. [True histories with adaptive sign choices](../branches/charging-true-measurement-histories-in-a-dense-witness-computation.md) charge [repeated flag measurements](../experiments/charging_true_measurement_histories_in_a_dense_witness_computation.py) through [a sum of squared branch errors](../lean/AdaptiveVerifiedMass.lean). A rare route has unit conditional error while its contribution to the full measured distance vanishes.

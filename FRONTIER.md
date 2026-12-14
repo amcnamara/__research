@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:55 UTC · Which private restrictions create affine links
+
+[Large internal ranks](branches/new-affine-links-after-one-guard-coordinate-is-lost.md#every-balanced-cut-can-have-many-actual-states) rule out charging all links across the finest surviving pieces to the original external budget. The receiving grouping test now allows arbitrary internal links within boundedly many fine pieces. A supplied tree on the original factors poses a separate question.
+
 ## December 14, 11:54 UTC · Long ordered guard chains
 
 [The depth bound](branches/fair-cubic-label-entropy-at-any-guard-width.md) leaves arbitrary polynomial length and large depth with positive rejection open. In a sweep resetting blocks to a random common control template, each hybrid is fair. The price of crossing an invalid stretch should be compared to the dimension of the differences between nearby successful endpoints.

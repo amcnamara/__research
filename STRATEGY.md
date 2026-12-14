@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:55 UTC · Which private restrictions create affine links
+
+[Separate collapsed products from surviving polars](branches/new-affine-links-after-one-guard-coordinate-is-lost.md#charging-only-the-new-directions). Only the former can add new affine crossings. For old excess one, the number of earlier guards with the pinned normal bounds the increase. Excess two permits one additional link.
+
 ## December 14, 11:54 UTC · Charge affine layers by probability
 
 [Freeze controls](branches/fair-cubic-label-entropy-at-any-guard-width.md#a-whole-layer-of-fresh-controls) in all other layers. A large intersection of the remaining affine image with the graph forces small individual label probabilities. A mixed-norm inequality charges these weights on the actual retained tapes even when the outside controls bias which labels survive.

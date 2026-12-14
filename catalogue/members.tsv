@@ -16052,3 +16052,10 @@ experiments/one_affine_slice_per_guard_layer.py	885
 branches/fair-cubic-label-entropy-at-any-guard-width.md	885
 decision/bound-cubic-output-entropy-by-the-number-of-affine-layers	885
 passage/520b1963035e387c	885
+branches/new-affine-links-after-one-guard-coordinate-is-lost.md	947
+experiments/pricing_new_affine_links_after_a_guard_is_pinned.py	947
+lean/PolarsAfterOnePrivatePin.lean	947
+experiments/testing_feasible_states_between_collapsed_guard_pairs.py	947
+experiments/checking_the_extra_crossing_from_a_lost_pivot.py	947
+decision/pricing-new-affine-links-after-one-hidden-coordinate-is-lost	947
+passage/dbe036a9d8843007	947

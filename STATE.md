@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:55 UTC · Which private restrictions create affine links
+
+[One pin](branches/new-affine-links-after-one-guard-coordinate-is-lost.md) can produce linear crossing rank on every balanced cut of the surviving polar pieces. All crossing states can occur on genuine solutions. The same family permits zero extra tests when the new affine rows are inserted into a guard order.
+
 ## December 14, 11:54 UTC · Depth limits fair sampling at every width
 
 [The cubic output law](branches/fair-cubic-label-entropy-at-any-guard-width.md) for $d$ guard layers and success $p$ has conditional entropy at most $`(2d-1)\log(1/p)+d\log(9/4)`$ bits. At $`p=1`$ every attained label has mass at least $`2^{-d}`$. Sampling all $`2^b`$ labels uniformly at total success has exact minimum depth $b$ and minimum flag count $`2^b-1`$.
