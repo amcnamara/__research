@@ -16303,3 +16303,5 @@ experiments/measuring_information_between_cubic_partial_totals_before_selection.
 lean/MeasuredCutLayers.lean	885
 decision/measuring-information-between-cubic-partial-totals-before-selection	885
 passage/2bb3c261b5f43ee1	885
+branches/what-a-hidden-quadratic-map-tells-us-about-a-witness.md	947
+experiments/check_fixed_polar_activation.py	947
