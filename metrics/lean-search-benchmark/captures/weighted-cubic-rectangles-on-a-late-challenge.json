@@ -1,0 +1,13 @@
+{
+  "id": "weighted-cubic-rectangles-on-a-late-challenge",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over a finite field K of characteristic two with weights u,v : K → ℝ nonnegative of mass ≤ 1 and maximum atom ≤ ε each, bound by 3ε the sum of u(a)u(c)v(b)v(d) over all rectangles (a,c,b,d) where (a+b)^3+(a+d)^3+(c+b)^3+(c+d)^3=0. This prices the fourth moment of a filtered XOR game with a common random linear challenge.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-single-late-parity-of-the-cubic-output-with-local-answers",
+    "captured_at": "2026-12-14T17:05:46+00:00",
+    "head": "728c6803e960de1860a7ca73162bdd5fc9fb8e72"
+  }
+}
