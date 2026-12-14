@@ -1,0 +1,13 @@
+{
+  "id": "same-parity-weights-on-ordered-binary-pairs",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a list of binary pairs, define a signed transition over F₂ as identity plus a sum over the first active pair i, with earlier pairs sent to their two other good values (if possible), i sent to any value, and later coordinates fixed. Prove that the transition coefficient vanishes on each same-parity output whenever the input sum of the pair products is odd. Also prove that if a finite binary edge labelling has incidence parity one at a root and zero at every other vertex except a distinguished top, its parity at the top is one.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-static-degree-allowance-after-two-weighted-restrictions",
+    "captured_at": "2026-12-14T08:34:23+00:00",
+    "head": "e83372e5fd030a578d0f517466df9350727e07a7"
+  }
+}
