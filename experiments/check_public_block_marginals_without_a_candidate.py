@@ -1,6 +1,7 @@
 """Verify the short marginal certificates without solving a giant LP."""
 
 from collections import Counter
+from functools import cache
 from itertools import combinations, product
 from random import Random
 
@@ -197,6 +198,77 @@ def marginal(mu, keep):
     return out
 
 
+def partitions(names, slots):
+    """Unordered partitions into ≤slots nonempty parts of size ≤3."""
+    if not names:
+        yield ()
+    elif slots and len(names) <= 3 * slots:
+        i = names[0]
+        for r in range(min(len(names), 3)):
+            for extra in combinations(names[1:], r):
+                block = (i, *extra)
+                rest = tuple(x for x in names[1:] if x not in extra)
+                for p in partitions(rest, slots - 1):
+                    yield (block, *p)
+
+
+@cache
+def replacements(ids):
+    return tuple(partitions(ids, 2))
+
+
+def packing():
+    # The mask can forbid one candidate triple. Its zero value is then
+    # an empty event because the observed output may never be zero.
+    p = Public(7)
+    aliases = 0
+    for pin in range(2):
+        for mask in (0, (1 << len(p.clauses)) - 1):
+            pts = []
+            rhs = p.trial(mask, 0, pin)
+            for t in product((0, 1), repeat=6):
+                pts.append(((pin, *t), p.project(rhs, (pin, *t))))
+            for size in (1, 2, 3):
+                for g in combinations(range(2, 8), size):
+                    for target in product((0, 1), repeat=size):
+                        if size == 1:
+                            idx = 13 * (g[0] - 1)
+                            value = (target[0] - 2) % 15
+                        else:
+                            names = (1, *g) if size == 2 else g
+                            bits = (pin, *target) if size == 2 else target
+                            row = tuple(-i if b else i for i, b in zip(names, bits))
+                            idx = 13 * p.n + p.order[row]
+                            value = 0 if mask else 10
+                        for t, v in pts:
+                            assert (v[idx] == value) == (tuple(t[i - 1] for i in g) == target)
+                            aliases += 1
+    # Every regrouping into at most four cells can use a sequence of
+    # replacements touching at most two old and two new cells. Include
+    # the sizes that need splitting or merging, not just all full triples.
+    sizes = []
+    for n in range(1, 13):
+        all_parts = set(partitions(tuple(range(n)), 4))
+        seed = min(all_parts)
+        seen = {seed}
+        stack = [seed]
+        while stack:
+            groups = stack.pop()
+            for r in (1, 2):
+                for take in combinations(groups, r):
+                    other = tuple(g for g in groups if g not in take)
+                    members = tuple(sorted(i for g in take for i in g))
+                    for sub in replacements(members):
+                        cand = tuple(sorted(other + sub))
+                        if len(cand) <= 4 and cand not in seen:
+                            seen.add(cand)
+                            stack.append(cand)
+        assert seen == all_parts
+        sizes.append(len(seen))
+    assert sizes[-1] == 15400
+    print("Packing", aliases, "raw aliases and split/merge reach", sizes)
+
+
 def parity():
     trials = deletions = checks = relocations = 0
     rng = Random(1523)
@@ -254,4 +326,5 @@ if __name__ == "__main__":
     certificates()
     tiny_lp()
     graph_test()
+    packing()
     parity()
