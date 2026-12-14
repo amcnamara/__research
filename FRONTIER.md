@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:39 UTC · From equal fibers to one affine lift
+
+In the [equal-count construction](branches/counting-every-cover-of-the-same-demand-pair.md#set-the-rate-then-count-the-free-positions), test whether each free field slot can instead be forced to zero by varying a known nonzero scalar over all its field multiples in a reserved sector. Pay for the union of both sets of positions against the character margin. Check the affine uniqueness and at least the two unavoidable homogeneous scale choices separately. Even a uniform field count does not control full signed SAT multiplicity.
+
 ## December 14, 11:37 UTC · Repeated dense scores can grow the intermediate bond
 
 [At fixed depth](branches/sampling-a-dense-score-on-an-already-correlated-state.md) the diagram widths multiply to a polynomial. For growing depth an argument using compression would have to control the error of truncating an approximate trajectory when only the true states have small tails. The present cost recurrence does not do this.

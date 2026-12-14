@@ -15981,3 +15981,9 @@ experiments/sampling_a_dense_score_on_an_already_correlated_state.py	947
 lean/SuffixPanelWeights.lean	947
 decision/sampling-a-dense-score-on-an-already-correlated-state	947
 passage/16194c8f3adf4580	947
+branches/counting-every-cover-of-the-same-demand-pair.md	947
+experiments/regular_covers_on_three_demand_sectors.py	947
+lean/ThreeSectorCovers.lean	947
+experiments/check_regular_covers_on_three_demand_sectors.py	947
+decision/making-every-old-demand-cover-have-the-same-number-of-extensions	947
+passage/7b6e71aa63299c34	947

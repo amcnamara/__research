@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:39 UTC · Use a spare address to exclude active messages
+
+In the [three-sector estimate](branches/counting-every-cover-of-the-same-demand-pair.md#why-every-active-message-loses), any nonzero frequency on two active arms remains nonconstant after adding the tag character. Parseval bounds the loss by a factor of $`\sqrt3`$. This allows both sampling directions at unchanged total variation error with an independent uniform extension index. A bounded fair-bit sampler pays a separate truncation cost.
+
 ## December 14, 11:37 UTC · Use the two sides of the same amplitude matrix
 
 [The right support projector](branches/sampling-a-dense-score-on-an-already-correlated-state.md#two-measures-at-one-cut) controls every conditional suffix. The left projector charges total disagreement to the ordinary suffix marginal even when some individual conditional is completely wrong. Build the next phase against the current approximate state and add its norm cost.

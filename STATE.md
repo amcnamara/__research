@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:39 UTC · Uniform projection before printing
+
+[Three sectors](branches/counting-every-cover-of-the-same-demand-pair.md) give each old covering pair exactly $`8^\lambda 14^J3^{U_3}5^{U_5}`$ extensions for paired count $J$, unilateral counts $`U_q`$ and homogeneous flag $`\lambda`$. The earlier counts differ by the old symbols. The public checks retain nullity $`N/100`$ and the same polynomial minimum support. The 4,312 small rank round trips all passed. Two unequal-rank tests scored every row. The actual site, token and field circulation counts are separate.
+
 ## December 14, 11:37 UTC · A fixed sequence of dense scores
 
 [The correlated input construction](branches/sampling-a-dense-score-on-an-already-correlated-state.md) samples the complete output of a fixed number of quadratic sign phases at bounded real cut rank, with intervening local unitaries. Supply the initial matrix product in the common order. On two successive phases the uniform suffix panel gives a quarter at each positive verifier, while both state-dependent panels recover unit mass.

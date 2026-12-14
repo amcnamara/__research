@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A third address class](../branches/counting-every-cover-of-the-same-demand-pair.md) removes a demonstrated bias in the number of covers. Both old nullities may differ, the scaled test counts every extra field choice and the growing theorem keeps the public power bound.
+
 Family 947. [Sampling on a correlated input](../branches/sampling-a-dense-score-on-an-already-correlated-state.md) uses [weighted suffix panels](../experiments/sampling_a_dense_score_on_an_already_correlated_state.py) and [a prefix-dependent sum](../lean/SuffixPanelWeights.lean). Both approaches retain interference through local basis changes. Only the projector controls every prefix in the rare-branch example.
 
 Family 885. [Paired decoder columns](../branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md) allow arbitrary interleaved affine permissions. A first count on the controls and a second on sparse flags bound the total fair probability of dispersed cubic output.
