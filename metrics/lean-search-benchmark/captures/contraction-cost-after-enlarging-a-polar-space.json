@@ -1,0 +1,13 @@
+{
+  "id": "contraction-cost-after-enlarging-a-polar-space",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let P and Q be submodules of a finite-dimensional K-vector space E, P ≤ Q. For each linear contraction map f : E →ₗ[K] W show finrank K (Q.map f) ≤ finrank K (P.map f) + (finrank K Q - finrank K P) and finrank K (Q ⊓ ker f) - finrank K (P ⊓ ker f) ≤ finrank K Q - finrank K P. Iterate for a list of maps, to transfer a rank-one contraction sequence of a subspace to a uniformly bounded cost in the original space.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-one-hidden-quadratic-among-many-mixed-affine-tests",
+    "captured_at": "2026-12-14T11:16:30+00:00",
+    "head": "9a6c6fb03f6629424ad86329a0394b517cd68264"
+  }
+}
