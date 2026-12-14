@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Recover guards before testing a fixed number of hidden quadratics](../branches/separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md). Degree $`h+2`$ selector calculus finds the simple polar span for $h$ extra quadratics. Projected contractions give a label cover even when some simple forms have no product lift. The order then needs to span all but $h$ polar dimensions.
+
 [Deterministic short tag schedules](../branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md) verifies opposing numerator and denominator errors, estimates every clipped sign at the relevant endpoints, and bounds the adverse mass for a deterministic schedule.
 
 Family 947. [Two character sums on one table](../branches/deterministic-common-zeros-with-polynomial-check-support.md) give a deterministic reduction with a public minimum check support above $`N^{c/(4c+2)}/64`$ for every fixed positive integer $c$. Independent reserve corrections preserve every old common zero outside their prefixes. The scaled two-graph run uses all coordinates of the factored matrices.

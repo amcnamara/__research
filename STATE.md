@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:25 UTC · Separating extra quadratic tests before ordering
+
+[The mixed guard reader](branches/separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md) handles any fixed number of arbitrary quadratic extras together with logarithmically many affine tests. The base must have a hidden acyclic one-guard presentation of bounded polar support excess. Recovery of the chart and the separate tests is deterministic. The ordered trial returns a verified word with probability at least three quarters on each promised YES. No bound for arbitrary SAT follows.
+
 ## December 14, 11:24 UTC · One deterministic batch finds every heavy coded SAT tag
 
 [Deterministic short tag schedules](branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md) recovers all heavy messages using one deterministic query batch on that coded instance. For mass $p$ take the least positive $B$ with $`B2^{B-1}\ge1/p`$. Joint width $B$ and accuracy $`p/(128B)`$ suffice under the interpolation field bound. Both XOR messages verify despite inconsistent outputs.

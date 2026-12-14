@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:25 UTC · Separating extra quadratic tests before ordering
+
+[Work first on alternating forms](branches/separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md#a-short-list-of-possible-normals). Ignore the affine parts and choose contraction directions in successive subspaces. Replaying them on the larger simple span gives a bounded list of possible normals per step. Only then restore actual product lifts. Stop the order early enough to leave the dense quadratic tests for the supplied-order algorithm at 889835b6.
+
 ## December 14, 11:24 UTC · One deterministic batch finds every heavy coded SAT tag
 
 [Deterministic short tag schedules](branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md) uses a signed agreement comparison at fixed prefix length. Recycle the two child seeds with a bias decreasing in their block length. Full enumeration is polynomial but the batch can be much larger than with random schedules.

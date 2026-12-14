@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:25 UTC · Separating extra quadratic tests before ordering
+
+[One extra product](branches/separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md#restore-products-and-separate-the-tests) can involve normals on many of the independent pieces in 06041f9e8. Test whether the public equations reveal enough of the former decomposition for a verified word. Separating the case with no new simple polar leaves the case of a simple product coupling many pieces.
+
 ## December 14, 11:24 UTC · One deterministic batch finds every heavy coded SAT tag
 
 [Deterministic short tag schedules](branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md) keeps the original simultaneous list guarantee and shortens the required joint width. Independent fair noise comes within four bits for this particular conditional agreement test. The coded proposal and its marginal estimators are still hypotheses. Isolation can still require randomness.
