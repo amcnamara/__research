@@ -15789,3 +15789,8 @@ experiments/check_the_whole_cubic_satisfying_output_relation.py	885
 branches/short-moves-between-all-accepted-ordered-outputs.md	885
 decision/connect-the-whole-ordered-guard-image-by-few-differences	885
 passage/46111652b6859193	885
+branches/one-quantum-phase-on-each-signed-sat-pair.md	947
+experiments/receiving_a_pair_phase_next_to_a_retained_sat_equation.py	947
+lean/OneIncidentPair.lean	947
+decision/testing-quantum-pair-phases-on-the-genuine-retained-sat-kernel	947
+passage/46343fbcecaae7d0	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:54 UTC · Quantum phases on individual SAT pairs
+
+[The measured walk after one phase per signed pair](branches/one-quantum-phase-on-each-signed-sat-pair.md) has negligible passage on the typical genuine lift for a single power of length $`o(N\log N)`$ at the adjacent cold weight. The calculation permits every work outcome, the earlier near-kernel repair and complementary signs. Distinct omitted partners suppress the response. The repeated cycle still passes on a positive fraction of draws.
+
 ## December 14, 10:53 UTC · The complete decoded relation
 
 [A walk through accepted outputs](branches/short-moves-between-all-accepted-ordered-outputs.md) excludes an affine decoder for exponentially many cubic graph points on polynomial-size ordered flags with logarithmically many bounded-degree tests, even with a constant multiple of additional distinct outputs. Logarithmically many decoder AND gates and an unknown affine basis are allowed. A decision routine or a reader of one witness does not need to represent this set.

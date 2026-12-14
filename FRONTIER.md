@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:54 UTC · Joint phases on a whole omitted star
+
+[The pair calculation](branches/one-quantum-phase-on-each-signed-sat-pair.md) uses independence between the thirty responses. Test a public complement-even phase on the entire sixty-site pivot, including the sum of both native orientations. Bound how much entropy a change of one endpoint measurement can remove, accounting for the external phases and any discarded pivots at the original threshold.
+
 ## December 14, 10:53 UTC · Distinct false outputs and sampling
 
 [The support lower bound](branches/short-moves-between-all-accepted-ordered-outputs.md#private-gates-and-the-whole-sat-relation) covers even an unknown order, provided one representation must produce a large valid set at constant output precision. Extra private flags can concentrate probability on one of four labels without changing that set. A sampling claim would need to control this multiplicity or use a different invariant.

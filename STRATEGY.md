@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:54 UTC · Trace the exterior before counting vulnerable pairs
+
+[Free Gibbs trees around omitted SAT pivots](branches/one-quantum-phase-on-each-signed-sat-pair.md#the-free-forest-comparison) separate the actual retained dynamics into branches. Their response to an incident phase can be bounded without simulating the interior. A cosine from each independent omitted partner suffices to control the sum of squared correlations. Count the complete translated event before charging the tree approximation.
+
 ## December 14, 10:53 UTC · Compare first controls on all suffixes
 
 [Minimum successful prefixes](branches/short-moves-between-all-accepted-ordered-outputs.md#the-first-prefix-that-works) equal their controls and have linearly independent response functions. Compute a common list by successive affine substitutions. Replacing each prefix connects all accepted words. Consecutive first visits in a spanning tree tour price errors by their number of distinct decoded values.

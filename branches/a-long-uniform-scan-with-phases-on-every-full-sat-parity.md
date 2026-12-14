@@ -1,5 +1,7 @@
 # A long uniform scan with phases on every full SAT parity
 
+[Allowing phases on individual literal pairs](one-quantum-phase-on-each-signed-sat-pair.md) still gives negligible passage at the adjacent cold weight by tracing distinct omitted partners and bounding the total squared response.
+
 **On the genuine noisy signed lift, the probability of native passage after a single near-linear power decays faster than every inverse polynomial.** Start with the available hot amplitudes at cell 2777. Apply an arbitrary product of public phases on the full star parities, including all unselected stars. Load the actual uniform lazy heat bath at 2778, apply $`o(N\log N)`$ coherent steps, and read the site word. The bound counts all work outcomes. It holds even with the original whole-fiber repair allowance.
 
 The even flips behind the bound preserve every full-star parity visible in a small region. They need not be symmetries of the global instance. Reading the individual pairs can break this argument, as in the [inconsistent cycle](a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md). The genuine case with pair phases remains separate.
