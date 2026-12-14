@@ -1,0 +1,13 @@
+{
+  "id": "constant-upper-shifts-and-covers-on-a-false-affine-print",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Subtract one from each Boolean variable at trial zero, add an all-ones vector in the hidden upper quotient. Prove the clause symbols and exclusions are nonzero modulo fifteen on all signs and that a nowhere-zero padding direction in one prime plus arbitrary old interpolation in the other covers all sites.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-soundness-of-certified-multipliers-on-a-false-fixed-formula",
+    "captured_at": "2026-12-14T09:36:54+00:00",
+    "head": "cabb306faebd688365d35b5e7cca3c1d87df04a0"
+  }
+}
