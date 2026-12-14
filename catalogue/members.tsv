@@ -15459,3 +15459,9 @@ experiments/check_shifted_ternary_planes_without_a_packet_index.py	947
 lean/TwoAnonymousTernaryPermutations.lean	947
 decision/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms	947
 passage/9e47b1faeeab73bb	947
+branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md	947
+experiments/one_pair_of_signed_demand_matrices_for_every_formula_size.py	947
+lean/FixedFormulaOffsets.lean	947
+experiments/check_fixed_demand_indices_on_every_signed_triple_mask.py	947
+decision/holding-both-certified-demand-matrices-fixed-across-all-sat-inputs	947
+passage/615d1ba54422ab75	947

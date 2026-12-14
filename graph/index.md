@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One pair of certified checks](../branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md) serves every proper 3-CNF of a given size, with one ternary offset per input clause. The ordinary printed version preserves all unsigned scopes. Four changed clauses per input switch preserve every signed pair count and attain the minimum.
+
 Family 947. [The translated miss](../branches/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md) recovers all signed ternary shifts on the true unpinned diagonal and hence the projected conservation system on the sites and marker.
 
 Family 947. [Intervening quantum projections](../branches/the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md) link [the noisy temperature path](../branches/exchanging-named-words-across-the-noisy-sat-temperature-transition.md) to [expanding incidence graphs](../branches/charged-small-piece-cuts-on-expanding-five-occurrence-sat-inputs.md). [Lean](../lean/LocalPhaseHalfSteps.lean) checks the scalar error and finite sum implications. The [signed walk tests](../experiments/local_walk_projections_inside_the_noisy_sat_interval.py) operate on the actual preceding amplitude vector.

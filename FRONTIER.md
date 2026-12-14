@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:20 UTC · How much of the two prime systems must be read together?
+
+[The whole family of inputs](branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md) can share one pair of checks while every marker passes each prime in isolation. Test whether complete distributions on the two separate solution sets agree on every small set of common names. Preserve actual token witnesses and distinguish a sparse agreement from a joint placement.
+
 ## December 14, 09:19 UTC · Recovering the second field
 
 [Three-color acquisition](branches/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md) removes the need to supply a ternary projection. At five, arbitrary color permutations can spoil affine numbering. Test whether joining the last indicators at every variable shift and charging the collapsed fixed tags separately recovers each quinary packet sum even when cutting the shifts disconnects the packet.

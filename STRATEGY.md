@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:20 UTC · Separate formula activation from the live marker
+
+[Reserve all clause and query directions](branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md#one-draw-for-all-histories-and-formulas) before eliminating the checks. An inactive clause adds ten and leaves the quinary equation unchanged. The distance test holds on every draw. The probability bound already includes every possible formula offset, even with earlier replies frozen.
+
 ## December 14, 09:19 UTC · Recognizing a missed color
 
 [Comparing a discrepancy to its translate](branches/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md#matching-the-two-ends-of-every-varying-shift) excludes the wrong two-color unions. On the six legal local readings the previous membership test alone admits fifteen pairs per half. Three survive. Two disjoint permutations of three colors have a common slope, allowing direct signed elimination.

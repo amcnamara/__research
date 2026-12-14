@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:20 UTC · One pair of matrices for all formulas of the same size
+
+[The fixed support test](branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md) at `dd0ed4731` separates the uniform reduction from advice about one good draw. All 256 three-variable masks use the same matrices. Twelve assignments passed their full base prints. Activating one clause can change satisfiability at one sign, or at exactly four when all signed pair counts are fixed.
+
 ## December 14, 09:19 UTC · Ternary conservation from untyped forms
 
 [The shifted plane test](branches/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md) recovers the printed affine system modulo three on the actual site and marker representatives. The proof applies to growing Dense systems on the true normalized layout. A restricted diagonal with 4,889,162 entries including both primes gave the correct affine span at both trials.
