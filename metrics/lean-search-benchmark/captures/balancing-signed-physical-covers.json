@@ -1,0 +1,13 @@
+{
+  "id": "balancing-signed-physical-covers",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Count all physical extensions of a fixed field cover under signed pool prefixes. Prove the local link weights for each possible residue, disjoint prefix factorization, and that local extra cutoff ranks equalize placement multiplicity. Test q=3,5 and all fourteen site totals.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-and-balancing-the-physical-placements-of-a-given-demand-cover",
+    "captured_at": "2026-12-14T11:48:11+00:00",
+    "head": "c78974e26af7e7dd8ae79d9959df01935f595898"
+  }
+}
