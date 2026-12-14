@@ -1,0 +1,13 @@
+{
+  "id": "small-cut-rayleigh-test-on-three-outer-layers",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A cubic graph has second adjacency eigenvalue at most twice the square root of two. A proposed two-edge cut separating at least six vertices with bounded support leads to a positive centered quadratic form after putting a truncated radial function on three outer layers. Check the scalar support, degree recurrence and centering inequalities.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-common-literal-signs-after-exposing-private-assignment-positions",
+    "captured_at": "2026-12-14T17:07:21+00:00",
+    "head": "74d56993fac29cd31bf08760dd6f3b8281743e26"
+  }
+}
