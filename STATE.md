@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:40 UTC · Certified multipliers can erase a contradiction
+
+[Identity multipliers](branches/false-covers-with-certified-constant-and-distinct-multipliers.md) at `598aa0d34` make even the full 32-clause contradiction lift at both signs. A separate construction has pairwise distinct multipliers and excludes the all-ones vector from both kernels. All support bounds hold. Signed controls passed all 81,066,590 clauses per mark in the compressed subspace.
+
 ## December 14, 09:40 UTC · When an arbitrary affine fold can first change the prescribed flag
 
 [The check deletion bound](branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md) prices the first change of the requested flag even when the earlier moves are unrestricted affine folds. The two signed sources admit nine and twelve first moves. Every check deletion in the second releases exactly one common shift.

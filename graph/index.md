@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Accepted multiplier choices](../branches/false-covers-with-certified-constant-and-distinct-multipliers.md) erase every old obstruction at both marker values, even if each multiplier list is repetition-free and the all-ones vector is excluded. The independent high-probability result is unaffected.
+
 [The check deletion bound](../branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md) confirms the active clique obstruction on full solution sets and classifies all first moves. Doubling the negative source exposes 144 successful and 132 failing pairs of check deletions.
 
 [Choose a first hidden normal before finding its displacement](../branches/choosing-the-first-hyperplane-when-flags-clear-in-order.md). All true tests are offered when the earlier solver stops with exact low data. A product bound on distinct candidates controls the input-only clock. A parity example admits inactive projection even when solving for a prescribed translation would solve positive one-in-three.

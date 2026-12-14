@@ -15517,3 +15517,9 @@ branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md	947
 experiments/checking_all_first_folds_of_the_active_clique_on_actual_words.py	947
 decision/how-many-affine-folds-before-the-prescribed-flag-can-change	947
 passage/a02bf6ba83bec727	947
+branches/false-covers-with-certified-constant-and-distinct-multipliers.md	947
+experiments/spurious_covers_from_certified_upper_multipliers.py	947
+lean/SpuriousUpperCovers.lean	947
+experiments/check_spurious_covers_on_the_fixed_false_demand_print.py	947
+decision/testing-soundness-of-certified-multipliers-on-a-false-fixed-formula	947
+passage/32ebfd2dd603c4d9	947

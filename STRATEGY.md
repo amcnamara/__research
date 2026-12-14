@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:40 UTC · Check the padding before trusting a deterministic draw
+
+[If one prime protects all padding](branches/false-covers-with-certified-constant-and-distinct-multipliers.md#it-suffices-to-protect-the-padding-at-one-prime), the other interpolates every old block and admits every offset. This gives a necessary test when choosing multipliers and preserves the independent random guarantee.
+
 ## December 14, 09:40 UTC · When an arbitrary affine fold can first change the prescribed flag
 
 [The check deletion bound](branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md) bounds how many inactive occurrence words can reach zero under previous translations. Within the active simplex, each step can drop at most one point, even after losing its zero anchor. The minimum wait is the smallest number of failed checks.

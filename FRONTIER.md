@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:40 UTC · Can separate multiplier tests ever suffice?
+
+[The first unsound draws](branches/false-covers-with-certified-constant-and-distinct-multipliers.md) can be exposed by a nonzero covering word in one arm on all padding blocks. Check whether coupling the draws across the primes permits false covers while each multiplier list separately retains its original distribution.
+
 ## December 14, 09:40 UTC · When an arbitrary affine fold can first change the prescribed flag
 
 [The check deletion bound](branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md) shows that changing a prescribed flag remains hard with any fixed preliminary allowance. Ordinary words exist on both signs. The result leaves open how to find useful normals without naming that flag.
