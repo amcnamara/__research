@@ -1,0 +1,13 @@
+{
+  "id": "pruned-node-charge-in-a-change-of-tensor-tree",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "T : MarkedBinaryTree ⊢ T.charges ≤ T.population - 2  (charges count retained children with two marked leaves and a marked sibling, allowing arbitrary suppressed unary chains)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/converting-between-two-supplied-quantum-state-trees",
+    "captured_at": "2026-12-14T12:09:46+00:00",
+    "head": "eb3b35462dc2ad534bda2e000a1ba78802df70db"
+  }
+}
