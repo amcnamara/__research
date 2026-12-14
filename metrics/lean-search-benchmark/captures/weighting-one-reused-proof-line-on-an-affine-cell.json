@@ -1,0 +1,13 @@
+{
+  "id": "weighting-one-reused-proof-line-on-an-affine-cell",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given an old bit linear section σ : I → Poly J, one old weight w of Low t, each new axiom f vanishing after multiplying by w or an actual old axiom, prove PC A d p → PC B (t+d+1) (prod w (subst σ p)), and sum over a List of weights on an old target.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-affine-slices-to-reused-matching-proof-lines",
+    "captured_at": "2026-12-14T16:48:02+00:00",
+    "head": "4f0591549df1ba55d6477a90a7cdb90edeed37ac"
+  }
+}
