@@ -15353,3 +15353,9 @@ experiments/check_sparse_coherent_walsh_outputs_on_native_sat_stars.py	947
 lean/SparseWalshStarTilt.lean	947
 decision/testing-the-sparse-quantum-preparation-against-native-passage-after-rotations	947
 passage/ca014c6645fa322f	947
+branches/certifying-linear-check-support-at-both-demand-primes.md	947
+experiments/linear_support_by_two_recovered_evaluation_spaces.py	947
+lean/TwoDemandCheckSupportLayers.lean	947
+experiments/check_the_two_recovered_evaluation_spaces.py	947
+decision/certifying-linear-check-support-on-every-common-zero-reduction-draw	947
+passage/de7b07039f9b186d	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:51 UTC · A checkable linear bound at both demand primes
+
+[Every reduction draw](branches/certifying-linear-check-support-at-both-demand-primes.md) at `bd0776b2` has kernel dimension $`N/100`$ and row-space minimum support above $`N/262144`$. A polynomial reader certifies this on the ordered matrices without the graph or multipliers. It recovered all 640 finite rotation classes. Damaging the three protections lowered the test minimum from six to one, two or three. The coloring implication has one-sided error even though the support test is deterministic.
+
 ## December 14, 08:51 UTC · Coherent processing at both sparse hot activities
 
 [Up to ten sparse circuit outputs](branches/ten-sparse-hot-states-under-fourier-permutations-on-the-native-sat-lift.md) have exponentially small joint probability of heralding and passing the signed native SAT verifier within the proved frequency and edit budgets. The statement covers arbitrary Fourier permutations. Both numbered controls show a finite coherence gain that a classical permutation can match.

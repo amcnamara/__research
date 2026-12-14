@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:51 UTC · A prescribed marker in the aligned family
+
+[The certified reduction](branches/certifying-linear-check-support-at-both-demand-primes.md) prices the unrestricted pair decision. It permits both markers. To reach the protected selection problem, test whether the same high-support kernels permit two affine alternatives with only one feasible sign, and whether that sign transmits a bit of a genuine witness. Charge isolation, any change to the numbered clauses and any extra promise.
+
 ## December 14, 08:51 UTC · A wider quantum transformation would need new controls
 
 [The sparse hot comparison](branches/ten-sparse-hot-states-under-fourier-permutations-on-the-native-sat-lift.md#joint-bound-and-limitations) permits substantial coherent growth at both available activities. A measured site word can still be replaced by a different preimage of its retained profile. The bound charges this operation only within the stated translation budget. Preparing the colder passing distribution remains open.

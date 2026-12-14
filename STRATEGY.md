@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:51 UTC · Recover the evaluation spaces before using distance
+
+[Two interpolation tests](branches/certifying-linear-check-support-at-both-demand-primes.md#recognition-on-the-ordered-checks) certify the full dual after graph rows enter the kernel. Any additional generators only restrict that dual. For the pair decision one must separately exclude witnesses created by the new rows, including those active at only one prime. A single good draw handles all graphs at an edge count.
+
 ## December 14, 08:51 UTC · Charge the reachable frequencies after the hot preparation
 
 [Use the exact false count](branches/ten-sparse-hot-states-under-fourier-permutations-on-the-native-sat-lift.md#native-tail-by-the-signed-count) in the fair signed loss moment. Applying Hölder across pivots at the actual exterior degree pays for ten typical masks plus edits of one site in thirty thousand. A different computation must widen the accessible frequencies, change how the result is read, or exploit further preparations.
