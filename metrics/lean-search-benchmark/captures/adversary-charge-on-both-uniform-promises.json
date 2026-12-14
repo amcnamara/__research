@@ -1,0 +1,13 @@
+{
+  "id": "adversary-charge-on-both-uniform-promises",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem twoPromises {G X Y T : Type} [Fintype G] [Fintype X] [Fintype Y] [Fintype T]\n    [Nonempty G] (sx : G → X → X) (sy : G → Y → Y)\n    (ax : X → ℝ) (ay : Y → ℝ) (wx : X → ℝ) (wy : Y → ℝ)\n    (xbar ybar : ℝ)\n    (hx : ∀ x, ∑ g, ax (sx g x) = Fintype.card G * xbar)\n    (hy : ∀ y, ∑ g, ay (sy g y) = Fintype.card G * ybar)\n    (ux : ∑ x, wx x = 1) (uy : ∑ y, wy y = 1)\n    (a b d : G → T → ℝ) (gap : ℝ) (hgap : 0 ≤ gap)\n    (one : ∀ g t, d g t ≤ 2 * a g t * b g t)\n    (total : ∀ g, gap ≤ ∑ t, d g t)\n    (left : ∀ g, ∑ t, a g t ^ 2 = ∑ x, wx x * ax (sx g x))\n    (right : ∀ g, ∑ t, b g t ^ 2 = ∑ y, wy y * ay (sy g y)) :\n    gap ^ 2 ≤ 4 * xbar * ybar := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-rare-collision-oracle-on-every-function-of-the-small-field",
+    "captured_at": "2026-12-14T16:42:46+00:00",
+    "head": "19a9837b80d49aaa15fc27805fce7defabd548a4"
+  }
+}
