@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:56 UTC · One sum of squared Schmidt tails for many dense phases
+
+[The projection audit](branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md) uses orthogonality on both sides of the matrix. A single sum of squared true Schmidt tails across all cuts and unitary steps now suffices for the dense-sign sampler at the same rank parameter and thresholds. A diagonal calibration makes the squared-tail coefficient sharp.
+
 ## December 14, 11:56 UTC · No block labels for the deterministic norm graph
 
 [Short differences on systematic rows](branches/reading-a-coloring-without-any-pad-or-block-names.md) identify the joined graph and its relative edge labels on the original deterministic quadratic norm construction. An arbitrary physical cover gives a verified three-coloring on a recovered copy of the graph. The two primes can have unrelated signs and different systematic trees. They share physical positions. Finding a cover is still open.

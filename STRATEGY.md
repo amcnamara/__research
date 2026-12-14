@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:56 UTC · One sum of squared Schmidt tails for many dense phases
+
+[The projection audit](branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md) gives the true trajectory a total squared-tail budget $`(\epsilon/32)^2`$. The earlier precision and bit costs suffice. No approximate-state tail estimate or singular value gap is required.
+
 ## December 14, 11:56 UTC · Keep one pivot per independent old direction
 
 [The class calculation](branches/reading-a-coloring-without-any-pad-or-block-names.md#one-representative-per-class) reveals old edge measurements directly. Removing one long pivot per class leaves information coordinates for all private directions. The remaining physical profiles in the chosen representatives have guaranteed intersections across the two primes.

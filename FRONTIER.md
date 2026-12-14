@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:56 UTC · One sum of squared Schmidt tails for many dense phases
+
+[The projection audit](branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md) includes a four-site rational test that fails the former rank-one tail bound after every phase while passing the squared criterion. This fixed-order calculation concerns unitary trajectories. Adaptive histories and site order changes have separate assumptions.
+
 ## December 14, 11:56 UTC · Recover a full signed representative
 
 [The norm projection](branches/reading-a-coloring-without-any-pad-or-block-names.md) takes a given covering pair to a graph coloring. To invert the operation, even with known block sets and old quotient scales, one needs full-support representatives despite the unknown coordinate signs. Test quadratic equations on the uncorrected part of one block.

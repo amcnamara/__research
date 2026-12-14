@@ -16065,3 +16065,8 @@ experiments/check_the_anonymous_norm_graph_on_signed_physical_words.py	947
 lean/ShortPivotsOfAScatteredGraphicKernel.lean	947
 decision/recovering-a-coloring-from-scrambled-norm-checks-without-pad-information	947
 passage/5002d9bfafbc0e0a	947
+branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md	947
+experiments/checking_schmidt_residuals_on_noncommuting_sign_sweeps.py	947
+lean/TrueSchmidtTailAccumulation.lean	947
+decision/adding-true-schmidt-tails-across-noncommuting-sign-sweeps	947
+passage/47c79d627f6c5768	947
