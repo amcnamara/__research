@@ -1,0 +1,13 @@
+{
+  "id": "mean-score-of-a-joint-correctness-law",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let w : ι → ℝ be nonnegative of mass 1 on a finite type, f : ι → ℝ a nonnegative density of mass 1 with respect to w, g : ι → ℝ possibly signed, and s a score with ∑ i, w i * Real.exp (β * s i) ≤ Real.exp (n * β^2 / 2). If ∑ i, w i * f i * s i = n * β, ∑ i, w i * (f i - g i)^2 ≤ 1, and ∑ i, w i * g i^2 ≤ Real.exp (2*d) * (∑ i, w i * |g i|)^2 with d ≥ 0, prove n * β^2 ≤ 4*d + 2*Real.log 10. This must not require independent correctness bits or positivity of the projection g.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-information-gained-by-the-receiver-of-a-late-cubic-challenge",
+    "captured_at": "2026-12-14T17:27:57+00:00",
+    "head": "dba2e44bd6cc09f6a8f645bf80483703fc961d30"
+  }
+}
