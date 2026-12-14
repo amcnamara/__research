@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:29 UTC · Many frequencies for one verified word
+
+[The incidence criterion](branches/finding-a-verified-pair-after-a-noisy-quantum-comparison.md#classical-algorithm-and-bounds) can miss a single old witness with many address preimages. Grant affine projection by evaluating autocorrelations on transposed masks. Test quadratic decoding against controlled affine maps and a spread quadratic on independent pairs before claiming an implication for public formulas.
+
 ## December 14, 10:29 UTC · A four-bit test with two extra products
 
 [The rank-three control](branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md) reaches sixteen distinct columns at its first useful image on fourteen bits. Lower ranks can destroy projection injectivity. The receiving test at `064de7dad` uses the projected masks even in that case. Recognition of the hidden row structure before testing for a witness remains a separate obligation.

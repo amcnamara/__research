@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:29 UTC · Verified search through a Fourier endpoint
+
+[An actual verified pair](branches/finding-a-verified-pair-after-a-noisy-quantum-comparison.md) can be recovered by classical sign queries when at most polynomially many rows or columns have a noticeable fraction of passing partners and the corrected measurement succeeds sufficiently often. The unrestricted comparison and verified Fourier search reduce to each other. A hidden affine set gives a lower bound for query access alone. The argument leaves the public descriptions available for a stronger test.
+
 ## December 14, 10:29 UTC · A four-bit test with two extra products
 
 [If every nonzero derivative has rank at least three](branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md), the first useful image takes at most fifteen trials after periods. For a product-generated hidden ordered system with two extra products the kernel leaves two supplied quadratic tests. A dense path realizes the rank floor in every size from eight onwards.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:29 UTC · Pay for both directions of a verified search
+
+[Bound the pair probability](branches/finding-a-verified-pair-after-a-noisy-quantum-comparison.md#a-uniform-partner-is-enough) by a mixture of uniform labels and one Fourier endpoint with an independent partner. Test actual partners on a classical list of endpoints. In the reverse direction append an address with four values on each side. Opposite amplitudes cancel the nuisance term in the squared sum, preserving at least a thirty-second of the verified Fourier probability.
+
 ## December 14, 10:29 UTC · A four-bit test with two extra products
 
 [Use both extra derivatives](branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md#a-projected-column-with-four-possible-positions) to rule out a second early active flag. Its sum with the first would have rank at most two. Project to the first coordinate in the fixed factors and check the entire remaining quotient.

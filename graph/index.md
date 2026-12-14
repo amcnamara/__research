@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [An accepted endpoint and a uniform partner](../branches/finding-a-verified-pair-after-a-noisy-quantum-comparison.md) suffice up to a constant factor after the corrected comparison. [Opposite signs](../lean/TwoPositiveLabelsForOneFourierSample.lean) also let the comparison retain verified Fourier search. An affine support gives a chosen-query lower bound even with positive signs required on both labels.
+
 Family 947. [Four coefficient bits suffice at the first rank-three guard](../branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md). A path has no smaller nonzero derivative, and direct kernel search gives two separated tests.
 
 Family 947. [Block maps](../branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md) remove the internal order for the old joint zero test. A single hidden coordinate of the smaller ambiguous kernel can reverse that answer.
