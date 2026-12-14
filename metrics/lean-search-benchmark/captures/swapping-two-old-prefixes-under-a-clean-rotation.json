@@ -1,0 +1,13 @@
+{
+  "id": "swapping-two-old-prefixes-under-a-clean-rotation",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem prefix_swap {X : Type} [Fintype X] (x : X → ℂ) :\n    (∑ i, ∑ j, Complex.normSq (x i) * pairScore (x i) (x j)) =\n      Complex.normSq (∑ i, x i)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-connected-witness-moves-across-mounted-copy-cycles",
+    "captured_at": "2026-12-14T08:41:34+00:00",
+    "head": "937ce89f69682cd437f73b888a6a9ed4081764c5"
+  }
+}
