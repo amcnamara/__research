@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:01 UTC · Recover physical zeros with all individual addresses hidden
+
+[A set of unaddressed zero pads](branches/when-evaluation-orders-disagree-on-a-zero-pad.md) suffices when its size exceeds the number of complete upper coefficients. Shortening identifies all zero pads by local rank. An accepted field twist may rotate the graph in public coordinates, but every accepted order recovers the same old zeros in physical coordinates. Block boundaries and a correspondence between the two primes are still supplied.
+
 ## December 14, 10:58 UTC · What the complete SAT answer reveals
 
 [The fixed-address decoder](branches/what-every-complete-demand-word-discloses-about-the-masks.md) recovers every independent mask from the private colors of any complete satisfying assignment. Given the logical answer and all multipliers, exact physical output still costs $`\Theta(N^2)`$ classical or coherent queries at constant error. The three short words agree logically and all pass 5,533,042 clauses apiece. One read gives worst-case success $`25/27`$ coherently versus $`2/3`$ classically in that example.

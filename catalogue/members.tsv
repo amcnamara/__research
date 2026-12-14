@@ -15819,3 +15819,9 @@ lean/DemandMaskReadout.lean	947
 experiments/check_distinct_full_words_under_hidden_demand_masks.py	947
 decision/recovering-private-coefficient-signs-from-any-complete-demand-word	947
 passage/6fb0eba19be34f71	947
+branches/when-evaluation-orders-disagree-on-a-zero-pad.md	947
+experiments/old_demand_zeros_from_a_reservoir_without_order.py	947
+experiments/check_old_demand_zeros_under_wrong_evaluation_orders.py	947
+lean/AnonymousZeroPadRecovery.lean	947
+decision/testing-an-unlabelled-reservoir-of-zero-pads-for-demand-recovery	947
+passage/f3c3e0b60ba500dc	947

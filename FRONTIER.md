@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:01 UTC · Hide the graph block boundaries
+
+[The unaddressed pad reader](branches/when-evaluation-orders-disagree-on-a-zero-pad.md) can try a constant number of individual assignments at a time because all physical blocks are available. Restore fully named zero pads and ask whether the remaining coordinate groups can be recovered from restrictions of the kernel. A boundary exchange matters only through the actual old answer.
+
 ## December 14, 10:58 UTC · How robust is private demand readout?
 
 [Exact recovery](branches/what-every-complete-demand-word-discloses-about-the-masks.md) relies on both color groups being legal at each tested port. Test whether the same masks still require quadratically many reads with a positive fraction of failed clauses. Price damage to common header bits separately and compare a stale complete word with the strict $`3/32`$ cutoff on all numbered clauses.

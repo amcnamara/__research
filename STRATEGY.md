@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:01 UTC · Validate the image even when the order is ambiguous
+
+[Two test polynomials](branches/when-evaluation-orders-disagree-on-a-zero-pad.md#the-unknown-order-away-from-the-pads) force any surviving twisted evaluation to vanish or respect the proposed point. One test handles finite points and the other covers a possible pole. The short old relations then exclude contamination of either layer, including the final partial coefficient.
+
 ## December 14, 10:58 UTC · Separate the cost of the private SAT bits
 
 [The character count](branches/what-every-complete-demand-word-discloses-about-the-masks.md#independent-input-dimension-and-the-two-read-bounds) uses one affine trit per variable coefficient despite all the repeated signs. At $`k/8`$ signed reads or fewer for $k$ independent hidden trits, a fixed complete output works on at most one input and the average success is at most $`(2/3)^k`$. Reading two signs on each pivot coefficient and then lifting the supplied answer gives a polynomial upper bound.
