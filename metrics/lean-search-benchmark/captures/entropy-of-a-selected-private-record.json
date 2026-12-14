@@ -1,0 +1,13 @@
+{
+  "id": "entropy-of-a-selected-private-record",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given finite selector s, label y, records t with reference masses p y and q s t, P(s,y,t)=m s y t ≤ p y * q s t. Prove ∑ s, ∑ y, ∑ t, m s y t * log (m s y t / (π s * p y * q s t)) ≤ -∑ s, π s * log (π s), with π s = ∑ y, ∑ t, m s y t. Include zero cells.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-only-joint-record-information-on-a-cubic-tree",
+    "captured_at": "2026-12-14T16:23:10+00:00",
+    "head": "2afe1000f6d9f21f4364eb9c0efb64c1774dcec0"
+  }
+}
