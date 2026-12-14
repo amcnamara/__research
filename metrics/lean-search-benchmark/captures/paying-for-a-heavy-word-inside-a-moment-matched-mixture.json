@@ -1,0 +1,13 @@
+{
+  "id": "paying-for-a-heavy-word-inside-a-moment-matched-mixture",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem remaining_mass (p a w b c : ℝ)\n    (hp : 0 ≤ p) (ha : 0 ≤ a) (hw : w ≤ 2) (hb : 0 ≤ b)\n    (paid : 2*p ≤ a*c) (conditional : c*b ≤ 1) :\n    0 ≤ a-p*w*b",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/listing-verified-words-after-a-quadratic-map-of-fourier-labels",
+    "captured_at": "2026-12-14T10:32:49+00:00",
+    "head": "922f2d46d8f8f3121d221be4258f80d721e58da6"
+  }
+}
