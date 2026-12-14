@@ -1,0 +1,13 @@
+{
+  "id": "phase-average-after-the-first-projection",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let P and B be orthogonal projections on a complex inner product space and U=(2P−I)(2B−I). Assume P(I−B)P ≥ δP for δ>0. Given v in the range of P and z in that range solving P(I−B)z=v, show ‖∑_{t<T} U^t v‖ ≤ ‖v‖/√δ. Use the actual unnormalized input after the first projection. It is enough to use a linear isometry U on the given space with U w = w - 2 • P w for w=(I−B)z.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-public-cubic-collisions-with-coherent-herald-access",
+    "captured_at": "2026-12-14T16:32:23+00:00",
+    "head": "4f94693b6b7c9c58f9b874a4fcd1ab68407c3037"
+  }
+}
