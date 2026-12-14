@@ -1,0 +1,13 @@
+{
+  "id": "stable-prefix-projection-error",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem combineSquaredLoss (kept old lost slack dist : ℝ)\n    (ho : 0 ≤ old) (hl : 0 ≤ lost) (hs : 0 ≤ slack) (hd : 0 ≤ dist)\n    (hpart : kept ^ 2 + old ^ 2 ≤ dist ^ 2)\n    (hres : lost ≤ old + slack) :\n    kept ^ 2 + lost ^ 2 ≤ (dist + slack) ^ 2",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/compressing-many-dense-sign-phases-under-a-true-state-tail-bound",
+    "captured_at": "2026-12-14T11:42:18+00:00",
+    "head": "a0b2f14f4abab12a42cfdbe9a6177842f0fd474c"
+  }
+}
