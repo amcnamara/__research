@@ -1,0 +1,13 @@
+{
+  "id": "one-high-ancestor-of-a-tested-guard",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let E be matched high edges in a single rigid row and C a hash color set. Let chosen vertices be implied by low actions. The virtual prefix for a color is the unique edge in that color whose two thresholds pass. Show forced edges must be the virtual edges if both ends occur, and that switching on an unforced disjoint matched pair changes the parity by one exactly. Confirm that earlier low candidates have earlier high ancestors when those ancestors root disjoint intervals.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-single-layer-of-internal-endpoints-on-unary-guards",
+    "captured_at": "2026-12-14T11:27:31+00:00",
+    "head": "a79c05f5040a88748e48ff0412307fc028dbad84"
+  }
+}
