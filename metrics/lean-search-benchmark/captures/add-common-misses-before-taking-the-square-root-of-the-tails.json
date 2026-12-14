@@ -1,0 +1,13 @@
+{
+  "id": "add-common-misses-before-taking-the-square-root-of-the-tails",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem manyMiss {ι : Type} (I : Finset ι)\n    (e c a z : ι → ℝ) (d u : ℝ)\n    (residual : ∑ i ∈ I, e i ^ 2 ≤ d)\n    (square : ∑ i ∈ I, c i ^ 2 ≤ u)\n    (first : ∑ i ∈ I, z i ≤ u)\n    (block : ∀ i ∈ I, a i ≤ e i ^ 2 + 2 * (e i * c i) + z i) :\n    ∑ i ∈ I, a i ≤ (Real.sqrt d + Real.sqrt u)^2 := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-tail-charges-for-a-single-late-cubic-parity",
+    "captured_at": "2026-12-14T17:14:14+00:00",
+    "head": "cad834cf856268ebc868990dc7f1b5ab9ab58088"
+  }
+}
