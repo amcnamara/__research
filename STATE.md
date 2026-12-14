@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:00 UTC · Recovering dense vertex stars
+
+[Truncate at graphic rank](branches/finding-dense-vertex-stars-in-a-space-of-binary-rows.md) to recover a regular projection directly from mixed columns, with no degree cap. Either long cuts weigh more than twice a star or all rows seeing a mark are heavier than a star, with only stars minimizing projected cuts in both cases. At most five competitors per nonzero coset suffice under the cut gap. Signed examples have eight ties and a genuinely missing total. The controls still admit cheaper completions after projection. The unrestricted decision and both class objectives remain open.
+
 ## December 14, 17:00 UTC · A common planting on every large activation rectangle
 
 [The restricted activation test](branches/a-common-planting-after-discarding-true-activation-columns.md) keeps the original tiny-shift rank bound on every rectangle retaining the stated fractions of assignments and injections. Thus choosing a small common body at random before the activation cannot achieve two thirds success on each of these two distributions with the required normalized margin.

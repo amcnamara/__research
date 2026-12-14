@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recovering dense vertex stars](../branches/finding-dense-vertex-stars-in-a-space-of-binary-rows.md) gives a labelled graph and a kernel by packing truncated bases and trimming tied cuts. A ball of low-weight switches has at most four qualifying neighbors outside the cut space. Growing examples separate enumeration by short row supports and by short column sums.
+
 [The restricted activation test](../branches/a-common-planting-after-discarding-true-activation-columns.md) Family 947. Preserve the nonnegative rank lower bound after arbitrary assignment and placement restrictions of sufficient density. The two-sided probability comparison is limited to common activated-face tests.
 
 Family 947. [Dense choices with two extra marks](../branches/when-a-dense-choice-sum-can-change-both-marks.md) admit a direct independent selection for small menus, with one possible exceptional slot. Tight cuts give a separate deterministic test on larger projected examples.

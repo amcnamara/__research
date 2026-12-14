@@ -16499,3 +16499,11 @@ experiments/a_single_planting_against_answer_dependent_cuts.py	947
 lean/ClippingAPlantedRow.lean	947
 decision/a-common-planting-after-discarding-true-activation-columns	947
 passage/dc2c6f13035f2f31	947
+branches/finding-dense-vertex-stars-in-a-space-of-binary-rows.md	947
+experiments/listing_dense_vertex_rows_by_packing_public_columns.py	947
+experiments/dense_marked_choices_on_long_alternating_routes.py	947
+experiments/signed_complete_choice_graphs_with_extra_minimum_rows.py	947
+experiments/pricing_extra_words_in_dense_choice_projections.py	947
+lean/LowRowsAroundOneSwitch.lean	947
+decision/recovering-two-marks-from-near-minimum-rows-of-a-dense-projection	947
+passage/8750d09fd6e1528d	947

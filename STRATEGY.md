@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:00 UTC · Separating graph recovery from two marked choices
+
+Use the [truncated basis test](branches/finding-dense-vertex-stars-in-a-space-of-binary-rows.md) when short-support enumeration costs too much. Check independent menu switches first. After extraction, grant the tight-cut test and measure the residual freedom on the actual returned projection. A different valid plane can change the number of remaining attainable marks.
+
 ## December 14, 17:00 UTC · A common planting on every large activation rectangle
 
 [The restricted activation test](branches/a-common-planting-after-discarding-true-activation-columns.md) controls arbitrary retained assignments by extending densities by zero. Only cuts within three of the truncation degree can contribute to the signed violation count. Control their total, the restricted mass and all factor paths before choosing one common injection.

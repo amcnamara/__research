@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:00 UTC · What survives regular projection
+
+[Dense recovery](branches/finding-dense-vertex-stars-in-a-space-of-binary-rows.md) succeeded with extra minimum rows and on growing diamond chains without bounded kernel sums. The complete examples still yield to two fixed matching edges, and a single forced crossing suffices on the enlarged chain. Test whether arbitrary two-mark matching survives density even after this check and independent menu switches.
+
 ## December 14, 17:00 UTC · A common planting on every large activation rectangle
 
 [The restricted activation test](branches/a-common-planting-after-discarding-true-activation-columns.md) checks the precise exposure order. A maximum over four residual cuts can hit four times as often as a prescribed cut. Summing all prescribed paths pays that cost. The activation lower bound still requires the normalized margin and a body independent of the received mask.
