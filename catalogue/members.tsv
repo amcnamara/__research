@@ -16361,3 +16361,9 @@ experiments/the_three_cheap_directions_of_a_projected_cubic_tape.py	885
 lean/AlignedCubicTriples.lean	885
 decision/testing-the-entropy-price-above-the-free-subfield-in-a-cubic-verifier	885
 passage/ef411ba33be00974	885
+branches/which-edits-preserve-a-public-hall-refutation.md	947
+experiments/reading_which_changes_preserve_a_signed_hall_refutation.py	947
+experiments/check_the_signed_hall_refutation_after_editing_incidence.py	947
+lean/DegreeOfAnEditedHallLine.lean	947
+decision/which-edits-preserve-a-public-hall-refutation	947
+passage/c227b76e2746391e	947

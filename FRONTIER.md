@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:24 UTC · Edits that preserve a public Hall proof
+
+[The test for editing a Hall certificate](branches/which-edits-preserve-a-public-hall-refutation.md) shows how to reuse a given certificate on inputs outside the reader. It leaves acquisition on those smaller inputs open. For either signed proper cut, exactly 1,040 of 1,162 names can have signs changed independently throughout the old clauses.
+
 ## December 14, 16:21 UTC · Make the erased cubic test observable
 
 [The aligned bound](branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) settles intermediate entropy. The three directions suggest a test available from the retained labels alone. Price collisions on each of the three projections against the true herald frequency. Include a sampler with a hidden small support and the observed filter failures.

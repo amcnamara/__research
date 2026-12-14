@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:24 UTC · Edits that preserve a public Hall proof
+
+[The test for editing a Hall certificate](branches/which-edits-preserve-a-public-hall-refutation.md) gives a polynomial linear test for additive changes to old clause polynomials in a fixed proof. Check every use before cancellation. The last line alone cannot certify the degree budget.
+
 ## December 14, 16:21 UTC · List a line when point lists lose mass
 
 [Aligned cubic tapes](branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) need two checks at each permission action. Off exceptional lines a third moment controls incident mass. On a heavy prefix line, two suffix totals in different parallel cosets have only two common prefixes. Matching parallel lists then identify one line containing the retained first coordinates.

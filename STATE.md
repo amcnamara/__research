@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:24 UTC · Edits that preserve a public Hall proof
+
+[The test for editing a Hall certificate](branches/which-edits-preserve-a-public-hall-refutation.md) accepts exactly the subsets of 29 deletions on each signed proper cut. Both verifiers pass on the reduced 4,500 clauses even though the public compiler declines. A same-size change restoring a matching fails on both signs at the third proof step.
+
 ## December 14, 16:21 UTC · The price above the free subfield
 
 [Aligned cubic verification](branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) gives a sharp lower bound $`3p(H-d)_+-o(bp)`$ on summed squared Schmidt and message tails. Here $`b=2d`$, $d$ is odd, retention $p$ is at least inverse polynomial and the tape is polynomial in length and the rank, record, communication and action costs are sublinear in bits. A family of actual retained laws at intermediate entropy matches the coefficient with a rank-one comparison.
