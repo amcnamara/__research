@@ -1,0 +1,13 @@
+{
+  "id": "crossing-branches-share-one-truncation",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given an unnormalized joint Kraus family M_t and a rank-R bipartite tape truncation t, with sum of squared norms ||M_j(x-t)||² bounded by the discarded probability, pay one sqrt(ε)+sqrt(τ) over all transcripts instead of one such term per history. Prove the finite sum squared branch error estimate and rank growth rank (∑ i ∈ s, A i * T * B i) ≤ #s * rank T.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-coherent-continuations-to-the-summed-schmidt-tails-of-a-cubic-tape",
+    "captured_at": "2026-12-14T15:32:09+00:00",
+    "head": "f2e0e2f693569c70bfe4b7475776b2d242b74898"
+  }
+}
