@@ -224,6 +224,32 @@ def path_census():
     print("sum below one and two good trees", sorted(census.items()))
 
 
+def restricted_words():
+    """Check the cut and weight window after retaining each affine half-cube."""
+    w = density()
+    h = [defect(x).bit_count() for x in range(128)]
+    counts = Counter()
+    degrees = Counter()
+    for t in range(1, 128):
+        mass = sum(v * chi(t, x) for x, v in enumerate(w))
+        value = sum(v * h[x] * chi(t, x) for x, v in enumerate(w))
+        if value:
+            assert t in CUT and 2 <= t.bit_count() <= 7
+            degrees[t.bit_count()] += 1
+        if t == 63:
+            assert (mass, value) == (0, -64)
+        for sign in (-1, 1):
+            selected = [x for x in range(128) if chi(t, x) == sign]
+            assert len(selected) == 64
+            weighted = sum(w[x] for x in selected)
+            cost = sum(h[x] * w[x] for x in selected)
+            assert 2 * weighted == 128 + sign * mass and 2 * cost == sign * value
+            counts[weighted, cost] += 1
+    assert counts[64, 0] == 228
+    assert degrees == {2: 1, 3: 6, 4: 5, 6: 1}
+    print("restricted halves, surviving cut sizes", sum(counts.values()), sorted(degrees.items()))
+
+
 def threshold():
     # Integer inequalities at the first allowed size account for floor losses.
     for m in (2**19, 2**19 + 1, 3 * 2**18 - 1, 2**24 - 1):
@@ -237,10 +263,16 @@ def threshold():
             assert L + 2 * m - 2**23 * z * cap <= -8 * L
             assert 2 * m - 2**14 * z * D <= -30 * L
             assert 2 * m - 12 * L <= -10 * L
+            assert (D - 2) * 2**23 * z - 1 >= 16384 * L - 1
+            assert 2 * 2**23 * z - 2 >= 2**20 * z + 2
+            assert 8 * L >= 2**20 * z + 2
+            assert 16384 * L - 1 - 10 * L >= 2**20 * z + 2
+            assert m - 10 * L <= -9 * L
 
 
 if __name__ == "__main__":
     signed_tests()
+    restricted_words()
     clauses()
     threshold()
     print("pruned sizes", sorted(Counter(prune(b).bit_count() for b in range(128)).items()))
