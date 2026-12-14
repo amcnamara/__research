@@ -1,0 +1,13 @@
+{
+  "id": "saturation-spends-only-two-dimensional-extensions",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Take a sequence of planes in an abstract space with an inclusion relation on states.\nA reference chain starting at A pays one jump only for each plane disjoint from\nits current state. A saturated state C containing A already contains all planes\nthat meet A. On meeting none, it can take any representative sharing a nonzero\nnormal with the reference plane and saturate. Prove by induction on reference\nchains that a run using the fixed representatives from C can cover the same\nfinal state spending no more jumps. Use no decidable equality on the states.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-one-public-word-under-mixed-affine-readouts-of-hidden-guards",
+    "captured_at": "2026-12-14T10:48:49+00:00",
+    "head": "a4fcb81d0fbddd63f2bc9bc22f832597b9be555e"
+  }
+}
