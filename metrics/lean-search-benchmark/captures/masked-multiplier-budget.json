@@ -1,0 +1,13 @@
+{
+  "id": "masked-multiplier-budget",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "An integer cycle has size M=B*(R*Q)^K with R<Q≤2^(4s), 100K<D. Show at least one fits in [0,2^(log B + N)), bound remaining fraction by 2^(−92N/100), and prove that replacing all distributions on two events by an independent draw preserves complete counts via inclusion-exclusion if each conditional law is the same on the two events and their intersection.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-cross-prime-independence-on-small-sets-of-multiplier-blocks",
+    "captured_at": "2026-12-14T09:57:02+00:00",
+    "head": "0c533967d822e4a1c09380f91214a2745244c26d"
+  }
+}
