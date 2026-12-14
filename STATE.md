@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:50 UTC · Positive attempts with a common rejection
+
+[Copies of one positive state](branches/forward-cubic-attempts-with-a-common-positive-rejection.md) still cost $`\Theta(\sqrt{k}/p)`$ in the cubic collision test at a sufficiently large field width. The same price holds with uncontrolled forward access under the cited Isogai–Yoshida–Murao simulation. The hidden ensembles give zero versus linear normalized squared tails on the tape itself.
+
 ## December 14, 16:48 UTC · Average active rotation costs on the two collision promises
 
 [The two-class adversary](branches/the-price-of-active-rotations-on-each-collision-promise.md) proves that even the geometric mean of the two class-average active query counts must pay the cubic-root collision price divided by the square root of the original herald rate. The bound holds for the specified full rotation with either direction and average error at most one third on each promise.

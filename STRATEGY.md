@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:50 UTC · Keep interference between successful counts
+
+[The positive cubic attempts](branches/forward-cubic-attempts-with-a-common-positive-rejection.md) lose distinguishability on measuring their success count. First project each count onto functions summing to zero over all extensions of a smaller set. The compressed average then has no couplings between different counts, and its lost mass can be charged by purification.
+
 ## December 14, 16:48 UTC · Average active rotation costs on the two collision promises
 
 [The two-class adversary](branches/the-price-of-active-rotations-on-each-collision-promise.md) uses ordinary collision hardness to obtain an adversary matrix, then charges only the squared norm on each control times its absolute angle. Relabeling the matrix independently of the algorithm permits different costs on permutations and on many-to-one functions.

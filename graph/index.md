@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Positive cubic attempts](../branches/forward-cubic-attempts-with-a-common-positive-rejection.md) with [cross-count matrices](../experiments/positive_subset_tapes_across_different_herald_counts.py) and [incidence cancellations](../lean/PositiveSubsetLayers.lean). An uncontrolled forward query can be priced by copies under the cited preprint theorem.
+
 Family 885. [The two-class adversary](../branches/the-price-of-active-rotations-on-each-collision-promise.md) lower bounds the geometric mean of the two expected active costs by tracking the actual query directions and averaging over input permutations.
 
 Family 947. [Two parities after period removal](../branches/when-both-matching-parities-survive-every-local-period.md) admit deterministic search on subcubic projections. Connected four-regular projections with a unique plane retain arbitrary two-mark matching.

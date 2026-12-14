@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:50 UTC · A relative phase at a failed attempt
+
+[The positive forward comparison](branches/forward-cubic-attempts-with-a-common-positive-rejection.md) uses a simulation for uncontrolled queries. Test coherent control when the prepared column has a fixed positive phase relative to bypass. Charging the reference branch requires keeping its amplitude through all attempts.
+
 ## December 14, 16:48 UTC · Average active rotation costs on the two collision promises
 
 [The two-class adversary](branches/the-price-of-active-rotations-on-each-collision-promise.md) allows phases depending on one index and its returned value. A private qubit carrying a phase chosen by the global class would reveal the answer on a single success with identical public probabilities. The lower bound concerns the specified oracle interface. Circuit descriptions need separate analysis.

@@ -1,5 +1,7 @@
 # Coherent collision testing at the original herald rate
 
+[Forward access to a common positive rejection](forward-cubic-attempts-with-a-common-positive-rejection.md) tests the inverse premise on the original tape with no additional registers in the oracle.
+
 The [public cubic test](detecting-cubic-information-cost-from-visible-collisions.md) used independent runs. Here one can apply the unitary $A$ preparing an entire attempt and its inverse. This includes the herald bit, output, failure branch and all private work. There is no oracle for a state already conditioned on success.
 
 Write $p$ for success probability, and $C$ for the chance that two independent **successful** labels have inputs on a common exceptional line. Use the [public rank comparison](detecting-cubic-information-cost-from-visible-collisions.md#public-data-and-the-test-statistic) on the same promised quadratic chart. Take integer $`k\ge8`$ and a rate parameter $`0\lt p_0\le1`$. There is a bounded test with the following guarantees.
