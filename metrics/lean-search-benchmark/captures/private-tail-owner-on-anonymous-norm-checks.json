@@ -1,0 +1,13 @@
+{
+  "id": "private-tail-owner-on-anonymous-norm-checks",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "I E : Type, DecidableEq I, B S V : Finset I, owner : I → E, e : E, h₁ : S ⊆ B, h₂ : V ⊆ B, hs : B.card < S.card + V.card, he : ∀ i ∈ B, owner i = e ⊢ ∃ i ∈ S, i ∈ V ∧ owner i = e",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/lifting-a-coloring-on-two-anonymous-signed-norm-systems",
+    "captured_at": "2026-12-14T12:11:30+00:00",
+    "head": "c430a115cf53ceebc3a1be3a1cfe5a9dc17cc883"
+  }
+}
