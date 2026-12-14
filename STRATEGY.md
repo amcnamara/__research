@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:44 UTC · Two ways to read a short row
+
+If every [basis row of small support](branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md#public-rows) kills the hidden directions, their common kernel contains the marks and has dimension bounded by the mark and high-vertex counts together. Otherwise the menus crossed by some basis row have all differences in its support span, even for arbitrarily many repetitions. Price their possible totals once and use a smaller mark allowance on the other slots. In the subcubic case, test every possible projected collision before paying for a [tree on the remaining menu spans](branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md#constructing-the-tree-on-unmarked-data).
+
 ## December 14, 16:42 UTC · Use only frequencies visible after each exposure
 
 [The residual graph argument](branches/tiny-shifts-on-the-planted-public-activation-rows.md) keeps one injection for all candidate factors. Charge low-frequency errors relative to the mass of an exposed answer and retain the entire high-frequency cost, even at zero mass. Pruning limits the cut count to a constant times the square root of the planted size per exposed edge. The result excludes normalized activation tests with the stated margin on forced inputs.

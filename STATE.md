@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:44 UTC · Two parities on one connected quotient
+
+[Short public rows](branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md) either expose a small space containing the marks or reduce the hidden count by one after tabulating all affected menus. Bound the degrees in distinct original columns except at logarithmically many vertices. An edge may have four lifts. On a simple subcubic quotient with the same exceptions and no two-entry menus, [pair tests and an overlap tree](experiments/dropping_forced_pairs_before_a_menu_overlap_tree.py) give deterministic polynomial search without a supplied drawing. In higher degrees the joint matching step can remain.
+
 ## December 14, 16:42 UTC · A small shift on genuine forced trials
 
 [Weighted cut exposure](branches/tiny-shifts-on-the-planted-public-activation-rows.md) gives nonnegative rank above $`2^{mz}`$ for shifts $`2^{-6mz}\le\epsilon\le1`$ at $`N\ge m^2 2^{2^{25}z}`$ free names and sufficiently large planted size $m$. Every false trial has a true sibling. Every required compatible mask forces a unique full word. The two finite signs gave 2,520 false rows and 322,560 exact violation counts.

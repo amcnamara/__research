@@ -16440,3 +16440,11 @@ lean/WeightedExposureOfACut.lean	947
 experiments/check_tiny_shifts_on_planted_public_activations.py	947
 decision/testing-tiny-positive-shifts-on-planted-activation-rows	947
 passage/06d8859f1c1fee58	947
+branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md	947
+experiments/reading_short_rows_on_a_connected_two_mark_graph.py	947
+experiments/prisms_requiring_two_bits_on_a_connected_graph.py	947
+experiments/dropping_forced_pairs_before_a_menu_overlap_tree.py	947
+experiments/testing_the_hub_and_the_short_support_counts.py	947
+lean/CrossedMenuDifferences.lean	947
+decision/reading-two-mixed-parities-from-short-rows-of-a-connected-graphic-quotient	947
+passage/59f8f7b7aad8cc25	947

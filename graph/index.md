@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Read two mixed marks on a connected graph](../branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md) by spanning short binary rows. Enumerate the remaining directions or remove one mark with a table of the crossed menus. Projecting a forced pair and retaining only possible endpoints also gives a deterministic tree route on subcubic graphs with logarithmically many high vertices after period removal.
+
 Family 947. [Tiny shifts on public activations](../branches/tiny-shifts-on-the-planted-public-activation-rows.md) preserve an exponential nonnegative rank bound in the square root of the ambient length. The test compares actual forced trials.
 
 Family 885. [Measured cubic verification with unknown errors](../branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md) compares [preselection prices, covering and Walsh counts](../experiments/testing_hamming_errors_in_the_second_cubic_coordinate_on_a_tree.py). [The sparse Fourier bound](../lean/CubicErrorFourier.lean) checks the algebraic cancellation of the vertical subspace size.

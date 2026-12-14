@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:44 UTC · When even the vertex stars are large
+
+[The connected test](branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md) scans distinct column supports. For unbounded degree, [Cong, Xu and Zhao, Corollary 14](https://arxiv.org/pdf/2608.16298#page=11) offers an independence-oracle route when stars are near the minimum weight. Test whether the span of the resulting words still misses both extra marks and whether the accepted instance still requires a joint matching answer.
+
 ## December 14, 16:42 UTC · Look below the planted shift threshold
 
 [The rank obstruction](branches/tiny-shifts-on-the-planted-public-activation-rows.md) reaches shifts exponentially small in the square root of the number of free names. Polynomial descriptions may still have smaller margins. Determine whether tiny shifts admit a common width bound or whether high-frequency losses can be removed entirely. Unrestricted public preprocessing is also outside the face model.

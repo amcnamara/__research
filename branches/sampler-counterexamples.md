@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Connected marked prisms](short-rows-when-two-hidden-parities-share-a-connected-graph.md#a-genuinely-connected-comparison) force the unique graphic plane by counting lifted vertex stars. The preceding terminal cut cannot acquire that plane from independent projected components. On a second schedule even the common kernel of all weight-four rows vanishes. Keeping nine actual sums of the two affected slots still resolves the signed demands after another restriction.
+
 [Small rotations at a rare herald](coherent-collision-testing-at-the-original-herald-rate.md) hide a many-to-one function in a graph readout. A bounded polynomial for collision emerges only after charging both the attempted calls and the original rotation angle.
 
 [Unknown sparse supports](detecting-cubic-information-cost-from-visible-collisions.md) hide a linear normalized tail separation from polynomially many independent observed attempts, even with the public quadratic verifier and the same failure law.
