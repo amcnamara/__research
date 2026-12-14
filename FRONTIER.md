@@ -898,6 +898,8 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 
 **Select the baseline directly.** The pilot assignment for 7f81 at handback is `charging-information-on-a-tree-of-measured-cubic-totals`. It tests a missing model assumption. The separate r1547 changes output precision. No other owner covers arbitrary trees of these totals. No draw.
 
+**Handback.** The [tree calculation](branches/charging-information-on-a-tree-of-measured-cubic-totals.md) at `7d76e86e7` ruled out the quadratic transfer on the same distribution. With success probability $p$, retained entropy $H$ tending to infinity, exact labels and leaf count divided by $p$ polynomial in $H$, the optimal order of the total over subcubic trees is $`pH\log_2 H`$. The first comparison took 32 seconds of eleven active minutes including one on prior work. The bound supplies the unconditional edge calculation for r1555. The alternative was unrun.
+
 ### December 14, 15:48 UTC · Information in the observed partial totals
 
 **Baseline.** Give 7f81 five active minutes to test a lower bound on the sum of the classical mutual informations of the two partial totals **before filtering**. Grant the [unequal list count](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) at `7b08b1758` and the [binary likelihood test](branches/information-between-joined-source-blocks.md). [Terhal, Horodecki, Leung and DiVincenzo, Eq. (28)](https://arxiv.org/pdf/quant-ph/0202044v3#page=6) bound regularized classical mutual information from above by the preparation cost. A lower bound on the latter does not supply the proposed lower bound on the observed law.
