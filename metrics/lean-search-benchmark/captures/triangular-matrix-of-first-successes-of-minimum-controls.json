@@ -1,0 +1,13 @@
+{
+  "id": "triangular-matrix-of-first-successes-of-minimum-controls",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a field K, type U of boundaries and a sequence F : Fin n → U → K of first-success response functions, suppose each index i has a boundary t_i with F i t_i nonzero and F j t_i zero whenever j < i. Prove linear independence of F over K and n at most the finrank of any finite dimensional space of functions containing all F.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/bounding-the-affine-output-support-of-ordered-guards-by-prefix-controls",
+    "captured_at": "2026-12-14T10:45:08+00:00",
+    "head": "d988cde1436f31ad43a723c330e06f741b17ee9c"
+  }
+}
