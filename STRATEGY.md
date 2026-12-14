@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:39 UTC · Preserve low moments of a hidden word
+
+[Pay for an atom inside a conditional Bernoulli mixture](branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md#a-positive-law-with-common-low-moments) with interpolation on square nodes. The one-product fibers damp larger parity tests. Taking a Gaussian sign turns the planted mass into measured probability. Covariance comparison bounds the likelihood of each adaptive classical transcript. The positive control uses a shattering bound to list candidates from all small marginals.
+
 ## December 14, 10:35 UTC · One field evaluation for the ordered guard responses
 
 [The ordered guard clock](branches/how-many-random-bits-for-one-ordered-guard-test.md) packs the activity parameters into conjugate powers of one field element. Use disjoint full orbits to charge each missed seed for a full orbit of roots. Independent logarithmic blocks trade more bits for smaller field operations.

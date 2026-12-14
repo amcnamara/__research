@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:39 UTC · How a quadratic output can hide a likely word
+
+[Listing words after a quadratic Fourier decoder](branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md) costs polynomial time for a supplied polynomial partition into affine pieces. One product per output also permits a polynomial list at a fixed positive mass. At threshold $1/n$ on $n$ disjoint products no classical polynomial-size list suffices with polynomially many individual sign reads. This is an oracle obstruction. It leaves inspection of explicit source formulas open.
+
 ## December 14, 10:35 UTC · One field evaluation for the ordered guard responses
 
 [The ordered guard clock](branches/how-many-random-bits-for-one-ordered-guard-test.md) checks every attainable output and every positive backtrace in a small exhaustive census. On $m$ supplied ordered flags one target takes $`m-\log_2 m+O(1)`$ fair bits with a linear field degree and at most one-quarter miss. No false witness was possible.

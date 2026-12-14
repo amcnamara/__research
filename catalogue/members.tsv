@@ -15718,3 +15718,8 @@ experiments/a_short_fair_clock_for_ordered_guard_syndromes.py	885
 experiments/check_all_ordered_syndromes_by_summing_enabled_flag_words.py	885
 decision/how-many-random-bits-for-one-ordered-guard-test	885
 passage/2335bbc35bd1cba9	885
+branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md	947
+experiments/listing_quadratic_images_of_fourier_labels.py	947
+lean/HiddenProductWord.lean	947
+decision/listing-verified-words-after-a-quadratic-map-of-fourier-labels	947
+passage/837711d00eeb1b5a	947

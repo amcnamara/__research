@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:39 UTC · Explicit cost of a hidden Fourier law
+
+[The hidden product construction](branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md#covariances-on-the-actual-pairs) uses a Gaussian oracle with exponentially many Fourier entries. Compare sampling a short list of characters, rounding the weights and measuring the resulting sign with the classical operation of inspecting those same public characters. Charge the support generation and its dependence on the desired number of hidden probes.
+
 ## December 14, 10:35 UTC · One field evaluation for the ordered guard responses
 
 [The ordered guard clock](branches/how-many-random-bits-for-one-ordered-guard-test.md) attains the exact worst error for all Boolean tests on free flags under one predicate-independent evaluation followed by stopping on zero. The lower bound uses arbitrary predicate length. Determine the required randomness for a logarithmic number of affine outputs on a supplied order.

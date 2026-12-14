@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Quadratic decoding of Fourier labels](../branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md) separates a switch between affine maps from many disjoint products at inverse-polynomial mass. [Conditional payment and parity decay](../lean/HiddenProductWord.lean) underlie a lower bound for lists with oracle access. At constant mass one product per bit permits a polynomial list, while long sums of products already allow the oracle obstruction.
+
 [The ordered guard clock](../branches/how-many-random-bits-for-one-ordered-guard-test.md) compares output coefficients with direct sums over legal words. An explicit binary field tower saves random bits while preserving the original reverse search. A vanishing test on seven of 32 seeds attains the universal bound.
 
 [A low-dimensional projection finds one word under any fixed number of fully mixed conditions](../branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md). An equation separated from the public row span becomes part of a single polynomial that stays nonzero through the remaining pins. A projection either keeps a moving product or supplies a second projection that keeps one. The exponent depends on the number of extra conditions.
