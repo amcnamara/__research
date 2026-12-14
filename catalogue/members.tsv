@@ -16140,3 +16140,10 @@ lean/SinglePhysicalDemandWord.lean	947
 experiments/check_one_physical_word_per_marked_demand_cover.py	947
 decision/choosing-a-single-numbered-sat-completion-without-new-bits	947
 passage/2f40dedd21350f1c	947
+branches/one-return-clock-for-single-and-touching-signed-sat-checks.md	947
+experiments/certifying_a_common_clock_for_touching_sat_checks.py	947
+experiments/joint_signed_sat_clock_seed.tsv	947
+experiments/scoring_a_common_return_clock_on_signed_sat_words.py	947
+experiments/three_checks_at_the_common_signed_sat_clock.py	947
+decision/testing-a-common-return-clock-on-single-and-touching-signed-checks	947
+passage/8d276a6394704a4d	947

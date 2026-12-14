@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One shared clock](../branches/one-return-clock-for-single-and-touching-signed-sat-checks.md) uses [rational seeds](../experiments/joint_signed_sat_clock_seed.tsv) and [a certified contraction](../experiments/certifying_a_common_clock_for_touching_sat_checks.py). [The third component](../experiments/three_checks_at_the_common_signed_sat_clock.py) retains excitation, and [the physical comparison](../experiments/scoring_a_common_return_clock_on_signed_sat_words.py) counts all work and scores the outputs against both printers.
+
 Family 947. [A fixed selector with no new wires](../branches/one-signed-sat-word-per-cover-on-the-original-variables.md) keeps one complete SAT word per marked field pair. The two-pool cost lies between 1,659 and 1,714 clauses even allowing mixed additions. Both large header modes pass.
 
 [Schmidt tails on the changed interval](../branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md) checks unequal noncommuting tails and the exact boundary carry in a partial sweep.

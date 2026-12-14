@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Simultaneous steering with one clock](one-return-clock-for-single-and-touching-signed-sat-checks.md). The first single-check return can also steer the touching pair. Neither spectral diagnostic yields a passing word on the typical noisy lift, and both specific clocks leave extensive excitation on three-check components of the intended histories.
+
 [Four private path closures](after-one-private-coordinate-disappears-in-each-guard-component.md#comparisons-on-actual-restrictions) yield 120 words after one odd parity. Each triangle needs one additional equation in an ordered presentation. The intact reader declines, while local tables also handle twelve triangles with 8386560 true words. In the two wider groups, ordering the strongest affine joins first leaves one crossing parity.
 
 [One native orientation on the signed SAT walk](pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md). At a fixed retained neighborhood the spin bias can be nonzero. Averaging the marks and accounting for the unselected center leaves negligible verified passage at one cold power on typical lifts.

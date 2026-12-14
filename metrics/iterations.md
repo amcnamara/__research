@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 12:14 UTC · Family 947. [Common physical clocks](../branches/one-return-clock-for-single-and-touching-signed-sat-checks.md). Signed 530160fdc, 2581f3af6, c6319f2d8 and 255f18b13. Two time boxes contract at radius $`2^{-90}`$. The triple residual certifies the difference from full return. All sectors on the 167,580 and 220,500 clause prints scored between .4724368 and .4724438. Clean archive matched all three scripts, draft and staged Markdown passed. About 14 active minutes including two on prior work.
+
 December 14, 12:12 UTC · Family 947. [Schmidt tails on the changed interval](../branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md). About 8 active minutes including one prior. Signed d2d27a52c and 780e44412. Direct Gram checks gave 18 plus 30 equal to 48 of 84 at ranks two, three and six. All 60,948 cut occurrences on seven sites passed. Nine sites used 27 projections versus 48, and 69 sites discarded two directions. Archive and Markdown passed. No adaptive tree change.
 
 December 14, 12:10 UTC · Family 885. [Adaptive physical flags](../branches/paying-only-for-dependence-on-enabled-guard-decisions.md). Six active minutes including one on prior work. `59a13d448` verifies reorientation and rational prefix charges. `eb3b35462` tests 5,996 weighted prefixes, a two-bit normalization failure and 56 fitted physical laws. `8dfaa21c` proves the bounds. Both signed regressions, Lean trust zero and Markdown passed.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:14 UTC · A simultaneous quantum SAT return
+
+[One public clock](branches/one-return-clock-for-single-and-touching-signed-sat-checks.md) reaches both the isolated and the touching-pair ground lines at 1,134 changes, the first possible single-check return. On the discrete experiment the joint low-energy test has limiting lower probability $`2^{-1134}`$ even with an additional high-energy requirement on three checks sharing a site. Native passage at that stop remains exponentially small on typical lifts.
+
 ## December 14, 12:12 UTC · One physical word with no new variables
 
 [The selector](branches/one-signed-sat-word-per-cover-on-the-original-variables.md) retains one full numbered SAT completion per marked cover without changing the variables. With the unique affine expansion and a live query this gives one word per satisfying assignment respecting the history. Both header modes passed on 3,062,660 bits with 86,398 added clauses. Every such selector costs at least 83,974 clauses on that layout.

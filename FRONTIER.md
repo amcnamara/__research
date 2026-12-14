@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:14 UTC · Where a simultaneous clock misses
+
+[The two certified clocks](branches/one-return-clock-for-single-and-touching-signed-sat-checks.md) both miss a three-check component by more than .03847 in squared norm on the intended continuous history. Whether all admissible clocks at 1,134 changes must miss some component remains open. A spectral return on selected components still leaves the original witness problem.
+
 ## December 14, 12:12 UTC · Check propagation from fixed signed sites
 
 [The selector on original variables](branches/one-signed-sat-word-per-cover-on-the-original-variables.md) leaves one completion when both field totals agree. Test whether ordinary unit propagation on those numbered clauses can reconstruct the unique word or refute a wrong total once the ordered sites and trial marker are known. Price any additional local inference at a cut. This question grants the site assignment.

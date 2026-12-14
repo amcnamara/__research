@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:14 UTC · Fit the common physical times directly
+
+[Six adjustable durations](branches/one-return-clock-for-single-and-touching-signed-sat-checks.md#existence-at-real-positive-times) suffice for a contraction certificate on the three complex return equations. This resolves the shared-time restriction left by an isolated pulse list. The calibration and all work outputs are charged in the same direction-release model.
+
 ## December 14, 12:12 UTC · Budget independent physical choices before interference
 
 Use [extreme token destinations and sorted middle sites](branches/one-signed-sat-word-per-cover-on-the-original-variables.md#a-fixed-choice-at-each-source-of-multiplicity) when preserving projected answers suffices. A reversible witness transfer then has no rank to prepare. If all original lifts matter, use the separate weighted inverse. Neither operation prepares a state of solutions from a formula.

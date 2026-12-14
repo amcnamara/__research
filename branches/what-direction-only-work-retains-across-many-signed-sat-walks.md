@@ -1,5 +1,7 @@
 # What direction-only work retains across many signed SAT walks
 
+[A new schedule](one-return-clock-for-single-and-touching-signed-sat-checks.md) now returns both the single and the touching pair at the first possible change count. The signed triple check and full verifier remain distinct.
+
 **Keeping the flipped index can preserve exponentially more coherence than keeping the whole partner word.** On the typical noisy lift it still gives exponentially small native passage in a positive power of size, through a growing number of fresh powers at bounded temperature variation. The isolated-check argument behind this conclusion has a sharp limitation. At 1,134 changes a public schedule can restore arbitrarily low excitation density on those checks with positive limiting probability. Its original verified success remains negligible.
 
 ## The actual operation
