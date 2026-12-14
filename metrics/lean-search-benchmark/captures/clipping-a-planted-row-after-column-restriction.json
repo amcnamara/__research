@@ -1,0 +1,13 @@
+{
+  "id": "clipping-a-planted-row-after-column-restriction",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem clipped {ι : Type} (S : Finset ι) (w y : ι → ℝ) (keep : ι → Prop)\n    (rho eta peak price tail : ℝ)\n    (weights : ∀ i ∈ S, 0 ≤ w i)\n    (one : ∑ i ∈ S, w i ≤ 1)\n    (small : ∀ i ∈ S, keep i → -price ≤ y i)\n    (rare : ∀ i ∈ S, ¬keep i → w i ≤ rho ∧ -peak ≤ y i)\n    (hp : 0 ≤ price) (hm : 0 ≤ peak) (hr : 0 ≤ rho)\n    (ht : 0 ≤ eta)\n    (gap : tail + price + S.card * rho * peak < eta / 2)\n    (mass cost : ℝ) (positive : 1/2 ≤ mass) (band : cost ≤ tail)\n    (row : ∑ i ∈ S, w i * y i = cost - eta * mass) : False := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-common-injection-in-a-tiny-shift-activation-bound",
+    "captured_at": "2026-12-14T16:56:27+00:00",
+    "head": "111dc418b69bf9c216c87cf0952132767e42fc41"
+  }
+}
