@@ -1,0 +1,13 @@
+{
+  "id": "suffix-panel-prefix-dependent-events",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem chargePanel {P S : Type*} [Fintype P]\n    (joint : P → S → ℝ) (diag : P → ℝ) (tails : S → ℝ)\n    (events : P → Finset S) (rho : ℝ)\n    (hn : ∀ p, 0 ≤ diag p)\n    (h : ∀ p s, joint p s ≤ diag p * tails s)\n    (hm : ∀ p, (∑ s ∈ events p, tails s) ≤ rho) :\n    (∑ p, ∑ s ∈ events p, joint p s) ≤ (∑ p, diag p) * rho",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/sampling-a-dense-score-on-an-already-correlated-state",
+    "captured_at": "2026-12-14T11:34:28+00:00",
+    "head": "1fbca044fa0edd5f9ce7e38480878ee1e01ef7ca"
+  }
+}
