@@ -1,0 +1,13 @@
+{
+  "id": "resolving-mixed-flag-labels",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given X : L → L sending a p of P to a form with nonzero z component, use contractions by d with p(d)=1: if w ∧ p is in the old polar space, prove w belongs to P by i_d(w ∧ p)= w + w(d) p. For affine Bool g and displacement preserving the corner, certify all solutions on g=1 translate correctly even for a nonsolution anchor via a constant derivative on the whole flat.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-a-public-affine-fold-without-an-invariant-activation-space",
+    "captured_at": "2026-12-14T09:08:54+00:00",
+    "head": "48c4c18181ff2a0d692b97fc5c6ef68d46f7e9c1"
+  }
+}
