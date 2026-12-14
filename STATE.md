@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:22 UTC · Fair controls and distinct graph outputs
+
+[The probability bound](branches/fair-control-mass-on-a-cubic-ordered-image.md) uses short dependencies among affine decoder columns. It excludes appreciable success spread over exponentially many cubic labels on explicit high-nullity decoders, even allowing arbitrary final filtering. Requiring a valid label can be easy when all success mass is on one label.
+
 ## December 14, 11:21 UTC · Deterministic guard lists after recovering the order
 
 [A minimum Boolean list per syndrome](branches/short-activity-lists-on-recovered-guard-orders.md) retains every possible quadratic readout when the number of live suffix states is polynomial. Signed inputs of 13,434 clauses retained 42 verified hits among 79 words on either sign.

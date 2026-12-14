@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:22 UTC · Count enabled prefixes on frozen slices
+
+[Freeze controls outside a group](branches/fair-control-mass-on-a-cubic-ordered-image.md#interleaving-many-private-lifts) and recompute the resulting decoder. At a cut with $r$ enabled flags each physical prefix has mass $`2^{-r}`$ conditional on its suffix tape. A projection inequality joins the retained label lists across groups.
+
 ## December 14, 11:21 UTC · Deterministic guard lists after recovering the order
 
 [Track the changes to the remaining guards](branches/short-activity-lists-on-recovered-guard-orders.md#deterministic-lists-after-seeing-the-order) and the current syndrome. Eliminate evaluation vectors inside each state. This removes the random step for the grouped solver with logarithmic support size and its original crossing and affine budgets.

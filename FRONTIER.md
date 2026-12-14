@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:22 UTC · The remaining fair-control probability question
+
+[The sliced estimate](branches/fair-control-mass-on-a-cubic-ordered-image.md) leaves arbitrary affine decoders with many short dependencies. Changing a single permission inside a time step can destroy injectivity after freezing other lanes even when the original columns agree. The open case needs a bound on successful tapes or a dispersed counterexample with those dependencies.
+
 ## December 14, 11:21 UTC · Deterministic guard lists after recovering the order
 
 [One affine parity on two layers](branches/short-activity-lists-on-recovered-guard-orders.md#before-seeing-the-guards) already requires quadratically many field bits across a universal list. A union bound gives lists of this order for logarithmic field degree. A uniform construction for unrestricted ordered depth remains open.

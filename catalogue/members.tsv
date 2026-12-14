@@ -15905,3 +15905,9 @@ lean/GuardSignatureQuadratics.lean	885
 experiments/check_deterministic_activity_lists_on_signed_guards.py	885
 decision/testing-short-activity-lists-on-logarithmic-affine-syndromes	885
 passage/435eb0b44b860692	885
+experiments/fair_selector_mass_on_the_cubic_graph.py	885
+experiments/check_effective_columns_of_the_fair_cubic_slices.py	885
+experiments/short_decoder_dependencies_in_fair_guard_slices.py	885
+branches/fair-control-mass-on-a-cubic-ordered-image.md	885
+decision/bound-dispersed-cubic-mass-with-few-short-decoder-dependencies	885
+passage/cfe9fafccff5d1c3	885

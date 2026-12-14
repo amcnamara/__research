@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Fair controls on the cubic graph](../branches/fair-control-mass-on-a-cubic-ordered-image.md) give little dispersed success when few short dependencies survive on each of a bounded number of effective decoder slices. The estimate prices each tape before conditioning.
+
 Family 885. [Field lists and retained guard suffixes](../branches/short-activity-lists-on-recovered-guard-orders.md) distinguish universal tapes from deterministic lists on the recovered order. A list chosen before the last quadratic suffices at polynomially many live states.
 
 Family 947. [Growing raw partner releases](../branches/growing-numbers-of-released-partners-in-a-signed-sat-walk.md) use [the full densities](../experiments/growing_raw_partner_records_on_the_signed_sat_walk.py), [a crossing interaction](../experiments/the_first_boundary_term_in_a_signed_sat_patch.py) and [a weighted rate estimate](../lean/OnePivotInAnExponentialMoment.lean). The relative exponential moment pays for growing schedules below the four-fifths exponent from a single public phase.
