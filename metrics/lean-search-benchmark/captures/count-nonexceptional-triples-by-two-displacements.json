@@ -1,0 +1,13 @@
+{
+  "id": "count-nonexceptional-triples-by-two-displacements",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let S D : Finset G in a finite additive group G. Suppose S−S is contained in D and Bad x is an exceptional neighbourhood containing x with at most L points in S. For any displacements u and v at most four x in S have x+u, x+v in S, x+u outside Bad x and x+v distinct from x, x+u. Prove S.card * (S.card-L) * (S.card-2) ≤ 4 * D.card^2. This is the gap count after an aligned cubic erasure.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-entropy-price-above-the-free-subfield-in-a-cubic-verifier",
+    "captured_at": "2026-12-14T16:16:00+00:00",
+    "head": "0df8752d06bf29d2416dd00c4ca8e773b9f40ee1"
+  }
+}
