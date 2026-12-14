@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:46 UTC · Arbitrary affine decoders on near-linear ordered samplers
+
+[The fair output law](branches/how-many-ordered-flags-can-spread-mass-over-the-cubic-graph.md) conditional on success is almost maximally far from uniform on the cubic graph for $`\lambda b\log b/\log\log b`$ flags with fixed $`0\lt\lambda\lt1`$ and inverse-polynomial success. The result allows any affine decoder and arbitrary final filtering. A quadratic decoder with free bits already gives uniform samples.
+
 ## December 14, 11:46 UTC · Many directional SAT releases
 
 [Direction-only work](branches/what-direction-only-work-retains-across-many-signed-sat-walks.md) costs exponential size to compare by diagonal domination. The typical noisy lift still has exponentially small native passage through $`o(N\log N)`$ total clock and $`N^\eta`$ releases for fixed $`0\lt\eta\lt4/5`$ with up to 1,133 temperature changes. One fewer change allows arbitrary additional pulses of sublinear total length. At 1,134 changes a public timing can bring the isolated excitation density arbitrarily close to zero with positive limiting probability. Full energy there remains unresolved.

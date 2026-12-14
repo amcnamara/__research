@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:46 UTC · Pay for settings until rank is small
+
+[Greedy slices](branches/how-many-ordered-flags-can-spread-mass-over-the-cubic-graph.md#cost-of-all-earlier-settings) give a fresh injective map after freezing skipped controls. Enumerate sparse values of the chosen flags and restore all original skipped controls before the next step. A Sidon bound on the remaining rank leaves a short final list without peeling every column.
+
 ## December 14, 11:46 UTC · Keep the incoming isolated sector separate from the clock
 
 [Fourier expansion on the isolated count](branches/what-direction-only-work-retains-across-many-signed-sat-walks.md#separate-the-exact-incoming-prefixes-before-cutting-off-frequencies) bounds the incoming spectral mass before any continuous approximation. For a word-dephased start every even-translation character must be retained. Low-energy mass then stays exponentially small through arbitrarily many temperature changes.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Stopping at residual rank](../branches/how-many-ordered-flags-can-spread-mass-over-the-cubic-graph.md) bounds the success of ordered fair flags with a dispersed affine output on the cubic graph. The size bound allows arbitrary column dependencies.
+
 Family 947. [Retaining directions](../branches/what-direction-only-work-retains-across-many-signed-sat-walks.md) includes [the actual work and prices](../experiments/keeping_the_direction_across_signed_sat_walks.py), [a timed return](../experiments/the_first_return_of_a_released_isolated_sat_check.py) and [the algebra of both signs](../lean/DirectionMixture.lean). A growing schedule still fails at bounded variation. The isolated-plane diagnostic alone can return at 1,134 changes.
 
 Family 947. [Join guard words on a supplied tree](../branches/guarded-permissions-in-both-directions-of-a-tree-cut.md) with changes crossing both ways and up to three known quadratic tests in the executable comparison.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:46 UTC · Larger fair affine samplers
+
+[The rank cutoff](branches/how-many-ordered-flags-can-spread-mass-over-the-cubic-graph.md) leaves open a polynomial number of flags well above $`b\log b/\log\log b`$. A depth comparison can condition on the earlier flags. Enabled columns on the last layer give a uniform affine subspace before filtering. Its rank controls success, but the subspace may depend on the earlier tape.
+
 ## December 14, 11:46 UTC · What needs perfect balance in the quantum SAT score
 
 [Direction releases](branches/what-direction-only-work-retains-across-many-signed-sat-walks.md) can recover the isolated component without recovering the full state. For the [earlier native phase](branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md), test the actual optimized cost at one orientation without centering. The missing step is controlling output bias in addition to correlations at a sampled star.
