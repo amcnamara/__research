@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:42 UTC · The first public pin before any sites are given
+
+[The signed reader](branches/reading-one-forced-bit-through-private-demand-blocks.md) verified ten numberings of the twenty-variable switched graph and twenty successive choices. The wrong pin requires thirty fixed clause blocks even granting all sparse probes up to the private support guarantee. On every activation, moving triples recover a real witness from one passing candidate. Moving pairs always admit a candidate. Python and Lean replayed at `5404455df`. No general search algorithm follows.
+
 ## December 14, 15:42 UTC · Read the activated clauses from one mixed map
 
 [The affine part of a fixed polar family](branches/recovering-the-activated-cubic-system-from-one-hidden-map.md) reveals the entire active cubic span up to an old affine change, with a section lifting every solution to an original word. The matching test had already rejected both impossible controls. It declined three feasible inputs where the new reader returned verified words. This solves bounded affine residuals on this presentation. The main proof is unchanged.

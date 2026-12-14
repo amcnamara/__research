@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:42 UTC · Compare visibility before invoking a completion rule
+
+[The public pin](branches/reading-one-forced-bit-through-private-demand-blocks.md) can be forced cheaply on a graph family with a high-degree wrong extension. The unrestricted three-block property already assumes a common nonvanishing candidate for all tests. Price the production of that candidate or test a weaker efficiently obtainable local distribution. Keep the number of blocks fixed across tests distinct from the number inspected per test.
+
 ## December 14, 15:42 UTC · Preserve the linear terms when projecting out a polar center
 
 [Filter by contraction before restricting](branches/recovering-the-activated-cubic-system-from-one-hidden-map.md#keep-the-structural-rows-free-of-activations). This removes all slack coefficients from the lifted structural rows. Correcting first the pair outputs and then the triple outputs recovers the exact activation functions from one map. A comparison allowing arbitrary affine corrections need not preserve the zeros.

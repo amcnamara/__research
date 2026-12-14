@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A public forced bit](../branches/reading-one-forced-bit-through-private-demand-blocks.md) costs thirty fixed blocks on one false extension. Three moving blocks enforce the whole formula on one candidate and pairs always pass.
+
 Family 947. [Recover the active cubic span](../branches/recovering-the-activated-cubic-system-from-one-hidden-map.md) under arbitrary affine input changes and linear combinations of rows. In the four-bit comparison the same indexed polars, center and activation rank give either no solution or one projected solution with 32 free physical bits.
 
 Family 885. [Communication before cubic measurement](../branches/what-crosses-a-cut-before-the-cubic-tape-is-read.md) uses [a rank bound and a weighted count](../lean/CoherentTapeCrossing.lean). [Masked and heralded controls](../experiments/charged_coherent_transcripts_on_the_cubic_tape.py) show why the two records must be charged jointly under retention.

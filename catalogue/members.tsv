@@ -16206,3 +16206,9 @@ experiments/compare_the_matching_reader_to_the_activated_cubic_span.py	947
 lean/FixedPolarActivationSpace.lean	947
 decision/recovering-the-activated-cubic-equations-from-one-mixed-binary-map	947
 passage/c238a541b6aa3bfb	947
+branches/reading-one-forced-bit-through-private-demand-blocks.md	947
+experiments/visible_clauses_on_two_fixed_demand_matrices.py	947
+lean/VisibleActivationCore.lean	947
+experiments/check_visible_clauses_on_two_fixed_demand_matrices.py	947
+decision/reading-the-first-forced-site-from-two-fixed-demand-matrices	947
+passage/19085bf60873ec53	947

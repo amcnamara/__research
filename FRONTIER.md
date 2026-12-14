@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:42 UTC · Produce the choices seen across the moving blocks
+
+[Three varying blocks](branches/reading-one-forced-bit-through-private-demand-blocks.md) enforce a witness across all activation patterns when they share one proposed word. Do consistent distributions suffice to choose the same forced pin on the signed graph examples, and what happens on a parity contradiction requiring many source variables at once? Grant the existing Boolean local reader.
+
 ## December 14, 15:42 UTC · What order remains in the cubic presentation?
 
 [The recovered old subspace](branches/recovering-the-activated-cubic-system-from-one-hidden-map.md#recover-the-original-input-subspace) still permits an arbitrary affine basis. Test whether the structural products identify an order useful for interval constraints, even when the activation span has no useful affine equations. An unrestricted formula can still occur.
