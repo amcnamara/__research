@@ -1,0 +1,13 @@
+{
+  "id": "anonymous-demand-pole",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "E : Type*, inst : Field E, n : ℕ, hn : 0 < n\nline : Set E, proper : ∃ z, z ∉ line\nσ : E ≃+* E\nc y : E\nfits : ∀ a b : E, a * y^n + b = 0 → c * σ a ∈ line\n⊢ c = 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-an-unlabelled-reservoir-of-zero-pads-for-demand-recovery",
+    "captured_at": "2026-12-14T10:58:33+00:00",
+    "head": "113a299eeb06d63be504990e01c4eb0694208972"
+  }
+}
