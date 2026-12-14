@@ -1,0 +1,13 @@
+{
+  "id": "charging-each-adaptive-equality-guess-by-the-all-negative-transcript",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem adaptive [Fintype I] [Fintype Y]\n    (tree : Tree I Y) (law : Y → Word I → ℝ) (ref : Word I → ℝ)\n    (K : ℕ → ℝ)\n    (pos : ∀ t x, 0 ≤ law t x)\n    (dom : ∀ (t : Y) (c : History I),\n      mass c (law t) ≤ K (width c) * mass c ref) :\n    (∑ t, ∑ x, if tree.wins t x then law t x else 0) ≤\n      ∑ x, ref x * K (width (tree.trace x)) * (tree.names x).card",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-adaptive-guesses-on-the-all-negative-fourier-transcript",
+    "captured_at": "2026-12-14T10:40:57+00:00",
+    "head": "1c89974b3d95306d42d4b993aae585de70a3d094"
+  }
+}
