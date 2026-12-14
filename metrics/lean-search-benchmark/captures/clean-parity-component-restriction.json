@@ -1,0 +1,13 @@
+{
+  "id": "clean-parity-component-restriction",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem pay_and_repair {K V : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (T : Set V) (P : V →ₗ[K] V) (D L : Submodule K V) (sub : D ≤ L)\n    (old edited : V →ₗ[K] K)\n    (zero : ∀ a ∈ Submodule.span K T, a ∈ L → old a = 0)\n    (h : ∀ v ∈ T, (P v = v ∧ edited v = old v) ∨ (P v ∈ D ∧ edited v = 0))\n    (f : V) (hf : f ∈ Submodule.span K T) (aff : P f ∈ L) :\n    P f ∈ (Submodule.span K T ⊓ L) ⊔ D ∧ edited f = 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/retaining-unsplit-affine-consequences-in-the-hidden-parity-witness",
+    "captured_at": "2026-12-14T17:28:24+00:00",
+    "head": "7d88b28dbe403839d06d4f55f12d8c292dc617b3"
+  }
+}
