@@ -1,0 +1,13 @@
+{
+  "id": "anchored-normalized-demand-rows",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If a normalized check row is the residual on one field coordinate and all evaluations of the constant polynomial are freely realizable, an unknown multiplier is uniquely determined by one nonzero linear functional of every product. Also check enough active blocks after removing K+1 old-zero pads.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-joint-probe-bound-on-normalized-demand-check-rows",
+    "captured_at": "2026-12-14T10:10:23+00:00",
+    "head": "7cb0a4a0b968b351568c664e877e33ff9caf4eb3"
+  }
+}
