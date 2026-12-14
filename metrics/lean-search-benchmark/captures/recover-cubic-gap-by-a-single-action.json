@@ -1,0 +1,13 @@
+{
+  "id": "recover-cubic-gap-by-a-single-action",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A L : Type; [Fintype A] [Fintype L]; rel : L → A → Prop; w : A → ℝ; 0 ≤ w; ∑ a, w a ≤ R; ∀ y, ρ ≤ ∑ a, if rel y a then w a else 0; ∀ a, #{y | rel y a} ≤ q ⊢ (Fintype.card L : ℝ) * ρ ≤ q * R. Charge each distinct retained label by a prefix representative set and the common affine gap bound.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/compressing-cubic-crossings-by-their-actions-on-prefixes",
+    "captured_at": "2026-12-14T15:32:57+00:00",
+    "head": "3a5176183254f0307dae34ee43ee0f911c908da6"
+  }
+}
