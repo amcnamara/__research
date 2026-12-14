@@ -1,0 +1,13 @@
+{
+  "id": "crossed-menus-span-by-the-affected-differences",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over an elementary abelian two group, an affine functional with a nonconstant evaluation on a menu detects a set of differences. Every other difference from that menu is the sum of two detected ones. The attainable sums lie in the translate of the small subspace even for unboundedly many menus with repeated public differences. Use an exact predicate subspace and a sum operation.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-two-mixed-parities-from-short-rows-of-a-connected-graphic-quotient",
+    "captured_at": "2026-12-14T16:40:34+00:00",
+    "head": "434b9fc37d1dccd118e6ee861fcd1a26d278d806"
+  }
+}
