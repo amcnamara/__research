@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [The Schmidt tails of a measured cubic sampler](../branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md) pay for the gap between two listed partial sums. The sharp coefficient allows arbitrary filtering at the actual acceptance probability.
+
 Family 947. [Count full local lifts on any polar cut](../branches/the-cost-of-affine-tails-on-an-arbitrary-polar-cut.md) and refill the components before requiring a simple polar basis.
 
 Family 947. [Depth two in the original one-completion print](../branches/one-lookahead-at-a-sorted-demand-link.md) drops to one with a single redundant clause. The unit-only alternative has linear clause cost on repeated pairs by disjoint stopping sets. The receiver is given the marker and ordered site assignment.

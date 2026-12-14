@@ -16181,3 +16181,10 @@ experiments/counting_affine_defects_after_a_quadratic_projection.py	947
 lean/KeepingLocalWedgeEntries.lean	947
 decision/retaining-live-affine-tails-when-splitting-a-nonsimple-polar-cut	947
 passage/738fff0dc6448389	947
+lean/LightCubicCut.lean	885
+lean/CubicCutGap.lean	885
+experiments/heavy_partial_sums_on_a_coherent_cubic_tape.py	885
+experiments/cubic_cut_release_and_schmidt_tail_equality.py	885
+branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md	885
+decision/charge-cubic-label-entropy-to-the-squared-schmidt-tails	885
+passage/d769f25f67c103bb	885

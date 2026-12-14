@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:27 UTC · Pay for the crossing vectors on a coherent tape
+
+[The measured tape bound](branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md#from-the-lists-to-one-label) still records two crossing vectors. With many independent guard permissions a small Schmidt rank alone gives no short description by this argument. The record argument already permits their joint entropy given the two chosen cuts under the retained law. Bounding that entropy independently of the cut ranks, or identifying fewer equivalent prefix actions, remains open. The zero graph label remains an immediate witness.
+
 ## December 14, 12:26 UTC · Nine missing local lifts after two omissions
 
 [Refilling the supports](branches/the-cost-of-affine-tails-on-an-arbitrary-polar-cut.md) still needs control of local excess, acquisition of a guard order and the affine constraints crossing components. [The several-equation reader](branches/several-global-quadratics-on-many-hidden-guard-components.md) retains its favorable-cut proof. The nine-position example only prices linear reconstruction on a fixed split.

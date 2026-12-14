@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:27 UTC · A sharp cost for measured pure controls
+
+[Dispersed cubic labels](branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md) require the sum of squared Schmidt tails beyond any polynomial rank to be at least $`(2\alpha-o(1))bp`$ if retained entropy is at least $`(\alpha-o(1))b`$ bits. This assumes polynomial tape length, inverse-polynomial or greater success $p$, logarithmic guard crossing rank in tape order and an affine decoder. Free flags attain the constant. Exact polynomial rank permits only logarithmic entropy.
+
 ## December 14, 12:26 UTC · Nine missing local lifts after two omissions
 
 [The full local lift defect](branches/the-cost-of-affine-tails-on-an-arbitrary-polar-cut.md) on a fixed polar cut of codimension two is at most nine when two extra equations accompany actual products. A 13-bit system attains nine with zero radical. On both 2,266-clause printings the witness algorithm avoids that cut.

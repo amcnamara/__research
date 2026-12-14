@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:27 UTC · Charge the cuts between two listed totals
+
+[Project onto the retained Schmidt space](branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md#two-short-lists-at-a-cut) separately at every cut. For a fixed crossing vector, two distinct prefix totals have at most two common suffix neighbors. Count the squared off-diagonal blocks of the projector by this multiplicity. Between the first listed suffix and its last earlier listed prefix use the actual number of missed cuts and the affine slice bound.
+
 ## December 14, 12:26 UTC · Nine missing local lifts after two omissions
 
 [Refill local rows from the full span](branches/the-cost-of-affine-tails-on-an-arbitrary-polar-cut.md#refilling-the-blocks-before-enforcing-an-order) before discarding a component that lacks a simple polar basis. Grouping hidden product guards by cross entries, shared line and sign bounds the number of lost ordered products in terms of the rank of the cross entries.
