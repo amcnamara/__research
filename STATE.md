@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:03 UTC · A given physical witness can conceal a hard origin
+
+[Recognition of the hidden activation family](branches/recognizing-a-genuine-affine-origin-with-a-public-zero.md) is NP-complete even with a common zero supplied. Recovering any genuine chart origin on legal inputs also suffices for satisfiable three-CNF search. A single affine term changes the answer without changing any public solutions. The conditional and unconditional goals remain open.
+
 ## December 14, 16:02 UTC · How many quantum sends a joint test must cover
 
 [The simultaneous check](branches/how-many-message-projections-can-pass-the-same-cubic-herald.md) has threshold of order $`\min\{n,\sqrt{n\log b}\}`$ for $n$ sends at a cut with inverse-polynomial success in field width $b$. This uses equality of unnormalized successful vectors. Every proper test can preserve a normalized conditional state while simultaneous insertion erases it. The number of required tests can still be exponential.

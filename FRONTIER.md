@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:03 UTC · When the origin is unnecessary
+
+[The guarded comparison](branches/recognizing-a-genuine-affine-origin-with-a-public-zero.md#two-reductions) prevents assuming that a physical witness yields its full hidden chart. The earlier signed lists preserve the actual solution test without an origin. Check whether they also preserve a small exceptional set for a common Horn orientation.
+
 ## December 14, 16:02 UTC · Separate a partial cubic output from a retained amplitude
 
 [Joint projections](branches/how-many-message-projections-can-pass-the-same-cubic-herald.md) keep the full successful vector including private work. The next comparison changes what the verifier observes. Retain the input field element and only a binary quotient of the cube. Test a subfield kernel against a transverse choice of the same dimension.

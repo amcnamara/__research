@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:03 UTC · Separate chart recognition from witness search
+
+[The disabled anchor](branches/recognizing-a-genuine-affine-origin-with-a-public-zero.md#necessity-under-all-chart-changes) gives a syndrome independent of the chosen chart. Shift only the constant column of the earlier cubic test to recover possible origins. The same interval method then certifies legal origins when the signed triples are local.
+
 ## December 14, 16:02 UTC · Keep the herald amplitude in the comparison
 
 [Ordered projection checks](branches/how-many-message-projections-can-pass-the-same-cubic-herald.md) give a bounded polynomial on the disk. Apply discrete reproduction to its coefficients to price the error on simultaneous projection. Signed subsets encoding the OR approximation dual then test this bound on actual wires with private work retained.

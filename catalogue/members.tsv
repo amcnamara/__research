@@ -16291,3 +16291,10 @@ lean/CubicRetainedEndpoint.lean	885
 experiments/discrete_gram_controls_for_ordered_cubic_messages.py	885
 decision/testing-joint-message-deletions-on-a-heralded-cubic-tape	885
 passage/49de70163c2a81e8	885
+branches/recognizing-a-genuine-affine-origin-with-a-public-zero.md	947
+experiments/origins_of_a_mixed_activation_map.py	947
+experiments/check_the_affine_origin_on_a_guarded_activation_map.py	947
+experiments/reading_a_physical_activation_origin_with_short_windows.py	947
+lean/TranslatedActivationOrigin.lean	947
+decision/testing-the-cost-of-recognizing-a-genuine-hidden-activation-origin	947
+passage/edc881540edb165a	947
