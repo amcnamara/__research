@@ -1,0 +1,13 @@
+{
+  "id": "maximal-weighted-pack-spans-all-rejected-columns",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let R be a monotone natural-valued submodular rank on subsets of a finite index set with R(∅)=0. Each i has a real weight 0≤pᵢ≤1/2. Given a maximal S with ∑_{i∈X} pᵢ≤R(X) for every X⊆S, prove R(univ \\ S) ≤2∑_{i∈S} pᵢ. Use the potential 2w(U)−R(U) over subsets U⊆S.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions",
+    "captured_at": "2026-12-14T17:11:18+00:00",
+    "head": "eaf0c9c8c4463fb853ab2e99f2ee56d30e555318"
+  }
+}
