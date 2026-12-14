@@ -1,0 +1,13 @@
+{
+  "id": "two-phase-return-by-affine-columns",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a finite Boolean candidate space, each address slot is a product of d affine bits. Show a phase equal to the product of m associated signs has a Walsh expansion with coefficient absolute sum ≤3^m. Bound the two-phase return probability in the presence of arbitrary unit phases before one Walsh transform by 9^m/2^n. Include the numerical consequence on 4327 variables with 649 slots.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-two-public-chain-phases-with-the-failed-clause-score",
+    "captured_at": "2026-12-14T08:19:19+00:00",
+    "head": "f5353d93951fae1d9d315486e8a8756229db4ab5"
+  }
+}
