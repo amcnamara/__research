@@ -12,16 +12,32 @@ from joint_cover_on_reindexed_demand_checks import basis
 from linear_support_by_two_recovered_evaluation_spaces import dot
 
 
-def affine_output(n, clauses, x, query=None, beta=0):
+def selected(n, query, beta, fixed):
+    if (
+        len(fixed) > n
+        or any(b not in (0, 1) for b in fixed)
+        or beta not in (0, 1)
+        or query is not None
+        and query not in range(len(fixed), n)
+    ):
+        raise ValueError("overlapping or invalid query")
+    values = dict(enumerate(fixed))
+    if query is not None:
+        values[query] = beta
+    return values
+
+
+def affine_output(n, clauses, x, query=None, beta=0, *, fixed=()):
     """Canonical values in Z/15. Query indices are zero based."""
-    if len(x) != n or beta not in (0, 1) or query is not None and query not in range(n):
+    if len(x) != n:
         raise ValueError("inconsistent marked input")
+    active = selected(n, query, beta, fixed)
     values = [a - b for a in x for b in range(2, 15)]
     for clause in clauses:
         if not 1 <= len(clause) <= 3 or any(not 1 <= abs(v) <= n for v in clause):
             raise ValueError("expected clauses on at most three variables")
         values.append(sum(x[v - 1] if v > 0 else 1 - x[-v - 1] for v in clause))
-    values.extend(a + (beta - 1 if j == query else -6) for j, a in enumerate(x))
+    values.extend(a + (active[j] - 1 if j in active else -6) for j, a in enumerate(x))
     return tuple(a % 15 for a in values)
 
 
@@ -59,15 +75,16 @@ class Queries:
         rhs = {q: tuple(dot(row, offset) % q for row in left[q]) for q in left}
         return cls(left, rhs, len(spares), len(offset))
 
-    def right(self, q, i, beta):
-        if i is not None and not 0 <= i < self.number or beta not in (0, 1):
-            raise ValueError("unknown query")
-        return tuple((y + (5 + beta) * int(i == j)) % q for j, y in enumerate(self.neutral[q]))
+    def right(self, q, i, beta, *, fixed=()):
+        active = selected(self.number, i, beta, fixed)
+        return tuple(
+            (y + (5 + active[j] if j in active else 0)) % q for j, y in enumerate(self.neutral[q])
+        )
 
-    def valid(self, w, i, beta, q):
+    def valid(self, w, i, beta, q, *, fixed=()):
         return all(
             (dot(row, w) - y) % q == 0
-            for row, y in zip(self.left[q], self.right(q, i, beta), strict=True)
+            for row, y in zip(self.left[q], self.right(q, i, beta, fixed=fixed), strict=True)
         )
 
 
@@ -86,9 +103,8 @@ def outer(n, clauses):
 class AffinePrint(Dense):
     """The last header control is fixed false, independently of the query."""
 
-    def __init__(self, system, query, seed=812):
-        if query is not None and not 0 <= query < system.number:
-            raise ValueError("bad query")
+    def __init__(self, system, query, seed=812, *, fixed=()):
+        selected(system.number, query, 0, fixed)
         super().__init__({3: [(0,) * system.size], 5: [(0,) * system.size]}, 0, seed)
         assert not self.packets and self.start == self.last + 1
         blocks = [[self.mask[j] for j in group] + [-self.last, self.last] for group in self.pools]
@@ -98,7 +114,8 @@ class AffinePrint(Dense):
                 # Inactive value is zero at 3, one at 5. A query substitutes
                 # the same negative marker in its place at both primes.
                 old = int(q == 5)
-                signals = [-1 if a == query else (-self.last if old else self.last)]
+                bit = 1 - fixed[a] if a < len(fixed) else old
+                signals = [-1 if a == query else (-self.last if bit else self.last)]
                 signals.extend([-self.last] * ((-rhs - old) % q))
                 signals.extend([self.last] * (q - len(signals)))
                 for block, c in zip(blocks, row, strict=True):

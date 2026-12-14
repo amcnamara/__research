@@ -1,0 +1,13 @@
+{
+  "id": "one-reserved-place-for-each-affine-demand-marker",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A Boolean literal sum and thirteen forbidden residues modulo fifteen force a unique two-prime address interpretation. One spare coordinate maps x-6 to x+b-1 under a marked literal at each prime, so nonzero there iff b=x, with both single substitutions strictly necessary on opposite signs.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/selecting-one-protected-marker-in-two-affine-demand-kernels",
+    "captured_at": "2026-12-14T08:58:34+00:00",
+    "head": "0ec41b76c3453b296764718defe772f5453d0461"
+  }
+}

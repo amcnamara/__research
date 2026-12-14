@@ -34,11 +34,11 @@ def coset(q, rows, rhs, n):
         yield w
 
 
-def simultaneous(system, i, beta):
+def simultaneous(system, i, beta, *, fixed=()):
     lists = []
     for q in (3, 5):
         rows = system.left[q]
-        rhs = system.right(q, i, beta)
+        rhs = system.right(q, i, beta, fixed=fixed)
         zeros = [
             sum(1 << j for j, a in enumerate(w) if not a) for w in coset(q, rows, rhs, system.size)
         ]
@@ -105,7 +105,7 @@ def differences(p, z):
     return changed
 
 
-def project(p, s, i, b):
+def project(p, s, i, b, *, fixed=()):
     log = {}
     a = align(
         p.numbered(b, log),
@@ -113,7 +113,7 @@ def project(p, s, i, b):
     )
     for q in (3, 5):
         u = [r + (k,) for r, k in zip(a.checks[q], a.constants[q], strict=True)]
-        v = [r + (-k,) for r, k in zip(s.left[q], s.right(q, i, b), strict=True)]
+        v = [r + (-k,) for r, k in zip(s.left[q], s.right(q, i, b, fixed=fixed), strict=True)]
         for rows in (u, v, u + v):
             assert len(basis(q, rows, s.size + 1)) == s.number + 1
         assert len(u) == len(v) == s.size - s.number
@@ -124,9 +124,9 @@ def project(p, s, i, b):
     return log["modular clauses"]
 
 
-def lift(p, s, f, x, i, b):
-    w = affine_output(3, f, x, i, b)
-    assert all(w) and all(s.valid(w, i, b, q) for q in (3, 5))
+def lift(p, s, f, x, i, b, *, fixed=()):
+    w = affine_output(3, f, x, i, b, fixed=fixed)
+    assert all(w) and all(s.valid(w, i, b, q, fixed=fixed) for q in (3, 5))
     bits = p.word([a - 1 for a in w])
     raw = {p.ids[j]: a ^ int(p.mask[j] < 0) for j, a in enumerate(bits)}
     result, total = extend(p, b, raw)
