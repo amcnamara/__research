@@ -1,0 +1,13 @@
+{
+  "id": "a-single-offset-in-the-ternary-arm-of-a-common-zero-test",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "When a Boolean clause has between zero and three true literals, adding ten disables it simultaneously modulo three and five while leaving its value modulo five fixed. Verify the four proper ternary clauses implementing one parity parameter, including invariance of the signed count of any chosen pair.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/holding-both-certified-demand-matrices-fixed-across-all-sat-inputs",
+    "captured_at": "2026-12-14T09:11:36+00:00",
+    "head": "caadb073015a1eb6510b42da9497d61ede394375"
+  }
+}
