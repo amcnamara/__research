@@ -1,0 +1,13 @@
+{
+  "id": "positive-extension-in-the-printed-selector-chain",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given positive integer event mass m, selector masses a,b : Nat and private wire mass z : Nat with m ≤ a+b+z, and recursive bounds each z ≤ c+z' along the remaining split disjunction, ending in z ≤ c+d, show m ≤ the sum of all selector masses and hence at least one selector is positive. Do this parametrically in the list of steps, using Lean 4.19 without Mathlib.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-the-signed-prime-host-word-by-one-public-local-relaxation",
+    "captured_at": "2026-12-14T08:59:30+00:00",
+    "head": "c29bea1e87ab8ba64f955df6510ae73bdb6d97d9"
+  }
+}
