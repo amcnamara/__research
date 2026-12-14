@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:36 UTC · Near-linear counting proofs on even matching graphs
+
+[Near-linear counting proofs on even matching graphs](undefined) leave a logarithmic gap between the necessary number of binary products and the cost achieved with reordering. The depth bound is tight in order at bounded degree. Total gate definitions preserve the positive words. This is a proof-system result on a polynomial-time matching decision.
+
 ## December 14, 17:36 UTC · Check the same switches on all exposed sign cylinders
 
 [The common sign comparison](branches/counting-compatible-exposures-before-fixing-the-common-signs.md) uses the uniform mass of a tree path to add its risk after the placement is fixed. Count all prescribed paths during placement. Account for the pruned parity equations only when choosing switches. The finite example loses every common signing if this last test is weakened to separate choices.

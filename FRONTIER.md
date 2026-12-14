@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:36 UTC · Near-linear counting proofs on even matching graphs
+
+Twenty-one active minutes including three on prior comparisons. Buss counting, the Krapivin–Li–Shi arithmetic abstract and Beneš routing leave a formal binary degree test. At 60 seconds parity missed 16 carry cases. The product fixed all 48 valid histories. The complete signed archive passed 1,099 labelled graphs, four full traces, four matched repairs, explicit complements and the gate clause expansions. Three Lean carry checks are axiom-free. No class consequence.
+
 ## December 14, 17:36 UTC · Check the same switches on all exposed sign cylinders
 
 [The common sign comparison](branches/counting-compatible-exposures-before-fixing-the-common-signs.md) preserves the three-quarter bound with a smaller moment budget. At low budget, 128 trees with overlapping reads exclude every switch although any 127 leave 64. This is a restriction on a common nonnegative representation. The separate graph comparison gives an explicit sufficient order for the finiteness question of Cioabă and coauthors. Grant Friedman's asymptotic obstruction.

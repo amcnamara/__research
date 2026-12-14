@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:36 UTC · Near-linear counting proofs on even matching graphs
+
+[Near-linear counting proofs on even matching graphs](undefined) reduce the product-count gap on these inputs to a logarithmic factor. Both coordinates of a pair of carries are needed in the exchange argument. Keep the ordinary degree transfer when few new products are available. For unrestricted fresh binary gates charge the permutation proof before inferring any lower bound from the graph.
+
 ## December 14, 17:36 UTC · Check the same switches on all exposed sign cylinders
 
 [The common sign comparison](branches/counting-compatible-exposures-before-fixing-the-common-signs.md) verifies the three-quarter degree bound on positive shifts. A pruned vertex halves the chance of a live cylinder per independent parity constraint. The moment order falls from $`256L`$ to $`67L`$. The common switches also work on doubled names. The centered spectral test excludes two-edge cuts in simple cubic Ramanujan graphs from order 100,000, or 160 for bipartite graphs.

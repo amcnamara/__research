@@ -16618,3 +16618,11 @@ experiments/check_one_literal_switch_list_across_distinct_exposures.py	947
 lean/CompatibleExposureLeaves.lean	947
 decision/counting-compatible-exposures-before-fixing-the-common-signs	947
 passage/728d4ee3a1a259e8	947
+experiments/cubic_binary_counts_of_a_permuted_edge_list.py	947
+experiments/proving_the_tutte_deficit_on_the_original_even_edge_bits.py	947
+experiments/read_a_binary_edge_count_proof.py	947
+experiments/check_literal_tutte_counter_proofs_and_equal_degree_repairs.py	947
+lean/ReorderingBinaryCountCarries.lean	947
+branches/near-linear-cubic-counting-proofs-for-the-even-matching-graphs.md	947
+decision/count-the-odd-components-with-near-linear-cubic-edge-proofs	947
+passage/68dc2e4034658941	947

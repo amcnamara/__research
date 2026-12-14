@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Near-linear counting proofs on even matching graphs](undefined) give near-linear monomial cost and logarithmic product depth using fresh binary gates. The same cubic inputs require exponential ordinary binary polynomial calculus size. The checker verifies the complete arithmetic trace without the barrier. The 374-vertex case used 557,107 lines plus 10,098 for separate complements. A checked repair preserves every vertex degree and invalidates the proof.
+
 [The common sign comparison](../branches/counting-compatible-exposures-before-fixing-the-common-signs.md) Family 947. The same switch vector works on all exposed sets by a rank discount on positive cylinders. Independent sign and fixed-charge replays, scalar Lean checks and an explicit two-edge cut exclusion.
 
 Family 947. [The restriction of actual clause parities to pivot names](../branches/placing-the-forced-trial-inside-a-common-affine-restriction.md) transfers the assignment bound at every positive shift after separating the cubic and residual quadratic directions. The public trial must use the pivot names. Consecutive addresses can preserve rejection while changing 78 of 128 scores.
