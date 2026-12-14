@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:35 UTC · Passing beyond local changes of the witness
+
+[The physical clock trial](branches/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock.md#one-move-at-a-failed-junction) eliminates the single local correction as a source of advantage over classical repair. A circuit changing many bits may still have only a short public list of possible accepting outputs per input. A new test should check that list cost and compare terminal success after dephasing, retaining the actual preparation and the complete verifier.
+
 ## December 14, 08:35 UTC · Preserving degree along a path of public restrictions
 
 [Zero defects](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md#what-is-lost-without-a-small-certificate) characterize an unrestricted extension for each pin. Computing complete evaluation profiles can cost exponential time. The remaining question is how to choose a useful restriction and a concise certificate on arbitrary public equations. In particular, ruling out a hyperplane retraction still allows a larger affine slice.

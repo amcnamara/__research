@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:35 UTC · A reversible change of witness on the mounted ring
+
+[One violated junction](branches/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock.md) admits a clean four-state correction. Uniform station success increases fourfold, exactly matching classical correction. On the public lift of source assignments the same gate loses three quarters of the success. Lifts of distinct satisfying source assignments differ at 126 or more stations. Reaching validity from a false canonical candidate takes at least 189 changes. Actual writer outputs attain both bounds.
+
 ## December 14, 08:35 UTC · Preserving degree along a path of public restrictions
 
 [Weighted translations](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md) preserve the same static degree allowance at every certified child. A rank calculation characterizes when unrestricted weights exist. On linked six-bit quadrics the public solver found a witness on each of six positive prints and a conflict on six matching negatives through 10,666 signed clauses. No affine retraction onto a hyperplane works there. Once the block directions are known, whole-block pinning is cheaper.

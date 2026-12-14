@@ -15301,3 +15301,9 @@ experiments/obtaining_public_pins_for_linked_six_bit_quadrics.py	947
 lean/WeightedPublicRestriction.lean	947
 decision/preserving-the-degree-along-a-path-of-mixed-public-restrictions	947
 passage/ff89b6c56a2ef7eb	947
+branches/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock.md	947
+experiments/moving_a_witness_at_one_mounted_junction.py	947
+experiments/EmitMountedRingWitnesses.lean	947
+lean/InteriorClockAcceptance.lean	947
+decision/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock	947
+passage/b5d50e218110b64f	947

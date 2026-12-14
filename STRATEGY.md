@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:35 UTC · Compare the support of the entire accepting calculation
+
+[Restrict the input columns](branches/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock.md#a-classical-comparison-for-a-whole-sequence-of-supported-moves) that can reach a checked witness. Their initial mass bounds success after arbitrary coherent intermediate work. When the initial diagonal can be sampled and each candidate has an efficiently enumerable list covering all its accepting outputs, classical verification of that list reaches the bound. Fixed net Hamming radius on the mounted station register has this property.
+
 ## December 14, 08:35 UTC · Preserving degree along a path of public restrictions
 
 [Lift a child relation](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md#the-moment-test) by taking a parity sum of shifts only on the discarded side. Each nonempty shift moment must have degree strictly below its order. This pays for the branch indicator with no degree increase. The support and moment tests are linear once a polynomial list of shifts and a constant weight degree are available.
