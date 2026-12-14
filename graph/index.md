@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Dense choices with two extra marks](../branches/when-a-dense-choice-sum-can-change-both-marks.md) admit a direct independent selection for small menus, with one possible exceptional slot. Tight cuts give a separate deterministic test on larger projected examples.
+
 Family 947. [The price of overlapping affine covers](../branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md). A single weight per dynamic line gives an additive degree transfer. For acyclic gates the sharp worst weight cost is $`2c-1`$ at positive joint codimension $c$.
 
 Family 947. [Hidden variables for a forced public trial](../branches/hidden-coordinates-for-a-public-forced-trial-at-any-margin.md) gives tight zero-hidden counts and a matching grouping construction for exact versus forced decisions. The same activation cube distinguishes signs with no margin hypothesis.

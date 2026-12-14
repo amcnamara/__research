@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:58 UTC · Dense binary choices before and after projection
+
+[Independent differences from different menus](branches/when-a-dense-choice-sum-can-change-both-marks.md) recover a tuple or prove impossibility before finding either mark when each slot offers at most three choices and every projected cut has at least seven edges. A single slot can carry both extra bits. Trying that slot restores the full basis in the remaining span.
+
 ## December 14, 16:58 UTC · The price of overlapping affine covers
 
 [The price of overlapping affine covers](branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md) preserves linear degree on even matching graphs and signed choices despite arbitrary depth and sublinear AND count. A joint affine cover of sublinear codimension suffices even with more ANDs. Both literal Hall traces replayed at degree twelve on the six-bit control.

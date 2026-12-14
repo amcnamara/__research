@@ -16487,3 +16487,10 @@ lean/AffineCellProofTransport.lean	947
 branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md	947
 decision/weight-reused-binary-proof-lines-on-a-joint-affine-cover	947
 passage/c5dcd094812b7b84	947
+branches/when-a-dense-choice-sum-can-change-both-marks.md	947
+experiments/spanning_dense_menu_differences_before_finding_the_projection.py	947
+experiments/choosing_both_marks_after_conditioning_on_a_tight_cut.py	947
+experiments/testing_recovered_marks_on_dense_triangles_and_tight_cuts.py	947
+lean/DenseMenuRankLoss.lean	947
+decision/changing-both-marks-without-changing-a-dense-incidence-sum	947
+passage/d2b674ac3a3244c4	947

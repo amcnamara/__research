@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:58 UTC · Dense binary choices before and after projection
+
+[One cut in a block of the expanded routes](branches/when-a-dense-choice-sum-can-change-both-marks.md#application-to-the-supplied-projection-of-the-expanded-routes) recovers exactly three totals from the supplied plane. When block sizes vary the projected vertex stars can have different weights. Can short dependencies recover the actual port pairings directly?
+
 ## December 14, 16:58 UTC · The price of overlapping affine covers
 
 [The price of overlapping affine covers](branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md) reaches the sharp weight bound for ordered gates. A selector of a violated clause can have constant certificates and many valid answers. Can simultaneous equations with one unique answer on every Boolean word supply the same transfer without a gate order?

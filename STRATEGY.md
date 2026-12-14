@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:58 UTC · Dense binary choices before and after projection
+
+[Find the menus causing a maximum rank loss](branches/when-a-dense-choice-sum-can-change-both-marks.md#charge-lost-rank-to-projected-cuts) by alternating exchanges. A minimum cut exceeding twice the edge contribution of any slot by a fixed factor leaves a quotient of dimension linear in the hidden dimension. This permits logarithmically many hidden marks. With large menus, try tight cuts and a vertex potential on the remaining matching graph.
+
 ## December 14, 16:58 UTC · The price of overlapping affine covers
 
 [The price of overlapping affine covers](branches/how-much-a-joint-affine-cover-costs-in-a-reused-binary-proof.md) uses an actual parent degree when multiplying after cancellation. At the first nonlinear gate both operand tests together reduce every surviving codimension. Check the last split before charging two tests. Size still depends on the full name count.
