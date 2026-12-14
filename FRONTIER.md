@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:29 UTC · What remains after recovering both directions
+
+[A four-vertex matching comparison](branches/keeping-both-marks-after-the-graphic-quotient.md#how-much-is-left-in-one-component) separates feasible marks from their affine hull. The single-component case retains arbitrary two-parity matching even with many rigid projected triangles. Does bounded graphic degree together with removal of every period force a smaller problem?
+
 ## December 14, 16:28 UTC · Test small shifts on planted clause rows
 
 [The simultaneous factorization](branches/decision-faces-for-the-public-clause-activations.md) lets a decision body choose its shift. Test whether conditional Fourier control on the planted set can replace an additive error by a loss proportional to the mass of a partial assignment. Include zero-mass prefixes and the cost of high-degree terms.

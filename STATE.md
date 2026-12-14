@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:29 UTC · What remains after recovering both directions
+
+[Independent changes of matching components](branches/keeping-both-marks-after-the-graphic-quotient.md) recover every attainable two-bit mark deterministically with one-bit tests when at least two components vary. Projected duplicates can be tested by forcing a pair of lifts. A single varying component can have exactly three totals even when six other components force the recovered projection.
+
 ## December 14, 16:28 UTC · A decision test on activated zero faces
 
 [The public face test](branches/decision-faces-for-the-public-clause-activations.md) uses the violation counts on all assignments consistent with the pins. Granting Hrubeš's monotone separation theorem, a width $r$ factorization after a positive shift has exact positive rational factors of width $`r+1`$ at a dyadic shift at most half as large. The grid cost depends on width, entry magnitude and shift. Two irrational controls and 46,080 planted comparisons passed. Constructing the test remains open.

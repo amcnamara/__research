@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:29 UTC · What remains after recovering both directions
+
+[Select a maximum independent set of actual changes](branches/keeping-both-marks-after-the-graphic-quotient.md#when-independent-changes-fill-the-mark-space), taking at most one per component. With $h$ binary marks this either covers the whole feasible affine hull or leaves fewer than $h$ components after quotient. A remaining general test admits one-sided polynomial witness recovery by signed Pfaffians.
+
 ## December 14, 16:28 UTC · Keep the precision in a common decision test
 
 [Exact factor correction](branches/decision-faces-for-the-public-clause-activations.md) turns real existence at an inverse-exponential shift into polynomial bit descriptions when width and exponent are polynomial. Charge uniform acquisition separately. The direct planted CSP lower applies to a specified gap. Even on the four-name public trial a new positive point preserves all decisions while making the minimum false loss arbitrarily small.

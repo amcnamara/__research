@@ -16387,3 +16387,10 @@ lean/CorrectingAnActivationFactor.lean	947
 experiments/check_activation_faces_on_public_matrices.py	947
 decision/pricing-decision-only-faces-of-the-public-activation-system	947
 passage/ebde18ff2b1c06ac	947
+branches/keeping-both-marks-after-the-graphic-quotient.md	947
+experiments/retaining_both_marks_on_projected_choice_menus.py	947
+experiments/transferring_single_bit_answers_between_matching_components.py	947
+experiments/comparing_two_marks_after_the_same_signed_choice_projection.py	947
+lean/TwoColourMenuLifts.lean	947
+decision/choosing-duplicate-and-square-offers-under-two-supplied-parities	947
+passage/4af1ea4c769c0a57	947
