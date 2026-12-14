@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:07 UTC · A packet test after the equal-profile swap
+
+[Three sites touch both short packets](branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md) before the exchange of positions five and six, and none afterwards. The diagonal test therefore decides the two cases left together by signed occurrence counts. A separate literal replay extended both marker values at both fixed signs on the changed input.
+
 ## December 14, 09:05 UTC · Original mark activity and optimized native loss
 
 [Two unsplit preparations](branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md) have exponentially small joint probability of heralding and passing on a typical signed socket lift. Independent reversal of the signs on each exterior pair is essential to the particular entropy estimate. The threshold calculation permits outright frequency permutations and one informed site edit in thirty thousand.

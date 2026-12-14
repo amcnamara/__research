@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:07 UTC · Which tags are paired at a shift?
+
+[Terminal components](branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md) suffice for both equal-profile orders because of their final block positions. For general checks test whether the affine forms recover the ternary tag permutations on each control half. A signed packet system would avoid the need to guess that final order.
+
 ## December 14, 09:05 UTC · Price the next physical preparation step
 
 [The original one-factor preparation](branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md#the-unsplit-readout) now has a typical-input obstruction at the actual native loss after coherent changes of syndrome. The same kernel estimate covers post-measurement translation on the usual thinning. Preparing a cold profile or implementing a projection between noisy temperatures remains open.

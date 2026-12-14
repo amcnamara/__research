@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:07 UTC · Cutting every shift
+
+[The cover of a ternary line](branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md#a-ternary-line-has-three-repeated-points) by three repeated events forces them all into its own packet. Alongside the earlier quinary test this detects short end packets by component size. Larger ones can split, but even a union of their pieces misses the two target sizes.
+
 ## December 14, 09:05 UTC · Charge a measured profile by its kernel
 
 [The retained kernel fits all three margins](branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md#choosing-another-retained-preimage). Even an exhaustive search after measurement among preimages of that particular retained profile cannot remove these obstructions on the typical event. The bound needs a qualifying matrix or a controlled list of them.

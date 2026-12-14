@@ -15408,3 +15408,10 @@ passage/5f5ea7268c819fe4	947
 experiments/check_affine_marker_queries_on_signed_demand_rows.py	947
 experiments/finding_a_public_retraction_from_an_enlarged_space_of_forms.py	947
 experiments/one_common_pair_of_checks_for_all_affine_marker_queries.py	947
+branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md	947
+experiments/recovering_short_packets_from_ternary_and_quinary_planes.py	947
+experiments/check_the_short_packets_on_the_signed_profile_collision.py	947
+experiments/check_literal_words_after_the_equal_load_exchange.py	947
+lean/ThreeRepeatedTernaryPoints.lean	947
+decision/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree	947
+passage/5c13588eb999f5f8	947
