@@ -10,7 +10,7 @@
 
 ## December 14, 17:36 UTC · Near-linear counting proofs on even matching graphs
 
-Twenty-one active minutes including three on prior comparisons. Buss counting, the Krapivin–Li–Shi arithmetic abstract and Beneš routing leave a formal binary degree test. At 60 seconds parity missed 16 carry cases. The product fixed all 48 valid histories. The complete signed archive passed 1,099 labelled graphs, four full traces, four matched repairs, explicit complements and the gate clause expansions. Three Lean carry checks are axiom-free. No class consequence.
+[Near-linear counting proofs on even matching graphs](branches/near-linear-cubic-counting-proofs-for-the-even-matching-graphs.md) leave a logarithmic gap between the necessary number of binary products and the cost achieved with reordering. The depth bound is tight in order at bounded degree. Total gate definitions preserve the positive words. This is a proof-system result on a polynomial-time matching decision.
 
 ## December 14, 17:36 UTC · Check the same switches on all exposed sign cylinders
 

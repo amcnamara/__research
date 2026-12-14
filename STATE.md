@@ -10,7 +10,7 @@
 
 ## December 14, 17:36 UTC · Near-linear counting proofs on even matching graphs
 
-[Near-linear counting proofs on even matching graphs](undefined) reduce the product-count gap on these inputs to a logarithmic factor. Both coordinates of a pair of carries are needed in the exchange argument. Keep the ordinary degree transfer when few new products are available. For unrestricted fresh binary gates charge the permutation proof before inferring any lower bound from the graph.
+[Near-linear counting proofs on even matching graphs](branches/near-linear-cubic-counting-proofs-for-the-even-matching-graphs.md) give near-linear monomial cost and logarithmic product depth using fresh binary gates. The same cubic inputs require exponential ordinary binary polynomial calculus size. The checker verifies the complete arithmetic trace without the barrier. The 374-vertex case used 557,107 lines plus 10,098 for separate complements. A checked repair preserves every vertex degree and invalidates the proof.
 
 ## December 14, 17:36 UTC · Check the same switches on all exposed sign cylinders
 
