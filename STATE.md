@@ -8,6 +8,18 @@
 
 [The signed clause reader](branches/one-private-demand-block-behind-a-numbered-clause.md) at `d7aee9e0` gives $`\Omega(D)`$ classical and coherent lookups to decide the enlarged base SAT instance on $D$ blocks. Every private symbol can be read in $`2s`$ calls, where $s$ is its digit count. All unsigned triples agreed at both tested lengths, ten assignments passed full signed checks and 530 numbered reads recovered 53 symbols on the scaled layout. This concerns base-clause queries. Neither a forced mark nor an unrestricted computation bound follows.
 
+## December 14, 10:30 UTC · A small projection can discard the usable guard order
+
+The [ten-bit control](experiments/probing_the_projection_of_a_large_guard_difference_space.py) at `3dd7c8962` already has an ordered subspace of dimension eight in a parent of rank nine. The [one-extra-row recognizer](experiments/recognizing_a_mixed_guard_span_with_one_extra_quadratic.py) at `da8fa3141` confirmed this in a clean replay. All three kernels below have rank eight.
+
+| Mask in the displayed basis | Largest ordered dimension | Consequence |
+|---|---|---|
+| 7 | At most six | The one-extra test rejects. All 192 moving combinations fail to factor. |
+| 2 | Eight | All kernel rows can be ordered. |
+| 4 | Seven | One further row suffices and is necessary. |
+
+This separates choices within one projection. To demonstrate coverage beyond one extra row, use the [separate signed tests](experiments/testing_two_hidden_conditions_on_signed_guarded_triples.py) at `3edbb046c`. On the designated 46-bit space, `wide(14)` reproduced the three projection dimensions 1, 15 and 15. That computation alone gives no chart for the larger input.
+
 ## December 14, 10:29 UTC · Verified search through a Fourier endpoint
 
 [An actual verified pair](branches/finding-a-verified-pair-after-a-noisy-quantum-comparison.md) can be recovered by classical sign queries when at most polynomially many rows or columns have a noticeable fraction of passing partners and the corrected measurement succeeds sufficiently often. The unrestricted comparison and verified Fourier search reduce to each other. A hidden affine set gives a lower bound for query access alone. The argument leaves the public descriptions available for a stronger test.

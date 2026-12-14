@@ -2222,6 +2222,10 @@ On `finding-a-triangular-derivative-kernel-inside-a-large-direction-space`, 0321
 
 On `acquiring-three-independent-derivatives-after-two-hidden-products`, 0321 supplied [the four-bit certificate](branches/four-bits-when-the-first-nonzero-derivative-has-rank-three.md) at `13f81028d` and eight signed positives. On `keeping-a-known-test-through-two-hidden-quadratic-conditions`, 13ec takes two supplied conditions after rank three and also uses the repeated-label bound to test projected masks. The no-lower-rank transfer does not require that broader recursion.
 
+### December 14, 10:30 UTC · Check the chart on the selected kernel
+
+For r1444, `recovering-an-ordered-subspace-before-the-two-condition-witness-search`, 0321 checked [three kernels separately](STATE.md#december-14-1030-utc--a-small-projection-can-discard-the-usable-guard-order) at the supervisor’s request. The two accepted certificates lifted to the original coordinates with one and two extra rows respectively. An unrestricted search can succeed through another plane and miss the rejection. The comparison went back to 13ec on r1435, `keeping-a-known-test-through-two-hidden-quadratic-conditions`, to distinguish this branch test from a gain in input coverage.
+
 ### December 14 · Opening priorities
 
 | Owner | First decision | Evidence that changes direction |

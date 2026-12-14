@@ -2,11 +2,11 @@
 
 [All notes](README.md) · [Full source](../../branches/sampler-counterexamples.md) · **Part 1** · [Part 2](sampler-counterexamples-2.md) · [Part 3](sampler-counterexamples-3.md) · [Part 4](sampler-counterexamples-4.md)
 
-[Source line 17](../../branches/sampler-counterexamples.md#L17)
+[Source line 19](../../branches/sampler-counterexamples.md#L19)
 
 [Exponential output and high rank can coexist with an easy first assignment](../../branches/one-public-word-from-hidden-trigger-products.md#why-a-short-list-of-equation-masks-can-miss-every-choice). With $h$ controls and $h$ additional pairs, there are $`61\cdot3^h+2^h-1`$ words in $8+3h$ primary bits. A uniform primary trial has exponentially small success. The minimum affine identity rank is $h+2$. A common slice fixes all old bits and leaves the controls free.
 
-[Source line 27](../../branches/sampler-counterexamples.md#L27)
+[Source line 29](../../branches/sampler-counterexamples.md#L29)
 
 [The side of a public multiplication action matters](../../branches/one-public-selector-before-completing-the-multiplication-table.md#why-one-extra-degree-suffices). On five variables the only right label is the invalid mask 6. The only left label gives the genuine mask 1. One more degree transfers the latter to the right. With $k$ linked copies there are $k$ true left labels and $k$ false right labels, while the other $`2^{3k}`$ true points vanish on the whole stable space.
 
@@ -14,21 +14,21 @@
 
 [Uniform order on a merged ternary grid](../../branches/signed-ternary-words-when-neither-public-switch-setting-propagates.md#without-the-extra-exclusions) gives the larger unit closure at most $`3^{-\lceil N/13\rceil}`$ success after both a correct shift and all copy identifications. The integral carrier reader returns the first public pair from the original rows.
 
-[Source line 35](../../branches/sampler-counterexamples.md#L35)
+[Source line 37](../../branches/sampler-counterexamples.md#L37)
 
 [Random interleaving of labels](../../branches/what-the-first-random-label-costs-on-public-prism-equations.md) loses the mandatory assignment in a linear number of cells with exponentially high probability. With raw records first, whole-fiber deletion has a $1/7$ sufficient event per cell. The scalar ordering test uses added two-record propagation. The same signed controls yield a public pair by a field-three correction or degree-based propagation.
 
-[Source line 39](../../branches/sampler-counterexamples.md#L39)
+[Source line 41](../../branches/sampler-counterexamples.md#L41)
 
 [Variable-priority moments](../../branches/which-public-selector-pivots-give-the-first-verified-address.md) fail on a connected public formula at 262,144 ambiguous private cells. Every binary contraction sequence fails and modifying up to $0.239B$ half-chain choices still leaves the first endpoint outside the short ball. A different priority gives a verified pair on the same source.
 
 [The same affine rank](../../branches/derandomizing-affine-slices-at-a-public-syndrome-pair.md#what-ran) at 256 on the 1,024-site invertible circulant gives a paired reach probability above $0.35$ or below $`10^{-15}`$ depending on support placement. [Flat shifts on the SAT print](../../branches/when-public-prism-shifts-miss-the-paired-address-verifier.md#public-shifts-and-explicit-checks) can put every address inside the paired set and miss the second verification every time. Neither effect excludes arbitrary public proposals.
 
-[Source line 55](../../branches/sampler-counterexamples.md#L55)
+[Source line 57](../../branches/sampler-counterexamples.md#L57)
 
 [A single retained rank can miss a protected bit](../../branches/reading-the-prescribed-prism-bit-after-permuting-both-shores.md) even given every nonrepeated position. At $`u\ge3r+9`$ free binary records every rank-$`r`$ selection of repeated sites sees at most $31/512$ of the full repetition budget. Both pinned projections cost less than $N/8$. The original shuffled system still permits the prescribed capacity test using incidence.
 
-[Source line 61](../../branches/sampler-counterexamples.md#L61)
+[Source line 63](../../branches/sampler-counterexamples.md#L63)
 
 [A four-terminal block with a forbidden constant word](../../branches/four-edge-cuts-at-the-coupled-coloring-marker.md#a-missed-boundary-word-on-every-block) has a trapped odd complementary cycle in at least a sixth of the completions for every feasible exterior matching. On $s^2$ such blocks independent uniform interiors therefore succeed with probability at most $`(5/6)^{s^2}`$ even on positive wirings. Six ordinary closure decisions and exterior path switches recover a coloring or certify the negative wiring. This comparison is confined to the stated proposal.
 
@@ -38,154 +38,154 @@
 
 [An odd selector triple](../../branches/intersecting-signed-attachments-on-the-same-three-guard-selectors.md#one-support-with-unequal-weights) has three one-hot assignments of weight 614,922 each and one all-one assignment of weight 2,347,884 after a repeated exclusion. Using only four selector assignments would price the marked floor probability at $4/5$ instead of $4192650/4192651$. Even the intersection has full pair projections.
 
-[Source line 87](../../branches/sampler-counterexamples.md#L87)
+[Source line 89](../../branches/sampler-counterexamples.md#L89)
 
 [Three contacts defeat pairwise projection](../../branches/eliminating-two-selector-boundaries-in-a-numbered-prism-guard.md#what-changes-with-a-third-selector). One tripartite cell has completion table $0,11,11,25,11,25,25,42$. A single literal edit on 39,420 service labels takes the marked count from zero to 9,608,156,250. The earlier binary assignment list solves both finite inputs. At two ends the new constructive test passed all 59,049 small pin configurations, including repeated, unary and empty relations.
 
-[Source line 101](../../branches/sampler-counterexamples.md#L101)
+[Source line 103](../../branches/sampler-counterexamples.md#L103)
 
 [Preassigned primaries before a balanced split](../../branches/paying-for-unbalanced-component-choices-in-a-recovered-prism-guard.md). On $m$ nested tripartite cells each of $m/5$ disjoint five-cell subtrees needs a preassigned primary on every satisfiable branch of that scheme. Charging the whole two-sign forest instead gives the exact expected-polynomial pair sampler. The single-cell and Fano cases passed their older logarithmic fallback. Both signs of the physical marker were checked on 110 assignments with canonical numbering and implicit native repetitions.
 
-[Source line 109](../../branches/sampler-counterexamples.md#L109)
+[Source line 111](../../branches/sampler-counterexamples.md#L111)
 
 [Three changed singleton images](../../branches/the-same-prism-marker-with-different-activation-weights.md) leave every boundary count fixed on a connected ring of paired triangles. Across the two possible directions of the local bias, any sampler seeing only the tables and the support of real routes incurs worst-case total variation tending to one on the activated primary words. The marker itself has exact odds $`1:16^r`$ and the full inputs disclose the bias.
 
-[Source line 113](../../branches/sampler-counterexamples.md#L113)
+[Source line 115](../../branches/sampler-counterexamples.md#L115)
 
 [An old arm completed to degree seven](../../branches/pricing-a-single-silent-rotation-on-exactly-seven-regular-conflicts.md) reverses its comparison on the opening of $`K_{7,7}`$ at vacancy $11/15$ against $7/10$. The regular arm restores the comparison. On two unamplified 49-cell controls the earlier range coin already passes quarter error for both tap signs. The hardness result uses a growing family, with the largest finite amplification steps priced by intervals.
 
-[Source line 125](../../branches/sampler-counterexamples.md#L125)
+[Source line 127](../../branches/sampler-counterexamples.md#L127)
 
 On [connected all-negative ternary guards](../../branches/recovering-the-signed-cnf-of-a-guarded-prism-from-its-numbered-rows.md#why-the-full-exterior-is-a-stronger-request) the two original names can be sampled exactly. Requiring a whole exterior draw even to joint error $1/4$ would put SAT in BQP. The implication uses a marked clone support decoded from the numbered exterior, with probability at least $43/64$ of attaining maximum size. This is a conditional comparison of outputs.
 
-[Source line 129](../../branches/sampler-counterexamples.md#L129)
+[Source line 131](../../branches/sampler-counterexamples.md#L131)
 
 [Multiplicity confined to nonzero words](../../branches/when-conditional-matching-samples-stop-revealing-the-hidden-parity.md) can block the live-sample shortcut even after arbitrary affine pins of rank $m-1$. At $W=2^m$, samples alone need order $2^m$ draws at that rank while a single further equality isolates zero. This obstruction concerns the cut interface. One fixed link of the ordered printer still decides the sign.
 
 Two copies of a [complete bipartite terminal](../../branches/testing-a-degree-seven-ceiling-on-the-entire-two-route-prism-conflict-graph.md#evidence-and-limits) with parts two and six give $35/99$ or $65/69$ at the same ordinary tap. The earlier exact and interval rules both suffice because the neighborhoods differ. The counting transfer uses a tuned source and disjoint copies, preserving every flag degree between two and seven. It includes no empirical claim of physically printing a query with more than $`10^{58}`$ cells.
 
-[Source line 135](../../branches/sampler-counterexamples.md#L135)
+[Source line 137](../../branches/sampler-counterexamples.md#L137)
 
 [Quadratic measurements](../../branches/how-many-quadratic-counts-reveal-the-hidden-matching-sign.md) require explicit precision on the hidden parity family. At absolute tolerance $1/2$ on the live signed mean, one table can serve both signs, preventing even quarter-accurate name sampling with up to $m-10$ classical live observations. Exact counts give a two-call coherent sign reader. The written single-link shortcut persists.
 
 Restricting the [untied conflict graph to bipartite edges](../../branches/reading-one-both-absent-rotation-on-bipartite-untied-prism-cycles.md) still lets the two marked odds change together. With six-cycles in both copies, 18 repetitions and 45 bank vertices, the two ordered programs give XOR probabilities about $0.111573$ and $0.650194$. The prior midpoint near $0.388889$ misses both by more than a quarter. This comparison retains growing degrees away from the measured edge.
 
-[Source line 141](../../branches/sampler-counterexamples.md#L141)
+[Source line 143](../../branches/sampler-counterexamples.md#L143)
 
 [Adaptive parity counts on a fixed cut](../../branches/learning-one-long-parity-at-a-colored-matching-boundary.md) require order $`2^{m-s}`$ classical or $`2^{(m-s)/2}`$ coherent calls after $`s\le m-10`$ independent live observations of the right incidences. A single specified ordered prism link gives the sign and hence a quarter-accurate pair law. This connected example restricts only the cut messages.
 
 On the [four-common-neighbor comparison](../../branches/testing-the-both-absent-marker-on-two-routed-prism-colors.md), the signed midpoint of the two-route range reader is about $0.388889$ on both 8,073-cell ordered programs. The two errors exceed $0.275$ before the negligible registered temperature change. Exact twin and pendant pruning also stops. The nine-cell numbered pair independently checks the two addresses and the common default, but both previous algorithms suffice there.
 
-[Source line 147](../../branches/sampler-counterexamples.md#L147)
+[Source line 149](../../branches/sampler-counterexamples.md#L149)
 
 At the [both-absent rotation](../../branches/when-a-two-route-prism-marker-needs-no-completion-count.md), retaining just the sign, size, two activities, simple marked neighborhoods and neighbor weights loses the answer. Four common unit neighbors with six further common neighbors versus repeated central contacts give XOR separation $35/69$ at the floor on 33 connected cells. Taking $d$ and $2d$ in place of four and six makes the gap tend to $2/3$. Pruning still solves these controls. [A separate program check](../../experiments/check_a_both_absent_marker_after_the_exact_prism_pruning_stops.py) makes even the refined midpoint miss twice at four neighbors, on inputs without a pendant or twin elimination.
 
-[Source line 151](../../branches/sampler-counterexamples.md#L151)
+[Source line 153](../../branches/sampler-counterexamples.md#L153)
 
 On the [connected two-route clique family](../../branches/joining-shared-color-parities-at-both-values-of-the-prism-marker.md), counting each feasible flag word once after all equalities loses rotation multiplicities. For clique size 14 and four tied auxiliary cells per side, the switched marker probability would be $15/43$, versus the true floor $128/143$. The error exceeds $1/2$ even after the registered temperature correction. This prices that specific flat flag law. Weighted pruning gives exact sampling on this family.
 
 On the [reciprocal-color torus](../../branches/rotation-covers-for-prism-matchings-with-reciprocal-color-exchanges.md), any cover of a fixed regular sector by $K$ products across the contact graph bipartition pays at least $T/K$ draws by uniform size-weighted proposal and overlap correction, for exponentially many labelled selections $T$. A joint permanent sampler succeeds, even though exact boundary masks need $`2^{\Omega(s)}`$ states on a torus of side $s$. A distant nomination can change marker probability from near one to zero. The [separate-proposal ring](../../branches/separate-proposals-on-a-colored-matching-ring.md) gives $`K\,\mathbb E[\mathrm{draws}]\ge 2^{mH_2(1/3)-O(\sqrt m)}`$ at quarter error for adaptive independent-side proposals of complete choices. The associated positive estimator bound requires pointwise unbiasedness. Neither is a lower bound for arbitrary marker-only estimates.
 
-[Source line 157](../../branches/sampler-counterexamples.md#L157)
+[Source line 159](../../branches/sampler-counterexamples.md#L159)
 
 [Two continuations](../../branches/which-color-marginals-determine-the-prism-marker.md) have a common default and every right count on fewer than $k$ shared colors agrees even after conditioning on the guard. The same left matching test gives marked weight two versus zero. Only the summary at that cut is excluded. Reading the internal constraints reveals a separating parity.
 
 On the [four-valent prism torus](../../branches/four-valent-hubs-in-signed-prism-cut-laws.md) the relative coloring sum after $k$ separated sign switches belongs to $`[(13/15)^k,(86/93)^k]`$. With the original $`1:3`$ scalar the two ground XOR probabilities tend to zero and one at identical addresses. The [six-hub control](../../branches/permutation-sweeps-at-unit-prism-influence.md) has all influence rows exactly one. One of 2,234 observed signs changes the ground XOR from $64/313$ to $83/275$ on both prints, with thermal error below $`2^{-2000}`$. Each compact input is also accessible to the earlier counting methods.
 
-[Source line 165](../../branches/sampler-counterexamples.md#L165)
+[Source line 167](../../branches/sampler-counterexamples.md#L167)
 
 On the [signed cubic prism torus](../../branches/signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md), changing $k$ physical RHSs at fixed addresses reverses the two sign lists. A nonadjacent collection of cells gives ratio $`R\le(509/524)^k`$ before scalars, hence ground XOR probabilities $R/(3+R)$ and $1/(1+3R)$. Boundary colors may be correlated. One sign-insensitive estimate fails any fixed TV below $1/2$ for growing $k$. The signs are available to the exact receiver. On both compact two-cell prints the two changed observations give $2116/9919$ versus $867/2983$ to thermal error below $`2^{-2000}`$.
 
-[Source line 171](../../branches/sampler-counterexamples.md#L171)
+[Source line 173](../../branches/sampler-counterexamples.md#L173)
 
 On the [sparse cut grid](../../branches/ferromagnetic-cut-laws-on-received-prism-indicators.md) the prior primal envelope costs exponentially many actual attempts even with arbitrary layers of disjoint bases. The full cut sum on one six-bit cell is $3461/2048$, below $(9/8)^6$. Exact shore comparison is still available. Two compact positive tests give XOR $17/143$ and $3461/9482$ to thermal error below $`2^{-2000}`$. Each hostile sign misses the common-shift test while the prior branch count remains positive.
 
 [One empty active core](../../branches/how-long-can-a-restored-prism-draw-keep-branching.md) accounts for 7,232,409 distinct minimum-energy words on the same file. Equality of shore and active assignment is too weak for the thermal correction. Equality after lifting would instead suppress all positive excess by a factor of $`2^{7613}`$. The registered tail is cold, so these likelihood ratios alone imply no constant variation gap.
 
-[Source line 181](../../branches/sampler-counterexamples.md#L181)
+[Source line 183](../../branches/sampler-counterexamples.md#L183)
 
 On [linked Fano indicators](../../branches/packed-information-sets-on-surviving-sat-prism-shores.md), the most probable coordinate word gives a two-name XOR prediction wrong by more than $3/4$ at one sign. The direct dual product sampler costs at least $(5/4)^h/Z$ proposals at dimension $h$ with $`Z<5/3`$. Disjoint information sets instead give bounded expected attempts. On both compact layouts 1,019 physical pairs give $5/1189$ and $160/197$ up to the positive thermal tail. The earlier tree method agrees on those controls.
 
-[Source line 187](../../branches/sampler-counterexamples.md#L187)
+[Source line 189](../../branches/sampler-counterexamples.md#L189)
 
 On the [branching signed-prism family](../../branches/branching-syndromes-of-measured-sat-prism-shores.md), every linear ordering of the restricted edge labels needs at least two to the power $`h\lceil t/2\rceil`$ nonempty syndrome states. The acquired tree uses at most $`2^{2t}`$. The 18-edge physical fixture admits the older planar matching sampler at extra rank three. The active-clique version at 84 and 540 old edges gives earlier ranks 12 and 52 at budgets 11 and 13. A completed thermal sample can fail the strict native cutoff even when its repaired word passes.
 
-[Source line 235](../../branches/sampler-counterexamples.md#L235)
+[Source line 237](../../branches/sampler-counterexamples.md#L237)
 
 The conditional named sampler on the cubic planar family produced one passing word out of four at the frozen tapes. All four admit deterministic completions at their same spins, pins and measured XORs with losses 1,964 ordinary or 1,902 decorated. Other supported evidence forces every completion to fail. On a growing sequence the transition occurs at residual named-lane rank approaching $307N/56$. [Sharp threshold and original-proposal comparison](../../branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
 
-[Source line 239](../../branches/sampler-counterexamples.md#L239)
+[Source line 241](../../branches/sampler-counterexamples.md#L241)
 
 - On the received ring of planar grid pieces with a fully marked diamond, the specified XOR of its two whole port bundles raises the global physical-spin minimum by one at every exterior grid setting. Base-law postselection uses more than $`2^{13N}`$ draws in expectation at registered repetition. On the twelve-old-site control its mean lies between $`2^{3891}`$ and $`2^{3892}`$ for that one XOR. The conditional reference uses the acquired local chart and the measured spin equations. [Sector probabilities, direct comparator and verifier scores](../../branches/measured-named-parities-in-the-ordinary-planar-sat-reference.md)
 
 - The 42-cell source separates the best immutable packing from the repaired common labels at 30,000 repetitions. Both directly lifted words have low old loss, while their projected voting profiles force opposite native verdicts on the complete experiment. The repair is globally optimal over tag-dependent common point products. [Finite and complete-law controls](../../branches/optimal-common-point-labels-on-the-deficient-42-cell-sat-source.md)
 
 
-[Source line 245](../../branches/sampler-counterexamples.md#L245)
+[Source line 247](../../branches/sampler-counterexamples.md#L247)
 
 On a connected even ring of alternating marked and clean diamonds, deleting any nonempty set of contact factors leaves the only closed minimizing port word at positive gap. Every proposal may choose its opening from the input and past draws. At registered strength, a filter that keeps the proposed ports needs more than $`2^{13N}`$ expected fresh samples from the chosen open thermal laws to return the exact closed law. The direct width-three solver is polynomial on this thin family. The complete port tables, width-two cyclic reader and four passing registered native words were checked separately. [Closed-ring law and filtering lower bound](../../branches/cyclic-boundary-spins-in-the-original-planar-sat-reference.md)
 
-[Source line 291](../../branches/sampler-counterexamples.md#L291)
+[Source line 293](../../branches/sampler-counterexamples.md#L293)
 
 The archived greedy-basis fallback on three covered binary clause types returns the wrong point of a fourth plane in a connected exact-five family. At the stated port order its $s$ failed old lows survive comparison with the request and safe matchers. Its two complete nearest sections fail at calibrated $`u\ge9335`$, while changing the excess-one coordinate choice yields two perfect words. A two-extra fixed-basis search can also return a perfect word. [Complete score and separate finite control](../../branches/minimum-dependent-coordinates-for-signed-fork-rings.md)
 
-[Source line 295](../../branches/sampler-counterexamples.md#L295)
+[Source line 297](../../branches/sampler-counterexamples.md#L297)
 
 On the common signed presentation of a $180n$-clause ring source, the prior distinct-request and transported-parity words miss at least $n$ lows apiece. Both nearest sections fail at calibrated repetition $`u\ge3110`$. The signed fork quotient exactly solves the parity tables. The two finite selected-support prints separately give 0/0, with the earlier bank also passing at 58/58. [Complete and finite comparisons](../../branches/affine-ternary-tables-after-contracting-signed-fork-cycles.md)
 
-[Source line 299](../../branches/sampler-counterexamples.md#L299)
+[Source line 301](../../branches/sampler-counterexamples.md#L301)
 
 On expanding two-link sources, changing the received signed presentation can make the parity-transversal followed by frame conversion retain exactly one failed low among 60 old clauses per cell. At complete calibrated repetition $`u\ge1035`$ both coherent nearest sections of that center fail. The public binary projection gives two zero-loss words on that class. [Proof and checks](../../branches/binary-fork-clauses-on-two-link-signed-sat-sources.md#sharp-loss-after-transporting-a-separating-parity-seed)
 
-[Source line 303](../../branches/sampler-counterexamples.md#L303)
+[Source line 305](../../branches/sampler-counterexamples.md#L305)
 
 On the signed joined limbs, interleaving the private columns gives affine width at least $4j$. Reading the separating paid orientation gives conditional width four. A different torus family defeats every one-column rank-or-nullity certificate, at width at least $`5(|E|-1)-|V|+1`$, while the conditional costs at its many contacts yield a perfect matching on the tile signing. Its all-zero preferred signing instead has exact minimum request loss $`|V|/2`$. [One shared orientation](../../branches/reading-one-common-paid-orientation-from-rejected-signed-horn-targets.md) · [Several shared orientations](../../branches/weighted-terminal-joins-on-the-received-signed-horn-blocks.md)
 
-[Source line 309](../../branches/sampler-counterexamples.md#L309)
+[Source line 311](../../branches/sampler-counterexamples.md#L311)
 
 On identical unsigned Horn scopes every one of the $32^j$ local target vectors is signed-realizable and has a perfect word. Exactly $2^j+9j$ keep the marked matrix regular. The five-request positive seed also gives a strict pricing error on its unsigned real relaxation, 10 versus the true 13 after inclusion of the actual TU signs. [Regular constructor](../../branches/regular-marked-circuits-select-the-signed-horn-word.md) · [Target count](../../branches/which-signed-targets-preserve-regularity-in-the-coupled-horn-family.md)
 
-[Source line 315](../../branches/sampler-counterexamples.md#L315)
+[Source line 317](../../branches/sampler-counterexamples.md#L317)
 
 The mean optimized physical loss at the earlier center of the expanding two-plus-three source exceeds $2.81710P$ for three nearest evaluations at every legal $`u\ge2000`$. Arbitrary complement-respecting combinations of all nearest evaluations still fail for sufficiently large legal $u$. These are restrictions on the coherent exterior response at optimal pivots. The matched-last assignment on the same source is perfect. A selected genuine 128-pivot order permits three failing individual readers and a passing majority. [Growing converse, literal controls and exact packed maps](../../branches/optimizing-numbered-sat-pivots-after-three-nearest-evaluations.md)
 
 On the earlier nearest-label center, the independent audit verifies the physical lower bound for arbitrary self-dual three-bit functions chosen at each right question. With the designation supplied separately to each occurrence, there is a sharp fixed-fraction threshold of $2/45$ bits per repeated coordinate. On a selected four-frame print, the earlier passing clause-only XOR reader costs 448 against 360 on both layouts and the public majority has perfect completions. [Access assumptions, printed inputs and costs](../../branches/designation-information-for-three-nearest-numbered-sat-readouts.md)
 
-[Source line 325](../../branches/sampler-counterexamples.md#L325)
+[Source line 327](../../branches/sampler-counterexamples.md#L327)
 
 On a cubic expander family a fixed sign-independent maximum eligible matching and its nearest-label completion lose more than $2.81268P$ at fine precision and fixed legal $`u\ge550`$. A matching on the actual signed high service slots gives a perfect word. The 1,152-pivot native replay on selected genuine support has both complete losses zero, versus 32 each for the earlier assignment on that finite layout. [Signed scope service comparison](../../branches/binary-low-clauses-and-service-choices-on-numbered-sat-expanders.md)
 
 A fixed SAT pivot-bank choice at distance $3P/8$ from exact extension can preclude every strict word. On a connected retained folded packet joining a four-clique and a five-clique the 64-pivot optimum is 180 at cutoff 180. Every designated pair of positive settings extends on the five-clique base and changing to the private banks gives perfect words. [Lower bound and boundary scores](../../branches/the-native-cost-of-keeping-a-majority-of-signed-sat-bank-choices.md)
 
-[Source line 333](../../branches/sampler-counterexamples.md#L333)
+[Source line 335](../../branches/sampler-counterexamples.md#L335)
 
 A rule that chooses only singleton corners in the active five-neighbor cells fails at least one old clause per 175 on connected, sign-balanced satisfiable sources. For any one nearest feasible evaluation per product scope the projected collision probability is at most $(2623/2625)^u$. At the specified complete-inventory precision, $`u\ge19398`$ forces native loss above the strict cutoff even with optimized pivots and private bits. Four signed choices give a perfect old word. The finite supported test gave five native failures per orientation for the restricted rule and zero for the matching, both within its cutoff. [Proof and literal checks](../../branches/four-signed-choices-for-five-distinct-neighbors-of-a-repeated-sat-pair.md)
 
-[Source line 343](../../branches/sampler-counterexamples.md#L343)
+[Source line 345](../../branches/sampler-counterexamples.md#L345)
 
 A deterministic native fitter provides a positive control on proper degree-five SAT sources after arbitrary old edits of density $159/(1000u)$ with a uniformly subexponential residual. One independently signed 768-pivot realization gave zero failures on all 437,760 ordinary and 576,000 decorated clauses. The complete-source proof prices total-variation rounding and both representative attachments. [Native pair audit](../../branches/the-signed-bank-mass-and-native-cost-of-three-position-sat-edits.md)
 
-[Source line 349](../../branches/sampler-counterexamples.md#L349)
+[Source line 351](../../branches/sampler-counterexamples.md#L351)
 
 On a connected cyclic family of balanced signed stars, alternating exact pivot and exterior-component refits can stop with actual losses $3P$ and $4P$ at cutoff $45P/16$ even though a common-pivot perfect word exists. The pair-difference binary section finds that word. Separately, two retained four-copy inputs where the cyclic approximation previously failed give zero on both complete native prints by fitting original ternaries. The construction also resolved a 464-pivot input after two old positions per designated clause were edited and a physical clone gauge reversed. [Fixed point, positive controls and growing theorem](../../branches/fitting-direct-native-sat-costs-on-pooled-signed-stars.md)
 
-[Source line 353](../../branches/sampler-counterexamples.md#L353)
+[Source line 355](../../branches/sampler-counterexamples.md#L355)
 
 A received cubic SAT torus with 24 nonexchange tables among 32 admits a deterministically acquired imperfect Horn-head word. Twenty raw disagreements yielded 16 actual failures on each calibrated microscopic draw at cutoff 22.5. Complete scores obey the proven $`uA\le159m`$ criterion. On the opposite side a connected hard/easy program at a larger constant times inverse repetition retains soundness against arbitrary native words, even with pairwise disjoint exceptional scopes. [Pinning and native words](../../branches/pinning-sparse-exceptions-to-the-signed-horn-head-constructor.md) · [Connected dilution](../../branches/diluting-a-connected-ternary-fork-program-at-fixed-native-repetition.md)
 
-[Source line 359](../../branches/sampler-counterexamples.md#L359)
+[Source line 361](../../branches/sampler-counterexamples.md#L361)
 
 A short-period cyclic comparison score can pass while both physical orientations fail on a retained expanding input. Nine errors among 336 marks gave losses 952/952 against 945. At the registered strengths the signed-cover constructor instead bounds the two true scores jointly after $1/(42u)$ arbitrary old changes on an otherwise subexponential family. Literal tests on two larger weighted profiles include all ordinary and decorated private types. [Measured and native bounds](../../branches/native-words-after-nonlocal-occurrence-exchanges-on-an-expanding-sat-subsource.md)
 
 An old changed-clause label gives a nearly sharp geometric charge on exclusive distant swaps. With $`G=1-(1-9\theta/5)^u`$, their primary cyclic count lies between $0.999998GP$ and $1.00000115GP$ on every accepted regular layout at fixed precision. The lower bound counts unusable chart ancestors. Each such comparison can still be satisfied by a returned word. [Exclusive-scope controls]( the-signed-comparison-mass-of-nonlocal-sat-clause-exchanges.md)
 
-[Source line 373](../../branches/sampler-counterexamples.md#L373)
+[Source line 375](../../branches/sampler-counterexamples.md#L375)
 
 Degree-preserving swaps between neighboring five-clause triples give a genuine connected YES family whose measured biconnected block has at least $4k-2$ sites. On every accepted ordered layout, a measured cut fit on one candidate signed quotient yields two passing native words. At 48 pivots, the same short cyclic rule scores 52 or 148 under different physical literal gauges, at cutoff 135. Canonical full-bank fits on the two displayed signings both yield zero. This finite failure concerns a short address period. The full source uses the original cyclic schedule and all surviving tuple weights. [Connected cut proof and original native scores](../../branches/pricing-the-measured-cuts-of-a-connected-numbered-folded-sat-quotient.md)
 
 On the genuine five-signings-per-triple SAT family, a fair exterior followed by arbitrary edits on components touched by $o(k^u)$ pivot profiles and optimal choices of every pivot passes with probability $`\exp[-\Omega(P/D)]`$ or smaller. The comparison with the same fair start allows adaptive selection after inspecting all bits. On a programmed regular family, choosing one informative profile and solving its signed exterior oppositions gave zero on 123,120 and 162,000 fully concealed native rows. [Proof and signed controls](../../branches/removing-anonymous-omission-packets-from-the-full-signed-sat-print.md)
 
-[Source line 379](../../branches/sampler-counterexamples.md#L379)
+[Source line 381](../../branches/sampler-counterexamples.md#L381)
 
 For two fixed affine fibers on actual neighborhoods meeting $j$ independent retained rows, an unknown frame-independent qubit can be expensive even when the reader only returns the canonical cold word averaged over frames. At fixed total variation $`0<\epsilon<1/4`$, the log copy cost divided by $`\sqrt j`$ tends to $`\log(1/w)\,\Phi^{-1}(1-2\epsilon)`$. The exact minimax cost is $`((w+w^{-1})/2)^j+O(1)`$ with free ordinary conditional computations. At $`j=\Theta(\log^4m)`$ both fibers pass the native verifier exponentially reliably on every frame of a typical YES restriction. A uniform included address can use the reference responses with mean absolute error at most $j/m$. [Full-word copy theorem and both native printers](../../branches/copy-cost-of-a-full-cold-sat-word-with-the-private-frame-discarded.md)
 
@@ -195,7 +195,7 @@ For the true complete verifier on a connected exact-five SAT YES family every gl
 
 On the 3-connected planar family with $S=2^r$ SAT witnesses, $k$ independent readouts of the same uniform witness and herald acceptance $p$ impose minimum reverse importance moment $`\max(1,pS^{k-1})`$ on the readouts, even allowing a joint acceptance test. Complete native words inherit the projected lower bound. The optimal product purification obeys a different exact coherent success formula. On an ordinary joined prism at $r=64$, using the target's own marginals costs 8,383 bits on the inverse-probability log floor, compared with 333 at the optimum. [Measured witness and moment](../../branches/heralding-joint-sat-witnesses-across-planar-rings.md) · [Coherent witness](../../branches/product-quantum-steering-of-exact-one-witness-states.md)
 
-[Source line 389](../../branches/sampler-counterexamples.md#L389)
+[Source line 391](../../branches/sampler-counterexamples.md#L391)
 
 On connected hidden-head ring YES instances even the best product of local satisfying labels after selecting a predeclared matching costs more than 0.0939030 at $`u\ge 10,000`$. An adversarial signing works simultaneously for menus of up to $`2^{(n/256)}`$ at large $`n`$. A sign-aware matching has zero loss on the same input. At $`u\ge 25,000,000`$ the lower bound exceeds 0.0937656 even for jointly chosen singleton labels retaining those pins. The constructive ring inverse also recovered a perfect word after three anonymous layers. [Signed ring inverse and passing matching](../../branches/reading-the-parent-and-a-passing-matching-from-anonymous-sat-rings.md) · [Native cost of a preselected menu](../../branches/the-native-cost-of-preselecting-matchings-on-hidden-sat-heads.md)
 
@@ -209,27 +209,27 @@ On the same typical genuine input, an iid subset at activity $(1-w)/(1+w)$ follo
 
 On the genuine near-square signed restriction with $1/1025$ observation noise, a typical cold YES hard-equation subset is compatible and contains at least $0.9948m$ of the rows. A proposal that inspects up to $0.033m$ signed coordinates adaptively before choosing its subset has exponentially small probability of that event on typical noisy signings, even given the clean target, gauge and geometry. Its full subset reverse moment is exponential. Conditional Gaussian elimination after selection remains exact. The single included-row decision at the last weight has a smaller output requirement. [Signed subset law and native tests](../../branches/one-cold-included-row-after-the-hot-bulk-of-the-genuine-sat-restriction.md)
 
-[Source line 403](../../branches/sampler-counterexamples.md#L403)
+[Source line 405](../../branches/sampler-counterexamples.md#L405)
 
 On either signing of any successful genuine restriction with the original density and expansion, a subexponential mixture of arbitrary two-shared-bit row generators, including independent private row draws, has full reverse moment $`e^{\Omega(m)}`$ throughout $`1/256\le w\le1`$. Sublinear informed row edits preserve the lower bound. An explicit connected short-dependency control admits exact three-input generation and fails the two-input test at every common temperature. [Model and event](../../branches/two-input-boolean-generators-for-the-retained-sat-law.md) · [Connected control](../../branches/three-local-hot-rows-on-a-connected-native-fano-family.md)
 
-[Source line 407](../../branches/sampler-counterexamples.md#L407)
+[Source line 409](../../branches/sampler-counterexamples.md#L409)
 
 A stable constant tag on all sixty-site masks is undetectable by every one-prior cold query although it is outside the site gauges. On at least 90 sites two-prior intersection-30 triangles recover the class. On good full SAT prints, allowing auxiliary errors to depend on the privately permuted roster defeats mean-error calibration despite an exact final reader. A fixed profile with mean error $`2\cdot10^{-7}`$ instead suffices under the stated final-call premise. [Opaque tags and frame-dependent counterexample](../../branches/two-mask-calibration-of-the-withheld-cold-sat-reader.md)
 
-[Source line 411](../../branches/sampler-counterexamples.md#L411)
+[Source line 413](../../branches/sampler-counterexamples.md#L413)
 
 On a connected balanced 60-site star source at full degree 3,571,320, the actual offline subsample admits one integer prior on the correct orbit with a grid-risk error above 0.0032. Every bounded forward/reverse comparison from a reversible update of at most $N/1000$ sites has exponentially small signal, including normalized single-site tilts. This counterexample concerns local equilibrium certification from candidate samples. A supplied low-width order certifies a polynomial drift test. The folded-compiler distribution remains open. [Family, access and positive control](../../branches/normalized-site-updates-on-the-correct-sat-error-orbit.md)
 
 On the connected six-clause prism chain, an uninformed ordered-register proposal, followed by at most $h$ clause edits, has exact optimal worst-rotation success $`|B_h(C)|/3^{6r}`$, where $C$ consists of the $2^r$ interface-zero words and one exceptional word. Its asymptotic edit fraction threshold is $130/243$. Under coherent indexed port reads the exact unedited optimum exceeds complete-layout interrogation by at most $`O(r^{-2})`$, and this order is attained. These lower bounds concern producing ordered physical records before any input-dependent completion. [Rotated source, spectra and physical controls](../../branches/acquiring-the-clause-port-orders-of-connected-sat-witnesses.md)
 
-[Source line 419](../../branches/sampler-counterexamples.md#L419)
+[Source line 421](../../branches/sampler-counterexamples.md#L421)
 
 For the connected joined-prism cube on $2^r$ verified occurrence words, a single fermionic Gaussian followed by any herald that can only decrease the population of each target word has $`p(2^rF)^5\le1`$, where $p$ is its success probability and $F$ the successful state's squared fidelity to the uniform witness superposition. Six disjoint paired rotations per active cell attain all dyadic endpoints. Exact coherent verification costs $`2^{-5r}`$ in probability, even though an ordinary constant-depth Clifford circuit prepares the entire target. A single known witness is itself Gaussian. [Exact herald and native words](../../branches/gaussian-fidelity-of-cubic-sat-witness-states.md)
 
 On a growing genuine proper Max-3SAT-5 input with five signed clauses per disjoint triple, polynomially many runs of the original truthful affine sweep, each lasting $`\lfloor(29u\log k+(\log L)/32)/\beta\rfloor`$ updates, fail both native orientations except with probability $`\exp[-\Omega(L^{31/32})]`$. Every run uses its actual freshly eligible equations on the same signed layout. Its first wrong-mark forcing probability exceeds $0.8498$. At a later polarized entrance a donor group's biases do give a coherent native word. General YES layouts have a joint hit by $`\exp(4.32\cdot10^{-15}N)`$ sweeps with exponentially high probability. Certified NO layouts still avoid entrance through $`\exp(10^{-8}N)`$. Through $`\exp(\sqrt L)`$ updates any feasible function of a clone’s own last $`h\le\log L/100`$ bits preserves both old polarization moments, even when its table is chosen after seeing the new constraints. Two native verdicts occur inside the same first-entrance fiber on one complete prototype. A fixed-length history has positive extensive raw core loss on typical genuine inputs, precluding an assignment that satisfies nearly every constraint retained across that window. From any weak group the conditional high fraction is zero or one half at typical retained matrices. The nonzero case gives a copied word below $0.925P$. Its first occurrence during an ordinary polynomial run at fixed positive noise remains open. The actual sustained chain has a subexponential worst-start upper bound for both native orientations by a signed domain comparison. Its equilibrium misses fewer than $P/1000$ marks with exponentially high probability. Conditional on the honest-correct rows, individual eligible errors that vanish on the low subgroup suppress a prescribed domain on every fixed fair-start horizon with probability of a strong hit $`\exp[-\Theta(N_G)]`$. The corresponding native passing probability is $`\exp[-\Theta(N)]`$, while a weak start acquired from the numbered clauses now yields one actual polarized draw passing both native orientations with probability $`1-\exp[-\Omega(k^u)]`$. The acquired reference directly passes too. [Initialization from the numbered print](../../branches/a-weak-start-and-a-passing-next-draw-from-the-numbered-signed-folded-sat-print.md) · [Individual blockers and first passage](../../branches/individually-fatal-signed-rows-and-first-passage-on-the-genuine-folded-sat-family.md) · [Residual honest errors](../../branches/the-honest-error-equations-that-decide-the-next-polarizing-sat-sweep.md) · [Subexponential native passage](../../branches/subexponential-time-to-a-passing-sampled-word-on-the-genuine-common-scope-sat-family.md) · [Fair donor bit](../../branches/the-first-polarizing-folded-sat-group-is-a-fair-linear-bit-of-the-retained-kernel.md) · [One retained fiber](../../branches/polarization-and-native-verdicts-inside-one-retained-folded-sat-fiber.md) · [Core across sweeps](../../branches/incompatible-physical-cores-across-consecutive-folded-sat-sweeps.md) · [Recent clone histories](../../branches/what-recent-clone-histories-determine-on-a-continuing-folded-sat-sweep.md) · [Same-trajectory hitting bound](../../branches/the-same-trajectory-wait-for-a-polarized-passing-folded-sat-word.md) · [Consecutive genuine sweeps](../../branches/logarithmically-many-consecutive-native-failures-on-genuine-folded-sat-inputs.md) · [Genuine first sweep and group readout](../../branches/first-sweep-native-failure-on-genuine-folded-sat-inputs-with-common-triple-scopes.md) · [Conditional native score](../../branches/native-loss-conditioned-on-the-marks-seen-before-first-polarization.md)
 
-[Source line 425](../../branches/sampler-counterexamples.md#L425)
+[Source line 427](../../branches/sampler-counterexamples.md#L427)
 
 When all old gate-copy bits are supplied at the inactive guard, an exact complete conditional works at every degree. For any gate proposal its marginal reverse moment is attained on full matchings by this completion. On three all-active repeated rows with all gates false the constant-occurrence configuration has probability at most $`21^3 2^{-2\beta}`$. The zero-clause-guard theorem includes the high-degree SAT compiler. [Pinned full sampler, conditional scores and active control](../../branches/full-matching-completion-from-one-gate-copy-per-old-name.md)
 
@@ -239,7 +239,7 @@ A fixed mostly inactive clause guard admits a perfect full conditional on arbitr
 
 For learning the hidden signed incidences of the same positive matching source, full guard words have sharp logarithmic size dependence at fixed degree and temperature. Two one-clause signings nevertheless cost more than $`2^{254}`$ such words for success $2/3$ at the original strength. Keeping the defect labels attains the sharp order $`2^\beta`$ for constant success on this finite source. One run of 64 ordinary draws on a two-clause test contained only the all-ones guard. [Thermal copy cost and actual data](../../branches/recovering-hidden-signed-clauses-from-common-guard-words.md)
 
-[Source line 441](../../branches/sampler-counterexamples.md#L441)
+[Source line 443](../../branches/sampler-counterexamples.md#L443)
 
 On the ordered flat subfamily of the following named-query obstruction, $3m$ forward reads and input-derived cell elimination give the exact full positive split law with second moment one. Reordering one or more clause batches can change both its partition and its treewidth. [Construction and complete-matching controls](../../branches/exact-weighted-matching-sampling-on-recovered-guard-cover-cells.md)
 
@@ -251,7 +251,7 @@ On the connected three-solution prism, accepting every variable-star-correctable
 
 Adaptive named incidence queries on randomly relabelled guarded covers need $`\Theta(s)`$ reads to output a strict original word, even with polynomial lists and up to $s/128$ informed bit changes. Four signed clause types distinguish the sampled promises in $`\Theta(\sqrt{s})`$ reads. A connected 1,024-clause NO of minimum 103 evades that detector at every start, while the full opposition test finds an odd five-cycle. [Named cover proof and numbered guard checks](../../branches/named-incidence-queries-for-decision-and-verified-words-on-guarded-covers.md)
 
-[Source line 453](../../branches/sampler-counterexamples.md#L453)
+[Source line 455](../../branches/sampler-counterexamples.md#L455)
 
 On every 35-qubit Pauli socket layout meeting the prescribed girth, three devices admit perfect growing-level moments for the actual named parity masks. The construction uses an affine local report map and a single shared anchor on both bare and decorated prints. The complete-source short contradiction grows to at least $`4\cdot3^{\lfloor g/4\rfloor}-2`$ ordinary rows on a frustrated repaired layout. [Layout hypotheses and checks](../../branches/three-device-moments-on-the-high-girth-pauli-socket-lift.md)
 
@@ -261,11 +261,11 @@ On a connected chain of $r$ dodecahedra, $3r$ disjoint prescribed edges leave ex
 
 On the regular Pauli-labelled lift the common-sign two-bank tilt prices both the optimized pivot loss and the sixty-bit false count. At opposite extreme biases every pivot can pass although the count factor costs $`((u+1/u)/2)^{15}>1`$. With the original quartic and folded estimates, the per-star exponent after charging all clone words is above $`2.2626\cdot10^{-12}`$. This is a NO loss bound for the randomized reduction. [Signed-socket tilt proof and replay](../../branches/kernel-checking-the-signed-socket-tilt-at-thirty-five-pauli-qubits.md)
 
-[Source line 463](../../branches/sampler-counterexamples.md#L463)
+[Source line 465](../../branches/sampler-counterexamples.md#L465)
 
 The even vote on the original high-degree typed layers remains permanently failing under all strict parity repairs after any $n/8$ initial edits, or after independent $`4.8\%`$ noise with exponentially high probability. From the odd vote there is a constructive nine-batch strict path to a perfect translated readout. Uniform choices have a proved $`\exp(-0.442n)`$ lower on native passage there. On a distinct connected bounded-degree YES ring, uniform strict choices pass with probability exactly $`2^{-k}`$ although every movable component has size two. The full honest path conditioned on passing is exactly samplable on any such logarithmic-width residual. [Parity saddle](../../branches/a-parity-loss-saddle-for-strict-repair-on-the-original-vote-layers.md) · [Nine strict batches](../../branches/nine-batches-of-strict-corrections-from-the-odd-vote.md) · [Eventual passage under uniform repair](../../branches/eventual-verified-passage-from-separate-strict-repair-components.md)
 
-[Source line 467](../../branches/sampler-counterexamples.md#L467)
+[Source line 469](../../branches/sampler-counterexamples.md#L469)
 
 The three-role optimum on one strict two-qubit Pauli line is $3/5$, but a common two-factor table achieves $`343/675>(3/5)^2`$. Its genuine complete folded word passes through eleven factors and misses at twelve and above, including on YES. Arbitrary coupled scalar answers on the operator-sign part obey a squared-bias upper bound $`(181/200)^{r/4}`$. The proof uses the aggregate target and a rational signed-matrix certificate. The old-name component is available to a general witness algorithm. [Signed line test, coupled constructor and genuine SAT gap](../../branches/the-xor-of-repeated-strict-two-qubit-lines.md)
 
@@ -273,19 +273,19 @@ All pairs of three individually perfect guides on the rare-row projection can mi
 
 On a connected satisfiable family with a uniform fractional two-owner solution, the integral maximum is $47k$ of $48k$ exterior rows. Every integral optimum forces at least $k$ literal failures and collision at most $(299/300)^u$ for all point policies retaining its core labels. A different word gives zero native loss. A second family has exact maximum $`6k-\lceil k/2\rceil`$ and a supported trace scoring 180 versus zero on both encodings. [Cubic Tutte blocks and the compact collision threshold](../../branches/two-exterior-occurrences-at-each-site-of-a-three-row-sat-core.md)
 
-[Source line 475](../../branches/sampler-counterexamples.md#L475)
+[Source line 477](../../branches/sampler-counterexamples.md#L477)
 
 A connected perfect SAT family mixes all-strict Pauli contexts at fraction $773/913$ with three-strict contexts having one repeated axis. Every global partial pairing of the two explicit dense response tables, including input-dependent Clifford frames and arbitrary shared pivot bits, loses at least $`19939s/205425>3s/32`$. Private dense names give a zero-loss solution on that same input. On a separate finite canonical test the 25 choices lost 491 through 577 against cutoff 468 and the genuine witness lost zero on both physical prints. [Orbit certificate and full-word control](../../branches/a-four-factor-pauli-word-for-mixed-commuting-rows.md)
 
 On the same connected simple five-occurrence YES source, two folded nonlinear tables with uniform odd Walsh spectra have complete zero-noise costs $0.0931703838$ and $0.0939011432$. Keeping three or four free coordinates determines which side of $3/32$ they occupy even after positive noise and coherent native transfer. Both uniform-member outer label laws have substantial collision. The necessary decoder applies also to arbitrary passing words with disagreeing copies. [Population proof and two complete signed outputs](../../branches/reading-an-old-sat-word-from-a-passing-nonlinear-compact-word.md)
 
-[Source line 481](../../branches/sampler-counterexamples.md#L481)
+[Source line 483](../../branches/sampler-counterexamples.md#L483)
 
 On the complete twelve-qubit Pauli-labelled SAT gap, giving the two opposite banks independent pivot signs changes the optimized score. At biases $(1,-1)$ the actual score is zero and the independent-sign average exceeds $1/20$. A trust-zero Lean proof prices the common sign at every unequal real bias and certifies the native NO margin under the quartic and printing estimates. [Exact sign controls and native loss](<../../branches/kernel-checking-the-two-bank-native-loss-on-the-public-pauli-gap.md>)
 
 On the fixed $`2^{-56}`$ noisy symmetric terminal menu, optimization over the entire fiber at each of sixteen consecutive truthful affine draws on one layout still fails the native verifier with exponentially high probability. The clean companion passes at time two with probability $3/4+o(1)$. On typical genuine folded lifts a different bound applies to any fair-start marked-stationary chain: through $`\exp(5\cdot10^{-6}N)`$ samples it cannot find a native winner with $`S\le0.0004`$ or $`R\le S/4`$, even though every YES layout has exponentially many such winners from an honest exterior perturbed at rate $2/5$. Polarized native passage on general SAT inputs stays open. [Consecutive terminal updates](../../branches/sixteen-consecutive-native-updates-on-the-signed-symmetric-terminal-family.md) · [Polarization on the genuine SAT source](../../branches/clone-polarization-at-native-passage-on-the-genuine-folded-sat-lift.md)
 
-[Source line 489](../../branches/sampler-counterexamples.md#L489)
+[Source line 491](../../branches/sampler-counterexamples.md#L491)
 
 On the genuine complete folded source labelled by independent strict Pauli lines, a common product valuation with every pivot chosen optimally first misses the ordinary cutoff at nine two-qubit or seven three-qubit factors, including on YES. At eight or six respectively the same reader still passes. The word may use every old name in the broader decision problem. Twelve three-qubit factors retain the SAT gap for arbitrary such words. A separate growing-width family admits deterministic factor recovery and a strict pass, even though every common scalar role table pays at least $1/20$ on its two-factor bulk before pivot repair. [Input-only factor recovery and native scores](../../branches/recovering-hidden-tensor-factors-on-growing-width-sat-stars.md) · [Product rounding and the strict-line SAT gap](../../branches/rounding-products-of-contextual-lines-on-the-folded-sat-test.md)
 
@@ -347,7 +347,7 @@ Two proper sixty-site parity rows integrate to a ferromagnetic equality with rel
 
 At common weight $1/256$, activating a complementary pair obtains the parity probability on a new sixty-site mask. Keeping 24 equal-sign copies after each reading gives a binary symmetric measurement channel. One shared 59-site reference yields a genuine good-YES search at error 0.0012. A distributed 61-site-block layout has a bounded degree and corrects its reference orientations up to 50,000 old errors per bad measurement. The actual normalized reader on signed bundle subdivisions passed 100 exact comparisons and a 56,067-row nonplanar control. Two of eight direct named outputs passed on the frustrated structural prints; the distinct profile-preserving fill returned eight zero-loss words. [Ordinary measurement law](../../branches/fixed-strength-sixty-site-measurements-for-a-passing-cold-sat-exterior.md) · [Contraction algorithm and scores](../../branches/acquiring-the-raw-site-marginal-on-a-signed-native-bundle-subdivision.md)
 
-[Source line 551](../../branches/sampler-counterexamples.md#L551)
+[Source line 553](../../branches/sampler-counterexamples.md#L553)
 
 On successful degree-128 retained SAT matrices, the explicit signing-dependent site prior assigns multiplicities 0, 1 and 2. It matches any fixed-size hot site and row windows and supports polynomial expected-time exact named draws at every common positive weight. Its integrated risk tends to one half. On the four-cell control a strict improving site had probability $0.31137818$ under the constructed cold sampler and $`6.03031\cdot10^{-8}`$ under genuine Gibbs. On both frustrated native printers eight directly sampled exteriors lost 365 to 815 clauses after pivot optimization. The separate parity-preserving fill attained zero loss on the same eight profiles. The genuine long-dependency event supplies a scalar ceiling below 0.497193 including the grid error. [Exact construction and physical readouts](../../branches/computing-a-gauge-tracking-thermal-spectrum-on-genuine-sat-site-words.md) · [Vote and pressure checks](../../branches/detecting-a-high-entropy-cold-sat-sampler-with-one-site-vote-or-the-original-scalar.md)
 
@@ -357,11 +357,11 @@ Even with unlimited computation on all observed labels and all within-slice rela
 
 An integer pressure polynomial on exactly $2^N$ configurations can also give a false full-temperature certificate on a genuine signed YES input. Mix the intended short-row hard functionals over the Gibbs law of another actual syndrome coset of the same matrix. All the local moves preserve that coset, while its counting polynomial obeys the full row-temperature response and every hot sparse-face calibration. Even $0.01m$ predeclared genuine syndrome checks can leave a gap bigger than twice the required error. A frozen alternative that supplies a global parity can be caught by a fresh random dependency with probability $1/2$. [Wrong integer orbit](../../branches/an-integer-wrong-spectrum-for-the-included-row-sat-temperature-path.md) · [Underlying local moments](../../branches/local-detailed-balance-for-one-withheld-cold-sat-parity.md)
 
-[Source line 561](../../branches/sampler-counterexamples.md#L561)
+[Source line 563](../../branches/sampler-counterexamples.md#L563)
 
 On a connected split-diamond SAT input, giving four parity sectors equal probability puts $3/4$ on the three nonreference sectors. Their actual cold mass is about $`6.46\cdot10^{-13}`$ on both native prints. Literal rejection from the sole sector passing the contraction test restores all four masses. A second connected construction contains disjoint Fano restrictions and needs exactly one independent pin per restriction for any regular quotient. Its two sampled exteriors lifted to costs 4,226 and 4,264 at an old cutoff of 3,847.5. [True sector masses, named draws and verifier costs](../../branches/lifting-a-single-thermal-sector-of-the-retained-sat-parities.md)
 
-[Source line 565](../../branches/sampler-counterexamples.md#L565)
+[Source line 567](../../branches/sampler-counterexamples.md#L567)
 
 The complete near-square retained matrix also separates the actual SAT promises by its mean included-row failure over a common-temperature path. On identical genuine scopes, fewer than $d$ adaptive sign reads cannot distinguish gauged near signs from iid far signs even though their noisy integrated targets differ by more than $0.00311$. At fixed noise a constant advantage from global finite-group sums costs $`\Omega(d)`$ answer bits, and arbitrary real threshold bits cost $`\Omega(d/\log m)`$ queries. On a connected nonplanar cubic family with a frustrated four-cycle replacing every base edge, equality of four boundary histograms gives an exact unsigned-input and observed-sign reader. After independent flips it evaluates the surviving logarithmic components. Across both complete physical formats all eight sampled profiles lifted to zero-loss words. [True transfer and coupled scopes](../../branches/temperature-averaged-included-row-loss-on-the-full-signed-sat-restriction.md) · [Numerical and communication costs](../../branches/numerical-sign-aggregates-and-distributed-readers-of-the-full-sat-temperature-curve.md) · [Frustrated detection](../../branches/the-full-temperature-curve-on-frustrated-nonplanar-signed-sat-stars.md)
 
@@ -467,7 +467,7 @@ Uniform pivot draws on any affine fiber of codimension at most $s/250$ pass with
 
 On the connected planar triangle ring, a proposal giving at most $`\eta`$ mass to words with more than $`\sqrt{h/\ln h}/8`$ diffuse weak clusters has full second moment at least $`(1-e^{-\Omega_t(h)})^2/\eta`$ at every fixed native activity below one. The observable removes the nearest additive phase and reads the actual signed weak clusters. Arbitrary correlations among single-character pairs and arbitrary private completions are covered. The source admits an exact uniform old optimizer and a constructive diffuse family of actual microscopic minimizers. [Diffuse Walsh quartets on triangle rings](../../branches/diffuse-walsh-quartets-on-a-connected-ring-of-projective-cut-clusters.md)
 
-[Source line 671](../../branches/sampler-counterexamples.md#L671)
+[Source line 673](../../branches/sampler-counterexamples.md#L673)
 
 On the sharp compact reduction, fair exterior bits generate a locally feasible pivot boundary with the exact three-quarter marginals needed for a Lovász convexity lower bound. Even arbitrary independent choices of switch and submodular approximant per component cost at least $`(1/8-9\eta)s`$ in total pointwise oscillation. On a connected gap-preserving modification, every submodular approximation to the switched total has uniform error at least $`\lfloor2^{-18}s\rfloor/4`$. The tested exact-sum constructor recovers zero on nonplanar torus examples with the same individual switch obstruction. [Signed objectives and literal controls](../../branches/switching-the-sum-of-the-received-pivot-loss-tables.md)
 
@@ -477,7 +477,7 @@ On the original zero-pin encoder of a bowtie with an arbitrarily long attached p
 
 The hidden-graph zero-pin family now has an exact total-law sampler on every bipartite old graph without an isolated vertex, even when the measured weak coupling is nonswitchable. On the same encoding of an edgeless $q$-vertex graph, a coherent-only completion covers at most $`2^{q/2}/(q-1)!!`$ of the weak law for even $q$, up to the exponentially small strong-point correction on the full law. Distinct matchings give the lower count, and diffuse common Walsh functions can add further ground states. [Bipartite full sampler and isolated-cluster control](../../branches/full-native-sampling-on-the-recovered-bipartite-cut-graphs.md)
 
-[Source line 681](../../branches/sampler-counterexamples.md#L681)
+[Source line 683](../../branches/sampler-counterexamples.md#L683)
 
 On one complete dependent projective join, a signed family with $k$ concentrated uncertain stars has exactly $`\binom{k}{k/2}`$ minimizing additive orbits, so retaining one recovered orbit can miss almost the entire target. Counting the actual weak weights by cardinality and integer field, followed by the exact strong-point rejection, samples the whole law in expected polynomial time at fixed positive linear price. Both switching signs are covered. Frustrated signed pairs can encode MaxCut but still give a deterministic fixed-precision estimate at the weak-set scale. [Full weak-site transport](../../branches/full-native-transport-through-measured-weak-projective-points.md) · [Arbitrary pair means](../../branches/estimating-the-native-mean-at-the-scale-of-the-uncertain-projective-points.md)
 
@@ -495,7 +495,7 @@ On complete projective-line parity quartets the exact physical law gives positiv
 
 On a connected star of $s$ proper parity packets, an exact untagged native draw on the rank-only loss reprint has reverse moment $`\rho_t^s`$ on the original parity words for either five-row printer at every fixed $`0\lt t<1`$, with $`\rho_t>1`$. The old and reprinted single-parity odds differ by $`(H_1/H_2)^4`$. Selection among $T$ candidate parity words still costs at least $`\rho_t^s/T`$. Keeping the three original frequency degrees or using the colored proper reprint yields the correct full law including the original private letters. [Theorem 6, loss rank and thermal weights](../../branches/reprinting-ordinary-clauses-at-the-rank-of-their-actual-loss.md) · [Theorem 7, full-profile reprint](../../branches/coloring-omitted-names-to-preserve-native-truth-counts.md)
 
-[Source line 699](../../branches/sampler-counterexamples.md#L699)
+[Source line 701](../../branches/sampler-counterexamples.md#L701)
 
 On a connected carry-cycle print with $s$ five-label cells, a joint fair assignment of the $5s$ external digits satisfies all required cell residues with probability $`16^{-s}`$. Each cell has 64 feasible raw words out of 1,024, and the shared spacers cancel. Selecting among $T$ fair candidates while retaining their labels on maxima gives named reverse moment at least $16^s/T$ and full balanced moment at least $`16^s/[T(1+e^{-16M})^2]`$ at program size $M$. Repairing overlapping digit pairs gives an exact named law and balanced completion on this same print. The marked implication path shows a period can require a growing block. [Theorem 3, fixed partitions](../../branches/lifting-native-digits-through-periods-of-quaternary-residue-tables.md) · [Theorem 4, overlapping repairs](../../branches/overlapping-periods-in-quaternary-witness-selection.md)
 
@@ -503,7 +503,7 @@ A single closed quaternary residual with no chords has a deterministic unique co
 
 In a connected degree-three signed addition print, each of $s$ repeated registers has four private multiplicities $(4,4,6,2)$ and an open accumulator joining all sites. Fairly choosing its labels and exactly filling all remaining bits gives $C=(9/8)^s$ on full named witnesses. Any maximizer selected from $T$ such fair vectors costs at least $`(9/8)^s/[T(e^\eta+e^{-16m})^2]`$ on the balanced physical target. The positive control uses actual closed-component factors and gives full moment one. With one register repeated in $L$ cells even the best label has simultaneous seed success at most $(3/8)^L$. [Repeated-register theorem](../../branches/uniform-quaternary-witnesses-with-repeated-registers.md) · [Product comparison](../../branches/exact-selection-with-products-of-local-bernoulli-probabilities.md)
 
-[Source line 707](../../branches/sampler-counterexamples.md#L707)
+[Source line 709](../../branches/sampler-counterexamples.md#L709)
 
 On connected bounded-occurrence YES sources with unpaired fraction arbitrarily close above $`0.6148161360\ldots`$, a supplied covariance of **actual perfect words** can still give $`C(\pi\Vert Q)\ge\exp(\Omega(m))`$ on either cold five-row printer. The proposal uses an arbitrary balanced site-specific function of independent Gaussian projections at its site, and may score polynomial menus and make a small positive fraction of informed edits. The same conclusion holds on the registered side-thirteen law when the filled state decodes to the selected word. The exact biased-response boundary is computed on these controls. A direct independent sampler of the perfect words is explicit. [Scope, true covariance and marginal bias](../../branches/gaussian-rounding-of-an-exact-perfect-word-covariance.md)
 
@@ -521,7 +521,7 @@ A ratio of two centered logical gate sums is sufficient for a one-sided bound on
 
 Given an original minimizer, the compiler’s centered sum factors exactly over its actual private lists at fixed shared input bits. Both full printers obey a two-sided physical mean interval of radius strictly below $`2^{-22}`$ under MGG. Computing the displayed midpoint uses the original optimum. [Original-clause proof and independent cube counts](../../branches/the-original-clause-tilts-in-the-numbered-minimum-loss-bound.md)
 
-[Source line 725](../../branches/sampler-counterexamples.md#L725)
+[Source line 727](../../branches/sampler-counterexamples.md#L727)
 
 Given either fixed anchor and any raw word, a $K$-filling private block contributes at most $`(K-1)/(2^{256}+K-1)`$ expected ordinary failures above its attained minimum. Adding the marked costs through the literal numbered product yields the $`2^{-27}`$ physical bound even for a scrambled signed print. [Extremal block law and native sum](../../branches/from-numbered-parity-rows-to-the-ordinary-clause-mean.md)
 
@@ -561,7 +561,7 @@ On a connected cubic join with five original occurrences per port, the two centr
 
 On a connected eight-occurrence three-layer source, a fair word followed by one update holding the highest-priority true site in each satisfied row has exact continuous loss density $`(1-6413/80640)^3/8>3/32`$. Bounded differences give exponential passing cost, even for polynomial menus and 32-bit keys. A signed-incidence null vector recovered from the same inputs gives perfect physical words. Through seven occurrences the update passes on every pair-linear signing with high probability, with an exact deterministic version. Repeated pairs already allow opposite promises at occurrence six. [Signed degree threshold and controls](../../branches/protecting-true-literals-on-pair-linear-ordinary-clauses.md)
 
-[Source line 765](../../branches/sampler-counterexamples.md#L765)
+[Source line 767](../../branches/sampler-counterexamples.md#L767)
 
 On a connected pair-linear seven-occurrence source, independently reversing each 13-site Steiner block leaves every within-row pair preference fixed and preserves a perfect word. For $t$ odd blocks any fixed candidate expects at least $5t/2$ internal failures, against the actual cutoff $(159t-3)/64$. A polynomial menu based on the signed pairs pays exponential passing cost. The input-only full-sign decoder instead returns a perfect physical word, and the numbered family's indexed individual-sign read threshold is $t/160$. At six occurrences the deterministic pair cut with its complement passes throughout the connected family for at least 370 sites. [Matched geometry and exact exponent](../../branches/a-signed-cut-or-an-exact-clause-forest-at-the-ordinary-cutoff.md#a-degree-seven-family-hiding-its-passing-words-from-every-pair-only-menu)
 
@@ -607,7 +607,7 @@ On degree-sixteen four-row lifts, a uniform polynomial-time proposal with polyno
 
 Uniform selection among the locally matched parity-error lists on a connected degree-sixteen four-row lift has reverse second moment exactly $2^k$ for the uniform law on globally realizable lists. There are $32^k$ local lists and $16^k$ realizable ones. Any target supported on the latter costs at least $2^k/T$ if reporting selects a list from $T$ uniform local attempts. A different connected family permits exact recovery of all errors after matching constraints resolve $k$ clean ambiguities. [Local equations, global consistency and full native witness checks](../../branches/matching-and-global-lift-constraints-for-four-row-fibers.md)
 
-[Source line 811](../../branches/sampler-counterexamples.md#L811)
+[Source line 813](../../branches/sampler-counterexamples.md#L813)
 
 A proposal that treats a locally feasible moment solution as evidence for a globally valid matching encounters an extensive gap on the robust four-row lift. The degree-linear table satisfies every named no-collision equation and has zero deletion cost, while the actual deletion minimum is $`2f_*`$ and the actual pair minimum is $`3f_*`$. The result concerns Boolean moment feasibility; a specific sampler requires its own output-law analysis. [Sharp integer bounds](../../branches/exact-matching-repair-loss-on-synchronized-four-row-lifts.md) · [Pseudoexpectation](../../branches/linear-degree-moments-with-no-robust-matching-collisions.md)
 
@@ -627,7 +627,7 @@ Recovering an unsigned chart as a prerequisite to ordinary sampling is NP-hard a
 
 On connected linear tripartite four-row lifts, a deterministic clause-dependent proposal passes with certainty whenever the parity errors admit a matching. It enumerates possible fiber charts and returns a word of ordinary loss at most $s/12$. An XOR grid on $v$ physical sites can support exactly $v/3-1$ charts. Passing with one of them leaves the full importance moment and the general high-girth search open. [Component bound](../../branches/completing-the-free-fibers-of-dirty-quartets.md) · [Chart enumeration](../../branches/propagating-fiber-pairs-from-one-site-in-a-linear-four-row-lift.md)
 
-[Source line 831](../../branches/sampler-counterexamples.md#L831)
+[Source line 833](../../branches/sampler-counterexamples.md#L833)
 
 On connected five-row trees joined by constant four-bond factors, committing $k$ roots before reading their distant private-leaf switches costs exactly $`[1+(p-q)^2/(4m(1-m))]^k`$ in minimax full reverse moment, where $m=(p+q)/2$. Here $`p-q>.1130`$ bare or $.1094$ decorated at degrees 6/8, every false pin is in a matching, and all core bits remain free. Informed forest completion attains the formula. The same matching restriction permits cost one through degrees 5/7. With unrestricted adjacent false pins, even a cubic full proposal of polynomial cost would give verified near-optimal Max-Cuts. [Root odds, optimal proposal and cubic hardness](../../branches/evidence-on-private-leaves-of-the-native-sampler.md)
 
@@ -683,7 +683,7 @@ On the split square torus with $V$ cells, every polynomial mixture of singleton 
 
 On that same scope graph with 99 rows per scope, $V/3$ independent signed cell choices give different three-scope tilings. Some signing costs at least $`(1-2^{-1028000})^{-V/104}/(\sum_i\sqrt{w_i})^2`$ for any subexponential menu of unsigned partitions into paths of at most three scopes. Each chart may read every sign when setting its exterior winding factors and restoring the private word. The signed port sums recover a full proposal of cost one on every signing. [Quantifiers, deficits and literal controls](../../branches/reading-three-junction-tiles-from-equal-count-signed-rows.md)
 
-[Source line 887](../../branches/sampler-counterexamples.md#L887)
+[Source line 889](../../branches/sampler-counterexamples.md#L889)
 
 On the fixed-role alternating-end torus every center has an admissible local choice, yet every geometric cover has $k=V/2$ failed $BB$ paths. Each chart may read all signs, choose its own cover, use up to $h$ arbitrary path factors and complete the named physical spins. For $`d=(k-h)_+`$, $`C\ge(1-2^{-1886620})^{-d/26}/(\sum_i\sqrt{w_i})^2`$. Replacing the $d$ missing true tables by maxima gives single-chart $`\log C=O(d)`$, and one pin per missing path gives an exact menu of at most $2^d$. Thus the optimal single-chart log moment and log exact menu size are both $`\Theta(d)`$. On the same coherent inputs a preferred-corner gas gives $C=1$ in expected polynomial time. On any fixed-role geometric input the exact sector sampler and relative counter cost $`2^b2^{O(B)}\mathop{\mathrm{poly}}\nolimits`$ for computed $`b\le2k`$. [Native odds, optimal matching and both positive controls](../../branches/minimum-cost-windable-path-covers.md)
 
