@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:55 UTC · Every legal affine fold in the dependent flag example
+
+[The independent fold audit](branches/which-affine-folds-survive-dependent-flag-conditions.md) checks all 184 terminal paths on three small mixed systems. Reversing the public choices on the larger dependent inputs still lifts 120 words on each signed print. Recognizing a legal restriction on general mixed equations remains open.
+
 ## December 14, 08:54 UTC · Beyond signed incidence
 
 [Exchanging quinary positions five and six](branches/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms.md#marker-decision-and-the-first-failure-of-the-statistic) after zero and one preserves separate signed occurrence counts and changes the opposite trial. Test whether the anonymous normalized forms retain enough information about which shifts share a packet to distinguish this pair.

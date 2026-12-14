@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:55 UTC · Every legal affine fold in the dependent flag example
+
+[The independent fold audit](branches/which-affine-folds-survive-dependent-flag-conditions.md) classifies every fold on distinct affine flag conditions over a nonsingular quadric of rank at least six. Each fold deletes one flag, possibly moving old bits by its polar dual. At rank four an extra test works on 13 words.
+
 ## December 14, 08:54 UTC · Two exchanges from diagonal counts
 
 [Counting pairs of unmated forms](branches/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms.md) distinguishes the two public 110-group exchanges without the field projections. Their maximum weighted degrees are 898 and 904. Counting copies instead of distinct events can fail. Swapping two further labels preserves every signed column count but opens an opposite placement.

@@ -15373,3 +15373,8 @@ experiments/two_prime_loads_and_the_signed_five_port.py	947
 experiments/check_markers_in_both_orientations_of_a_comparison_bundle.py	947
 decision/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms	947
 passage/a96a7f69675933f3	947
+branches/which-affine-folds-survive-dependent-flag-conditions.md	947
+experiments/check_all_affine_moves_against_the_public_directions.py	947
+experiments/verify_dependent_product_words_after_reversing_fold_choices.py	947
+decision/which-affine-folds-survive-dependent-flag-conditions	947
+passage/3e253d33c5c5e9b6	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:55 UTC · Every legal affine fold in the dependent flag example
+
+[The independent fold audit](branches/which-affine-folds-survive-dependent-flag-conditions.md) separates the full geometric list from what the algorithm needs. In the mixed trees, the public finder supplies 128 of 255 steps and still has a legal continuation at every nonterminal node. Use this as a check of future proposals on dependent conditions.
+
 ## December 14, 08:54 UTC · Find the missing color on each half
 
 [The two pieces of a shifted tag](branches/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms.md#separating-the-primes-and-orienting-a-sum) determine its alphabet. The repeated last indicators then identify which orientation of the observed control selects equality. This recovers the sum of all quinary checks including the affine offset without a packet chart.

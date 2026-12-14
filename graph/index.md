@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The independent fold audit](../branches/which-affine-folds-survive-dependent-flag-conditions.md) classifies the possible directions and tests, compares the entire trees to the public proposals and checks both signed lifts.
+
 Family 947. [Diagonal pairs and hidden exchanges](../branches/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms.md) give distinct marker decisions on the reference pair. A third exchange requires information beyond signed column frequencies.
 
 [A first signed word from a sequence of public affine restrictions](../branches/choosing-affine-retractions-from-mixed-public-equations.md). Semantic choices have a common terminal solution set up to affine change. An invariant active space yields a polynomial list containing a usable direction, even with dependent old forms and exponentially many solutions. The general acquisition problem remains open.
