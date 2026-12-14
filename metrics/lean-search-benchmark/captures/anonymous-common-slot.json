@@ -1,0 +1,13 @@
+{
+  "id": "anonymous-common-slot",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "I J : Type*, F G : Type*, inst : Field F, inst' : Field G\nL : Submodule F (I → F), M : Submodule G (I → G)\npositions : I → J\ncommon : ∀ u ∈ L, ∀ v ∈ M, ∃ i, u i = 0 ∧ v i = 0\nh : I → F, g : I → G\nhh : h - (fun _ => 1) ∈ L\nhg : g - (fun _ => 1) ∈ M\nleft right : Set J\ninL : ∀ i, h i ≠ 0 → positions i ∈ left\ninR : ∀ i, g i ≠ 0 → positions i ∈ right\n⊢ (left ∩ right).Nonempty",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/aligning-scattered-demand-coordinates-with-unlabelled-pads",
+    "captured_at": "2026-12-14T11:22:47+00:00",
+    "head": "c82036f801d245ad7533652bb1c8268682815c0d"
+  }
+}
