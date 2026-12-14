@@ -15552,3 +15552,8 @@ experiments/writing_a_public_sat_word_after_a_local_walk_rejection.py	947
 lean/ColdWalkLeaf.lean	947
 decision/testing-final-witness-passage-without-accurate-intermediate-projections	947
 passage/b5f02b0e796a6022	947
+branches/measuring-or-preserving-a-label-during-a-cold-walk-update.md	947
+experiments/check_full_rejection_costs_after_a_cold_walk_leaf.py	947
+experiments/check_coherent_changes_inside_the_cold_leaf_difference_space.py	947
+decision/measuring-or-preserving-a-label-during-a-cold-walk-update	947
+passage/519c3a5da018f77a	947

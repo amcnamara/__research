@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:52 UTC · Measured and coherent changes on a cold leaf
+
+[The guarded walk comparison](branches/measuring-or-preserving-a-label-during-a-cold-walk-update.md) shows exactly how rejected attempts affect coherence between different input labels. A calibrated controller can flip a label in the difference space without recording those outcomes, given individual site choice and access to an enable bit.
+
 ## December 14, 09:48 UTC · Separate finding a passing word from moving the state
 
 [The difference outcome](branches/writing-a-public-sat-word-after-a-rejected-local-walk-test.md#the-actual-path-mass) leaves a site that can be used to read the others. Even an initially dephased state suffices. For a claimed obstruction restrict the actual kernels or available feedback. For a positive algorithm show how the controller obtains a word on a family where direct recovery fails.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The guarded walk comparison](../branches/measuring-or-preserving-a-label-during-a-cold-walk-update.md) checks 36 overlap intervals against `b0f772640`, counts the expected tests including aborted attempts and compares the measured channel with coherent guarded changes on the same subspace.
+
 Family 947. [Read a leaf and write a computed word](../branches/writing-a-public-sat-word-after-a-rejected-local-walk-test.md) follows from [the two-vector identity](../lean/ColdWalkLeaf.lean) with the [numbered verifier and capped clock](../experiments/writing_a_public_sat_word_after_a_local_walk_rejection.py). It compares the final mass with the separate incoming-state error obstruction and uses the earlier unate constructor.
 
 Family 947. [Recovery at impossible marks](../branches/recovering-anonymous-charge-lines-without-a-global-satisfying-word.md) gives both affine systems and the common site indexing on the direct fixed-matrix family. The private-label completion and the joint search have separate costs.

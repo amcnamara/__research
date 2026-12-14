@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:52 UTC · Measured and coherent changes on a cold leaf
+
+[The guarded walk comparison](branches/measuring-or-preserving-a-label-during-a-cold-walk-update.md) finds that the first dyadic caps retaining over half of triggered mass are $`2^{354}`$ on clean masks and $`2^{17}`$ with 31 reversals. All four terminal words pass. The probability of the initial one-step trigger is only about one in 98 million.
+
 ## December 14, 09:48 UTC · Rejected local outcomes can lead to verified words
 
 [After a rare rejection](branches/writing-a-public-sat-word-after-a-rejected-local-walk-test.md) measured powers of selectable one-site walks can write any computed target with inverse-polynomial probability from the hot preparation. A degree-one site occurs typically even on the growing noisy expander. The support-preserving unate inverse supplies a public target there. It already solves those signs classically.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:52 UTC · Measured and coherent changes on a cold leaf
+
+[The guarded walk comparison](branches/measuring-or-preserving-a-label-during-a-cold-walk-update.md) separates transferring an unknown quantum label from finding a passing label. The efficient operation in the difference space requires controllable individual walks. A fixed walk and general target acquisition remain open.
+
 ## December 14, 09:48 UTC · What selects the cold answer
 
 [Local walk powers after rejection](branches/writing-a-public-sat-word-after-a-rejected-local-walk-test.md#from-the-difference-outcome-to-the-verified-word) can write a word learned by other means. A single fixed kernel, feedback restricted to measurement outcomes or a verified signal for a target that was never computed would change the question. The full noisy sampling law is also open.
