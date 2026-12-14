@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:12 UTC · Check the crossing loss at unequal ranks and compress just the changed interval
+
+[Schmidt tails on the changed interval](branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md) permits a smaller sufficient simulation budget when two public wire orders differ. The interval price still requires control of the true endpoint tails and gives no guaranteed SAT success.
+
 ## December 14, 12:10 UTC · Separating shared randomness from adaptive choice
 
 [Enabled dependence](branches/paying-only-for-dependence-on-enabled-guard-decisions.md) may be large even when many flags copy a single common bit. On each cut, compare the two decoded partial sums with their product distribution after fixing the permissions crossing that cut. The presence of a common mode alone need not imply high-dimensional information transfer.

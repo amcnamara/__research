@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 12:12 UTC · Family 947. [Schmidt tails on the changed interval](../branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md). About 8 active minutes including one prior. Signed d2d27a52c and 780e44412. Direct Gram checks gave 18 plus 30 equal to 48 of 84 at ranks two, three and six. All 60,948 cut occurrences on seven sites passed. Nine sites used 27 projections versus 48, and 69 sites discarded two directions. Archive and Markdown passed. No adaptive tree change.
+
 December 14, 12:10 UTC · Family 885. [Adaptive physical flags](../branches/paying-only-for-dependence-on-enabled-guard-decisions.md). Six active minutes including one on prior work. `59a13d448` verifies reorientation and rational prefix charges. `eb3b35462` tests 5,996 weighted prefixes, a two-bit normalization failure and 56 fitted physical laws. `8dfaa21c` proves the bounds. Both signed regressions, Lean trust zero and Markdown passed.
 
 December 14, 12:09 UTC · Family 947. [Acquire a product tree](../branches/a-tree-on-the-original-products-after-private-pins.md). About 13 active minutes including two on prior methods. Signed 7c2849bc2, c7bae7e6b, 9836fffd5 and b012d32e6. Verified 1,080 systems, 7,238 ranks, 19,656 constrained minima, 445 exact width comparisons, 108 shuffled products and the signed 2,378, 2,546 and 27,782 controls. Receiver retained the missing factor promise. Clean archive, Lean trust zero, parity, fixed host and Markdown passed.

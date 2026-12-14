@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:12 UTC · Check the crossing loss at unequal ranks and compress just the changed interval
+
+[Schmidt tails on the changed interval](branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md) counts every required insertion cut by the actual permutation. A stationary tail can be charged once, while a displaced cut can still contribute at linearly many stages.
+
 ## December 14, 12:10 UTC · Weight the prefix by its actual ones
 
 [Fit individual biases](branches/paying-only-for-dependence-on-enabled-guard-decisions.md#why-the-cost-is-physical) only at enabled positions. Complement heavy choices by triangular affine substitution, then charge each actual one. A pointwise likelihood promise is unnecessary after clipping and paying for renormalization. Clipping just above twice the reference density can raise the weighted divergence.

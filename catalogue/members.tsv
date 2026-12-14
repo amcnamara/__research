@@ -16130,3 +16130,7 @@ experiments/fitting_independent_choices_on_enabled_physical_flags.py	885
 branches/paying-only-for-dependence-on-enabled-guard-decisions.md	885
 decision/charge-dependence-only-at-enabled-guard-decisions	885
 passage/fc9abc36698e60de	885
+branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md	947
+experiments/checking_crossing_orders_on_the_changed_interval_only.py	947
+decision/charging-only-the-changed-interval-in-a-schmidt-order-conversion	947
+passage/6c9fb06c9b24c39f	947

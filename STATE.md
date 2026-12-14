@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:12 UTC · Check the crossing loss at unequal ranks and compress just the changed interval
+
+[Schmidt tails on the changed interval](branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md) confirms sharp product rank for unequal Schmidt tails, including vanishing losses. Preserving completed prefixes and carrying one exact boundary matrix avoids repeated costs on untouched suffixes.
+
 ## December 14, 12:10 UTC · Pay for dependence only at enabled flags
 
 [The cubic size bound](branches/paying-only-for-dependence-on-enabled-guard-decisions.md) also applies to arbitrary independent biases. For adaptive choices the product of polynomial flag count and accepted dependence costs at least $`\Omega(b^2)`$ at linear label entropy, rising to $`\Omega(b^2\log b/\log\log b)`$ for subpolynomial dependence. Disabled tape positions are free.
