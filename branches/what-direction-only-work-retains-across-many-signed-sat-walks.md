@@ -43,7 +43,7 @@ The check bounds each square root on a binary mesh, takes twelve terms of the po
 
 ### Separate the exact incoming prefixes before cutting off frequencies
 
-We first prove a low-energy tail on the **actual input to every stage**. This avoids using a frequency cutoff on a state whose edge has yet to be bounded. Fix a schedule and a prefix, omitting all work-only selections. In a fixed schedule the joint test selecting it on previous work is bounded by identity after commuting those selections past the later site operations. There are at most $`\exp[O(k\log N)]`$ schedules, including all stops.
+For the phased start we first prove a low-energy tail on the **actual input to every stage**. This avoids using a frequency cutoff on a state whose edge has yet to be bounded. Fix a schedule and a prefix, omitting all work-only selections. In a fixed schedule the joint test selecting it on previous work is bounded by identity after commuting those selections past the later site operations. There are at most $`\exp[O(k\log N)]`$ schedules, including all stops.
 
 Use the exact two-arc identity with
 ```math
@@ -64,9 +64,21 @@ For each retained monomial sequence, designate untouched isolated stars by avoid
 ```
 and similarly for $`1-t`$. Every coefficient has norm at most $`1+|t|`$, since $`0\le H'_w\le N-60n`$. Each Fourier factor on the untouched checks is a product of rotations of their excited lines, with polynomial total norm cost per stage. This expansion is exact even at zero.
 
-In a single term the untouched checks remain a product. In the first case their rotation axes through the prefix and the axis of the next test change at most 1,133 times. In the second case at most 1,132 changes occur in the retained prefix, and the incoming test can cost one more. If the prefix is empty use the initial angle to the test itself. Thus each untouched check has excitation probability at least $`\sin^2(.00001875)`$. On a dephased input use the full-rank isolated density instead. Its smallest eigenvalue is positive and fixed, unchanged under unitaries. Equivalently purify each isolated density separately.
+In a single term the untouched checks remain a product. In the first case their rotation axes through the prefix and the axis of the next test change at most 1,133 times. In the second case at most 1,132 changes occur in the retained prefix, and the incoming test can cost one more. If the prefix is empty use the initial angle to the test itself. Thus each untouched check has excitation probability at least $`\sin^2(.00001875)`$.
 
 The positive energy on the rest commutes with the isolated sum. Independent lower tails now bound the projection below $`cN`$ in $`H_w`$ by $`\exp[-\Omega(N)]`$ in norm per term for fixed sufficiently small $`c\gt0`$, absorbing the $`\exp[o(N)]`$ cost of the expansion. Add the previously discarded norm. The incoming low-energy norm is $`\exp[-\Omega(\ell)]`$ for each prefix, with no division by the probability of a record.
+
+For the dephased start use the following separate argument. The linked incoming-state audit by 3033 independently gives the same sector argument and pointed out that a dephased isolated check need not lie in the two-dimensional uniform parity plane. On each such check, diagonalize translations by the group of even flips. Every computational word has equal squared projection onto all $`2^{59}`$ characters, independently across checks. Each direction load, power and release intertwines this group on the site alone. Hence the total mass in each joint sector is unchanged when all work is kept. The same statement holds with arbitrary input amplitudes after a complete word dephasing.
+
+For an explicit gap, gauge the check to target zero. Extend an even-group character to a site sign character of weight $r$ on the 60 bits. In the two parity directions multiplied by this sign the isolated contribution to $`H_w`$ is
+```math
+ \frac1{1+w}
+ \begin{pmatrix}
+ 60w & -(60-2r)\sqrt w\\[0pt]
+ -(60-2r)\sqrt w & 60
+ \end{pmatrix}.
+```
+Each site redraw supplies the same diagonal, with its off-diagonal sign chosen by the character. Either extension gives the same spectrum. On a nontrivial character $`1\le r\le59`$, so determinant divided by trace gives a lower eigenvalue bound $`236w/(60(1+w)^2)`$. With probability $`1-\exp[-\Omega(N)]`$ a linear number of isolated sectors are nontrivial. Thus every incoming edge on a dephased run satisfies the required bound directly at either weight, without limiting switches. In the later passage comparison use the initial dephased density, or average over independent site sign phases.
 
 ### Charge the final hit without paying for the removed powers twice
 
