@@ -15917,3 +15917,8 @@ lean/QuadraticNormDemand.lean	947
 experiments/check_symmetric_norm_demand_blocks.py	947
 decision/testing-deterministic-soundness-beyond-logarithmic-demand-support	947
 passage/f2300a7609403682	947
+branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md	947
+experiments/testing_short_tag_lists_with_adverse_marginal_errors.py	947
+lean/DeterministicTagPrefixes.lean	947
+decision/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat	947
+passage/3b022d9340660863	947

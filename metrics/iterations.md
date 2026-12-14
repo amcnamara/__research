@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 11:24 UTC · Family 947. [Deterministic short tag schedules](../branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md). About 10 active minutes including one prior. Signed df0ede2a, 14b133010 and a506ba726. Two valid XOR tags through 129 clauses and a 26112-request deterministic batch. Checked all 65536 agreement sets on the small shift construction and grouped exact errors at field order 16384. Lean 4.19 trust zero for the product and adverse polynomial bounds. Archive and Markdown passed.
+
 December 14, 11:22 UTC · Family 885. [Fair tape mass](../branches/fair-control-mass-on-a-cubic-ordered-image.md). Eighteen active minutes including one on prior work. `24fab55b7` and `9be2d482a` measure padding, 150 mixed trials and all valid and invalid atoms in two 18-flag controls. `971ff3104` checks sparse lift collisions and large parameter arithmetic. `ee53405f` proves the sliced bound. Signed archive, draft and staged Markdown passed.
 
 December 14, 11:21 UTC · Family 885. [Deterministic activity lists](../branches/short-activity-lists-on-recovered-guard-orders.md). About fifteen active minutes including two on prior methods. Signed 1553a00c2, da1809282, f3ca3633e, d78bdc38d. Clean archive, 49,152 syndrome cases, 4,095 matrix hits, signed checks through 14,999 clauses, odd parity, 2,048 fixed-host checks, Lean 4.19 trust zero and Markdown passed. Receiver 20c719b94 used the retained quadratic lists.

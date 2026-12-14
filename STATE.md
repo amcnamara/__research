@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:24 UTC · One deterministic batch finds every heavy coded SAT tag
+
+[Deterministic short tag schedules](branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md) recovers all heavy messages using one deterministic query batch on that coded instance. For mass $p$ take the least positive $B$ with $`B2^{B-1}\ge1/p`$. Joint width $B$ and accuracy $`p/(128B)`$ suffice under the interpolation field bound. Both XOR messages verify despite inconsistent outputs.
+
 ## December 14, 11:24 UTC · Common zeros with a deterministic power bound
 
 [Quadratic norms](branches/deterministic-common-zeros-with-polynomial-check-support.md) preserve and decode every original pair with independent noise at both primes. For fixed positive integer $c$, both kernels have dimension $`N/100`$ and every nonzero check has weight above $`N^{c/(4c+2)}/64`$. The existence of a covering pair stays NP-complete with a public support test. The scaled lengths 3,423,000 and 3,912,000 returned zero and 2,389 holes in the tested assignments. Projection and the clique obstruction rule out every assignment to the latter. Seven Lean lemmas check arithmetic and projection given the estimates.

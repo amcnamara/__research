@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:24 UTC · One deterministic batch finds every heavy coded SAT tag
+
+[Deterministic short tag schedules](branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md) uses a signed agreement comparison at fixed prefix length. Recycle the two child seeds with a bias decreasing in their block length. Full enumeration is polynomial but the batch can be much larger than with random schedules.
+
 ## December 14, 11:24 UTC · Use one norm table in both directions
 
 The [extension-field sum](branches/deterministic-common-zeros-with-polynomial-check-support.md#extension-field-counts-the-holes) counts how many coordinates vanish together before reserve changes. Composing the quadratics with an additive polynomial on the base field bounds all dependencies of their columns. Both estimates apply to every old input of the given length, so no selection of good draws is needed for this support exponent. Keep the larger linear guarantee of the random construction separate.

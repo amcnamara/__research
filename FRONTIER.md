@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:24 UTC · One deterministic batch finds every heavy coded SAT tag
+
+[Deterministic short tag schedules](branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md) keeps the original simultaneous list guarantee and shortens the required joint width. Independent fair noise comes within four bits for this particular conditional agreement test. The coded proposal and its marginal estimators are still hypotheses. Isolation can still require randomness.
+
 ## December 14, 11:24 UTC · From public norms to a fixed activation header
 
 [The polynomial-support construction](branches/deterministic-common-zeros-with-polynomial-check-support.md#exact-rate-and-projection) carries prescribed affine targets. Check that the old activation and prefix equations can keep their actual numbered positions, with the same costs under every formula and every history. Check the logarithmic table first. Even with this transfer, finding a covering pair on demand or supplying the protected marker remains open.
