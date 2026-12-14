@@ -1,0 +1,13 @@
+{
+  "id": "sidon-affine-layer-budget",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For natural N and r with N(N−1)≤2(2^r−1), show 4N²≤9·2^r and if N≥3 then 4N≤3·2^r. Need sharpen small cases by power-of-two rank.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/bounding-fair-cubic-label-entropy-by-guard-depth-alone",
+    "captured_at": "2026-12-14T11:49:06+00:00",
+    "head": "868ef42684a3c344b8fde611b4acf7a608e05e1c"
+  }
+}
