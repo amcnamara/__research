@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:04 UTC · When every tested flag is terminal
+
+[Disjoint matching tests](branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md) on ordered unary guard trees admit deterministic search in $`2^{O(k\log(k+2))}(n+1)^{O(1)}`$ time for $k$ tests on $n$ flags. This includes negative guards. The complete word uses one active pair from each test.
+
 ## December 14, 11:02 UTC · A complete local SAT cost as a quantum phase
 
 [A complement-even table at every pivot](branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md) can correlate both banks. Even after that preparation, a single power of length $`o(N\log N)`$ from the hot state has negligible verified passage at the next cold cell on typical successful signed lifts. The eligible conditional cost exceeds 2.81394 versus less than 2.81360 for a hit after allowed edits. This includes centered omitted tables with real coherences.

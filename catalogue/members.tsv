@@ -15830,3 +15830,9 @@ experiments/one_full_phase_for_both_native_sat_banks.py	947
 lean/EntropyOfOnePivotPhase.lean	947
 decision/testing-a-full-pivot-phase-against-the-native-entropy-price	947
 passage/5131fc017d77108a	947
+experiments/terminal_pairs_on_ordered_unary_guard_forests.py	885
+experiments/check_terminal_pairs_on_ordered_unary_guard_forests.py	885
+lean/PrefixesOfUnaryGuardTrees.lean	885
+branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md	885
+decision/search-terminal-matchings-on-unary-guard-trees-by-compatible-prefixes	885
+passage/e7efa8b0cab77fe9	885

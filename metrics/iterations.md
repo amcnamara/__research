@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 11:04 UTC · Family 885. [Terminal search](../branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md). Ten active minutes including one on prior work. `7eb5d6aad` passed 46,080 order and 22,716 word comparisons with the signed archive. `4d64aba05` checked four Lean lemmas at trust zero. `7b3ae254` proves the search and prices the profiles. Draft and staged Markdown passed.
+
 December 14, 11:02 UTC · Family 947. [Entire pivot phases](../branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md). Signed 9764a2929, 3788c9228 with the active contact count corrected at 355f2b309, and 045cc5edc. Clean replays checked 376 tilt classes, 48 literal densities, 288 measurement replacements and the 60-spin phase. Lean 4.19 verified the three scalar results at trust zero with standard axioms. Draft and staged math passed. About seven active minutes including one prior.
 
 December 14, 11:01 UTC · Family 947, [physical old zero sets](../branches/when-evaluation-orders-disagree-on-a-zero-pad.md). About eight active minutes including prior search. Signed 38b0edbfa, 5cb194907, a590a7f59. Clean archives recovered both twelve-pad sets from five physical indices each, 3,375 joint masks and 1,456 covers. An accepted cubing map moved 18 graph masks before inversion. A false exchange gave image dimension 51 against 70. The six predecessor trials, three Lean declarations at trust zero and six staged Markdown tests passed. The finite permutation was chosen to put accepting trials early.

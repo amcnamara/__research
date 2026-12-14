@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:04 UTC · Which matching reductions survive terminal tests
+
+[Terminal search](branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md) covers unary guards with disjoint quadratic pairs for $`k=O(\log n/\log\log n)`$ in polynomial time. The internal-chain and two-input-guard transfers lie outside its scope. The full logarithmic case remains open for this search.
+
 ## December 14, 11:02 UTC · Reload the retained walk
 
 [The joint phase result](branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md) concerns one long power. With the original parity phase, test a fresh load after the first power, retaining the entire first work output. Check whether a low-energy input to the second stage appears at equal or adjacent temperatures, and price the joint final verifier event.

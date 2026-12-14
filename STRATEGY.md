@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:04 UTC · Reverse blocker order before selecting prefixes
+
+[Ordering the positive trees](branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md#one-order-for-both-constraints) makes earlier terminals have later blockers. Guess which heavy chains meet each selected path. Their descendant sets are nested or disjoint. A binary clause system then finds compatible prefixes and supplies one pair per list.
+
 ## December 14, 11:02 UTC · Conditional entropy on a phased star
 
 [Changing one local measurement](branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md#replacing-one-measurement) allows all other outcomes to be correlated. The loss of conditional entropy is bounded by the external attenuation squared times the local squared coherence deficit in bits. Exclude one largest contributor per site from testing, while keeping that phase in the dynamics. Then use the original signed loss tilt.
