@@ -1,0 +1,13 @@
+{
+  "id": "projected-cuts-bound-the-missing-menu-rank",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If deleting t triangular menus loses s incidence dimensions and at most two additional mark dimensions, every proper cut has size at least seven, and the lost total rank exceeds t, prove from 6*t ≥ 7*(s+1) for positive s that t=1, s=0, and exactly two dimensions were lost. Generalize the inequality to h marks.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/changing-both-marks-without-changing-a-dense-incidence-sum",
+    "captured_at": "2026-12-14T16:50:02+00:00",
+    "head": "1c9ea55bf3858f7fb1b8a60bd00809dd2a1696a9"
+  }
+}
