@@ -1,0 +1,100 @@
+# Finding dense vertex stars in a space of binary rows
+
+December 14, 2026. Family 947. [Packing and extraction](../experiments/listing_dense_vertex_rows_by_packing_public_columns.py) and [instances](../experiments/dense_marked_choices_on_long_alternating_routes.py) at `0c4aef0fa`.
+
+## The recovery guarantee
+
+Choose one vector from each finite binary menu to sum to a specified vector. The [mixed equation reader](choosing-a-witness-by-matching-hidden-odd-demands.md) supplies precisely these data and a lifting map on its promise. Handle an empty menu first. Shift each menu to contain zero, translating the target by the sum of the shifts. Let $D$ be all distinct nonzero differences within single menus, $V$ their linear span, $`r=\dim V`$ and $`m=|D|`$. Reject a translated target outside $V$.
+
+Suppose a hidden subspace $`K\le V`$ of fixed dimension $h$ projects the columns of $D$ bijectively to the edges of a connected simple regular graph in binary incidence coordinates. Write $`n=r-h+1\ge7`$ and $`d=2m/n\ge4`$. Assume the minimum cut has size $d$ and only stars attain it. Grant **either** of the following conditions.
+
+* Every cut with at least three vertices on each side has size strictly greater than $`2d`$.
+* Every functional nonzero on $K$ has weight greater than $d$ on $D$.
+
+There is a deterministic polynomial algorithm on $`D,h`$ returning a kernel of dimension $h$ and an actual linear incidence drawing of the quotient with the original labels. An alternative drawing can have repeated edges. In the second case it recovers the actual kernel. The degree may grow. For two marks this supplies the [joint matching step](keeping-both-marks-after-the-graphic-quotient.md). The deterministic part includes acquisition. The general witness guarantee uses the one-sided randomized option for the remaining matching problem. The experiments use exact backends within their stated limits.
+
+## What changed after the source check
+
+The earlier [short row enumeration](short-rows-when-two-hidden-parities-share-a-connected-graph.md) charged degree in the exponent. I checked perturbed graphic recognition, low weight codewords, cocircuit listing and contraction packing, granting the [multivariate quadratic comparison](recovering-choice-paths-after-every-parity-is-eliminated.md). [Geelen and Kapadia, version 2](https://arxiv.org/abs/1504.07647v2), Theorems 1.1 and 1.2, take both matrices. [Cong, Xu and Zhao, August preprint](https://arxiv.org/pdf/2608.16298#page=11), Corollary 14, gives a deterministic oracle list covering cocycles at bounded ratio to cogirth under a contraction density hypothesis. No correction surfaced in the search.
+
+The density test is natural here. Contraction of any set induces a map onto the contracted graphic representation with residual kernel dimension at most $h$. At remaining rank $`t\ge2h+2`$ and $M$ remaining elements, a nonzero vertex star of weight at most $`2M/(t-h+1)`$ exists by averaging over nonisolated vertices. Thus the cogirth times $`t/M`$ is at most four. But a single extra row may have constant weight, far below $d$. The packing comparison prompted truncation at graphic rank to list up to the **absolute** threshold $d$. The proof below needs no conjecture about the preprint. The subsequent problem is to recognize the stars even among ties.
+
+## Packing without the graph
+
+Start each column at weight one. In each round take a minimum cost independent set of size $`r-h=n-1`$, extend to a full basis, and multiply weights on the first set by $`5/4`$. Sorting by the number of previous selections is exact. Greedy elimination in this order gives minimum cost since it takes the maximum possible count from each prefix, up to the truncation.
+
+At each cost threshold, let $Z$ be the expensive columns strictly above threshold. If the other projected edges form $c$ components including isolates, their rank is $`n-c`$. Thus at most $`c-1`$ expensive choices are needed. For $`c\ge2`$ every component has boundary at least $d$ and each edge is counted at most twice, giving $`cd\le2|Z|`$. Integrate in the threshold from zero up to the maximum cost. The selected set costs at most $`2/d`$ times the total. After $j$ rounds the sum of weights is at most
+
+```math
+m\left(1+\frac{1}{2d}\right)^j\le m\exp(j/(2d)).
+```
+
+By $`j=8d\lceil\log_2(m+1)\rceil`$ the maximum selection count is strictly less than $`3j/d`$, since $`3\log(5/4)>1/2+(\log 2)/8`$ with natural logarithms. Stop earlier when this integer test succeeds. Any row of weight at most $d$ now has total hits strictly below $`3j`$ and meets some selected set in at most two columns. For each round assign up to two ones there and arbitrary values on the other $h$ basis elements. Extend linearly and filter by weight. This lists every nonzero row through weight $d$ in polynomial work, including when the public minimum is tiny. Failure of the selection test at the cap is a decline.
+
+## How many other rows can be as light as a star
+
+The projected cut space is exactly the rows annihilating $K$. Only the first alternative needs a bound outside this space. Fix a nonzero coset and a row therein of weight at most $d$. All other such rows in the coset differ from it by switches on at most two vertices, since each difference weighs at most $`2d`$. The chosen small shores have pairwise symmetric differences of size at most two. Indeed those differences have size at most four and the complement of each has size at least three.
+
+Such a family containing the empty shore either has at most four members or fits in a radius-one ball. With no pair the center is empty. With one pair the only possible singletons belong to it. Otherwise all pairs intersect. If they form a triangle no singleton is possible. In the other case they share a center and only that center is a possible singleton.
+
+Translate the fixed row by the center switch, obtaining a nonzero word $z$ because the coset is nonzero. Each qualifying neighbor $`z+\delta(i)`$ requires at least half the support of $z$ in the vertex star $`\delta(i)`$. Every column belongs to exactly two stars. This gives at most four qualifying neighbors, hence at most five words counting the center. [Lean](../lean/LowRowsAroundOneSwitch.lean) at `e5b4235b4` checks this last incidence count for lists under the twice-counted premise, with Lean 4.19 at trust zero using `propext` and `Quot.sound`. The cut and ball arguments are by hand.
+
+Keep only weight $d$. There are between $n$ and $`n+5(2^h-1)`$ candidates. Until $n$ remain, choose any column covered more than twice and branch on deleting one of its incident candidates. Such a column exists by total weight, and a branch can keep the true stars. Reject any undercoverage. At size $n$ every column now occurs twice. Require rank $`n-1`$. These rows are functionals on $V$, giving the incidence drawing directly, with common kernel of dimension $h$. Depth is bounded solely in terms of $h$. Under the second alternative no spurious word was possible. The proof pays for every trial even on unpromised inputs.
+
+
+## Ties and cheaper controls
+
+The [direct row tests](../experiments/pricing_extra_words_in_dense_choice_projections.py) at `3a53e7097` compared the lists with all rows on 300 full-rank complete-graph samples through eleven vertices. One seven-vertex arbitrary column marking exceeded fifteen extras. A shore of size three there can have cut **equal** to twice the degree. All 299 other checks obtained incidence drawings.
+
+The bound of five per coset is sharp on menus. In a complete graph on at least eight vertices take one four-entry menu on the first four vertices carrying all four two-bit marks. Use unmarked triples consisting of one of those vertices and any two others outside the first four. An entry is the vertex unit with its mark appended. Each nonzero character sees a two-against-two cut within the first four vertices, a word of weight four. Switching any of those four vertices gives weight $`n-1`$. The complete graph satisfies the strict gap. The tests through 37 vertices reached all fifteen extras.
+
+The seven Fano triples in `fano` use the consecutive mark lists `030, 012, 010, 020, 000, 000, 000` in the displayed generator order. Directly minimizing over the 64 switches for each nonzero character gives six. There are 21 ties including the stars. Trimming succeeds. On the affine plane of order seven, put one copy on each line. The 56 edge-disjoint line restrictions force every nonzero character to weight at least 336 against degree 48. On 392 slots, 1,176 differences and 49 vertices the selector finished in 17 rounds. Two cheaper routes matter.
+
+* Count sums of three distinct columns. A fixed nonzero projection on two vertices requires a path of length three, at most $`47\cdot46=2162`$ triples. Four vertices require a star or a two-edge path and a disjoint edge, at most $`4+6\cdot45`$. Six vertices give at most fifteen pairings. For each nonzero character switch to zero on the star of any root. Each remaining one gives an odd triangle with that root, so there are at least $`49\cdot336/3=5488`$ odd triangles. They split between just two kernel values. Thus for every character some value it sees occurs over 2162 times, and the values above this threshold span the kernel directly.
+* The [independent difference reader](../experiments/spanning_dense_menu_differences_before_finding_the_projection.py) at `20cc0930b` already gets 50 independent differences from distinct slots on the 49-vertex input. Choose one endpoint in each slot and switch along this basis to realize any translated in-span demand. No projection is needed. The [cost comparison](when-a-dense-choice-sum-can-change-both-marks.md) also finds all 256 targets on the first Fano test despite a maximum of seven independent choices for eight dimensions. This changed the test to growing menus with a missing mark.
+
+## Perfect matching tests
+
+At each vertex of a graph $H$ give one menu of incident edge units. Append a two-bit mark at one endpoint of each edge and zero at the other. At zero edge demand each used edge is chosen at both endpoints, giving exactly perfect matchings. For simple $H$ the difference columns project bijectively onto the edges of its line graph. In a row with fixed mark character one may switch each edge unit independently. If $a$ of the resulting incidence bits at a vertex of degree $s$ are one, its contribution to row weight is $`a(s-a)`$. All endpoint bits satisfy the specified character differences. In particular, if no vertex is mixed the character on edges is a cut of $H$.
+
+**Cut estimate.** Suppose $H$ is simple regular of degree $`s\ge5`$ and deleting at most four vertices always leaves a connected nonempty graph. The line graph degree is $`d=2(s-1)`$. A cut assigns one bit to each edge of $H$. At least five mixed vertices give weight above $`2d`$. With at most four, all unmixed vertices have the same color, so the other color uses only edges among the mixed vertices. If both shores have size at least three, three mixed vertices require a triangle with contribution $`6(s-2)>2d`$. Four mixed vertices give equality only if each has other-color degree one or $`s-1`$. The latter is impossible and four ones give just two edges. Smaller mixed sets cannot contain three edges. Two-vertex shores have weight at least $`2d-2>d`$.
+
+Take $`H=K_b`$ for even $`b\ge6`$. Mark edges 01 and 23 by $p$, edges 02 and 13 by $q$ for independent binary marks. Zero and each single mark are possible by completing with unmarked edges, for example by pairing unused marked vertices with outside vertices when necessary. Each edge of the first pair intersects both edges of the second, excluding $`p+q`$. Every nonzero character needs at least two mixed vertices. Otherwise after deleting one vertex the remaining nonempty marked subset would be a cut in $`K_{b-1}`$. It has maximum degree two and at most four edges, impossible even in the five-vertex case where a cut of four must be a star. Thus both marks occur in the difference span and all rows have weight at least $d$. No quotient losing at most one dimension can be graphic. It would need at least $`n+1`$ nonisolated vertices, with total star weight at least $`(n+1)d>2m`$ even allowing repeated columns.
+
+For each tested $`b=6,8,10,12`$ there were eight additional rows at weight $d$. The [signed audit](../experiments/signed_complete_choice_graphs_with_extra_minimum_rows.py) at `3a53e7097` read the clauses alone, built the menu data and incidence drawing, then used the bounded matching table with cap 18 per component. Both sign schedules gave these results.
+
+| Vertices before the line graph | Primary bits | Clauses | Old word for demand two | Mixed word | Clauses lost on changing to demand three |
+|---:|---:|---:|---:|---:|---:|
+| 6 | 24 | 18,487 | 136232 | 6516253 | 3 |
+| 8 | 48 | 142,365 | 5514806167553 | 244180836540628 | 5 |
+
+All positive words verified literally and on inverting the mix. Every changed demand was excluded. The last column rescored the old primary assignment after recalculating the new helpers. A different valid projection can change the residual colors. On the changed six-vertex tests the recovered graph achieved just one color, and on the eight-vertex tests it achieved three. In each case the requested color was missing. The [independent tight cut test](../experiments/choosing_both_marks_after_conditioning_on_a_tight_cut.py) at `deeb4e136` also resolved these cases. With the original projection, conditioning on the two matching edges at vertices zero and three suffices to cover all marked edges.
+
+
+## Moving both short searches out of range
+
+The base graph has two endpoints joined by three routes. Each runs through $L$ diamonds, a complete graph on four vertices minus the edge between its two ports, with consecutive ports joined by connector edges. Use one connector at each end. At $`L=0`$ the three routes are parallel edges. The first connectors carry $`p,q,0`$ respectively. A diamond must use both exterior connections or neither in a perfect matching, by parity. Both choices extend internally. Exactly one route uses its connectors, so precisely three totals occur. The cubic base has $`12L+2`$ vertices and no bridge, hence also no cut vertex.
+
+**Parallel construction.** Take $`L\ge1`$ and replace each edge by $`s\ge5`$ parallel copies with the same mark at the same end. A matching still selects the same three possible totals. The distinct projected differences give the line graph of the base with each vertex expanded into a clique of size $s$. Differences between copies at their two ends agree even before projection. The resulting degree is $`5s-1`$. The old line graph has minimum cut four since any nonconstant edge coloring has at least two mixed vertices by connectivity after one vertex deletion.
+
+For a shore with counts $`a_i`$ inside the cliques, between-clique contributions are at least
+
+```math
+s\sum_{ij\in E}|a_i-a_j|\ \ge\ 4s(\max_i a_i-\min_i a_i),
+```
+
+by summing the old cuts at each integer level. A range of two already exceeds the degree. If all cliques are mixed, their internal contributions alone are at least $`3(12L+2)(s-1)/2`$, also sufficient. Otherwise the remaining nontrivial case up to complementation selects at most one per clique. Each selected vertex has at most four selected neighbors, so two or more selected vertices give a cut above the degree.
+
+Each nonzero character sees odd total along a cycle using two routes, with the shortest passage inside each diamond. In the line graph this even-length cycle has the same odd sum of marks on differences. Alternating the chosen copy indices $`i,j`$ produces $`s^2`$ edge-disjoint lifts, each requiring a hit under any switch. Thus a row seeing the kernel weighs at least $`s^2>5s-1`$.
+
+**Simple construction.** Put $`s=3t`$ with $`t\ge3`$. At each base vertex substitute a complete bipartite block with $s$ left ports and $`s-1`$ right vertices. Split the left ports into three groups of size $t$. Each base edge becomes a matching between the corresponding groups with the same mark. The new graph is simple regular of degree $s$. Deleting four vertices leaves each block connected and can destroy at most one entire bundle. Hence the line graph satisfies the strict cut estimate with $`d=6t-2`$. Every matching uses exactly one external edge at each block and the converse extends by internal matchings. Lift an odd base cycle for a nonzero character along $t$ disjoint choices, using distinct intervening right vertices. Each cycle requires a mixed vertex, forcing weight at least $`t(s-1)>d`$. Both constructions have full two-mark rank.
+
+For either construction a sum of differences projecting to zero uses paired incidences at each menu. At each edge copy the two endpoint counts agree modulo two. The edges with odd counts form an even subgraph. In the block version contract the blocks. In both cases reduce parallel multiplicities modulo two. Nonzero remaining mark requires at least two routes with all connectors present by evenness at each diamond and endpoint. Inside every traversed diamond the ports must be connected by selected edges, since they are the only odd vertices of the selected internal edges. Thus at least $`6L+2`$ base edges are necessary. Each requires two incidences before contraction and each difference supplies two. Neither bounded column sums for a kernel vector nor bounded row weight for a nonzero row can work uniformly as both parameters grow.
+
+The mixed column trials found the exact plane on all five growing controls. At four diamonds per route and five parallel copies the procedure used nine rounds for 4,500 columns. With one diamond and three ports per incident edge, 238 menus gave 8,568 columns, 1,071 vertices and six rounds. These are acquisition checks. The [supplied projection test](../experiments/choosing_both_marks_after_conditioning_on_a_tight_cut.py) gets all three totals in this last example. On the end block exactly one of nine exterior edges crosses in any matching, and all marks are there. Try those nine choices and complete by ordinary matching. Thus these examples separate the short searches while still allowing a cheaper final step. Inferring blocks from four-slot identities would be a different acquisition route.
+
+## Returned information and costs
+
+In `recover` the incidence entries are computed on the original column set. The solver checks every dependency, then evaluates the linear extension on shifted choices. No graph recognition oracle is needed here. The [matching reduction](keeping-both-marks-after-the-graphic-quotient.md#one-polynomial-tape-for-the-remaining-graph) retains the actual two-bit differences even when a new projection creates collisions. It gives a polynomial number of one-mark trials and one residual graph. In general, evaluate four signed Pfaffians on a common random tape over an odd field, invert the characters, and delete edges preserving a nonzero target evaluation. The cited degree bound and field size give miss probability at most one sixteenth on the needed trial. A random miss is inconclusive. The finite exact table used in these runs declines past its cap. Every returned tuple and printed assignment is verified. The estimates charge the explicit menus, column list, gate and occurrence lengths. They give no general efficient two-mark deterministic identity test.
+
+Both original probes used 1,953,976,585 labels and separate selector bits. The shortened double calls at 3,144,952 rows gave 270336 with 306240 or 306242 under 393119, and the heavy second call declined. The overlapping parity control and 2,048 fixed-host assignments passed. The [two verifier clocks](verifying-a-public-pair-without-a-supplied-lift.md#clocks-and-the-decision-reduction) distinguish these probes from complete shortened checks. The clean Git archive repeated both Python logs byte for byte. This supplies a public projection on the stated family. No unrestricted complexity conclusion follows, including under the proposed external equality $`P=BQP`$.
