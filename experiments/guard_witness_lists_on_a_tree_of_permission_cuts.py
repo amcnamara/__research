@@ -59,7 +59,8 @@ def candidates(P,Q):
             yield x|y
 
 
-def tree_activities(rows,tests,shape,limit=4096,log=None,*,degree=2,trace=None):
+def tree_activities(rows,tests,shape,limit=4096,log=None,*,degree=2,trace=None,
+                    _tensor=None):
     """Return raw syndrome -> words. None on key cap overflow."""
     n=len(rows)
     if limit<1 or degree not in (0,1,2):
@@ -96,7 +97,7 @@ def tree_activities(rows,tests,shape,limit=4096,log=None,*,degree=2,trace=None):
             if memo[a]:
                 pivot=H.setdefault(key,{})
                 for x in words:
-                    keep(pivot,moments(n,x,degree),x)
+                    keep(pivot,moments(n,x,degree) if _tensor is None else _tensor(x),x)
 
         if i is not None:
             for x,h in ((0,0),(0,1),(1,1^rows[i][1])):
@@ -106,7 +107,10 @@ def tree_activities(rows,tests,shape,limit=4096,log=None,*,degree=2,trace=None):
             Y={k:factor(v) for k,v in D.items()}
             for a,P in X.items():
                 for b,Q in Y.items():
-                    offer(a^b,candidates(P,Q))
+                    if _tensor is None:
+                        offer(a^b,candidates(P,Q))
+                    else:
+                        offer(a^b,(x|y for x in P[0] for y in Q[0]))
                     if len(H)>limit:
                         return None
         if len(H)>limit:
@@ -140,3 +144,53 @@ def tree_representatives(n,F,w,shape,limit=4096,log=None):
         assert x is not None and not any(evaluate(f,x) for f in F)
         L.append(x)
     return L
+
+
+def tree_filters(n,F,w,Q,shape,limit=4096,log=None):
+    """Find one original word meeting up to three supplied quadratics.
+
+    The supplied Lift w covers the base F. Return ("verified",word),
+    ("empty",None) on certified failure or ("outside",None) on cap overflow.
+    """
+    if len(Q)>3:
+        return "outside",None
+    if (len(w.flags)!=n or len(w.chart.flags)!=n or
+            any(m<0 or m>>n or m.bit_count()>2 for f in Q for m in f)):
+        raise ValueError("bad chart or test")
+    G=w.chart.flags
+    offset=sum((g&1)<<i for i,g in enumerate(G))
+    inverse=solver([sum(((g>>1)&x!=0)<<i for i,g in enumerate(G))
+                    for x in units(n)])[0]
+
+    def tensor(y):
+        x=inverse(y^offset)
+        v=width=1
+        for f in Q:
+            # 1, all flag bits (zero outside this piece), and the affine
+            # pullback of the chosen quadratic on the zero-padded word.
+            a=1|(y<<1)|(int(evaluate(f,x))<<(n+1))
+            v=sum(v<<(j*width) for j in bits(a))
+            width*=n+2
+        return v
+
+    got=tree_activities(w.flags,w.tests,shape,limit,log,_tensor=tensor)
+    if got is None:
+        return "outside",None
+    target=sum((1-b)<<i for i,(_,b) in enumerate(w.tests))
+    for y in got.get(target,[]):
+        x=inverse(y^offset)
+        if not any(evaluate(f,x) for f in Q):
+            assert accepts(w.flags,w.tests,y)
+            assert not any(evaluate(f,x) for f in F)
+            return "verified",x
+    return "empty",None
+
+
+def suffix_tree(n):
+    """The supplied order as a comb. Each non-leaf is a suffix."""
+    if n<0:
+        raise ValueError("nonnegative length expected")
+    shape=n-1 if n else None
+    for i in reversed(range(n-1)):
+        shape=(i,shape)
+    return shape
