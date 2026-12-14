@@ -16089,3 +16089,8 @@ experiments/one_missing_flag_in_every_signed_guard_component.py	947
 lean/DiagonalActionsOnSimplePolarPlanes.lean	947
 decision/recovering-guard-components-after-a-private-affine-restriction-in-each	947
 passage/474ae2e614824a6c	947
+lean/CubicTemplatePaths.lean	885
+experiments/sweeping_the_successful_cubic_tapes.py	885
+branches/resampling-only-successful-tapes-on-the-cubic-graph.md	885
+decision/resample-only-successful-tapes-for-the-cubic-size-bound	885
+passage/ca78e1201f964fbd	885

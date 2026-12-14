@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Resampling retained tapes](../branches/resampling-only-successful-tapes-on-the-cubic-graph.md) prices the information between two successful endpoints, allowing failures on the intervening independent path. Sparse settings on long blocks give a size bound at arbitrary guard depth.
+
 [Combine local words after many affine restrictions](../branches/after-one-private-coordinate-disappears-in-each-guard-component.md). Scalar actions recover the polar pieces before product selection. Strong internal affine relations take priority over weak crossing links. Independent tables keep one verified word per attainable partial syndrome even with one necessary product per group.
 
 Family 947. [One orientation](../branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md) gives local bias but leaves negligible passage under real thinning. [Scalar checks](../experiments/one_orientation_on_retained_and_omitted_sat_banks.py), [both original layouts](../experiments/passing_and_failing_orbits_of_a_single_native_sat_phase.py) and [the power inequality](../lean/BiasedPivotEntropy.lean) distinguish the uniform common-table result from arbitrary local phases.

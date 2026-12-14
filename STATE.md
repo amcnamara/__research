@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:03 UTC · A size cost at positive rejection
+
+[The cubic graph](branches/resampling-only-successful-tapes-on-the-cubic-graph.md) requires $`\Omega(b^2\log b/\log\log b)`$ ordered fair flags to get linear conditional output entropy with constant success probability, even at unlimited depth with arbitrary final filtering. At inverse-polynomial success the bound is $`\Omega(b^2/\log\log b)`$. Negligible rejection is impossible at polynomial size for this representation.
+
 ## December 14, 12:01 UTC · One missing coordinate per group
 
 [The local witness reader](branches/after-one-private-coordinate-disappears-in-each-guard-component.md) starts from the restricted and mixed equations alone. One private affine restriction in each independent ordered component costs at most one local extra product. The public algorithm permits logarithmic crossing rank, bounded local deficiency and boundedly many surviving polar pieces per true group. Some larger joins work by direct certification. The randomized polynomial trial verifies the final word. This is a restricted search result.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:03 UTC · Keep every intermediate tape successful
+
+[Redraw successive blocks](branches/resampling-only-successful-tapes-on-the-cubic-graph.md#a-sweep-with-the-right-marginals) from the exact retained conditionals as a proof coupling. Pay the endpoint mutual information by dual total correlation. For any fixed final tape, the effective columns of one block depend only on its prefix. Enumerating sparse physical settings before pricing labels cancels the shared suffix offset when taking differences.
+
 ## December 14, 12:01 UTC · One missing coordinate per group
 
 [Recover the independent pieces](branches/after-one-private-coordinate-disappears-in-each-guard-component.md#recover-the-pieces-without-finding-products) from linear actions that take every polar back into the span. Group them by decreasing dimension of new supported affine relations. A spurious merge can strand another relation. Its charge is controlled by a projection of the short crossing space. Compute local words per parity contribution and assemble them by XOR.

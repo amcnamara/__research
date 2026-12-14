@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:03 UTC · Control distributions beyond the fair law
+
+[The retained sweep](branches/resampling-only-successful-tapes-on-the-cubic-graph.md) does not construct a conditional sampler. Larger polynomial lengths with positive failure remain open. A direct transfer to biased or adaptive controls would have to reprice the cuts using actual prefix probabilities, keeping the cost of enabled decisions separate from unused tape bits.
+
 ## December 14, 12:01 UTC · One missing coordinate per group
 
 [The grouping proof](branches/after-one-private-coordinate-disappears-in-each-guard-component.md#which-affine-links-to-keep-inside-a-group) leaves a gap when arbitrarily many fragments of each old group are coupled by dense affine links and mixed with short external links. The factor-tree method assumes its presentation survives. On intact components with two global quadratic tests instead, check whether independent changes of partner masks can preserve all original tests.
