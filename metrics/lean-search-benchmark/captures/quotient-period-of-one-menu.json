@@ -1,0 +1,13 @@
+{
+  "id": "quotient-period-of-one-menu",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Under a projection with one-bit kernel, a solution to the sum of a list of arbitrary sets lifts exactly if one set absorbs translation by the kernel element. A star or a triangle for pairwise intersecting two-element subsets.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/matching-hidden-choice-menus-without-a-common-empty-label",
+    "captured_at": "2026-12-14T15:52:12+00:00",
+    "head": "99d3a19892c4942b9d5f0e3848a73dc49d7a991b"
+  }
+}
