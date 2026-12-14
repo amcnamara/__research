@@ -1,0 +1,13 @@
+{
+  "id": "two-retained-prefixes-at-a-common-suffix",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over finite suffixes j and prefix sums i, weights q j nonnegative summing to one, 0 ≤ a j i ≤ μ, z j = ∑ i, a j i. Prove ∑ j, q j*((∑ i, (a j i)^2)/z j) ≤ μ allowing z j = 0. This is the unconditional likelihood paid for collision when redrawing a prefix twice given the suffix and retention.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-independent-small-blocks-against-a-noisy-cubic-output",
+    "captured_at": "2026-12-14T17:00:31+00:00",
+    "head": "01b158b2c97195c5f0076773c014327231017736"
+  }
+}
