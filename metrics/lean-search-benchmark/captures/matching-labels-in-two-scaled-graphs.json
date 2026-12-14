@@ -1,0 +1,13 @@
+{
+  "id": "matching-labels-in-two-scaled-graphs",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "variable {u w t h : ℕ}\n(houter : w ≤ h+1) (hinner : 2*u ≤ 2*h+3*(t-h)+2)\n(havailable : h ≤ t)\n⊢ max (w-1) ((2*u+w-1)/3) ≤ t",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-a-verified-coloring-from-two-scaled-demand-quotients",
+    "captured_at": "2026-12-14T10:30:51+00:00",
+    "head": "3dd7c89629bd292ca7d3cc6e74a8e352bb8837bd"
+  }
+}
