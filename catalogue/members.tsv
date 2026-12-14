@@ -15453,3 +15453,9 @@ experiments/local_walk_projections_inside_the_noisy_sat_interval.py	947
 lean/LocalPhaseHalfSteps.lean	947
 decision/pricing-intermediate-quantum-projections-across-the-noisy-witness-transition	947
 passage/ac0f63970c89b891	947
+branches/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md	947
+experiments/ternary_conservation_from_untyped_diagonal_planes.py	947
+experiments/check_shifted_ternary_planes_without_a_packet_index.py	947
+lean/TwoAnonymousTernaryPermutations.lean	947
+decision/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms	947
+passage/9e47b1faeeab73bb	947

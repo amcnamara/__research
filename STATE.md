@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:19 UTC · Ternary conservation from untyped forms
+
+[The shifted plane test](branches/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md) recovers the printed affine system modulo three on the actual site and marker representatives. The proof applies to growing Dense systems on the true normalized layout. A restricted diagonal with 4,889,162 entries including both primes gave the correct affine span at both trials.
+
 ## December 14, 09:19 UTC · A local walk cannot supply the noisy quantum projections at vanishing total error
 
 [The fine-grid test](branches/the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md) retains the original noisy sign law. On the growing expanding family, one outer-copy group has exponentially small probability of an intermediate received loss throughout the interval from cell 2777 to 2778. Phase filters built from local reversible walk powers have a positive lower bound on the sum of the trace errors even on the true preceding states.

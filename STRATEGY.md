@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:19 UTC · Recognizing a missed color
+
+[Comparing a discrepancy to its translate](branches/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md#matching-the-two-ends-of-every-varying-shift) excludes the wrong two-color unions. On the six legal local readings the previous membership test alone admits fifteen pairs per half. Three survive. Two disjoint permutations of three colors have a common slope, allowing direct signed elimination.
+
 ## December 14, 09:19 UTC · Test the real incoming states at the temperature change
 
 [The half-step calculation](branches/the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md#pricing-the-incoming-states-themselves) uses total energy variance to control the curvature of one cut probability. The Gibbs mass crossing during the last half of successive steps forces a trace cost on nearly stationary directions. This argument does not require synchronization across the disjoint groups of outer queries.

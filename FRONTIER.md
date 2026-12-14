@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:19 UTC · Recovering the second field
+
+[Three-color acquisition](branches/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md) removes the need to supply a ternary projection. At five, arbitrary color permutations can spoil affine numbering. Test whether joining the last indicators at every variable shift and charging the collapsed fixed tags separately recovers each quinary packet sum even when cutting the shifts disconnects the packet.
+
 ## December 14, 09:19 UTC · Nonlocal updates are still candidates for the supplied projections
 
 [The obstruction for controlled local walks](branches/the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md#from-the-stationary-cut-to-a-quantum-walk) uses a fixed group of received equations in the true signed restriction. A uniform affine solution after choosing hard rows can change many bits. Its Gibbs update needs its own comparison against that cut. An unrestricted quantum implementation remains open.
