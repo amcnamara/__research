@@ -50,6 +50,17 @@ theorem weighted_effect_swap {X : Type} [Fintype X] (q t : X → X → ℝ)
   unfold f at h
   linarith
 
+/-- The common denominator bounds the second moment by a linear
+    combination of the row and column masses of the squared effect. -/
+theorem moment_charge (x y b t : ℝ)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hb : 0 ≤ b) (ht : t^2 ≤ x*y*b) :
+    2*t^2 / (x+y) ≤ (x+y)*b/2 := by
+  rcases (add_nonneg hx hy).eq_or_lt with h | h
+  · simp [← h]
+  rw [div_le_iff₀ h]
+  nlinarith [mul_nonneg (sq_nonneg (x-y)) hb]
+
 #print axioms pair_bound
 #print axioms weighted_effect_swap
+#print axioms moment_charge
 end SharedMemoryEffect

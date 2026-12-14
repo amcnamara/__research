@@ -204,7 +204,7 @@ class Memory:
         for k in range(self.n+1):
             for z in words(k):
                 keys += 1
-                mass = mean = F(0)
+                mass = mean = second = F(0)
                 for s in words(self.n-k):
                     p = {u: q*self.d for u, q in self.reverse(z, s)}
                     u, prob = next(self.reverse(z, s, rng))
@@ -226,8 +226,10 @@ class Memory:
                             negative += score < 0
                             mass += q/self.d
                             mean += q*score
+                            second += q*score**2*self.d
                 assert mass == 1
                 assert mean == sum(a for y, a in direct.items() if y[:k] == z)
+                assert mean**2 <= second <= self.d
         assert negative
         print("n,D,record,prefixes,terms,negative", self.n, self.d, self.record, keys, trials, negative)
         return direct
@@ -253,8 +255,30 @@ def trace_controls():
         assert sum(k*k*v for k, v in scores.items()) == d**3
     print("discard-then-reset second moment", d)
 
+
+def swap_loss(k):
+    # Swap k old bits into k coherent memory sites, each initially zero.
+    # Enumerate the actual inverse actions from the observed all-zero output.
+    # Reverse sampling chooses a uniform final memory string u.
+    d = 2**k
+    trials = Counter()
+    for u in range(d):
+        y, work = 0, u
+        for j in reversed(range(k)):
+            change = (y ^ work) & (1 << j)
+            y ^= change
+            work ^= change
+        assert work == 0 and y == u
+        for x in range(d):
+            # The final hidden states for x and u give orthogonality exactly.
+            trials[d * int(y == x)] += 1
+    assert sum(v*w for v, w in trials.items()) == d**2
+    assert sum(v*v*w for v, w in trials.items()) == d**3
+    return d
+
 if __name__ == "__main__":
     for n, d in [(3, 2), (2, 4)]:
         assert Memory(n, d, False).check() != Memory(n, d, True).check()
     trace_controls()
+    print("unitary swap second moments", [swap_loss(k) for k in range(1, 9)])
     path_checks("--physical" in sys.argv)
