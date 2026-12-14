@@ -186,7 +186,10 @@ def check():
             observed = DEGREE*rate*deficit(atten*sin(angle))
             assert 0 <= observed <= charge < .256
             print(kind, "first Y test times degree", round(observed, 8), round(charge, 8))
-        for resp in ((1+1j)/sqrt(2), r):
+        for active, resp in enumerate(((1+1j)/sqrt(2), r)):
+            # A retained neighbor occupies one of the D-1 other contacts.
+            # All angles away from these central contact stars are zero.
+            atten = lam**(DEGREE-1-active)
             a, b = resp.real, -resp.imag
             for sign in (-1, 1):
                 # Pauli Z and Y responses in the local output basis.
