@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Recover independent supports before ordering](../branches/recovering-hidden-polar-components-before-ordering-the-guards.md). Every simple polar lies in a single piece of any direct decomposition. Joining basis columns and both normals of each plane finds the finest split. A second grouping using small affine relations lets the local optimizer handle hidden coarser components at bounded excess.
+
 Family 947. [Private demand readout with damage](../branches/how-much-damage-can-a-private-demand-word-hide.md) survives a positive loss fraction even with corrupted header bits. At the strict $`3/32`$ target one assignment works on every mask.
 
 [Banded energy comparison](../branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md) checks the two retained arcs through negative and positive times. One binomial cutoff gives exponentially accurate Fourier truncation for both coefficients. Banded energy comparison removes the isolation assumption in the spectral step.

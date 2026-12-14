@@ -15858,3 +15858,10 @@ lean/ImperfectDemandReadout.lean	947
 experiments/check_masked_demand_losses_at_common_sat_words.py	947
 decision/pricing-an-imperfect-physical-lift-on-independently-masked-demand-rows	947
 passage/1d642e65b08dead3	947
+branches/recovering-hidden-polar-components-before-ordering-the-guards.md	947
+experiments/recovering_independent_polar_components_from_mixed_rows.py	947
+lean/RestrictingShortAffineRelations.lean	947
+experiments/check_recovery_of_polar_components_and_affine_links.py	947
+experiments/charging_affine_tests_in_recovered_polar_pairs.py	947
+decision/recovering-many-independent-polar-components-under-one-affine-mix	947
+passage/aff38c3fc5b03c4a	947

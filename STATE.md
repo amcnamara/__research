@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:09 UTC · Recover the polar pieces before ordering
+
+[The public split](branches/recovering-hidden-polar-components-before-ordering-the-guards.md) allows unbounded total polar excess when some partition into independent supports has bounded excess per group. A hidden acyclic guard span with logarithmically many extra affine rows and logarithmic crossing rank on that partition has randomized polynomial witness search. The algorithm receives neither the partition nor local orders. It checks every returned word, with success probability at least three quarters on the covered YES cases.
+
 ## December 14, 11:07 UTC · Small losses still reveal the masks
 
 [The private-word check](branches/how-much-damage-can-a-private-demand-word-hide.md) permits a failed clause in two million and still requires $`\Theta(N^2)`$ classical or coherent reads for constant error. All logical data are given. At the strict $`3/32`$ cutoff a single complete assignment independent of the masks succeeds. On 5,533,042 clauses the stale losses are 0, 135 and 135. The optimal common worst loss against either individual edit is 68.

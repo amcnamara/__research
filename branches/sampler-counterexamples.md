@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One mistaken affine link](recovering-hidden-polar-components-before-ordering-the-guards.md#what-the-recovered-order-changes) between two of three paired groups merges four pieces. Splitting that cluster again on the 36-bit mixed example leaves four tests and a verified word. A quadratic bridge in the 12-bit control instead produces an inseparable support whose excess exceeds the chosen bound despite 36 solutions.
+
 [One complement-even quantum phase on every full signed SAT star](entropy-after-one-quantum-phase-per-signed-sat-pivot.md). The entire optimized two-orientation score can be phased. Correlated outcomes within the banks still leave negligible typical passage at adjacent weights after one near-linear power.
 
 [A local polar choice can spoil the order](recovering-an-order-before-logarithmically-many-mixed-affine-tests.md#why-an-immediate-choice-can-fail). On six bits one displacement leaves four liftable polar directions of maximum ordered length three. On a four-bit instance every possible moving pair has a sum without a product lift. Both admit full orders after grouping the two affine signs of each pivot label separately.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:09 UTC · Recover the polar pieces before ordering
+
+[Join the supports of short affine relations](branches/recovering-hidden-polar-components-before-ordering-the-guards.md#join-pieces-using-affine-equations) after recovering the finest independent polar components. A basis of the short relations modulo all local ones touches few true groups. Split oversized clusters back into single components and optimize the orders again inside retained clusters. The crossing comparison at 8920fdb1b then controls the total number of remaining tests.
+
 ## December 14, 11:07 UTC · Count errors without assuming a true header
 
 [An outgoing ternary vertex](branches/how-much-damage-can-a-private-demand-word-hide.md#a-disjoint-test-that-survives-header-damage) determines the sign from 28 disjoint clauses without using an at-most-one pin. Split the public anchors into four sets on each of which the tested trits are jointly uniform. Count compatible masks one set at a time and charge the amplitude bound once.

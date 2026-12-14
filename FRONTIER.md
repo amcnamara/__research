@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:09 UTC · Recover the polar pieces before ordering
+
+[The grouping argument](branches/recovering-hidden-polar-components-before-ordering-the-guards.md#reconstruct-a-chart-and-a-witness) uses that every nonlinear row direction belongs to the ordered guard span. A single additional hidden quadratic can couple otherwise independent pieces. First restore bounded total excess for the underlying guard space and test whether one arbitrary extra quadratic can be separated despite many mixed affine tests.
+
 ## December 14, 11:07 UTC · Retire the weak tolerance on the masked base print
 
 [Counting all printed clauses](branches/how-much-damage-can-a-private-demand-word-hide.md#converting-to-the-actual-clause-fraction) puts the stale completion inside the strict $`3/32`$ allowance even for worst-case masks. Any proposed transfer must change the loss comparison or remove the supplied logical assignment. The small-error result alone gives no gap transfer to a different print.
