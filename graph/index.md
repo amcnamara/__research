@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Disjoint quadratic readouts](../branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md) give parameterized equivalence to Clique on unary guards even when every flag is paired once. A single private matching comparison has exact label capacity.
+
 Family 947. [Quadratic decoding of Fourier labels](../branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md) separates a switch between affine maps from many disjoint products at inverse-polynomial mass. [Conditional payment and parity decay](../lean/HiddenProductWord.lean) underlie a lower bound for lists with oracle access. At constant mass one product per bit permits a polynomial list, while long sums of products already allow the oracle obstruction.
 
 [The ordered guard clock](../branches/how-many-random-bits-for-one-ordered-guard-test.md) compares output coefficients with direct sums over legal words. An explicit binary field tower saves random bits while preserving the original reverse search. A vanishing test on seven of 32 seeds attains the universal bound.

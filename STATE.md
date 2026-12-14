@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:39 UTC · One test per pair of colors
+
+[Simultaneous quadratic tests](branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md) on unary guards are $`\mathrm{W}[1]`$-complete in the number of tests. The hard inputs need only positive chains with every position paired exactly once. The reverse reduction uses a minimum witness on at most twice as many positive ancestor paths as tests. The result leaves unrestricted algorithmic lower bounds open.
+
 ## December 14, 10:39 UTC · How a quadratic output can hide a likely word
 
 [Listing words after a quadratic Fourier decoder](branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md) costs polynomial time for a supplied polynomial partition into affine pieces. One product per output also permits a polynomial list at a fixed positive mass. At threshold $1/n$ on $n$ disjoint products no classical polynomial-size list suffices with polynomially many individual sign reads. This is an oracle obstruction. It leaves inspection of explicit source formulas open.

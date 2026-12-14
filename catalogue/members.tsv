@@ -15723,3 +15723,12 @@ experiments/listing_quadratic_images_of_fourier_labels.py	947
 lean/HiddenProductWord.lean	947
 decision/listing-verified-words-after-a-quadratic-map-of-fourier-labels	947
 passage/837711d00eeb1b5a	947
+lean/PolarGuardTranslation.lean	885
+experiments/ordered_quadratic_tests_by_translation.py	885
+experiments/disjoint_matching_tests_on_colored_choices.py	885
+experiments/check_the_translation_cost_of_disjoint_quadratic_tests.py	885
+experiments/unary_chains_with_disjoint_quadratic_readouts.py	885
+experiments/check_unary_chains_and_sparse_path_certificates.py	885
+branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md	885
+decision/classify-disjoint-quadratic-tests-on-unary-guard-forests	885
+passage/e9291e7d5c8de93f	885

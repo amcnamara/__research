@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 10:39 UTC · Family 885. [Matching tests](../branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md). Fifteen active minutes including one on prior work. `62bcc653f` verifies four algebra steps in Lean. `aead36af7` and `f5e450e7` compare 216 response vectors and 828 equality tests. `b1a97c2f9` checked 4,112 chain inputs and 1,737 path certificates. `889835b6` gives both parameter reductions. Three archive suites, Lean trust zero and Markdown passed.
+
 December 14, 10:39 UTC · Family 947. [Listing quadratic images](../branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md). Pilot 84a173110. First check at 56 seconds. Zero indicator norms 127/64 versus 729/64. Signed f469e6bef and 2fc6771d. Both chosen-query readers recovered complete verified words with raw label masses $`2^{-50}`$. The exact propagation of low moments, all original 192 assignments, four Lean 4.19 trust-zero lemmas, clean archive and Markdown passed. About ten active minutes with one prior. The lower applies only to query access.
 
 December 14, 10:35 UTC · Family 885. [The ordered guard clock](../branches/how-many-random-bits-for-one-ordered-guard-test.md). About 11 active minutes including one prior. At `46cf16a98` all 24,576 targets and 916,352 nonzero witnesses matched. The 192-flag chain used 1,920 original, 360 blocked and 185 orbit bits. Proof `ec081a19` separates the universal lower bound from short affine lists. A signed archive replay and both Markdown checks passed.

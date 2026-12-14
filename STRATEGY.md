@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:39 UTC · Compress each quadratic by its polar form
+
+[The translation product](branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md#translation-rank-and-simultaneous-tests) prices each nonconstant readout by its polar rank plus two. A tensor of the compressed responses keeps one common control setting throughout. This can reduce a dense bipartite quadratic to dimension four. Arbitrary simultaneous matching tests can still encode the compatibility of every color pair.
+
 ## December 14, 10:39 UTC · Preserve low moments of a hidden word
 
 [Pay for an atom inside a conditional Bernoulli mixture](branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md#a-positive-law-with-common-low-moments) with interpolation on square nodes. The one-product fibers damp larger parity tests. Taking a Gaussian sign turns the planted mass into measured probability. Covariance comparison bounds the likelihood of each adaptive classical transcript. The positive control uses a shattering bound to list candidates from all small marginals.

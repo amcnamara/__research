@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:39 UTC · Where the matching endpoints occur
+
+[Positive unary chains](branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md#one-threshold-per-color) read internal positions to price all color pairs. The separate shallow construction reads terminal flags but uses two inputs on some guards. Distinguish both restrictions from the cost of recovering an order after the equations are mixed.
+
 ## December 14, 10:39 UTC · Explicit cost of a hidden Fourier law
 
 [The hidden product construction](branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md#covariances-on-the-actual-pairs) uses a Gaussian oracle with exponentially many Fourier entries. Compare sampling a short list of characters, rounding the weights and measuring the resulting sign with the classical operation of inspecting those same public characters. Charge the support generation and its dependence on the desired number of hidden probes.
