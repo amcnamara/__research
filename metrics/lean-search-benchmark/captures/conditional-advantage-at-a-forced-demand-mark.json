@@ -1,0 +1,13 @@
+{
+  "id": "conditional-advantage-at-a-forced-demand-mark",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Take two bounded real acceptance statistics p_i. Let u_i denote acceptance on a retained event with deletion probability d_i (0≤d_i<1), so (1-d_i)u_i≤p_i≤(1-d_i)u_i+d_i. If p_1-p_0≤a, show (1-min d0 d1)(u1-u0)≤a+max d0 d1. Then bound the chance of exceeding the query allowance for a finite-clock solver when truncation replaces the unfinished reply by a fair bit.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/auditing-the-forced-demand-mark-after-conditioning-the-two-draws",
+    "captured_at": "2026-12-14T11:09:57+00:00",
+    "head": "06041f9e8ab2632f564bd4ad139e65271059c3e4"
+  }
+}
