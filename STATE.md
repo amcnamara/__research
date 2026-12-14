@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:35 UTC · One field evaluation for the ordered guard responses
+
+[The ordered guard clock](branches/how-many-random-bits-for-one-ordered-guard-test.md) checks every attainable output and every positive backtrace in a small exhaustive census. On $m$ supplied ordered flags one target takes $`m-\log_2 m+O(1)`$ fair bits with a linear field degree and at most one-quarter miss. No false witness was possible.
+
 ## December 14, 10:35 UTC · One verified word with several fully mixed conditions
 
 [The projected search](branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md) at 900c3de7e gives deterministic polynomial-time witness extraction for each fixed number of additional quadratic conditions beyond an acyclic affine guard per bit. The input and output charts can both be hidden. No bound on the number of words is needed. The two-condition reader passed the 611, 764 and 995 signed triples on both signs, where the five earlier searches declined. This is a promise on the supplied row span. No unrestricted conclusion follows.

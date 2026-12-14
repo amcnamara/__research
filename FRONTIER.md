@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:35 UTC · One field evaluation for the ordered guard responses
+
+[The ordered guard clock](branches/how-many-random-bits-for-one-ordered-guard-test.md) attains the exact worst error for all Boolean tests on free flags under one predicate-independent evaluation followed by stopping on zero. The lower bound uses arbitrary predicate length. Determine the required randomness for a logarithmic number of affine outputs on a supplied order.
+
 ## December 14, 10:35 UTC · One verified word with several fully mixed conditions
 
 [One-word search](branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md#cost-of-all-trials) now handles any fixed number $k$ of extra rows without a supplied order. The exponent of the input size still depends on $k$. Independent chart recovery can provide the ordered calculation before witness search. The [disjoint matching instance](experiments/disjoint_matching_tests_on_colored_choices.py) at aead36af7 has one triangular permission row per bit and one matching parity per pair of colors. Selector trees permit at most one leaf per color, and each odd matching forces an allowed pair. Thus removing the dependence of the polynomial exponent on the hidden count with a computable parameter factor would give fixed-parameter search for Multicolored Clique. This implication alone does not exclude such an algorithm. A distinct possible test is to bound the common support of all exceptional polars.

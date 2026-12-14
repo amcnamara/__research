@@ -15713,3 +15713,8 @@ experiments/testing_two_hidden_conditions_on_signed_guarded_triples.py	947
 lean/ProjectingHiddenGuardDifferences.lean	947
 decision/keeping-a-known-test-through-two-hidden-quadratic-conditions	947
 passage/987193a3cdbe3c3d	947
+branches/how-many-random-bits-for-one-ordered-guard-test.md	885
+experiments/a_short_fair_clock_for_ordered_guard_syndromes.py	885
+experiments/check_all_ordered_syndromes_by_summing_enabled_flag_words.py	885
+decision/how-many-random-bits-for-one-ordered-guard-test	885
+passage/2335bbc35bd1cba9	885

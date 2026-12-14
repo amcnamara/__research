@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:35 UTC · One field evaluation for the ordered guard responses
+
+[The ordered guard clock](branches/how-many-random-bits-for-one-ordered-guard-test.md) packs the activity parameters into conjugate powers of one field element. Use disjoint full orbits to charge each missed seed for a full orbit of roots. Independent logarithmic blocks trade more bits for smaller field operations.
+
 ## December 14, 10:35 UTC · One verified word with several fully mixed conditions
 
 [Project the difference columns](branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md#project-the-equations-of-a-difference-space) onto one binary functional before enumerating candidates. With $h$ unknown rows beyond a triangular space and no rank-one move, some useful projection has at most $`h2^h+h+1`$ independent bits. Either its kernel retains a moving product or its mask reveals the other projections needed to do so. Debit one unknown condition and keep the complement as an explicit acceptance test.
