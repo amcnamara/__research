@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:41 UTC · What information occupied each transmitted register?
+
+[The charged continuation](branches/what-crosses-a-cut-before-the-cubic-tape-is-read.md) bounds entropy using the dimensions of the transmitted registers under selected transcripts. A large register may live almost entirely in a small subspace. Test compressing each message by its marginal spectrum on the true interactive trajectory, allowing dependence only on the paid classical past. Grant the archived sum-of-squares projection inequality. Check rare selected transmissions and feedback before extending the coefficient.
+
 ## December 14, 15:40 UTC · Price the remaining cubic record
 
 [One later action](branches/compressing-cubic-crossings-by-their-actions-on-prefixes.md) suffices for the measured tape, resolving the earlier two-record question. At fixed cuts the later action may still range over exponentially many observable values. Compare the translated affine images seen by a common prefix row with the actual information about the output in that later action. A gain over the raw crossing rank alone would leave the information comparison open. A SAT application still needs a witness construction.

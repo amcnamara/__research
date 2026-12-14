@@ -16194,3 +16194,8 @@ experiments/compressing_cubic_crossings_by_their_actions_on_prefixes.py	885
 lean/OneCrossingCubicLabels.lean	885
 decision/compressing-cubic-crossings-by-their-actions-on-prefixes	885
 passage/6a65671de9682c84	885
+branches/what-crosses-a-cut-before-the-cubic-tape-is-read.md	885
+experiments/charged_coherent_transcripts_on_the_cubic_tape.py	885
+lean/CoherentTapeCrossing.lean	885
+decision/charging-coherent-continuations-to-the-summed-schmidt-tails-of-a-cubic-tape	885
+passage/8db48396da504e9e	885

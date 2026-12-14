@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:41 UTC · Coherent processing before the cubic readout
+
+[The continuation bound](branches/what-crosses-a-cut-before-the-cubic-tape-is-read.md) retains the sharp tail requirement with arbitrary local work when the selected communication costs are sublinear. Charge the two transcripts jointly on success, with just the later guard action. A private masked pair makes each record separately independent of the label. The conditional mean number of qubits sent matters even on a product input. A single witness may still have zero entropy.
+
 ## December 14, 15:40 UTC · One crossing action for the measured cubic tape
 
 [The prefix test](branches/compressing-cubic-crossings-by-their-actions-on-prefixes.md) drops the earlier crossing record from the conditional entropy bound, even when every permission affects the output. The contribution from each intervening flag remains half a bit. With all permissions visible the 14-control test has 16 earlier actions, one later action and 64 retained words. The proof needs a common prefix measure. Arbitrary factorizations of two totals need not supply it.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Measured and coherent cubic continuations](what-crosses-a-cut-before-the-cubic-tape-is-read.md) distinguish joint retained information from the two separate costs. A center sending two masked words forces the joint term. On the rare coherent test, dephasing before the inverse rotations raises the retained mean quantum communication from less than one qubit to nearly the full field width.
+
 [Two mixed products through a single anchor](several-global-quadratics-on-many-hidden-guard-components.md#comparisons-on-actual-inputs) leave minimum largest excess 9, 13 and 21 over the earlier single cuts on 36, 48 and 72 bits. Joint masks restore excess two per component with both tests retained. The recovered ordered trial returns checked words 2048, 2048 and 8388608. The comparison concerns the prior cut list on these presentations.
 
 [Simultaneous steering with one clock](one-return-clock-for-single-and-touching-signed-sat-checks.md). The first single-check return can also steer the touching pair. Neither spectral diagnostic yields a passing word on the typical noisy lift, and both specific clocks leave extensive excitation on three-check components of the intended histories.

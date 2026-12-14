@@ -1,5 +1,7 @@
 # How much Schmidt mass must a cubic sampler discard?
 
+[Coherent continuation](what-crosses-a-cut-before-the-cubic-tape-is-read.md) preserves this tail coefficient when the joint information of the two crossing transcripts and later permission action and the selected quantum cost are sublinear.
+
 A pure tape measured before the guards run cannot spread an inverse-polynomial fraction of its mass across exponentially many cubic labels with linear conditional entropy if both its Schmidt ranks and its number of crossing permission patterns are polynomial. This holds at **every polynomial tape length**. More generally the sum of the squared Schmidt tails, divided by the physical success probability, must pay at least two units per bit of entropy to leading order. The factor two is sharp.
 
 ## Measured controls and the bound
