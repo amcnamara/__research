@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:48 UTC · Separate finding a passing word from moving the state
+
+[The difference outcome](branches/writing-a-public-sat-word-after-a-rejected-local-walk-test.md#the-actual-path-mass) leaves a site that can be used to read the others. Even an initially dephased state suffices. For a claimed obstruction restrict the actual kernels or available feedback. For a positive algorithm show how the controller obtains a word on a family where direct recovery fails.
+
 ## December 14, 09:47 UTC · Vary one honest packet at a time
 
 [Moving an imbalance along the links](branches/recovering-anonymous-charge-lines-without-a-global-satisfying-word.md#concentrating-the-unsatisfied-equations) makes every inspected torus honest for its four-term identities while all uninspected tori use local binary witnesses. This removes the global-solution requirement from both incidence proofs. Lean checks the total and single-defect arithmetic for both chain types.

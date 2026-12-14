@@ -1,5 +1,7 @@
 # The cost of local quantum projections between noisy SAT temperatures
 
+[Final mass on a rejected branch](writing-a-public-sat-word-after-a-rejected-local-walk-test.md) can reach a verified computed answer from the actual hot start. A selectable local kernel with one enabling bit suffices when intermediate accuracy is dropped. It still needs the target from the input and gives no cold distribution.
+
 [The nonlocal affine update](a-nonlocal-affine-reflection-at-the-noisy-sat-projection.md) can change linearly many sites. Its hard subset still distinguishes the energy phases, yielding the required near invariance on the centered cut vector even for suitable adaptive thinnings. Its first reflected site draw at the true adjacent input has an efficient classical comparison.
 
 **A polynomially fine temperature path still encounters an exponentially slow local walk.** On a growing family of the original noisy YES restrictions, the stationary probability of an intermediate received loss in one fixed group of equations is exponentially small throughout the entire interval. At a balanced cut this gives an exponentially small spectral gap. There is a second obstruction even if one asks for good yes branches only on the **actual preceding Gibbs states**. The sum of their trace-norm errors is bounded below by $`49/400-o(1)`$ for phase filters using polynomially many local walk steps. It cannot be made arbitrarily small by subdividing the interval.

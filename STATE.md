@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:48 UTC · Rejected local outcomes can lead to verified words
+
+[After a rare rejection](branches/writing-a-public-sat-word-after-a-rejected-local-walk-test.md) measured powers of selectable one-site walks can write any computed target with inverse-polynomial probability from the hot preparation. A degree-one site occurs typically even on the growing noisy expander. The support-preserving unate inverse supplies a public target there. It already solves those signs classically.
+
 ## December 14, 09:47 UTC · Anonymous charge recovery on direct NO instances
 
 [The direct affine source](branches/recovering-anonymous-charge-lines-without-a-global-satisfying-word.md) admits polynomial recovery of the two aligned check systems from the prescribed numbered layout even when both marker trials are impossible. For two actual triple masks, after granting the 767 unchanged rows outside three query or activation packets, each arm still has 27 or 125 solutions. Only one of the four joint trials passes. Its restored word satisfies all 40,615,714 clauses.

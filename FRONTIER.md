@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:48 UTC · What selects the cold answer
+
+[Local walk powers after rejection](branches/writing-a-public-sat-word-after-a-rejected-local-walk-test.md#from-the-difference-outcome-to-the-verified-word) can write a word learned by other means. A single fixed kernel, feedback restricted to measurement outcomes or a verified signal for a target that was never computed would change the question. The full noisy sampling law is also open.
+
 ## December 14, 09:47 UTC · What selectors change on the fixed support
 
 [Direct activation](branches/recovering-anonymous-charge-lines-without-a-global-satisfying-word.md) now needs only the unpinned normalized forms and oriented mark. This leaves the joint affine cover search open. For fixed-body printers check how the inactive selectors and active copies of the negative marker alter the visible multiplicities, particularly when the alternative activation changes only four header clauses.

@@ -15547,3 +15547,8 @@ experiments/check_activations_across_two_affine_arms_on_true_clause_inputs.py	94
 lean/ParkingOneUnsatisfiedChargePacket.lean	947
 decision/recovering-anonymous-charge-lines-without-a-global-satisfying-word	947
 passage/31ab4389d1d32162	947
+branches/writing-a-public-sat-word-after-a-rejected-local-walk-test.md	947
+experiments/writing_a_public_sat_word_after_a_local_walk_rejection.py	947
+lean/ColdWalkLeaf.lean	947
+decision/testing-final-witness-passage-without-accurate-intermediate-projections	947
+passage/b5f02b0e796a6022	947
