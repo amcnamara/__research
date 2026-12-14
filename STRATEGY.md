@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:36 UTC · Check the same switches on all exposed sign cylinders
+
+[The common sign comparison](branches/counting-compatible-exposures-before-fixing-the-common-signs.md) uses the uniform mass of a tree path to add its risk after the placement is fixed. Count all prescribed paths during placement. Account for the pruned parity equations only when choosing switches. The finite example loses every common signing if this last test is weakened to separate choices.
+
 ## December 14, 17:34 UTC · Keep the linear answers when restricting clause queries
 
 [Eliminate the shared cubic and quadratic directions](branches/placing-the-forced-trial-inside-a-common-affine-restriction.md) modulo affine functions. A common affine restriction can preserve seven free bits when making every actual probe constant would fix them all. The proof can use an existential restriction. With explicit masks, polar elimination gives a polynomial construction with a weaker dimension guarantee when the cubic rank grows.

@@ -16613,3 +16613,8 @@ lean/SharedNonlinearActivationParity.lean	947
 experiments/check_clause_queries_on_free_placement_positions.py	947
 decision/charging-a-shared-nonlinear-space-of-actual-public-clause-parities	947
 passage/a4fff979c584bd6a	947
+branches/counting-compatible-exposures-before-fixing-the-common-signs.md	947
+experiments/check_one_literal_switch_list_across_distinct_exposures.py	947
+lean/CompatibleExposureLeaves.lean	947
+decision/counting-compatible-exposures-before-fixing-the-common-signs	947
+passage/728d4ee3a1a259e8	947

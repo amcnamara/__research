@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:36 UTC · Check the same switches on all exposed sign cylinders
+
+[The common sign comparison](branches/counting-compatible-exposures-before-fixing-the-common-signs.md) preserves the three-quarter bound with a smaller moment budget. At low budget, 128 trees with overlapping reads exclude every switch although any 127 leave 64. This is a restriction on a common nonnegative representation. The separate graph comparison gives an explicit sufficient order for the finiteness question of Cioabă and coauthors. Grant Friedman's asymptotic obstruction.
+
 ## December 14, 17:34 UTC · When a long list of cheap clause queries could help
 
 [The shared dimension bound](branches/placing-the-forced-trial-inside-a-common-affine-restriction.md) uses every node of every factor tree together. Even all pair products take only two singleton reads apiece while reducing the common affine dimension to one. A further argument would need to use how the factors combine on the same forced rows, or bypass evaluating selected slacks entirely. Choosing the first bit uniformly on the general public input remains open.

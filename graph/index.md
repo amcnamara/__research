@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The common sign comparison](../branches/counting-compatible-exposures-before-fixing-the-common-signs.md) Family 947. The same switch vector works on all exposed sets by a rank discount on positive cylinders. Independent sign and fixed-charge replays, scalar Lean checks and an explicit two-edge cut exclusion.
+
 Family 947. [The restriction of actual clause parities to pivot names](../branches/placing-the-forced-trial-inside-a-common-affine-restriction.md) transfers the assignment bound at every positive shift after separating the cubic and residual quadratic directions. The public trial must use the pivot names. Consecutive addresses can preserve rejection while changing 78 of 128 scores.
 
 Family 947. [Keeping one matching edge across each tight cut](../branches/keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) recovers slot incidences and finds the whole decomposition by ordinary matching tests. One four-label table per actual crossing occurrence composes the pieces with witnesses. The growing clique examples pass after every tested pair of potential cuts fails. The extra premise is a solver on the terminal pieces after one prescribed edge.

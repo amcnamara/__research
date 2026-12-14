@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:36 UTC · Check the same switches on all exposed sign cylinders
+
+[The common sign comparison](branches/counting-compatible-exposures-before-fixing-the-common-signs.md) verifies the three-quarter degree bound on positive shifts. A pruned vertex halves the chance of a live cylinder per independent parity constraint. The moment order falls from $`256L`$ to $`67L`$. The common switches also work on doubled names. The centered spectral test excludes two-edge cuts in simple cubic Ramanujan graphs from order 100,000, or 160 for bipartite graphs.
+
 ## December 14, 17:34 UTC · What parities of the actual clauses must contain
 
 [Reading the original inequality slacks](branches/placing-the-forced-trial-inside-a-common-affine-restriction.md) of a polynomial-size common zero-face test in logarithmic adaptive depth on maximal true masks requires $`\max\{a\log N,b\log^2 N\}=\Omega(N)`$. Here $a$ counts residual quadratic directions after cubic cancellations and $b$ counts independent cubic parts across all permission-parity queries. Any proposed selection of true lifts must pay this cost, even at tiny positive margins. Both trial signs passed 1,536 projected score comparisons in total. The result concerns evaluating exact functions of selected lifts.
