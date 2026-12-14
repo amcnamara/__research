@@ -1,0 +1,13 @@
+{
+  "id": "scattered-private-representative",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "K : Type*, inst : Field K, I : Type*\nA : Submodule K (I → K), x b : I → K, c : K\nhc : c ≠ 0\nfull : ∀ i, b i ≠ 0\nh : x - c • b ∈ A\n⊢ ∃ y ∈ A, ∀ i, x i + y i ≠ 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/extending-a-supplied-old-cover-to-scattered-physical-demand-words",
+    "captured_at": "2026-12-14T11:30:18+00:00",
+    "head": "181bbff04aed841cf9c545c4e6996fc2c30021b7"
+  }
+}
