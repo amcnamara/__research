@@ -60,11 +60,13 @@ def affine(F,word):
 
 
 def local_order(n,R,bound,left):
-    W=best(n,R,bound)
+    # A polar without a local lift removes one equation but might leave
+    # every support normal. Allow both missing positions even at h=0.
+    W=best(n,R,bound+2)
     if W is not None:
         return R,W,[]
     for h in range(1,left+1):
-        out=bounded(n,R,extras=h,max_jumps=bound+h)
+        out=bounded(n,R,extras=h,max_jumps=bound+2)
         if out is not None:
             return out
 
