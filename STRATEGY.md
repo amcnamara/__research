@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:34 UTC · Keep the linear answers when restricting clause queries
+
+[Eliminate the shared cubic and quadratic directions](branches/placing-the-forced-trial-inside-a-common-affine-restriction.md) modulo affine functions. A common affine restriction can preserve seven free bits when making every actual probe constant would fix them all. The proof can use an existential restriction. With explicit masks, polar elimination gives a polynomial construction with a weaker dimension guarantee when the cubic rank grows.
+
 ## December 14, 17:33 UTC · Compose local answers by edge identity
 
 After checking whole-graph shortcuts, [recover the full tight cut tree](branches/keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) by ordinary matching, Hall closure and barrier tests. Use one connecting list of switches per actual residual support or a small direct table. Grant the one-bit algorithm in ISAAC 2023, Theorem 19. Carry parallel copies with their lifts and charge each original label once. The [pinned-piece comparison](branches/which-matching-switches-remain-after-pinning-one-crossing.md) rules out inheriting a general switch list without checking the pin.

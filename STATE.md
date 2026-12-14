@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:34 UTC · What parities of the actual clauses must contain
+
+[Reading the original inequality slacks](branches/placing-the-forced-trial-inside-a-common-affine-restriction.md) of a polynomial-size common zero-face test in logarithmic adaptive depth on maximal true masks requires $`\max\{a\log N,b\log^2 N\}=\Omega(N)`$. Here $a$ counts residual quadratic directions after cubic cancellations and $b$ counts independent cubic parts across all permission-parity queries. Any proposed selection of true lifts must pay this cost, even at tiny positive margins. Both trial signs passed 1,536 projected score comparisons in total. The result concerns evaluating exact functions of selected lifts.
+
 ## December 14, 17:33 UTC · Which edge crosses the cut
 
 [The public matching reader](branches/keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) recovers complementary menu occurrences from equal affine signatures. On each tight cut it keeps the identity of the selected edge and four possible subtree totals. The complete tree gives deterministic witnesses or exact exclusion when each residual piece supports the required local algorithm. Both signed 67,327-clause controls passed. This advances a restricted search method and leaves both class objectives open.

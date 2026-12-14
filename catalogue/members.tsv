@@ -16607,3 +16607,9 @@ experiments/signs_and_shifts_for_a_public_tree_of_matching_edges.py	947
 lean/ActualEdgeOnATightCut.lean	947
 decision/recovering-two-parity-matchings-across-a-full-tight-cut-decomposition	947
 passage/fa6c78598d451e37	947
+branches/placing-the-forced-trial-inside-a-common-affine-restriction.md	947
+experiments/shared_nonlinear_queries_on_maximal_activations.py	947
+lean/SharedNonlinearActivationParity.lean	947
+experiments/check_clause_queries_on_free_placement_positions.py	947
+decision/charging-a-shared-nonlinear-space-of-actual-public-clause-parities	947
+passage/a4fff979c584bd6a	947

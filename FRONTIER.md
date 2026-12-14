@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:34 UTC · When a long list of cheap clause queries could help
+
+[The shared dimension bound](branches/placing-the-forced-trial-inside-a-common-affine-restriction.md) uses every node of every factor tree together. Even all pair products take only two singleton reads apiece while reducing the common affine dimension to one. A further argument would need to use how the factors combine on the same forced rows, or bypass evaluating selected slacks entirely. Choosing the first bit uniformly on the general public input remains open.
+
 ## December 14, 17:33 UTC · The local question left by a matching tree
 
 [Edge-indexed composition](branches/keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) needs one whole root plus one prescribed edge on each other piece, including every allowed parallel choice at its marker. At 138 vertices all 9,592 earlier potential checks fail while the decomposition returns exactly three totals. An unrestricted forced-edge residual can still realize arbitrary joint two-mark matching. A future gain must handle that dependence or show that fewer entries suffice for the actual target.
