@@ -15359,3 +15359,10 @@ lean/TwoDemandCheckSupportLayers.lean	947
 experiments/check_the_two_recovered_evaluation_spaces.py	947
 decision/certifying-linear-check-support-on-every-common-zero-reduction-draw	947
 passage/de7b07039f9b186d	947
+branches/choosing-affine-retractions-from-mixed-public-equations.md	947
+experiments/choosing_an_affine_retraction_of_mixed_public_equations.py	947
+experiments/check_the_public_directions_before_restricting_a_mixed_system.py	947
+experiments/returning_one_public_word_after_retracting_dependent_products.py	947
+lean/ChoosingAffineRetractions.lean	947
+decision/choosing-one-witness-by-public-retractions-of-fully-mixed-equations	947
+passage/a147c3d2d486efee	947

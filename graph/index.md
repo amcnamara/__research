@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[A first signed word from a sequence of public affine restrictions](../branches/choosing-affine-retractions-from-mixed-public-equations.md). Semantic choices have a common terminal solution set up to affine change. An invariant active space yields a polynomial list containing a usable direction, even with dependent old forms and exponentially many solutions. The general acquisition problem remains open.
+
 Family 947. [Ordered linear support](../branches/certifying-linear-check-support-at-both-demand-primes.md) follows from two quotient tests with recovered multipliers. Every draw certifies the bound. Randomness limits extra solutions, and the protected choice remains open.
 
 Family 947. [Joint passage from sparse hot systems](../branches/ten-sparse-hot-states-under-fourier-permutations-on-the-native-sat-lift.md) uses the [dispersed decoder](../branches/coherent-dispersed-error-preparation-on-the-sparse-signed-sat-lift.md), the [rewrite bound](../branches/coherent-syndrome-rewrites-before-a-marked-sat-word.md) and a [kernel check](../lean/SparseWalshStarTilt.lean) of the two signed moment estimates.

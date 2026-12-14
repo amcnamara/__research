@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:51 UTC · Separate choice from discovery of an affine restriction
+
+[Two semantic hyperplane retractions](branches/choosing-affine-retractions-from-mixed-public-equations.md#two-moves-from-the-same-point-set) lead to isomorphic slices or admit projected moves to their intersection. Induction gives a common terminal solution set up to affine equivalence. A complete low-degree span transports the acquisition hypothesis through those changes of chart. The public reader certifies only a polynomial subset of moves. On a presented pattern, solve for directions whose differences vanish on its affine flat. One transverse member of any basis then suffices. The [weighted transfer](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md) excludes both naive pins in the 193-word test. Simultaneous private pairs at ae010bf43 can give a first step when the affine search declines.
+
 ## December 14, 08:51 UTC · Recover the evaluation spaces before using distance
 
 [Two interpolation tests](branches/certifying-linear-check-support-at-both-demand-primes.md#recognition-on-the-ordered-checks) certify the full dual after graph rows enter the kernel. Any additional generators only restrict that dual. For the pair decision one must separately exclude witnesses created by the new rows, including those active at only one prime. A single good draw handles all graphs at an edge count.

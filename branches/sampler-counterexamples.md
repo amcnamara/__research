@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[An exponential set of words with no first binary block](choosing-affine-retractions-from-mixed-public-equations.md#a-non-graphic-base). Three flags on each old pair test the two bits and their sum. Pfaffians isolate the exceptional quadratic, but the binary preserver has zero trace kernel. Twelve public restrictions suffice on each 5,701-clause sign among 14,208 true words. The source marker gives the opposite of the separately appended forced input in both runs. Only the latter was used in both shortened verifications.
+
 [Exponential output and high rank can coexist with an easy first assignment](one-public-word-from-hidden-trigger-products.md#why-a-short-list-of-equation-masks-can-miss-every-choice). With $h$ controls and $h$ additional pairs, there are $`61\cdot3^h+2^h-1`$ words in $8+3h$ primary bits. A uniform primary trial has exponentially small success. The minimum affine identity rank is $h+2$. A common slice fixes all old bits and leaves the controls free.
 
 [Odd cycles force arbitrarily long rejection sums](reading-a-mixed-public-equation-from-affine-support-identities.md#when-three-summands-are-insufficient). With all pairs off the cycle forbidden and the sum of the edge products as the filter, exactly the edges are rejected. An odd sum reaching a true word has to use the full rim after cancellations. The original class reader already gets a word here.

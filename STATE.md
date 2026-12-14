@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:51 UTC · One solution from a sequence of public affine restrictions
+
+[The new reader](branches/choosing-affine-retractions-from-mixed-public-equations.md) at 97a65952e chooses successive hyperplanes from the displayed equations and rechecks one full word. It works when clearing each of several hidden flags preserves solutions, a remaining active constraint space is invariant at each stage, and the old core has no further move and only a bounded number of independent quadratic relations. The additive degree allowance stays fixed. On two 5,701-clause signs, twelve moves reach one witness among 14,208 after the hidden-control reader and the separated binary filter both decline. Two shortened endpoint calls verified for each sign. Proof 78f1956a2 does not guarantee a public move for arbitrary mixed inputs.
+
 ## December 14, 08:51 UTC · A checkable linear bound at both demand primes
 
 [Every reduction draw](branches/certifying-linear-check-support-at-both-demand-primes.md) at `bd0776b2` has kernel dimension $`N/100`$ and row-space minimum support above $`N/262144`$. A polynomial reader certifies this on the ordered matrices without the graph or multipliers. It recovered all 640 finite rotation classes. Damaging the three protections lowered the test minimum from six to one, two or three. The coloring implication has one-sided error even though the support test is deterministic.
