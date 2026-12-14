@@ -15836,3 +15836,8 @@ lean/PrefixesOfUnaryGuardTrees.lean	885
 branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md	885
 decision/search-terminal-matchings-on-unary-guard-trees-by-compatible-prefixes	885
 passage/e7efa8b0cab77fe9	885
+branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md	947
+experiments/recovering_coded_sat_witnesses_from_small_joint_marginals.py	947
+lean/CodedWitnessPins.lean	947
+decision/recovering-a-coded-sat-witness-from-small-joint-marginals	947
+passage/55cc016c39efc61e	947

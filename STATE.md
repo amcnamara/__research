@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:04 UTC · Short joint probabilities on one coded SAT input
+
+[Heavy message recovery](branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md) lists every exact coded message of mass at least $p$ from joint probabilities of at most $`\lceil\log_2(1/p)\rceil+1`$ tag bits. The other outputs may be arbitrarily correlated or invalid. After isolation this would put SAT in RP for a uniform inverse-polynomial proposal with those classical estimates, including the public disjoint-product readout. The necessary proposal remains unknown.
+
 ## December 14, 11:04 UTC · When every tested flag is terminal
 
 [Disjoint matching tests](branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md) on ordered unary guard trees admit deterministic search in $`2^{O(k\log(k+2))}(n+1)^{O(1)}`$ time for $k$ tests on $n$ flags. This includes negative guards. The complete word uses one active pair from each test.

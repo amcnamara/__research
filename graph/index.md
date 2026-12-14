@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recover a coded SAT message](../branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md) from short joint probabilities. [Lean survival bound](../lean/CodedWitnessPins.lean) and [the correlated affine errors](../experiments/recovering_coded_sat_witnesses_from_small_joint_marginals.py) separate a weak raw score from a useful conditional one on the same tag register.
+
 Family 885. [Terminal pairs on unary guard trees](../branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md) admit deterministic search by grouping paths and forbidding incompatible prefixes. Both orientations of a unary guard are allowed.
 
 Family 947. [Conditional measurement entropy](../branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md) on the full SAT pivot allows arbitrary correlations inside both banks. [The coefficient inequality](../lean/EntropyOfOnePivotPhase.lean) and [the true signed tilt](../experiments/one_full_phase_for_both_native_sat_banks.py) exclude passage from one near-linear power after every complement-even star phase on the genuine typical input.

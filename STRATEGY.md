@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:04 UTC · Recover a Walsh predictor by conditioning
+
+[Use random tag locations on the same extension](branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md#a-short-prefix-with-conditional-agreement). Try all reported prefixes. Until true conditional agreement beats half by an inverse logarithm, the average mass of the surviving true prefix shrinks geometrically. Its lower bound comes from the heavy message itself. Walsh interpolation converts the resulting bias into a list followed by original verification.
+
 ## December 14, 11:04 UTC · Reverse blocker order before selecting prefixes
 
 [Ordering the positive trees](branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md#one-order-for-both-constraints) makes earlier terminals have later blockers. Guess which heavy chains meet each selected path. Their descendant sets are nested or disjoint. A binary clause system then finds compatible prefixes and supplies one pair per list.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:04 UTC · The coded test for a total Fourier proposal
+
+[The new same-input test](branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md) covers exact tag proposals with inverse-polynomial verified probability even if no individual Fourier label is heavy. Charge the joint marginal after the actual decoder on every encoded positive input. A proposal with a difficult joint law may still avoid this argument. No witness promise follows from the oracle examples.
+
 ## December 14, 11:04 UTC · Which matching reductions survive terminal tests
 
 [Terminal search](branches/choosing-disjoint-terminal-pairs-on-unary-guard-trees.md) covers unary guards with disjoint quadratic pairs for $`k=O(\log n/\log\log n)`$ in polynomial time. The internal-chain and two-input-guard transfers lie outside its scope. The full logarithmic case remains open for this search.
