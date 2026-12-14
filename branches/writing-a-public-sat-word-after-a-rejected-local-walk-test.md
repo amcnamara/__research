@@ -1,5 +1,7 @@
 # Writing a public SAT word after a rejected local walk test
 
+[With a fixed uniform scan](what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md), the branch rate changes after dephasing but every branch remains uniform inside a parity fiber. A connected signed example loses the ability to write the public answer.
+
 **A final witness can come from a failed projection.** On the [expanding signed restrictions](the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md), start with the attainable hot state. A polynomial sequence of measured controlled local walk powers can end at any specified exterior word with inverse-polynomial probability. Even the very first useful outcome is rare. Its full probability on the two actual endpoint weights is about one in 98 million. It supplies a way to read and change sites using the walks.
 
 On the support-preserving unate subfamily we obtain the target from the numbered formula, and the final readout passes the original verifier on both layouts. The prior classical method already returns this word. The new result concerns the power of the permitted walk operations. Finding a target on all YES inputs, preparing the full cold distribution and achieving this transfer with a single fixed kernel remain open.

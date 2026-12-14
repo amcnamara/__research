@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:03 UTC · Even rejected outcomes respect a fixed walk symmetry
+
+[With a single uniform scan](branches/what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md) every control history preserves uniformity within each parity fiber on the hot start. On a connected ring with the full registered degree this forces exponentially small witness passage for arbitrary clock lengths. On genuine lifts the same price applies after keeping the hard report and restricting to the tested nested set of active rows.
+
 ## December 14, 09:55 UTC · A hidden quadratic test on a list of affine guards
 
 [Two labels on the same space](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md) give a public witness for an affine guard order after arbitrary input and row mixing whenever the extra equation has no product representative modulo the displayed guards. Selector degree four exposes the missing hyperplane. After separation, paired directions and the transport lemma at 449ec8a4d keep a hit through every pin. The signed 1,793-clause examples produce 1864 and 1352. Product exceptions have a decision test, with general witness extraction still open.

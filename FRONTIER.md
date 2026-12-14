@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:03 UTC · The full set of signed rows
+
+[The active-set bound](branches/what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md#a-genuine-restriction-with-the-hard-report-retained) stops before using every equation of a typical genuine lift. A long fixed walk could use interference outside the measured active subset. Compare an ordinary controlled step and freshly discarded row work with classical random-site updates before testing stronger schedules.
+
 ## December 14, 09:55 UTC · Which factor gives a safe next restriction
 
 [The public reader](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md) handles every separated quadratic and finds a product basis when separation by support fails. The remaining case is a hidden ordered list of single guards plus one extra product. Test choosing a factor to pin without knowing its order, keeping a polynomial price over all subsequent choices. Basis deletion and lower selector degrees have distinct checks.

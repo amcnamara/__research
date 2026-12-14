@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:03 UTC · Test the real improvement on each recorded branch
+
+[Retaining the work](branches/what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md#what-the-rejected-outcome-measures) changes how often a branch occurs. It can leave almost the same conditional pass probability throughout. Price a fresh row load, a reset and a longer coherent power separately before using an exponential change in a trigger rate to claim an advantage.
+
 ## December 14, 09:55 UTC · Keep the equations before closing the guard ideal
 
 [Testing the support of a row combination](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md#why-degree-four-suffices) detects all products on any affine section of the selector space by degree-four polynomial calculus. Use the displayed generator span for separation. Only afterwards saturate the guards once to transport the readout through arbitrary certified retractions. This distinguishes conditions that coincide on all actual solutions.
