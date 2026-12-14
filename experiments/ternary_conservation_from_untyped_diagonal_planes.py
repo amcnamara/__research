@@ -19,16 +19,19 @@ def controls(h):
             if x>=2 and x%2==0 and n==h.get(x^1) and n in (2,4,61)}
 
 
-def matches(h, tags, bits, *, omit_miss_test=False):
+def matches(h, tags, bits, *, omit_miss_test=False, quick=False):
     """Unordered tag matches keyed by the control event selecting them."""
     u = unmated(h)
     # A true ternary singleton on a half has at most four copies.
-    repeated = {p for p in u if 2<=h[p]<=4}
+    # On a projection to actual local readings, the three (or four)
+    # singleton descriptions coincide. Check the exact coverage below.
+    repeated = {p for p in u if (h[p]==4 if quick else 2<=h[p]<=4)}
     pieces = [(x,p) for x in tags for p in repeated if p^x in repeated]
     found = defaultdict(set)
     for b in bits:
-        candidates = [[r for pair in splits(u,b^side) for r in pair]
-                      for side in range(2)]
+        candidates = ([[r for r in repeated if r^b^side in u] for side in range(2)]
+                      if quick else [[r for pair in splits(u,b^side) for r in pair]
+                                     for side in range(2)])
         for side,first in enumerate(candidates):
             t = b^side
             for r in first:
@@ -86,12 +89,34 @@ def equation(ids, readings):
     return {(ids[0],):1,(ids[1],):a,(ids[2],):b,():c}
 
 
-def recover(forms, *, joiner=None, stats=None):
+def local_projections(rows):
+    """Components share private alphabets, never a public signal."""
+    graph = nx.Graph()
+    members = []
+    for row in rows:
+        private = [k[0] for k in row if k and k[0]<0]
+        graph.add_edges_from((private[0],x) for x in private)
+        members.append(private[0])
+    parts = list(nx.connected_components(graph))
+    where = {x:i for i,c in enumerate(parts) for x in c}
+    grouped = [[] for _ in parts]
+    for r,j in zip(rows,members,strict=True):
+        grouped[where[j]].append(r)
+    for eqs in grouped:
+        terms = sorted({k[0] for r in eqs for k in r if k and k[0]>=0})
+        if terms:
+            space = Space(3,terms)
+            for r in eqs:
+                space.add(r)
+            yield from space.on(terms)
+
+
+def recover(forms, *, joiner=None, stats=None, packet_rows=None):
     """Use actual color labels only through their incidence with anonymous lines."""
     h = Counter(forms)
     bits = controls(h)
     keep = sorted(t for t in bits if h[t]!=2)
-    basis = Space(3,keep)
+    equations = []
     owner = {}
     uses = Counter()
     n = 0
@@ -103,12 +128,15 @@ def recover(forms, *, joiner=None, stats=None):
             for j,x in enumerate(a):
                 if owner.setdefault(x,(i,j))!=(i,j):
                     raise ValueError("inconsistent alphabet")
-        basis.add(equation(labels,points))
+        equations.append(equation(labels,points))
     if set(uses.values())-{1,2}:
         raise ValueError("improper number of incident planes")
     exposed = {x for x,(i,k) in owner.items() if uses[i]==1}
     tests = defaultdict(set)
-    for t,pairs in matches(h,exposed,bits).items():
+    found = matches(h,exposed,bits,quick=True)
+    if sum(map(len,found.values()))!=len(exposed):
+        found = matches(h,exposed,bits)
+    for t,pairs in found.items():
         for x,y in pairs:
             (i,a),(j,b) = sorted((owner[x],owner[y]))
             if i==j:
@@ -120,7 +148,13 @@ def recover(forms, *, joiner=None, stats=None):
     for names,pairs in tests.items():
         if len(pairs)!=6:
             raise ValueError("incomplete shift")
-        basis.add(equation(names,pairs))
+        equations.append(equation(names,pairs))
+    if packet_rows is not None:
+        equations = list(local_projections(equations))
+        packet_rows.extend(equations)
+    basis = Space(3,keep)
+    for r in equations:
+        basis.add(r)
     result = basis.on(keep) if keep else []
     if stats is not None:
         stats.update(entries=sum(h.values()), distinct=len(h), planes=n,
