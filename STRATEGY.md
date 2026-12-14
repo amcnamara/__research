@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:10 UTC · Weight the prefix by its actual ones
+
+[Fit individual biases](branches/paying-only-for-dependence-on-enabled-guard-decisions.md#why-the-cost-is-physical) only at enabled positions. Complement heavy choices by triangular affine substitution, then charge each actual one. A pointwise likelihood promise is unnecessary after clipping and paying for renormalization. Clipping just above twice the reference density can raise the weighted divergence.
+
 ## December 14, 12:09 UTC · Acquire the tree from the product pairs
 
 [Keep both factor slots even when a guard collapses](branches/a-tree-on-the-original-products-after-private-pins.md#width-under-private-pins). Solve affine equations first, retain the unused directions for future tests and apply the Oum–Seymour approximation as in [marked parity observations](branches/affine-overlap-cuts.md). This removes the supplied-tree requirement at logarithmic width.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [The dependence of enabled choices](../branches/paying-only-for-dependence-on-enabled-guard-decisions.md) prices actual physical laws against the best independent biases. The size bound permits arbitrary acceptance and charges its probability separately.
+
 Family 947. [Acquire the tree from paired affine observations](../branches/a-tree-on-the-original-products-after-private-pins.md) and recover all primary directions after many private pins.
 
 Family 947. [Hidden private column signs](../branches/recovering-a-signed-constant-from-the-private-norm-coset.md) allow deterministic recovery of full-support representatives under a rank test. At the two primes respectively, ten and nine changes to the scaled generator realize a construction guaranteeing this test at all sizes.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:10 UTC · Separating shared randomness from adaptive choice
+
+[Enabled dependence](branches/paying-only-for-dependence-on-enabled-guard-decisions.md) may be large even when many flags copy a single common bit. On each cut, compare the two decoded partial sums with their product distribution after fixing the permissions crossing that cut. The presence of a common mode alone need not imply high-dimensional information transfer.
+
 ## December 14, 12:09 UTC · Acquire the tree from the product pairs
 
 [The renewed tree calculation](branches/a-tree-on-the-original-products-after-private-pins.md) still needs the factors. A small-width product list in an arbitrary mixed equation space remains unproved. The noon UTC primary release comparison matched the 11:00 listings for ECCC through TR26-376, six arXiv categories, OpenAI math through 0a7d702ba and Mathlib v4.37.0-rc2.

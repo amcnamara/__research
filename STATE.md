@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:10 UTC · Pay for dependence only at enabled flags
+
+[The cubic size bound](branches/paying-only-for-dependence-on-enabled-guard-decisions.md) also applies to arbitrary independent biases. For adaptive choices the product of polynomial flag count and accepted dependence costs at least $`\Omega(b^2)`$ at linear label entropy, rising to $`\Omega(b^2\log b/\log\log b)`$ for subpolynomial dependence. Disabled tape positions are free.
+
 ## December 14, 12:09 UTC · Acquire the tree from the product pairs
 
 [Paired affine observations](branches/a-tree-on-the-original-products-after-private-pins.md) of logarithmic branch-width suffice for deterministic search through a fixed number of quadratic tests. An independent private pin per group adds at most one to the optimum width. The implementation finds its own tree and verifies the original signed words.
