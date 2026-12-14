@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:50 UTC · Reverse the row of a controlled prefix
+
+[Sample the old prefix backwards](branches/testing-connected-witness-moves-across-mounted-copy-cycles.md#reversing-the-row-of-an-ordered-pass), retaining the suffix drawn with the original input. Every control is public at the corresponding reverse step. Swapping two old prefixes gives a bounded mean for the required marginal, even for noncommuting rotations. Apply the prior isolation comparison with a fresh construction and a cap on every list.
+
 ## December 14, 08:46 UTC · Price reports by their support after elimination
 
 [Project dense native expressions](branches/how-many-native-field-totals-detect-the-missing-pigeon.md#which-field-changes-are-sound) before measuring the cost of a field change. On a path completed to an expander, the singleton reduction leaves just two free choices per pigeon. This forces all affine relations into the span of the demand equations, so a single common zero-sum omission tests every reported value at once.

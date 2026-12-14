@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:50 UTC · Price any work state that survives a controlled sweep
+
+[The mounted one-pass comparison](branches/testing-connected-witness-moves-across-mounted-copy-cycles.md) grants controls reading every other source bit. A new candidate needs a step beyond the classical reverse calculation. Track which work states can coincide when histories merge and whether a short shared work register still permits a backward sample. The verified success premise on every isolated formula remains open.
+
 ## December 14, 08:46 UTC · Real capacity after the modular reports
 
 [Separate the final matching test from its inputs](branches/how-many-native-field-totals-detect-the-missing-pigeon.md). A short list of required residues over two fixed fields still accepts a proper partial matching. The next operation to compare is an unbranched real relaxation on the actual Boolean clauses, with neither the pigeon demands nor the wire names supplied. The earlier signed reader and the explicit Hall algorithm remain available.

@@ -15342,3 +15342,9 @@ lean/OmittedPigeons.lean	947
 branches/how-many-native-field-totals-detect-the-missing-pigeon.md	947
 decision/count-dense-affine-answers-before-the-pigeonhole-capacity-test	947
 passage/214cf4721bfe3fa3	947
+branches/testing-connected-witness-moves-across-mounted-copy-cycles.md	947
+experiments/EmitConnectedRingSweep.lean	947
+experiments/controlled_sweeps_across_mounted_copy_cycles.py	947
+lean/ControlledPrefixReadout.lean	947
+decision/testing-connected-witness-moves-across-mounted-copy-cycles	947
+passage/ca4c2ca26ed94d21	947

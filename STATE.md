@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:50 UTC · Source prefixes on a connected physical sweep
+
+[Overlapping rotations](branches/testing-connected-witness-moves-across-mounted-copy-cycles.md) raise endpoint success from $1/1024$ to $1/4$ on a ten-variable unique witness. Correcting the same discrepancies classically in order gives $1/512$. Propagating the actual parities solves the family deterministically. More generally, an ordered pass touching each bit once, with arbitrary controls from the other bits and clean work, permits classical listing of heavy source words from computationally tractable input.
+
 ## December 14, 08:46 UTC · From dense modular totals to a common partial matching
 
 [Explicit window errors](branches/how-many-native-field-totals-detect-the-missing-pigeon.md) still require linearly many final affine equations on a growing graph family. The comparison gives the tester all partial matchings. One count in each field, binary and thirteen, detects through 25 pigeons. Any two such affine reports allow an omission at 26. The exposed integer Hall sum refutes immediately. The field calculation gives no unrestricted SAT lower bound.
