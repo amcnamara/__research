@@ -62,7 +62,7 @@ class Observed:
         return chart_from_rays(self.q, len(names[0])+1, rays, labels, 0)[0]
 
 
-def observe(q, columns, received, *, c=1, scaled=False):
+def observe(q, columns, received, *, c=1, scaled=False, decompose=False):
     w = np.asarray(received)
     n = len(w)
     m = 32600 if scaled else width(n, c)
@@ -72,6 +72,7 @@ def observe(q, columns, received, *, c=1, scaled=False):
     use = np.zeros(n, dtype=np.int64)
     predicted = np.zeros(n, dtype=np.uint8)
     leaders = []
+    private = []
     sizes_seen = []
     amplitudes = []
     supports = []
@@ -89,6 +90,8 @@ def observe(q, columns, received, *, c=1, scaled=False):
         predicted[js] = (predicted[js] + int(w[p])*xs) % q
         terms += len(js)
         if len(js) <= m:
+            if decompose:
+                private.append((p, js, xs))
             continue
         row = np.zeros(n, dtype=np.uint8)
         row[js] = xs
@@ -103,6 +106,10 @@ def observe(q, columns, received, *, c=1, scaled=False):
             a = next((a for a in range(1, q)
                       if base - np.count_nonzero(xs == (a*y % q)) <= m), None)
             if a is not None:
+                if decompose:
+                    diff = (row + q - a*leader % q) % q
+                    ids = np.flatnonzero(diff)
+                    private.append((p, ids, diff[ids]))
                 amplitudes[k] = (amplitudes[k]+a*int(w[p])) % q
                 sizes_seen[k] += 1
                 break
@@ -142,8 +149,9 @@ def observe(q, columns, received, *, c=1, scaled=False):
     if len(names)*m != n or len(basis(q, names, len(leaders))):
         raise ValueError("incorrect projected graph rank or size")
     readings = tuple(sum(a*b for a, b in zip(name, amplitudes)) % q for name in names)
-    return Observed(q, codes.reshape(-1), tuple(names), readings,
-                    sum(sizes_seen), terms, tuple(sorted(sizes_seen)))
+    result = Observed(q, codes.reshape(-1), tuple(names), readings,
+                      sum(sizes_seen), terms, tuple(sorted(sizes_seen)))
+    return (result, tuple(leaders), private) if decompose else result
 
 
 def correspondence(left, right):

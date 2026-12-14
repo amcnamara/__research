@@ -63,7 +63,7 @@ def pieces(block):
     return v, alpha, u, skip, full
 
 
-def printed(q, G, n, perm, labels):
+def printed(q, G, n, perm, labels, *, expected=EXPECTED):
     edges, equations = source(n)
     h = CheckPrint(q, G, len(edges), equations)
     by_cut = {block.cut: pieces(block) for block in (h.lower, h.upper)}
@@ -128,7 +128,7 @@ def printed(q, G, n, perm, labels):
             digest.update(xs.tobytes())
             yield p, js, xs
         pair = digest.hexdigest(), sha256(answer).hexdigest()
-        assert pair == EXPECTED[n, q]
+        assert pair == expected[n, q]
         print(q, "matrix", pair[0], "word", pair[1])
     return columns(), answer
 
