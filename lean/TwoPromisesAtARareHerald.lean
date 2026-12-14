@@ -18,7 +18,7 @@ private theorem relabel {G X T : Type} [Fintype G] [Fintype X] [Fintype T]
 
 /-- G relabels both input classes, T indexes controlled queries.
 The squares are branch costs, d is the corresponding loss of progress. -/
-theorem twoPromises {G X Y T : Type} [Fintype G] [Fintype X] [Fintype Y] [Fintype T]
+theorem meanGap {G X Y T : Type} [Fintype G] [Fintype X] [Fintype Y] [Fintype T]
     [Nonempty G] (sx : G → X → X) (sy : G → Y → Y)
     (ax : X → ℝ) (ay : Y → ℝ) (wx : X → ℝ) (wy : Y → ℝ)
     (xbar ybar : ℝ)
@@ -27,7 +27,7 @@ theorem twoPromises {G X Y T : Type} [Fintype G] [Fintype X] [Fintype Y] [Fintyp
     (ux : ∑ x, wx x = 1) (uy : ∑ y, wy y = 1)
     (a b d : G → T → ℝ) (gap : ℝ) (hgap : 0 ≤ gap)
     (one : ∀ g t, d g t ≤ 2 * a g t * b g t)
-    (total : ∀ g, gap ≤ ∑ t, d g t)
+    (total : Fintype.card G * gap ≤ ∑ g, ∑ t, d g t)
     (left : ∀ g, ∑ t, a g t ^ 2 = ∑ x, wx x * ax (sx g x))
     (right : ∀ g, ∑ t, b g t ^ 2 = ∑ y, wy y * ay (sy g y)) :
     gap ^ 2 ≤ 4 * xbar * ybar := by
@@ -35,8 +35,7 @@ theorem twoPromises {G X Y T : Type} [Fintype G] [Fintype X] [Fintype Y] [Fintyp
       2 * ∑ z : G × T, a z.1 z.2 * b z.1 z.2 := by
     rw [Fintype.sum_prod_type, mul_sum]
     calc
-      _ = ∑ _ : G, gap := by simp
-      _ ≤ ∑ g, ∑ t, d g t := sum_le_sum (fun g _ => total g)
+      _ ≤ ∑ g, ∑ t, d g t := total
       _ ≤ _ := by
         apply sum_le_sum
         intro g _
@@ -55,6 +54,23 @@ theorem twoPromises {G X Y T : Type} [Fintype G] [Fintype X] [Fintype Y] [Fintyp
   rw [mul_pow]
   exact (mul_le_mul_of_nonneg_left cs (by norm_num : (0:ℝ) ≤ 2 ^ 2)).trans_eq (by ring)
 
+theorem twoPromises {G X Y T : Type} [Fintype G] [Fintype X] [Fintype Y] [Fintype T]
+    [Nonempty G] (sx : G → X → X) (sy : G → Y → Y)
+    (ax : X → ℝ) (ay : Y → ℝ) (wx : X → ℝ) (wy : Y → ℝ)
+    (xbar ybar : ℝ)
+    (hx : ∀ x, ∑ g, ax (sx g x) = Fintype.card G * xbar)
+    (hy : ∀ y, ∑ g, ay (sy g y) = Fintype.card G * ybar)
+    (ux : ∑ x, wx x = 1) (uy : ∑ y, wy y = 1)
+    (a b d : G → T → ℝ) (gap : ℝ) (hgap : 0 ≤ gap)
+    (one : ∀ g t, d g t ≤ 2 * a g t * b g t)
+    (total : ∀ g, gap ≤ ∑ t, d g t)
+    (left : ∀ g, ∑ t, a g t ^ 2 = ∑ x, wx x * ax (sx g x))
+    (right : ∀ g, ∑ t, b g t ^ 2 = ∑ y, wy y * ay (sy g y)) :
+    gap ^ 2 ≤ 4 * xbar * ybar := by
+  apply meanGap sx sy ax ay wx wy xbar ybar hx hy ux uy a b d gap hgap one _ left right
+  simpa using sum_le_sum (s := univ) (fun g _ => total g)
+
+#print axioms meanGap
 #print axioms twoPromises
 
 end RareHerald
