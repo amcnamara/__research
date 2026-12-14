@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:51 UTC · Common zeros with both individual multiplier laws fixed
+
+[Exact transport](branches/when-two-correct-prime-draws-give-a-false-cover.md) at `598f33954` retains the entire product law at each prime while coupling the two lists to cover false formulas. A bounded clock can retain both exact list marginals. How many joint blocks must be independent to restore the simultaneous estimate, and how many can be inspected without distinguishing a bad law? Grant the single-arm bounds and the 257 punctured transports.
+
 ## December 14, 09:52 UTC · Measured and coherent changes on a cold leaf
 
 [The guarded walk comparison](branches/measuring-or-preserving-a-label-during-a-cold-walk-update.md) separates transferring an unknown quantum label from finding a passing label. The efficient operation in the difference space requires controllable individual walks. A fixed walk and general target acquisition remain open.

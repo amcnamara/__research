@@ -15557,3 +15557,9 @@ experiments/check_full_rejection_costs_after_a_cold_walk_leaf.py	947
 experiments/check_coherent_changes_inside_the_cold_leaf_difference_space.py	947
 decision/measuring-or-preserving-a-label-during-a-cold-walk-update	947
 passage/519c3a5da018f77a	947
+branches/when-two-correct-prime-draws-give-a-false-cover.md	947
+experiments/coupled_demand_multipliers_with_correct_prime_laws.py	947
+lean/PuncturedDemandTransport.lean	947
+experiments/check_joint_failures_of_the_two_prime_multiplier_laws.py	947
+decision/coupling-correct-multiplier-marginals-to-a-false-demand-cover	947
+passage/4ff0b170d3538650	947

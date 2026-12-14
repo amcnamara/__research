@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:51 UTC · Two correct prime draws can still cover a false formula
+
+[Coupled multipliers](branches/when-two-correct-prime-draws-give-a-false-cover.md) at `99e692d11` preserve both entire single-prime list laws on the fixed formula family. Every ideal pair covers the false full source at either first marker. On the actual fair clock the two original marginal laws remain exact and the false-cover probability exceeds $`1-2^{-N}`$. Each arm separately covers all padding only with exponentially small probability. The scaled replay at `b77b5c8e4` found disjoint zero sets of sizes 19 and 16, with no unilateral padding cover among 177,147 and 48,828,125 patterns. This concerns the choice of random checks. The independent-draw proof remains valid.
+
 ## December 14, 09:52 UTC · Measured and coherent changes on a cold leaf
 
 [The guarded walk comparison](branches/measuring-or-preserving-a-label-during-a-cold-walk-update.md) finds that the first dyadic caps retaining over half of triggered mass are $`2^{354}`$ on clean masks and $`2^{17}`$ with 31 reversals. All four terminal words pass. The probability of the initial one-step trigger is only about one in 98 million.

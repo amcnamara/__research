@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:51 UTC · Accounting for shared randomness in the common-zero test
+
+On [the fixed false formula](branches/when-two-correct-prime-draws-give-a-false-cover.md), correct separate multiplier laws and both support certificates permit a joint draw giving false witnesses with probability above $`1-2^{-N}`$. Two separate tests whose rejection rates sum to less than that bound still accept a bad pair. Keep the original independence hypothesis until a joint substitute supports the simultaneous error estimate. The earlier one-active bounds survive because only one multiplier list enters each of them.
+
 ## December 14, 09:52 UTC · Measured and coherent changes on a cold leaf
 
 [The guarded walk comparison](branches/measuring-or-preserving-a-label-during-a-cold-walk-update.md) shows exactly how rejected attempts affect coherence between different input labels. A calibrated controller can flip a label in the difference space without recording those outcomes, given individual site choice and access to an enable bit.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two correct prime laws](../branches/when-two-correct-prime-draws-give-a-false-cover.md) give false covers despite exact bounded-clock marginals. Both 136-row checks pass and unilateral covers fail on the scaled test. The obstruction concerns separate tests of the random draw.
+
 [The guarded walk comparison](../branches/measuring-or-preserving-a-label-during-a-cold-walk-update.md) checks 36 overlap intervals against `b0f772640`, counts the expected tests including aborted attempts and compares the measured channel with coherent guarded changes on the same subspace.
 
 Family 947. [Read a leaf and write a computed word](../branches/writing-a-public-sat-word-after-a-rejected-local-walk-test.md) follows from [the two-vector identity](../lean/ColdWalkLeaf.lean) with the [numbered verifier and capped clock](../experiments/writing_a_public_sat_word_after_a_local_walk_rejection.py). It compares the final mass with the separate incoming-state error obstruction and uses the earlier unate constructor.
