@@ -1,0 +1,13 @@
+{
+  "id": "two-layers-of-check-support-in-the-common-zero-decision",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For two nested subspaces in each block of a prime-field word, if a check local functional detects the middle subspace anywhere, many blocks detect it and each has the weaker weight bound. Otherwise every nonzero restriction has the stronger weight bound, and a shorter interpolation test forces a second support count. Prove a linear weight bound for either case.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/certifying-linear-check-support-on-every-common-zero-reduction-draw",
+    "captured_at": "2026-12-14T08:43:12+00:00",
+    "head": "3f1ba8e35a1704af92f6cb20c34d2b5515013112"
+  }
+}
