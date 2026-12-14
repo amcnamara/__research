@@ -1,0 +1,13 @@
+{
+  "id": "exact-leaf-signs-for-planted-columns",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A nonnegative probability on the Boolean cube is conditioned on a partial assignment even of arbitrarily low probability. A separating sum on the conditional Fourier coefficients is nonnegative if all the surviving weights have absolute value at most the mass of the cylinder and the sum of the corresponding absolute Fourier coefficients is at most one. Express zero mass and exact positivity under a weighted sum of leaves.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-fourier-degree-of-activation-factors-at-arbitrary-positive-shifts",
+    "captured_at": "2026-12-14T16:58:55+00:00",
+    "head": "3053a02897f4c536558ba04b824683675e690176"
+  }
+}
