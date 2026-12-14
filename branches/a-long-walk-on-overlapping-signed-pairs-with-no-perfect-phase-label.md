@@ -1,5 +1,7 @@
 # A long walk on overlapping signed pairs with no perfect phase label
 
+[When the phase sites meet the retained equations](a-long-uniform-scan-with-phases-on-every-full-sat-parity.md), a product of whole-star parity phases cannot supply a verified witness through a single near-linear power on typical signed lifts. The cycle's pair phase breaks that argument.
+
 **One linear power passes the native verifier with probability tending to one half.** On a connected family, the unphased or dephased walk has exponentially small passage at every clock length. All walk tests start with the hot state. The extra operation computes a phase from overlapping literal pairs in the received clauses. An odd sign around the cycle makes at least one pair failure compulsory. The quantum test keeps every work outcome and typically returns a linear number of pair failures, including on its passing branch.
 
 At the one fixed temperature, any ordinary sequence of hold and conditional redraw steps is stationary. Exponentially small passage along all polynomially many ordinary prefixes transfers by the polynomial price for [short coherent blocks](when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md) with logarithmic coherent excess. The cycle admits both an exact polynomial classical contraction of the quantum distribution and a cheaper classical zero-loss assignment. The thinning and numbered cost are the original ones. The scopes repeat, the degree is irregular and the system falls outside the genuine random socket ensemble.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:44 UTC · Separate a spectral edge from local propagation
+
+[Isolated retained equations](branches/a-long-uniform-scan-with-phases-on-every-full-sat-parity.md#isolated-rows-at-the-two-true-weights) can exclude a low-energy interval for any phase at the adjacent weight. Expand the two arc coefficients into continuous evolutions on the remaining spectrum. Compare a single event including all allowable translations before paying the error from truncating the evolution.
+
 ## December 14, 10:42 UTC · Separate decision, a forced marker and a complete printed word
 
 [Masking by anchor checks](branches/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row.md) makes the decision query price sharp with $`\Theta(N^2)`$ masking bits. It is enough to recover the underlying multipliers to decide. The two distributions typically permit both markers or neither. The mask choices still enter the signed flow variables. For witness applications require a promise enforcing the requested bit, and distinguish retrieving it from writing the rest of the formula.

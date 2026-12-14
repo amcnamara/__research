@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The retained heat bath on the genuine lift](../branches/a-long-uniform-scan-with-phases-on-every-full-sat-parity.md) uses [the short parity patch](../lean/GaugeOnRetainedPatches.lean) and [the active spectral comparison](../experiments/two_continuous_clocks_for_the_retained_native_sat_walk.py). A single long power after phases on all original whole-star checks fails even with measured near-kernel repair. The proof includes the swapped arcs and the unequal temperatures.
+
 Family 947. [Many masked coefficient observations](../branches/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row.md) price feasibility at $`\Theta(DN)`$ classical or coherent SAT clause queries. Physical sign interference distinguishes the small two-point laws at the first possible query. The forced-marker and complete-word questions remain separate.
 
 Family 947. [Certify an ordered subspace before testing satisfiability](../branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md). At a fixed allowance the original row selectors and the least number of supplementary equations can be recovered even on inconsistent systems.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:44 UTC · A long power on the actual retained equations
+
+[The walk at the adjacent cold weight](branches/a-long-uniform-scan-with-phases-on-every-full-sat-parity.md) has smaller than inverse-polynomial passage on typical successful noisy lifts for a single power of length $`o(N\log N)`$. This allows a product of public phases on all full-star parities before loading the walk, preserving every work outcome. Even choosing a nearby syndrome, an arbitrary preimage and further edits under the existing allowances leaves the hit negligible. The local phase on individual literal pairs is outside this result.
+
 ## December 14, 10:42 UTC · Masked demand rows have a matching clause-read bound
 
 [The anchor equations](branches/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row.md) at `a30a794a6` give $`\Theta(DN)`$ classical or coherent signed clause calls for satisfiability of the enlarged formula with $D$ blocks and $N$ groups. Public right sides and the full feasible sets survive. Among 1,048,576 tiny coefficient subsets, none distinguish through nine entries. Five actual coherent sign calls have probability gap $`256/6561`$. The scaled 260 rows all invert and all 1,536 offsets persist. Computation after reading is unrestricted.

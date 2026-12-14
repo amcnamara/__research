@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:44 UTC · Literal-pair phases on the real heat bath
+
+[Parity-preserving translations](branches/a-long-uniform-scan-with-phases-on-every-full-sat-parity.md#extending-the-flips-used-by-the-verifier) leave an even number of flips per packed star. A public phase on each pair of that star breaks this symmetry. Check whether tracing the other pairs suppresses each pair's correlation enough for the original score, with the true hot input, retained equations and the full work register.
+
 ## December 14, 10:42 UTC · Can public SAT clause probes hide a forced answer?
 
 Grant [the many-row bound](branches/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row.md) and the exact printed layout. Couple two bodies through one marker, with opposite honest source signs. Exchange one ordinary and one planted draw. Test which mark is forced after the exchange, retaining the cost of both systems, the affine check support and every signed address. Separately determine how much the private packet vertices of a full word disclose even when an honest logical solution is given.

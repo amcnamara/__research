@@ -15754,3 +15754,8 @@ lean/MaskedDemandReadBudget.lean	947
 experiments/check_sparse_sign_reads_on_masked_demand_rows.py	947
 decision/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row	947
 passage/23c54013f4c66883	947
+branches/a-long-uniform-scan-with-phases-on-every-full-sat-parity.md	947
+experiments/two_continuous_clocks_for_the_retained_native_sat_walk.py	947
+lean/GaugeOnRetainedPatches.lean	947
+decision/testing-a-long-power-with-the-actual-retained-heat-bath	947
+passage/5ccc48ad11868cd4	947

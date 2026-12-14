@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One near-linear power with phases on the complete set of SAT parities](a-long-uniform-scan-with-phases-on-every-full-sat-parity.md). On the genuine typical lift from the hot state, all outcomes of the uniform walk at the adjacent cold weight yield negligible verified passage even under the earlier near-kernel repair. A low spectral interval is excluded by isolated rows. The bound is asymptotic and leaves phases on literal pairs open.
+
 [The first projected kernel can lose the promised dimension](one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md#when-the-first-projected-mask-loses-the-promise). On ten bits, mask seven retains no moving product among 192 moving rows. The parent admits eight ordered rows out of nine. Mask two leaves all eight ordered and mask four leaves seven. The projection obstruction alone gives no lower bound on finding a word.
 
 [The long coherent scan after a frustrated phase](a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md). At one temperature, direct, dephased and logarithmic excess comparisons all have exponentially small passage. One linear power reaches limiting passage one half with no work postselection. Ordinary propagation already gives zero loss. The phase misses every surviving mask in this connected irregular family.
