@@ -1,0 +1,13 @@
+{
+  "id": "the-price-of-a-single-history-in-a-reset-prefix",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem single_atom_price {I : Type} [Fintype I] (q t : I → ℝ)\n    (nonneg : ∀ i, 0 ≤ q i) (mass : ∑ i, q i ≤ 1)\n    (support : ∀ i, q i = 0 → t i = 0) :\n    (∑ i, |t i|)^2 ≤ ∑ i, t i ^ 2 / q i",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records",
+    "captured_at": "2026-12-14T09:11:02+00:00",
+    "head": "8e0dcc1b934d92f79357e9fdce55ced08c88c0c0"
+  }
+}
