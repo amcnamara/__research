@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:04 UTC · Comparing with an allowed readout error
+
+[The exact two-argument obstruction](branches/reading-both-private-arguments-after-a-lossless-quadratic-comparison.md#a-negative-even-with-eight-perfect-settings) applies to a rank-two residual despite eight settings with a certain first bit. With errors allowed, compare the best average over independent signs and the best guarantee for every sign pair. Charge the original outcome and the cost of a sign-independent measurement.
+
 ## December 14, 10:04 UTC · When every single product deletion loses the promised base
 
 [The recovered basis](branches/no-single-deletion-of-a-recovered-product-basis.md) can lose every guaranteed single deletion. A direction with two independent derivatives may expose a usable guard suffix by taking the kernel on the rows. The cost of finding that direction on a large space of candidates remains open.

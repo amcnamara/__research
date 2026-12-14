@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:04 UTC · A common circuit that reveals both arguments
+
+[Exact joint reading of a quadratic comparison](branches/reading-both-private-arguments-after-a-lossless-quadratic-comparison.md) is possible for all outer signs exactly when the residual private rank and scale exponent both vanish. One Clifford circuit then yields both actual arguments. The common decoder also admits a classical sampler. On the shifted six-bit positive input, omitting the correction retained the same control probability yet reduced actual verification by a factor of sixteen.
+
 ## December 14, 10:04 UTC · When every single product deletion loses the promised base
 
 [Five variables suffice](branches/no-single-deletion-of-a-recovered-product-basis.md) for a recovered product basis with no single deletion admitting one affine guard per bit in any chart. Every smaller nonempty instance has a semantic split. On each signed example three of five trials still find a verified witness.

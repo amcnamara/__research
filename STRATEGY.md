@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:04 UTC · Correct both frequency spaces at once
+
+[Cancel the shared reference phase](branches/reading-both-private-arguments-after-a-lossless-quadratic-comparison.md#build-the-common-change-of-basis). Linear characters from each branch then lie in two frequency spaces. The phases agree on the intersection after an affine shift, so a single quadratic correction suffices. Conversely, replacing just one sign to forbid the reported outcome fixes its entire amplitude. This characterizes always-correct measurements even when the decoder learns the first bit.
+
 ## December 14, 10:04 UTC · When every single product deletion loses the promised base
 
 [Single-row omission](branches/no-single-deletion-of-a-recovered-product-basis.md#other-combinations-and-the-public-reader) can be tried before factor restrictions. A decline gives no contradiction. On the five-bit example there are seven good hyperplanes in the failed basis, all using a pair of rows.

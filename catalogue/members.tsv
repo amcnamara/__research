@@ -15598,3 +15598,8 @@ experiments/deleting_a_product_from_a_mixed_guard_basis.py	947
 lean/DeletingProductRows.lean	947
 decision/testing-whether-deleting-a-product-row-exposes-a-usable-readout	947
 passage/6e95ee5adac2d678	947
+branches/reading-both-private-arguments-after-a-lossless-quadratic-comparison.md	947
+experiments/reading_both_arguments_of_the_lossless_control.py	947
+lean/LocalSignsInANamedComparison.lean	947
+decision/reading-both-private-arguments-after-a-lossless-quadratic-comparison	947
+passage/54b6b02c04e3d2b7	947
