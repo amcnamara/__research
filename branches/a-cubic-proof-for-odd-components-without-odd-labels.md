@@ -8,7 +8,7 @@ Use the numbered parser and local full quadratic border of [the public Hall comp
 
 Grant the construction and reconstruction in `3204d2685`, including [Cornuéjols on general factors](https://doi.org/10.1016/0095-8956(88)90068-8) and [Bixby and Wagner on labelled graphic recognition](https://doi.org/10.1287/moor.13.1.99). At the matching stage there is one vertex per residual place and one dummy per label requested with odd parity. Two places are adjacent if they share a label. A dummy is adjacent to all places offering its label. There are no other edges.
 
-I checked Tutte–Berge barriers, factor-critical decompositions, binary matching refutations, and the [triangle packing use of matching components](triangle-packing-quotients.md). [Goemans, 18.438, Lecture 3, September 2009, Theorems 1 and 2(i)](https://math.mit.edu/`goemans/18438F09/lec3.pdf#page=2) gives exactly the needed vertex set. Use [Edmonds' maximum matching](https://doi.org/10.4153/CJM-1965-045-4) on $G$ and after each single deletion to find $D$, the vertices missed by some maximum matching. Take $`A=N(D)\setminus D`$. Writing $o$ for the number of odd components,
+I checked Tutte–Berge barriers, factor-critical decompositions, binary matching refutations, and the [triangle packing use of matching components](triangle-packing-quotients.md). [Goemans, 18.438, Lecture 3, September 2009, Theorems 1 and 2(i)](https://math.mit.edu/~goemans/18438F09/lec3.pdf#page=2) gives exactly the needed vertex set. Use [Edmonds' maximum matching](https://doi.org/10.4153/CJM-1965-045-4) on $G$ and after each single deletion to find $D$, the vertices missed by some maximum matching. Take $`A=N(D)\setminus D`$. Writing $o$ for the number of odd components,
 
 ```math
 o(G-A)=|A|+|V(G)|-2\nu(G)\gt |A|.
