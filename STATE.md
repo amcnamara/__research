@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:33 UTC · Which edge crosses the cut
+
+[The public matching reader](branches/keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) recovers complementary menu occurrences from equal affine signatures. On each tight cut it keeps the identity of the selected edge and four possible subtree totals. The complete tree gives deterministic witnesses or exact exclusion when each residual piece supports the required local algorithm. Both signed 67,327-clause controls passed. This advances a restricted search method and leaves both class objectives open.
+
 ## December 14, 17:31 UTC · Test switches after fixing the crossing edge
 
 [One boundary edge](branches/which-matching-switches-remain-after-pinning-one-crossing.md) can leave arbitrary two-bit perfect matching inside a matching-covered piece with no nontrivial tight cuts and linear switch diameter. An adjacent pair of universal vertices connects all matchings by four-edge switches. Forcing the edge between those vertices recovers the old graph. The pin also occurs across a genuine tight cut.

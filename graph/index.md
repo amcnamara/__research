@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Keeping one matching edge across each tight cut](../branches/keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) recovers slot incidences and finds the whole decomposition by ordinary matching tests. One four-label table per actual crossing occurrence composes the pieces with witnesses. The growing clique examples pass after every tested pair of potential cuts fails. The extra premise is a solver on the terminal pieces after one prescribed edge.
+
 Family 947. [Switch connectivity after one forced edge](../branches/which-matching-switches-remain-after-pinning-one-crossing.md) can fail on a brick or brace. Marked matching on the forced branch can be unrestricted despite linear unpinned diameter.
 
 Family 885. [A short public challenge for a cubic parity](../branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md) uses [unequal first and second moment budgets](../lean/ShortCubicChallenge.lean) and [actual seeded mask comparisons](../experiments/shortening_the_fresh_cubic_parity_challenge_after_the_herald.py). An explicit common isotropic subspace obstructs lists that ignore the target bias.

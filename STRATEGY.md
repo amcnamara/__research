@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:33 UTC · Compose local answers by edge identity
+
+After checking whole-graph shortcuts, [recover the full tight cut tree](branches/keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) by ordinary matching, Hall closure and barrier tests. Use one connecting list of switches per actual residual support or a small direct table. Grant the one-bit algorithm in ISAAC 2023, Theorem 19. Carry parallel copies with their lifts and charge each original label once. The [pinned-piece comparison](branches/which-matching-switches-remain-after-pinning-one-crossing.md) rules out inheriting a general switch list without checking the pin.
+
 ## December 14, 17:31 UTC · Test switches after fixing the crossing edge
 
 [Certify the actual residual graph](branches/which-matching-switches-remain-after-pinning-one-crossing.md#the-actual-local-computation) on each call from a tight-cut tree. A single piece with a proof only for unpinned switches can be placed at the root. The bipartite one-bit calculation uses a shortest odd closed walk after contracting a reference matching. The general polynomial bound uses Correct Parity Matching.

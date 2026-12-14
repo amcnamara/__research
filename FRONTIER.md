@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:33 UTC · The local question left by a matching tree
+
+[Edge-indexed composition](branches/keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) needs one whole root plus one prescribed edge on each other piece, including every allowed parallel choice at its marker. At 138 vertices all 9,592 earlier potential checks fail while the decomposition returns exactly three totals. An unrestricted forced-edge residual can still realize arbitrary joint two-mark matching. A future gain must handle that dependence or show that fewer entries suffice for the actual target.
+
 ## December 14, 17:31 UTC · Test switches after fixing the crossing edge
 
 [A graph with 2,904 matchings](branches/which-matching-switches-remain-after-pinning-one-crossing.md#when-every-root-needs-a-pin) has one switch component but all three roots of its tight-cut tree require an unsupported boundary call. Direct switches on the whole graph give all four totals there. Can the same global certificate be acquired from the public support in cases with several such pieces?

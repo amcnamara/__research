@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The mixed cycle with private cliques](keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) realizes three of four matching totals. Disjoint marked cycles survive deletion of any two vertices. At 138 vertices all 9,592 old potential tests decline, while preserving the actual edge through the tight cuts recovers every attainable label. On the six-cycle independent side totals falsely include both single-bit labels.
+
 [After regular projection](what-remains-of-two-mark-matching-after-regular-star-recovery.md) all 35 labelled two-copy drawings decline on the tested potential rule, for every shifted target. Three copies force one drawing on the examples and all ordinary edges are usable. Neither check excludes other ways to detect the large tight cuts.
 
 [Local Bell answers](one-late-parity-of-the-cube-with-only-local-answers.md) pass every fresh linear challenge exactly while simultaneous local exclusive-or recovery has exponentially small success. Selection after the mask also admits a product-state bypass.

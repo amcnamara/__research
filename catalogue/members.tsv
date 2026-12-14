@@ -16599,3 +16599,11 @@ lean/WalkingTheHubPastMatchedPairs.lean	947
 experiments/testing_every_root_after_two_hub_replacements.py	947
 decision/testing-two-matching-marks-after-pinning-a-boundary-edge	947
 passage/e374534773512109	947
+branches/keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md	947
+experiments/keeping_the_actual_matching_edge_across_every_tight_cut.py	947
+experiments/auditing_individual_crossings_in_a_tight_cut_tree.py	947
+experiments/recovering_matched_occurrences_from_their_affine_signatures.py	947
+experiments/signs_and_shifts_for_a_public_tree_of_matching_edges.py	947
+lean/ActualEdgeOnATightCut.lean	947
+decision/recovering-two-parity-matchings-across-a-full-tight-cut-decomposition	947
+passage/fa6c78598d451e37	947
