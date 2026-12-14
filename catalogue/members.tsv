@@ -15961,3 +15961,7 @@ experiments/reversing_the_score_before_a_second_sat_walk.py	947
 lean/TwoScoreRevivals.lean	947
 decision/testing-a-second-public-score-phase-between-retained-walks	947
 passage/60bf166e5b257754	947
+branches/conjugate-root-checks-on-the-two-demand-kernels.md	947
+experiments/checking_conjugate_columns_of_the_public_demand_array.py	947
+decision/conjugate-root-checks-on-the-two-demand-kernels	947
+passage/069b2df3ce0bb9ee	947

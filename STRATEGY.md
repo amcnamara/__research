@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:34 UTC · Two demand kernels checked by conjugate roots
+
+[The conjugate-root audit](branches/conjugate-root-checks-on-the-two-demand-kernels.md) keeps the two demands on the same columns. The original norm array passes. A different row set from a seventeenth power on the field or its norm-one circle gives $`35t\gt\sqrt Q`$ for a nonzero check of weight $t$. It requires a new annihilator test and more rows.
+
 ## December 14, 11:32 UTC · Compare simultaneous returns on two small components
 
 [The single and double checks](branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md#two-rows-distinguish-a-repeated-phase) have a rational relation between the single energy and the sum of the two excited energies. Reduce the resulting equation modulo 89 to exclude even approximate simultaneous returns for a repeated phase. With phase reversal the quadratic frequencies instead bound returns away from time zero.

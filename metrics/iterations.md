@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 11:34 UTC · Family 947. [The conjugate-root audit](../branches/conjugate-root-checks-on-the-two-demand-kernels.md). About 10 active minutes including one prior. Signed bdcafcd35 and f0bb9cbbc. The archive rebuilt both arrays from Frobenius pairs. All 50,625 small tests and 3,375 restricted pairs matched. The scaled guarantee after changes improves from 32 to 39 and the production guarantee from 15,118,255,172 to 15,118,270,463. Arithmetic and row points only at production size. The altered support estimate is a separate proof. Markdown passed.
+
 December 14, 11:32 UTC · Family 947. [Repeating or reversing the public score](../branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md). Signed f4fb9739b, 2ea658a8d and cdf7df69. The archive agreed on 144 small densities and both numbered prints with .473188 passage. Lean 4.19 trust zero checked the scalar relations and residues 45 and 69 with standard axioms. Draft and staged math passed. About eleven active minutes including two on prior work.
 
 December 14, 11:30 UTC · Family 885. [One internal layer](../branches/one-internal-layer-of-tested-guard-flags.md). Eight active minutes including one on prior work. `a79c05f50` compared 77,952 five-flag and 1,320 mixed instances plus a 2,048-flag color collision. `f9dfc7b9c` checked four Lean implications at trust zero. `181bbff0` proves the parity search. Signed archive, terminal regression and Markdown passed.

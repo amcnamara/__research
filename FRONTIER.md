@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:34 UTC · Two demand kernels checked by conjugate roots
+
+[The conjugate-root audit](branches/conjugate-root-checks-on-the-two-demand-kernels.md) confirms that both support and common zeros survive the stated corrections. At the first production size a different choice of rows would increase the proved minimum support from 17 to 30 while retaining the same exponent. This comparison does not implement the modified printer or obtain equal lift counts.
+
 ## December 14, 11:32 UTC · Follow coherent direction work through more loads
 
 [The inverse score](branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md#a-genuine-return-when-the-first-scan-is-short) puts almost all mass at subextensive energy after a short first power. Final hot passage after that operation is open. Without a fresh phase, test whether many direction releases can reproduce the return and price every branch on the growing lift.

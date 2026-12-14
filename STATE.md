@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:34 UTC · Two demand kernels checked by conjugate roots
+
+[The conjugate-root audit](branches/conjugate-root-checks-on-the-two-demand-kernels.md) bounds the loss from omitting the base field by counting its active roots. At field size 256 the common-zero guarantee after all changes rises from 32 to 39. Independent enumeration reproduces all 185 exceptional columns and both weight-three dependencies.
+
 ## December 14, 11:32 UTC · Two coherent SAT score calls
 
 [Repeating the public score](branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md) between two powers of length $`o(N\log N)`$ leaves negligible original passage on the typical noisy lift even with a coherent direction release. Reversing the phase has the same bound for a cold destination or a linear first power. A short first power followed by reversal can instead return half the mass to the original hot ground state. This gives no all-input decision.
