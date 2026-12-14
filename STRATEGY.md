@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:30 UTC · Pass from a latent record to observable collisions
+
+[Cover each record fractionally](branches/detecting-cubic-information-cost-from-visible-collisions.md) by lines of compatible inputs. Divide each label probability by its whole collision neighborhood mass. Summing over one line costs at most one. Conditioning on an unknown record then costs a relative entropy rather than requiring access to the record.
+
 ## December 14, 16:29 UTC · Pay for the chosen boundary once
 
 [Encode the edge names separately](branches/charging-only-joint-record-information-on-a-cubic-tree.md#the-code) from the prices and label rank. Each chosen list uses its original unfiltered marginal table given the edge record. If small fixed tuples are private, truncate large selections and pay the index entropy. Binning by the retained label's surprise before choosing a threshold controls overflow even when the field is much larger than the effective support.

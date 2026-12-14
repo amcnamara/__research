@@ -1,5 +1,7 @@
 # The entropy above a free subfield in a cubic verifier
 
+[A public collision statistic](detecting-cubic-information-cost-from-visible-collisions.md) charges the same hidden records by relative entropy. A rank drop tests the union of the three line directions without recovering the field coordinates.
+
 When the verifier erases the subfield of half the input width, a product state can supply that many bits of entropy at no cost. Each further bit costs **three** units of summed squared Schmidt and message tails divided by retention, to leading order. This improves the coefficient two from the [arbitrary erasure estimate](what-a-cubic-verifier-can-still-charge-after-erasure.md) and is sharp at every intermediate entropy fraction. The argument keeps the actual filter.
 
 ## Geometry after erasing the subfield

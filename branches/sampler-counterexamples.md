@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Unknown sparse supports](detecting-cubic-information-cost-from-visible-collisions.md) hide a linear normalized tail separation from polynomially many independent observed attempts, even with the public quadratic verifier and the same failure law.
+
 [Two marked directions behind long paths](two-hidden-parities-from-a-cut-between-choice-columns.md#long-supports-and-a-failed-shortcut). Any usable plane on the two square families is forced. Increasing the path length $L$ requires at least $`2L`$ columns even for one nonzero mark. The thicker mixed tests have no equal cycle signatures after the private tips are removed, defeating the previous short series proposal. Rank cuts succeed. This excludes that candidate list only.
 
 [Intermediate entropy after subfield erasure](the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) attains the slope three by giving the cheap accepted term the same input prefix as the rejected component. Their superposition remains a single product state in the chosen basis.

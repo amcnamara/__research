@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:30 UTC · Compare public samples with coherent preparation
+
+[Independent measured attempts](branches/detecting-cubic-information-cost-from-visible-collisions.md) can distinguish the concentration statistic at a cost of order $`\sqrt{k}/p`$ for large enough contrast at scale $`1/k`$. A separate comparison needs the purification and inverse of an original attempt, including its failure and all work. Price both sparse collision detection and a matching obstruction with those same operations.
+
 ## December 14, 16:29 UTC · What remains after recovering both directions
 
 [A four-vertex matching comparison](branches/keeping-both-marks-after-the-graphic-quotient.md#how-much-is-left-in-one-component) separates feasible marks from their affine hull. The single-component case retains arbitrary two-parity matching even with many rigid projected triangles. Does bounded graphic degree together with removal of every period force a smaller problem?

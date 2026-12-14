@@ -16399,3 +16399,8 @@ experiments/charging_only_joint_record_information_on_a_cubic_tree.py	885
 lean/SelectedTreeRecords.lean	885
 decision/charging-only-joint-record-information-on-a-cubic-tree	885
 passage/b165c313e211f42c	885
+branches/detecting-cubic-information-cost-from-visible-collisions.md	885
+experiments/what_two_visible_cubic_labels_can_certify.py	885
+lean/ObservableCubicCover.lean	885
+decision/detecting-the-cubic-information-cost-from-heralded-output-collisions	885
+passage/0af4596dc3499d54	885

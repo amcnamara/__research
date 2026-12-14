@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:30 UTC · Public collisions measure a necessary cost
+
+[The heralded output test](branches/detecting-cubic-information-cost-from-visible-collisions.md) applies to fresh independent runs of the aligned cubic tape. A rank drop on the public quadratic detects a shared exceptional line. Small collision probability forces a cost in the hidden joint records, transmission or initial tails. At half-width $511$ an analytic polynomial attempt budget certifies $`\Delta/p\gt100`$ under open flags, no continuation and rank one. Unknown sparse supports can hide a linear separation from polynomially many measurements.
+
 ## December 14, 16:29 UTC · Edge records on a tree of measured cubic totals
 
 [The tree estimate with separate edge records](branches/charging-only-joint-record-information-on-a-cubic-tree.md) charges only the joint information revealed by the selected boundary, conditional on its names. With every fixed tuple of fewer than $k$ records private about the retained label, the sum of unfiltered conditional informations is at least $`(3/2-o(1))pH\log_2\min(k,H)`$ for growing $`\min(k,H)`$ and $`m/p`$ polynomial in $H$. Three uniform masked arms give zero edge cost despite privacy for every pair of records.
