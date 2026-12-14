@@ -1,0 +1,13 @@
+{
+  "id": "bounding-the-projection-of-a-guessed-right-summary",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem projected_coverage {L R : Type} [Fintype L] [Fintype R]\n    (v : L → R → ℂ) (right : R) :\n    Complex.normSq (∑ a, v a right) ≤\n      Fintype.card L * ∑ a, ∑ b, Complex.normSq (v a b)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-second-clean-sweep-on-a-mounted-witness",
+    "captured_at": "2026-12-14T09:22:01+00:00",
+    "head": "7c9776c4027a2ff7e19d8fac7a1a84cee9f2f8a0"
+  }
+}
