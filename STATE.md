@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:56 UTC · No block labels for the deterministic norm graph
+
+[Short differences on systematic rows](branches/reading-a-coloring-without-any-pad-or-block-names.md) identify the joined graph and its relative edge labels on the original deterministic quadratic norm construction. An arbitrary physical cover gives a verified three-coloring on a recovered copy of the graph. The two primes can have unrelated signs and different systematic trees. They share physical positions. Finding a cover is still open.
+
 ## December 14, 11:55 UTC · Which private restrictions create affine links
 
 [One pin](branches/new-affine-links-after-one-guard-coordinate-is-lost.md) can produce linear crossing rank on every balanced cut of the surviving polar pieces. All crossing states can occur on genuine solutions. The same family permits zero extra tests when the new affine rows are inserted into a guard order.

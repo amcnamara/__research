@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 11:56 UTC · Family 947, [norm graph recovery](../branches/reading-a-coloring-without-any-pad-or-block-names.md). About eight active minutes including prior search. Signed 6331f8f18, d5f46ecb1 and 7d237d5b. A clean archive matched the six matrix and word hash pairs, 413,743,177 nonzero entries including information identities and 19,493,496 nontrivial equations. The largest scaled input had 4,270,600 sites. Four Lean checks at trust zero and six staged Markdown tests passed. This is a forward witness operation on the original graph construction.
+
 December 14, 11:55 UTC · Family 947. [New affine links](../branches/new-affine-links-after-one-guard-coordinate-is-lost.md). About nine active minutes including one on prior work. Signed 63745d197, a58901915 and 99899f255. Sharp bounds on 20,208 unsigned and 500 signed restrictions, 3,360 general cases and 3,124,546 recombinations on twelve planes. Receiver retained the original grouping budget. Clean archive, Lean 4.19 trust zero, parity, fixed host and Markdown passed.
 
 December 14, 11:54 UTC · Family 885. [Depth-only sampling bound](../branches/fair-cubic-label-entropy-at-any-guard-width.md). About seven active minutes including one on prior work. `db16b567e` verifies both slice constants from a pair count. `e2a30258b` checks 16,384 tapes of the two-layer example and 140 ten-bit cases, with tree paths through depth eight. `2eb504168` proves the weighted bounds and total endpoint. Prior list suites, signed archive, Lean trust zero and Markdown passed.

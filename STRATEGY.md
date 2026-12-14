@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:56 UTC · Keep one pivot per independent old direction
+
+[The class calculation](branches/reading-a-coloring-without-any-pad-or-block-names.md#one-representative-per-class) reveals old edge measurements directly. Removing one long pivot per class leaves information coordinates for all private directions. The remaining physical profiles in the chosen representatives have guaranteed intersections across the two primes.
+
 ## December 14, 11:55 UTC · Which private restrictions create affine links
 
 [Separate collapsed products from surviving polars](branches/new-affine-links-after-one-guard-coordinate-is-lost.md#charging-only-the-new-directions). Only the former can add new affine crossings. For old excess one, the number of earlier guards with the pinned normal bounds the increase. Excess two permits one additional link.

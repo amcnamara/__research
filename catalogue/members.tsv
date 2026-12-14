@@ -16059,3 +16059,9 @@ experiments/testing_feasible_states_between_collapsed_guard_pairs.py	947
 experiments/checking_the_extra_crossing_from_a_lost_pivot.py	947
 decision/pricing-new-affine-links-after-one-hidden-coordinate-is-lost	947
 passage/dbe036a9d8843007	947
+branches/reading-a-coloring-without-any-pad-or-block-names.md	947
+experiments/reading_graph_edges_on_scrambled_quadratic_norm_checks.py	947
+experiments/check_the_anonymous_norm_graph_on_signed_physical_words.py	947
+lean/ShortPivotsOfAScatteredGraphicKernel.lean	947
+decision/recovering-a-coloring-from-scrambled-norm-checks-without-pad-information	947
+passage/5002d9bfafbc0e0a	947

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Scrambled deterministic norm checks](../branches/reading-a-coloring-without-any-pad-or-block-names.md) need no pad names to recover a coloring from a physical cover. A wrong vertex alignment preserving every triangle still costs two uncovered edges in the complete fifteen-vertex test.
+
 Family 947. [Price new affine links after a private pin](../branches/new-affine-links-after-one-guard-coordinate-is-lost.md) by the collapsed factors and keep the exact cut rank distinct from the price of unary guards.
 
 Family 885. [Depth and fair label entropy](../branches/fair-cubic-label-entropy-at-any-guard-width.md) uses conditional probabilities on affine layers. Full uniform sampling at total success has sharp depth, attained by a complete binary tree.
