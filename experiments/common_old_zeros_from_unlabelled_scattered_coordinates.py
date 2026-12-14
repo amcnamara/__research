@@ -220,15 +220,34 @@ def read_arm(q, H, d, m, ell, s1, k, public, sets, opposite):
     return ScatteredReading(q, H, pads, attempts, coords, chart, p, terms, free)
 
 
-def align(three, five):
-    """Alignment on the original physical supports. No evaluation names used."""
-    pairs = {u: tuple(v for v in five.terms if not u.isdisjoint(v)) for u in three.terms}
+def physical_signatures(q, H, n, m, ell, zero_union, opposite_union):
+    """Match before any address trial. Only the two unions of columns are used."""
+    coords = tuple(i for i in range(n) if i not in zero_union)
+    cut = basis(q, (tuple(h[j] for j in coords) for h in H), len(coords))
+    L = private_rows(q, cut, m)
+    if len(L)*m != ell*len(coords):
+        raise ValueError("unexpected local rank")
+    groups = defaultdict(set)
+    for t in signals(q, L, cut, ()):
+        if any(t.name):
+            groups[t.name].update(coords[i] for i, a in enumerate(t.raw) if a)
+    pad, = [C for C in groups.values() if not C.isdisjoint(opposite_union)]
+    return tuple(frozenset(C) for C in groups.values() if C is not pad)
+
+
+def match_supports(left, right):
+    pairs = {u: tuple(v for v in right if not u.isdisjoint(v)) for u in left}
     if any(len(v) != 1 for v in pairs.values()):
         raise ValueError("ambiguous physical matching")
     out = {u: vs[0] for u, vs in pairs.items()}
-    if len(set(out.values())) != len(out) or set(out.values()) != set(five.terms):
+    if len(set(out.values())) != len(out) or set(out.values()) != set(right):
         raise ValueError("no bijection")
     return out
+
+
+def align(three, five):
+    """Alignment on the original physical supports. No evaluation names used."""
+    return match_supports(three.terms, five.terms)
 
 
 def covers(three, five, x, y):
