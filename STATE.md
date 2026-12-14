@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:21 UTC · Normalize the reverse quantum prefix by the observed traces
+
+[The local trace normalization](branches/normalizing-the-reverse-quantum-prefix-by-the-observed-traces.md) charges a reverse prefix draw by the input average of the product of its actual trace ratios times the memory dimension. With the original mixed-channel access and a supplied polynomial bound on that average, heavy prefixes remain classically accessible. A precision floor adds at most one to the budget.
+
 ## December 14, 09:20 UTC · One pair of matrices for all formulas of the same size
 
 [The fixed support test](branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md) at `dd0ed4731` separates the uniform reduction from advice about one good draw. All 256 three-variable masks use the same matrices. Twelve assignments passed their full base prints. Activating one clause can change satisfiability at one sign, or at exactly four when all signed pair counts are fixed.

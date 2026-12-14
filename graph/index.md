@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The local trace normalization](../branches/normalizing-the-reverse-quantum-prefix-by-the-observed-traces.md) checks complex Kraus actions and proves an average budget for a reverse draw normalized using the two child traces.
+
 Family 947. [One pair of certified checks](../branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md) serves every proper 3-CNF of a given size, with one ternary offset per input clause. The ordinary printed version preserves all unsigned scopes. Four changed clauses per input switch preserve every signed pair count and attain the minimum.
 
 Family 947. [The translated miss](../branches/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms.md) recovers all signed ternary shifts on the true unpinned diagonal and hence the projected conservation system on the sites and marker.

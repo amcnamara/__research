@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:21 UTC · Normalize the reverse quantum prefix by the observed traces
+
+[The local trace normalization](branches/normalizing-the-reverse-quantum-prefix-by-the-observed-traces.md) checks all 3,072 mixed entries and the three signed mounts. The damped control uses a known root and yields no new general SAT algorithm. Identical channels on fixed contexts still need their joint off-diagonal transfers.
+
 ## December 14, 09:20 UTC · How much of the two prime systems must be read together?
 
 [The whole family of inputs](branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md) can share one pair of checks while every marker passes each prime in isolation. Test whether complete distributions on the two separate solution sets agree on every small set of common names. Preserve actual token witnesses and distinguish a sparse agreement from a joint placement.

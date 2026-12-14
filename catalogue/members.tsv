@@ -15465,3 +15465,8 @@ lean/FixedFormulaOffsets.lean	947
 experiments/check_fixed_demand_indices_on_every_signed_triple_mask.py	947
 decision/holding-both-certified-demand-matrices-fixed-across-all-sat-inputs	947
 passage/615d1ba54422ab75	947
+branches/normalizing-the-reverse-quantum-prefix-by-the-observed-traces.md	947
+experiments/contracting_complex_discarded_labels_at_a_mounted_prefix.py	947
+experiments/normalizing_reverse_traces_on_a_controlled_damping_sweep.py	947
+decision/normalizing-the-reverse-quantum-prefix-by-the-observed-traces	947
+passage/d64444098c7f7764	947

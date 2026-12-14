@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:21 UTC · Normalize the reverse quantum prefix by the observed traces
+
+[The local trace normalization](branches/normalizing-the-reverse-quantum-prefix-by-the-observed-traces.md) replaces the worst-case channel product in the prefix comparison. In a controlled damping sweep the old survival probability is exponentially small, but the new second moment is at most two on every prefix. Both statements concern the same gates.
+
 ## December 14, 09:20 UTC · Separate formula activation from the live marker
 
 [Reserve all clause and query directions](branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md#one-draw-for-all-histories-and-formulas) before eliminating the checks. An inactive clause adds ten and leaves the quinary equation unchanged. The distance test holds on every draw. The probability bound already includes every possible formula offset, even with earlier replies frozen.
