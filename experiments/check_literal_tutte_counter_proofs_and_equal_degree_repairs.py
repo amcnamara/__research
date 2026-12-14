@@ -118,6 +118,41 @@ def without_quintics(G, h, seed):
     print('degree-four control', u, v, v+half)
 
 
+def explicit_bars(G):
+    """Prepend literal bar variables to the JSONL proof, shifting fresh IDs.
+
+    Extra counts replace each collected vertex input by the raw indicator
+    and its derivation. Original unbarred Boolean rows are already charged.
+    """
+    m = len(G.edges)
+    p = PC(2*m, max(3, max(dict(G.degree()).values())))
+    edges = sorted(tuple(sorted(e)) for e in G.edges)
+    for i in range(1, m+1):
+        p.input(I ^ var(i) ^ var(m+i), ('complement', i))
+    removed = 0
+    for v in G:
+        ids = [i for i, e in enumerate(edges, 1) if v in e]
+        raw, changed = I, []
+        for i in ids:
+            term = var(i)
+            others = [j for j in ids if j != i]
+            for j in others:
+                term = mul(term, var(m+j))
+            raw ^= term
+            for a, j in enumerate(others):
+                factor = var(i)
+                for b, k in enumerate(others):
+                    if b != a:
+                        factor = mul(factor, I ^ var(k) if b < a else var(m+k))
+                changed.append((I ^ var(j) ^ var(m+j), factor))
+        p.input(raw, ('barred', v))
+        result = frozenset(indicator(ids))
+        p.show(result, raw, *changed)
+        removed += len(result)
+    return (p.stats['peak'], p.stats['lines']-m-len(G),
+            p.stats['monomials']-2*m-removed)
+
+
 def replay(root, tag, G, S):
     H, bits, switch = modify(G)
     file = root/(tag+'.jsonl')
@@ -150,7 +185,8 @@ def replay(root, tag, G, S):
             rejected = False
         assert rejected
     assert find_barrier(H) is None
-    print(tag, 'n m barrier L', n, len(edges), len(S), L, 'switch', switch,
+    print(tag, 'bar cap and extra lines terms', *explicit_bars(G),
+          'n m barrier L', n, len(edges), len(S), L, 'switch', switch,
           'parity misses', wrong_parity(G), 'lines terms', cost['lines'],
           cost['monomials'], 'proper clauses and extra lines', definitions, additional,
           'JSON bytes', file.stat().st_size, report)
