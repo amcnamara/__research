@@ -1,0 +1,13 @@
+{
+  "id": "many-private-slots-in-a-mixed-arity-fourier-extension",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In Mathlib with finite sets of rows H, variable row sizes sites e, quotas q e ≥ 1, and A, B the two fresh subsets of vertices, show that if |A|+|B| > Σ_e (|sites e|+q e−1) then some e has at least q e vertices in A∩B private to that row. Every v in A∪B touches some row. Use this to discharge mixed closure elimination when ternaries and long parity constraints share vertices.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-an-explicit-parity-chain-on-the-false-prime-host",
+    "captured_at": "2026-12-14T10:00:31+00:00",
+    "head": "aa1c7c29954dbde0cf74ceba692453f2f5c87d1b"
+  }
+}
