@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:42 UTC · Price explicit repairs at every first affine cut of a quadric
+
+[Weighted repairs on a quadric](branches/how-many-weighted-translations-does-one-quadric-pin-require.md) at `9bc9cee1` gives the exact weight degree $r$ on the extending side of every first cut of the split quadric on $2r+2$ variables. At least $`2(2^r-1)`$ explicit translations are necessary. The opposite side has $`2^r`$ missing dimensions at degree $r$ only. Both mixed pins on the linked twelve-bit example preserve the two extra degrees.
+
 ## December 14, 08:40 UTC · One indexing for the two demand kernels
 
 [Recovering a complete token list](branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md) starts with the last leaf and finds one predecessor at a time. The ordered matrix projection now supplies both signed systems on the same representatives even with repeated or free columns. A separate flat clause replay recovered 110 groups at each exchange. The first exchange excludes the opposite mark and the second gives an actual second placement at both signs.

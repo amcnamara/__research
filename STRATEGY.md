@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:42 UTC · Price explicit repairs at every first affine cut of a quadric
+
+[Weighted repairs on a quadric](branches/how-many-weighted-translations-does-one-quadric-pin-require.md) can use an ordered product of two-bit operators despite an exponential explicit list. The joint upper construction with 0321 has $`(3^{r+1}-1)/2`$ shifts but a linear description. Acting on fixed-degree monomials costs polynomial time. Finding good compressed operators on general mixed inputs and charging their use over a whole path remain separate requirements.
+
 ## December 14, 08:40 UTC · Preserve token incidence through common-zero tests
 
 [Whole-list reversal](branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md#shared-coordinates-and-the-center) negates the shifted count at both primes. Joint column classes can be split arbitrarily to decide coverage. Use the recovered lists to lift an answer to actual representatives. At the true marker the smaller affine coset suffices to search for a simultaneous endpoint placement.

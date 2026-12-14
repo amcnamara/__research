@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Weighted repairs on a quadric](../branches/how-many-weighted-translations-does-one-quadric-pin-require.md) forces exponential shift lists at every first affine cut of a split quadric. The explicit and compressed operators give different costs. The independent replay includes both weakened tests. Family 947.
+
 Family 947. [Aligned numbered kernels](../branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md) recover every token pool before the common-zero test. Of the two quinary exchanges only the second admits an opposite word.
 
 Family 947. [The common zero after reindexing](../branches/a-common-zero-after-reindexing-the-two-demand-systems.md) decides the two exchanges on 110 groups and extends both opposite words in the ambiguous case. Tied-column repair needs six edits. Short blocks preserve coloring hardness with certified logarithmic check support.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:42 UTC · Price explicit repairs at every first affine cut of a quadric
+
+[Weighted repairs on a quadric](branches/how-many-weighted-translations-does-one-quadric-pin-require.md) rules out shortening an explicit shift certificate by changing the affine normal on a split nonsingular quadric. In a separate seven-bit example, even constant first moments and certified transport of every participating shift leave two missing quadratic dimensions. Keep the affine second-moment test.
+
 ## December 14, 08:40 UTC · Which observations are needed for the two checks?
 
 [Token prefixes](branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md) give the true signs within each list using diagonal forms alone. The general receiver still forms both field spaces from the full tensor. Test whether diagonal observations alone distinguish the relative check wiring on the two exchanges. The visible literal header supplies the fixed sign on the sparse base comparison.
