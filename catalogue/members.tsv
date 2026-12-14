@@ -15500,3 +15500,9 @@ experiments/check_separated_pivots_after_binary_cuts.py	947
 branches/adaptive-binary-cuts-on-the-guarded-prime-host.md	947
 decision/charging-separated-pivots-for-adaptive-binary-cuts	947
 passage/0f8ffbe6e13d40f4	947
+branches/acquiring-both-demand-kernels-through-hidden-five-color-packets.md	947
+experiments/both_demand_kernels_without_color_or_link_indices.py	947
+experiments/check_both_dense_kernels_from_all_untyped_labels.py	947
+lean/EndingGroupBesideMarker.lean	947
+decision/acquiring-both-demand-kernels-through-hidden-five-color-packets	947
+passage/f61bfdb77369c571	947

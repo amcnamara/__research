@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:34 UTC · Count before eliminating links
+
+[The ending group](branches/acquiring-both-demand-kernels-through-hidden-five-color-packets.md#recovering-the-orientation-before-eliminating-links) contributes three sites modulo five in its marker packet. Comparing a coefficient to the mark removes the local field scale and determines the whole group's orientation. This replaces an endpoint search even with 51 free coordinates over each field.
+
 ## December 14, 09:32 UTC · Charge a newly local combination of parity answers
 
 [Expose all groups of a short sum](branches/adaptive-binary-cuts-on-the-guarded-prime-host.md#answering-the-cuts-online) only when the residual dimension drops. For the remaining sums use separated letter changes. The determinant detects the product of the answer indicators even after further local pins. This argument controls support, and conditioning can change probabilities.

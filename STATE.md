@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:34 UTC · A first Dense placement with no coset search
+
+[Both fields and a chosen placement](branches/acquiring-both-demand-kernels-through-hidden-five-color-packets.md) now follow from the unpinned diagonal on the prescribed layout. The algorithm returns the marker and actual site values for growing Dense systems without a kernel dimension bound. In two restricted full lists, the three completed words passed all 3,361,350 clause comparisons. The other trial can still require the joint search.
+
 ## December 14, 09:32 UTC · Dense binary questions before local proof exchange
 
 [One path survives](branches/adaptive-binary-cuts-on-the-guarded-prime-host.md) to depth proportional to the square root of the number of inner groups on a fixed-host subfamily. The binary solver receives the whole path. Real and other field tests receive bounded local consequences. A direct good-switch procedure remains available.

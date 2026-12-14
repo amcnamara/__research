@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Unpinned diagonal acquisition](../branches/acquiring-both-demand-kernels-through-hidden-five-color-packets.md) reads both modular systems and one extendible marker and site assignment for Dense without searching the two cosets.
+
 Family 947. [Adaptive binary cuts](../branches/adaptive-binary-cuts-on-the-guarded-prime-host.md) still need growing depth on the guarded false switch when only binary PC sees the entire transcript. A rank charge and a determinant on separated letters preserve the common support.
 
 Family 947. [Complete one-prime solutions](../branches/when-honest-prime-solutions-agree-on-every-small-shared-set.md) can agree in distribution on a linear number of shared groups without a joint solution. The smaller example has exact agreement width two and a physical three-site discrepancy. Signed unit weights pass a narrower test.

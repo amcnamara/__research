@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:34 UTC · Acquisition without a common satisfying word
+
+[Both hidden check systems](branches/acquiring-both-demand-kernels-through-hidden-five-color-packets.md) are available on Dense. The plane arguments use an honest global assignment there. For affine queries test whether a full law on just one prime and the local laws at the other supply the same incidence implications on joint NO instances. The orientation shortcut needs the marker beside each block.
+
 ## December 14, 09:32 UTC · What information about the cuts reaches the real test?
 
 [The adaptive depth bound](branches/adaptive-binary-cuts-on-the-guarded-prime-host.md) allows every local projection of the path equations. A real law required to realize the entire dense transcript would be a stronger operation. The bound also leaves the cost of finding one accepting path on general public inputs unresolved.
