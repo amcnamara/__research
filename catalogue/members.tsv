@@ -16098,3 +16098,8 @@ branches/checking-the-three-scalar-tests-on-the-two-demand-fields.md	947
 experiments/checking_each_affine_and_homogeneous_pair_by_its_zero_columns.py	947
 decision/checking-the-three-scalar-tests-on-the-two-demand-fields	947
 passage/39ad4dee02af8b92	947
+branches/changing-the-wire-order-between-compressed-dense-scores.md	947
+experiments/changing_the_wire_order_between_compressed_dense_scores.py	947
+lean/CrossingSchmidtSupports.lean	947
+decision/changing-the-wire-order-between-compressed-dense-scores	947
+passage/d157fc285fd5dc1d	947

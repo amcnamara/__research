@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Crossing Schmidt supports](../branches/changing-the-wire-order-between-compressed-dense-scores.md) charge the squared tail of a union at product rank. The [wire reader](../experiments/changing_the_wire_order_between_compressed_dense_scores.py) keeps every measured label through an explicit permutation. [The Lean check](../lean/CrossingSchmidtSupports.lean) includes the row norm sum and fractional trace argument.
+
 [Scalar tests on the two demand fields](../branches/checking-the-three-scalar-tests-on-the-two-demand-fields.md) checks 27,337,500 word pairs by disjoint zero masks and classifies both families of minimal scalar triples.
 
 Family 885. [Resampling retained tapes](../branches/resampling-only-successful-tapes-on-the-cubic-graph.md) prices the information between two successful endpoints, allowing failures on the intervening independent path. Sparse settings on long blocks give a size bound at arbitrary guard depth.

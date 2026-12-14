@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:04 UTC · Each dense score can use its own order
+
+[Changing the compressed chain](branches/changing-the-wire-order-between-compressed-dense-scores.md) needs a small sum of squared Schmidt tails only at the endpoint orders. For overlapping regions, the squared tail at the product rank on their union is at most the sum of the two individual squared tails. Noncommuting leading projectors attain equality. The successive public dense scores may use unrelated wire orders under this condition.
+
 ## December 14, 12:03 UTC · Check every affine and homogeneous pair and classify the three scalar tests
 
 [Scalar tests on the two demand fields](branches/checking-the-three-scalar-tests-on-the-two-demand-fields.md) confirms one affine or four homogeneous lifts per old cover on the field equations. Three scalar columns are necessary in the fixed template, with exactly 24 triples up to separate scalings and reordering.

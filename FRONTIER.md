@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:04 UTC · Crossings without an intermediate order promise
+
+[The labelled wire test](branches/changing-the-wire-order-between-compressed-dense-scores.md) handles endpoint orders with exponentially expensive alternative swap schedules. For a tree analogue it remains necessary to produce a sequence of local regroupings and construct the actual factors when several outside legs survive a merge. A small rank on the desired cuts alone supplies no such factors.
+
 ## December 14, 12:03 UTC · Check every affine and homogeneous pair and classify the three scalar tests
 
 [Scalar tests on the two demand fields](branches/checking-the-three-scalar-tests-on-the-two-demand-fields.md) separates the three-position price from the four-lift bound. Counting physical words still requires an inverse for the extra registers.

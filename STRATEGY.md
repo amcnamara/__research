@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:04 UTC · Preserve a target prefix and the old relative order
+
+[Insert the next site](branches/changing-the-wire-order-between-compressed-dense-scores.md#build-the-new-order-without-guessing-a-state) with an exact operator of bond four and reapply the rational projection sweep. Every intermediate cut is a union of one old and one new prefix. The trace norm of their overlapping support maps charges the product rank. Count each old cut at most once per insertion and each target cut at most twice the number of sites overall.
+
 ## December 14, 12:03 UTC · Check every affine and homogeneous pair and classify the three scalar tests
 
 [Scalar tests on the two demand fields](branches/checking-the-three-scalar-tests-on-the-two-demand-fields.md) uses the zero tag frequency separately, leaving at least 201, 48 and 94 occurrences of each required target in the three shortened sectors. Positive quinary nullity alone cannot force four lifts for every old system.
