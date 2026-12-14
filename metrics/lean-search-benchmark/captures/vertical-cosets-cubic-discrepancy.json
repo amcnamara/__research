@@ -1,0 +1,13 @@
+{
+  "id": "vertical-cosets-cubic-discrepancy",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For finite frequency set I and unnormalized Fourier coefficients hat and cubic biases wal, assume |I| l ≤ q, ∑ hat² ≤ q m, ∀ i, wal i² ≤ 4q, m ≤ l V. With q*N = q*m + ∑ hat*wal, prove (N−m)² ≤ 4*q*V. Include any zero frequency dimension, q,l strictly positive.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree",
+    "captured_at": "2026-12-14T16:35:16+00:00",
+    "head": "359d514e76d8b5e438f70a1da2bc7cc7e50d0562"
+  }
+}
