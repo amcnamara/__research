@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:56 UTC · Recovering the order before mixed affine tests
+
+[Ordering a hidden polar space](branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md) pays one branch per excess dimension. The total can grow on independent polar summands of individually bounded excess. Recover their support decomposition from the public equations, then price the rank of crossing affine conditions and solve one actual instance. A split obtained from a supplied chart would leave the public acquisition unresolved.
+
 ## December 14, 10:55 UTC · Count the affine tests after inserting unary guards
 
 [On one mixed system](branches/how-many-affine-tests-remain-after-inserting-unary-guards.md#order-can-cost-a-linear-number-of-tests) with no initial rank-one derivative, two polar orders can leave one or linearly many tests. The next comparison concerns affine equations coupling separate components.

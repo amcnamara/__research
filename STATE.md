@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:56 UTC · Recovering the order before mixed affine tests
+
+[Group the liftable product planes](branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md) by the normals found using polar contraction. At bounded excess of normal dimension over polar dimension, a hidden acyclic one-guard order with logarithmically many extra affine equations can be recovered and searched in randomized polynomial time. Both chart changes can be hidden. The supplied-order calculation gives a checked word with probability at least three quarters on each covered YES. Under the external premise $`\mathrm P=\mathrm{BQP}`$ the ordered decisions also give deterministic search. The promise on the given span is essential.
+
 ## December 14, 10:55 UTC · Count the affine tests after inserting unary guards
 
 [The optimal affine cost](branches/how-many-affine-tests-remain-after-inserting-unary-guards.md) charges exactly one test whenever a new plane fails to grow after quotienting by the affine rows, plus a possible constant contradiction. It is computable over all orders at bounded excess of normal dimension over polar dimension.

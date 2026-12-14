@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:56 UTC · Recovering the order before mixed affine tests
+
+[Keep both affine signs of every pivot label](branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md#recover-the-actual-lifts-and-pay-only-for-two-new-dimensions). Every product polar appears in one of these linear families. Add a single new normal whenever possible. Once the span is saturated, branch over families for a two-dimensional extension. A common normal then recovers every representative in that family. This step precedes the unary insertion cost at 39c7663ac.
+
 ## December 14, 10:55 UTC · Count the affine tests after inserting unary guards
 
 [Compare families by their quotient growth](branches/how-many-affine-tests-remain-after-inserting-unary-guards.md#optimization-without-a-supplied-order). Take every possible one-normal extension first. At a two-normal step, choose a cheapest representative within each family and compare those branches.

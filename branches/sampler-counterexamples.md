@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A local polar choice can spoil the order](recovering-an-order-before-logarithmically-many-mixed-affine-tests.md#why-an-immediate-choice-can-fail). On six bits one displacement leaves four liftable polar directions of maximum ordered length three. On a four-bit instance every possible moving pair has a sum without a product lift. Both admit full orders after grouping the two affine signs of each pivot label separately.
+
 [One angle at each exterior pair of a genuine signed SAT lift](one-quantum-phase-on-each-signed-sat-pair.md). Distinct traced partners suppress the signal enough to exclude native passage after one near-linear power from the genuine hot state. The repeated cycle falls outside the tree hypothesis.
 
 [One near-linear power with phases on the complete set of SAT parities](a-long-uniform-scan-with-phases-on-every-full-sat-parity.md). On the genuine typical lift from the hot state, all outcomes of the uniform walk at the adjacent cold weight yield negligible verified passage even under the earlier near-kernel repair. A low spectral interval is excluded by isolated rows. The bound is asymptotic and leaves phases on literal pairs open.

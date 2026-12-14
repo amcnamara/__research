@@ -15801,3 +15801,10 @@ lean/InsertingUnaryGuardCost.lean	947
 experiments/checking_affine_insertion_costs_against_unary_chains.py	947
 decision/inserting-affine-rows-into-an-ordered-list-of-hidden-polar-planes	947
 passage/2493b61f27c536ea	947
+branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md	947
+experiments/acquiring_an_order_before_mixed_affine_readouts.py	947
+lean/SaturatingFamiliesOfPolarPlanes.lean	947
+experiments/checking_jump_counts_by_enumerating_liftable_supports.py	947
+experiments/checking_the_readout_after_recovering_mixed_polar_families.py	947
+decision/finding-one-public-word-under-mixed-affine-readouts-of-hidden-guards	947
+passage/4bf14e9e6b8187b1	947

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Recover an order before logarithmically many hidden affine tests](../branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md). Degree-two Pfaffian elimination gives a polar basis. Each liftable product has one of the resulting pivot labels. Saturating the normal span reduces the number of branching steps to the excess of its final dimension over the polar dimension.
+
 Family 947. [Minimum affine tests after inserting unary guards](../branches/how-many-affine-tests-remain-after-inserting-unary-guards.md). At bounded excess of support rank, compare the best representative of each liftable polar family.
 
 Family 947. [Quantum phases on each signed pair](../branches/one-quantum-phase-on-each-signed-sat-pair.md) give [bounded retained responses](../experiments/receiving_a_pair_phase_next_to_a_retained_sat_equation.py). [The one-success estimate](../lean/OneIncidentPair.lean) limits the sum of squared pair correlations on the local trees. All work outcomes and near-kernel edits still give negligible typical passage. Repeated partners evade the estimate.
