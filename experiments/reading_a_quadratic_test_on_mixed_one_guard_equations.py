@@ -7,12 +7,13 @@ two affine bits. A refusal gives no negative answer on arbitrary inputs.
 from itertools import combinations
 
 from closed_public_products_below_the_last_degree import indexbits,insert
-from choosing_an_affine_retraction_of_mixed_public_equations import acquire,terms
-from recovering_public_patterns_for_hidden_trigger_products import basis
+from choosing_an_affine_retraction_of_mixed_public_equations import (
+    acquire,degree,differ,product_term,terms)
+from recovering_public_patterns_for_hidden_trigger_products import basis,kernel
 from finding_a_public_retraction_from_an_enlarged_space_of_forms import (
     atoms,bits,candidates,extensions,restrict,solver,units)
 from transporting_readouts_under_public_affine_retractions import choose
-from repairing_private_pairs_on_a_common_quadratic_space import values
+from repairing_private_pairs_on_a_common_quadratic_space import add,values
 from separating_one_mixed_quadratic_by_polar_minors import multiply,split
 
 
@@ -39,7 +40,7 @@ def propose(n,R):
                 yield v
 
 
-def coefficient_mask(n,F):
+def selector_space(n,F,*,early=False):
     """Detect a hidden hyperplane using B(s,t) f(x) f(x+s) in coefficient PC.
 
     A list of at most cubic initial rows suffices. After echelon insertion
@@ -47,9 +48,9 @@ def coefficient_mask(n,F):
     """
     m = len(F)
     small = terms(n,3)
-    cols = terms(m,4)[1:]
+    cols = terms(m,4)
     pos = {w:i for i,w in enumerate(cols)}
-    lower = len(terms(m,3))-1
+    lower = len(terms(m,3))
     shift = [[1<<pos[t|a] for t in cols[:lower]] for a in units(m)]
     def product(X,z):
         p = 0
@@ -75,16 +76,79 @@ def coefficient_mask(n,F):
                         row ^= multiplies[j]
                     if row:
                         yield row
-    span = {}
-    for eq in emit():
-        todo = [eq]
-        while todo:
-            j = insert(span,todo.pop())
-            if j is None or j>=lower:
+    def extend(span,initial):
+        for eq in initial:
+            todo = [eq]
+            while todo:
+                j = insert(span,todo.pop())
+                if j is None or j>=lower:
+                    continue
+                if j==0 or (early and j<=m):
+                    return span
+                todo.extend(product(span[j],t) for t in range(m))
+        return span
+    return extend({},emit()),extend
+
+
+def coefficient_mask(n,F):
+    m = len(F)
+    span,_ = selector_space(n,F,early=True)
+    return next((a>>1 for j,a in span.items() if j<=m),None)
+
+
+def factors(n,f):
+    if degree(f)<=1:
+        return f,{0}
+    D = next(r for x in units(n) if degree(r:=differ(f,x))==1)
+    t = min(D-{0})
+    E = differ(f,t)
+    out = set()
+    for x in E:
+        out ^= product_term(D,x)
+    if f==out:
+        return D,E
+
+
+def product_finder(n,F):
+    """Under the triangular promise find an actual product on any affine slice.
+
+    Pins are pairs (coefficient mask, required parity). The zero product and
+    affine functions are products. Use a pin to exclude zero when necessary.
+    """
+    full,extend = selector_space(n,F)
+    def find(pins=()):
+        span = extend(full.copy(),((mask<<1)|bit for mask,bit in pins))
+        if 0 in span:
+            return None
+        u = 0
+        for j in range(len(F)):
+            zero = extend(span.copy(),[2<<j])
+            if 0 not in zero:
+                span = zero
                 continue
-            if j<m:
-                return span[j]
-            todo.extend(product(span[j],t) for t in range(m))
+            span = extend(span,[(2<<j)|1])
+            if 0 in span:
+                return None
+            u |= 1<<j
+        pair = factors(n,add(F,u))
+        if pair is not None:
+            return u,pair
+    return find
+
+
+def product_basis(n,F):
+    """A basis in row-selector coordinates, with checked affine factors."""
+    find = product_finder(n,F)
+    out = []
+    for _ in range(len(F)):
+        for normal in kernel(len(F),[c for c,_ in out]):
+            hit = find([(normal,1)])
+            if hit is not None:
+                out.append(hit)
+                break
+        else:
+            break
+    return out
 
 
 def separate(n,F):

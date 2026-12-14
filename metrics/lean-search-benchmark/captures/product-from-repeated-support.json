@@ -1,0 +1,13 @@
+{
+  "id": "product-from-repeated-support",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over Point ι = ι → Bool define Δ s f x = xor (f x) (f (x+s)), f affine iff every difference is constant, f quadratic iff every difference is affine. For arbitrary quadratic f, prove f is the product of two affine functions iff for all s t x the conjunction of f x, f (x+s), and xor (Δ s f 0) (Δ s f t) vanishes. For the converse exhibit f = Δ s f * Δ t f whenever the polar at s,t is one.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-a-public-word-when-a-readout-prevents-clearing-the-hidden-guards",
+    "captured_at": "2026-12-14T09:49:38+00:00",
+    "head": "b77b5c8e4ff22b68adc340e91c643ef4a4d674b5"
+  }
+}
