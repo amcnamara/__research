@@ -15431,3 +15431,4 @@ experiments/exposing_private_odd_blocks_from_mixed_quadratics.py	947
 lean/OddPrivateBlock.lean	947
 decision/exposing-an-odd-private-block-before-the-first-affine-fold	947
 passage/32c8ff020450975c	947
+decision/price-every-private-subfamily-before-using-a-static-degree-bound	947

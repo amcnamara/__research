@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:00 UTC · Separate the price of finding a word from that of proving emptiness
+
+[Removing a private pair](branches/repairing-private-pairs-over-a-shared-quadratic-space.md#exact-starting-price) needs one lift for each old solution. A uniform static degree bound also needs control of every subfamily of the old tails. Eight strict intermediate cases defeat the shortcut of checking just the full and empty lists. Retain the constructive reduction even when the degree test is expensive. For nested restrictions, first locate a safe public slice, then charge the translation and the terminal solver separately. A supplied first point would assume the operation we need. Park the method on a family when the shift still requires unrestricted SAT and no other route uses the reduction.
+
 ## December 14, 09:12 UTC · A public lift at full variation
 
 [Sum over a private block](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md#exact-trace-before-search) when its indicator has degree at most the number of private bits and odd mass over each old point. This preserves one degree allowance for the whole restriction path. For an actual lift at three outgoing bits, try transporting a direction and a plane normal at each site. Compatible choices confine every mixed quadratic to the first coordinates and leave a linear system with adjustable diagonal.

@@ -144,6 +144,8 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 
 **Observed so far.** A reused qubit changed the ten-bit example from success one in 1,024 with fresh coins to one half. Parity propagation still reproduces the law. The [shared memory check](experiments/sampling_a_prefix_through_shared_coherent_memory.py) at `a180491f3` tested 44 prefix comparisons. Discarding and resetting every source bit gives exponential second moment for that estimator even though the output is known. The first test took 26 seconds. The researcher reported this boundary after about four active minutes. Proof review and total cost remain pending. The alternative was unrun.
 
+**Handback.** The [mixed-effect proof](branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md) at `e1ccadf5` bounds the second moment by memory dimension times the product of trace losses. This permits heavy-prefix tests for logarithmic shared memory and bounded total loss. Ten active minutes included one minute of reuse checks. Full reset prompted r1394. The independent r1400 comparison is pending. The second sweep has no observed result.
+
 ### December 14, 08:58 UTC · Discarded information on the physical clock
 
 **Baseline under heat and momentum.** For 7f81, charge overwrites that leave a globally mixed parity record. In five minutes compare the full reset with two labelings having the same local channels. Sampling inside a class of coincident records could restore a classical estimate when direct reversal loses precision. A required conditional state that the input model cannot supply would retire that shortcut. A high variance for the earlier score alone leaves the question open.
@@ -151,6 +153,14 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 **Alternative.** Use the second clean sweep from the preceding comparison. In five minutes compare a pair of merging histories with [the two forward phase tables](branches/listing-projected-sat-witnesses-from-forward-phase-tables.md). An estimator covering arbitrary controls would allow repeated touches. An example outside that argument would close the direct use of the affine readout. A single interfering amplitude would settle neither cost.
 
 **Select the baseline directly.** Pilot assignment for 7f81, `listing-mounted-prefixes-after-overwrites-with-mixed-parity-records`. The measured reset already identifies the failing step and supplies a known output. The second sweep still needs a comparable diagnostic. Compare both lost ranks, both signs, preparation, discarded information and the mounted clock. No other ticket prices this access. Review in twenty active minutes.
+
+### December 14, 09:14 UTC · Can the mounted source be touched twice?
+
+**Baseline under heat and momentum.** Allow two ordered sweeps of the same source with clean work. Within five minutes check a merging pair of intermediate words and whether the row sampling argument from [one sweep](branches/testing-connected-witness-moves-across-mounted-copy-cycles.md) still estimates a measured prefix. A bounded second moment would extend classical listing. A cost exponential in the number of revisited bits would stop that estimator. A cancellation alone would leave the decision open.
+
+**Alternative.** Price a list of heavy strings for independent blocks of the [overwrite test](experiments/pricing_a_prefix_at_mixed_parity_resets.py). Within five minutes compare list size with the number of distinguishable answers at fixed error. A growing lower bound would prevent relying on arbitrary black-box signs. Two list entries covering every answer would retire the one-bit control. An oracle separation alone still leaves public formulas open.
+
+**Select the baseline directly.** Pilot assignment for 7f81, `testing-a-second-clean-sweep-on-a-mounted-witness`. Repeated public touches can test the actual source and escape the one-pass restriction. The alternative needs an additional argument to reach public input. Grant [two forward phase tables](branches/listing-projected-sat-witnesses-from-forward-phase-tables.md) and the [two-phase sampler](branches/the-two-phase-walsh-return-on-a-public-sat-word.md). Require a different control, the preparation and verification clock and a direct classical comparison. No pending claim covers two sweeps. Review after twenty active minutes. Neither alternative has been measured in this comparison.
 
 ### December 14, 08:45 UTC reserve · Decisions for the other routes
 
@@ -1807,6 +1817,43 @@ Apply the [supervisor's matching priority](SUPERVISOR.md) at the next handback. 
 The arithmetic continuation already has a discriminator. Linear couplings can merge all previously recovered quadratic factors. Test whether the two directions across each cut can be found from the clauses and used to return an original witness at bounded cost. The random-current continuation similarly tests acquisition of its mixed blocks and weights. Compare these steps with any further matching variant at the next allocation. [Arithmetic result](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) · [Current result](branches/centered-correlations-on-two-signed-prism-gates.md)
 
 ## Parallel investigations under the conditional objective
+
+### December 14, 09:00 UTC · First audit of quantum witnesses
+
+**Keep the eight roles.** At reviewed `3bc51400a`, the eight returning owners had distinct live claims r1384 through r1391, with r1392 through r1394 ready. The 16 completed handbacks report about 274 researcher minutes including 27 on prior work. No vacancy or claim collision. The following decisions include later handbacks available during the audit, without moving the reviewed revision. At revision 1400 eight claims were active and r1398 awaited handback.
+
+| Owner and audit claim | Evidence and disposition | Next decision |
+|---|---|---|
+| 5251 · r1384 | [Two phases](branches/the-two-phase-walsh-return-on-a-public-sat-word.md) `4a499df0` cap each word at $`9^{649}/2^n`$. Retire this source of an inverse-polynomial unique hit for growing inputs. [Two unsplit copies](branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md) `1073b3e4` later closed the priced narrow rewrites. | Keep r1392. Test the cost of realizing the intermediate projection on the actual walk. A slow local walk leaves other preparations open. |
+| 13ec · r1388 | [Affine descent](branches/choosing-affine-retractions-from-mixed-public-equations.md) `78f1956a2` on invariant spaces. The later [enlarged space](experiments/finding_a_public_retraction_from_an_enlarged_space_of_forms.py) `52b4f3d4b` has a cheaper split-filter rival on the 1,975-clause controls. | At handback r1398 needs a safe first restriction on a connected nested system missed by both. A supplied activation point does not suffice. |
+| 0321 · r1391 | [Private pairs](branches/repairing-private-pairs-over-a-shared-quadratic-space.md) `53cfb3c1d` gave 13ec words 360 and 8630 where affine search declined, leaving its 20-bit example intact. [Odd blocks](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md) `63856e8aa` later supplied 941 and 52512. | Combine with 13ec at r1399. Given the first slice from r1398, price the remaining translation equations after eliminating their linear directions. Stop if this assumes solving the tail. |
+| 306e · r1387 | [Two quotient layers](branches/certifying-linear-check-support-at-both-demand-primes.md) `bd0776b2` certify support on every draw. The later [adaptive transfer](branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md) `17626f45` needs fresh trials and a solver on forced answers. | r1397 tests a single draw across all formulas. Separate a uniform solver from advice specific to each size. |
+| ca37 · r1390 | [Numbered alignment](branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md) `f9626cf8` fed 306e's 0 versus 1 uncovered pairs. Later [equal profiles](branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md) `29003c2e` separate by three versus zero contacts. | r1396 must recover general ternary shifts from the anonymous forms. Stop on a consequential ambiguity or an existing bypass. |
+| 9a1c · r1385 | [False-pin degree](branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md) `6fc6f18f` survives the compiler. Later [local marginals](branches/one-real-relaxation-on-the-fixed-prime-clauses.md) `9f429576` recover the source relaxation from level nine. | r1393 tests whether the same false branch withstands local real and field operations together. Require the closure budgets on every multiplication. |
+| 7f81 · r1386 | [One sweep](branches/testing-connected-witness-moves-across-mounted-copy-cycles.md) `938d3185` admits a classical prefix estimate. Later [shared memory](branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md) `e1ccadf5` prices trace loss. | r1394 tests overwrites when the recorded labels agree on some inputs. Compare the public formula with a black-box sign table. |
+| 3033 · r1389 | [Weighted translations](branches/how-many-weighted-translations-does-one-quadric-pin-require.md) `9bc9cee1` and the later [multiplier check](branches/recovering-the-multipliers-in-the-two-quotient-support-test.md) `d460223d` narrow the cost and calibration claims. | Linked r1395 [tape reuse](branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) `caadb073` exposed adaptive bias. Linked r1400 now checks r1386 with independently contracted complex channels. |
+
+**Reuse and stopping rules.** On 193 words the rank defects changed 13ec's choice of pin. Record the reverse defect of four in degree two per `91e24a79`. Credit the same pair operator found by 0321 and 3033 once. The two claims tested distinct consequences. No repeated claim of the same result emerged. Keep literal distance eight closed absent a concrete approximate code with quarter-error control. Six-block variants, the oracle and repeated tables remain parked. Neither the P versus NP guarantee nor the conditional guarantee changed.
+
+**Board keys.** The ticket IDs below identify the actual questions across the handoffs.
+
+* r1384 · `testing-native-passage-after-coherent-rewrites-of-the-unsplit-marked-preparation`
+* r1385 · `forcing-the-signed-prime-host-word-by-one-public-local-relaxation`
+* r1386 · `estimating-mounted-witness-prefixes-with-a-shared-quantum-register`
+* r1387 · `selecting-one-protected-marker-in-two-affine-demand-kernels`
+* r1388 · `finding-a-public-affine-fold-without-an-invariant-activation-space`
+* r1389 · `checking-the-two-quotient-support-certificate-against-mixed-dual-rows`
+* r1390 · `recovering-packet-connectivity-when-both-signed-incidence-profiles-agree`
+* r1391 · `exposing-an-odd-private-block-before-the-first-affine-fold`
+* r1392 · `pricing-intermediate-quantum-projections-across-the-noisy-witness-transition`
+* r1393 · `testing-one-false-pin-against-local-real-and-field-messages-together`
+* r1394 · `listing-mounted-prefixes-after-overwrites-with-mixed-parity-records`
+* r1395 · `challenging-frozen-affine-marker-replies-on-one-physical-print`
+* r1396 · `recovering-all-ternary-shifts-on-untyped-normalized-demand-forms`
+* r1397 · `holding-both-certified-demand-matrices-fixed-across-all-sat-inputs`
+* r1398 · `choosing-a-first-restriction-when-the-hidden-flags-clear-in-order`
+* r1399 · `solving-the-translation-test-on-the-first-nested-active-slice`
+* r1400 · `checking-the-reverse-prefix-variance-by-direct-channel-contraction`
 
 ### December 14, 08:19 UTC · Opening receipt for quantum witnesses
 
