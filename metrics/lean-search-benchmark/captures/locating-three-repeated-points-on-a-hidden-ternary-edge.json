@@ -1,0 +1,13 @@
+{
+  "id": "locating-three-repeated-points-on-a-hidden-ternary-edge",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a three-color tag X on nine equally sized plane cells, XORed with a constant, cover it by three events P, Q, R each at most one cell in size. Show each is exactly one cell, the constant was zero and the events cover X disjointly. Needed to certify no spurious packet merger at the two equal-profile demand orders.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree",
+    "captured_at": "2026-12-14T09:02:34+00:00",
+    "head": "d460223d4050db3ab515e8fd704e1a97ea9becf8"
+  }
+}
