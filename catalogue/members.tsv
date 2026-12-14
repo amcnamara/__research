@@ -15528,3 +15528,9 @@ experiments/listing_prefixes_through_controlled_pairs_of_sweeps.py	947
 lean/OneAlternativeLawPerPrefixLength.lean	947
 decision/listing-heavy-words-across-many-controlled-pairs-of-sweeps	947
 passage/854ab9004c152bf3	947
+lean/DoubleGuardReadout.lean	885
+experiments/two_affine_guards_and_a_single_readout.py	885
+experiments/check_two_affine_guards_and_a_single_readout.py	885
+branches/one-readout-above-two-affine-guards.md	885
+decision/two-guards-above-a-single-affine-readout	885
+passage/388823590b6be8c3	885

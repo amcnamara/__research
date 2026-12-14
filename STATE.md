@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:44 UTC · Two requirements on one active flag
+
+[Weighted moment spans](branches/one-readout-above-two-affine-guards.md) give actual ordered witnesses at bounded branching depth. A seven-bit system first needs degree three with one such flag. A balanced binary tree of them can force linear degree for a single pin even with reuse of earlier deductions.
+
 ## December 14, 09:42 UTC · A separate comparison law at each depth
 
 [Consecutive groups with two sweeps each](branches/listing-heavy-words-across-many-controlled-pairs-of-sweeps.md) admit a polynomial randomized list of every inverse-polynomial source word, given efficient input amplitudes and diagonal draws and small reversible intermediate summaries. A single simultaneous replacement can suppress even a quarter-mass answer exponentially. A direct classical sampler recovers the calibrated example. No uniform SAT preparation is known.

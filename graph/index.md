@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [One readout above two guards](../branches/one-readout-above-two-affine-guards.md) permits bounded degree when the number of double flags on any path is bounded. At logarithmic depth, one pin can impose all the coloring tests.
+
 Family 947. [Consecutive pairs of controlled sweeps](../branches/listing-heavy-words-across-many-controlled-pairs-of-sweeps.md) permit heavy-word listing with a single group projection at each depth. [The level cap](../lean/OneAlternativeLawPerPrefixLength.lean) uses only the distribution at that depth. Ignoring all summaries gives exponentially small success on a calibrated input with a two-coin classical description of the control word.
 
 Family 947. [Accepted multiplier choices](../branches/false-covers-with-certified-constant-and-distinct-multipliers.md) erase every old obstruction at both marker values, even if each multiplier list is repetition-free and the all-ones vector is excluded. The independent high-probability result is unaffected.

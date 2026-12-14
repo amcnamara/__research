@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:44 UTC · Weight the terms that survive cancellation
+
+[Expand each activation](branches/one-readout-above-two-affine-guards.md#cost-of-the-activation-polynomial) before choosing the suffix moments to retain. Sum the weights in a surviving monomial. This charges a second guard exactly where the argument for an affine extension loses a degree.
+
 ## December 14, 09:42 UTC · Retry a completed group locally
 
 [At the current prefix boundary](branches/listing-heavy-words-across-many-controlled-pairs-of-sweeps.md#one-normalized-comparison-at-each-depth), enlarge only the unfinished group. Draw the old bits of completed groups backwards with the earlier outputs fixed and later inputs already drawn. Rejected attempts keep all those controls. Separate normalization at each depth caps the list even when its comparison laws disagree across depths.

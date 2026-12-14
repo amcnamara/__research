@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 09:44 UTC · Family 885. [One readout and two guards](../branches/one-readout-above-two-affine-guards.md). Eleven active minutes including one on prior work. `0f472451d` verifies the Boolean proof step in Lean 4.19. `1a8219624` matched 144 ordinary proof spaces with weighted spans and checked coloring axioms. `8863daaac` supplies the depth bound and lower transfer. Both fresh Python suites, Lean and Markdown passed. The order is supplied.
+
 December 14, 09:42 UTC · Family 947. [One replacement in a sequence of sweeps](../branches/listing-heavy-words-across-many-controlled-pairs-of-sweeps.md). Pilot 2711c4cfc, first controlled comparison by 194 seconds, about twelve active minutes including one prior. Signed 069571a0b archive and proof 647553ec. Verified 192 physical words, 3,072 adjoint rows including 192 empty prefixes, all 18-bit source assignments, four Lean 4.19 declarations at trust zero and the Markdown tests. Two groups tie on erasing a single control. Six groups give a quarter versus one sixty-fourth on the unique source.
 
 December 14, 09:40 UTC · Family 947. [The check deletion bound](../branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md). About 10 active minutes including one prior. `b597076cb` tested both signs of 3,036 and 62,411 clauses, 326 complete lifts, 262 moves on twenty small cases and all 65,536 local choices at 49 bits. Signed archive identical. `db326b03` proves the minimum over all affine orders and the degree comparison. Draft and staged math passed.
