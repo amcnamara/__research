@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:27 UTC · Keep supplied guard charts together
+
+[Discard the repeated ambient completions](branches/concatenating-guard-orders-before-a-crossing-quadratic.md#affine-completion-and-verification), concatenate and complete once. Keep the crossing parities as explicit tests and retain all free normals for the final quadratic. A single earlier suffix table suffices.
+
 ## December 14, 11:25 UTC · Separating extra quadratic tests before ordering
 
 [Work first on alternating forms](branches/separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md#a-short-list-of-possible-normals). Ignore the affine parts and choose contraction directions in successive subspaces. Replaying them on the larger simple span gives a bounded list of possible normals per step. Only then restore actual product lifts. Stop the order early enough to leave the dense quadratic tests for the supplied-order algorithm at 889835b6.

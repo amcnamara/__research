@@ -15929,3 +15929,8 @@ experiments/a_hidden_dense_or_product_test_on_signed_guard_orders.py	947
 experiments/checking_contraction_labels_on_every_small_polar.py	947
 decision/finding-one-hidden-quadratic-among-many-mixed-affine-tests	947
 passage/4c3b568e77838ac1	947
+branches/concatenating-guard-orders-before-a-crossing-quadratic.md	947
+experiments/combining_supplied_guard_orders_without_interleaving.py	947
+experiments/check_interleaved_and_consecutive_guard_lists.py	947
+decision/combining-guard-witness-lists-across-supplied-components	947
+passage/d44816833b377c3e	947

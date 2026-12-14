@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Concatenate supplied independent guard charts](../branches/concatenating-guard-orders-before-a-crossing-quadratic.md) to avoid simultaneous suffix states and retain the free directions needed by a final quadratic.
+
 [Recover guards before testing a fixed number of hidden quadratics](../branches/separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md). Degree $`h+2`$ selector calculus finds the simple polar span for $h$ extra quadratics. Projected contractions give a label cover even when some simple forms have no product lift. The order then needs to span all but $h$ polar dimensions.
 
 [Deterministic short tag schedules](../branches/a-deterministic-batch-of-short-tag-prefixes-for-coded-sat.md) verifies opposing numerator and denominator errors, estimates every clipped sign at the relevant endpoints, and bounds the adverse mass for a deterministic schedule.

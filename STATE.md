@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:27 UTC · Keep supplied guard charts together
+
+[Contiguous component orders](branches/concatenating-guard-orders-before-a-crossing-quadratic.md) retain a complete quadratic list under the recovered crossing and affine budgets with polynomial local state counts. On four paired copies the interleaved peak was 7,290 keys. Contiguous copies peaked at 18.
+
 ## December 14, 11:25 UTC · Separating extra quadratic tests before ordering
 
 [The mixed guard reader](branches/separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md) handles any fixed number of arbitrary quadratic extras together with logarithmically many affine tests. The base must have a hidden acyclic one-guard presentation of bounded polar support excess. Recovery of the chart and the separate tests is deterministic. The ordered trial returns a verified word with probability at least three quarters on each promised YES. No bound for arbitrary SAT follows.

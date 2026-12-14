@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:27 UTC · Keep supplied guard charts together
+
+[The supplied independent split](branches/concatenating-guard-orders-before-a-crossing-quadratic.md) avoids interleaving, even with large supports. On a connected order, changes to permissions can cross in both directions. A small-rank tree would need to account for both.
+
 ## December 14, 11:25 UTC · Separating extra quadratic tests before ordering
 
 [One extra product](branches/separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md#restore-products-and-separate-the-tests) can involve normals on many of the independent pieces in 06041f9e8. Test whether the public equations reveal enough of the former decomposition for a verified word. Separating the case with no new simple polar leaves the case of a simple product coupling many pieces.
