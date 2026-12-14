@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:59 UTC · Free variables on the satisfiable parity branch
+
+[The free-variable calculation](branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md) separates the order cost on the actual four-hole primaries. At cap three pure lex misses 33 minimal leaders in each sign even with three added bits. This leaves a general witness transfer open.
+
 ## December 14, 15:59 UTC · Finding a witness after removing all linear constraints
 
 [Prism menus](branches/forced-triples-and-sparse-choice-paths-on-a-parity-quotient.md#a-genuine-obstruction-to-listing) admit exponentially many simple polars after all affine readouts have been substituted. Can one recover the common direction and a word directly on the quotient? [Graphic matching](branches/which-graphic-menu-differences-allow-an-actual-choice.md) works before substitution.

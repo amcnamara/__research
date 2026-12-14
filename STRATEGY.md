@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:59 UTC · Free variables on the satisfiable parity branch
+
+[The free-variable calculation](branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md) allows an exact reduced basis check even in a non-graded order. Keep the degree-compatible hypothesis for the step from last fall and reduced basis degree to solving degree.
+
 ## December 14, 15:59 UTC · Finding a witness after removing all linear constraints
 
 [Select two independent families](branches/forced-triples-and-sparse-choice-paths-on-a-parity-quotient.md#a-basis-and-independent-zero-factors-at-the-same-time) by matroid intersection when rank-two selectors include extra products. The hidden true basis proves that the public list contains a basis with independent zero factors. No need to tell which of the five products on four faces was originally absent.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:59 UTC · Free variables on the satisfiable parity branch
+
+[The free-variable calculation](branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md) confirms the satisfiable lower bound at `519943176` and gives every filtered proof space after affine slack mixing. Both four-hole signed primary systems have last fall degree three and pure lex solving degree four. The public witness remains easy to recover.
+
 ## December 14, 15:59 UTC · Finding a witness after removing all linear constraints
 
 [Compressed choice paths](branches/forced-triples-and-sparse-choice-paths-on-a-parity-quotient.md) permit arbitrary ordering when each charged label occurs in at least three slots with an empty choice. For forced triples with at least three triples crossing every label cut, a separate polynomial recovery selects independent factors from a basis of equations after substitution. Both signs passed on 9,099 clauses.

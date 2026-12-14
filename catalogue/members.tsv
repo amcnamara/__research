@@ -16281,3 +16281,7 @@ experiments/check_sparse_paths_and_forced_faces_after_deleting_parities.py	947
 lean/ConditionedTripleCorner.lean	947
 decision/recovering-sparse-choice-paths-after-eliminating-label-parities	947
 passage/ecd93d5c31f9d718	947
+branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md	947
+experiments/checking_free_slack_and_lex_on_the_satisfiable_parity_child.py	947
+decision/free-boolean-coordinates-on-the-satisfiable-parity-branch	947
+passage/ce366945d0a6b13b	947
