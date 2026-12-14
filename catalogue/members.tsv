@@ -16550,3 +16550,12 @@ lean/TranslatingAHiddenParallelogram.lean	947
 branches/simultaneous-hidden-names-on-every-even-matching-input.md	947
 decision/charge-a-simultaneous-hidden-graph-before-projecting-its-proof	947
 passage/dfa8b83a2407f38e	947
+branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md	947
+experiments/regular_choices_with_all_matching_edges_live.py	947
+experiments/collapsing_recovered_choice_groups_after_the_two_cut_checks.py	947
+experiments/actual_signed_controls_after_all_dense_matching_edges_survive.py	947
+experiments/separating_the_marked_vertices_inside_a_dense_matching_test.py	947
+experiments/all_incidence_drawings_after_replicating_each_mark_twice.py	947
+lean/AfterTwoSideChoices.lean	947
+decision/testing-what-dense-star-recovery-leaves-of-two-mark-matching	947
+passage/c2df8995b41b7087	947

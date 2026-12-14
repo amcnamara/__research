@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:16 UTC · Matching after dense projection
+
+[Every two-mark matching problem](branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) survives acquisition of a unique regular graphic quotient, even with all expanded edges eligible. Any bounded number of exposed vertices can retain all attained marks along a suitable branch. Full block contraction on the displayed examples gives actual words. This identifies a remaining operation and leaves the general class objectives open.
+
 ## December 14, 17:15 UTC · Simultaneous unique names on both matching inputs
 
 [Simultaneous unique names on both matching inputs](branches/simultaneous-hidden-names-on-every-even-matching-input.md) gives an additive degree bound of $`rc+(r-1)h`$ for width $r$, joint codimension $c$ and $h$ guessed names. Every selector word gave full rank at 236 and 522 hidden bits on the original and repaired graphs. Removing the final rotation loses both totality and uniqueness.

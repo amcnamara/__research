@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Which matching problems remain after regular star recovery](../branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) gives a deterministic witness-preserving reduction even for a unique admissible projection. All expanded edges can participate. Arbitrarily many vertex pairs retain the full set of attainable labels, and contracting recognized blocks returns the starting matching problem.
+
 Family 947. [Simultaneous unique names on both matching inputs](../branches/simultaneous-hidden-names-on-every-even-matching-input.md). Any joint affine cover gives a quadratic transfer. At fixed width, a linear number of guesses in the codimension or one chart meeting all pieces gives linear overhead. Cyclic controls charge every hidden bit.
 
 Family 947. [One choice of literal signs](../branches/common-signs-after-exposing-the-planted-edges.md) gives three-quarter degree up to a logarithm for every polynomial-size common lift on the fixed-charge public queries. The companion controls cover residual cut starts and simultaneous sign failures.

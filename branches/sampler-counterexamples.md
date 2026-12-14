@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[After regular projection](what-remains-of-two-mark-matching-after-regular-star-recovery.md) all 35 labelled two-copy drawings decline on the tested potential rule, for every shifted target. Three copies force one drawing on the examples and all ordinary edges are usable. Neither check excludes other ways to detect the large tight cuts.
+
 [Local Bell answers](one-late-parity-of-the-cube-with-only-local-answers.md) pass every fresh linear challenge exactly while simultaneous local exclusive-or recovery has exponentially small success. Selection after the mask also admits a product-state bypass.
 
 [Controlled positive queries](controlled-forward-queries-to-a-positive-cubic-attempt.md) can distinguish the bypass expectation from its phase average. This affects the proof of the lower bound even on the same positive cubic laws.

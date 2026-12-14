@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:16 UTC · Which matching operations to charge
+
+Grant the [dense equivalence](branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) after removing rigid characters by correct parity matching. Use available four-slot acquisition on clean bipartite blocks. Stop testing regularity alone against the joint two-bit target. Any further deterministic step needs to account for the labelled matching on the contracted graph.
+
 ## December 14, 17:15 UTC · Simultaneous unique names on both matching inputs
 
 [Simultaneous unique names on both matching inputs](branches/simultaneous-hidden-names-on-every-even-matching-input.md) uses separate displacements on three corners of the offending square. One common displacement may fail even on three bits. Project only the verified leaves, saving the dimension of the guesses by uniqueness.

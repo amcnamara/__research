@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:16 UTC · Beyond two tight cuts
+
+[Deleting any two vertex stars](branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) can leave all attained totals even when only three of four are possible. Repeated neighborhoods need not occur. A full family of large tight cuts can still be recovered here. Test the price of the marked decisions on the pieces of an acquired decomposition.
+
 ## December 14, 17:15 UTC · Simultaneous unique names on both matching inputs
 
 [Simultaneous unique names on both matching inputs](branches/simultaneous-hidden-names-on-every-even-matching-input.md) rules out retaining the original all-false cells of a long row test at fixed width. Does unrestricted feedback at width three defeat linear overhead when no single chart meets every piece?
