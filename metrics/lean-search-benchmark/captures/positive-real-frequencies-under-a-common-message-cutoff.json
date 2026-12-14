@@ -1,0 +1,13 @@
+{
+  "id": "positive-real-frequencies-under-a-common-message-cutoff",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a finite family of vectors v i in a real inner product space and nonnegative real frequencies t i, prove 0 ≤ ∑ i, ∑ j, min (t i) (t j) * ⟪v i,v j⟫_ℝ and use this for the cutoff error L‖∑ i, min (t i/L) 1 • v i‖² ≤ ∑ i, ∑ j, min (t i) (t j) * ⟪v i,v j⟫_ℝ at any L>0. No discreteness of the frequencies. This charges coherent transmissions by their true total entropy.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-actual-entropy-of-many-messages-after-a-cubic-challenge",
+    "captured_at": "2026-12-14T17:15:15+00:00",
+    "head": "cea3dd155a5df9af38baf8ca69f40891083d7e7a"
+  }
+}
