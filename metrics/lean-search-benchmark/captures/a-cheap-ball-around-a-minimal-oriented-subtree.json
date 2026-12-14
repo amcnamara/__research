@@ -1,0 +1,13 @@
+{
+  "id": "a-cheap-ball-around-a-minimal-oriented-subtree",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "K L : ℕ, v : ℕ → ℕ, v 0 ≤ K+1, ∀ i, v(i+1) ≤ 2*v i + K+2. L > 0. E finite, F : Fin L → Finset E pairwise disjoint sets of light boundary edges, w : E → ℕ. Prove there is i : Fin L with v i+2 ≤ 2^L*(K+2) and L*(∑ e ∈ F i, w e) ≤ ∑ e, w e. This lets a single ball transmit a retained cubic label within the total budget.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-information-on-a-tree-of-measured-cubic-totals",
+    "captured_at": "2026-12-14T16:12:54+00:00",
+    "head": "958c288934ce77c0e168ea98c8d59449dd0ecfb8"
+  }
+}
