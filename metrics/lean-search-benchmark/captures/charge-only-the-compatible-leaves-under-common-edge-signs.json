@@ -1,0 +1,13 @@
+{
+  "id": "charge-only-the-compatible-leaves-under-common-edge-signs",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem liveLeaves {ι : Type} [Fintype ι] (bits pruned : ι → ℕ) (L : ℕ)\n    (spare : ∀ i, bits i + 66 ≤ 66 * L + pruned i)\n    (kraft : ∑ i, ((1 : ℝ) / 2) ^ bits i ≤ (2 : ℝ) ^ L) :\n    ∑ i, ((1 : ℝ) / 2) ^ (67 * L + pruned i) ≤ ((1 : ℝ) / 2) ^ 66 := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-a-single-set-of-signs-on-all-the-exposure-leaves",
+    "captured_at": "2026-12-14T17:23:07+00:00",
+    "head": "867577c130d9d91512c62283cd100ea4ad9f7c88"
+  }
+}
