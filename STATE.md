@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:03 UTC · Local marginals of the fixed signed print
+
+[From level nine](branches/one-real-relaxation-on-the-fixed-prime-clauses.md) the local assignment tables project exactly onto the source tables of the same level. On the bounded degree pigeonholes one unbranched linear program fixes every signed bit, despite the earlier growing binary degree. The level-four tables remain feasible for all centers. Finite checks cover every signed clause on the three-variable controls.
+
 ## December 14, 09:02 UTC · Which multiplier ambiguity survives the ordered support test?
 
 [The independent multiplier audit](branches/recovering-the-multipliers-in-the-two-quotient-support-test.md) determines the whole multiplier space on ordered generated checks. At the maximum complete degree the uncertainty is one common scalar. A nonempty partial coefficient reduces it to a base-field scalar. The old part of a supplied kernel word can therefore be recovered without a graph or seed.

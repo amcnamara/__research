@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A single real relaxation](../branches/one-real-relaxation-on-the-fixed-prime-clauses.md) forces the entire signed switch word at level nine. The argument uses the raw ternaries and extends to a same-level projection for arbitrary sources. Level four admits even the compiled contradiction on three sites.
+
 [The independent multiplier audit](../branches/recovering-the-multipliers-in-the-two-quotient-support-test.md) classifies the multiplier space on generated checks, tests every mixed row on distinct public pivots and recovers old coordinates independently.
 
 Family 947. [A shared quantum register](../branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md) can interfere across the entire mounted sweep. The [reverse calculation](../lean/SharedMemoryEffect.lean) retains the full matrix on that register, sums unobserved outcomes and bounds the second moment linearly in the memory dimension for identity-preserving steps.

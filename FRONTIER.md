@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:03 UTC · Compare both kinds of evidence on one trial
+
+[The local real relaxation](branches/one-real-relaxation-on-the-fixed-prime-clauses.md) already resolves the hard binary pigeonhole pin without identifying the switches. A common obstruction for real support and dynamic modular multiplication must survive both tests on the same trial. The argument leaves the minimum sufficient level between five and nine open.
+
 ## December 14, 09:02 UTC · Which multiplier ambiguity survives the ordered support test?
 
 [The independent multiplier audit](branches/recovering-the-multipliers-in-the-two-quotient-support-test.md) keeps deterministic support separate from the probability of false covers. It recovers the old part of each word under the ordered construction. Finding a pair with no common zero remains open.

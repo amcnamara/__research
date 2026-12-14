@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:03 UTC · Charge the private chain inside a marginal argument
+
+[Condition the split disjunction](branches/one-real-relaxation-on-the-fixed-prime-clauses.md#why-nine-raw-names-suffice) on six positive literal choices. Three more names at a time suffice for extension. The resulting seven-group support clears the dense reference with four fixed letters per key. The remaining LP argument projects by pair agreement on each original bit.
+
 ## December 14, 09:02 UTC · Which multiplier ambiguity survives the ordered support test?
 
 [The independent multiplier audit](branches/recovering-the-multipliers-in-the-two-quotient-support-test.md) requires every power-basis multiple. At three and five a false multiplier passed both monomials using an old row and failed both additional tests. The actual reader includes these tests. A physical transposition preserved distance but lost admission.
