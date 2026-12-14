@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The projected guard audit](../branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) verifies the exact live sets by truth tables and the remaining unknown budget by strict chains of translation periods. The sharp projection size leaves deterministic enumeration for a fixed number of extra rows intact.
+
 Family 947. [Two shortening passes](../branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md) recover all block positions from seven suitable names and the remaining unaddressed zero pads. Two names leave the tested puncture uninformative.
 
 Family 947. [The two opposing demand bodies](../branches/one-forced-demand-answer-under-a-private-exchange.md) use one live direction and force a single answer at $`\Theta(DN)`$ clause calls. The adapted support certificate keeps the original relative threshold after doubling. Both small physical words pass, with 270 failures after an exchange.

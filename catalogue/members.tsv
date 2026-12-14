@@ -15776,3 +15776,8 @@ experiments/check_reindexed_demand_positions_from_a_shortened_pad_set.py	947
 lean/SeparatingWrongDemandEvaluationPoints.lean	947
 decision/recovering-missing-evaluation-positions-from-labelled-demand-pads	947
 passage/f6c05274707d70c2	947
+branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md	947
+experiments/checking_every_projected_guard_hyperplane_on_live_word_sets.py	947
+lean/PackingGuardLabels.lean	947
+decision/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget	947
+passage/9d41ae7e409a20b8	947

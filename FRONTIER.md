@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:50 UTC · How often a projected guard trial keeps the lower budget
+
+[The projected guard audit](branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) shows that uniformly drawing a mask in the designated projection can lose the reduced promise even with every one-step coordinate restriction. A single-block choice succeeds on that family. Finding an effective selection on general inputs could reduce the dependence on the number of extra rows.
+
 ## December 14, 10:50 UTC · Withhold the last individual addresses
 
 [Anchor recovery](branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md) leaves a constant number of named inputs. Try guesses and retain a global image only if it has the right dimension. A field twist can change the order. The relevant question is whether it changes any old zero in physical block coordinates.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:50 UTC · How often a projected guard trial keeps the lower budget
+
+[The projected guard audit](branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) charges prefix guards and early extra heads to the same label. With no rank-one direction, the other heads must distinguish all flips sharing that label. At minimum nonzero rank three the cap drops to $`2^h`$ bits for $h$ extras.
+
 ## December 14, 10:50 UTC · Shorten first and test the anchor rank
 
 [The wrong-point calculation](branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md#at-every-other-point) needs just a proper subspace for the old contribution. A linear polynomial vanishing at the candidate can take every value at a different true point. No knowledge of that old direction or of the multipliers is needed in the algorithm.

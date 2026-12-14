@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:50 UTC · How often a projected guard trial keeps the lower budget
+
+[The projected guard audit](branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) verified the fixed-count transfer on 384 projected masks per signed input. All retained the same live words. Only 67 children met the smaller budget. For $h$ extra rows and difference rank $r$ the proof needs at most $`h2^{r-1}+1`$ independent projected bits, attained for every admissible pair.
+
 ## December 14, 10:50 UTC · Recover every amplified position from a partial list
 
 [Shortening on known old-zero pads](branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md) recovers all evaluation addresses from at most twelve individual names and an unaddressed set of size three below the complete upper coefficient count. Seven named points suffice under the translation test. Both rounds allow independent internal changes of basis. The partition and the honest zero locations remain assumptions.
