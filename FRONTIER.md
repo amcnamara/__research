@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:23 UTC · Additional readouts above ordered flags
+
+[Ordered affine readouts](branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md#double-guards-and-a-total-language) now have a randomized search exponential only in their count and the rank covering double guards. A fixed affine tester comparing separate labels costs logarithmically many readouts even with arbitrarily many auxiliary flags. Check whether an additional quadratic comparison can circumvent this rank obstruction and price simultaneous tests separately.
+
 ## December 14, 10:21 UTC · Interference over a growing number of steps
 
 [The comparison by ordinary schedules](branches/when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md#paying-for-the-controller) pays at most nine per extra coherent step, including hidden branches of a controller with memory. Test whether a single long power and a phase computed from public local signs can reach a verified word. An efficient classical inverse on the same instance would still leave general acquisition open.

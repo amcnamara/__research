@@ -15665,3 +15665,10 @@ experiments/two_reloaded_walk_calls_at_a_signed_native_threshold.py	947
 lean/ReloadedScan.lean	947
 decision/comparing-a-reloaded-walk-test-with-the-classical-path-on-every-signed-row	947
 passage/eeba53d9123620f8	947
+experiments/one_guard_readouts_by_binary_group_products.py	885
+lean/OrderedGuardInterpolation.lean	885
+experiments/branch_readouts_on_shared_guard_directions.py	885
+experiments/check_ordered_selector_interpolation.py	885
+branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md	885
+decision/solve-ordered-logarithmic-readouts-by-interpolating-binary-controls	885
+passage/6c451e87813d9bf1	885

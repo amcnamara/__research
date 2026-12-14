@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:23 UTC · Keep the same selector for a shared predecessor
+
+[Interpolate the effect of each enabled flag](branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md#interpolating-all-readout-values) on every requested output, in reverse of the assignment order. A repeated earlier factor squares to the identity. This preserves multilinearity of the response and lets the backward pass remove each factor by multiplying it again.
+
 ## December 14, 10:21 UTC · Charge the extra steps between releases
 
 [Two steps before releasing the work](branches/when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md#the-first-coherent-pair) can improve passage over a blind hold-or-two choice. Always taking two classical steps already beats the quantum test on the two numbered controls. Compare a longer power with the best ordinary clock on the identical score, and include any phase used to arrange constructive interference.

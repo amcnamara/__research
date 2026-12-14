@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Ordered guard interpolation](../branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md) finds an actual witness in randomized parameter time. A fixed tester for separate choices requires at least the logarithm of the alphabet size to test equality.
+
 Family 947. [The reloaded walk](../branches/when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md) gives the full site law at one step and a classical bound on every retained history at greater length. [Scalar estimates](../lean/ReloadedScan.lean), [full-work comparisons](../experiments/fresh_walk_work_and_classical_native_sat_passage.py) and [the compressed native control](../experiments/two_reloaded_walk_calls_at_a_signed_native_threshold.py) separate these conclusions from the known projected powers.
 
 Family 947. [Pricing both arguments after an imperfect comparison](../branches/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported.md) gives a sharp three-quarter guarantee after fixed corrections in every positive even dimension of the residual bit space. The uncorrected guarantee tends to chance. [Two scalar lemmas](../lean/WalshPairWorstBias.lean) check the worst-case step. Both signed positive sources have exponentially small verified mass.

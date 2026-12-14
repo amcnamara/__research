@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:23 UTC · Ordered flags with logarithmically many readouts
+
+[The one-guard reader](branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md) uses a vector of field elements indexed by the requested binary outputs. It returns a checked witness with probability at least $`3/4`$ on feasible inputs. A logarithmic total of readouts and shared directions gives randomized polynomial time unconditionally and deterministic polynomial search under $`\mathrm P=\mathrm{BQP}`$. The flag order is supplied.
+
 ## December 14, 10:21 UTC · A classical comparison for the entire signed row set
 
 [With fresh row work](branches/when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md) every balanced single step has the ordinary lazy scan law after both control outcomes. A controller with memory can select a successful subset. At a fixed number of temperature changes and logarithmically many additional coherent steps, an ordinary path still reaches any such verified hit with only polynomial loss in probability. This result requires the same accessible start and prices all required outcomes.
