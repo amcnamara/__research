@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:26 UTC · Nine missing local lifts after two omissions
+
+[The full local lift defect](branches/the-cost-of-affine-tails-on-an-arbitrary-polar-cut.md) on a fixed polar cut of codimension two is at most nine when two extra equations accompany actual products. A 13-bit system attains nine with zero radical. On both 2,266-clause printings the witness algorithm avoids that cut.
+
 ## December 14, 12:25 UTC · A literal completion check from supplied ordered sites
 
 [The local verifier](branches/one-lookahead-at-a-sorted-demand-link.md) fills the selected SAT word or rejects a wrong total by failed literals at the ends of each ordered link. The raw worst-case depth beyond unit propagation is two. One redundant clause drops it to one. Both 3,062,660-bit words agreed with the independent rank construction. Finding the sites from the formula remains open.

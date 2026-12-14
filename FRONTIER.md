@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:26 UTC · Nine missing local lifts after two omissions
+
+[Refilling the supports](branches/the-cost-of-affine-tails-on-an-arbitrary-polar-cut.md) still needs control of local excess, acquisition of a guard order and the affine constraints crossing components. [The several-equation reader](branches/several-global-quadratics-on-many-hidden-guard-components.md) retains its favorable-cut proof. The nine-position example only prices linear reconstruction on a fixed split.
+
 ## December 14, 12:25 UTC · Acquire the ordered sites before invoking propagation
 
 [The verifier](branches/one-lookahead-at-a-sorted-demand-link.md#replays) needs the marker and signed site values. An acquisition argument must infer a compatible choice from the public formula, bound its success before any conditioning and pay for failed trials. Repeating the endpoint test on more fixed choices leaves this operation open.

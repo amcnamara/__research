@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:26 UTC · Nine missing local lifts after two omissions
+
+[Refill local rows from the full span](branches/the-cost-of-affine-tails-on-an-arbitrary-polar-cut.md#refilling-the-blocks-before-enforcing-an-order) before discarding a component that lacks a simple polar basis. Grouping hidden product guards by cross entries, shared line and sign bounds the number of lost ordered products in terms of the rank of the cross entries.
+
 ## December 14, 12:25 UTC · Use temporary assumptions only where the gate needs them
 
 [Packet leaf elimination](branches/one-lookahead-at-a-sorted-demand-link.md#why-a-packet-needs-only-its-two-extreme-tests) is ordinary unit propagation when every driver is set. Test the two extreme remaining output weights by one literal at a time. Each failed literal proves one bit. On repeated pairs ordinary propagation with no temporary assumptions instead needs linearly many new clauses, even allowing cross-pair clauses.

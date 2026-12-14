@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Count full local lifts on any polar cut](../branches/the-cost-of-affine-tails-on-an-arbitrary-polar-cut.md) and refill the components before requiring a simple polar basis.
+
 Family 947. [Depth two in the original one-completion print](../branches/one-lookahead-at-a-sorted-demand-link.md) drops to one with a single redundant clause. The unit-only alternative has linear clause cost on repeated pairs by disjoint stopping sets. The receiver is given the marker and ordered site assignment.
 
 [Every integer power of the common SAT clock](../branches/checking-every-power-of-the-shared-signed-sat-clock.md) checks two complete lists of movement powers, all six direction classes and 32 signed words at the strict threshold.
