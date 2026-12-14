@@ -250,7 +250,10 @@ def recover(q, checks, d, m, ell, s1, k, pads, *, triple_first=False):
             raise ValueError("overlapping blocks")
         blocks[i] = sorted(taken)
         occupied |= taken
-        labels[i] = next(tags[j] for j in js if any(tags[j].name))
+        active = next((tags[j] for j in js if any(tags[j].name)), None)
+        # A zero pad outside the named list has no old component.
+        if active is not None:
+            labels[i] = active
     remaining = iter(sorted(set(range(n))-occupied))
     for i in off:
         blocks[i].extend(islice(remaining, m-len(blocks[i])))

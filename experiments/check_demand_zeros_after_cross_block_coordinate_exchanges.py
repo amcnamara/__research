@@ -50,11 +50,12 @@ def boundary(q):
         print(q, "swap", a, b, "shortened first class", first, "small chart refused")
 
 
-def arm(q, free):
-    d, m, s1, k, K = 28, 10, 4, 6, 6
+def arm(q, free, partial):
+    d, m, s1, k, K = 28+2*partial, 10, 4, 6, 6
     n = d*m
-    p = range(6, 17) if q == 3 else range(17, 28)
-    assert directions(q, p)
+    middle = (6+d)//2
+    p = range(6, middle) if q == 3 else range(middle, d)
+    assert directions(q, p[:11])
     private = units(m)[0] if free else (1,)*6+(-1,)*4
     low = Layer(q, d, units(m)[1:5], k)
     high = Layer(q, d, units(m)[5:], K)
@@ -74,9 +75,10 @@ def arm(q, free):
 
     H = basis(q, map(hide, W+P), n)
     actual = {i: {a for a, j in enumerate(order) if j//m == i} for i in range(d)}
-    pads = {i: tuple(sorted(actual[i])) for i in p}
+    pads = {i: tuple(sorted(actual[i])) for i in p[:11]}
     got = recover(q, H, d, m, 1, s1, k, pads, triple_first=True)
-    assert (got.private_dimension, got.old_dimension) == (17, 4)
+    assert (got.private_dimension, got.old_dimension) == (d-11, 4)
+    assert {i for i in range(d) if got.terms[i] is None} == set(p)
     assert sorted(j for r in got.named for j in r) == list(range(n))
     misplaced = {j for i in range(d) for j in got.named[i] if j not in actual[i]}
     assert bool(misplaced) == free
@@ -108,12 +110,12 @@ def arm(q, free):
     return observed
 
 
-def paired(free):
-    A, B = (arm(q, free) for q in (3, 5))
+def paired(free, partial=False):
+    A, B = (arm(q, free, partial) for q in (3, 5))
     covers = disagreements = 0
     for (x, a), (y, b) in product(A, B):
-        seen = tuple(i for i in range(28) if not x[i] and not y[i])
-        truth = tuple(i for i in range(28) if not a[i] and not b[i])
+        seen = tuple(i for i in range(len(x)) if not x[i] and not y[i])
+        truth = tuple(i for i in range(len(a)) if not a[i] and not b[i])
         assert seen == truth
         covers += not seen
         swapped = y[1:2]+y[:1]+y[2:]
@@ -128,3 +130,4 @@ if __name__ == "__main__":
         boundary(q)
     for free in (False, True):
         paired(free)
+    paired(False, True)
