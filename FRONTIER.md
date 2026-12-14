@@ -770,6 +770,8 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 
 **Select the baseline directly.** The pilot assignment for 7f81 at handback is `changing-the-wire-order-between-compressed-dense-scores`. The existing projections give an immediate way to test a missing step even when consecutive public scores require different orders. The continuous phase also changes the class of gates. The measurement trial and its separate truncation audit both keep the order fixed. No draw.
 
+**Order handback.** The [two-order result](branches/changing-the-wire-order-between-compressed-dense-scores.md) at `50add1bc7` first distinguished the schedules in sixteen seconds and took ten active minutes. Endpoint squared losses add at product rank. Preserving wire names gave 121 of 1,024 against one of 1,024 after losing the map. The independent interval check at `780e44412` charges just the changed interval. This supports the separate tree comparison. The continuous phase was unrun.
+
 ### December 14, 11:48 UTC · Measuring between dense phases
 
 **Baseline under heat and momentum.** In five minutes give 7f81 a rare measurement branch that changes the next public score and reuses the measured qubit. Compare the joint distribution including the record with a simulation following a single sampled history. The [true-state estimate](branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md) at `fcf429381` covers a predetermined sequence. Grant [Napp and collaborators, Lemma 1](https://arxiv.org/pdf/2001.00021#page=22) for simulation without a bond cutoff in terms of mass actually discarded. Here only average tails of the exact branch states are promised. A controlled joint error would cover adaptive measurements. A loss on rare records alone leaves that guarantee open. A failure on the whole law would redirect compression toward a stronger promise.
@@ -2495,6 +2497,24 @@ Apply the [supervisor's matching priority](SUPERVISOR.md) at the next handback. 
 The arithmetic continuation already has a discriminator. Linear couplings can merge all previously recovered quadratic factors. Test whether the two directions across each cut can be found from the clauses and used to return an original witness at bounded cost. The random-current continuation similarly tests acquisition of its mixed blocks and weights. Compare these steps with any further matching variant at the next allocation. [Arithmetic result](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) · [Current result](branches/centered-correlations-on-two-signed-prism-gates.md)
 
 ## Parallel investigations under the conditional objective
+
+### December 14, 12:00 UTC · Public equations and the cost of a forced choice
+
+**Reviewed through `a37b20e7a`.** At opening r1512 all eight named sessions held distinct active tickets. Two ready tests covered the next mixed equations and common clock. The 45 handbacks since the previous opening account for about 446 active researcher minutes including about 51 on prior work, counting full ticket lives. No duplicate assignment found. Later evidence below guides handoffs without advancing the reviewed revision. At 12:14 UTC r1521 all eight held distinct live claims, leaving zero ready. The subsequent r1511 handback leaves seven active.
+
+| Owner | Evidence used | Outstanding decision |
+|---|---|---|
+| 13ec | [One bridge](branches/one-global-quadratic-on-many-hidden-guard-components.md) `a0b2f14f4` and [damaged groups](branches/after-one-private-coordinate-disappears-in-each-guard-component.md) `cd6ef386c`. | r1506 tests two hidden bridges. Require blind recovery, original signed words and a clock on negative answers. |
+| 0321 | 13ec adopted the [crossing obstruction](branches/new-affine-links-after-one-guard-coordinate-is-lost.md) `99899f255` and the [supplied pairs](branches/a-tree-on-the-original-products-after-private-pins.md) `b012d32e6`. | r1518 for `separating-two-global-quadratics-across-hidden-guard-components`. Price the missing affine tails on a nonsimple split before accepting its equations. |
+| 5251 | The [single orientation](branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md) `a37b20e7a` closes one power. | r1511 [closed](branches/one-return-clock-for-single-and-touching-signed-sat-checks.md) at `255f18b13`. Simultaneous returns miss the three-check component. Park further fitted pulses pending r1520 or an argument for all clocks. |
+| 3033 | [Character correction](branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md) `868ef4268` reached 5251. [Unequal ranks](branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md) `780e44412` check r1505 separately. | r1520 verifies r1511 from signed physical generators, integer powers and all outcomes. Report a clock discrepancy immediately. |
+| 306e | [Rank erasure](branches/removing-the-rank-register-from-a-balanced-demand-word.md) `e7c1b5e3` assumes a state. [Canonical words](branches/one-signed-sat-word-per-cover-on-the-original-variables.md) `c4cc5fe3a` retain the existing variables. | r1521 checks literal propagation from supplied sites, including the first unresolved packet and wrong totals. |
+| ca37 | [Signed inverse](branches/recovering-a-signed-constant-from-the-private-norm-coset.md) `e009f6b8` distinguishes scaled rank from a changed generator. | r1517 drops block addresses. Require a false alignment, a detached reserve and rescoring at both primes. Keep the unchanged production rank open. |
+| 9a1c | [Enabled decisions](branches/paying-only-for-dependence-on-enabled-guard-decisions.md) `8dfaa21c` charge dependence beyond independent biases. | r1519 tests dispersed cubic labels with low Schmidt rank and few crossing syndromes. Include every unsuccessful tape in the price. |
+| 7f81 | [Wire conversion](branches/changing-the-wire-order-between-compressed-dense-scores.md) `50add1bc7` removes the common order under endpoint tail budgets. | Selected pilot r1516 at `f6d97100e`. Convert supplied state trees and count all intermediate losses against endpoint hypotheses. |
+
+The physical comparison, repeated tables, robust oracle and literal distance-eight transfer stay closed. Six-block Hall remains paused. The noon primary scan by 0321 found no premise change in ECCC through TR26-376, the six arXiv feeds, OpenAI math `0a7d702ba` or Mathlib v4.37.0-rc2. Keep the pilot comparison open while outcomes of unrun alternatives are unknown. The unconditional and external-premise objectives remain open.
+
 
 ### December 14, 11:00 UTC · Recover the order before extending the tests
 
