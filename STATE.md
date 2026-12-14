@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:40 UTC · When an arbitrary affine fold can first change the prescribed flag
+
+[The check deletion bound](branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md) prices the first change of the requested flag even when the earlier moves are unrestricted affine folds. The two signed sources admit nine and twelve first moves. Every check deletion in the second releases exactly one common shift.
+
 ## December 14, 09:36 UTC · Restrict a hidden flag without first finding its translation
 
 [The public list of hyperplanes](branches/choosing-the-first-hyperplane-when-flags-clear-in-order.md) includes every legal normal when the previous affine search stalls and the low span is exact. A polynomial product of list lengths on one legal continuation to the bounded terminal set suffices for deterministic recovery. Both 4,751-clause signs passed, as did the later translation test on the same inputs. The proof at 215679852 leaves the cost of many ambiguous choices open.

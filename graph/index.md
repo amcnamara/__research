@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The check deletion bound](../branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md) confirms the active clique obstruction on full solution sets and classifies all first moves. Doubling the negative source exposes 144 successful and 132 failing pairs of check deletions.
+
 [Choose a first hidden normal before finding its displacement](../branches/choosing-the-first-hyperplane-when-flags-clear-in-order.md). All true tests are offered when the earlier solver stops with exact low data. A product bound on distinct candidates controls the input-only clock. A parity example admits inactive projection even when solving for a prescribed translation would solve positive one-in-three.
 
 Family 947. [Unpinned diagonal acquisition](../branches/acquiring-both-demand-kernels-through-hidden-five-color-packets.md) reads both modular systems and one extendible marker and site assignment for Dense without searching the two cosets.

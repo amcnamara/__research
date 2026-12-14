@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:40 UTC · When an arbitrary affine fold can first change the prescribed flag
+
+[The check deletion bound](branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md) bounds how many inactive occurrence words can reach zero under previous translations. Within the active simplex, each step can drop at most one point, even after losing its zero anchor. The minimum wait is the smallest number of failed checks.
+
 ## December 14, 09:36 UTC · Use the active directions on the opposite side
 
 [On the parity version of the occurrence construction](branches/choosing-the-first-hyperplane-when-flags-clear-in-order.md#what-the-public-active-hull-gives-on-the-opposite-side), recover the linear directions of the active hull. In the inactive low space take the kernel of differences along these directions. It exposes a binary occurrence quotient with a linear lift. A prescribed translation would require a positive one-in-three selection. Here the active hull itself also gives a cheaper word. The [prescribed shift solver](branches/one-prescribed-translation-on-a-nested-active-slice.md) gives a different shortcut on the three-level example.

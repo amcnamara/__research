@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:40 UTC · When an arbitrary affine fold can first change the prescribed flag
+
+[The check deletion bound](branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md) shows that changing a prescribed flag remains hard with any fixed preliminary allowance. Ordinary words exist on both signs. The result leaves open how to find useful normals without naming that flag.
+
 ## December 14, 09:36 UTC · A restriction can lose the readout
 
 [Clearing flags in order](branches/choosing-the-first-hyperplane-when-flags-clear-in-order.md) still requires a legal path with affordable branching. When a global readout is present, even a legal move of the base can discard all acceptable words. Test if two available branches covering the base can be acquired from mixed equations and used to preserve a nonzero readout on an unknown ordered system.

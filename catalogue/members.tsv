@@ -15513,3 +15513,7 @@ experiments/reading_an_inactive_quotient_from_the_active_affine_hull.py	947
 lean/SharingANormalSearchBudget.lean	947
 decision/choosing-a-first-restriction-when-the-hidden-flags-clear-in-order	947
 passage/aa4811a390c2ccf8	947
+branches/how-many-affine-folds-before-the-prescribed-flag-can-change.md	947
+experiments/checking_all_first_folds_of_the_active_clique_on_actual_words.py	947
+decision/how-many-affine-folds-before-the-prescribed-flag-can-change	947
+passage/a02bf6ba83bec727	947
