@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:52 UTC · Use the product law twice
+
+[Take square roots of nonnegative bit biases](branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md#decoupling-without-discarding-the-input-entropy) so two independent draws sum to the original law. A large quadratic character forces most columns by probability weight into a span against which the input projection has a heavy atom. Chang's inequality applied to a second set of low-weight frequencies bounds the retained entropy of that projection. Both bounds use the same relative entropy to the product law.
+
 ## December 14, 16:50 UTC · Keep interference between successful counts
 
 [The positive cubic attempts](branches/forward-cubic-attempts-with-a-common-positive-rejection.md) lose distinguishability on measuring their success count. First project each count onto functions summing to zero over all extensions of a smaller set. The compressed average then has no couplings between different counts, and its lost mass can be charged by purification.

@@ -16465,3 +16465,8 @@ experiments/positive_subset_tapes_across_different_herald_counts.py	885
 lean/PositiveSubsetLayers.lean	885
 decision/testing-forward-only-cubic-preparations-with-a-positive-common-reject	885
 passage/920e15b6d86f5da1	885
+branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md	885
+experiments/testing_high_retained_input_entropy_on_biased_cubic_flags.py	885
+lean/BiasedCubicCopies.lean	885
+decision/testing-high-retained-input-entropy-on-biased-cubic-flags	885
+passage/00f33d27cb213837	885

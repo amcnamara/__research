@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:52 UTC · Half the field width for biased product attempts
+
+[Independent biased flags](branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md) of polynomial length with an affine readout and inverse-polynomial retention have retained input entropy at most $`b/2+O(\sqrt b\log^2 b)`$ at mean error a fixed fraction below half. The leading half is attained at radius one quarter. Even without a product assumption, a fixed excess above half forces total correlation $`\Omega(b/(\log^2 b\log\log b))`$ on the retained law.
+
 ## December 14, 16:50 UTC · Positive attempts with a common rejection
 
 [Copies of one positive state](branches/forward-cubic-attempts-with-a-common-positive-rejection.md) still cost $`\Theta(\sqrt{k}/p)`$ in the cubic collision test at a sufficiently large field width. The same price holds with uncontrolled forward access under the cited Isogai–Yoshida–Murao simulation. The hidden ensembles give zero versus linear normalized squared tails on the tape itself.

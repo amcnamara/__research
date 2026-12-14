@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Half-rate entropy for independent flags](../branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md) uses [weighted decoupling on two copies](../lean/BiasedCubicCopies.lean) and [exact biased flag comparisons](../experiments/testing_high_retained_input_entropy_on_biased_cubic_flags.py). The same estimate forces dependence on every high-rate retained law with mean error bounded away from half.
+
 Family 885. [Positive cubic attempts](../branches/forward-cubic-attempts-with-a-common-positive-rejection.md) with [cross-count matrices](../experiments/positive_subset_tapes_across_different_herald_counts.py) and [incidence cancellations](../lean/PositiveSubsetLayers.lean). An uncontrolled forward query can be priced by copies under the cited preprint theorem.
 
 Family 885. [The two-class adversary](../branches/the-price-of-active-rotations-on-each-collision-promise.md) lower bounds the geometric mean of the two expected active costs by tracking the actual query directions and averaging over input permutations.

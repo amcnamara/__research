@@ -20,9 +20,9 @@
 
 [The rank obstruction](branches/tiny-shifts-on-the-planted-public-activation-rows.md) reaches shifts exponentially small in the square root of the number of free names. Polynomial descriptions may still have smaller margins. Determine whether tiny shifts admit a common width bound or whether high-frequency losses can be removed entirely. Unrestricted public preprocessing is also outside the face model.
 
-## December 14, 16:41 UTC · Unknown error positions and biased flags
+## December 14, 16:52 UTC · Which local sources admit the character argument?
 
-[An affine series of independent biased flags](branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md#independent-biased-flags) can pass a cubic test with a fixed relative error below half only exponentially rarely when its largest unfiltered input mass has nearly the uniform exponent. Can the same restriction use high retained Shannon entropy at nonnegligible success? A uniform input with constant second output succeeds half the time already at the middle radius on odd field dimension.
+[Biased independent flags](branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md) now give the leading half under a retained Shannon entropy hypothesis. An arbitrary distribution on three corners of a binary square need not admit a convolution square root after translation. The assigned block trial tests whether this prevents a corresponding entropy conclusion with unrestricted dependence inside each small block. Conditional permission histories remain separate.
 
 ## December 14, 16:39 UTC · Exponential binary proofs on even matching graphs
 
