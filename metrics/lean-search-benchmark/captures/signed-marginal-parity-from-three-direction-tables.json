@@ -1,0 +1,13 @@
+{
+  "id": "signed-marginal-parity-from-three-direction-tables",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If every signed integer row has mass one and is concentrated on permitted three-bit parities, then the marginal sums obey that parity modulo two even for negative weights. Sum across every incident vertex to recover the switch.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/lifting-integer-marginals-through-the-public-demand-projections",
+    "captured_at": "2026-12-14T16:03:10+00:00",
+    "head": "b33ef14309bac6990ec092af5258439091224aa2"
+  }
+}
