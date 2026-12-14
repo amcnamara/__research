@@ -1,0 +1,13 @@
+{
+  "id": "selector-interpolation-with-a-repeated-ordered-predecessor",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a commutative ring R of characteristic two, let I be a finite set of previously available units with u_i^2 = 1. Prove that if weighted selector products averaged on every subset S of I have equals product of average units then appending the selector v=(1+t)+t X product_{i in A}u_i, X^2=1, preserves this property for every subset, including A meeting S. Also prove that v^2=1 and that an enabled selector can be removed by multiplying v a second time.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-readouts-in-a-colored-choice-on-ordered-single-guard-bits",
+    "captured_at": "2026-12-14T10:15:24+00:00",
+    "head": "5cc2ac70001998643209ac256926bbd4a2850150"
+  }
+}
