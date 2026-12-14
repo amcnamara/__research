@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:16 UTC · Recover connections before the graphic quotient
+
+[Read the cost of a pair of connections](branches/recovering-ports-from-four-menus-without-a-graphic-projection.md#two-copies-and-a-choice-of-orientations) from a parity on the public target when the two orientations look identical. On clean double bundles this contracts the choices to a smaller matching problem. Either readable pairing suffices. The 60-slot and 90-slot examples need at most one and two cuts respectively after contraction.
+
 ## December 14, 17:16 UTC · Which matching operations to charge
 
 Grant the [dense equivalence](branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) after removing rigid characters by correct parity matching. Use available four-slot acquisition on clean bipartite blocks. Stop testing regularity alone against the joint two-bit target. Any further deterministic step needs to account for the labelled matching on the contracted graph.

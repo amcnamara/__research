@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Four distinct menus](../branches/recovering-ports-from-four-menus-without-a-graphic-projection.md) determine connections on unequal blocks before identifying marks. A target parity resolves the cost when two readings of a clean bundle agree.
+
 Family 947. [Which matching problems remain after regular star recovery](../branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) gives a deterministic witness-preserving reduction even for a unique admissible projection. All expanded edges can participate. Arbitrarily many vertex pairs retain the full set of attainable labels, and contracting recognized blocks returns the starting matching problem.
 
 Family 947. [Simultaneous unique names on both matching inputs](../branches/simultaneous-hidden-names-on-every-even-matching-input.md). Any joint affine cover gives a quadratic transfer. At fixed width, a linear number of guesses in the codimension or one chart meeting all pieces gives linear overhead. Cyclic controls charge every hidden bit.

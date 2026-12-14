@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:16 UTC · Recover connections before the graphic quotient
+
+[Ordinary graphic recognition misses the unequal inputs](branches/recovering-ports-from-four-menus-without-a-graphic-projection.md#reproduction-and-decision) before the marks are supplied. The square test resolves the blocks on that class but loses unique neighbors on the 70-slot single-copy example. General marked matching can still survive contraction when the old graph has no small set of sufficient cuts.
+
 ## December 14, 17:16 UTC · Beyond two tight cuts
 
 [Deleting any two vertex stars](branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) can leave all attained totals even when only three of four are possible. Repeated neighborhoods need not occur. A full family of large tight cuts can still be recovered here. Test the price of the marked decisions on the pieces of an acquired decomposition.

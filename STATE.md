@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:16 UTC · Recover connections before the graphic quotient
+
+[Zero sums on four different menus](branches/recovering-ports-from-four-menus-without-a-graphic-projection.md) recover internal edges of the expanded matching graphs under unequal port multiplicities, even with one charged internal edge per block when each external bundle has at least three copies. On 242 mixed slots one charge changes three attainable totals to four. The projection follows from the recovered incidences.
+
 ## December 14, 17:16 UTC · Matching after dense projection
 
 [Every two-mark matching problem](branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) survives acquisition of a unique regular graphic quotient, even with all expanded edges eligible. Any bounded number of exposed vertices can retain all attained marks along a suitable branch. Full block contraction on the displayed examples gives actual words. This identifies a remaining operation and leaves the general class objectives open.
