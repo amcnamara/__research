@@ -1,0 +1,13 @@
+{
+  "id": "pulling-back-a-score-on-a-frozen-boundary",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a cut ball with basis x,y in X tagged by frozen boundary labels p(x), let U be any matrix zero between different labels, D a diagonal score, and A=U†DU. On X×Y, show A⊗I commutes with the update B whose block at x is an arbitrary matrix b(p(x)) on the exterior Y. Which existing support or tensor lemmas already permit this transfer?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-exponential-moment-after-many-signed-walk-releases",
+    "captured_at": "2026-12-14T11:38:20+00:00",
+    "head": "63358fbea659a44b4b5da9a721acb153af647e53"
+  }
+}
