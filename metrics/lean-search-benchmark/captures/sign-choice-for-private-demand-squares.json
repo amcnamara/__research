@@ -1,0 +1,13 @@
+{
+  "id": "sign-choice-for-private-demand-squares",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "F : Type, Field F, V : Type, AddCommGroup V, Module F V, U : Submodule F V, x t : V, h : x ∉ U, two : (2 : F) ≠ 0 ⊢ x - t ∉ U ∨ -x - t ∉ U",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/lifting-a-graph-coloring-without-the-private-norm-column-signs",
+    "captured_at": "2026-12-14T12:05:20+00:00",
+    "head": "f6d97100e05b4c17b6a533ec798b5fdff5f18128"
+  }
+}
