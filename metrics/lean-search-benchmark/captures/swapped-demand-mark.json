@@ -1,0 +1,13 @@
+{
+  "id": "swapped-demand-mark",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Two independent affine systems share one Boolean mark. Prove that subtracting one public live row of each prime from the opposite one leaves exactly the same feasible pairs with one live unit. Verify the modified lower and upper evaluation budgets after doubling the length, and a success gap for a promise solver with arbitrary replies outside the promise.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-honest-mark-on-two-coupled-demand-bodies",
+    "captured_at": "2026-12-14T10:44:25+00:00",
+    "head": "f0b54f49032294a207c160d3927de46f72d632e3"
+  }
+}
