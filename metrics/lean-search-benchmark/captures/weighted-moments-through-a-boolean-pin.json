@@ -1,0 +1,13 @@
+{
+  "id": "weighted-moments-through-a-boolean-pin",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over Boolean functions and a finite list of shifts with point-dependent parity weights, assume each shift moment on a list of k coordinates has degree at most k (the list of shifts includes an identity term with the complementary branch indicator). Prove the weighted image of a degree-d polynomial has degree at most d, by tracking sums of shifted monomials times a shift moment.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preserving-the-degree-along-a-path-of-mixed-public-restrictions",
+    "captured_at": "2026-12-14T08:27:57+00:00",
+    "head": "1507a5c9efd649995976b78ff8192c2f7a997e01"
+  }
+}
