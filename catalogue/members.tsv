@@ -15764,3 +15764,9 @@ experiments/charging_the_all_negative_fourier_transcript.py	947
 lean/AdaptiveFourierGuesses.lean	947
 decision/charging-adaptive-guesses-on-the-all-negative-fourier-transcript	947
 passage/e781aa533e4f04b0	947
+branches/one-forced-demand-answer-under-a-private-exchange.md	947
+experiments/a_single_live_row_for_two_opposite_demand_bodies.py	947
+lean/SwappedDemandMark.lean	947
+experiments/check_the_forced_demand_mark_under_a_private_exchange.py	947
+decision/forcing-one-honest-mark-on-two-coupled-demand-bodies	947
+passage/7292b1e11714f2db	947

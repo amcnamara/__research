@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:49 UTC · A forced demand answer has a matching clause-read price
+
+[One forced bit](branches/one-forced-demand-answer-under-a-private-exchange.md) at `36e057dd` requires $`\Theta(DN)`$ classical or coherent queries with arbitrary computation between reads. The two systems retain one live unit at each prime and relative check support greater than $`1/262144`$. The small printed pair has 140 joint words versus zero, two complete passes over 13,636,322 clauses each and 270 stale failures after the exchange. One constituent permits a spurious cover, so the lower bound concerns the algebraic promise on the combined family.
+
 ## December 14, 10:45 UTC · The transcript to charge for a hidden word
 
 [The all-negative transcript](branches/charging-adaptive-guesses-on-the-all-negative-fourier-transcript.md) bounds success in an adaptive search by the reference average of its distinct proposals weighted by the sign likelihood. A two-sided comparison also prices the real cost through the first hit, with a sharp factor at equal laws. This applies to the hidden quadratic Fourier example under the parent oracle hypothesis.

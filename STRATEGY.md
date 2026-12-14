@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:49 UTC · Keep the promise on the actual answer
+
+[The private exchange](branches/one-forced-demand-answer-under-a-private-exchange.md) gives opposite forced replies while each prime remains separately feasible. It removes the need to infer the bit cost from a feasibility comparison with neither or both marks. A solver limited to a known sound draw of the original single-source reduction can still have a different cost.
+
 ## December 14, 10:45 UTC · Which queries precede success?
 
 [Group sign tables by the sign replies on the negative run](branches/charging-adaptive-guesses-on-the-all-negative-fourier-transcript.md#the-all-negative-run). On each record every real successful target must occur among its proposals. A lower likelihood estimate lets us sum the work until each target would be reached in that fixed order. This keeps repeated signs, repeated guesses and variable path lengths explicit.

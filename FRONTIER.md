@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:49 UTC · How much information is needed to write every private SAT variable?
+
+Grant [the forced marker](branches/one-forced-demand-answer-under-a-private-exchange.md) and even give away a logical solution. On one satisfiable demand body hold the pool data fixed while varying the row masks. Check whether every successful lift reveals each shifted literal through the actual color constraints, including zero coefficients and alternative flows. Price the entire allowed output set in the same coherent signed clause model.
+
 ## December 14, 10:45 UTC · Pay real sign and equality calls
 
 [The real stopped-cost bound](branches/charging-adaptive-guesses-on-the-all-negative-fourier-transcript.md#if-real-trials-stop-on-success) needs an upper and lower likelihood comparison on bounded cylinders. A finite sign construction may instead give only an additive approximation. Price additive errors for the whole adaptive tree before applying the oracle result to any such construction.
