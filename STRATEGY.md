@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:38 UTC · Charge the work retained at a failed herald
+
+[The product collision walk](branches/coherent-collision-testing-at-the-original-herald-rate.md) bounds the probability of a false stop by counting slots whose removal can clear the mark. To test the inverse rate dependence, vary every oracle column through a small rotation and expand query products only to the degree needed in Kutin’s collision proof.
+
 ## December 14, 16:38 UTC · Exponential matching refutations on connected cubic graphs in characteristic two
 
 [The cubic matching construction](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) keeps the exact indicator when an old incident list is partitioned at a path vertex. Use three permutations, copy the horizontal variables on both sides of the twin construction and put one minus the local load on a vertical edge. Affine pullback transfers degree. Apply the size theorem on the final edge variables because substitution can expand monomials.

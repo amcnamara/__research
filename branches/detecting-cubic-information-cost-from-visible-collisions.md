@@ -1,5 +1,7 @@
 # Detecting cubic information cost from visible collisions
 
+[Coherent access to an original attempt and its inverse](coherent-collision-testing-at-the-original-herald-rate.md) changes the query bound at constant contrast, while still charging the failed heralds.
+
 Only two observations are needed from each fresh attempt. Did it pass, and if so, what label appeared? With enough attempts a **lack of collisions along three directions** certifies a lower bound on a combination of input tails, transmission costs and information in joint records. The observer never sees those records. A single short list of observed labels cannot establish full graph uniformity.
 
 ## Public data and the test statistic

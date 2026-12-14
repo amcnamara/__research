@@ -16409,3 +16409,9 @@ experiments/cubic_regular_matching_from_the_twin_hole_loads.py	947
 lean/CubicMatchingPortSums.lean	947
 decision/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two	947
 passage/a52ef73d7cfe5406	947
+branches/coherent-collision-testing-at-the-original-herald-rate.md	885
+experiments/the_full_attempt_in_a_cubic_collision_walk.py	885
+experiments/small_rotations_in_a_public_cubic_query_obstruction.py	885
+lean/HeraldedCollisionWalk.lean	885
+decision/testing-public-cubic-collisions-with-coherent-herald-access	885
+passage/ef5e60a2a481858d	885

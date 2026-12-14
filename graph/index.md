@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Coherent collision test](../branches/coherent-collision-testing-at-the-original-herald-rate.md) with [retained clock and index](../experiments/the_full_attempt_in_a_cubic_collision_walk.py), [phase average](../lean/HeraldedCollisionWalk.lean) and [fixed-space truncation](../experiments/small_rotations_in_a_public_cubic_query_obstruction.py). Both graph laws give positive collision rates.
+
 [The cubic matching construction](../branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) Family 947. Verify twin-hole indicators and complete a path replacement with odd attachments. At maximum degree three the linear degree and exponential size lower bounds hold even with matching deficit two.
 
 Family 885. [Observable collisions](../branches/detecting-cubic-information-cost-from-visible-collisions.md) use [one record entropy charge](../lean/ObservableCubicCover.lean) and [matched public histories](../experiments/what_two_visible_cubic_labels_can_certify.py). The hidden chart is unnecessary when the public vector map can be evaluated.

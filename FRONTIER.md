@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:38 UTC · Check the role of the inverse in cubic testing
+
+[The coherent collision price](branches/coherent-collision-testing-at-the-original-herald-rate.md) uses the preparation inverse. Compare forward access alone with copies at the actual tape dimension. A fixed rejection branch and positive amplitudes can keep superpositions of different successful sample counts, so treating each count as classical needs proof.
+
 ## December 14, 16:38 UTC · Exponential matching refutations on connected cubic graphs in characteristic two
 
 [The cubic matching construction](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) passes all local Boolean and vertex equations on graphs through 1,430 vertices. A parity solution there violates 17 indicators. The proof reaches maximum degree three, where the triple term first appears. General proof systems with extension gates remain outside the lower bound. Matching itself remains polynomial-time decidable.

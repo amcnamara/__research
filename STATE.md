@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:38 UTC · Coherent cost of a heralded collision test
+
+[With the whole attempt and its inverse](branches/coherent-collision-testing-at-the-original-herald-rate.md), testing the public cubic collision probability at scale $`1/k`$ and a fixed large contrast costs $`\Theta(k^{1/3}/\sqrt{p_0})`$ calls in the worst case at sufficiently large field width. The rate parameter $`p_0`$ prices the original herald. The test leaves arbitrary private work in place. It assumes the preparation is available.
+
 ## December 14, 16:38 UTC · Exponential matching refutations on connected cubic graphs in characteristic two
 
 [The cubic matching construction](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) answers the even-order existence question of Austrin and Risse (§6.3) for their perfect matching indicators. On connected simple cubic graphs with exactly two vertices left unmatched by a maximum matching, ordinary polynomial calculus can require linear degree and exponential monomial size over characteristic two. The construction has bridges. This is a proof-system result. The class question stays open.

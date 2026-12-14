@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Small rotations at a rare herald](coherent-collision-testing-at-the-original-herald-rate.md) hide a many-to-one function in a graph readout. A bounded polynomial for collision emerges only after charging both the attempted calls and the original rotation angle.
+
 [Unknown sparse supports](detecting-cubic-information-cost-from-visible-collisions.md) hide a linear normalized tail separation from polynomially many independent observed attempts, even with the public quadratic verifier and the same failure law.
 
 [Two marked directions behind long paths](two-hidden-parities-from-a-cut-between-choice-columns.md#long-supports-and-a-failed-shortcut). Any usable plane on the two square families is forced. Increasing the path length $L$ requires at least $`2L`$ columns even for one nonzero mark. The thicker mixed tests have no equal cycle signatures after the private tips are removed, defeating the previous short series proposal. Rank cuts succeed. This excludes that candidate list only.
