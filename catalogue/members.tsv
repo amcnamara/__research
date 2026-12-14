@@ -15672,3 +15672,9 @@ experiments/check_ordered_selector_interpolation.py	885
 branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md	885
 decision/solve-ordered-logarithmic-readouts-by-interpolating-binary-controls	885
 passage/6c451e87813d9bf1	885
+branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md	947
+experiments/recognizing_a_mixed_guard_span_with_one_extra_quadratic.py	947
+experiments/check_all_rank_one_paths_by_growing_truth_support_normals.py	947
+lean/CommonPeelEndpoint.lean	947
+decision/the-same-remaining-equations-after-every-rank-one-guard-choice	947
+passage/74d35faa7e4942bc	947

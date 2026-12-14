@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:24 UTC · Every rank-one choice leaves the same original guard equations
+
+[The rank-one path test](branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md) computes the minimum number of extra conditions when it is at most one. The general minimum satisfies a recurrence over directions moving some product. That recurrence alone does not bound search time at larger values.
+
 ## December 14, 10:23 UTC · Additional readouts above ordered flags
 
 [Ordered affine readouts](branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md#double-guards-and-a-total-language) now have a randomized search exponential only in their count and the rank covering double guards. A fixed affine tester comparing separate labels costs logarithmically many readouts even with arbitrarily many auxiliary flags. Check whether an additional quadratic comparison can circumvent this rank obstruction and price simultaneous tests separately.

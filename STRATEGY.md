@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:24 UTC · Every rank-one choice leaves the same original guard equations
+
+[The rank-one path test](branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md) keeps equations in the original coordinates during rank-one removal. Use the common endpoint for any choice of basis and verify the ordered certificate by growing the normal spaces of the product supports.
+
 ## December 14, 10:23 UTC · Keep the same selector for a shared predecessor
 
 [Interpolate the effect of each enabled flag](branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md#interpolating-all-readout-values) on every requested output, in reverse of the assignment order. A repeated earlier factor squares to the identity. This preserves multilinearity of the response and lets the backward pass remove each factor by multiplying it again.

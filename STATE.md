@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:24 UTC · Every rank-one choice leaves the same original guard equations
+
+[The rank-one path test](branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md) gives exact recognition of the mixed ordered guard class with one additional quadratic. The returned certificate rebuilds a full affine chart even on inconsistent inputs. All 29,212 three-bit row spaces passed the independent test.
+
 ## December 14, 10:23 UTC · Ordered flags with logarithmically many readouts
 
 [The one-guard reader](branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md) uses a vector of field elements indexed by the requested binary outputs. It returns a checked witness with probability at least $`3/4`$ on feasible inputs. A logarithmic total of readouts and shared directions gives randomized polynomial time unconditionally and deterministic polynomial search under $`\mathrm P=\mathrm{BQP}`$. The flag order is supplied.
