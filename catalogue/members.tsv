@@ -15637,3 +15637,8 @@ experiments/checking_the_two_crossing_factors_on_mixed_public_triples.py	947
 lean/TwoTransverseFactors.lean	947
 decision/choosing-a-safe-factor-when-the-extra-readout-is-a-product	947
 passage/6a306b9da5bdf6ca	947
+branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md	947
+experiments/three_bits_for_the_earliest_guard_plane.py	947
+lean/ThreeBitsForAGuardPlane.lean	947
+decision/finding-a-triangular-derivative-kernel-inside-a-large-direction-space	947
+passage/a12e9d8b383040be	947

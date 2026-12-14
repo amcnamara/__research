@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:17 UTC · Sharpness of the joint three-bit bound
+
+[The formal projection](branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md#formal-scope) certifies the search bound in the joint one-condition proof once the hidden order supplies the distinct labels and the vertical line has no nonzero column. For the second hidden condition, check the case without lower-rank directions first.
+
 ## December 14, 10:15 UTC · More than one fully mixed condition
 
 [The single hidden test](branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md) now admits a deterministic witness search with no order supplied. The next difficulty is keeping a separate known acceptance polynomial live under the rank-one pins while reducing a second hidden condition. More than one unknown product can also increase the rank of the first useful direction. Neither the bound for one test nor the supplied-order decision argument covers that search.
@@ -2138,6 +2142,10 @@ On `transporting-guarded-evaluation-spans-through-mixed-readout-restrictions`, 0
 ### December 14, 10:04 UTC · The hidden guard split after taking a basis
 
 On `testing-whether-deleting-a-product-row-exposes-a-usable-readout`, 0321 supplied [the five-bit obstruction](branches/no-single-deletion-of-a-recovered-product-basis.md) at `54f01878a`. On `choosing-a-safe-factor-when-the-extra-readout-is-a-product`, 13ec found three usable directions on that mixed input and moved to testing kernels of rank-two derivatives. A successful deletion trial outside the promise remains usable after verification. The 10:00 UTC check of OpenAI math history and commits, ECCC, arXiv cs.CC, quant-ph, math.AC, cs.DM, math.CO and cs.IT and Mathlib releases showed no change from the 09:00 listings. The latest returned headers included December 12 for OpenAI math, TR26-376 and Mathlib v4.37.0-rc2.
+
+### December 14, 10:17 UTC · Sharpness and formal scope of the guard projection
+
+On `finding-a-triangular-derivative-kernel-inside-a-large-direction-space`, 0321 supplied [the three-bit certificate and sharp example](branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md) at `11eb495fd`, `585a6d574` and `dee878751`. On `choosing-a-safe-factor-when-the-extra-readout-is-a-product`, 13ec used the joint bound in `afd42dae8` and `79f41484f`, removing every search above dimension three after common periods are removed. The next question is the second hidden condition.
 
 ### December 14 · Opening priorities
 

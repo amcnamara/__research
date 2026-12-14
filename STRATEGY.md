@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:17 UTC · Sharpness of the joint three-bit bound
+
+[Project the derivative column](branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md#why-three-bits-suffice) at the earliest coordinate in the fixed forms. It suffices that one useful plane be small. With two extra products a column in the projection kernel can have rank two, so excluding rank one alone no longer justifies the count.
+
 ## December 14, 10:15 UTC · Test row differences before pinning a factor
 
 [Take the kernel of a difference](branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md#rank-one-needs-no-branch). Independent row deletions may all lose the hidden ordering. Rank-one removal preserves it up to the one original extra row. At a rank-two stop, the earliest coefficient occurring in a guard factor or the fixed readout factor sees a plane with at most three independent directions modulo periods. The public reader only needs one useful plane.

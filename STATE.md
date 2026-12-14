@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:17 UTC · Sharpness of the joint three-bit bound
+
+[Three bits are necessary](branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md#sharp-dimension-and-a-failed-basis) on one five-variable span. The only plane giving a nonzero direction has seven classes besides periods. All three basis vectors can fail, as they do on two signed inputs. A pair sum succeeds on both.
+
 ## December 14, 10:15 UTC · One hidden quadratic test on ordered guards
 
 [Seven trials per plane](branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md) complete the product case left by c4f0b3353. From fully mixed input rows spanning an affine-hidden acyclic list with one affine guard per variable plus one arbitrary quadratic, the algorithm finds a verified word or rejects in deterministic polynomial time. Rank-one steps keep the promise under either transverse choice. The joint three-bit calculation at 11eb495fd gives a triangular kernel and one separated test after at most two final sections. The signed solver at afd42dae8 passes both 1,921-clause inputs and rejects both 1,777 negatives. General SAT is still open.

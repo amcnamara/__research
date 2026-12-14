@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The three-bit certificate and the sharp five-bit input](../branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md) support the joint one-condition result. A pair sum can work when every vector of the chosen basis fails.
+
 [Seven directions per plane complete the hidden product case](../branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md). Rank-one steps preserve a triangular guard span with at most one exception. One trial plane has a triangular kernel and at most seven nonzero displacements modulo periods. On either covering section just one known quadratic remains.
 
 [The exact clock exchange](../branches/a-false-demand-cover-on-every-fair-tape.md) checks all capacities at lengths one and two and covers every fair tape using an exchange of complete lists.
