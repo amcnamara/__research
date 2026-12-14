@@ -15654,3 +15654,8 @@ lean/AnchoredNormalizedDemandRows.lean	947
 experiments/check_joint_queries_on_actual_normalized_demand_rows.py	947
 decision/testing-the-joint-probe-bound-on-normalized-demand-check-rows	947
 passage/8bf0e1957e53d2f4	947
+branches/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported.md	947
+experiments/pricing_a_pair_after_one_walsh_comparison.py	947
+lean/WalshPairWorstBias.lean	947
+decision/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported	947
+passage/e0485adf6acc4d65	947

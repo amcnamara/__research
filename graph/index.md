@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Pricing both arguments after an imperfect comparison](../branches/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported.md) gives a sharp three-quarter guarantee after fixed corrections in every positive even dimension of the residual bit space. The uncorrected guarantee tends to chance. [Two scalar lemmas](../lean/WalshPairWorstBias.lean) check the worst-case step. Both signed positive sources have exponentially small verified mass.
+
 Family 947. [A complete normalized row](../branches/one-private-multiplier-per-normalized-demand-row.md) depends on one private multiplier in the specified basis. The matrix oracle needs linearly many queries. Ordinary packet lengths still change.
 
 Family 947. [Independent group reversals](../branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md) preserve the recoverable old pair up to one sign on ordered generated kernels. A singleton old row in the smaller test permits an invisible flip.

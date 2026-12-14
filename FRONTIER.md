@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:19 UTC · What can a verified pair add to a Fourier sample?
+
+[The sharp comparison](branches/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported.md#verifying-both-reported-halves) has an efficient classical sampler on the tested sparse local signs. With general signs one address may receive a large Walsh coefficient. Price the joint probability of actual verification against a single Fourier sample accompanied by an independent uniform label. Include the work of producing a proposal and checking it.
+
 ## December 14, 10:18 UTC · Can the signed clause positions be kept fixed across row changes?
 
 [One private multiplier per row](branches/one-private-multiplier-per-normalized-demand-row.md) at `8eecf77f3` leaves the length of the earlier expansion variable. An edit at ternary block 102 changed five rows and added 13 packets in the scaled input. Check a fixed number of signed copies for each coefficient including zero, with the same two marker trials, original private offsets and an explicit map from each numbered address to at most one private block.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:19 UTC · A sharp comparison with errors
+
+[Reporting both labels after the control](branches/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported.md) has sharp worst-case accuracy three quarters at every positive even residual rank in the uncoupled Walsh family with fixed local corrections. Without those corrections the worst guarantee tends to chance. On the ten-site unique signed source a correct comparison occurs about 96% of the time, but only about one positive report in five thousand trials also passes verification.
+
 ## December 14, 10:18 UTC · An entire normalized row exposes one multiplier
 
 [Public anchor interpolation](branches/one-private-multiplier-per-normalized-demand-row.md) at `8eecf77f3` gives a tight linear query price for deciding the enlarged simultaneous-cover test with complete ordered affine rows. At four names, 88 classical or 44 coherent calls still leave the two laws indistinguishable even with the other prime supplied. All 1,536 three-name formula masks and first query settings passed the reference normalization at `389923f19`. Changing five ternary rows moves their packet count from 3,665 to 3,678. Numbered clause access is a separate question.

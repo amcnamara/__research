@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:19 UTC · Keep the cross term of the measurement
+
+[Sum over positively signed Walsh entries](branches/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported.md#fixed-corrections-in-all-dimensions) and normalize the constant direction separately. The resulting frame attains a matrix upper bound on mean comparison accuracy. A square completion certifies its worst guarantee, sharp already against six pairs of Walsh characters. Two ordinary controlled isometries and one amplification step implement it without another sign call.
+
 ## December 14, 10:18 UTC · Which row basis transfers the small-probe result?
 
 [Reading whole affine rows](branches/one-private-multiplier-per-normalized-demand-row.md) now has the linear multiplier-query lower bound on one public normalization. Use old-zero padding to interpolate the upper polynomial, then extract each source value and the scalar at fixed positions. All lower checks and all right sides are public. One independent multiplier per remaining group of rows suffices. This is a query result on a chosen basis. Full computations may read every row.
