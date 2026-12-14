@@ -16223,3 +16223,11 @@ experiments/checking_the_guard_quotient_without_a_parity_chart.py	947
 lean/ThreePathPfaffians.lean	947
 decision/testing-semilocal-decomposition-on-coupled-guarded-hole-choices	947
 passage/bccae615772f2341	947
+branches/choosing-a-witness-by-matching-hidden-odd-demands.md	947
+experiments/matching_the_affine_syndromes_of_hidden_choice_blocks.py	947
+experiments/choosing_a_parity_branch_on_mixed_pigeonhole_guards.py	947
+experiments/checking_the_matching_rule_on_both_signed_pins.py	947
+experiments/testing_the_choice_origins_on_translated_sparse_menus.py	947
+lean/AligningTranslatedChoiceFaces.lean	947
+decision/choosing-a-public-guard-branch-beyond-bounded-degree-contradictions	947
+passage/db73791737da0a95	947

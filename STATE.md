@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:44 UTC · Choosing a branch by odd demands
+
+[The matching reader](branches/choosing-a-witness-by-matching-hidden-odd-demands.md) at `0e28417f3` solves mixed local choices deterministically when the public menus can be translated to subsets of zero and one independent label set. It handles arbitrarily many crossing parities. On five holes both good 27,607-clause prints yielded words, while the wrong branches required six labels in five slots. The dynamic degree needed for contradiction grows linearly in the number of holes. This is a restricted search result. Neither class objective changes.
+
 ## December 14, 15:43 UTC · Recovering the holes after parity elimination
 
 [Three overlapping paths](branches/recovering-choice-paths-after-every-parity-is-eliminated.md) suffice to recover the local choice sets after eliminating all affine rows from at least three equally ordered holes. The matcher verified twelve signed positives and gave six Hall obstructions. The computation uses degree three in row coefficients, with the witness still selected by matching.

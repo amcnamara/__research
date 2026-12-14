@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Exclusive choices with mixed parity demands](choosing-a-witness-by-matching-hidden-odd-demands.md#a-hard-wrong-pin-with-an-easy-word) separate polynomial-time public matching from bounded binary polynomial-calculus rejection. On five holes both 27,607-clause signs give a verified word on one child and six demands against five slots on the other.
+
 [Measured and coherent cubic continuations](what-crosses-a-cut-before-the-cubic-tape-is-read.md) distinguish joint retained information from the two separate costs. A center sending two masked words forces the joint term. On the rare coherent test, dephasing before the inverse rotations raises the retained mean quantum communication from less than one qubit to nearly the full field width.
 
 [Two mixed products through a single anchor](several-global-quadratics-on-many-hidden-guard-components.md#comparisons-on-actual-inputs) leave minimum largest excess 9, 13 and 21 over the earlier single cuts on 36, 48 and 72 bits. Joint masks restore excess two per component with both tests retained. The recovered ordered trial returns checked words 2048, 2048 and 8388608. The comparison concerns the prior cut list on these presentations.

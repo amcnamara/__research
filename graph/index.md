@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A public branch from matching odd demands](../branches/choosing-a-witness-by-matching-hidden-odd-demands.md) recovers independent choices from translated overlaps. A failed augmenting search proves a deficit of slots even on growing binary proof-degree obstructions.
+
 Family 947. [Recover hidden choice paths after all parity substitutions](../branches/recovering-choice-paths-after-every-parity-is-eliminated.md) by degree-three Pfaffian consequences, then match the restored affine syndromes.
 
 Family 885. [The conditional PSD calculation](../branches/approximate-psd-ranks-of-the-two-cubic-totals.md) bounds the gap by the square root of the earlier rank times the later rank, with joint records and a separate squared fidelity deficit at every cut.

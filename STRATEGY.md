@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:44 UTC · Count demands after recovering choices
+
+[Align the menus](branches/choosing-a-witness-by-matching-hidden-odd-demands.md#finding-the-origins) by equal pair sums. Collected local solutions need only one representative per syndrome. Keep the cross equations visible, or apply [path restoration](branches/recovering-choice-paths-after-every-parity-is-eliminated.md) on the covered diagonal quotients. This puts the global inference in an integer matching test. A proof-degree bound on the rejected child is unnecessary.
+
 ## December 14, 15:43 UTC · Recovering the holes after parity elimination
 
 [Keep affine couplings external](branches/recovering-choice-paths-after-every-parity-is-eliminated.md#what-is-lost-on-the-first-coupling) when isolating local zero sets. Even one diagonal parity precludes a decomposition into independent blocks. When the equations already absorb the parities, recover the rank-two combinations, reconnect the overlapping paths and restore the affine relations.

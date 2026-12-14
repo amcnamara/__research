@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:44 UTC · When the choices lack a common origin
+
+[Four overlapping triples](branches/choosing-a-witness-by-matching-hidden-odd-demands.md#cost-checks-and-stopping-case) admit no simultaneous independent origins, though every even target occurs. Test a public graph representation of their **differences**, a translation per menu and the cost of a factor with prescribed vertex parities. Preserve the distinction between selecting one local choice and recovering the menus after eliminating the parity equations.
+
 ## December 14, 15:43 UTC · Recovering the holes after parity elimination
 
 [Recovery after the affine substitution](branches/recovering-choice-paths-after-every-parity-is-eliminated.md) uses the same local directions on three holes. Sparse label incidence and differing local orders need a separate completeness proof for the rank-two selectors. A uniform coset of a known maximum isotropic space already gives exponentially small success on the covered positive family.
