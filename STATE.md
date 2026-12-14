@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:11 UTC · Two long powers on a signed SAT word
+
+[The second fresh load](branches/a-second-long-walk-after-releasing-the-signed-sat-arc.md) can receive very different states depending on what happened to the first work. Raw partners, directions, a canonical reflection and the measured return or failure still give negligible joint native passage on typical successful lifts for two powers of length $`o(N\log N)`$ at either of the adjacent cells. The initial phase is the public eighth root per retained failure.
+
 ## December 14, 11:09 UTC · Recover the polar pieces before ordering
 
 [The public split](branches/recovering-hidden-polar-components-before-ordering-the-guards.md) allows unbounded total polar excess when some partition into independent supports has bounded excess per group. A hidden acyclic guard span with logarithmically many extra affine rows and logarithmic crossing rank on that partition has randomized polynomial witness search. The algorithm receives neither the partition nor local orders. It checks every returned word, with success probability at least three quarters on the covered YES cases.

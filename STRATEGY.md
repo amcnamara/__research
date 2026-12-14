@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:11 UTC · Track the label passed between walks
+
+[The raw partner](branches/a-second-long-walk-after-releasing-the-signed-sat-arc.md#the-original-partner-permits-a-measured-comparison) leaves at most one bit of uncertainty in Hamming distance. Bound the incoming density against its own diagonal before pricing a second power. For a coherent direction label, expand the self-loop amplitude into local products and use the untouched isolated checks instead.
+
 ## December 14, 11:09 UTC · Recover the polar pieces before ordering
 
 [Join the supports of short affine relations](branches/recovering-hidden-polar-components-before-ordering-the-guards.md#join-pieces-using-affine-equations) after recovering the finest independent polar components. A basis of the short relations modulo all local ones touches few true groups. Split oversized clusters back into single components and optimize the orders again inside retained clusters. The crossing comparison at 8920fdb1b then controls the total number of remaining tests.

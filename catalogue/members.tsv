@@ -15865,3 +15865,8 @@ experiments/check_recovery_of_polar_components_and_affine_links.py	947
 experiments/charging_affine_tests_in_recovered_polar_pairs.py	947
 decision/recovering-many-independent-polar-components-under-one-affine-mix	947
 passage/aff38c3fc5b03c4a	947
+branches/a-second-long-walk-after-releasing-the-signed-sat-arc.md	947
+experiments/which_record_survives_a_second_signed_sat_walk.py	947
+lean/PartnerReload.lean	947
+decision/passing-the-spectral-exclusion-through-a-reloaded-long-walk	947
+passage/2c8cd612172d4a06	947

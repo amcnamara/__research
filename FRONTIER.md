@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:11 UTC · Pay for a growing number of released partners
+
+[Two successive powers](branches/a-second-long-walk-after-releasing-the-signed-sat-arc.md) allow polynomial loss factors in comparison with dephasing. With a growing number of releases that comparison requires a stronger tail estimate. Test the interaction between separated verifier balls and their boundaries, with the full measured schedule and total physical time charged.
+
 ## December 14, 11:09 UTC · Recover the polar pieces before ordering
 
 [The grouping argument](branches/recovering-hidden-polar-components-before-ordering-the-guards.md#reconstruct-a-chart-and-a-witness) uses that every nonlinear row direction belongs to the ordered guard span. A single additional hidden quadratic can couple otherwise independent pieces. First restore bounded total excess for the underlying guard space and test whether one arbitrary extra quadratic can be separated despite many mixed affine tests.

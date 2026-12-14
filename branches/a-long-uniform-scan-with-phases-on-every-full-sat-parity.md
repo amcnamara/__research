@@ -1,5 +1,7 @@
 # A long uniform scan with phases on every full SAT parity
 
+[A fresh second load](a-second-long-walk-after-releasing-the-signed-sat-arc.md) preserves negligible passage after the eighth-root phase on the received errors, with the original partner retained, or with specified direction and unload operations.
+
 [Allowing phases on individual literal pairs](one-quantum-phase-on-each-signed-sat-pair.md) still gives negligible passage at the adjacent cold weight by tracing distinct omitted partners and bounding the total squared response.
 
 **On the genuine noisy signed lift, the probability of native passage after a single near-linear power decays faster than every inverse polynomial.** Start with the available hot amplitudes at cell 2777. Apply an arbitrary product of public phases on the full star parities, including all unselected stars. Load the actual uniform lazy heat bath at 2778, apply $`o(N\log N)`$ coherent steps, and read the site word. The bound counts all work outcomes. It holds even with the original whole-fiber repair allowance.
