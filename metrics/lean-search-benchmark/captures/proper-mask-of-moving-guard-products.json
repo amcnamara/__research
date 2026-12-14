@@ -1,0 +1,13 @@
+{
+  "id": "proper-mask-of-moving-guard-products",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let I index product rows, J index difference coordinates and d : I → J → Bool.\nA proposed mask m : I → Bool never hits a fixed row. On a hit the public\nlabel a : I → J → Bool equals d. Suppose two moving rows have different\nd labels. Prove that either m misses a moving row, or a coordinate of the\ncolumn reconstructed with a on hits and false off hits gives a nonempty\nproper submask of m missing a moving row and identical on every row to\nthe same coordinate of d. No decidable equality on the index types.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-a-known-test-through-two-hidden-quadratic-conditions",
+    "captured_at": "2026-12-14T10:28:03+00:00",
+    "head": "d4401fb2bf695d9a453a68c049daccb1eb80c096"
+  }
+}
