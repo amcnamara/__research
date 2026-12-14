@@ -1,0 +1,13 @@
+{
+  "id": "balanced-norm-cover-count",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For two local spaces with three prescribed residue sectors, prove every surviving affine cover forces both added linear forms to vanish, the old pair to cover, and both nonzero auxiliary scalars. Give the independent preimage count with unequal original ranks and a common reserve of free columns. Bound the lower count after the three-sector Fourier change using rational inequalities.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/making-every-old-demand-cover-have-the-same-number-of-extensions",
+    "captured_at": "2026-12-14T11:33:38+00:00",
+    "head": "e343463d7ecf8bcf34d1070106e62fa5ba6d3606"
+  }
+}
