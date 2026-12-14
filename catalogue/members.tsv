@@ -15659,3 +15659,9 @@ experiments/pricing_a_pair_after_one_walsh_comparison.py	947
 lean/WalshPairWorstBias.lean	947
 decision/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported	947
 passage/e0485adf6acc4d65	947
+branches/when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md	947
+experiments/fresh_walk_work_and_classical_native_sat_passage.py	947
+experiments/two_reloaded_walk_calls_at_a_signed_native_threshold.py	947
+lean/ReloadedScan.lean	947
+decision/comparing-a-reloaded-walk-test-with-the-classical-path-on-every-signed-row	947
+passage/eeba53d9123620f8	947

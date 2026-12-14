@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:21 UTC · A classical comparison for the entire signed row set
+
+[With fresh row work](branches/when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md) every balanced single step has the ordinary lazy scan law after both control outcomes. A controller with memory can select a successful subset. At a fixed number of temperature changes and logarithmically many additional coherent steps, an ordinary path still reaches any such verified hit with only polynomial loss in probability. This result requires the same accessible start and prices all required outcomes.
+
 ## December 14, 10:19 UTC · A sharp comparison with errors
 
 [Reporting both labels after the control](branches/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported.md) has sharp worst-case accuracy three quarters at every positive even residual rank in the uncoupled Walsh family with fixed local corrections. Without those corrections the worst guarantee tends to chance. On the ten-site unique signed source a correct comparison occurs about 96% of the time, but only about one positive report in five thousand trials also passes verification.

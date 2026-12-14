@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two coherent calls at the strict native cutoff](when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md#testing-the-factor-five-at-the-native-cutoff). A phase on the two passing words almost attains a factor five over any blind stationary clock, starting below ten to the negative 120. Repeated masks and positive minimum loss keep this compressed control outside the perfect-word promise. On two smaller numbered layouts a balanced test beats hold-or-two yet loses to always taking two lazy steps.
+
 [Taking the largest remaining slice can lose the promise](seven-directions-per-plane-for-one-hidden-quadratic-test.md#which-choice-matters). A six-bit system has fourteen words. A factor restriction retaining ten leaves only derivative ranks zero, three and four, excluding a triangular span plus one test. Both safe transverse restrictions retain nine words. On two bits a first crossing choice can be empty even though the second solves the system.
 
 [One fixed random-site kernel at each temperature](what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md#a-growing-obstruction-even-on-the-full-row-set). On a connected ring at exact exterior degree, the whole walk has exponentially small native passage through every retained control history from the hot state. The masks repeat, so this family does not have the random socket geometry. A public majority of the pair signs gives zero loss. The four-cell bare print has literal scores 0 and 986 at identical whole profiles and cutoff 765.

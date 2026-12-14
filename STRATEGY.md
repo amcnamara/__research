@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:21 UTC · Charge the extra steps between releases
+
+[Two steps before releasing the work](branches/when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md#the-first-coherent-pair) can improve passage over a blind hold-or-two choice. Always taking two classical steps already beats the quantum test on the two numbered controls. Compare a longer power with the best ordinary clock on the identical score, and include any phase used to arrange constructive interference.
+
 ## December 14, 10:19 UTC · Keep the cross term of the measurement
 
 [Sum over positively signed Walsh entries](branches/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported.md#fixed-corrections-in-all-dimensions) and normalize the constant direction separately. The resulting frame attains a matrix upper bound on mean comparison accuracy. A square completion certifies its worst guarantee, sharp already against six pairs of Walsh characters. Two ordinary controlled isometries and one amplification step implement it without another sign call.

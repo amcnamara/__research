@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:21 UTC · Interference over a growing number of steps
+
+[The comparison by ordinary schedules](branches/when-a-fresh-quantum-walk-step-selects-a-classical-sat-word.md#paying-for-the-controller) pays at most nine per extra coherent step, including hidden branches of a controller with memory. Test whether a single long power and a phase computed from public local signs can reach a verified word. An efficient classical inverse on the same instance would still leave general acquisition open.
+
 ## December 14, 10:19 UTC · What can a verified pair add to a Fourier sample?
 
 [The sharp comparison](branches/pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported.md#verifying-both-reported-halves) has an efficient classical sampler on the tested sparse local signs. With general signs one address may receive a large Walsh coefficient. Price the joint probability of actual verification against a single Fourier sample accompanied by an independent uniform label. Include the work of producing a proposal and checking it.
