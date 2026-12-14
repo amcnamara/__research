@@ -37,7 +37,32 @@ def signed(kind,sign):
     print('signed',kind,sign,len(clauses),readings,flush=True)
 
 
+def three_tests(t):
+    # Input of c1760f8f5::adverse. The recovery routine sees neither mask.
+    from checking_partner_masks_and_nonlocal_affine_tails import one, multiply, polar, candidates
+    from removing_a_global_quadratic_before_local_guard_recovery import recover as raw
+    n=6*t+1
+    M={8<<(6*j) for j in range(1,t)}
+    q=multiply({2},M)^{64}
+    F=[f for j in range(t) for f in one(j)]
+    F[0]=multiply({2},{1}|M)
+    F[1]^=q
+    F+=[multiply({0,2},{1<<(n-1)}|M),q]
+    original=2|(1<<(len(F)-1))
+    assert all(m!=original for m,_,_ in candidates(n,[polar(f) for f in F],[]))
+    log=[]
+    K,_,Q,W=raw(n,F,bound=2,log=log)
+    assert len(Q)==3 and log[0][4]==original|1|(1<<(len(F)-2))
+    for T in [suffix_tree(n),balanced(tuple(range(n)))]:
+        stats=[]
+        state,x=tree_filters(n,K,W,Q,T,128,stats)
+        assert state=='verified' and x==2 and not values(F,x)
+        print('three tests',n,x,max(z[1] for z in stats),max(z[2] for z in stats),flush=True)
+
+
 if __name__=='__main__':
+    for t in (4,7):
+        three_tests(t)
     for t in (4,5,6):
         n,F=example(t,'shared')
         print('shared',n,run(n,F),flush=True)

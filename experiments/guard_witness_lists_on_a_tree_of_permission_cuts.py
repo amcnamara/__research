@@ -60,7 +60,7 @@ def candidates(P,Q):
 
 
 def tree_activities(rows,tests,shape,limit=4096,log=None,*,degree=2,trace=None,
-                    _tensor=None):
+                    _tensor=None,_root=None):
     """Return raw syndrome -> words. None on key cap overflow."""
     n=len(rows)
     if limit<1 or degree not in (0,1,2):
@@ -98,6 +98,27 @@ def tree_activities(rows,tests,shape,limit=4096,log=None,*,degree=2,trace=None,
                 pivot=H.setdefault(key,{})
                 for x in words:
                     keep(pivot,moments(n,x,degree) if _tensor is None else _tensor(x),x)
+
+        # A supplied conjunction only needs one survivor. At the last
+        # join, try every compatible pair directly without building the
+        # tensor space for the entire cube.
+        if _root is not None and V==full and i is None:
+            target,test=_root
+            live=False
+            for a,P in B.items():
+                Q=D.get(a^(target<<n))
+                if Q is None:
+                    continue
+                live=True
+                for _,x in P.values():
+                    for _,y in Q.values():
+                        if test(x|y):
+                            if log is not None:
+                                log.append((V,0,1,1))
+                            return {target:[x|y]}
+            if log is not None:
+                log.append((V,0,int(live),0))
+            return {}
 
         if i is not None:
             for x,h in ((0,0),(0,1),(1,1^rows[i][1])):
@@ -173,10 +194,14 @@ def tree_filters(n,F,w,Q,shape,limit=4096,log=None):
             width*=n+2
         return v
 
-    got=tree_activities(w.flags,w.tests,shape,limit,log,_tensor=tensor)
+    def hit(y):
+        x=inverse(y^offset)
+        return not any(evaluate(f,x) for f in Q)
+    target=sum((1-b)<<i for i,(_,b) in enumerate(w.tests))
+    got=tree_activities(w.flags,w.tests,shape,limit,log,
+                        _tensor=tensor,_root=(target,hit))
     if got is None:
         return "outside",None
-    target=sum((1-b)<<i for i,(_,b) in enumerate(w.tests))
     for y in got.get(target,[]):
         x=inverse(y^offset)
         if not any(evaluate(f,x) for f in Q):
