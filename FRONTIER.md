@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:30 UTC · The angle swept by a measured Gibbs cut
+
+[The uneven Gibbs path check](branches/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut.md) shows that refinement alone cannot implement these individual yes maps. Can an operation outside the phase detector model obtain a verified word while avoiding those intermediate projections?
+
 ## December 14, 09:29 UTC · Projection across successive groups
 
 [The two-sweep calculation](branches/testing-a-second-clean-sweep-on-a-mounted-witness.md) loses the product of two summary sizes. Repeating that global projection separately in many groups could exhaust the probability budget. Test whether complete rows can be sampled locally at every already measured group, paying a global loss only in the group containing the current prefix boundary.

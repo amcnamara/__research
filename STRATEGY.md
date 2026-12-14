@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:30 UTC · The angle swept by a measured Gibbs cut
+
+[The uneven Gibbs path check](branches/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut.md) uses a Hermitian test on the destination vector and a centered event. Its proof also applies with a different bound on disturbance of the centered vector, provided the same accepted environment amplitudes satisfy the two contractions.
+
 ## December 14, 09:29 UTC · Use a dominating law to list answers
 
 [Guess the right summary](branches/testing-a-second-clean-sweep-on-a-mounted-witness.md#a-single-pass-that-covers-the-answer) in superposition. Advance both small registers at every intermediate bit. One projection gives the original matrix scaled by the inverse square root of the product of state counts. Ignoring both registers leaves enough mass for a capped list. Reversing on a known complete output samples its exact input row with inverse-polynomial acceptance.

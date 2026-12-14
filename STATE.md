@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:30 UTC · The angle swept by a measured Gibbs cut
+
+[The uneven Gibbs path check](branches/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut.md) extends the local walk obstruction to uneven steps and strengthens the lower bound on the sum of incoming-state errors to 2.334 up to vanishing terms. Measuring the success rate matters even with a perfectly clean conditional state.
+
 ## December 14, 09:29 UTC · Heavy words across two visits to every source bit
 
 [Two sweeps](branches/testing-a-second-clean-sweep-on-a-mounted-witness.md) allow ordinary randomized listing of heavy complete words when each pass reads the intermediate string through a reversible summary of polynomial size. The first bit can still measure Forrelation with only two states of summary, so the listing procedure uses different prefix probabilities. The clean signed control has a separate classical sampler.

@@ -15475,3 +15475,7 @@ experiments/reversing_a_second_sweep_on_a_mounted_witness.py	947
 lean/OrderedSweepProjection.lean	947
 decision/testing-a-second-clean-sweep-on-a-mounted-witness	947
 passage/59b8cf822dcbbc85	947
+branches/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut.md	947
+experiments/check_measured_rejections_on_uneven_gibbs_paths.py	947
+decision/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut	947
+passage/357077fce651757b	947
