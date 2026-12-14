@@ -1,0 +1,13 @@
+{
+  "id": "walk-a-spare-hub-along-an-even-alternating-path",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A switch can replace a matching edge from one universal hub to the current end of a path and the next matched pair by a new edge and a moved hub. Show by induction that the original hub edge and a list of matched pairs can be switched to the opposite pairing and a final hub edge along the entire path.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-two-matching-marks-after-pinning-a-boundary-edge",
+    "captured_at": "2026-12-14T17:22:05+00:00",
+    "head": "b52fc16a15e0bf23bb9df2699353f8703367e3c2"
+  }
+}
