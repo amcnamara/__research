@@ -1,0 +1,13 @@
+{
+  "id": "keeping-a-cover-of-two-sections-after-a-new-restriction",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Consider a set of Boolean words covered recursively by pairs of affine hyperplane retractions, the two retractions in a pair using a common translation. Given any additional affine hyperplane retraction, do the two branches induce a covering pair on its image or an affine isomorphism with one old branch? I need a Lean statement about the projected common direction in the nontrivial crossing case.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/transporting-guarded-evaluation-spans-through-mixed-readout-restrictions",
+    "captured_at": "2026-12-14T09:35:33+00:00",
+    "head": "b40294c80006d7d7931aa0e025d17688890f58ee"
+  }
+}
