@@ -2,7 +2,7 @@
 
 [All notes](README.md) · [Full source](../../branches/sampler-counterexamples.md) · [Part 1](sampler-counterexamples-1.md) · [Part 2](sampler-counterexamples-2.md) · [Part 3](sampler-counterexamples-3.md) · **Part 4**
 
-[Source line 2219](../../branches/sampler-counterexamples.md#L2219)
+[Source line 2221](../../branches/sampler-counterexamples.md#L2221)
 
 Draw all $`h_i`$ independently and uniformly. At fixed coins the error indicator $`B_v=X_v\oplus h_v`$ is fair. Complementing all hidden bits in $`P_v`$ preserves every edge sign read by $v$ and reverses that indicator. Each independent hidden bit enters at most $k$ indicators. For nonnegative functions $`f_v`$ of their respective sets, iterated Hölder gives $`\mathbb E\prod_v f_v\le\prod_v(\mathbb E f_v^k)^{1/k}`$. At each independent coordinate apply Hölder to its at most $k$ incident factors, padding with ones, then integrate the next coordinate. Applied to $`f_v=\exp(zB_v)`$ and optimized over $`z<0`$, this gives
 
@@ -17,7 +17,7 @@ The complemented indicators give the other tail. The estimate persists after ave
 
 Reading all signed clauses incident to a source radius-$`r`$ ball permits $`P_v`$ to be the radius-$`(r+1)`$ ball. Thus $`k\le1+8\sum_{j=0}^r7^j`$. On the fixed physical wiring an analogous radius bound holds with $`k=O(D^{r+1})`$ for a constant $`D>1`$. Each edge sign is printed at a bounded number of physical slots, each slot lies in boundedly many radius-$`r`$ balls up to the factor $`D^{r+1}`$, and each hidden vertex is incident to at most eight signed edges. Include $v$ itself in each footprint. Consequently polynomial libraries have exponential cost at constant radius and superpolynomial cost whenever $`n/k\gg\log n`$. The signing may depend on the rule library. A global traversal can recover the offsets from the very same clauses.
 
-[Source line 2232](../../branches/sampler-counterexamples.md#L2232)
+[Source line 2234](../../branches/sampler-counterexamples.md#L2234)
 
 For **every** signing, allow a proposal to preprocess all clauses and choose the order in which it commits source bits adaptively. Suppose that, given the past and the next index, each bit value always has conditional probability at least $1/32$. Then
 
@@ -29,11 +29,11 @@ For either fixed target $h$ or $`\bar h`$, every next bit disagrees with the tar
 
 **Exact sampling on the same source.** Choose common fixed compiler constants sufficiently strong for both the physical event bound and three-chart rejection. The latter uses a passive zero reference and active references $`h,\bar h`$, integrates the homogeneous private gates at the actual source word, and samples the correlated source, selector and bridge defects by augmented rejection. Its accepted full output has law $`\pi_h`$ and therefore $`C(\pi_h,\pi_h)=1`$. The event $`E_h`$ also quantifies the distributional error of the floor-constrained proposals. Their total variation distance from $`\pi_h`$ is at least $`1-1/32-2(7/8)^n-2e^{-n/256}`$, by subtracting their upper bound on $`q_h(E_h)`$ from the physical lower bound above. The exact algorithm uses an evaluable acceptance ratio on the augmented space. [Three-chart proof](../../branches/frustrated-spin-charts.md#three-source-and-selector-reference-choices) · [Large-component rejection](../../branches/causal-polymer-rejection.md#a-proposal-with-evaluable-probabilities-including-large-components)
 
-[Source line 2242](../../branches/sampler-counterexamples.md#L2242)
+[Source line 2244](../../branches/sampler-counterexamples.md#L2244)
 
 If the queried forest leaves $h$ components, complete its gauge arbitrarily, draw that representative's homogeneous active equilibrium and flip the unresolved orientations fairly. For any fixed $`0\lt t<1`$, polynomial active relative moment is possible exactly when $`h=O(\log n)`$, even when optimizing over the orbit probabilities for a worst-case consistent signing. The crossing-edge errors of every invariant proposal are fair on a quotient tree. Their equilibrium Fourier coefficients give the lower bound $`(1+((1-t)/(1+t))^2)^{h-1}`$. On the $s$ connected rows of the square Margulis graph at the compiler odds, the optimal moment is asymptotic to $`2^{s-1}`$. [Orbit formula, boundary bounds and checker](../../branches/thermal-orbits-of-a-fixed-gauge-forest.md)
 
-[Source line 2246](../../branches/sampler-counterexamples.md#L2246)
+[Source line 2248](../../branches/sampler-counterexamples.md#L2248)
 
 Integrate the signed edges along a spanning tree and check the other edges. This recovers $h$ up to one common complement in linear graph time. In the homogeneous active sector initialize the bits at either recovered solution with a fair coin. Greedily color the loopless graph with at most nine colors. Sweep the colors once, drawing each bit by its exact active conditional against the current neighbors. In coordinates measured from the chosen reference, the probability of a one at degree $d$, with $j$ current ones among its neighbors counted with multiplicity, is
 
@@ -41,17 +41,17 @@ Integrate the signed edges along a spanning tree and check the other edges. This
                              \frac{t^{d-j}}{t^j+t^{d-j}} .
 ```
 
-[Source line 2252](../../branches/sampler-counterexamples.md#L2252)
+[Source line 2254](../../branches/sampler-counterexamples.md#L2254)
 
 This candidate passes the event test. Every final one has an ancestor in an earlier color that was one, or was itself drawn as one with all neighbors zero. In the latter case its conditional probability is at most $t$. Tracing at most eight edges back gives fewer than $8^9$ possible sites for such a draw, so the expected fraction of defects is at most $8^9 t$. Markov gives active proposal mass at least $`1-64\cdot8^9t`$ on $`E_h`$. The global preprocessing bypasses the local-view bound, and the conditionals at an aligned neighborhood can be much smaller than $1/32$.
 
 For an explicit full-support trial, mix the active proposal and the passive source product law with equal weights. In the latter each source bit has probability $`\lambda/(1+\lambda)`$ of one. Draw selector defects about the chosen phase with fixed positive odds $`\lambda`$. Given the resulting source and selectors, draw private gates and rewards from their isolated conditional factors. Given the complete Boolean word, sample the physical ternary ring exactly by conditioning on its first spin and using three-state transfer matrices. The marginal proposal probability sums the passive and two active contributions. All weights have polynomial bit length and exact rational draws use expected polynomial time. On a single Margulis expander the count of defects on the first greedy color separates the active sweep from equilibrium at every fixed $`0\lt t<1`$. Under either starting phase that class has independent frozen-neighbor probabilities. Under equilibrium each site's two conditional probabilities exceed its smaller frozen-neighbor probability by at least $`t^{14}(1-t^2)/8`$ when any other sites of the class are pinned. Concentration gives exponential active second moment. On balanced signings, sufficiently strong fixed selector and bridge parameters give exponential full physical second moment even after mixing in the passive product. [Proof, parameter comparison and reproducer](../../branches/first-color-defects-on-a-single-expander.md) Three-chart rejection already gives an exact full physical sample at sufficiently strong fixed parameters on that family. [Exact sampler](../../branches/frustrated-spin-charts.md#three-source-and-selector-reference-choices) · [Earlier signed-core sampler](../../branches/signed-source-core-sampling.md#sc-gas-two-types-of-boolean-defects)
 
-[Source line 2258](../../branches/sampler-counterexamples.md#L2258)
+[Source line 2260](../../branches/sampler-counterexamples.md#L2260)
 
 On the $`4\times4`$ torus set $`h_{ij}=[i<2]`$. With probability $3/4$, a local rule chooses a single fair bit $b$ and outputs $`X_v=b\oplus\sigma_{v,f(v)}`$, where $`f(i,j)=(i+2j+1,j)\pmod4`$. With probability $1/4$ it outputs a uniform source word. The map $f$ permutes the vertices, so the first component disagrees with each solution on exactly eight sites. Here $`E_h=\{h,\bar h\}`$, the proposal mass is exactly $1/131072$, and the physical bound gives **$`C\ge32768`$** for any completion to a full proposal. The same rule and balanced half-torus signing work at every even side length. The checker generates the clauses, verifies the gate factors, tests the gauge and read-overlap calculations, and checks the example exactly. [Reproducer](../../experiments/sampler_local_views.py)
 
-[Source line 2269](../../branches/sampler-counterexamples.md#L2269)
+[Source line 2271](../../branches/sampler-counterexamples.md#L2271)
 
 Choose a multiple $s$ of eight. Take two copies of the Margulis graph above with $m=s^2$ vertices each and $n=2m$ vertices in total. Connect them by a matching of $b=m/64=n/128$ edges. For definiteness connect vertex $64i$ in one copy to vertex $64i$ in the other, $`0\le i\lt b`$, using the torus indices $xs+y$. Put the two padded equality clauses on every edge with sign zero. The source has exactly two models. Degrees in each original copy lie between four and eight after loops are removed. In each coordinate at least one of the two forward moves by $2j$ or $2j+1$ is nonzero modulo $s$, and it also has a reverse incidence. The matching raises the maximum degree to at most nine. The new graph stays an expander. For a vertex set of size at most $m$, when both intersections are minorities the internal edges already give expansion $`\beta`$. Otherwise let $d$ be its symmetric-difference distance to the nearer whole copy. Its internal boundary is at least $`\beta d`$, and at least $`\max(0,b-d)`$ matching edges still cross. The boundary is at least $`\beta b`$, hence at least $`(\beta/64)`$ times the size of the set. In particular the connected sources have linear treewidth.
 
@@ -67,7 +67,7 @@ Let $`x_*`$ be identically zero in the first copy and identically one in the oth
                          \pi(X=x_*)\ \ge\ \frac{t^b}{2(2R^{16})^n}.
 ```
 
-[Source line 2282](../../branches/sampler-counterexamples.md#L2282)
+[Source line 2284](../../branches/sampler-counterexamples.md#L2284)
 
 The first greedy color is a maximal independent set. In the copy opposite the initialization, every vertex except possibly the $b$ matching endpoints is covered by the closed neighborhood of a first-color vertex **in that copy**. Each such neighborhood covers at most ten vertices. At least $(m-b)/10$ first-color vertices must therefore flip. Every neighbor still equals the reference when these draws are made. Each required flip has probability at most $t^4$, and a subsequent color never revisits a bit. The passive product gives the same mixed word probability at most $`\lambda^m`$. All components consequently assign it probability at most $`t^{2(m-b)/5}`$. Using this single source event,
 
@@ -79,7 +79,7 @@ The first greedy color is a maximal independent set. In the copy opposite the in
 
 The last inequality uses $`t\le2^{-95}`$. It holds for every choice of mixture weights. The proof charges a single pass in greedy-color order from a uniform global orientation. Additional passes, different initial region orientations or a new ordering rule have their own probability laws.
 
-[Source line 2292](../../branches/sampler-counterexamples.md#L2292)
+[Source line 2294](../../branches/sampler-counterexamples.md#L2294)
 
 Sample each region's internal word modulo global complementation, using a canonical representative with one named bit zero. These proposals may depend on all clauses and should have evaluable probabilities. Given both representatives, let $j$ of the $b$ crossing signed equalities disagree when the representatives are used as they stand. Choose the first region's absolute orientation fairly. Give the two possible relative orientations probabilities proportional to $t^j$ and $`t^{b-j}`$. This takes $O(b)$ work and is exactly the conditional orientation law of the homogeneous active source. For the two perfectly aligned interiors of the example the mixed orientation has probability $t^b/(1+t^b)$.
 
@@ -92,7 +92,7 @@ Write $`p_A,p_B`$ for the isolated active laws on the two relative words *before
 
 Indeed $`t^{\lfloor b/2\rfloor}\le w\le2`$, so the density of $`p_{AB}`$ relative to $`p_Ap_B`$ is at most $`2t^{-\lfloor b/2\rfloor}`$. For one joining edge $w=1+t$ is constant and the exact second moment is the **product** of the two regional second moments. For $`b=O(\log n)`$ at fixed strength the worst-case overhead is polynomial. For the specified indexed linear matching, a joint four-orientation sampler now produces the reweighted interiors exactly at all original strengths. Including the selector and bridge terms gives an exact full physical sampler on the contiguous packet ordering. [Endpoint bound and sampler](../../branches/sampling-the-matching-weighted-expander-interiors.md)
 
-[Source line 2307](../../branches/sampler-counterexamples.md#L2307)
+[Source line 2309](../../branches/sampler-counterexamples.md#L2309)
 
 Draw the two rows of a periodic $`2\times k`$ ladder independently from their exact isolated laws, modulo complementing each row. After seeing both interiors and every clause, draw their two orientations from the exact conditional rung law. For every fixed disagreement odds $`0\lt t<1`$, the relative second moment against the isolated homogeneous active source satisfies
 
@@ -138,7 +138,7 @@ The rate holds with $t$ fixed as $k$ grows. Both the strict inequality and the p
 
 The reproducible check forms the target from the printed clauses, enumerates the four exact orientations from each pair of anchored row words, and checks every path probability of the coupled sampler. It exhausts 16,320 weighted words at $`3\le k\le6`$ and $`t\in\{1/8,1/4,1/2\}`$. At the smallest ladder and $t=1/4$, the direct moment is $16390483/14250625$. [Exact checker, DIMACS generator and coupled sampler](../../experiments/ladder_relative_orientations.py)
 
-[Source line 2348](../../branches/sampler-counterexamples.md#L2348)
+[Source line 2350](../../branches/sampler-counterexamples.md#L2350)
 
 Let $`\pi`$ be the full positive ring law for the same ladder, using the square Margulis selector graph and the original fixed compiler inequalities. Let $Q$ draw the two relative row words independently from the exact isolated cycles at $`t=2\lambda/(1+\lambda^2)`$. It can use both rows and all clauses to choose **any** joint orientations and all other physical variables. It can also mix in the passive source product with one-bit odds $`\lambda`$. With $`\rho=b_+/b_-`$ the compiler's bridge ratio,
 
@@ -185,7 +185,7 @@ For $`0\lt y\le1/8`$, the periodic transfer gives $`L_k(y)\le4(1+2y^2)^k`$. Inde
 
 Thus $`\pi(E)\ge e^{-\lambda k/2}/(8\rho^4)`$. Cauchy–Schwarz on $E$ gives $`C(\pi,Q)\ge\pi(E)^2/Q(E)`$, and $`\log(1+t)\ge t/(1+t)=2\lambda/(1+\lambda)^2\ge3\lambda/2`$ proves the claim. Extending the coupled four-state draw to the full law requires accounting for the source reweighting from the selectors and bridges.
 
-[Source line 2388](../../branches/sampler-counterexamples.md#L2388)
+[Source line 2390](../../branches/sampler-counterexamples.md#L2390)
 
 Let $`\pi`$ be the full positive spin law on the periodic $`2\times k`$ equality ladder with its square Margulis graph of $`N=\lceil\sqrt{8k}\rceil^2`$ selectors. In each component of a proposal $Q$, draw any law on the original source word $x$. Given $x$, draw selectors independently with arbitrary probabilities depending on the clauses, site and $x$. The completion on private gates, rewards and physical spins is unrestricted. For a mixture of $R$ components,
 
@@ -220,7 +220,7 @@ Form the $`2\times2`$ matrix $`S_{bc}=\sqrt{p_{bc}}`$. Its Frobenius norm is one
 
 **A coupled selector update.** Given the current source, ternary spins and exterior selectors, enumerate the four values of each pair, summing its local private gate and reward bits. With the ternary spins fixed the private edges are ordinary clause factors, so the pairs of an induced matching are conditionally independent of one another. This draws all those pairs from their exact physical conditional in $O(N)$ local work at fixed strengths. A sampling guarantee from an explicit initial law still needs the cost of coupling different matchings and refreshing the exterior.
 
-[Source line 2421](../../branches/sampler-counterexamples.md#L2421)
+[Source line 2423](../../branches/sampler-counterexamples.md#L2423)
 
 On the same fixed-strength physical ladder, allow each proposal component to sample an **arbitrary joint law within each block** of its selector partition, independently across blocks given the original source $x$. The partition and each block law may depend on $x$ and all clauses. Let $s$ bound the largest block in every component and let $`\delta=\eta^2/9>0`$ be the constant from the preceding pair proof. For $R$ components,
 
@@ -242,7 +242,7 @@ For the larger packing, a block can occur in many pairs. Expose $x$, all selecto
 
 Indeed the conditional selector likelihood ratio is $`2^m\pi(t_{G^c}\mid x,t_G)\le2^m`$, whose first moment under the conditional target is its relative second moment. The subsequent physical conditionals cancel. Thus $`m=O(\log N)`$ suffices for polynomial *additional selector cost* if the indicated giant-block marginal can be used. Constructing that marginal efficiently and controlling $`C(\pi_X,q_X)`$ remain requirements for an executable full-law sampler.
 
-[Source line 2443](../../branches/sampler-counterexamples.md#L2443)
+[Source line 2445](../../branches/sampler-counterexamples.md#L2445)
 
 Let $`\mu(y)\propto t^{E(y)}`$ be the homogeneous active law on the periodic $`2\times k`$ equality ladder, $`k\ge3`$, for any fixed $`0\lt t<1`$. One Swendsen–Wang sweep retains each agreeing edge independently with probability $1-t$ and gives each retained component an independent fair spin. For a constant $`c_t`$ and **every** starting word $x$, the law $`Q_s`$ after $`s\ge 2\lceil c_t\log(2k)\rceil`$ sweeps satisfies
 
@@ -285,7 +285,7 @@ Scan one spatial column at a time through all $s$ layers. Keep the first and cur
 
 At $t=1/3$ the exact three-rung chain first reaches worst-start distance $1/4$ or less after three sweeps. At six sweeps the zero-start relative moment is $1.00019002$ to eight decimal places, and all 4,096 start/end pairs obey the pointwise bound. Direct bond enumeration agrees with 71 one-sweep, 13 two-sweep and one three-sweep density on three and four rungs. The pinned transfer passes 2,544 comparisons through 33 rungs. The sharp minimum number of sweeps for polynomial importance moment on long ladders remains open. [Exact evaluator and tests](../../experiments/ladder_cluster_burn_in.py)
 
-[Source line 2480](../../branches/sampler-counterexamples.md#L2480)
+[Source line 2482](../../branches/sampler-counterexamples.md#L2482)
 
 **Theorem.** Use the same two $m=s^2$ vertex expanders, $`8\mid s`$, joined by $b=m/64$ matching edges. Write $n=2m$ and let $`\pi`$ be the full physical ring law at the original fixed strengths. For a source word $x$ let $E(x)$ count disagreeing edges with multiplicity. The homogeneous active source law is $`\mu(x)=w(x)/W`$ with $`w(x)=t^{E(x)}`$ and $`W=\sum_x w(x)`$. Start at either global satisfying word. Take at most $T$ steps of Markov kernels on the source, each preserving $`\mu`$. Every transition may change up to $7m/8$ bits **in each region**, at arbitrary locations. The formula, the initial solution and independent random coins may specify the whole sequence of kernels. State-dependent block selection is covered whenever the resulting transition kernel preserves $`\mu`$. A run may report any state it visited, including one chosen by bounded stopping. Allow any mixture of these proposals and the passive product law with one-bit odds $`\lambda`$, followed by any conditional completion to the physical variables. Then
 
@@ -296,7 +296,7 @@ At $t=1/3$ the exact three-rung chain first reaches worst-start distance $1/4$ o
 
 This includes nonreversible kernels, repeated deterministic scans and exact block heat baths. A polynomial number of updates gives an exponential bound in the number of source bits. The source and fixed-strength compiler have $O(n)$ factors and $`O(n\log n)`$ indexed bit length. The argument uses the probability of one source word after summing all its physical extensions. [Source and compiler parameters](../../branches/sampler-counterexamples.md#one-color-sweep-misses-opposite-phases-in-two-connected-regions)
 
-[Source line 2491](../../branches/sampler-counterexamples.md#L2491)
+[Source line 2493](../../branches/sampler-counterexamples.md#L2493)
 
 Let $`x_*`$ be zero on the left and one on the right. Starting at either global solution, one particular region must go from zero to $m$ changed bits to reach $`x_*`$. Put $k=m/16$. A path must visit the layer $`\mathcal L`$ where the number of changed bits in that region is between $k$ and $m-k$, inclusive. Jumping from below to above this interval would change more than $m-2k=7m/8$ bits in one region.
 
@@ -319,7 +319,7 @@ The inequality $`\binom m{k+u}\le16^u\binom mk`$ and $`16t^{63/160}<1/2`$ bound 
 
 The passive component reports $`x_*`$ with probability at most $`\lambda^m\le t^m`$, also below this bound. The hit estimate therefore holds after arbitrary mixing.
 
-[Source line 2514](../../branches/sampler-counterexamples.md#L2514)
+[Source line 2516](../../branches/sampler-counterexamples.md#L2516)
 
 Divide isolated homogeneous weights by the active weight $`2^N A^{|E(G)|}`$ of the all-zero source word. The active weight of $x$ is now $w(x)$. Its passive weight is $`p(x)=((1+\lambda)/2)^N\lambda^{|x|}`$, where $`|x|`$ is its number of ones. This follows by summing the paired clause gates, the $N$ reward bits and the source pins. Since $`n\le N`$ and $`(1+\lambda)^2<2`$, we have $`\sum_xp(x)\le1`$. The bridge and selector comparison costs at most $`R^{16n}`$ with $R=40501/40000$. For a lower bound use the homogeneous active numerator and both majority sectors in the denominator. For an upper bound use both majority sectors in the numerator and the all-zero homogeneous active contribution in the denominator. As $`p(x_*)\le\lambda^m\le t^b`$, this gives
 
@@ -327,7 +327,7 @@ Divide isolated homogeneous weights by the active weight $`2^N A^{|E(G)|}`$ of t
  \frac{t^b}{5R^{16n}a_t^n}\ \le\ \pi(X=x_*)\ \le\ 2R^{16n}t^b .
 ```
 
-[Source line 2522](../../branches/sampler-counterexamples.md#L2522)
+[Source line 2524](../../branches/sampler-counterexamples.md#L2524)
 
 Cauchy–Schwarz on this one event yields $`C\ge\pi(X=x_*)^2/Q(X=x_*)`$, with infinite second moment if the proposal misses it. Substitution gives
 
@@ -338,7 +338,7 @@ Cauchy–Schwarz on this one event yields $`C\ge\pi(X=x_*)^2/Q(X=x_*)`$, with in
 
 Here $27m/512-2b=11m/512$. The fixed bound $`t\le2^{-95}`$ gives $`a_t\le1+2^{-42}`$. The exact rational inequalities $`R^{2048}<2^{37}`$ and $`(1+2^{-42})^{2560}<2`$ put the base above $`2^{1/2}`$, proving the theorem. The argument concerns the full importance weights. Estimating a single named physical observable has a separate accuracy criterion.
 
-[Source line 2533](../../branches/sampler-counterexamples.md#L2533)
+[Source line 2535](../../branches/sampler-counterexamples.md#L2535)
 
 Let $X$ be the source word, $`\pi_X`$ its full physical marginal, $n=2m$ and $b=m/64$. Start at either monochromatic solution on the two joined Margulis expanders. In one Swendsen–Wang sweep retain each agreeing edge independently with probability $1-t$, then give each connected component a fair independent spin. The resulting source law $Q$ is identical from either start. Write $d(x)$ for the number of disagreeing edges of a proposed final word, with multiplicity, and $`G_x`$ for the spanning subgraph of its agreeing edges. [Source and fixed parameters](../../branches/sampler-counterexamples.md#one-color-sweep-misses-opposite-phases-in-two-connected-regions) · [Swendsen and Wang](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.58.86)
 
@@ -398,23 +398,23 @@ The last step uses $`t\le2\lambda`$, $`B^2<2`$ and $`\lambda\le2^{-96}`$. This b
 
 If the proposal includes the exact passive product with weight $`\eta>0`$, it gives $z$ probability at least $`\eta\lambda^{n/2}/(1+\lambda)^n`$. Both homogeneous weights at $z$ are at most $`\lambda^{n/2}`$, so its individual contribution is at most $`4\eta^{-1}[R^{32}(1+\lambda)\sqrt\lambda]^n\le4\eta^{-1}2^{-47n}`$. The interior defect count below gives an exponential source-marginal moment bound for this mixture. The exact checker enumerates 1,152 source-word probabilities, verifies nine regional factorizations, checks the constants for both neighborhoods, and tests parity cuts on the indexed tori. [Reproducer](../../experiments/joined_expander_cluster_orientation.py)
 
-[Source line 2581](../../branches/sampler-counterexamples.md#L2581)
+[Source line 2583](../../branches/sampler-counterexamples.md#L2583)
 
 At the original fixed strengths, any source mixture of one ordinary Swendsen–Wang sweep from either global solution and the exact passive product has full physical $`C\ge \exp(nt^8/3200)/36`$ for all sufficiently large $n=2m$. The completion on the other physical variables is arbitrary. At a vertex of degree $d$ with monochromatic neighbors the physical active-majority defect odds are within a factor $3/2$ of $t^d$, including after summing the gate bits and ternary spins. The sweep gives defect probability at most $t^d/2$, whereas the passive product gives at least $3t^d$. On nine color classes of unmatched vertices a conditional count of these defects separates the full physical marginal from either component. [Proof, constants and exact checks](../../branches/interior-defects-after-a-joined-cluster-sweep.md)
 
-[Source line 2585](../../branches/sampler-counterexamples.md#L2585)
+[Source line 2587](../../branches/sampler-counterexamples.md#L2587)
 
 For the original fixed-strength joined expanders, an arbitrary mixture over common bond-closure probabilities for one aligned-start cluster sweep, including the passive source product, has full physical $`C\ge e^{\kappa(t)n}/4`$ eventually for a fixed $`\kappa(t)>0`$. On a star with a prescribed exterior the sweep has singleton defect odds exactly $z^8$, where $`z=\sigma/(2-\sigma)`$. Two commuting squares at a neighboring pair multiply the pair-defect odds by almost four when $z$ is small. The two odds cannot both match their physical bounds. A single observable counts the defects in a positive density of disjoint neighborhoods and works for every tuning. A local cycle-rank weight restores the exact active conditional odds on the designated patches. [Proof, constants and finite tests](../../branches/retuned-cluster-bonds-on-joined-expanders.md)
 
 An exact active sampler corrects the global bonds after drawing the supplied edge-disjoint pieces independently with their cycle weights. Its mean trial count is at most $2^b$ for omitted cycle rank $b$. For bounded-size pieces and fixed strength the count is exponential in $b$, which is linear on the joined expanders. The active spin moment before rejection is at most $`(2^b+1)^2/(4\cdot2^b)`$. [Proof, scope and exact normalizer](../../branches/omitted-cycle-rank-and-exact-active-sampling.md)
 
-[Source line 2591](../../branches/sampler-counterexamples.md#L2591)
+[Source line 2593](../../branches/sampler-counterexamples.md#L2593)
 
 On the same original-strength joined expanders, each component may now choose a separate independent closure probability for every edge. Four star products and four adjacent-pair bounds on a commuting square force all four square edge probabilities in the transformed percolation measure close to one whenever those tests pass. Changing the prescribed exterior of one star then nearly doubles its defect odds. Every component misses one of three conditional count tests on a positive density of patches. Intersecting the component tests retains physical mass for a subexponential library. More generally $`C_{\rm full}\ge c_0e^{\kappa(t)n}/(\sum_j\sqrt{w_j})^2`$, including passive mixing and arbitrary physical completion. An unrestricted random-cluster label can sample the exact active law. [Proof and exact controls](../../branches/edge-specific-bonds-on-joined-expanders.md)
 
 The component-specific events also charge arbitrary joint bond laws. For a physical moment budget $`B\le e^{c_t n}`$, the Shannon entropy of a discrete seed plus the mean conditional bond total correlation, weighted by use of the bond branch, is $`\Omega_t(n/B)`$. One may average all internal randomness into a single joint bond mask. A rare exact random-cluster draw attains the order $n/B$ for the homogeneous active source. [Information lower bound and active construction](../../branches/correlated-bonds-on-joined-expanders.md)
 
-[Source line 2597](../../branches/sampler-counterexamples.md#L2597)
+[Source line 2599](../../branches/sampler-counterexamples.md#L2599)
 
 There is an explicit test of the move-size assumption. In region $B$ hold out a nonempty proper set $S$ of unmatched vertices, with $`c=|\partial S|`$ edges incident to exactly one site in $S$. Use a Metropolis flip of $`B\setminus S`$ followed by a Metropolis flip of $S$. A flip taking $z$ to $z'$ has acceptance $`t^{[E(z')-E(z)]_+}`$, where $`[v]_+=\max(0,v)`$. Each step preserves $`\mu`$ by detailed balance. For any start $x$, write $u$ for the intermediate word if the first flip succeeds and $y$ for $x$ with all of $B$ flipped. Then $`|E(u)-E(y)|\le c`$. The total uphill energy along $x,u,y$ is at most $`[E(y)-E(x)]_++c`$. Both flips therefore succeed with probability at least $`t^c\min(1,w(y)/w(x))`$.
 
@@ -429,11 +429,11 @@ For a finite-density test, take $`\ell=\lfloor m/4096\rfloor\ge1`$ unmatched sit
  \ <\ 8\,2^{-m/8}.
 ```
 
-[Source line 2612](../../branches/sampler-counterexamples.md#L2612)
+[Source line 2614](../../branches/sampler-counterexamples.md#L2614)
 
 The checker verifies the cut inequality on 66,064 subsets, follows twelve exact block heat baths from each start on two four-site tori, and checks the split transition on all 256 source words there. On the actual family, regions of size 4,096 and 16,384 have intermediate and final cut sizes $(70,64)$ and $(274,256)$ for its selected held sets. The same checker verifies both exponent comparisons with integer arithmetic. [Reproducer](../../experiments/regional_dynamics_barrier.py)
 
-[Source line 2619](../../branches/sampler-counterexamples.md#L2619)
+[Source line 2621](../../branches/sampler-counterexamples.md#L2621)
 
 Write $`\pi_X`$ for the physical source marginal on the joined expanders, $n=2m$, $R=40501/40000$, $`B=R^{16}(1+t^{9/20})`$ and $`L=(1+\lambda)/\lambda`$. For the equal mixture $Q'$ of the two-step update from zero and the passive product specified above,
 
