@@ -1,0 +1,13 @@
+{
+  "id": "binary-pin-proof-calculus-public",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "published",
+  "query": "For Boolean polynomial calculus with implicit multilinearization, does substituting variables by signed literals preserve the degree cap on every dynamic derivation? Can Lean derive (Axioms ≤ proj ⁻¹' (PC B D)) → (PC A D f → PC B D (proj f)) when multiplication by a complemented variable holds the original line degree?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/transferring-the-pigeonhole-pin-through-the-fixed-prime-thirteen-matrix",
+    "captured_at": "2026-12-14T08:25:21+00:00",
+    "head": "0dced797b66bc30296bca3cde8c9fc1ba3e1420e"
+  }
+}
