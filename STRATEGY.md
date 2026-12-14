@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:21 UTC · Deterministic guard lists after recovering the order
+
+[Track the changes to the remaining guards](branches/short-activity-lists-on-recovered-guard-orders.md#deterministic-lists-after-seeing-the-order) and the current syndrome. Eliminate evaluation vectors inside each state. This removes the random step for the grouped solver with logarithmic support size and its original crossing and affine budgets.
+
 ## December 14, 11:21 UTC · Transfer the moment across a growing packing
 
 [The interaction picture](branches/growing-numbers-of-released-partners-in-a-signed-sat-walk.md#a-boundary-term-changes-only-one-score) makes each boundary generator see just one of the packed scores. Bound the relative rate of the whole negative exponential moment to avoid an additive tail error per ball. Cut off the sum of excess Fourier frequencies to keep the total physical evolution time short.

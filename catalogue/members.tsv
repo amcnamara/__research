@@ -15897,3 +15897,11 @@ experiments/the_first_boundary_term_in_a_signed_sat_patch.py	947
 lean/OnePivotInAnExponentialMoment.lean	947
 decision/pricing-growing-numbers-of-raw-work-releases-in-a-signed-walk	947
 passage/16fa4526a6ceb86c	947
+branches/short-activity-lists-on-recovered-guard-orders.md	885
+experiments/ordered_activities_from_guard_signatures.py	885
+experiments/check_boolean_lists_before_a_last_quadratic.py	885
+experiments/how_many_field_tapes_for_an_affine_guard_test.py	885
+lean/GuardSignatureQuadratics.lean	885
+experiments/check_deterministic_activity_lists_on_signed_guards.py	885
+decision/testing-short-activity-lists-on-logarithmic-affine-syndromes	885
+passage/435eb0b44b860692	885

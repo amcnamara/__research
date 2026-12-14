@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:21 UTC · Deterministic guard lists after recovering the order
+
+[A minimum Boolean list per syndrome](branches/short-activity-lists-on-recovered-guard-orders.md) retains every possible quadratic readout when the number of live suffix states is polynomial. Signed inputs of 13,434 clauses retained 42 verified hits among 79 words on either sign.
+
 ## December 14, 11:21 UTC · A growing number of SAT partner records
 
 [Releasing each actual neighbor word](branches/growing-numbers-of-released-partners-in-a-signed-sat-walk.md) gives exponentially small verified mass in a positive power of size on the typical noisy lift. From the phased hot start, total length $`o(N\log N)`$ allows $`N^\eta`$ stages at either adjacent cell for every fixed $`0<\eta<4/5`$. Work-only adaptive measurements and the original near-kernel edits are included. Direction uncomputation has a different cost.

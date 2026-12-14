@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:21 UTC · Deterministic guard lists after recovering the order
+
+[One affine parity on two layers](branches/short-activity-lists-on-recovered-guard-orders.md#before-seeing-the-guards) already requires quadratically many field bits across a universal list. A union bound gives lists of this order for logarithmic field degree. A uniform construction for unrestricted ordered depth remains open.
+
 ## December 14, 11:21 UTC · Recompute the score between coherent powers
 
 [The measured partner bound](branches/growing-numbers-of-released-partners-in-a-signed-sat-walk.md) uses dephasing before each new load. With a clean or direction release instead, try a fresh public phase and its inverse. Check whether it restores a low-energy component, and test which restored outcomes pass the original native comparison.
