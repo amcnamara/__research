@@ -1,5 +1,7 @@
 # Ten sparse hot states under Fourier permutations on the native SAT lift
 
+[Charging the usual retained kernel](two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md#choosing-another-retained-preimage) permits replacing the measured site word by any preimage of its own profile on either of the two edit budgets. This uses the typical joint event for the registered sample and pruning.
+
 **Even several copies leave too few frequencies to reach many passing words.** Take the [dispersed-error circuit](coherent-dispersed-error-preparation-on-the-sparse-signed-sat-lift.md) at either of its two proved activities. Allow the readout to process copies jointly, use the entire input, change syndrome values, keep garbage, select favorable classical outcomes, optimize pivots and complete the private bits. The following two budgets still give exponentially small **joint** probability of selection and actual passage on the original signed lift.
 
 | Prepared copies at most | Arbitrary exterior edits at most | Natural log of reachable values per input at most |

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The two-copy comparison](../branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md) combines [the complete row orbits](../branches/the-whole-signed-exterior-word-in-a-pivot-star.md) with [finite binomial prices](../lean/UnsplitNativeEntropy.lean) and the actual signed socket conditioning. A [literal finite readout](../experiments/unsplit_mark_labels_and_native_loss_under_signed_sockets.py) tests both layouts.
+
 Family 947. [A single real relaxation](../branches/one-real-relaxation-on-the-fixed-prime-clauses.md) forces the entire signed switch word at level nine. The argument uses the raw ternaries and extends to a same-level projection for arbitrary sources. Level four admits even the compiled contradiction on three sites.
 
 [The independent multiplier audit](../branches/recovering-the-multipliers-in-the-two-quotient-support-test.md) classifies the multiplier space on generated checks, tests every mixed row on distinct public pivots and recovers old coordinates independently.

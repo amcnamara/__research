@@ -1,5 +1,7 @@
 # How much may an instrument rewrite the syndrome before emitting a marked SAT word?
 
+[The typical signed socket bound](two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md) pays for two direct unsplit copies at the original activity and bounds actual native passage with an exponential allowance for new frequencies. It uses independent reversals inside the complete ordered tuples.
+
 November 29, 2026 · Supervisor audit addendum. A decoder can recover the random row labels of the weak filter on the original signed lift. The obstacle in the published experiment is the subsequent interference. Here we allow operations that actually change the syndrome, cost their coherent support before the final Walsh transform, and calculate exactly what one easily found change buys on a different signed family. [Original filter theorem and its two preparations](recovering-the-fourier-labels-still-misses-the-marked-sat-gibbs-word.md) · [Jordan et al., decoded quantum interferometry, v5](https://arxiv.org/abs/2408.08292v5)
 
 ## Changing the syndrome on the original lift

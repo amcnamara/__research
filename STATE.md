@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:05 UTC · Original mark activity and optimized native loss
+
+[Two unsplit preparations](branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md) have exponentially small joint probability of heralding and passing on a typical signed socket lift. Independent reversal of the signs on each exterior pair is essential to the particular entropy estimate. The threshold calculation permits outright frequency permutations and one informed site edit in thirty thousand.
+
 ## December 14, 09:03 UTC · Local marginals of the fixed signed print
 
 [From level nine](branches/one-real-relaxation-on-the-fixed-prime-clauses.md) the local assignment tables project exactly onto the source tables of the same level. On the bounded degree pigeonholes one unbranched linear program fixes every signed bit, despite the earlier growing binary degree. The level-four tables remain feasible for all centers. Finite checks cover every signed clause on the three-variable controls.

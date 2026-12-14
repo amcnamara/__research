@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 09:05 UTC · Family 947. [Two unsplit preparations](../branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md). About fourteen active minutes including two prior. Signed 63dab7b15, ee3cc75e9, 4b4a1d114 and 1073b3e4. Lean 4.19 trust zero checked the sixteen prices, fair margin and square completion using only standard axioms. Clean Python replays covered three parent checks, all 256 small clone words and the full 145,920 and 192,000 clause controls at 720, 718, 720 and 0. All Markdown tests passed.
+
 December 14, 09:03 UTC · Family 947. [One real relaxation](../branches/one-real-relaxation-on-the-fixed-prime-clauses.md). Seventeen active minutes including two on prior work. Signed `85d4f3fe` and `c29bea1e` ran the seven-group filter, both 197,526-row prints, two address samples and the older quotient reader in a clean archive. `ea627cb4` gives three axiom-free Lean 4.19 checks at trust zero for the positive chain extension. `9f429576` proves projection from level nine. The full LP and address arrays were not enumerated.
 
 December 14, 09:02 UTC · Family 947. [The independent multiplier audit](../branches/recovering-the-multipliers-in-the-two-quotient-support-test.md). About 7 active minutes including one prior. Grant bd0776b21 and f04363081. Signed 705ddaf96, 3bc51400a and d460223d. All 728 and 15,624 nonzero row combinations checked. Four rank-preserving defects cut support from six to three. All eight truncated-space tests and 290 word decompositions passed on signed archives.

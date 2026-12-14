@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:05 UTC · Charge a measured profile by its kernel
+
+[The retained kernel fits all three margins](branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md#choosing-another-retained-preimage). Even an exhaustive search after measurement among preimages of that particular retained profile cannot remove these obstructions on the typical event. The bound needs a qualifying matrix or a controlled list of them.
+
 ## December 14, 09:03 UTC · Charge the private chain inside a marginal argument
 
 [Condition the split disjunction](branches/one-real-relaxation-on-the-fixed-prime-clauses.md#why-nine-raw-names-suffice) on six positive literal choices. Three more names at a time suffice for extension. The resulting seven-group support clears the dense reference with four fixed letters per key. The remaining LP argument projects by pair agreement on each original bit.
