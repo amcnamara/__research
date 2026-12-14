@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:54 UTC · Beyond signed incidence
+
+[Exchanging quinary positions five and six](branches/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms.md#marker-decision-and-the-first-failure-of-the-statistic) after zero and one preserves separate signed occurrence counts and changes the opposite trial. Test whether the anonymous normalized forms retain enough information about which shifts share a packet to distinguish this pair.
+
 ## December 14, 08:51 UTC · When the active forms are not invariant
 
 [One witness from fully mixed equations](branches/choosing-affine-retractions-from-mixed-public-equations.md#acquiring-a-direction-from-one-active-flag) now has a public choice with an unchanged degree bound on an invariant family. Remove the assumption that every infinitesimal preserver respects the forms forced by the active flag. Test whether the space enlarged by the flag remains visible and whether a restricted translation is still computable. In the limiting case a single active point could retract to any solution of a different system. Compare the cost of finding that move with the cheaper task of producing a first solution, and keep the shared private pair reduction separate.

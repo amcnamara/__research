@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:54 UTC · Two exchanges from diagonal counts
+
+[Counting pairs of unmated forms](branches/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms.md) distinguishes the two public 110-group exchanges without the field projections. Their maximum weighted degrees are 898 and 904. Counting copies instead of distinct events can fail. Swapping two further labels preserves every signed column count but opens an opposite placement.
+
 ## December 14, 08:51 UTC · One solution from a sequence of public affine restrictions
 
 [The new reader](branches/choosing-affine-retractions-from-mixed-public-equations.md) at 97a65952e chooses successive hyperplanes from the displayed equations and rechecks one full word. It works when clearing each of several hidden flags preserves solutions, a remaining active constraint space is invariant at each stage, and the old core has no further move and only a bounded number of independent quadratic relations. The additive degree allowance stays fixed. On two 5,701-clause signs, twelve moves reach one witness among 14,208 after the hidden-control reader and the separated binary filter both decline. Two shortened endpoint calls verified for each sign. Proof 78f1956a2 does not guarantee a public move for arbitrary mixed inputs.

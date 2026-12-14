@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:54 UTC · Find the missing color on each half
+
+[The two pieces of a shifted tag](branches/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms.md#separating-the-primes-and-orienting-a-sum) determine its alphabet. The repeated last indicators then identify which orientation of the observed control selects equality. This recovers the sum of all quinary checks including the affine offset without a packet chart.
+
 ## December 14, 08:51 UTC · Separate choice from discovery of an affine restriction
 
 [Two semantic hyperplane retractions](branches/choosing-affine-retractions-from-mixed-public-equations.md#two-moves-from-the-same-point-set) lead to isomorphic slices or admit projected moves to their intersection. Induction gives a common terminal solution set up to affine equivalence. A complete low-degree span transports the acquisition hypothesis through those changes of chart. The public reader certifies only a polynomial subset of moves. On a presented pattern, solve for directions whose differences vanish on its affine flat. One transverse member of any basis then suffices. The [weighted transfer](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md) excludes both naive pins in the 193-word test. Simultaneous private pairs at ae010bf43 can give a first step when the affine search declines.

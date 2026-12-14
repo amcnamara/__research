@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Diagonal pairs and hidden exchanges](../branches/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms.md) give distinct marker decisions on the reference pair. A third exchange requires information beyond signed column frequencies.
+
 [A first signed word from a sequence of public affine restrictions](../branches/choosing-affine-retractions-from-mixed-public-equations.md). Semantic choices have a common terminal solution set up to affine change. An invariant active space yields a polynomial list containing a usable direction, even with dependent old forms and exponentially many solutions. The general acquisition problem remains open.
 
 Family 947. [Ordered linear support](../branches/certifying-linear-check-support-at-both-demand-primes.md) follows from two quotient tests with recovered multipliers. Every draw certifies the bound. Randomness limits extra solutions, and the protected choice remains open.
