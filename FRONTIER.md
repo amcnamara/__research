@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:11 UTC · Beyond the ordered character list
+
+[The ordered sampler](branches/sampling-a-fixed-threshold-of-dependent-public-characters.md) already works for arbitrary printed weights in TV, even with many total relations. A tree extension needs the correct law of the two child sums under their shared syndrome and a charge for locating the cuts. Compare a real join with its independent approximation first.
+
 ## December 14, 11:11 UTC · Pay for a growing number of released partners
 
 [Two successive powers](branches/a-second-long-walk-after-releasing-the-signed-sat-arc.md) allow polynomial loss factors in comparison with dephasing. With a growing number of releases that comparison requires a stronger tail estimate. Test the interaction between separated verifier balls and their boundaries, with the full measured schedule and total physical time charged.

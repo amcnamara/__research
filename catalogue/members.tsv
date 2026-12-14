@@ -15870,3 +15870,8 @@ experiments/which_record_survives_a_second_signed_sat_walk.py	947
 lean/PartnerReload.lean	947
 decision/passing-the-spectral-exclusion-through-a-reloaded-long-walk	947
 passage/2c8cd612172d4a06	947
+branches/sampling-a-fixed-threshold-of-dependent-public-characters.md	947
+experiments/sampling_a_fixed_threshold_of_dependent_public_characters.py	947
+lean/ConstrainedFourierIntervals.lean	947
+decision/sampling-a-fixed-threshold-of-dependent-public-characters	947
+passage/b25b2f5b598ec7af	947

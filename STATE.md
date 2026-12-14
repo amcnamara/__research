@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:11 UTC · A constrained Fourier draw at fixed weights
+
+[The measured sign of a public weighted character list](branches/sampling-a-fixed-threshold-of-dependent-public-characters.md) has a classical sampler when its linear syndrome cuts are logarithmic. This includes logarithmic total dependence without any supplied ordering. At fixed TV the cost uses coefficient bit lengths. Exact sampling here pays for their total magnitude.
+
 ## December 14, 11:11 UTC · Two long powers on a signed SAT word
 
 [The second fresh load](branches/a-second-long-walk-after-releasing-the-signed-sat-arc.md) can receive very different states depending on what happened to the first work. Raw partners, directions, a canonical reflection and the measured return or failure still give negligible joint native passage on typical successful lifts for two powers of length $`o(N\log N)`$ at either of the adjacent cells. The initial phase is the public eighth root per retained failure.

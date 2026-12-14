@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Sample a fixed sign threshold](../branches/sampling-a-fixed-threshold-of-dependent-public-characters.md) with [the restricted Walsh recurrence](../experiments/sampling_a_fixed_threshold_of_dependent_public_characters.py) and [two Lean identities](../lean/ConstrainedFourierIntervals.lean). In the four-term example two characters interfere at exactly the verified label. Independent projection misses a quarter of the raw law.
+
 Family 947. [Two fresh long powers](../branches/a-second-long-walk-after-releasing-the-signed-sat-arc.md) have [different second inputs](../experiments/which_record_survives_a_second_signed_sat_walk.py) under the two arc conventions. [The raw partner estimate](../lean/PartnerReload.lean) charges all histories. Canonical direction uncomputation uses an isolated-check separation. Both give negligible passage at the original typical verifier.
 
 [Recover independent supports before ordering](../branches/recovering-hidden-polar-components-before-ordering-the-guards.md). Every simple polar lies in a single piece of any direct decomposition. Joining basis columns and both normals of each plane finds the finest split. A second grouping using small affine relations lets the local optimizer handle hidden coarser components at bounded excess.

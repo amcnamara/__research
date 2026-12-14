@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:11 UTC · Keep the full linear constraint through measurement
+
+[Restrict the threshold to attainable character evaluations](branches/sampling-a-fixed-threshold-of-dependent-public-characters.md#restrict-the-vector-before-measuring). Normalize that vector before taking its Walsh transform. Its projected law adds the correct amplitudes. Conditional cumulative rounding bounds the sign error under uniform codewords, and the signed Gram calculation gives integer intervals for the final draw.
+
 ## December 14, 11:11 UTC · Track the label passed between walks
 
 [The raw partner](branches/a-second-long-walk-after-releasing-the-signed-sat-arc.md#the-original-partner-permits-a-measured-comparison) leaves at most one bit of uncertainty in Hamming distance. Bound the incoming density against its own diagonal before pricing a second power. For a coherent direction label, expand the self-loop amplitude into local products and use the untouched isolated checks instead.
