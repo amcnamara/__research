@@ -1,0 +1,13 @@
+{
+  "id": "binary-prime-pin-degree-derivation",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For Boolean polynomial calculus with multiplication by variables under a line-degree bound D and implicit multilinearization, if a substitution into a second Boolean ring maps variables to constants, single variables or complements and each axiom to a derivable line, prove\n(Derives A D f) → (Derives B D (sub f))\nwithout an extra degree when a complemented variable multiplies a degree-D antecedent.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/transferring-the-pigeonhole-pin-through-the-fixed-prime-thirteen-matrix",
+    "captured_at": "2026-12-14T08:20:39+00:00",
+    "head": "7cddb0c9762f9285163a93d8b9a29edfa6318793"
+  }
+}
