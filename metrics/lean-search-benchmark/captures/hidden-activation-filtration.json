@@ -1,0 +1,13 @@
+{
+  "id": "hidden-activation-filtration",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "V E W : Type*, F : Field, T : E →ₗ[F] V, L : E →ₗ[F] W, A B : Submodule F E, H : Submodule F V, hA : ∀ x ∈ A, T x ∈ H, hB : ∀ x ∈ B, T x ∈ H → L x = 0 ⊢ ((A ⊔ B) ⊓ H.comap T).map L = A.map L",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-the-activated-cubic-equations-from-one-mixed-binary-map",
+    "captured_at": "2026-12-14T15:35:05+00:00",
+    "head": "f7ab6ef3fb33ac7a6b041caaf1657ecb28f88302"
+  }
+}
