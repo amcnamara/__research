@@ -16070,3 +16070,9 @@ experiments/checking_schmidt_residuals_on_noncommuting_sign_sweeps.py	947
 lean/TrueSchmidtTailAccumulation.lean	947
 decision/adding-true-schmidt-tails-across-noncommuting-sign-sweeps	947
 passage/47c79d627f6c5768	947
+branches/how-many-signed-words-lift-one-demand-cover.md	947
+experiments/physical_fibers_above_a_signed_demand_cover.py	947
+lean/BalancedPhysicalPlacements.lean	947
+experiments/check_how_many_placements_lift_one_demand_cover.py	947
+decision/counting-and-balancing-the-physical-placements-of-a-given-demand-cover	947
+passage/70167d05c663439f	947

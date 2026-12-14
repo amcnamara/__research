@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:54 UTC · Exact multiplicities on the signed base input
+
+[The physical counter](branches/how-many-signed-words-lift-one-demand-cover.md) unpacks every original SAT completion of a supplied field cover. On two equal residues all fourteen counts differ. Even sixty positives in the first pool give link factors 96 or 3,600 depending on their positions. Fixed extra clauses give every valid cover a common count, keeping both activation budgets. Four complete 3,214,074-bit words passed at least 41,213,028 clauses each. The original formula receives no equal-count claim.
+
 ## December 14, 11:56 UTC · One sum of squared Schmidt tails for many dense phases
 
 [The projection audit](branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md) uses orthogonality on both sides of the matrix. A single sum of squared true Schmidt tails across all cuts and unitary steps now suffices for the dense-sign sampler at the same rank parameter and thresholds. A diagonal calibration makes the squared-tail coefficient sharp.

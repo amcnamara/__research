@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Prefix counts at each packet cut](../branches/how-many-signed-words-lift-one-demand-cover.md) distinguish fourteen different physical completion counts on one two-pool print. Local rank intervals make these counts equal on an augmented formula. Exact unranking and full numbered scoring pass at both activation budgets.
+
 [The projection audit](../branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md) splits the projection error twice, so true-state Schmidt tails add in quadrature across changing cuts. Lean proves accumulation, and the rational replay covers exact ties and noncommuting spans.
 
 Family 947. [Scrambled deterministic norm checks](../branches/reading-a-coloring-without-any-pad-or-block-names.md) need no pad names to recover a coloring from a physical cover. A wrong vertex alignment preserving every triangle still costs two uncovered edges in the complete fifteen-vertex test.

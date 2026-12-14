@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:54 UTC · Pay for partial visits to each signed pool
+
+A [cut at forty signals](branches/how-many-signed-words-lift-one-demand-cover.md#the-prefix-count) sees only one incomplete visit. Count all link choices by the same ordered prefix across both arms. To keep the old satisfying set under projection, multiply link choices to six or ten and the pool binomial to 25,740 by permitting extra binary ranks. The price is linear in the printed size and the added clauses can be generated without a witness.
+
 ## December 14, 11:56 UTC · One sum of squared Schmidt tails for many dense phases
 
 [The projection audit](branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md) gives the true trajectory a total squared-tail budget $`(\epsilon/32)^2`$. The earlier precision and bit costs suffice. No approximate-state tail estimate or singular value gap is required.

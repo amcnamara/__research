@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:54 UTC · Erase the rank on a coherent solution
+
+[The physical unranker](branches/how-many-signed-words-lift-one-demand-cover.md#exact-access) writes and scores every balanced witness of a supplied field pair. Test the inverse on complete numbered words, failed controls and noncanonical auxiliary choices. A coherent inverse would have to erase the old word and leave an independent rank under a uniform amplitude law. Charge preparation of that law separately from changing representations.
+
 ## December 14, 11:56 UTC · One sum of squared Schmidt tails for many dense phases
 
 [The projection audit](branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md) includes a four-site rational test that fails the former rank-one tail bound after every phase while passing the squared criterion. This fixed-order calculation concerns unitary trajectories. Adaptive histories and site order changes have separate assumptions.
