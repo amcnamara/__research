@@ -71,6 +71,53 @@ def wrong_parity(G):
     return failures
 
 
+def gate_rows(size, instructions, assignment):
+    """Realize all *extension* equations from proper ternary clauses."""
+    positive, negative, xors = 0, 0, 0
+    clauses = 0
+    def lit(i):
+        return var(abs(i)) ^ (I if i < 0 else frozenset())
+    def violation(a, b, c):
+        nonlocal clauses
+        clauses += 1
+        assert len({abs(a), abs(b), abs(c)}) == 3
+        assert any(assignment[abs(v)] == int(v > 0) for v in (a, b, c))
+        return mul(mul(lit(-a), lit(-b)), lit(-c))
+    for z, (op, a, b) in enumerate(instructions, size+1):
+        if op == 'and':
+            positive += a > 0
+            negative += a < 0
+            pad = next(i for i in (1, 2, 3) if i not in (abs(a), abs(b)))
+            A, B = [violation(i, -z, pad) ^ violation(i, -z, -pad) for i in (a, b)]
+            assert violation(-a, -b, z) ^ A ^ mul(lit(a), B) == lit(z) ^ mul(lit(a), lit(b))
+        else:
+            xors += 1
+            r = plus(violation(*(-i if f else i for i, f in zip((a, b, z), flags)))
+                     for flags in product((0, 1), repeat=3) if sum(flags) % 2)
+            assert r == lit(z) ^ lit(a) ^ lit(b)
+    assert clauses == 5*(positive+negative) + 4*xors
+    return clauses, 9*positive + 10*negative + 6*xors
+
+
+def without_quintics(G, h, seed):
+    """A full old assignment accepted by every axiom of degree below five."""
+    first = Random(seed).sample(range(h), h)
+    u = first.index(h-1)
+    v = next(j for j in G[u] if G.degree(j) == 5)
+    half = len(G)//2
+    extra = {(u, v), (u+half, v+half)}
+    selected = {(a+i, a+h+j) for a in (0, half)
+                for i, j in enumerate(first) if j < h-1} | extra
+    assert selected <= set(tuple(sorted(e)) for e in G.edges)
+    assert row_score(G, selected)[0] == 2
+    for j in G:
+        d = sum(j in e for e in selected)
+        assert d == 1 + (j in {v, v+half})
+        if d == 2:
+            assert G.degree(j) == 5
+    print('degree-four control', u, v, v+half)
+
+
 def replay(root, tag, G, S):
     H, bits, switch = modify(G)
     file = root/(tag+'.jsonl')
@@ -87,6 +134,7 @@ def replay(root, tag, G, S):
         y = bits[abs(b)] ^ (b < 0)
         bits.append((x & y) if op == 'and' else (x ^ y))
     assert len(bits) == p.top + 1
+    definitions, additional = gate_rows(len(G.edges), p.schedule, bits)
     del p
     report = run([sys.executable, '-B', str(Path(__file__).with_name(
         'read_a_binary_edge_count_proof.py')), str(file)], capture_output=True,
@@ -104,7 +152,8 @@ def replay(root, tag, G, S):
     assert find_barrier(H) is None
     print(tag, 'n m barrier L', n, len(edges), len(S), L, 'switch', switch,
           'parity misses', wrong_parity(G), 'lines terms', cost['lines'],
-          cost['monomials'], 'JSON bytes', file.stat().st_size, report)
+          cost['monomials'], 'proper clauses and extra lines', definitions, additional,
+          'JSON bytes', file.stat().st_size, report)
     assert height >= 1
 
 
@@ -207,6 +256,7 @@ def main(root):
     n, edges, _ = doubled(h, graph(h, 4))
     G = nx.Graph(edges)
     assert len(G) == n and max(d for _, d in G.degree()) == 5
+    without_quintics(G, h, 4)
     replay(root, 'twin20', G, set(range(h, 2*h-1)))
 
 
