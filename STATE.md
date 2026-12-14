@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:31 UTC · A logarithmic fresh challenge for the local cubic parity
+
+[Short public masks](branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md) preserve the linear tail charge with no communication after the question. For polynomial size and rank parameters and a prescribed inverse polynomial lower bound on retention times bias, a logarithmic fresh seed suffices. Every fixed polynomial list fails the positive charge at some inverse polynomial bias. A basis already permits bias one half on a product tape of entropy half the width.
+
 ## December 14, 17:23 UTC · Linear parity depth for an original slack
 
 [On the maximal assignment columns](branches/affine-query-and-spectral-costs-of-common-activation-factors.md), some original inequality slack of any polynomial common body answering the forced trials needs $`\Omega(N)`$ adaptive parity queries in every selection of lifts. Arbitrary signed lift coordinates have a separate log sparsity lower bound of $`\Omega(N^{3/4}/\sqrt{\log N})`$. Both allow every positive shift.

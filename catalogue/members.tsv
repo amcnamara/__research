@@ -16587,3 +16587,8 @@ lean/SupportsOnRestrictedParityLeaves.lean	947
 experiments/check_parity_leaves_on_planted_trials.py	947
 decision/testing-affine-parity-queries-on-the-columns-of-a-public-decision	947
 passage/2b5bd9c9d939346b	947
+branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md	885
+experiments/shortening_the_fresh_cubic_parity_challenge_after_the_herald.py	885
+lean/ShortCubicChallenge.lean	885
+decision/shortening-the-fresh-cubic-parity-challenge-after-the-herald	885
+passage/d1ce10d22272ffe8	885

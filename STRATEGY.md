@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:31 UTC · Budget the two mask averages separately
+
+[Average the rectangle test](branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md#the-two-different-rectangle-errors) after bounding the ordered local products for each pair of independent seeds. A nonclosing rectangle costs at most the mask bias on the first test and its square on the second. The first moment can spend one site count more than the squared norm when applying the [aggregate estimate](branches/adding-the-misses-of-one-late-parity-challenge.md). The mixed term can exceed what remains after paying the full tail.
+
 ## December 14, 17:23 UTC · Intersect a leaf span before deleting queries
 
 [Common affine leaves](branches/affine-query-and-spectral-costs-of-common-activation-factors.md) must survive one common placement. Two individually lost queries can have a surviving sum. On one fixed row, logarithmic parity depth already finds a violated predicate, so an obstruction must charge sharing across rows.

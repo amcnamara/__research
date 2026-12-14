@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [A short public challenge for a cubic parity](../branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md) uses [unequal first and second moment budgets](../lean/ShortCubicChallenge.lean) and [actual seeded mask comparisons](../experiments/shortening_the_fresh_cubic_parity_challenge_after_the_herald.py). An explicit common isotropic subspace obstructs lists that ignore the target bias.
+
 Family 947. [Adaptive parity depth and spectral sparsity](../branches/affine-query-and-spectral-costs-of-common-activation-factors.md) distinguishes original nonnegative slacks from arbitrary signed lift coordinates, with a 47-name shifted-count control and 166,656 tested affine marginals.
 
 Family 885. [Entropy of the transmitted registers](../branches/the-entropy-of-the-messages-after-a-cubic-challenge.md), [returning protocol](../experiments/true_entropy_of_alternating_wires_after_a_cubic_mask.py) and [coherent cutoff](../lean/MessageEntropyKernel.lean). The error estimate has no round dependence.

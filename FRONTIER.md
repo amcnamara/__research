@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:31 UTC · What makes a short list sufficient?
+
+[Short local parity questions](branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md) admit a polynomial list sized for the target bias. The heaviest masks can all be answered perfectly on a product tape using a common totally isotropic input subspace. The resulting lower bound matches logarithmic seed order but leaves a gap in list length. The short-mask estimate grants no messages after the question. The [separate message price](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) keeps the uniform challenge.
+
 ## December 14, 17:23 UTC · Distinguish parities of assignments from parities of clauses
 
 [The exact parity result](branches/affine-query-and-spectral-costs-of-common-activation-factors.md) allows arbitrary sums of assignment bits. A parity of all public clause permissions can have degree three over the binary field. Test a shared nonlinear probe space by restricting to a common affine subspace whose free coordinates can still host the forced trials.
