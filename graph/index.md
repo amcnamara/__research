@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two ungrouped pad sets](../branches/from-two-sets-of-physical-positions-to-a-coloring-and-back.md) suffice to recover a graph and exchange its colorings with covering words on the two shortenings. The five-cycle control uses 54 positions in each arm of length 1,812.
+
 Family 947. [Long dense circuits with small true tails](../branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md) use [dyadic prefix subspaces](../experiments/compressing_many_dense_sign_phases_under_a_true_state_tail_bound.py) and [orthogonal accounting](../lean/StablePrefixProjection.lean). The measured rank-two tests used 24 steps. The supplied input order stays fixed.
 
 Family 947. [Ten data tags and one reserve](../branches/one-affine-cover-or-four-homogeneous-covers.md) preserve the public support bound with exactly one affine field lift per satisfying assignment. Homogeneous systems admit four lifts, optimal under separate linear projections with a nontrivial quinary projection kernel.

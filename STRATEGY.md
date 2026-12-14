@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:47 UTC · Repair a component before knowing its block
+
+[Local support restoration](branches/from-two-sets-of-physical-positions-to-a-coloring-and-back.md#two-directions-for-physical-witnesses) uses the connected components of a systematic basis of the private space. Each stays inside its hidden true block. Full support is attainable on every component of every active block. A component where this fails can be left unchanged.
+
 ## December 14, 11:47 UTC · Compress one side, compare on the other
 
 [Keep directions of the approximate state](branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md#an-additive-estimate-for-a-projector) until the omitted operator norm is small. Split the true state on its right singular subspace for the argument only. The old error inside the removed left space combines with the unchanged error orthogonally, leaving only an additive rank and tail cost. Round basis columns before projection and the final core at the end.

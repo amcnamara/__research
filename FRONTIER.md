@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:47 UTC · Try deterministic demand checks without padding information
+
+[The paired witness test](branches/from-two-sets-of-physical-positions-to-a-coloring-and-back.md) still uses two positional subsets for the random construction. The deterministic quadratic norm construction has no evaluation masks. Its frequency bound could let the same small-support method expose every original graph edge from signed checks alone.
+
 ## December 14, 11:47 UTC · The cost of intermediate measurements
 
 [Step-end Schmidt control](branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md) suffices for a long unitary computation. An adaptive version would need to charge low-probability measurement histories at their correct mass through later choices of phases. A pointwise conditional error can be large even when the total state error is small.

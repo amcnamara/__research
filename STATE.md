@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:47 UTC · A coloring test on two ungrouped pad subsets
+
+[The received graph and two physical witnesses](branches/from-two-sets-of-physical-positions-to-a-coloring-and-back.md) are equivalent on the shortenings of the generated two-layer matrices. One set per prime suffices when it contains enough whole old-zero pads for interpolation. No individual blocks or prior words are given. The conclusion about arbitrary physical covers outside those shortenings still needs the soundness hypothesis.
+
 ## December 14, 11:47 UTC · Polynomially many dense sign phases
 
 [The repeated sampler](branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md) now runs for polynomially many phases at bounded real cut rank in a common order. It requires small tails in the true Schmidt spectra at the ends of the steps. No assumption on the spectra of approximations is needed. Under that promise on YES, inverse-polynomial verified mass would already give an RP algorithm.

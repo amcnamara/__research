@@ -16031,3 +16031,9 @@ experiments/compressing_many_dense_sign_phases_under_a_true_state_tail_bound.py	
 lean/StablePrefixProjection.lean	947
 decision/compressing-many-dense-sign-phases-under-a-true-state-tail-bound	947
 passage/e752f7487f914198	947
+branches/from-two-sets-of-physical-positions-to-a-coloring-and-back.md	947
+experiments/coloring_to_full_words_from_two_pad_subsets.py	947
+experiments/check_unpartitioned_pad_inputs_on_two_demand_graphs.py	947
+lean/PrivateComponentsOfScatteredDemandWords.lean	947
+decision/lifting-a-coloring-from-two-unpartitioned-demand-pad-unions	947
+passage/362a4e541c4f567c	947
