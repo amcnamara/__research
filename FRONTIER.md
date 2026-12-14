@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:32 UTC · What information about the cuts reaches the real test?
+
+[The adaptive depth bound](branches/adaptive-binary-cuts-on-the-guarded-prime-host.md) allows every local projection of the path equations. A real law required to realize the entire dense transcript would be a stronger operation. The bound also leaves the cost of finding one accepting path on general public inputs unresolved.
+
 ## December 14, 09:32 UTC · Which dense checks change the answer?
 
 [Exact matching of small marginals](branches/when-honest-prime-solutions-agree-on-every-small-shared-set.md) leaves the wrong marker possible. A spanning list of checks in one arm would resolve the ambiguity if their whole support marginals were transmitted. Check whether the ordered distance test on its own prevents false joint covers when choosing evaluation multipliers deterministically.

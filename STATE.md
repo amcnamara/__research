@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:32 UTC · Dense binary questions before local proof exchange
+
+[One path survives](branches/adaptive-binary-cuts-on-the-guarded-prime-host.md) to depth proportional to the square root of the number of inner groups on a fixed-host subfamily. The binary solver receives the whole path. Real and other field tests receive bounded local consequences. A direct good-switch procedure remains available.
+
 ## December 14, 09:32 UTC · Two complete distributions can hide a wrong marker
 
 [At the same shared positions](branches/when-honest-prime-solutions-agree-on-every-small-shared-set.md) the two field systems have complete solution distributions agreeing through one less than the smaller minimum check support. The impossible trial in the 110-group example allows two groups exactly. The other trial passed 135,805,230 base clauses jointly. Signed integral agreement holds through a smaller width.

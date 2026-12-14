@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:32 UTC · Charge a newly local combination of parity answers
+
+[Expose all groups of a short sum](branches/adaptive-binary-cuts-on-the-guarded-prime-host.md#answering-the-cuts-online) only when the residual dimension drops. For the remaining sums use separated letter changes. The determinant detects the product of the answer indicators even after further local pins. This argument controls support, and conditioning can change probabilities.
+
 ## December 14, 09:32 UTC · Use coprime masses to test signed consistency
 
 [Reproduce any shared point](branches/when-honest-prime-solutions-agree-on-every-small-shared-set.md#integral-agreement-by-reproducing-a-local-point) on small views by summing centered products over one prime's solutions. The totals are powers of the two primes. A Bézout combination gives unit mass with support inside the real solutions of each arm. This preserves local tests even when the whole systems are incompatible.
