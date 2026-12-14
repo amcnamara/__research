@@ -1,0 +1,13 @@
+{
+  "id": "quadratic-character-two-convolution-copies",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Finite weights w ≥0 summing to one on a common α, score f:α→α→ℝ, event g(i,k) a real indicator, slack δ. Assume ∀ i k, ∑ j, w j*(f i j * f k j) ≤ g i k + δ. Show (∑ j,w j * ∑ i,w i*f i j)^2 ≤ (∑ i, w i*∑ k,w k*g i k)+δ by weighted decoupling, allowing all zero weights and repeated atoms.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-high-retained-input-entropy-on-biased-cubic-flags",
+    "captured_at": "2026-12-14T16:46:30+00:00",
+    "head": "c82bc6364a9e230eb175baf0a7b61c059eca6711"
+  }
+}
