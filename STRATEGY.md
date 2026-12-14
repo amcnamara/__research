@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:41 UTC · Two-sided score comparison with shared exterior spins
+
+[The frozen-boundary test](branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md) compares full and cut exponential moments by conjugating the skew generator. The sharp coefficient is $`2\sinh(\lambda d/2)/d`$ for one score of diameter $d$. The estimate applies before postselection. Independent matrix calculations include exterior redraws with all work outcomes.
+
 ## December 14, 11:39 UTC · Use a spare address to exclude active messages
 
 In the [three-sector estimate](branches/counting-every-cover-of-the-same-demand-pair.md#why-every-active-message-loses), any nonzero frequency on two active arms remains nonconstant after adding the tag character. Parseval bounds the loss by a factor of $`\sqrt3`$. This allows both sampling directions at unchanged total variation error with an independent uniform extension index. A bounded fair-bit sampler pays a separate truncation cost.

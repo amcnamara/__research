@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The frozen-boundary test](../branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md) proves the frozen-label commutator in Lean and sharpens the exponential score comparison for cut signed walks. The two-sided comparison holds for the fixed continuous terms. Only an upper bound returns through the positive domination steps.
+
 Family 947. [A third address class](../branches/counting-every-cover-of-the-same-demand-pair.md) removes a demonstrated bias in the number of covers. Both old nullities may differ, the scaled test counts every extra field choice and the growing theorem keeps the public power bound.
 
 Family 947. [Sampling on a correlated input](../branches/sampling-a-dense-score-on-an-already-correlated-state.md) uses [weighted suffix panels](../experiments/sampling_a_dense_score_on_an_already_correlated_state.py) and [a prefix-dependent sum](../lean/SuffixPanelWeights.lean). Both approaches retain interference through local basis changes. Only the projector controls every prefix in the rare-branch example.

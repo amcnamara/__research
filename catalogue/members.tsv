@@ -15987,3 +15987,8 @@ lean/ThreeSectorCovers.lean	947
 experiments/check_regular_covers_on_three_demand_sectors.py	947
 decision/making-every-old-demand-cover-have-the-same-number-of-extensions	947
 passage/7b6e71aa63299c34	947
+branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md	947
+experiments/checking_a_signed_walk_across_two_interacting_boundaries.py	947
+lean/FrozenBoundaryScore.lean	947
+decision/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases	947
+passage/dcb81c701f7a1b39	947

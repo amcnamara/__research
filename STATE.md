@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:41 UTC · Two-sided score comparison with shared exterior spins
+
+[The frozen-boundary test](branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md) shows that shared exterior spins preserve the multiplicative estimate through repeated releases. For single-site heat baths, dropping every crossing update also freezes the controls in other balls. The bound then needs only the diameter of the score in the target ball.
+
 ## December 14, 11:39 UTC · Uniform projection before printing
 
 [Three sectors](branches/counting-every-cover-of-the-same-demand-pair.md) give each old covering pair exactly $`8^\lambda 14^J3^{U_3}5^{U_5}`$ extensions for paired count $J$, unilateral counts $`U_q`$ and homogeneous flag $`\lambda`$. The earlier counts differ by the old symbols. The public checks retain nullity $`N/100`$ and the same polynomial minimum support. The 4,312 small rank round trips all passed. Two unequal-rank tests scored every row. The actual site, token and field circulation counts are separate.

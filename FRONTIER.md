@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:41 UTC · Two-sided score comparison with shared exterior spins
+
+[The frozen-boundary test](branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md) allows exterior interventions controlled by frozen boundary bits at the moment step. Hadamards on two such bits make a single exterior update affect both pulled scores. Extending the complete SAT rejection bound to coherent direction records still requires its own incoming spectral control.
+
 ## December 14, 11:39 UTC · From equal fibers to one affine lift
 
 In the [equal-count construction](branches/counting-every-cover-of-the-same-demand-pair.md#set-the-rate-then-count-the-free-positions), test whether each free field slot can instead be forced to zero by varying a known nonzero scalar over all its field multiples in a reserved sector. Pay for the union of both sets of positions against the character margin. Check the affine uniqueness and at least the two unavoidable homogeneous scale choices separately. Even a uniform field count does not control full signed SAT multiplicity.
