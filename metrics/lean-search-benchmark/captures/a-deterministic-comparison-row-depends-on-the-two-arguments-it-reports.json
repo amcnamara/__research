@@ -1,0 +1,13 @@
+{
+  "id": "a-deterministic-comparison-row-depends-on-the-two-arguments-it-reports",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem forced_row {X Y V : Type} [Fintype X] [Fintype Y] [AddCommGroup V] [Module ℝ V]\n    (A : X → V) (B : Y → V) (x : X) (y : Y)\n    (η : ℝ) (bit : η = 1 ∨ η = -1)\n    (zero : ∀ f g, signs f → signs g → f x + η * g y = 0 → row A B f g = 0)\n    (f : X → ℝ) (g : Y → ℝ) (hf : signs f) (hg : signs g) :\n    row A B f g = (f x + η * g y) • A x",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-both-private-arguments-after-a-lossless-quadratic-comparison",
+    "captured_at": "2026-12-14T09:59:41+00:00",
+    "head": "1eda7fba73f0fd9beeba806fb50203c15f1930ff"
+  }
+}
