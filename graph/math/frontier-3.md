@@ -2,63 +2,63 @@
 
 [All notes](README.md) · [Full source](../../FRONTIER.md) · [Part 1](frontier-1.md) · [Part 2](frontier-2.md) · **Part 3**
 
-[Source line 6197](../../FRONTIER.md#L6197)
+[Source line 6201](../../FRONTIER.md#L6201)
 
 **Can the signed constraints identify a left distribution with a verifiable raw gain on every YES?** At a fixed left word, each right component either has a perfect 2-SAT completion or admits a deterministic fair-bit fallback. For uniform left bits, the certified gain is at least $`\sum_C m_C p_C/(12M)`$ over the fair $1/8$ loss, where $`p_C`$ is a component's completion probability and $`m_C`$ its size. Low-dimensional guard projections make these probabilities computable. The open case is the coupled residual after removing parts whose guards or right labels can already be recovered. The earlier colored-path decoder supplies candidate right labels when a terminal graph expands with tolerable signed route congestion. [Component criterion](../../branches/extracting-guard-equations-from-right-components.md) · [Right-label route and cloud fits](../../branches/decoding-right-pairs-from-colored-paths.md)
 
-[Source line 6245](../../FRONTIER.md#L6245)
+[Source line 6249](../../FRONTIER.md#L6249)
 
 **Pure-state selection.** Can a polynomial-time measurement or classical state constructor use the forbidden patterns of *different* clauses to recover a sufficiently flat pure vector with inverse-polynomial heralded probability on every YES of a complete gap source? Record the probability of an identifiable outcome, the cost of reproducing its state, its diagonal error $`\delta`$, and the original word obtained by rounding. The target $`\delta \le \gamma/9600`$ leaves room for tomography. A known witness determines the optimal ancilla direction with success $`1/D`$. A rule that knows only which variables occur fails exponentially on disjoint uniquely fixed triples. The two eliminations give the exact baseline on overlapping inputs and show why even positive local laws allow all singleton directions on a complete class. An output word or a reproducible state meeting the bound changes the complexity conclusion. A scope-only output or an uncoupled cubic moment eliminates the proposed rule. [Constructive threshold](../../branches/anchor-weighted-clause-rounding.md) · [Ancilla lower bound](../../branches/scope-only-clause-measurements.md) · [Elimination test](../../branches/choosing-clause-moment-directions.md)
 
 **Classical sampler.** Which coupled clause parities can be imposed while leaving expected original loss below the promised NO gap? For a supplied affine space each remaining term is zero or the reciprocal of the size of its projected triple image. Conditional expectation decodes a word. Separately, all feasible targets on the bipartite cubic orientation source can be fitted with at most $`m+1`$ raw words. An extension must select actual global assignments on a complete source. **Tracial construction.** Can an efficiently prepared model with the stated star, share and horizontal-loop hypotheses attain a positive gap slack in $`b`$ using $`b^{2}\le Q(b+E)`$? The equality examples settle the limit of the two aggregate parameters and give calibration inputs for a proposed constructor. [Affine test](../../branches/choosing-clause-moment-directions.md) · [Orientation sampler](../../branches/sink-clause-cut-laws.md) · [Sharp resource test](../../branches/random-order-loop-entropy.md)
 
-[Source line 6251](../../FRONTIER.md#L6251)
+[Source line 6255](../../FRONTIER.md#L6255)
 
 Alternatively, can one construct and prepare tracial box models on every YES with central shares, exact local equations, jointly commuting horizontal loops, and $`Q/t+tE`$ below the soundness budget? Charge the sector dimension, cross-box norms and preparation of the classical weights. A register reused across many failed boxes and a supply of separate registers give quantitative calibration cases. In the earlier metric, the exact PSD subtraction leaves the raw SAT moment hierarchy, and the shortest integral or binary flag table on the private-pair extension has cost $`M+2\cdot \mathrm{OPT}`$. Uniform sampling of the feasible binary affine space hits the minimum YES weight with probability at most $`2^{(-M)}`$. [Quantum dimension](../../branches/dimension-of-masked-loop-representations.md) · [PSD transfer](../../branches/exact-psd-guard-margin.md) · [Exact loss](../../branches/integral-guard-tables.md)
 
-[Source line 6271](../../FRONTIER.md#L6271)
+[Source line 6275](../../FRONTIER.md#L6275)
 
 On the guarded apex-cut graph, can one estimate the probability that the direct edge is uncut at reward $`16L\,2^n`$, where $L$ is the odd path length and $n$ is the number of old nonapex vertices? Additive error 1/4 suffices. A separate constructive target is to find an old optimum leaving that edge uncut whenever one exists. Every private path can be summed exactly, leaving the coupled colors of the old vertices as the outstanding test. [Finite-activity gap and obstruction](../../branches/apex-cuts-exact-one.md#how-cold-must-the-marked-edge-measurement-be)
 
-[Source line 6288](../../FRONTIER.md#L6288)
+[Source line 6292](../../FRONTIER.md#L6292)
 
 Can the printed graph and its supplied cycle determine whether a single specified edge is forced or is present in at most a $`2^{(-N/10)}`$ fraction of true cycles? On this guarded image an observed cycle omitting the edge gives an original SAT witness. After contracting the multiplicity pieces, the remaining graph is a cycle plus a matching of chords on two pages. A small vertex cover of the chord crossing graph gives an exact algorithm. In the unrestricted case, an immediate matching repair may need linearly many disjoint cycles, and a planar dimer estimate after exact local integration chooses the wrong side on every NO. For the clock route, test distant nonnegative indicator moments beyond the six-path prism, where they already prevent independent endpoint bits. [One queried edge](../../branches/sampling-seeded-hamiltonian-cycles.md) · [Chord decomposition and repair lower bound](../../branches/selecting-nonseparating-matchings.md) · [Distant clock correlations](../../branches/cut-consistent-turn-clocks.md)
 
-[Source line 6306](../../FRONTIER.md#L6306)
+[Source line 6310](../../FRONTIER.md#L6310)
 
 Which inputs admit an efficient sequence of source-dependent normalizations that keeps a satisfying word and places the remaining messages within the reach of a polynomial assignment library? One parity per majority block removes a factor four in its artificial witness multiplicity. Adding quadratic outputs on a degree-$`D`$ graph defeats arbitrarily many repairs changing fewer than $D$ distinct live labels, even with the exact affine hull of the surviving words. Eliminating a matched pair of downstream minterm costs bypasses this obstruction. For multiply read outputs, honest evaluation already preserves YES and the native NO threshold. Can the resulting loss be represented at affordable Fourier cost and minimized below that threshold on every YES, or do the original shared inputs still encode the full search? [Lower bound, sharp normalization and downstream cost](../../branches/witness-preserving-pins.md)
 
-[Source line 6310](../../FRONTIER.md#L6310)
+[Source line 6314](../../FRONTIER.md#L6314)
 
 Can an efficiently constructed library on every YES deliver signed bias above the formula-independent scale by a fixed power, or produce an actual word below the original soundness threshold? Try using implications that eliminate ternary clauses on both outcomes and parity restrictions that preserve many solutions. Charge the cost of discovering the chart. On the token encoding, the quotient rank of an independent set counts exactly the old clauses that it leaves uncovered, so an improvement can be checked on the old formula. Record the gain over the deterministic raw-loss bound $`(1/8-1/(48\Delta))m`$. The folded reduction already handles unknown mixture weights and multiple witnesses. [Source-dependent pins](../../branches/adaptive-implication-pins.md) · [Syndromes and original loss](../../branches/mixed-source-syndromes.md) · [Dense charts](../../branches/dense-affine-conditioning.md) · [What the required bias would imply](../../branches/folded-literal-advice.md)
 
 Can a uniform quantum procedure get inverse-polynomial probability of Hamming agreement above half by $`N^{1/2+\epsilon}`$ with a genuine satisfying word on the entire physical compiler? Test the actual list on both isolated and multi-witness controls. For deterministic whole-word lists, the one-call folded proof works above an additive $`N^{2/3+\delta}`$. A large enumerable block can account for all of the advertised agreement by itself, and increasing the number of blocks decreases the statistical information at each position. [Masked recurrence, decoding and block-size test](../../branches/weak-literal-advice.md)
 
-[Source line 6318](../../FRONTIER.md#L6318)
+[Source line 6322](../../FRONTIER.md#L6322)
 
 Can a clause-dependent correction on a failed ternary move verified probability toward an arbitrary isolated SAT word after the private gates have been eliminated? The known all-outcome universal circuit uses reversible gates that can touch data before testing them. On the stricter three-site repair rule an equal-marginal update misses the inherited raw budget exponentially on every YES of a padded image. Any proposed bias should be evaluated on the unknown original clauses, since static one-bit probabilities placing more than $1/3$ on true literals in every ternary already give deterministic 2SAT search. [Endpoint and tilted repair bounds](../../branches/nonlinear-clause-feedback.md) · [Resources of the universal circuit](../../branches/retaining-clause-outcomes.md)
 
-[Source line 6328](../../FRONTIER.md#L6328)
+[Source line 6332](../../FRONTIER.md#L6332)
 
 Can the original shared clauses predict $p(u+w)$, their rejection pattern after a public mask $u$ is added to a single unknown satisfying word $w$? The decoder has enough information at inverse-polynomial agreement and tolerates logarithmically many flag errors. Turning the complete raw rejection vector into its translate by a dense shift from that vector alone has exponentially small success on bounded-degree linear hypergraphs. A useful constructor can use the actual query and the whole signed input. Also test concentrated laws by extracting approximate centers directly from additive coordinate marginals. [Recovery, information bound and classical tests](../../branches/translated-clause-syndromes.md)
 
 Can an input-derived **global** preprocessing or a later-time evolution carry mass to the genuine-word sector on every YES? At the small starting tilt a complete gap-NO family passes the polynomial-resolution low-energy test with probability at least $`e^{-1}-o(1)`$. The normalized trial is constructible with small private tables, and its original clauses still contain the old gap instance after exact guard elimination. A promising computation must change the word distribution on that residual. [Complete reduction and guard elimination](../../branches/guarded-color-energy.md) · [Positive and obstructed projection paths](../../branches/coherent-clause-response.md)
 
-[Source line 6344](../../FRONTIER.md#L6344)
+[Source line 6348](../../FRONTIER.md#L6348)
 
 Can a constructor use joint parity information on the old variables to distinguish the two-sheet cover from its gap-NO partner and keep the native word below budget on general YES inputs? Check the resulting word on all original clauses. On a specified full reduction even the exact two-site projections of all patches of at most $`c\log\log n`$ clauses are universal for some fixed $`c>0`$, and projecting onto three sites yields at most an old clause. At the measurement interface, finite-depth consistency on a pure input can persist on constant-gap NO examples up to linear depth if the device has exponential dimension. [Patch limit and gap reduction](../../branches/source-incidence-powering.md) · [Finite-memory tests](../../branches/measurement-memory-test.md) · [Depth and dimension](../../branches/measurement-history-depth.md)
 
-[Source line 6358](../../FRONTIER.md#L6358)
+[Source line 6362](../../FRONTIER.md#L6362)
 
 Can one construct on every YES a common Gram below the $16g^4/3$ mean-determinant threshold? On the padded family it must leave the face of the supplied contextual Gram by a quantitative amount. For a supplied fixed-rank rational candidate, enumerating its hyperplane sign patterns checks its best native word exactly. Classical agreement on each entire private clause block still permits a common Gram on NO. [Rounding and block tests](../../branches/contextual-source-projection.md) · [Determinant bound](../../branches/local-gram-rank-rounding.md#a-local-determinant-and-a-classical-word)
 
-[Source line 6368](../../FRONTIER.md#L6368)
+[Source line 6372](../../FRONTIER.md#L6372)
 
 **Immediate conditional target.** Starting from $`P= \mathrm{BQP}`$, derive either $`P= \mathrm{NP}`$ or $`P \ne \mathrm{NP}`$. On the equality path, SAT in BQP would suffice. On the active sampler path, a randomized polynomial-time decision for all SAT instances would suffice as well. Report either proved implication with $`P= \mathrm{BQP}`$ identified as its external premise. [Conditional targets](../../branches/quantum-spin-contraction-scale.md#what-would-complete-the-main-research-goal)
 
 **Active objective.** Find a clause-dependent sampler that reuses shared variables and handles many mutually dependent residual clauses on the gap-reduction image. The XOR example requires transmitting linearly many independent bits across every balanced cut in the stated product-mixture model. The signed-equality example requires sufficient sign information and sufficiently rare source defects. Test the full physical $C$ for a specified proposal, or verify that it finds a low-violation word on each gap-YES input with inverse-polynomial probability. Revisit the arithmetic update when a concrete identity suggests how to construct it. [Connected counterexamples](../../branches/sampler-counterexamples.md) · [Direct gap-source criterion](../../branches/gate-packet-spin-proposals.md#removing-the-trailing-literal-bias-from-an-arbitrary-formula)
 
-[Source line 6384](../../FRONTIER.md#L6384)
+[Source line 6388](../../FRONTIER.md#L6388)
 
 | Proposal property | Verified consequence and next test |
 |---|---|
@@ -89,11 +89,11 @@ Can one construct on every YES a common Gram below the $16g^4/3$ mean-determinan
 | A uniform polynomial-time procedure samples source assignments on general gap inputs, and its density may be unavailable. | A known polynomial bound $`C(\mu,Q)\le P`$ on YES suffices for the low-temperature target $`\mu(x)\propto a^{V_F(x)}`$. Directly checking $`V_F<\gamma m/2`$ succeeds with probability at least $1/(4P)$ on YES and zero on NO. Constructing such a uniform polynomial-time proposal would give $`\mathrm{NP}=\mathrm{RP}`$. [One-sided criterion](../../branches/gate-packet-spin-proposals.md#removing-the-trailing-literal-bias-from-an-arbitrary-formula) |
 | A full-support sequential source proposal has a polynomial ratio of the largest to smallest $`a^{V_F(x)}/Q(x)`$ on YES. | If each word has one path and the next-bit probabilities are deterministically comparable in polynomial time on both outcomes, follow the more probable bit at each prefix. For large YES sources this gives a word below the original NO violation threshold. Enumerating small sources completes a deterministic polynomial-time SAT decision, hence $`\mathrm P=\mathrm{NP}`$. [Greedy gap-search proof](../../branches/gate-packet-spin-proposals.md#when-a-sequential-proposal-already-gives-deterministic-gap-search) |
 
-[Source line 6428](../../FRONTIER.md#L6428)
+[Source line 6432](../../FRONTIER.md#L6432)
 
 For the compiled sparse binary polynomial $f$, odd order $L$, and tag degree $d$, the ordinary polynomial $`f^{2^d-1}-1`$ is divisible by $X^L-1$ exactly on negative inputs. Its numerator already has a short circuit. Grant different outcomes for the complexity of the **division-free circuit for the quotient**. The consequences use the same polynomial identity test as the related finite-field mask construction. [Cyclic compiler and inverse](../../branches/cyclic-euler-norms.md) · [Quotient verification on masks](../../branches/gold-mask-refutations.md)
 
-[Source line 6447](../../FRONTIER.md#L6447)
+[Source line 6451](../../FRONTIER.md#L6451)
 
 1. **Find a grouping from the formula.** Start from the sparse cubic that encodes an ordinary SAT instance. With the known normalization, the moment is $1+(4^r-1)S/2^m$, where $S$ counts satisfying verifier words, $m$ is their bit length, and $r$ is the amplification parameter. Summing the repeated copies conditional on a fixed word already gives this identity. The missing operation is to combine *different* words while retaining the contribution of a single satisfying word. Try the row and column groupings from Anthropic’s contraction on the factors that still share verifier bits. Supply the rule for choosing each grouping using only the input. [Fiber identity](../../branches/cubic-fourier-accuracy.md) · [Anthropic’s grouping argument](https://github.com/anthropics/formal-math/tree/16a5ce41304fcdaea4e0be7c132e1c361dc26da5/eth#the-key-idea-in-condensed-form-interpretable-by-ai-models)
 2. **Test overlapping constraints and account for all work.** Start with the pinned cycle below. Then use growing mixed instances in which shared bits enter both affine and nonlinear constraints, such as bounded-fan-in AND/XOR circuits encoded as CNF with a pinned output. Give the method only the formula. Include inconsistent inputs, single-witness inputs and inputs with several witnesses. Record the cost of recognizing the family and finding an order, the number of groups, the largest intermediate representation, arithmetic bit lengths and any error amplified by cancellation. Compare the resulting decision bound with propagation, elimination, width-based contraction and the applicable fixed-width SAT baseline. Charge any conversion to the homogeneous hypergraph and carry its approximation error to the final threshold. [Bounded-degree transfer](../../branches/homogeneous-fourier-selector.md) · [SAT counting baseline](../../branches/deformation.md)
@@ -102,13 +102,13 @@ For the compiled sparse binary polynomial $f$, odd order $L$, and tag degree $d$
 4. **Use the existing topology controls.** Test a candidate arithmetic transfer against the endpoint pairings of the six-strand knot with 120 extra colorings and against the growing negative families with known proofs. Record which global implication the comparison settles. [Examples and certificate](../../branches/marked-knot-certificates.md) · [Growing controls](../../branches/marked-twist-certificates.md)
 
 
-[Source line 6455](../../FRONTIER.md#L6455)
+[Source line 6459](../../FRONTIER.md#L6459)
 
 On a cycle with $2k$ bits impose $`x_i\oplus x_{i+1}=b_i`$ (indices cyclic), and pin $`x_0`$. Even parity of the $`b_i`$ gives a unique assignment by propagation. Flipping one edge gives none. Split even-indexed variables from odd-indexed ones. Multiplying the $k$ disjoint alternating edge constraints first gives a permutation matrix across that cut because each setting of one side determines exactly one setting of the other, in either direction. Its rank is $2^k$. An explicit sum of products of a left function and a right function therefore needs at least $2^k$ terms. The permutation itself has a short description. The final satisfaction matrix has rank one on the consistent cycle and zero on its mate. Enumeration confirmed all three ranks for $k=2$ through $7$. Propagating around the cycle solves both inputs in linear time.
 
 Across any partition a unique witness gives the outer product of its two indicator vectors. A small final rank alone gives no algorithm for finding those vectors. For an approximate contraction, a sufficient numerical target follows directly from the fiber identity above. If $`C\geq1`$ bounds the combined two-sided multiplicative error, the no-instance and every yes-instance have disjoint estimate intervals whenever $`C^2<1+(4^r-1)/2^m`$. Check this after all transformations and cancellations on the original scale.
 
-[Source line 6477](../../FRONTIER.md#L6477)
+[Source line 6481](../../FRONTIER.md#L6481)
 
 1. On the two-tap family, use a structural property of the actual source to construct its ordinary Fermat divided-difference quotient. The arbitrary-extension jet tests are now priced explicitly, and switching two pairs from one baseline removes any extra coordinate-field obligation. [Two-tap equivalence](../../branches/two-tap-quotient-updates.md)
 2. Seek a saving down to $`\lfloor k/\log k\rfloor`$ gates at a positive fraction of field points for the negative CE scalar, or an exact ordinary proof produced by other means. The general-purpose interpolation circuit nearly reaches this size even on false inputs; a successful improvement must exploit the source decision. [One-point threshold](../../branches/finite-field-quotient-complexity.md)
@@ -117,7 +117,7 @@ Across any partition a unique witness gives the outer product of its two indicat
 5. Address unrestricted coverage of arithmetic or knot proofs in the next strategic review. The next tactical and strategic reviews are both due at iteration 40.
 
 
-[Source line 6485](../../FRONTIER.md#L6485)
+[Source line 6489](../../FRONTIER.md#L6489)
 
 1. Exploit the constructive eventual lattice criterion on actual negative proof inputs. Determine which nonmembership claims before the guaranteed threshold admit a source proof, with explicit degree, size and uniformity on the original ordinary quotient. [Period algorithm](../../branches/packing-replication-semigroups.md) · [Ordinary affine product](../../branches/affine-product-side-search.md)
 2. Find an output-sensitive certificate or rounding rule for nonconstant directed ternary clocks on strongly connected inputs where the two-tree obstruction passes. The universal clock compiler makes the unrestricted version a genuine SAT target. [Clock rigidity](../../branches/reflexive-clock-compiler.md)
@@ -126,11 +126,11 @@ Across any partition a unique witness gives the outer product of its two indicat
 5. Return to raw sign-chart recovery, stronger unrestricted proof synthesis, or a topologically different route before the strategic review at iteration 40. The representation of arbitrary witness costs has already made many further coding enhancements redundant. [Witness complexity](../../branches/witness-generated-replication.md)
 
 
-[Source line 6694](../../FRONTIER.md#L6694)
+[Source line 6698](../../FRONTIER.md#L6698)
 
 Iteration 6 gives arbitrary-deficiency optimization on completed normals excluding $`M(K_{3,3})`$, and deterministic search under three additional single-minor exclusions at deficiency one. The residual contains explicit unsplit failures on every size from six sites. Use the following more discriminating questions.
 
-[Source line 6707](../../FRONTIER.md#L6707)
+[Source line 6711](../../FRONTIER.md#L6711)
 
 0. **F0. Positive surplus and interacting components.** FI-CYCLE settles all completely matched exact flats; REG-REPLACE settles the explicit hidden branching examples even with extra tests of bounded combined rank. Polynomial search on general positive-surplus single flats remains open. Test first whether a hidden short-support or projective shift pays for restrictions while preserving one finite solution. PR-MINOR, PR-FORM and PR-PIN handle private pairs and supplied tangent directions. For unrestricted nonlinear witnesses, SN-TREE handles a connected overlap graph and FI-OPERATOR handles directed guards with few induced strong sets. Test whether joining low-cost components through a few independent parity interactions still permits efficient search when their raw overlap graph is disconnected. An algorithm aiming only at existence need not count solutions of the unrestricted abstract problem. [Private projection](../../branches/private-projections.md) · [Projective search](../../branches/projective-search.md) · [Shared normals](../../branches/shared-normal-trees.md)
 1. **F1. Three boundary parities.** Decide three arbitrary affine readouts on a general unmarked symmetric graph. R1 handles all fixed readout counts on directed acyclic inputs, and R2–R3 cover circle diagrams with a low-genus tour embedding or a bounded number of chord coordinates. Three dense labels at arbitrary genus now reduce to bipartite Exact Matching. Find an unconditional algorithm beyond the low-rank strong components of C1, or establish the weaker group-signature oracle needed on the two-in/two-out graphs. Handle the defects in the preprint argument before promoting the brace route. An algorithm on circle graphs still needs a separate argument for arbitrary symmetric adjacency. An alternate exact route R7 seeks a rainbow circuit through a distinguished column in a paired matroid of rank n+k. R8 turns support minimality into a rainbow-circuit-free colouring with gap at most k. Test structure at rank gap three and whether it helps locate the unknown support. Account for graph recognition, pivot choice, and certificate construction on the claimed input class.
