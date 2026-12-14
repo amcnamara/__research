@@ -1,0 +1,13 @@
+{
+  "id": "clean-inverse-rank-for-demand-words",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Prove inverse of weighted lexicographic intervals and rank cleanup on a uniform state at the supplied marked cover. Give off-promise identity or total finite XOR access; check independence vs phase obstruction.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/erasing-the-physical-rank-register-of-a-balanced-demand-witness",
+    "captured_at": "2026-12-14T11:57:16+00:00",
+    "head": "fb1c4354ba00676d4f083668555772d7a4d4eefb"
+  }
+}
