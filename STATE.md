@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:43 UTC · Recovering the holes after parity elimination
+
+[Three overlapping paths](branches/recovering-choice-paths-after-every-parity-is-eliminated.md) suffice to recover the local choice sets after eliminating all affine rows from at least three equally ordered holes. The matcher verified twelve signed positives and gave six Hall obstructions. The computation uses degree three in row coefficients, with the witness still selected by matching.
+
 ## December 14, 15:43 UTC · What the two partial totals cost before a cubic filter
 
 [The conditional PSD calculation](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) confirms the coherent cubic charge, including a lost outcome paid at its original probability. With both endpoint records priced, independent PSD approximations of the two partial totals suffice. For polynomial length and inverse polynomial success $p$, linear retained entropy $H$ and negligible records force summed entanglement of purification at least $`(2/3-o(1))pH^2`$.

@@ -16217,3 +16217,9 @@ lean/DistinctLabelsAcrossACubicGap.lean	885
 experiments/check_cubic_totals_with_independent_psd_approximations.py	885
 decision/approximate-psd-ranks-of-the-two-cubic-totals	885
 passage/d37fcde7eb01dff3	885
+branches/recovering-choice-paths-after-every-parity-is-eliminated.md	947
+experiments/recovering_guarded_hole_menus_after_all_parities.py	947
+experiments/checking_the_guard_quotient_without_a_parity_chart.py	947
+lean/ThreePathPfaffians.lean	947
+decision/testing-semilocal-decomposition-on-coupled-guarded-hole-choices	947
+passage/bccae615772f2341	947

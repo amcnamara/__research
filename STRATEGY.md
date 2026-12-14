@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:43 UTC · Recovering the holes after parity elimination
+
+[Keep affine couplings external](branches/recovering-choice-paths-after-every-parity-is-eliminated.md#what-is-lost-on-the-first-coupling) when isolating local zero sets. Even one diagonal parity precludes a decomposition into independent blocks. When the equations already absorb the parities, recover the rank-two combinations, reconnect the overlapping paths and restore the affine relations.
+
 ## December 14, 15:43 UTC · What the two partial totals cost before a cubic filter
 
 [The conditional PSD calculation](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) uses separate positive semidefinite factorizations at each syndrome. Integrating over ranks gives a quadratic entropy charge. Retain the later permission alone when one common prefix projector is available. This is a sampling tool. A class conclusion would require a uniform witness transfer.

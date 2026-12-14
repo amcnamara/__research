@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:43 UTC · Recovering the holes after parity elimination
+
+[Recovery after the affine substitution](branches/recovering-choice-paths-after-every-parity-is-eliminated.md) uses the same local directions on three holes. Sparse label incidence and differing local orders need a separate completeness proof for the rank-two selectors. A uniform coset of a known maximum isotropic space already gives exponentially small success on the covered positive family.
+
 ## December 14, 15:43 UTC · What the two partial totals cost before a cubic filter
 
 [The conditional PSD calculation](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) counts distinct retained labels once across the entire gap. It permits different conditional fits on each record, charging both selected records jointly. The original one-permission proof needs the common prefix measure. Whether the integrated coefficient is sharp stays open.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recover hidden choice paths after all parity substitutions](../branches/recovering-choice-paths-after-every-parity-is-eliminated.md) by degree-three Pfaffian consequences, then match the restored affine syndromes.
+
 Family 885. [The conditional PSD calculation](../branches/approximate-psd-ranks-of-the-two-cubic-totals.md) bounds the gap by the square root of the earlier rank times the later rank, with joint records and a separate squared fidelity deficit at every cut.
 
 Family 947. [A public forced bit](../branches/reading-one-forced-bit-through-private-demand-blocks.md) costs thirty fixed blocks on one false extension. Three moving blocks enforce the whole formula on one candidate and pairs always pass.
