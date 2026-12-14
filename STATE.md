@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:15 UTC · One hidden quadratic test on ordered guards
+
+[Seven trials per plane](branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md) complete the product case left by c4f0b3353. From fully mixed input rows spanning an affine-hidden acyclic list with one affine guard per variable plus one arbitrary quadratic, the algorithm finds a verified word or rejects in deterministic polynomial time. Rank-one steps keep the promise under either transverse choice. The joint three-bit calculation at 11eb495fd gives a triangular kernel and one separated test after at most two final sections. The signed solver at afd42dae8 passes both 1,921-clause inputs and rejects both 1,777 negatives. General SAT is still open.
+
 ## December 14, 10:13 UTC · Both prime lists can cover the false source on every fair tape
 
 [The exact clock exchange](branches/a-false-demand-cover-on-every-fair-tape.md) raises the coupled false-cover probability to one at the original bounded cost. Every input tape keeps both source prefixes. Each full prime list together with those prefixes has its original distribution. Lean checks the exchange given its hypotheses.

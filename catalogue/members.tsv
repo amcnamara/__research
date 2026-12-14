@@ -15630,3 +15630,10 @@ experiments/check_every_clock_tail_by_counting_the_prime_lists_directly.py	947
 lean/FullPrimeClock.lean	947
 decision/a-false-demand-cover-on-every-fair-tape	947
 passage/2a5cbaa436988dcd	947
+branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md	947
+experiments/choosing_two_affine_factors_by_their_common_difference.py	947
+experiments/testing_every_small_plane_before_a_public_factor_pin.py	947
+experiments/checking_the_two_crossing_factors_on_mixed_public_triples.py	947
+lean/TwoTransverseFactors.lean	947
+decision/choosing-a-safe-factor-when-the-extra-readout-is-a-product	947
+passage/6a306b9da5bdf6ca	947

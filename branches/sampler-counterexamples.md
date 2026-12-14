@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Taking the largest remaining slice can lose the promise](seven-directions-per-plane-for-one-hidden-quadratic-test.md#which-choice-matters). A six-bit system has fourteen words. A factor restriction retaining ten leaves only derivative ranks zero, three and four, excluding a triangular span plus one test. Both safe transverse restrictions retain nine words. On two bits a first crossing choice can be empty even though the second solves the system.
+
 [One fixed random-site kernel at each temperature](what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md#a-growing-obstruction-even-on-the-full-row-set). On a connected ring at exact exterior degree, the whole walk has exponentially small native passage through every retained control history from the hot state. The masks repeat, so this family does not have the random socket geometry. A public majority of the pair signs gives zero loss. The four-cell bare print has literal scores 0 and 986 at identical whole profiles and cutoff 765.
 
 [Two signed hidden guard orders](reading-a-hidden-quadratic-test-on-ordered-guard-equations.md#checks-on-public-instances). Each 1,793-clause example has 79 primary words. Nested, hidden binary, private pair and odd block searches decline and polar splitting cannot recover the mask. The support test gives 1749 and the public solver verifies both. On an implication path on ten variables the old direction search fails after one pin even with the readout supplied. Pairing affine labels gives word 724.

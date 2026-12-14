@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:15 UTC · Test row differences before pinning a factor
+
+[Take the kernel of a difference](branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md#rank-one-needs-no-branch). Independent row deletions may all lose the hidden ordering. Rank-one removal preserves it up to the one original extra row. At a rank-two stop, the earliest coefficient occurring in a guard factor or the fixed readout factor sees a plane with at most three independent directions modulo periods. The public reader only needs one useful plane.
+
 ## December 14, 10:13 UTC · Both prime lists can cover the false source on every fair tape
 
 [The exact clock exchange](branches/a-false-demand-cover-on-every-fair-tape.md) pairs forbidden digit outcomes at opposite ends of the unit interval, even after reserving a quarter of the available copies at some symbols. This permits an exact correction for the incomplete period. Separate tests can still miss the false formula despite seeing both source prefixes.

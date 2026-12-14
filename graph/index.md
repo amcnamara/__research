@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Seven directions per plane complete the hidden product case](../branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md). Rank-one steps preserve a triangular guard span with at most one exception. One trial plane has a triangular kernel and at most seven nonzero displacements modulo periods. On either covering section just one known quadratic remains.
+
 [The exact clock exchange](../branches/a-false-demand-cover-on-every-fair-tape.md) checks all capacities at lengths one and two and covers every fair tape using an exchange of complete lists.
 
 Family 947. [Joint block reads](../branches/how-many-joint-block-reads-can-miss-a-false-cover.md) cost linearly many probes for the multiplier oracle on the fixed false formula. Exact small-set laws, finite fair clock, bounded coherent access and larger sufficient union thresholds are separate.

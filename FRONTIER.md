@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:15 UTC · More than one fully mixed condition
+
+[The single hidden test](branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md) now admits a deterministic witness search with no order supplied. The next difficulty is keeping a separate known acceptance polynomial live under the rank-one pins while reducing a second hidden condition. More than one unknown product can also increase the rank of the first useful direction. Neither the bound for one test nor the supplied-order decision argument covers that search.
+
 ## December 14, 10:13 UTC · Both prime lists can cover the false source on every fair tape
 
 [The exact clock exchange](branches/a-false-demand-cover-on-every-fair-tape.md) leaves the independent joint guarantee intact. Any test of one complete list together with both prescribed source prefixes has exactly the same law under this construction. Which joint observations suffice remains a separate question.
