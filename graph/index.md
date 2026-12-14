@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Joint disclosure on a measured cubic tree](../branches/charging-only-joint-record-information-on-a-cubic-tree.md) uses [the cost of selecting a private tuple](../lean/SelectedTreeRecords.lean) and [conditional edge tables on masked arms](../experiments/charging_only_joint_record_information_on_a_cubic_tree.py). A fixed number of record reads can miss all of the retained information.
+
 Family 947. [Two prescribed matching marks after projection](../branches/keeping-both-marks-after-the-graphic-quotient.md) can be settled by one-bit calls on independently varying components. Arbitrary two-mark matching still embeds under the six-component projection promise.
 
 Family 947. [Decision faces on activations](../branches/decision-faces-for-the-public-clause-activations.md) give a precision criterion. The rounded factors have one extra coordinate, with exact products at the smaller shift.

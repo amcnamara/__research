@@ -16394,3 +16394,8 @@ experiments/comparing_two_marks_after_the_same_signed_choice_projection.py	947
 lean/TwoColourMenuLifts.lean	947
 decision/choosing-duplicate-and-square-offers-under-two-supplied-parities	947
 passage/4af1ea4c769c0a57	947
+branches/charging-only-joint-record-information-on-a-cubic-tree.md	885
+experiments/charging_only_joint_record_information_on_a_cubic_tree.py	885
+lean/SelectedTreeRecords.lean	885
+decision/charging-only-joint-record-information-on-a-cubic-tree	885
+passage/b165c313e211f42c	885

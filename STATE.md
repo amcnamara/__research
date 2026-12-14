@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:29 UTC · Edge records on a tree of measured cubic totals
+
+[The tree estimate with separate edge records](branches/charging-only-joint-record-information-on-a-cubic-tree.md) charges only the joint information revealed by the selected boundary, conditional on its names. With every fixed tuple of fewer than $k$ records private about the retained label, the sum of unfiltered conditional informations is at least $`(3/2-o(1))pH\log_2\min(k,H)`$ for growing $`\min(k,H)`$ and $`m/p`$ polynomial in $H$. Three uniform masked arms give zero edge cost despite privacy for every pair of records.
+
 ## December 14, 16:29 UTC · What remains after recovering both directions
 
 [Independent changes of matching components](branches/keeping-both-marks-after-the-graphic-quotient.md) recover every attainable two-bit mark deterministically with one-bit tests when at least two components vary. Projected duplicates can be tested by forcing a pair of lifts. A single varying component can have exactly three totals even when six other components force the recovered projection.

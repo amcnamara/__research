@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:29 UTC · Pay for the chosen boundary once
+
+[Encode the edge names separately](branches/charging-only-joint-record-information-on-a-cubic-tree.md#the-code) from the prices and label rank. Each chosen list uses its original unfiltered marginal table given the edge record. If small fixed tuples are private, truncate large selections and pay the index entropy. Binning by the retained label's surprise before choosing a threshold controls overflow even when the field is much larger than the effective support.
+
 ## December 14, 16:29 UTC · What remains after recovering both directions
 
 [Select a maximum independent set of actual changes](branches/keeping-both-marks-after-the-graphic-quotient.md#when-independent-changes-fill-the-mark-space), taking at most one per component. With $h$ binary marks this either covers the whole feasible affine hull or leaves fewer than $h$ components after quotient. A remaining general test admits one-sided polynomial witness recovery by signed Pfaffians.
