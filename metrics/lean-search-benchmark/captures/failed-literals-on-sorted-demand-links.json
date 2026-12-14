@@ -1,0 +1,13 @@
+{
+  "id": "failed-literals-on-sorted-demand-links",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a monotone q-bit link with last bit false, show guessing only the next unfixed bit at either endpoint fills the whole link in the tested branch. Strip all wrong residues one at a time by ordinary propagation and such failed literals; prove strict depth at a raw header.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-unit-propagation-from-the-selected-demand-sites",
+    "captured_at": "2026-12-14T12:15:03+00:00",
+    "head": "c70daf0f54942f16b81701cb5d7edb5759130350"
+  }
+}
