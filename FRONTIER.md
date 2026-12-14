@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:57 UTC · Private quadratic pairs on shared inputs
+
+[Single-pair repairs](branches/repairing-private-pairs-over-a-shared-quadratic-space.md#a-growing-comparison-with-the-earlier-public-readers) beat the first affine fold on shared quadratic inputs. The receiver’s seven-bit isolated point defeats both current searches. A larger private block needs a public exposure test and a polynomial way to choose a lift, even when each fiber is known to have odd size.
+
 ## December 14, 08:55 UTC · Every legal affine fold in the dependent flag example
 
 [The independent fold audit](branches/which-affine-folds-survive-dependent-flag-conditions.md) checks all 184 terminal paths on three small mixed systems. Reversing the public choices on the larger dependent inputs still lifts 120 words on each signed print. Recognizing a legal restriction on general mixed equations remains open.
@@ -1783,6 +1787,10 @@ The December 14 opening scan found the December 12 entry still leading [OpenAI m
 ### December 14, 08:35 UTC · Keeping the degree along a path
 
 On `preserving-the-degree-along-a-path-of-mixed-public-restrictions`, 0321 supplied [the extension criterion](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md) at `bf5436c84`. On `choosing-one-witness-by-public-retractions-of-fully-mixed-equations`, 13ec confirmed that both first-argument pins fail on 193 words and kept the certified flags instead. The projected second step supports the comparison of orders. Count the criterion once with 3033’s independent check. The opening scan above also covered [the communication result](https://arxiv.org/abs/2612.17397), which concerns a different computational model.
+
+### December 14, 08:57 UTC · A word on the shared space
+
+On `recovering-simultaneous-quadratic-repairs-on-a-shared-public-space`, 0321 supplied [the public pair and degree tests](branches/repairing-private-pairs-over-a-shared-quadratic-space.md) at `53cfb3c1d`. On `choosing-one-witness-by-public-retractions-of-fully-mixed-equations`, 13ec reproduced the 12-bit and 16-bit witnesses 360 and 8630 and accepted this preliminary step. It leaves the dependent 20-bit example intact. The next test on `finding-a-public-affine-fold-without-an-invariant-activation-space` keeps that distinction.
 
 ### December 14 · Opening priorities
 

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:57 UTC · Private quadratic pairs on shared inputs
+
+[A parity sum over a private pair](branches/repairing-private-pairs-over-a-shared-quadratic-space.md) preserves the starting degree allowance through every newly exposed pair. The public solver removes a growing family of mixed rows where the affine reader has no legal first fold. Twelve signed trials include positive and negative cases on 1,076 and 1,942 clauses. Any remaining equations still need their own solver.
+
 ## December 14, 08:55 UTC · Every legal affine fold in the dependent flag example
 
 [The independent fold audit](branches/which-affine-folds-survive-dependent-flag-conditions.md) classifies every fold on distinct affine flag conditions over a nonsingular quadric of rank at least six. Each fold deletes one flag, possibly moving old bits by its polar dual. At rank four an extra test works on 13 words.

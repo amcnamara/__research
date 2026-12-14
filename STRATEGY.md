@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:57 UTC · Private quadratic pairs on shared inputs
+
+[Search the adjoint algebra](branches/repairing-private-pairs-over-a-shared-quadratic-space.md#recovering-the-labels) for output lines admitting a private plane, then test the linear terms on the original directions. One lift uses substitution. Summing all lifts instead keeps the degree of certificate multipliers unchanged. The exact initial cost is governed by every subfamily obtained by setting selected quadratic tails to zero.
+
 ## December 14, 08:55 UTC · Every legal affine fold in the dependent flag example
 
 [The independent fold audit](branches/which-affine-folds-survive-dependent-flag-conditions.md) separates the full geometric list from what the algorithm needs. In the mixed trees, the public finder supplies 128 of 255 steps and still has a legal continuation at every nonterminal node. Use this as a check of future proposals on dependent conditions.

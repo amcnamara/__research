@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Repair private pairs on shared inputs](../branches/repairing-private-pairs-over-a-shared-quadratic-space.md) using the adjoint algebra and the actual affine terms. Parity sums over the repairs preserve the static degree allowance. Its starting cost equals the worst subfamily cost.
+
 [The independent fold audit](../branches/which-affine-folds-survive-dependent-flag-conditions.md) classifies the possible directions and tests, compares the entire trees to the public proposals and checks both signed lifts.
 
 Family 947. [Diagonal pairs and hidden exchanges](../branches/reading-the-two-common-zero-exchanges-through-normalized-diagonal-forms.md) give distinct marker decisions on the reference pair. A third exchange requires information beyond signed column frequencies.

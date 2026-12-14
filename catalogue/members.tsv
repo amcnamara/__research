@@ -15378,3 +15378,9 @@ experiments/check_all_affine_moves_against_the_public_directions.py	947
 experiments/verify_dependent_product_words_after_reversing_fold_choices.py	947
 decision/which-affine-folds-survive-dependent-flag-conditions	947
 passage/3e253d33c5c5e9b6	947
+branches/repairing-private-pairs-over-a-shared-quadratic-space.md	947
+experiments/repairing_private_pairs_on_a_common_quadratic_space.py	947
+experiments/checking_the_static_cost_of_every_private_subfamily.py	947
+lean/QuadraticRepairTrace.lean	947
+decision/recovering-simultaneous-quadratic-repairs-on-a-shared-public-space	947
+passage/be1282feea45cc62	947
