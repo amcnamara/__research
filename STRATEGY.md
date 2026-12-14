@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:29 UTC · Control the actual product after a complemented substitution
+
+[Charge both proof lines](branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md#the-proof-rules). If the mapped multiplication gives $`Q=(1+x)P`$, the intermediate product $`xP=P+Q`$ fits the same degree even when $P$ is at the cap. Preserve literal names separately for a monomial bound and pay for opposite pairs by complementarity.
+
 ## December 14, 08:27 UTC · Count the shared triple and interpolate one measured bit per entry
 
 [Shared sign and measured score check](branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) uses $`q(q-1)`$ measurements per trial. Multiply the binary form by the transpose of the field scaling and reindex the slopes by Frobenius. Interpolate at the unpadded label length $L$ after allowing $L-1$ nonzero slopes with zero frequency. This reduces the field and call requirements once a score gap is available.

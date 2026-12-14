@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:29 UTC · The printed cost of a single wrong choice
+
+[Signed projection at thirteen](branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md) gives $`d\le D\le\max(23,d)`$ for the binary polynomial calculus degree $d$ of a pinned formula and degree $D$ after printing. For the switched graph pigeonhole formula a wrong bit can require exponential PCR size in the number of pigeons. All 225,171,667 ternaries of a small four-pigeon instance left precisely four pigeon clauses and thirty exclusions. That instance checks the map. Growing hardness uses the graph expansion theorem.
+
 ## December 14, 08:27 UTC · Count the shared triple and interpolate one measured bit per entry
 
 [Shared sign and measured score check](branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) at `4ca57d1f` confirms the joint law for two phases. Rehashing each label preserves single means but changes the four-sign product from $141/256$ to $275/512$. The ideal signal of the three other labels at twenty rows has magnitude below $`8\cdot10^{-12}`$ before the finite field error. A separate two-state example approaches equality in the stopped verifier bound.

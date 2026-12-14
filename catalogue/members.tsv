@@ -15290,3 +15290,8 @@ branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md	947
 experiments/check_shared_chain_signs_and_measured_witness_scores.py	947
 decision/what-a-shared-chain-hash-reveals-about-three-other-labels	947
 passage/1970b59753eda26a	947
+lean/BinaryPinSubstitution.lean	947
+experiments/check_binary_pin_degree_on_a_fixed_prime_thirteen_host.py	947
+branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md	947
+decision/transport-pinned-binary-degree-through-the-fixed-prime-print	947
+passage/8238e2055f00ef8c	947

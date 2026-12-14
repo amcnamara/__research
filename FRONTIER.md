@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:29 UTC · Selecting a branch beyond binary degree
+
+[The fixed prime printer](branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md) retains the false switch obstruction for binary polynomial calculus. A public producer may select the right branch directly. A test that instead rules out the wrong branch should identify its additional inference, for example a global test on the transformed window errors. The degree comparison concerns the signed indicator print.
+
 ## December 14, 08:27 UTC · Count the shared triple and interpolate one measured bit per entry
 
 [Shared sign and measured score check](branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) leaves the construction of a measured score on all satisfiable formulas open. For two phases, off-target triples now have a fixed small charge plus field error. Compare both with total absolute path weight before inferring a witness from a gap.
