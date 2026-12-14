@@ -1,0 +1,13 @@
+{
+  "id": "paired-output-from-frozen-later-controls",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a finite ordered Boolean word, every position is either computed from a fixed control and later flags, or is paired with a strictly later copy at which the binary XOR fully determines this earlier flag. Equality of paired XORs under identical later-copy controls implies equality of all flags by maximal disagreement. Freezing earlier physical flags gives the converse injection for the remaining copies with a fixed response.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-paired-decoder-columns-under-interleaved-affine-permissions",
+    "captured_at": "2026-12-14T11:32:55+00:00",
+    "head": "9fde0c0f94b3bac80d07bf87d31b902c94fa0d32"
+  }
+}
