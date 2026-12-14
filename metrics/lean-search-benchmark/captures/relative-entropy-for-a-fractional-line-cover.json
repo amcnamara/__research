@@ -1,0 +1,13 @@
+{
+  "id": "relative-entropy-for-a-fractional-line-cover",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a probability μ on finite X, let w x > 0 dominate μ-mass of every incident line. Suppose ν is a probability supported where fractional line weights λ sum to ≥ 1, with total L > 0. Prove ∑x ν x log(μ x/(ν x * w x)) ≤ log L. This charges a record's overlap surprisal against its relative entropy in the observable cubic collision test.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/detecting-the-cubic-information-cost-from-heralded-output-collisions",
+    "captured_at": "2026-12-14T16:24:29+00:00",
+    "head": "e0e3822d53e3500e3d8864c38cd65199577b1af5"
+  }
+}
