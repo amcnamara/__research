@@ -1,0 +1,13 @@
+{
+  "id": "centered-pair-of-lifted-dense-groups",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For functions u,v: ι→ℕ with u i<3 and v i<5, existence of bounded d i≤13 with (d i+1)%3=u i and (d i+1)%5=v i is equivalent to no simultaneous zero. Prove the CRT construction commutes with whole group reflection d↦13−d, and deduce common zero under block substitution.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/certifying-a-common-zero-and-extending-its-absence-on-the-reindexed-demand-groups",
+    "captured_at": "2026-12-14T08:23:45+00:00",
+    "head": "848059f59169ba07454db8b4aab88536256d07af"
+  }
+}
