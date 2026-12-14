@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:18 UTC · What the anonymous witness translations leave open
+
+[The deterministic norm graph](branches/aligning-private-rows-to-graph-rays-with-no-block-names.md) has a polynomial interpretation in both directions on the modified generator. The reader still needs a coloring on the graph it reports. Finding one from general inputs and proving mixed rank at every size of the original generator remain open.
+
 ## December 14, 12:14 UTC · Where a simultaneous clock misses
 
 [The two certified clocks](branches/one-return-clock-for-single-and-touching-signed-sat-checks.md) both miss a three-check component by more than .03847 in squared norm on the intended continuous history. Whether all admissible clocks at 1,134 changes must miss some component remains open. A spectral return on selected components still leaves the original witness problem.

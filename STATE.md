@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:18 UTC · Two anonymous norm matrices suffice for both witness translations
+
+[The recovered graph and its private rows](branches/aligning-private-rows-to-graph-rays-with-no-block-names.md) take a supplied three-coloring to two complete kernel words without block labels, sign data or quotient maps. The matrices share physical positions. The modified deterministic generator has this guarantee at every production size. The original scaled systems pass the required rank check.
+
 ## December 14, 12:00 UTC · Fix both check matrices before seeing the formula
 
 **The deterministic construction now covers every formula, history and trial of a bit at a given size, with polynomial check support.** The earlier uniform construction giving linear support required a successful random draw. The earlier deterministic guarantee was logarithmic. In the [new reduction](branches/one-uniform-pair-for-all-clause-activations.md) at `a03e3998`, every nonzero check in either row space has weight greater than $`N^{c/(4c+2)}/64`$ on $N$ common coordinates, for each fixed positive integer $c$. Each nullity is $`N/100`$. Changing a clause activation changes one prescribed ternary right side. The task is to find two affine solutions over the fields of three and five elements that never vanish together.

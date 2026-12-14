@@ -16147,3 +16147,9 @@ experiments/scoring_a_common_return_clock_on_signed_sat_words.py	947
 experiments/three_checks_at_the_common_signed_sat_clock.py	947
 decision/testing-a-common-return-clock-on-single-and-touching-signed-checks	947
 passage/8d276a6394704a4d	947
+branches/aligning-private-rows-to-graph-rays-with-no-block-names.md	947
+experiments/lifting_a_coloring_on_two_anonymous_signed_norm_systems.py	947
+experiments/check_physical_covers_after_hiding_every_norm_block.py	947
+lean/AnonymousPrivateTails.lean	947
+decision/lifting-a-coloring-on-two-anonymous-signed-norm-systems	947
+passage/c40c08df3e3f5bc9	947

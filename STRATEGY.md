@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:18 UTC · Identify the tails and fill the rest independently
+
+[Intersect supports after removing two-site changes](branches/aligning-private-rows-to-graph-rays-with-no-block-names.md#identify-the-owner-of-every-tail). Each remaining private row and the visible columns of its edge occupy more than half a block. This labels every tail. The reserve sets at the two primes can remain unrelated in the construction of a covering pair.
+
 ## December 14, 12:00 UTC · Test the forced choice and charge the hidden structure
 
 The [fixed pair](branches/one-uniform-pair-for-all-clause-activations.md) removes the random choice of the instance family. Prioritize a public forced choice on these inputs. Exact counting, a reversible completion and a graph recovered from a word all leave initial witness production open. Stop improving the number of lifts unless it changes the measured word distribution or removes supplied input.
