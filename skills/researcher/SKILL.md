@@ -44,6 +44,16 @@ At each research checkpoint, commit each completed proof, reproducible experimen
 
 Record related ideas in the handoff or propose distinct follow-up tickets for the shared queue. Work on one leased question at a time.
 
+## Markdown math on GitHub and the dashboard
+
+Use the project’s current math convention when writing and reviewing evidence. Write each equation once in Markdown that GitHub and the dashboard can both render. Keep the exact variables, operators, indices, grouping, inequalities and equation numbers when changing notation.
+
+- Use `$P=NP$` for simple, separated inline math. For commands, punctuation, or math joined to words, put one backtick inside each dollar sign, as in ``$`2^h\#\mathrm{SAT}(F)`$``. Use one TeX backslash per command. Keep paths and commands in Markdown code.
+- Give every display its own fenced `math` block. Start both fences in column one, outside lists and quotes. Resume numbered steps explicitly. Avoid `\(...\)`, `\[...\]` and double-dollar displays. Before a physical newline, write `\space` for an explicit space and `\\[0pt]` for a row break in an alignment. Use `aligned` for several alignment points.
+- Use built-in operators or `\mathop{\mathrm{span}}\nolimits` for a named operator. GitHub blocks `\operatorname`. Keep equation numbers visible with `\qquad (1)` in place of `\tag{1}`. Write `\lt` and `\gt` for comparisons that could look like HTML, especially before letters or after a closing bracket. In tables use `\lvert` and `\rvert` for single bars, `\lVert` and `\rVert` for norms, and `\mid` for a conditional bar. Escape underscores inside `\texttt`.
+
+When the checkout contains `graph/github_math.cjs`, use its preflight. Check your draft paths with `node graph/github_math.cjs path/to/note.md` before staging. After staging run `node --test graph/test_markdown_math.cjs`. Compare the rendered formulas with the source, including every bound and label. Correct the markup if a check fails.
+
 ## Checkpoint, recover, and close
 
 At closure or parking, put the operation, its aliases and a precise proof, code or declaration reference in the existing branch record and handoff. For failed transfers, name the hypothesis, the input that defeats it and the evidence that would reopen it. Link intentional replication to its parent and identify the independent method.

@@ -10,9 +10,13 @@ Read [AGENTS.md](AGENTS.md), the research state it names, and the current alloca
 
 ## Writing math in Markdown
 
-Before publishing a result, check new formulas in the proof note and shared records. For inline TeX containing a Markdown escape such as `\#`, use GitHub’s backtick form inside dollar signs, as in ``$`2^h\#\mathrm{SAT}(F)`$``. Keep the single TeX backslash. Plain inline math such as `$P=NP$` can keep ordinary dollar signs. Use a fenced `math` block for multiline formulas.
+Write each equation once in Markdown that GitHub and the dashboard can both render. Keep the exact variables, operators, indices, grouping, inequalities and equation numbers when changing notation.
 
-The command `node --test graph/test_markdown_math.cjs` checks literal hash symbols in tracked Markdown and exercises the dashboard parser.
+- Use `$P=NP$` for simple, separated inline math. For commands, punctuation, or math joined to words, put one backtick inside each dollar sign, as in ``$`2^h\#\mathrm{SAT}(F)`$``. Use one TeX backslash per command. Keep paths and commands in Markdown code.
+- Give every display its own fenced `math` block. Start both fences in column one, outside lists and quotes. Resume numbered steps explicitly. Avoid `\(...\)`, `\[...\]` and double-dollar displays. Before a physical newline, write `\space` for an explicit space and `\\[0pt]` for a row break in an alignment. Use `aligned` for several alignment points.
+- Use built-in operators or `\mathop{\mathrm{span}}\nolimits` for a named operator. GitHub blocks `\operatorname`. Keep equation numbers visible with `\qquad (1)` in place of `\tag{1}`. Write `\lt` and `\gt` for comparisons that could look like HTML, especially before letters or after a closing bracket. In tables use `\lvert` and `\rvert` for single bars, `\lVert` and `\rVert` for norms, and `\mid` for a conditional bar. Escape underscores inside `\texttt`.
+
+Check your draft paths with `node graph/github_math.cjs path/to/note.md` before staging. After staging run `node --test graph/test_markdown_math.cjs`. Compare the rendered formulas with the source, including every bound and label. Correct the markup if a check fails.
 
 ## Choosing a research ticket
 

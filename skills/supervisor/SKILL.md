@@ -73,6 +73,18 @@ Give the synthesis researcher a separate ticket tied to a live owner's missing p
 
 If a project uses formal verification, count a proof ticket toward the route that needs its result. Promote a precise reduction, reusable lemma or decisive counterexample when its verification would change a downstream decision. Use the project's declaration, build and assumption checks. A conditional proof leaves its unproved bridge on the frontier.
 
+## Markdown math on GitHub and the dashboard
+
+Relay the project’s math convention at staffing checks. Apply it to reviewed notes, summaries, and publication records. Write each equation once in Markdown that GitHub and the dashboard can both render. Keep the exact variables, operators, indices, grouping, inequalities and equation numbers when changing notation.
+
+- Use `$P=NP$` for simple, separated inline math. For commands, punctuation, or math joined to words, put one backtick inside each dollar sign, as in ``$`2^h\#\mathrm{SAT}(F)`$``. Use one TeX backslash per command. Keep paths and commands in Markdown code.
+- Give every display its own fenced `math` block. Start both fences in column one, outside lists and quotes. Resume numbered steps explicitly. Avoid `\(...\)`, `\[...\]` and double-dollar displays. Before a physical newline, write `\space` for an explicit space and `\\[0pt]` for a row break in an alignment. Use `aligned` for several alignment points.
+- Use built-in operators or `\mathop{\mathrm{span}}\nolimits` for a named operator. GitHub blocks `\operatorname`. Keep equation numbers visible with `\qquad (1)` in place of `\tag{1}`. Write `\lt` and `\gt` for comparisons that could look like HTML, especially before letters or after a closing bracket. In tables use `\lvert` and `\rvert` for single bars, `\lVert` and `\rVert` for norms, and `\mid` for a conditional bar. Escape underscores inside `\texttt`.
+
+When the checkout contains `graph/github_math.cjs`, use its preflight. Check your draft paths with `node graph/github_math.cjs path/to/note.md` before staging. After staging run `node --test graph/test_markdown_math.cjs`. Compare the rendered formulas with the source, including every bound and label. Correct the markup if a check fails.
+
+At publication, run `node graph/github_math.cjs --check-previews`. If a long source has changed, refresh its GitHub reading pages with `node graph/github_math.cjs --write-previews` and verify again. Preserve the original text of digest-indexed graph passages.
+
 ## Preserve the project’s research tree
 
 When the project maintains a research tree, reread its publication instructions in `SUPERVISOR.md` on each full audit. Publish the clickable HTML at the project’s stable path. Carry forward every research direction, including branches outside the current strategy. Link each new attempt to its parent, record what was tested, its scope, the outcome or reason progress stopped, and evidence at the reviewed revision. Preserve prior entries and evidence when a branch is corrected, deferred, superseded or reopened. Distinguish a proved failure from a priority change, a conditional barrier, and an unresolved test. Run the project’s retention check and commit and push the updated tree with the audit. A quiet interval with an identical tree needs no artifact-only commit.
