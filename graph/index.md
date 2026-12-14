@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Conditional measurement entropy](../branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md) on the full SAT pivot allows arbitrary correlations inside both banks. [The coefficient inequality](../lean/EntropyOfOnePivotPhase.lean) and [the true signed tilt](../experiments/one_full_phase_for_both_native_sat_banks.py) exclude passage from one near-linear power after every complement-even star phase on the genuine typical input.
+
 Family 947. [Order independence of physical old zeros](../branches/when-evaluation-orders-disagree-on-a-zero-pad.md) allows arbitrary internal bases and no named evaluation addresses, given sufficiently many unlabelled zero pads and the physical block partition.
 
 Family 947. [Every complete demand word discloses the masks](../branches/what-every-complete-demand-word-discloses-about-the-masks.md) proves $`\Theta(N^2)`$ clause reads even given a feasible logical solution, with an exact one-coefficient comparison on signed addresses.

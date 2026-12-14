@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:02 UTC · A complete local SAT cost as a quantum phase
+
+[A complement-even table at every pivot](branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md) can correlate both banks. Even after that preparation, a single power of length $`o(N\log N)`$ from the hot state has negligible verified passage at the next cold cell on typical successful signed lifts. The eligible conditional cost exceeds 2.81394 versus less than 2.81360 for a hit after allowed edits. This includes centered omitted tables with real coherences.
+
 ## December 14, 11:01 UTC · Recover physical zeros with all individual addresses hidden
 
 [A set of unaddressed zero pads](branches/when-evaluation-orders-disagree-on-a-zero-pad.md) suffices when its size exceeds the number of complete upper coefficients. Shortening identifies all zero pads by local rank. An accepted field twist may rotate the graph in public coordinates, but every accepted order recovers the same old zeros in physical coordinates. Block boundaries and a correspondence between the two primes are still supplied.

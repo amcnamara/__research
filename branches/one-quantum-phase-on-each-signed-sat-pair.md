@@ -1,5 +1,7 @@
 # One quantum phase on each signed SAT pair
 
+[The full-pivot extension](entropy-after-one-quantum-phase-per-signed-sat-pivot.md) replaces pair independence by an entropy estimate for arbitrary complement-even phases on each whole pivot.
+
 A single power of length $`o(N\log N)`$ still has **negligible native passage** on the typical noisy lift. Give every exterior pair in the original clauses its own angle, chosen after reading the signs and the retained equations. The [whole-parity argument](a-long-uniform-scan-with-phases-on-every-full-sat-parity.md) loses its symmetry. Instead, every other omitted partner of an endpoint attenuates its response. The sum of squared pair correlations in the local comparison law is at most the number of sites.
 
 This permits a measurable coherent signal. In the [repeated cycle](a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md) many row occurrences in fact have the same partner. There they add coherently, and the proof below fails.

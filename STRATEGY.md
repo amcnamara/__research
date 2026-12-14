@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:02 UTC · Conditional entropy on a phased star
+
+[Changing one local measurement](branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md#replacing-one-measurement) allows all other outcomes to be correlated. The loss of conditional entropy is bounded by the external attenuation squared times the local squared coherence deficit in bits. Exclude one largest contributor per site from testing, while keeping that phase in the dynamics. Then use the original signed loss tilt.
+
 ## December 14, 11:01 UTC · Validate the image even when the order is ambiguous
 
 [Two test polynomials](branches/when-evaluation-orders-disagree-on-a-zero-pad.md#the-unknown-order-away-from-the-pads) force any surviving twisted evaluation to vanish or respect the proposed point. One test handles finite points and the other covers a possible pole. The short old relations then exclude contamination of either layer, including the final partial coefficient.

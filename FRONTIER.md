@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:02 UTC · Reload the retained walk
+
+[The joint phase result](branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md) concerns one long power. With the original parity phase, test a fresh load after the first power, retaining the entire first work output. Check whether a low-energy input to the second stage appears at equal or adjacent temperatures, and price the joint final verifier event.
+
 ## December 14, 11:01 UTC · Hide the graph block boundaries
 
 [The unaddressed pad reader](branches/when-evaluation-orders-disagree-on-a-zero-pad.md) can try a constant number of individual assignments at a time because all physical blocks are available. Restore fully named zero pads and ask whether the remaining coordinate groups can be recovered from restrictions of the kernel. A boundary exchange matters only through the actual old answer.
