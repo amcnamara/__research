@@ -15442,3 +15442,9 @@ experiments/check_public_translations_after_resolving_flag_values.py	947
 lean/ResolvingMixedFlagLabels.lean	947
 decision/finding-a-public-affine-fold-without-an-invariant-activation-space	947
 passage/7039e291fa08aef3	947
+lean/TwoPrimeClosureSupports.lean	947
+experiments/check_field_multiplication_on_intersecting_prime_closures.py	947
+experiments/check_a_guarded_prime_program_under_both_switch_pins.py	947
+branches/one-false-pin-for-local-real-and-dynamic-field-tests.md	947
+decision/guard-the-prime-closures-against-dynamic-multiplication	947
+passage/7be471b18bdb9f20	947

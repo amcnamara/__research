@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:17 UTC · What can a dense affine restriction communicate?
+
+[The combined test](branches/one-false-pin-for-local-real-and-dynamic-field-tests.md#combining-the-tests) allows exact integer equations with zero expected square to enter every field. The reverse move from an arbitrary dense modular line remains unavailable. For an affine restriction in one field, a useful test is whether low-degree consequences can force other systems to remove every common local assignment.
+
 ## December 14, 09:17 UTC · When one flag must be cleared first
 
 [The simultaneous proof](branches/finding-an-affine-retraction-when-the-active-forms-mix.md#why-only-the-core-polars-remain) uses the ability to clear a flag while leaving every other bit alone. In a nested presentation, a later flag may be cleared only once its predecessors are zero. Test whether the public affine labels still give a safe first pin without computing a translation for every proposed label. Compare the cost of supplying the translation with that of finding one word, and check which degree allowance survives a whole path.

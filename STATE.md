@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:17 UTC · Dynamic field multiplication after real support pruning
+
+[One false switch](branches/one-false-pin-for-local-real-and-dynamic-field-tests.md) on the same prime-thirteen print survives repeated messages over any fields and local positive semidefinite tests. This works up to a fixed multiple of the cube root of the number of printed clauses. The hard inner instance uses expanding order-29 relations. The satisfying setting is still easy to find on the recovered quotient.
+
 ## December 14, 09:17 UTC · The active forms can mix with a hidden flag
 
 [One witness from mixed quadratics](branches/finding-an-affine-retraction-when-the-active-forms-mix.md) at bf6e70acf no longer requires invariant activation spaces. Assume that each hidden flag can be cleared separately and that the old solution set has no affine move and only a bounded number of quadratic relations. The exact public degree-two space then suffices to choose an affine restriction at every step. The deterministic reader solved two 1,975-clause signs in eight steps and rejected both 1,959-clause controls. The earlier separated filter also worked on those positives. No arbitrary SAT algorithm follows.

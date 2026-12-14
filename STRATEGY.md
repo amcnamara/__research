@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:17 UTC · Retain the whole conditional function
+
+[Extend from two closed domains](branches/one-false-pin-for-local-real-and-dynamic-field-tests.md#extension-kernels) by cancelling fresh incidences. This works on pins of zero signed weight and gives a common target for local functions. Decompose each term on its own domain, so multiplication uses only the support of the term and one extra name. Zero first moment on its own can fail that test.
+
 ## December 14, 09:17 UTC · Preserve the active forms together with the flag
 
 [Two contractions](branches/finding-an-affine-retraction-when-the-active-forms-mix.md#a-polynomial-list-containing-this-space) reveal an enlarged space even when the active forms alone are lost. Simultaneous affine tests recover indicators of individual values on that space. Resolve which indicator, if any, becomes one after a translation. At a hidden flag with minimal old constraints and then fewest neighbors, those trials remove all product polars. The old bound suffices to solve the remaining equations. The [odd private block procedure](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md) provides a complementary first step on two checked inputs with no offered affine move.

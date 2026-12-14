@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A common false pin](../branches/one-false-pin-for-local-real-and-dynamic-field-tests.md) survives real support pruning, integer tables and dynamic polynomial calculus in any number of fields with bounded local communication. Conditional extension commutes across intersecting closed supports. The reader can still find the good switch directly.
+
 [Find a retraction when the active forms mix](../branches/finding-an-affine-retraction-when-the-active-forms-mix.md). Two contraction spaces expose the missing flag together with its active forms. Resolving disjoint affine indicators leaves only the bounded core polar rank at a minimal flag. Hidden simultaneous clearance and exact quadratic vanishing data still matter.
 
 Family 947. [Mixed parity records](../branches/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records.md) reduce the reverse estimator cost to the ambiguity remaining after public parity tests. A controlled change of discarded basis measures a Forrelation probability. [One signed term](../lean/SingleHistoryPrice.lean) can cost more than a calculation reusing entire rows and columns.
