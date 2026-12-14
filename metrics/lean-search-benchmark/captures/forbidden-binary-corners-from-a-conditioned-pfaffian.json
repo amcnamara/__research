@@ -1,0 +1,13 @@
+{
+  "id": "forbidden-binary-corners-from-a-conditioned-pfaffian",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "After conditioning on one hidden row, a Pfaffian reduces to f(x,y) with f(0,0)=0. For each forbidden corner (a,b), the affine multiplier 1+(1+b)x+(1+a)y isolates its indicator upon multiplication by f. Verify that this represents all excluded corners and gives a binary implication test at cost one multiplication.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-sparse-choice-paths-after-eliminating-label-parities",
+    "captured_at": "2026-12-14T15:54:13+00:00",
+    "head": "6620b4289436744f937cb43bbc30a30198556df8"
+  }
+}
