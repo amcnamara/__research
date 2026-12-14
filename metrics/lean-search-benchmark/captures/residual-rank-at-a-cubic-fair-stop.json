@@ -1,0 +1,13 @@
+{
+  "id": "residual-rank-at-a-cubic-fair-stop",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a finite Sidon set of binary labels inside a translate of a binary rank r subspace, prove cardinality squared bounded by twice the size of that subspace up to the diagonal correction. Combine with the natural logarithmic setting-cost telescoping when each stage has a list-bound fee q and adds at most 4U² q bits to the number of cases.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/stopping-the-greedy-slice-count-at-the-residual-cubic-label-rank",
+    "captured_at": "2026-12-14T11:40:03+00:00",
+    "head": "617447be729ef4e8e26e8e1693a90f0d88c3d068"
+  }
+}
