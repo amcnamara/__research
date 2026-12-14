@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:50 UTC · Recover every amplified position from a partial list
+
+[Shortening on known old-zero pads](branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md) recovers all evaluation addresses from at most twelve individual names and an unaddressed set of size three below the complete upper coefficient count. Seven named points suffice under the translation test. Both rounds allow independent internal changes of basis. The partition and the honest zero locations remain assumptions.
+
 ## December 14, 10:49 UTC · A forced demand answer has a matching clause-read price
 
 [One forced bit](branches/one-forced-demand-answer-under-a-private-exchange.md) at `36e057dd` requires $`\Theta(DN)`$ classical or coherent queries with arbitrary computation between reads. The two systems retain one live unit at each prime and relative check support greater than $`1/262144`$. The small printed pair has 140 joint words versus zero, two complete passes over 13,636,322 clauses each and 270 stale failures after the exchange. One constituent permits a spurious cover, so the lower bound concerns the algebraic promise on the combined family.

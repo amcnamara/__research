@@ -15770,3 +15770,9 @@ lean/SwappedDemandMark.lean	947
 experiments/check_the_forced_demand_mark_under_a_private_exchange.py	947
 decision/forcing-one-honest-mark-on-two-coupled-demand-bodies	947
 passage/7292b1e11714f2db	947
+branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md	947
+experiments/recovering_evaluation_positions_from_unordered_demand_pads.py	947
+experiments/check_reindexed_demand_positions_from_a_shortened_pad_set.py	947
+lean/SeparatingWrongDemandEvaluationPoints.lean	947
+decision/recovering-missing-evaluation-positions-from-labelled-demand-pads	947
+passage/f6c05274707d70c2	947

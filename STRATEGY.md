@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:50 UTC · Shorten first and test the anchor rank
+
+[The wrong-point calculation](branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md#at-every-other-point) needs just a proper subspace for the old contribution. A linear polynomial vanishing at the candidate can take every value at a different true point. No knowledge of that old direction or of the multipliers is needed in the algorithm.
+
 ## December 14, 10:49 UTC · Keep the promise on the actual answer
 
 [The private exchange](branches/one-forced-demand-answer-under-a-private-exchange.md) gives opposite forced replies while each prime remains separately feasible. It removes the need to infer the bit cost from a feasibility comparison with neither or both marks. A solver limited to a known sound draw of the original single-source reduction can still have a different cost.

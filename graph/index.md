@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two shortening passes](../branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md) recover all block positions from seven suitable names and the remaining unaddressed zero pads. Two names leave the tested puncture uninformative.
+
 Family 947. [The two opposing demand bodies](../branches/one-forced-demand-answer-under-a-private-exchange.md) use one live direction and force a single answer at $`\Theta(DN)`$ clause calls. The adapted support certificate keeps the original relative threshold after doubling. Both small physical words pass, with 270 failures after an exchange.
 
 Family 947. [Charging adaptive guesses](../branches/charging-adaptive-guesses-on-the-all-negative-fourier-transcript.md) uses a [Lean proof for every finite tree](../lean/AdaptiveFourierGuesses.lean) under a cylinder likelihood bound. A separate two-sided argument transfers the count to trials actually made. Guessing until success on sixteen equiprobable names exposes the wrong one-sided substitution.

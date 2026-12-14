@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:50 UTC · Withhold the last individual addresses
+
+[Anchor recovery](branches/recovering-evaluation-addresses-from-a-shortened-set-of-zero-pads.md) leaves a constant number of named inputs. Try guesses and retain a global image only if it has the right dimension. A field twist can change the order. The relevant question is whether it changes any old zero in physical block coordinates.
+
 ## December 14, 10:49 UTC · How much information is needed to write every private SAT variable?
 
 Grant [the forced marker](branches/one-forced-demand-answer-under-a-private-exchange.md) and even give away a logical solution. On one satisfiable demand body hold the pool data fixed while varying the row masks. Check whether every successful lift reveals each shifted literal through the actual color constraints, including zero coefficients and alternative flows. Price the entire allowed output set in the same coherent signed clause model.
