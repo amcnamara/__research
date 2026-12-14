@@ -1,0 +1,13 @@
+{
+  "id": "recover-a-signed-selector-space-modulo-unconditional-forms",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "K V Y : Type*, [Field K], [AddCommGroup V], [Module K V], L : Bool → Submodule K V, T : Set (Bool × Y → V), every T-generator is independent of the first bit or a row gate b v ∈ T with v ∈ L b, b : Bool, v : V, h : gate b v ∈ Submodule.span K T ⊢ ∃ u ∈ L b, (fun _ : Bool × Y => v - u) ∈ Submodule.span K T",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-word-through-oppositely-triggered-hidden-parity-graphs",
+    "captured_at": "2026-12-14T16:49:17+00:00",
+    "head": "1c9ea55bf3858f7fb1b8a60bd00809dd2a1696a9"
+  }
+}
