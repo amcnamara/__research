@@ -1,0 +1,13 @@
+{
+  "id": "retaining-corrected-mass-in-a-finite-fourier-generator",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem adjusted (l p w t : ℝ) (hl : 0 < l) (ht : 0 < t)\n    (hp : 0 ≤ p) (bound : |w| ≤ 2) (price : 2*l*p ≤ t) :\n    0 ≤ (1-l*p*w/t)/2 ∧ (1-l*p*w/t)/2 ≤ 1 ∧\n    t * ((1-l*p*w/t)/2) = (t-l*p*w)/2",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-public-sign-circuit-for-the-hidden-fourier-word",
+    "captured_at": "2026-12-14T10:48:50+00:00",
+    "head": "a4fcb81d0fbddd63f2bc9bc22f832597b9be555e"
+  }
+}
