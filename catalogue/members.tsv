@@ -16026,3 +16026,8 @@ lean/ForcedDemandScalars.lean	947
 experiments/check_unique_affine_and_four_homogeneous_covers.py	947
 decision/forcing-a-single-affine-lift-of-every-original-demand-cover	947
 passage/6f6283743643d405	947
+branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md	947
+experiments/compressing_many_dense_sign_phases_under_a_true_state_tail_bound.py	947
+lean/StablePrefixProjection.lean	947
+decision/compressing-many-dense-sign-phases-under-a-true-state-tail-bound	947
+passage/e752f7487f914198	947

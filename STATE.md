@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:47 UTC · Polynomially many dense sign phases
+
+[The repeated sampler](branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md) now runs for polynomially many phases at bounded real cut rank in a common order. It requires small tails in the true Schmidt spectra at the ends of the steps. No assumption on the spectra of approximations is needed. Under that promise on YES, inverse-polynomial verified mass would already give an RP algorithm.
+
 ## December 14, 11:46 UTC · One field cover per named satisfying assignment
 
 [Forcing every auxiliary digit](branches/one-affine-cover-or-four-homogeneous-covers.md) gives exactly one affine lift and four homogeneous lifts, tight for separate linear projections with nonzero quinary nullity of the projection. Both check spaces keep the power support bound and one-percent nullity. At width 500 all 224 nonzero message pairs fail, then 14 or 56 of the 3,375 choices survive. Erasing each of the three scalar comparisons raises a fiber to six, six or eight.

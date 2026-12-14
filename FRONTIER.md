@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:47 UTC · The cost of intermediate measurements
+
+[Step-end Schmidt control](branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md) suffices for a long unitary computation. An adaptive version would need to charge low-probability measurement histories at their correct mass through later choices of phases. A pointwise conditional error can be large even when the total state error is small.
+
 ## December 14, 11:46 UTC · What the full signed printer adds to one field cover
 
 [The unique affine pair](branches/one-affine-cover-or-four-homogeneous-covers.md) does not control the number of complete signed words. Price all token placements, link sums, charge solutions and private gate choices. Test whether a fixed local addition can equalize these counts without removing any legal old word or changing the activation costs. Distinguish an exact projection of the altered law from an algorithm for finding its first sample.

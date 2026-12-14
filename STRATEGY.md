@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:47 UTC · Compress one side, compare on the other
+
+[Keep directions of the approximate state](branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md#an-additive-estimate-for-a-projector) until the omitted operator norm is small. Split the true state on its right singular subspace for the argument only. The old error inside the removed left space combines with the unchanged error orthogonally, leaving only an additive rank and tail cost. Round basis columns before projection and the final core at the end.
+
 ## December 14, 11:46 UTC · Pay for the extra digits on one tag
 
 [Ten, one and three residues](branches/one-affine-cover-or-four-homogeneous-covers.md#every-active-message-loses-outside-the-reserve) suffice to force every active norm message to lose outside a reserved fifteenth of the quadratic columns. Two ternary and four quinary positions per extra direction within that reserve force the digit to zero on covers. This preserves the original exponent and constant. At the field stage, counting covers of the uniform fixed affine systems now counts the named assignments exactly.
