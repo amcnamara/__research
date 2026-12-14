@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:42 UTC · Can public SAT clause probes hide a forced answer?
+
+Grant [the many-row bound](branches/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row.md) and the exact printed layout. Couple two bodies through one marker, with opposite honest source signs. Exchange one ordinary and one planted draw. Test which mark is forced after the exchange, retaining the cost of both systems, the affine check support and every signed address. Separately determine how much the private packet vertices of a full word disclose even when an honest logical solution is given.
+
 ## December 14, 10:42 UTC · Certify the equation span before searching for a word
 
 [Fixed-count recognition](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md) also accepts 13,631 inconsistent three-bit spans at budget two. A growing number of extra affine equations puts pressure on both product recovery and the cost of the final readout.

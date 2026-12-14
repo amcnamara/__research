@@ -15748,3 +15748,9 @@ lean/OriginalGuardKernelLift.lean	947
 experiments/checking_projected_guard_certificates_on_original_rows.py	947
 decision/recovering-an-ordered-subspace-before-the-two-condition-witness-search	947
 passage/eb4000d6eafcca13	947
+branches/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row.md	947
+experiments/masking_private_demand_rows_with_public_anchor_checks.py	947
+lean/MaskedDemandReadBudget.lean	947
+experiments/check_sparse_sign_reads_on_masked_demand_rows.py	947
+decision/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row	947
+passage/23c54013f4c66883	947

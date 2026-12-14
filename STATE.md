@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:42 UTC · Masked demand rows have a matching clause-read bound
+
+[The anchor equations](branches/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row.md) at `a30a794a6` give $`\Theta(DN)`$ classical or coherent signed clause calls for satisfiability of the enlarged formula with $D$ blocks and $N$ groups. Public right sides and the full feasible sets survive. Among 1,048,576 tiny coefficient subsets, none distinguish through nine entries. Five actual coherent sign calls have probability gap $`256/6561`$. The scaled 260 rows all invert and all 1,536 offsets persist. Computation after reading is unrestricted.
+
 ## December 14, 10:42 UTC · Certify the equation span before searching for a word
 
 [The minimum number of extra quadratic rows](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md) is decidable up to every fixed threshold on arbitrary input, including inconsistent lists. The certificate gives independent affine flags, their activations and the exact combinations of the original rows.

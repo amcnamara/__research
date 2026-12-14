@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:42 UTC · Separate decision, a forced marker and a complete printed word
+
+[Masking by anchor checks](branches/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row.md) makes the decision query price sharp with $`\Theta(N^2)`$ masking bits. It is enough to recover the underlying multipliers to decide. The two distributions typically permit both markers or neither. The mask choices still enter the signed flow variables. For witness applications require a promise enforcing the requested bit, and distinguish retrieving it from writing the rest of the formula.
+
 ## December 14, 10:42 UTC · Certify the equation span before searching for a word
 
 [Keep the variables through every branch](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md#recognition-in-the-ambient-cube). Reverse rank-one deletions with their exposing directions. At a projected kernel the unchanged ordered list costs one further supplement on return. An accepted chart separates the remaining tests for ordered evaluation.

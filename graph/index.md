@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Many masked coefficient observations](../branches/hiding-a-private-demand-symbol-from-sparse-reads-of-a-row.md) price feasibility at $`\Theta(DN)`$ classical or coherent SAT clause queries. Physical sign interference distinguishes the small two-point laws at the first possible query. The forced-marker and complete-word questions remain separate.
+
 Family 947. [Certify an ordered subspace before testing satisfiability](../branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md). At a fixed allowance the original row selectors and the least number of supplementary equations can be recovered even on inconsistent systems.
 
 Family 947. [Scaled projected graphs](../branches/reading-a-coloring-through-independently-scaled-old-edge-quotients.md) yield a checked coloring with shared edge labels. [Reading the words first](../branches/choosing-the-edge-matches-after-reading-two-given-words.md) attains the sharp adaptive label budget in one batch.
