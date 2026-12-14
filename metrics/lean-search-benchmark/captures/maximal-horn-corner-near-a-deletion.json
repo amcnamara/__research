@@ -1,0 +1,13 @@
+{
+  "id": "maximal-horn-corner-near-a-deletion",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "F : Type*, [Field F], I : Type*, [DecidableEq I], z b : I → Bool, G : Set ((I → Bool) → F), S N : Set I, silent : ∀ f ∈ G, ∀ i ∉ N, f (flip z i) = f z, member : corner S b ∈ Submodule.span F G, bad : ∃ i ∈ S, ∀ j ∈ S, j ≠ i → z j = b j ⊢ ∃ i ∈ S, i ∈ N",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-a-horn-orientation-through-redundant-hidden-triples",
+    "captured_at": "2026-12-14T16:10:53+00:00",
+    "head": "c8462c89d1cc4e7487b03a328382e3fd951cb2aa"
+  }
+}
