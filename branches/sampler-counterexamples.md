@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A growing number of released SAT partners](growing-numbers-of-released-partners-in-a-signed-sat-walk.md). Reusing the site with fresh arc work after retaining the actual partner gives exponentially small native passage on typical noisy lifts even at every fixed stage exponent below four fifths and near-linear total clock.
+
 [Two long powers after the public eighth-root SAT phase](a-second-long-walk-after-releasing-the-signed-sat-arc.md). Raw partners permit a polynomial comparison with the measured site law. The specified coherent releases preserve the spectral exclusion on a typical lift. Both charge the complete success and failure records.
 
 [One mistaken affine link](recovering-hidden-polar-components-before-ordering-the-guards.md#what-the-recovered-order-changes) between two of three paired groups merges four pieces. Splitting that cluster again on the 36-bit mixed example leaves four tests and a verified word. A quadratic bridge in the 12-bit control instead produces an inseparable support whose excess exceeds the chosen bound despite 36 solutions.

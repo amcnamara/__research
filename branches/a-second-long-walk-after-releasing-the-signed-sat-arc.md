@@ -1,5 +1,7 @@
 # A second long walk after releasing the signed SAT arc
 
+[A growing sequence of raw releases](growing-numbers-of-released-partners-in-a-signed-sat-walk.md) is covered at sublogarithmic total continuous time by a multiplicative moment estimate on disjoint verifier balls.
+
 **Two near-linear powers still give negligible native passage on the typical noisy lift.** Use the hot state with the public eighth-root phase, load a fresh walk for each power, and take either of the two adjacent temperatures at each stage. Retaining the partner word, replacing it by the move direction, and unloading the first row can give very different second inputs. We price all three, including measured return and failure.
 
 ## Procedure and scope
