@@ -1,0 +1,13 @@
+{
+  "id": "turning-one-hidden-flag-off-by-a-public-affine-map",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem exchange {P : Type} (Y : P → Prop)\n    (off move : P → P) (flag h : P → Bool)\n    (clear : ∀ x, Y x → flag x = true → Y (off x))\n    (fold : ∀ x, Y x → h x = true → Y (move x))\n    (off2 : ∀ x, off (off x) = x)\n    (comm : ∀ x, off (move x) = move (off x))\n    (off_h : ∀ x, h (off x) = !h x)\n    (off_flag : ∀ x, flag (off x) = !flag x)\n    (move_flag : ∀ x, flag (move x) = !flag x) :\n    ∀ x, Y x → flag x = true → Y (move x)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-one-witness-by-public-retractions-of-fully-mixed-equations",
+    "captured_at": "2026-12-14T08:41:22+00:00",
+    "head": "937ce89f69682cd437f73b888a6a9ed4081764c5"
+  }
+}
