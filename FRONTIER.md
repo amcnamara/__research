@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:32 UTC · When the retained equations meet the phase
+
+[On the signed cycle](branches/a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md) the actual hot kernel with unused phase sites gives a mixture of opposite rotations on local tests. With active retained sites the simple characters may no longer be eigenvectors. Test a public starting phase on the real retained heat bath. Control spectral spread, the full work outcome and the probability of passing after private completion.
+
 ## December 14, 10:31 UTC · Can public check combinations hide a multiplier from scattered clause calls?
 
 Grant [the fixed signed layout](branches/one-private-demand-block-behind-a-numbered-clause.md) at `81a378afd`. In the common-zero comparison add $d$ public ternary anchors with old value zero and retain quinary cover there. Charge each changed anchor against the independent probability estimate. Test whether random combinations of the public anchor equations keep every sparse observation of each residual row independent of its multiplier, even after observing portions of many rows. Stop at a collective leak or a matching retrieval bound.

@@ -15700,3 +15700,9 @@ lean/FixedSignedCopies.lean	947
 experiments/check_private_blocks_on_a_fixed_signed_clause_layout.py	947
 decision/reading-one-physical-clause-from-a-private-demand-block	947
 passage/56616919fae71262	947
+branches/a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md	947
+experiments/long_heat_bath_power_on_a_frustrated_signed_cycle.py	947
+experiments/verified_outputs_of_a_long_scan_on_overlapping_prism_pairs.py	947
+lean/LongScanCutoff.lean	947
+decision/testing-a-long-coherent-power-on-a-signed-heat-bath-restriction	947
+passage/85bc36d0860eaa0d	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:32 UTC · A long uniform scan crosses the native cutoff
+
+[An odd sign on a cycle](branches/a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md) forces at least one failed pair. Applying a phase for each failure and running one linear power of the walk yields two limiting bands. Half the words pass the numbered verifier despite a linear number of pair failures. Direct or dephased passage is exponentially rare. A simple classical path gives a perfect assignment on the same family. The phase acts on sites missed by pruning.
+
 ## December 14, 10:31 UTC · All variable addresses stay fixed when a demand multiplier changes
 
 [The signed clause reader](branches/one-private-demand-block-behind-a-numbered-clause.md) at `d7aee9e0` gives $`\Omega(D)`$ classical and coherent lookups to decide the enlarged base SAT instance on $D$ blocks. Every private symbol can be read in $`2s`$ calls, where $s$ is its digit count. All unsigned triples agreed at both tested lengths, ten assignments passed full signed checks and 530 numbered reads recovered 53 symbols on the scaled layout. This concerns base-clause queries. Neither a forced mark nor an unrestricted computation bound follows.

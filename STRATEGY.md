@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:32 UTC · Check a local walk comparison at the scale of the score
+
+[After the full work readout](branches/a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md#why-the-work-gives-two-rotations), the angle difference of two nearby modes determines a local observable. Even when the average pair failure stays exactly half, the empirical score can separate into two bands. Charge enough joint tests to control both tails before using local averages to claim passage.
+
 ## December 14, 10:31 UTC · Charge both addresses and literal signs
 
 [Fixed positive and negative copies](branches/one-private-demand-block-behind-a-numbered-clause.md) remove the whole-prefix length dependence of the earlier clause stream. Any slot reads at most one private multiplier. The unmasked digit rows still reveal that multiplier from $`2s`$ public anchor positions. A stronger lower bound needs to control what many partial row observations can reveal together.

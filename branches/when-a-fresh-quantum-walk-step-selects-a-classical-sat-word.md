@@ -1,5 +1,7 @@
 # When a reloaded quantum walk selects a classical SAT word
 
+[One long power](a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md) reaches limiting passage one half with a public phase on overlapping pairs. The unused phase sites permit a classical contraction of this output.
+
 **One step per fresh load has a direct classical comparison on every signed row.** A balanced controlled step followed by readout of both branches has exactly the site probabilities of a lazy classical scan. Even with a controller that keeps quantum memory and chooses when to move, a classical path can match inverse-polynomial native success up to a polynomial factor at a fixed number of temperature switches. This remains true through logarithmically many extra coherent steps between reloads.
 
 Two coherent steps can already beat the simplest comparison, which holds half the time and otherwise advances twice. They lose to always taking two ordinary lazy steps on the two numbered controls. An additional phase marking the passing set gives a different test. On a compressed instance it almost attains the general factor of five for two steps at the actual verifier, starting at probability below $`10^{-120}`$. It gives no efficient witness search.
