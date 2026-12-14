@@ -1,0 +1,13 @@
+{
+  "id": "three-color-untagged-affine-pair",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For f g : Fin 3 → Fin 3 with hf : Function.Injective f, hg : Function.Injective g, apart : ∀ i, f i ≠ g i, show ∃ a b c : Fin 3, a ≠ 0 ∧ b ≠ 0 ∧ (∀ i, f i = a*i+c) ∧ (∀ i, g i = a*i+c+b). The two maps pair anonymized line colors on opposite sides of a ternary shift.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-all-ternary-shifts-on-untyped-normalized-demand-forms",
+    "captured_at": "2026-12-14T09:14:54+00:00",
+    "head": "a5ed382a5a536b7d05ab3d66181e1c7170c176dc"
+  }
+}
