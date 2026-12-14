@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:18 UTC · Information exposed by a chosen layout
+
+[The sharp order for measured cubic totals](branches/charging-information-on-a-tree-of-measured-cubic-totals.md) assumes one fixed tree and the exact output. The all-tree result lies between leading coefficients three halves and two. If the observer has a separate transcript at each edge, it could change the marginal lists available to the receiver. Individual independence from the label need not imply joint independence. The measured law still needs a separate transfer to a coherent procedure or to a hard family of verified witnesses.
+
 ## December 14, 16:15 UTC · The signed Hall proof without a supplied chart
 
 [The signed Hall proof without a supplied chart](branches/compiling-the-failed-matching-from-the-numbered-clauses-alone.md) closes the rooted Hall exit under the stated border hypothesis. A failed perfect matching on a graphic menu system can have no odd label requests at all. Its barrier would have to supply a different set of parity demands before the same count proof applies.

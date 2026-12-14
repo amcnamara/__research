@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:18 UTC · Find a region with predictable exterior sums
+
+[Orient each low-cost edge](branches/charging-information-on-a-tree-of-measured-cubic-totals.md#a-region-with-predictable-boundary) from the predictable side. A smallest head side has a local root even when no single root works globally. Give expensive edges zero length in that region. Consecutive balls charge each nonanchor edge at most once. A finite split into unequal lists saves one third of the boundary description. Integer addition of the list ranks would require an extra hypothesis.
+
 ## December 14, 16:15 UTC · The signed Hall proof without a supplied chart
 
 [The signed Hall proof without a supplied chart](branches/compiling-the-failed-matching-from-the-numbered-clauses-alone.md) removes knowledge of the generator map from the binary count proof. Verify each recovered indicator on its whole local menu and derive its products in degree three before compiling the matching cut. The public writer reaches the old depth bound on the full hole family. This is a proof system comparison.

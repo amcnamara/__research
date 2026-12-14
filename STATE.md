@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:18 UTC · A tree saves a power of the measured information cost
+
+[On any fixed subcubic tree](branches/charging-information-on-a-tree-of-measured-cubic-totals.md) the unfiltered mutual informations of the two partial totals sum to at least $`(3/2-o(1))pH\log_2 H`$ at success $p$, growing retained entropy $H$ and leaf count divided by success polynomial in $H$. A balanced tree attains leading coefficient at most two on uniform cubic labels. At 1,024 field bits a single rare law costs above 997.95 bits on a caterpillar and below 67.74 on a balanced tree. The tree theorem covers arbitrary dependence, including three repeated copies of each flag.
+
 ## December 14, 16:15 UTC · The signed Hall proof without a supplied chart
 
 [The signed Hall proof without a supplied chart](branches/compiling-the-failed-matching-from-the-numbered-clauses-alone.md) gives a polynomial proof writer at the rooted matching exit with a complete quadratic border. All 18 negative traces replayed, and their positive siblings extend to the same new gates. The connected controls have four demands and five places, with four demands restricted to three places. Both signs cost product depth two.
