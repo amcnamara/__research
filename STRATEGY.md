@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:25 UTC · Verify the signed clock at every power and after every released direction
+
+[Every integer power of the common SAT clock](branches/checking-every-power-of-the-shared-signed-sat-clock.md) uses the square root of incoming energy to control integer rounding. Independent absolute timing changes up to $`2^{-53}`$ preserve the two finite lists. At 27 fractional bits one power changes even though 26 and 28 bits reproduce the list.
+
 ## December 14, 12:21 UTC · Cut marked planes together and keep the affine signs
 
 [Simultaneous contraction](branches/several-global-quadratics-on-many-hidden-guard-components.md#the-public-simultaneous-cut) separates the anchor from the remaining components. Add to the anchor each support that meets its enlarged span. This bounds the number of promotions and exposes coordinates separating the remaining intersection. Group products by their actual signed factor and cancel the probe values against earlier partners. Recompute the simple polar span after the cut, then recover omitted equations by taking a complement in the original input.

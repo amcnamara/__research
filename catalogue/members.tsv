@@ -16165,3 +16165,8 @@ experiments/comparing_one_and_two_cuts_across_mixed_guard_components.py	947
 lean/SimultaneousPolarCuts.lean	947
 decision/separating-two-global-quadratics-across-hidden-guard-components	947
 passage/4343e67057f2e3fa	947
+branches/checking-every-power-of-the-shared-signed-sat-clock.md	947
+experiments/check_integer_powers_and_all_directions_of_the_shared_clock.py	947
+lean/CommonClockTiming.lean	947
+decision/checking-every-power-of-the-shared-signed-sat-clock	947
+passage/ac37f2b98a7a6885	947

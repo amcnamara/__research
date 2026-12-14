@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:25 UTC · Verify the signed clock at every power and after every released direction
+
+[Every integer power of the common SAT clock](branches/checking-every-power-of-the-shared-signed-sat-clock.md) certifies all 2,268 integer powers on 239 sites throughout both fitted boxes. Direct movement and reflection with all outcomes give high ground probability but about .472437 native passage. Each of the eight sectors has complete words at losses 826 and 828.
+
 ## December 14, 12:21 UTC · Several hidden quadratic tests across many ordered components
 
 [The public reader](branches/several-global-quadratics-on-many-hidden-guard-components.md) at `df46697c5` now covers any fixed number of extra quadratic equations across independent hidden guard components with bounded individual excess. Total excess can grow. The counts of extra affine equations and independent crossing affine relations must be logarithmic. Deterministic processing recovers an order and all complementary tests. A randomized polynomial trial gives a verified word with probability at least three quarters on every covered positive input. This does not settle either project objective.

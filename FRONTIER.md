@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:25 UTC · Verify the signed clock at every power and after every released direction
+
+[Every integer power of the common SAT clock](branches/checking-every-power-of-the-shared-signed-sat-clock.md) confirms that the shared return governs a spectral diagnostic. The growing input still needs full energy calibration, and the typical verified hit at this stop remains exponentially small in a positive power of size.
+
 ## December 14, 12:21 UTC · What still costs extra equations
 
 [Several global tests](branches/several-global-quadratics-on-many-hidden-guard-components.md#recovering-groups-and-bounding-the-price) leave a bounded total number of missed products at fixed extra count. The price of an arbitrary proposed split can be larger than the number of chosen cuts. The independent comparison confirms two more missed lifts on the shared anchor. A next distinction is whether many omitted products can be charged locally without incurring one global test per component. A factor tree can now be acquired at logarithmic width given the factor presentation. Neither its width nor that presentation follows from the public hypotheses.
