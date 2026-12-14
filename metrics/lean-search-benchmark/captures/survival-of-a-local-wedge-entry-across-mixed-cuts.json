@@ -1,0 +1,13 @@
+{
+  "id": "survival-of-a-local-wedge-entry-across-mixed-cuts",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For two alternating rank two forms with identical entries between distinct blocks over the binary field, if the first projects injectively to the complement of each block, prove any nonzero internal entry of the first stays nonzero in the second by the four-term-coordinate Plücker relation on two inside and two outside positions.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/retaining-live-affine-tails-when-splitting-a-nonsimple-polar-cut",
+    "captured_at": "2026-12-14T12:21:25+00:00",
+    "head": "c2302a9c49af9fb8b687f406b1894ac272e2b0b8"
+  }
+}
