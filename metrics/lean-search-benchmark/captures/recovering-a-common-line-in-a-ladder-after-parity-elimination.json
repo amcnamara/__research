@@ -1,0 +1,13 @@
+{
+  "id": "recovering-a-common-line-in-a-ladder-after-parity-elimination",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over binary vectors, the image of D squared plus D and commutators from any generating set of operators contains the image of the same map on every sum. Can the coefficients of an infinitesimal preserver on a triangle after pinning force precisely a scalar and a square-zero map?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-the-common-direction-without-listing-all-rank-two-selectors",
+    "captured_at": "2026-12-14T16:09:12+00:00",
+    "head": "63bd576e246f9a0d4cbc7125f0eea6d7e8b7d8d9"
+  }
+}
