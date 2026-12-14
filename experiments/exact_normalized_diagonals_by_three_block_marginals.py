@@ -41,7 +41,7 @@ def pattern(n,m,p,a,b,c):
     return out
 
 
-def marginals(rows):
+def marginals(rows, *, serve=None):
     groups,deny=gate_space(rows)
     n=sum(map(len,groups))
     hi={}
@@ -79,8 +79,27 @@ def marginals(rows):
             f[i]=0
             for k in hi[i]-{i}: f[i]^=f[k]
     assert 0 not in hi, "empty normalized space"
+    ds = [f[i+1] for i in range(n)]
+    if serve is None:
+        return ds
 
-    return [f[i+1] for i in range(n)]
+    # The caller gets only scalar forms and M_ij in common coordinates.
+    # Incompatible pairs were omitted and therefore have value zero.
+    free = n+1
+    for i in sorted(i for _,keys in pair.values() for i in keys):
+        if i not in hi:
+            f[i] = 1<<free
+            free += 1
+        else:
+            f[i] = 0
+            for k in hi[i]-{i}:
+                f[i] ^= f[k]
+    def cell(x,y):
+        if x==y:
+            return ds[x]
+        x,y = sorted((x,y))
+        return f.get((x+1)*n+(y+1)+n,0)
+    return serve(ds,cell)
 
 
 def shift(q,k=None):
