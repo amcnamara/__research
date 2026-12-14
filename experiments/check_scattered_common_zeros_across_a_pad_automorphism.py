@@ -37,12 +37,12 @@ def translated(coeffs, width):
             for t in range(K) for c in range(width)]
 
 
-def instance(q, order, no_overlap=False):
+def instance(q, order, no_overlap=False, *, private_unit=False):
     fixed = (6, 7, 8, 9) if q == 3 else (2, 3, 4, 9)
     if no_overlap:
         assert q == 5
         fixed = (2, 3, 4, 5)
-    local = tuple(int(i not in fixed) for i in range(M))
+    local = units(M)[0] if private_unit else tuple(int(i not in fixed) for i in range(M))
     r = Random(80214+q)
     lower = Layer(q, D, units(M)[1:5], K)
     upper = Layer(q, D, units(M)[5:], K)
