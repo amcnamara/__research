@@ -1,0 +1,13 @@
+{
+  "id": "demand-fractional-translation",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "variable {F : Type*} [Field F] {a b c d x y z t h : F}\n(hx : (c * x + d)*(c * (x+1) + d) = a*d-b*c)\n(hy : (c * y + d)*(c * (y+1) + d) = a*d-b*c)\n(hz : (c * z + d)*(c * (z+1) + d) = a*d-b*c)\n(hxy : x ≠ y) (hyz : y ≠ z) (hxz : x ≠ z)\n⊢ c = 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-calibration-when-the-demand-groups-have-independent-signs",
+    "captured_at": "2026-12-14T10:13:35+00:00",
+    "head": "4c46dc9ccd6fdd615900ce4580eec6ec06f9dda7"
+  }
+}
