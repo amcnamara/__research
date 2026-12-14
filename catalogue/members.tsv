@@ -15617,3 +15617,9 @@ experiments/check_five_group_parity_blocks_on_both_signed_prefixes.py	947
 branches/explicit-parity-prefixes-on-the-guarded-prime-host.md	947
 decision/retaining-real-moments-on-an-entire-ordered-parity-circuit	947
 passage/1fc3fab43a9e1f84	947
+branches/how-many-joint-block-reads-can-miss-a-false-cover.md	947
+experiments/independent_block_reads_of_coupled_demand_multipliers.py	947
+lean/MaskedMultiplierBudget.lean	947
+experiments/check_paired_block_independence_on_planted_demand_covers.py	947
+decision/testing-cross-prime-independence-on-small-sets-of-multiplier-blocks	947
+passage/bf22cecadcbb785a	947

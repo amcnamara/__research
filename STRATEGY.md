@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:06 UTC · Price the observable in a common-zero comparison
+
+[Masking the paired evaluations](branches/how-many-joint-block-reads-can-miss-a-false-cover.md) shows a linear query requirement for multiplier oracles even with the other prime free. The proof allows coherent queries and retains the original bounded clock. The first missing transfer is a presentation of the actual normalized checks where one row depends on few hidden symbols. Keep any auxiliary matrix supplied to the solver explicit. Linear query cost alone permits polynomial computation.
+
 ## December 14, 10:06 UTC · Replace a prefix by its complete block signs
 
 [Condition each block](branches/explicit-parity-prefixes-on-the-guarded-prime-host.md#block-probabilities) with an adjusted law that preserves small product projections. Count enough private letters to remove a full density in one step. Equality of short Fourier expressions can then be verified inside a common closure.

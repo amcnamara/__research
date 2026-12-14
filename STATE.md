@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:06 UTC · Limited independence under the original clock
+
+[Joint multiplier reads](branches/how-many-joint-block-reads-can-miss-a-false-cover.md) at `3550daeb3` can preserve the complete opposite list and every $K$ requested blocks while giving a false source both first covers with overwhelming probability. Here $K$ counts complete upper coefficients. At four names $`K=176`$, hiding the difference from 88 coherent queries as well. With the exact individual products, independence at 9,327 paired blocks suffices for the old exponential bound. The genuine threshold is open between the two. Signed `76a8858ba` checks the one-versus-two-call distinction on three blocks and an exact reweighted law on five padding points. The oracle returns list symbols.
+
 ## December 14, 10:06 UTC · Both answers survive with every prefix gate visible
 
 [An ordered XOR circuit](branches/explicit-parity-prefixes-on-the-guarded-prime-host.md) on a positive fraction of the printed names still permits real moments of linear degree in the number of inner groups on either answer of the false switch. Larger blocks can preserve both growing gate degree and a growing order of the original law.

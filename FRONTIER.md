@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:06 UTC · From multiplier positions to actual rows
+
+At `3550daeb3` [masked false covers](branches/how-many-joint-block-reads-can-miss-a-false-cover.md) still have the correct joint law at linearly many multiplier positions. A row of the normalized matrix might combine many of those positions. Test whether fixed interpolation points and a public opposite list can support an ordered row basis computable one unknown block at a time, while leaving enough independent positions for the original soundness bound. Physical clause addressing would need its own check.
+
 ## December 14, 10:06 UTC · When the order can depend on the incidence
 
 [The prefix proof](branches/explicit-parity-prefixes-on-the-guarded-prime-host.md#mixed-expansion) requires expansion jointly with the chosen blocks. A block that collects all three letters of many source rows can violate this condition. A different argument is needed for incidence-dependent orders and shared gates across them.
