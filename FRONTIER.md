@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:47 UTC · What selectors change on the fixed support
+
+[Direct activation](branches/recovering-anonymous-charge-lines-without-a-global-satisfying-word.md) now needs only the unpinned normalized forms and oriented mark. This leaves the joint affine cover search open. For fixed-body printers check how the inactive selectors and active copies of the negative marker alter the visible multiplicities, particularly when the alternative activation changes only four header clauses.
+
 ## December 14, 09:46 UTC · One guard per variable survives every affine retraction
 
 [The one-guard degree proof](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md) supports the receiving direction search at `335b8dc06`. Unknown readout separation still matters when an affine product can represent the readout modulo the guard rows. A bounded running indicator checks proposed restrictions but supplies no general choice of them.

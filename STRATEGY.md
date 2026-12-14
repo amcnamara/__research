@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:47 UTC · Vary one honest packet at a time
+
+[Moving an imbalance along the links](branches/recovering-anonymous-charge-lines-without-a-global-satisfying-word.md#concentrating-the-unsatisfied-equations) makes every inspected torus honest for its four-term identities while all uninspected tori use local binary witnesses. This removes the global-solution requirement from both incidence proofs. Lean checks the total and single-defect arithmetic for both chain types.
+
 ## December 14, 09:46 UTC · One guard per variable survives every affine retraction
 
 [Test the readout](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md#one-calculation-for-a-whole-path) over an affine basis of legal reset forms for each proposed direction. Keep the unfiltered equations separate from the test. When a proposed pin admits no translation, a running indicator of bounded degree on the parent can still control proof cost.

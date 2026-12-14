@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recovery at impossible marks](../branches/recovering-anonymous-charge-lines-without-a-global-satisfying-word.md) gives both affine systems and the common site indexing on the direct fixed-matrix family. The private-label completion and the joint search have separate costs.
+
 Family 947. [Keep a separated readout live](../branches/keeping-the-readout-live-through-mixed-affine-restrictions.md) through an arbitrary path of certified affine restrictions using one dynamic degree-three calculation. Uncertified pins can require degree four.
 
 Family 885. [One readout above two guards](../branches/one-readout-above-two-affine-guards.md) permits bounded degree when the number of double flags on any path is bounded. At logarithmic depth, one pin can impose all the coloring tests.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:47 UTC · Anonymous charge recovery on direct NO instances
+
+[The direct affine source](branches/recovering-anonymous-charge-lines-without-a-global-satisfying-word.md) admits polynomial recovery of the two aligned check systems from the prescribed numbered layout even when both marker trials are impossible. For two actual triple masks, after granting the 767 unchanged rows outside three query or activation packets, each arm still has 27 or 125 solutions. Only one of the four joint trials passes. Its restored word satisfies all 40,615,714 clauses.
+
 ## December 14, 09:46 UTC · One guard per variable survives every affine retraction
 
 [Two covering sections](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md) describe an unknown ordered one-guard system. Any legal affine retraction preserves this description. With a separate quadratic readout, compute the vanishing quadratics once by degree-three polynomial calculus and transport them along the entire chosen path. An uncertified second restriction can lose a necessary relation.
