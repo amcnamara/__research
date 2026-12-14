@@ -1,0 +1,13 @@
+{
+  "id": "last-bit-rank-by-polar-contraction",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem lastBitRank (m : ℕ) (F K W : Type*) [Field F] [AddCommGroup K] [Module F K]\n    [AddCommGroup W] [Module F W] [FiniteDimensional F W]\n    (A : K →ₗ[F] W) (L : W →ₗ[F] (Fin (m+2) → F))\n    (D : K →ₗ[F] (Fin m → F)) (P : (Fin m → F) →ₗ[F] W)\n    (ha : Function.Surjective (L.comp A)) (hp : L.comp P = 0)\n    (b : F) :\n    m + 2 ≤ Module.finrank F (LinearMap.range (b • A + P.comp D)) ↔ b ≠ 0 := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-which-variable-choices-preserve-the-hidden-cubic-fibers",
+    "captured_at": "2026-12-14T16:02:46+00:00",
+    "head": "8d508624dac6788f05e95bd02b7d3dcdad93f700"
+  }
+}
