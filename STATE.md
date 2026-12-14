@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:01 UTC · One missing coordinate per group
+
+[The local witness reader](branches/after-one-private-coordinate-disappears-in-each-guard-component.md) starts from the restricted and mixed equations alone. One private affine restriction in each independent ordered component costs at most one local extra product. The public algorithm permits logarithmic crossing rank, bounded local deficiency and boundedly many surviving polar pieces per true group. Some larger joins work by direct certification. The randomized polynomial trial verifies the final word. This is a restricted search result.
+
 ## December 14, 12:00 UTC · One orientation of the native SAT score
 
 [A single native orientation](branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md) can bias a retained contact. Under genuine thinning its conditional spin bias after averaging at an unselected pivot is at most .00001748. The packed loss mean exceeds 2.81369 against a required 2.81355. This gives negligible passage on the typical signed lift for every common angle and a single cold power of length $`o(N\log N)`$, with all work and the earlier repairs.

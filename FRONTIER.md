@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:01 UTC · One missing coordinate per group
+
+[The grouping proof](branches/after-one-private-coordinate-disappears-in-each-guard-component.md#which-affine-links-to-keep-inside-a-group) leaves a gap when arbitrarily many fragments of each old group are coupled by dense affine links and mixed with short external links. The factor-tree method assumes its presentation survives. On intact components with two global quadratic tests instead, check whether independent changes of partner masks can preserve all original tests.
+
 ## December 14, 12:00 UTC · A common clock for two local returns
 
 [One native score orientation](branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md) does not recover a typical witness through one near-linear cold scan. For the separate [direction schedules](branches/what-direction-only-work-retains-across-many-signed-sat-walks.md), test whether a common clock can bring both isolated and touching checks down in energy at the first isolated return, 1,134 weight changes.

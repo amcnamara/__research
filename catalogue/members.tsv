@@ -16082,3 +16082,10 @@ experiments/passing_and_failing_orbits_of_a_single_native_sat_phase.py	947
 lean/BiasedPivotEntropy.lean	947
 decision/testing-a-single-orientation-score-on-the-signed-quantum-walk	947
 passage/fd54d7d8c486d215	947
+branches/after-one-private-coordinate-disappears-in-each-guard-component.md	947
+experiments/recovering_locally_restricted_guard_spaces_from_public_rows.py	947
+experiments/testing_the_split_and_join_rank_on_every_small_binary_space.py	947
+experiments/one_missing_flag_in_every_signed_guard_component.py	947
+lean/DiagonalActionsOnSimplePolarPlanes.lean	947
+decision/recovering-guard-components-after-a-private-affine-restriction-in-each	947
+passage/474ae2e614824a6c	947

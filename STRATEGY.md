@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:01 UTC · One missing coordinate per group
+
+[Recover the independent pieces](branches/after-one-private-coordinate-disappears-in-each-guard-component.md#recover-the-pieces-without-finding-products) from linear actions that take every polar back into the span. Group them by decreasing dimension of new supported affine relations. A spurious merge can strand another relation. Its charge is controlled by a projection of the short crossing space. Compute local words per parity contribution and assemble them by XOR.
+
 ## December 14, 12:00 UTC · Charge an orientation bias before translating the outputs
 
 [Symmetry over the raw thinning](branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md#average-over-the-design-before-fixing-the-print) controls the omitted contact without imposing fairness on fixed active neighborhoods. Correcting each marginal by an independent overwrite recovers the entropy argument. This requires the intrinsic signed target law and common phase tables.

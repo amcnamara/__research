@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Four private path closures](after-one-private-coordinate-disappears-in-each-guard-component.md#comparisons-on-actual-restrictions) yield 120 words after one odd parity. Each triangle needs one additional equation in an ordered presentation. The intact reader declines, while local tables also handle twelve triangles with 8386560 true words. In the two wider groups, ordering the strongest affine joins first leaves one crossing parity.
+
 [One native orientation on the signed SAT walk](pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md). At a fixed retained neighborhood the spin bias can be nonzero. Averaging the marks and accounting for the unselected center leaves negligible verified passage at one cold power on typical lifts.
 
 [Directional work through many SAT scans](what-direction-only-work-retains-across-many-signed-sat-walks.md). On the typical signed lift, a growing number of reloaded powers from one public score gives exponentially small verified mass up to 1,133 changes of temperature. The isolated spectral diagnostic can return at the next change while the earlier verified mass remains negligible.
