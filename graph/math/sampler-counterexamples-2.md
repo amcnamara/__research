@@ -2,7 +2,9 @@
 
 [All notes](README.md) · [Full source](../../branches/sampler-counterexamples.md) · [Part 1](sampler-counterexamples-1.md) · **Part 2** · [Part 3](sampler-counterexamples-3.md) · [Part 4](sampler-counterexamples-4.md)
 
-[Source line 951](../../branches/sampler-counterexamples.md#L951)
+[Source line 959](../../branches/sampler-counterexamples.md#L959)
+
+On the repeated alternating-head cycle, every one-head-translation-equivariant microscopic phase circuit through $`\sqrt{k}/2`$ cost layers has superpolynomial full native importance cost, with a coherent common anchor, polynomial trials, $k/8$ informed head edits and arbitrary other spins. The target gives two alternating words mass $`1-O(k^{-498})`$. A two-pulse proposal passes the source test, and a separate linear-depth native proposal with exact conditional completion has full cost at most $2e$. [Circuit class and printed controls](../../branches/alternating-heads-in-native-phase-circuits.md)
 
 On the connected native print of all cyclic consecutive positive ORs, squared raw polynomials below a computable degree fraction by a fixed margin have exponentially small verifier probability and exponential full importance cost under polynomial trials and arbitrary source-preserving completion. The fraction lies in $(0.00152043,0.00152536)$ per site. Above it by a fixed amount a projected block product passes with exponentially high probability. A closed-cycle Markov construction has exact source draws and scores at the displayed upper endpoint. [Full proof and checkable source laws](../../branches/the-critical-raw-degree-on-the-sliding-triple-cycle.md)
 
@@ -20,7 +22,7 @@ For the full cold law on these same disjoint triples, failure-polynomial mixture
 
 On the connected bounded-occurrence high-girth source, independently drawing singles or disjoint pairs from the specified zero-loss degree-linear pseudoexpectation on the all-positive YES gives exponential full importance cost. This survives polynomial retries, arbitrary raw-preserving completion and $`s/(64\Delta)`$ informed source edits at maximum occurrence $`\Delta`$. Opposite signings of the same scopes can share the full signed parity system and degree-linear source tensor across a genuine $26s$-bit partition gap. [Sampler class, two printers and matched physical controls](../../branches/linear-degree-zero-loss-on-the-printed-five-row-gap.md)
 
-[Source line 969](../../branches/sampler-counterexamples.md#L969)
+[Source line 979](../../branches/sampler-counterexamples.md#L979)
 
 On the original signed five-row reduction, connected perfect and gap-NO sources of bounded occurrence can have the same first $`c\log s`$ moments of failed ordinary clauses on the intact affine fiber. The full native log partitions differ by more than $18s$ bits. On distinct connected sources, conditioning a negative quadratic tilt produces passing native words beyond both existing parity-pin tests. [Source construction, information restriction and witness search](../../branches/tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
 
@@ -30,31 +32,31 @@ Invariant truth updates of radius $n/4$ on a connected signed YES family have ex
 
 On a second three-round path every jointly feasible word has weight $K/2$. Each of the two executable incoming full laws stays farther than $K/20$ parity edits from joint support with probability at least $`1-2^{-K/160}`$. The conclusion also holds for any two-round prefix at the separately proved $K/128$ radius and $`2^{-K/200}`$ error. [Full physical repair bounds](../../branches/sat-from-equal-weight-words-in-three-binary-matchings.md#two-exact-incoming-laws-and-repairs-after-sampling)
 
-[Source line 979](../../branches/sampler-counterexamples.md#L979)
+[Source line 989](../../branches/sampler-counterexamples.md#L989)
 
 At the physical weight $`2^{-256 V}`$, product-start coherent native cost layers with input-selected common angles have full reverse moment $`\exp[\Omega(S/(\log S)^{O(1)})]`$ for polynomially many candidates on a hidden globally decodable perfect compact cover at depth at most $`c\log\log S`$. The older logarithmic-girth control gives $`\exp[\Omega(\sqrt S)]`$ at a sufficiently small logarithmic depth. On the distinct genuine sign-balanced SAT reduction even one uniform cost pulse followed by unrestricted pivot repair and $N/30000$ exterior edits has exponential full cost. The independent-port upper outputs a verified word on the honest companion. [Physical cover proof](../../branches/coherent-anchor-pulses-on-matched-native-verifier-covers.md) · [Exact SAT-image channel](../../branches/the-source-law-after-one-literal-native-cost-pulse.md) · [Port protocol](../../branches/individual-anchor-ports-and-the-action-of-programmed-native-rotations.md)
 
-[Source line 983](../../branches/sampler-counterexamples.md#L983)
+[Source line 993](../../branches/sampler-counterexamples.md#L993)
 
 A uniform solution to any sign-selected ordinary-row basis on the tripartite cell chain passes fewer than $3S/32$ failed clauses with probability at most $`e^{-k/8192}`$ for $k$ fixed cells. Both five-row targets put at least $`1-2^{-18S}`$ on this event. A small linear budget of extra affine pins and arbitrary reporting edits preserves exponential full cost. On the rotated cell family the full odd syndrome carries zero orientation information. One quarter of the cells suffice for a verified word, and two literal signs per cell give an exact microscopic draw. Even $(2-1/1024)k$ arbitrary binary observations leave exponential full second moment on some signing. [All-basis proof](../../branches/odd-source-row-bases-on-satisfiable-high-girth-clauses.md) · [Sign-query bounds and exact sampler](../../branches/signs-needed-for-witnesses-and-samples-on-odd-row-cells.md)
 
 Allow arbitrary signed optimization within the selected parity fiber. Some connected fixed-girth satisfiable inputs still make a random sign-blind basis permit a passing word with probability at most $`e^{-n/11000}`$, where $3n$ is the source size in bits. A prescribed exponential library can miss the entire verifier event. Both constants are perfect and an identifiable full zero-right-side basis contains zero. [Optimal signed completion and native transfer](../../branches/optimal-signed-completions-inside-unsigned-parity-bases.md)
 
-[Source line 989](../../branches/sampler-counterexamples.md#L989)
+[Source line 999](../../branches/sampler-counterexamples.md#L999)
 
 Optimal component flips after protecting opposed pairs can still have exponentially small passage on a connected proper linear input of arbitrary fixed girth. For one signing every seed and every choice has a component exceeding $511/512$ of the sites, and the mixed-row inclusion persists over arbitrarily many rounds. On a distinct complementary signing a similar one-round bound uses actual uniform choices. The cold full physical moment is exponential after polynomial fair-seed retries. [Packet laws, high-girth cut and native event](../../branches/repairing-ordinary-clauses-by-flipping-protected-components.md)
 
 On a fixed high-girth linear source with both constant witnesses and $N=3n$ sites, every adaptive uniform-pair repair policy has passing probability at most $`2e^{-N/128}+2e^{-n/24576}+He^{-2n}`$ through $H$ rounds. A 48-row support core prevents gradual changes even when different vertices would be available on different histories. The 960-site Latin fixture freezes 959 named sites through every jump of at most 114 sites up to a global flip. [Growing obstruction and literal fixture](../../branches/persistent-relative-signs-in-protected-pair-repairs.md)
 
-[Source line 995](../../branches/sampler-counterexamples.md#L995)
+[Source line 1005](../../branches/sampler-counterexamples.md#L1005)
 
 For the printed one-edge heat bath on the connected YES corner family with $k=22230r$, every fixed penalty in the original decoding interval satisfies $`\limsup_{r\to\infty}\sup_{t\le T(k)}\Pr_{z^0}(Z_{t,1}=0)\le16/L\le2^{-84}`$ for every polynomial $T$. This holds at every original compiler strength and every legal private layout. The probability is for the actual physical update from the coherent wrong word. Its equilibrium first bit strongly favors zero, and the actual trajectory visits zero on the $`\eta^{-2}`$ sweep scale in the cold parameter. The 128 copy-majority words give a clean-block return of probability at least $`L^{-27500}\eta`$ even under adaptive microscopic fields. [All penalties and prescribed times](../../branches/a-quantitative-reset-at-the-full-cold-decoding-penalty.md) · [Marginal and first visit](../../branches/when-the-cold-parity-first-appears-and-when-it-is-read.md)
 
-[Source line 999](../../branches/sampler-counterexamples.md#L999)
+[Source line 1009](../../branches/sampler-counterexamples.md#L1009)
 
 Fix all marked planar edges and their four printed link types. On some connected YES wiring, every list of $T$ private-state words with wiring-independent marginals has passing probability at most $`4T(k/2+1)^2e^{-k/8192}`$, even after $k/128$ private edits and arbitrary completion. The full cold old-word moment is exponential for polynomial $T$. The actual signed attachments expose the planted private word. Separate commuting and noncommuting native cycle families admit exact full sampling using only edge-type counts for the planar join. [Native moment, exact sampler and printed decision obstruction](../../branches/counting-signed-edge-types-around-a-private-clause-cycle.md)
 
-[Source line 1003](../../branches/sampler-counterexamples.md#L1003)
+[Source line 1013](../../branches/sampler-counterexamples.md#L1013)
 
 At the original cold activity, two free-helper signings on the same typical dense stratified order favor different named geometric records. Even selecting one of $T$ draws with the competing signing's marginal, changing up to $n/4$ named records, and completing all other bits using the actual target costs at least $`2^{n/6}(1-2^{-n/6})^2/T`$ in full second moment. Reading the helper signs and using the exact four-phase sampler gives moment one on both printed laws. [Phase concentration, joint sampler and edits](../../branches/sampling-dense-triangle-laps-with-every-helper-signing.md)
 
@@ -62,35 +64,35 @@ On the positive-helper three-lap family, extensive geometry pins agreeing with o
 
 With half the names fixed to $`\alpha`$, requiring $k$ further non-$`\alpha`$ records at mutual distance 201 costs at least $`2^{31k-774}`$ expected retries from the aligned native law. A sampler using the locations and records instead has full moment one. It integrates small required components, samples the remaining component list with an exact rational correction and restores all private bits and joins. [Aligned rejection and the input-aware full sampler](../../branches/isolated-conflicting-records-on-dense-triangle-laps.md)
 
-[Source line 1011](../../branches/sampler-counterexamples.md#L1011)
+[Source line 1021](../../branches/sampler-counterexamples.md#L1021)
 
 On typical stratified all-$`A`$ orders the full native proposal has moment one, including on the simple expanders with the one-site and whole-lap bottlenecks below. It samples connected components of the joint deviations in all four phases, gives the remaining configurations a paid exhaustive branch, then restores three free start bits and the native joins. Ten complete draws through 1,224 printed clauses and 192 absolute microscopic atom checks exercised the construction. [Two wall bounds and the exact sampler](../../branches/four-phase-sampling-on-dense-frustrated-triangle-laps.md)
 
-[Source line 1015](../../branches/sampler-counterexamples.md#L1015)
+[Source line 1025](../../branches/sampler-counterexamples.md#L1025)
 
 Starting from equilibrium conditioned on either basin of the dense stratified all-$`A`$ family, alternating ordinary one-site updates with exact four-way whole-lap heat baths yields full native importance cost $`\exp(\Omega_t(n))/(T+1)`$ for a report by time $T$. This includes arbitrary completions of the visited private word. Pinning every ordinary helper to one gives normalized orbit flow at least $`1/(1+t^{-12})`$ on every printed layout. [Native orbit masses and basin comparison](../../branches/stationary-flow-of-whole-lap-private-orbits.md)
 
-[Source line 1019](../../branches/sampler-counterexamples.md#L1019)
+[Source line 1029](../../branches/sampler-counterexamples.md#L1029)
 
 On connected simple six-regular expander orders with $51n$ original proper clauses, the collapsed private-state heat bath has conductance at most $`(4/t)2^{-3n/5}`$ for all sufficiently large $n$. Every prescribed sequence of invariant one-bit moves from the displayed alternating word gives full native moment at least $`2^{n/2}/(T+1)`$ for a report of a visited state. This includes arbitrary completion of the remaining bits. The four planted private words have an exact heat bath using only the triangle names at two joins. A separated frustrated family at the same activity has exact full samples and relative counts under every signing. [Wall proof and four-word transition](../../branches/a-wall-barrier-for-the-all-frustrated-triangle-heat-bath.md) · [Separated record algorithm](../../branches/three-frustrated-defect-locations-on-cold-euler-orders.md)
 
-[Source line 1023](../../branches/sampler-counterexamples.md#L1023)
+[Source line 1033](../../branches/sampler-counterexamples.md#L1033)
 
 On either original promise of the connected thirteen-clause Euler family, a proposal that draws the retained triangle records from the bare core has full native moment at least $`\exp(2n(q-p_*)^2)`$ after arbitrary completion. Here $q=3t/(1+3t)$ and the explicit $`p_*\lt q`$ bounds the true chance of a nonzero record given any exterior. At every affordable deletion every direct contraction tree exposes exponentially many feasible records. An exact sampler sums the four records first and uses a backward heat bath for the private states. [Bounds and complete native sampler](../../branches/affordable-cuts-on-an-expander-order-of-cold-triangles.md)
 
-[Source line 1027](../../branches/sampler-counterexamples.md#L1027)
+[Source line 1037](../../branches/sampler-counterexamples.md#L1037)
 
 On a connected all-YES family, adjacent triangle exchanges preserve the entire ordered target law of the private states, helpers and unnamed differences. For every list of $T$ candidate named records with switch-independent marginals, some printed layout has full moment at least $`(1-2^{1-117n})^2 2^{n/5}/T`$, even after $n/16$ informed edits and arbitrary completion. The block sweep uses the printed name correspondence and draws the full native law exactly. [Proof and switched finite controls](../../branches/joint-parity-messages-for-ordered-cold-windows.md#sampling-named-core-words-from-an-unlabeled-ordered-law)
 
 Allow $q$ adaptive named attachment reads on $k=n/2$ pairs and a final verifier over $T$ complete words. At $`q=\lfloor11k/128\rfloor+1`$, one word passes the strict $m/16$ threshold on every layout, while some layout has full native moment at least $`2^{0.4948k-O(1)}/T`$. The one-word passing probability at all lower budgets is an exact binomial tail. A deterministic polynomial list suffices precisely for a read shortfall of order at most $`\sqrt{k\log k}`$. [Adaptive read bound and printed complete words](../../branches/reading-attachments-to-pass-the-switched-triangles.md)
 
-[Source line 1033](../../branches/sampler-counterexamples.md#L1033)
+[Source line 1043](../../branches/sampler-counterexamples.md#L1043)
 
 On a connected satisfiable cycle of $d$ five-row packets, direct optimal disk fits in the hidden-state strip have full reverse second moment at least $`2^{122d-O(1)}`$ when both core and state tracks are retained. The bound covers gauges, the least-cost common embedding, their mixtures and arbitrary helper completion. At $d=40$ the observed event already gives $`2^{4760}`$. Summing the junctions supplies a different cold partition estimate within the original tolerance on every registered cyclic mix. [Actual strip partition and two-track event](../../branches/summing-private-junctions-on-long-ordered-clause-faces.md)
 
 On a connected satisfiable chain of $k$ squares with printed five-row links, every chart using one positive Pfaffian disk per square in the specified order has full cold moment at least $`(1-1/16384)^{-k}`$. A mixture costs at most $`(\sum_j\sqrt{w_j})^2`$ in this lower bound. Arbitrary within-disk weights, side and bridge pair factors, and microscopic completion are allowed. The literal normalized complementary-product defect exceeds $1/64$. An explicit rational replacement on this same family satisfies the cold decision error budget. [Face table, literal witnesses and bounds](../../branches/ordered-clause-packets-on-planar-faces.md)
 
-[Source line 1039](../../branches/sampler-counterexamples.md#L1039)
+[Source line 1049](../../branches/sampler-counterexamples.md#L1049)
 
 On the proper four-row NO torus, toggling any independent one-crossing-per-column interface into an exact trivial-sector input produces too few three-defect columns. At $`t=2^{-256}`$ the full reverse moment is at least $`(1-16e^{-t^4w/40})_+^2 e^{t^4w/8}/16`$. This covers length-weighted directed walls with unrestricted excess length, exact native lifts and arbitrary laws on the height sequence. [Independent-wall obstruction and exact complete generator](../../branches/fluctuating-winding-walls-on-the-cold-four-row-torus.md)
 
@@ -100,7 +102,7 @@ On the four-row torus, take a target wall that advances one row every $L$ column
 
 On the frustrated proper four-row NO torus, draw the exact trivial defect sector, toggle any one of the four straight walls and then complete the spins and pads. Even optimal state-dependent selection has the same exponential rate as the uniform choice, within $`8\log_2(1+2^{-256})`$ of 384 bits per column. Every adaptive repair using at most $(1+t/4)w$ changes from one of polynomially many exact trivial inputs still costs $`\exp(\Omega(tw))`$ at fixed $`t=2^{-256}`$. All allowed curls enter the measures. [Straight wall repairs on the four-row torus](../../branches/straight-walls-on-the-cold-four-row-torus.md)
 
-[Source line 1049](../../branches/sampler-counterexamples.md#L1049)
+[Source line 1059](../../branches/sampler-counterexamples.md#L1059)
 
 On the satisfiable Walsh-expander signing, the normalized field-and-pair marginal draws uniform independent core bits. Even after choosing every edge bit with full sign information, it passes the strict $3s/32$ source test with probability at most $`\exp(-49n/512)`$, for $n$ base vertices and $s=6144n$ clauses. Selecting among $J$ fair-core candidates, applying up to $n/8$ informed core edits and completing every microscopic bit arbitrarily still costs $`C\ge(1-2^{-47578n})^2 2^{n/2}/J`$. A rectangle test of the signed cubic coefficients identifies a source minimum on both promised signings and gives the native log to error below $9s$. [Proof and literal controls](../../branches/which-source-cuts-fit-the-nine-bit-junction-budget.md)
 
@@ -116,11 +118,11 @@ On the four-sheet Walsh source, each chart may fit arbitrary 32-bit block weight
 
 For projective signed Walsh returns with signed Walsh duals, a finite group's right action identifies the minimum of the frame problem with the directed group-label optimum $k$. With $h$ freely corrected edges the best single-chart log moment and the minimum exact log menu size are both $`\Theta((k-h)_+)`$ at fixed strength. The exact menu construction uses the target fiber masses. Terminal cuts and bounded-degree expansion also make the full target directly samplable in expected $`2^{O(k)}\mathop{\mathrm{poly}}\nolimits(n)`$ time for fixed group size. [Noncommuting Walsh frames](../../branches/sparse-noncommuting-walsh-returns.md)
 
-[Source line 1067](../../branches/sampler-counterexamples.md#L1067)
+[Source line 1077](../../branches/sampler-counterexamples.md#L1077)
 
 On the padded equality source, any return through the first source pass from $R$ fair starts has full printed reverse moment at least $`(1-2^{-15s})^2e^{n/32}/R`$ for fixed $`d\ge2`$, $`c\ge d/2`$. The projected heat bath passes by $704n$ core updates with exponentially high probability. At $`d=32,c=16,\lambda_2\le12`$ the same process from zero passes by $T$ with probability at most $`(T+1)2^{-35n}`$. A two-sweep return from fair, even with $n/128$ edits, also has exponential full cost on that family and the high-degree signed extension. [Literal proof and hitting probabilities](../../branches/fair-and-zero-starts-at-biased-equality-junctions.md)
 
-[Source line 1073](../../branches/sampler-counterexamples.md#L1073)
+[Source line 1083](../../branches/sampler-counterexamples.md#L1083)
 
 On the positive source chain $`(x_{i-1},x_i,y_i)`$, let the proposal sample the exact normalized planar log weight containing all source fields and pairs. At $`t=2^{-256}`$ its native reverse second moment exceeds $`2^{56s-2}`$ for $s$ clauses, even with arbitrary auxiliary completion. Its summed partition exceeds the true one by more than $27s-1$ bits. Retaining the full three-bit tables gives a deterministic $9s$-bit log estimate for every planar source. [Source marginal proof and literal two-state transfer](../../branches/counting-planar-source-triples-at-five-row-junctions.md)
 
@@ -150,27 +152,27 @@ On the same double covers the microscopic depth for a verified witness is $`\The
 
 Four uniform cost pulses now suffice for every routing interaction, including simultaneous copies with a common source. The full circuit uses at most $72H+18$ uniform pulses. [Four-pulse construction](../../branches/four-uniform-cost-pulses-per-cover-routing-interaction.md)
 
-[Source line 1103](../../branches/sampler-counterexamples.md#L1103)
+[Source line 1113](../../branches/sampler-counterexamples.md#L1113)
 
 On a connected proper toroidal NO grid of $h$ rows and $w$ columns, drawing locally even differences with their exact clause weights accepts a periodic spin word with probability at most $`(4hw/3)(3\eta)^w/(1-3\eta)`$ at $`\eta=2^{-256}`$. The same upper bound holds after fewer than $w$ changes to the nearest-neighbor difference record. The event is detectable and the normalized target is the proposal conditioned on both periods, so unedited rejection time and difference-law second moment are both $`\exp(\Theta(w))`$ on a square or a fixed-height long grid. Four signed Pfaffians instead give exact native generation. [Matched-scope fixtures, proof and numeric control](../../branches/cold-clause-histograms-in-the-periodic-winding-sector.md#cost-of-ignoring-the-frustrated-seam)
 
-[Source line 1107](../../branches/sampler-counterexamples.md#L1107)
+[Source line 1117](../../branches/sampler-counterexamples.md#L1117)
 
 On a connected matched-scope grid pair with $32E$ proper clauses, even revealing the grid, the private cycle and a cell's entire four-bit failure vector leaves each of its five fresh bits fair. Generating those fresh bits independently cell by cell imposes a uniform failure vector of prescribed parity. The true cold target weights that vector by $`\eta^{|y|}`$, giving full second moment greater than $7^E$ on YES and $(19/10)^E$ on NO. The exterior proposal can use any law. A marked planar determinant joined to the residual trellis draws the complete native word exactly. [Proof and literal conditional controls](../../branches/marked-planar-histograms-for-omitted-clause-parities.md#the-conditional-marginal-product-still-has-exponential-cost)
 
-[Source line 1111](../../branches/sampler-counterexamples.md#L1111)
+[Source line 1121](../../branches/sampler-counterexamples.md#L1121)
 
 Two connected proper ternary formulas on identical scopes have cold grid losses $3D$ and $E+D$, where $D$ counts unequal neighboring bits and $E$ is the edge count. Every one-site marginal is exactly fair. A proposal writing the $N$ grid sites independently from those marginals incurs relative second moment at least $`(5/8)(4/3)^N(1-2^{-31N})^2`$, even with arbitrary conditional draws of the private sites. A planar determinant instead supplies the full old-word loss histogram and exact cold draws. Optional boundary fields preserve the two promises and fit the same calculation. [Proof, all-order width bound and finite costs](../../branches/planar-pair-histograms-for-the-cold-clause-readout.md)
 
-[Source line 1115](../../branches/sampler-counterexamples.md#L1115)
+[Source line 1125](../../branches/sampler-counterexamples.md#L1125)
 
 On connected degree-four YES inputs, every maximal forest of the projected ternary tests passes the actual occurrence-split verifier with probability below $(199/200)^k$. Including exact multiplicities of all minimizing interiors still gives an upper bound of $(999/1000)^k$. Each removed component has at most two sites. A signed Horn renaming of all tests restores a perfect word on these inputs. [Construction, moment bound and printed replay](../../branches/forests-of-jointly-projected-ternary-tests.md)
 
-[Source line 1119](../../branches/sampler-counterexamples.md#L1119)
+[Source line 1129](../../branches/sampler-counterexamples.md#L1129)
 
 For $m$ opposed pairs on the unsigned physical path, each side of the optimal single cut product draws $`q(u)\propto p(u)^{2/3}`$ independently, with the complement convention on the other side. The complete physical proposal can now both draw exactly in expected polynomial time and price its own exponential second moment $`C_1=(\sum p^{2/3})^3`$ deterministically to any relative accuracy. The results cover every original fixed strength, private order, perfect pairing and physical parent pin. A shared affine bin of logarithmic rank also has deterministic complete output scores. [Full-law draw and influence bound](../../branches/drawing-fractional-powers-of-physical-matching-orientations.md) · [Deterministic scores and controls](../../branches/deterministic-scores-for-fractional-matching-orientations.md)
 
-[Source line 1123](../../branches/sampler-counterexamples.md#L1123)
+[Source line 1133](../../branches/sampler-counterexamples.md#L1133)
 
 On a connected family with $r$ proper ternary XOR packets, a retained word chosen from any uniform-input failure summaries has worst-case YES passing probability below $`2^{-r/128}`$, even when supplied every order. On an opposite-promise pair the summaries agree through $`\lfloor r/2^{24}\rfloor`$ while the neutral physical switch changes with exponentially small error. Polynomial retries preserve the exponential full-moment cost. [Matched failure data and cold partition gap](../../branches/uniform-packet-failures-on-redundant-xor-clauses.md)
 
@@ -180,7 +182,7 @@ Extensively frustrated regular XOR inputs can retain the same stationary temperi
 
 With public scopes and hidden signs, a full proposal choosing its old word from polynomially many fresh warm scalar-loss samples has exponential reverse second moment on some consistent signing. Each query may adaptively pin two variables and choose a weight in $`[7/8,1]`$. Microscopic completion and selection among previously generated candidates may use the signs. Three pins recover all signs at unit weight and yield a perfect old word by elimination. [Scalar samples, physical event and pin boundary](../../branches/warm-scalar-loss-samples-with-local-pins.md)
 
-[Source line 1133](../../branches/sampler-counterexamples.md#L1133)
+[Source line 1143](../../branches/sampler-counterexamples.md#L1143)
 
 Two adjacent exterior binary rows per component are compatible with full warm preparation at $7/8$, uniformly over the signs. The certified family realizes a positive density of such pairs on original degree-24 sheets. On the finite signed control, closing a six-row relation through a star changes the squared Fourier norm by $`\pm(160/194321)15^{-6}`$ relative to the diagonal product. The marked-rank test detects that relation. [Exact signed histories and native controls](../../branches/preparing-warm-records-with-touching-exterior-rows.md)
 
@@ -190,39 +192,39 @@ For a growing connected mixed XOR/OR family at $7/8$, every mixture of independe
 
 On a growing clean subfamily the printed signed formula implements the complete $7/8$ record at negligible trace error for every signing. An absolute interference bound and reversible sparse-error decoder include the cost of clearing the row register. Uniformity on every private-leaf loss shell gives the implemented balanced readout zero error. Changing a sign by an old-word translation phases each syndrome independently of the residual row register. The full Fourier outcomes, and one-color outcomes for invisible translations, retain exact translation invariance. Polynomial lists based only on these observations retain the original exponential witness obstruction. [Warm preparation and exact overlaps](../../branches/preparing-warm-loss-records-by-coherent-syndrome-decoding.md)
 
-[Source line 1147](../../branches/sampler-counterexamples.md#L1147)
+[Source line 1157](../../branches/sampler-counterexamples.md#L1157)
 
 Measuring the whole warm word after projecting on its scalar loss removes every witness-translation phase from the probabilities. Even unlimited such records leave a polynomial candidate list exponentially unlikely to pass on some consistent signing. The same observations decide a growing consistent versus odd-far pair in $O(r)$ expected records by reading the parity of the loss at a balanced private-leaf outcome. [Balanced leaf Fourier readout and exact spectra](../../branches/core-sign-parity-from-a-balanced-leaf-fourier-outcome.md)
 
-[Source line 1151](../../branches/sampler-counterexamples.md#L1151)
+[Source line 1161](../../branches/sampler-counterexamples.md#L1161)
 
 In a connected six-band family, the full native law of the first hard round and all warm tests passes the $b$ remaining hard links with probability at most $`(200\lambda)^b`$. Joint support contains $2^b$ tied words. Exact component updates sample the full target for $`\eta\ge4/5`$ at all original strengths and orders, and deterministic counts cover $`\eta\ge99/100`$. [Paired hard-block sampler, scores and rejection bound](../../branches/sampling-across-paired-hard-parity-blocks.md)
 
-[Source line 1155](../../branches/sampler-counterexamples.md#L1155)
+[Source line 1165](../../branches/sampler-counterexamples.md#L1165)
 
 The connected tied cycle with exponential global rejection at $`\eta=99/100`$ has a deterministic full physical partition FPTAS. The proof covers any disjoint hard ternary blocks and any crossing positive ternary round for $`63/64\le\eta\le1`$. Exact sums on a four-edge layout detect a nonzero covariance between a marked spacer and a crossing test under both selector references. [Deterministic hard-block counts and physical scores](../../branches/deterministic-scores-for-hard-blocks-with-a-positive-crossing.md)
 
-[Source line 1159](../../branches/sampler-counterexamples.md#L1159)
+[Source line 1169](../../branches/sampler-counterexamples.md#L1169)
 
 Exact joint physical sampling and randomized relative counting hold for any nonempty disjoint hard ternary tables and a disjoint crossing ternary layer with $`\eta\ge3/4`$. Whole-block updates have total influence below $`3\log(1/\eta)+1/40`$. On the connected opposed-pair cycle, direct rejection from hard-only physical draws is exponentially costly at $`\eta=99/100`$. [Exact hard-block sampler and tied-cycle test](../../branches/a-positive-round-across-hard-path-parity-tables.md)
 
-[Source line 1163](../../branches/sampler-counterexamples.md#L1163)
+[Source line 1173](../../branches/sampler-counterexamples.md#L1173)
 
 For $`2^{-44}\le\eta\le1`$, exact single-site updates on the actual physical parity law have total influence below $3/4$ for any two disjoint-within-round ternary table systems. A rare endpoint correction and exact conditional completion give full $C=1$. Global rejection on the alternating OR cycle costs more than $`2^{42k}`$ at $`\eta=2^{-43}`$. [Exact joint sampler and OR-cycle control](../../branches/exact-sampling-for-two-positive-path-rounds.md)
 
-[Source line 1167](../../branches/sampler-counterexamples.md#L1167)
+[Source line 1177](../../branches/sampler-counterexamples.md#L1177)
 
 On a connected family of $32r$-clause YES inputs, begin at the printed coherent wrong switch and run the exact one-edge heat bath for at most $T$ updates. The probability of any iterate attaining the correct switch majority is at most $`(T+1)2^{-21000r}`$. Choosing an iterate adaptively, editing at most $8r$ parities and completing all microscopic variables gives reverse second moment at least $`(1-2^{-58\cdot32r})^2 2^{3900r}/(T+1)`$. Polynomial expected time also leaves exponential moment. The first raw bit is more mobile and visits its correct value with high probability by $k^2$ updates for fixed strengths and penalty. [Shell comparison, stopped trajectories and physical controls](../../branches/a-cold-parity-walk-on-positive-expander-copies.md)
 
-[Source line 1171](../../branches/sampler-counterexamples.md#L1171)
+[Source line 1181](../../branches/sampler-counterexamples.md#L1181)
 
 A typical joint nonpadding odd count has incoming probability below $`2^{-30t}`$ even after $k/10$ parity edits to a draw from any disjoint selection of the two rounds. Adaptive choice of the returned candidate from $T$ attempts costs the factor $`\mathbb E T`$. Full support, arbitrary target microscopic completion and heterogeneous hard or soft incoming table weights are included. [Exact radius, physical moment and near-threshold count control](../../branches/editing-single-round-draws-on-the-positive-joint-path.md)
 
-[Source line 1175](../../branches/sampler-counterexamples.md#L1175)
+[Source line 1185](../../branches/sampler-counterexamples.md#L1185)
 
 On the balanced guarded path, equal penalties for failures in either round yield a full-support physical target whose first edge reads SAT. Both individual positive rounds admit exact full draws and deterministic relative scoring. A weighted cut on the signed table halves controls the named first port. Uniform odd odds at any fixed exterior also exclude all mismatch weights at least $`2^{-43}`$ on the unsigned path. [Physical theorem and executable controls](../../branches/two-positive-rounds-on-the-first-physical-path-parity.md)
 
-[Source line 1179](../../branches/sampler-counterexamples.md#L1179)
+[Source line 1189](../../branches/sampler-counterexamples.md#L1189)
 
 On conflicting consecutive shared-auxiliary demands, the interleaved bridge order forces full physical reverse moment at least $`(1-2^{-64m})^2\,2^{9g/2}/N`$ after $g/16$ arbitrary terminal edits. At the same two matching fractions on the same multiset, the grouped order gives a passing descendant from a single switch-one particle with failure below $`2^{-766g}`$. Both estimates include free physical parents. [Conflict cover, native switches and color transfer](../../branches/ordering-a-matching-prefix-with-shared-corner-variables.md)
 
@@ -230,31 +232,31 @@ For $`N=g^{A+o(1)}`$ independent early particles on the conflicting shared-corne
 
 On the connected degree-six source of $6g$ clauses, any fixed population of $N$ exact early microscopic ancestors in either switch stratum has probability at most $`N2^{-54g}`$ of carrying an old word that can pass the later verifier. Allowing $g/8$ targeted edits or prescribed terminal pins raises the bound to $`N2^{-43g}`$, even with arbitrary choice of all other old values. Since the later target passes with probability above $`1-2^{-64m}`$, this gives exponential full reverse moment for polynomial populations. A different order of the identical clauses guarantees native passage for every switch-one ancestor. The two physical tail probabilities after summing the selector at $g=8$ have base-two log floors $-378$ and $-382$, conditional on the switch. [Exact cuts, particles and native controls](../../branches/stratified-particles-at-a-proper-matching-prefix.md)
 
-[Source line 1191](../../branches/sampler-counterexamples.md#L1191)
+[Source line 1201](../../branches/sampler-counterexamples.md#L1201)
 
 A repair changing at most 45 parities gives constant conditional acceptance for each block of the original hard matching at fixed strength. If the calibration-to-guard pair comes last, its acceptance is below $`2^{-63m}`$ on connected NO corners. On their matched-scope YES partners it exceeds $`1-2^{-61}`$ at 32 clauses and tends to zero exponentially as the family grows. [Literal prefixes and two-sector helper sums](../../branches/adding-the-fixed-matching-in-printed-clause-order.md)
 
-[Source line 1195](../../branches/sampler-counterexamples.md#L1195)
+[Source line 1205](../../branches/sampler-counterexamples.md#L1205)
 
 On the changed 24-output path, balanced degree-three occurrence expanders preserve the first-edge SAT readout at one fixed positive matching weight for each original strength. The full physical error is at most $`1/(2^{20}-9)+2^{-58m}`$ on either promise. The opposite copy can disagree. A connected-component repair at the named occurrence gives the local error bound. [Proof, floor and printer](../../branches/a-fixed-soft-matching-reads-sat-with-expander-copies.md)
 
-[Source line 1199](../../branches/sampler-counterexamples.md#L1199)
+[Source line 1209](../../branches/sampler-counterexamples.md#L1209)
 
 On a connected degree-16 old NO family, the hard first parity overwhelmingly equals one. Every fixed positive penalty for a broken matching pair makes its one probability smaller than $1/4$ for all sufficiently long calibration prefixes, at every original strength and private order. The same soft readout favors zero on YES. A single physical output toggle per equal variable-side copy also gives a positive, size-independent floor. [Actual odds, transfer and finite controls](../../branches/a-finite-copy-penalty-erases-the-first-path-readout.md)
 
-[Source line 1203](../../branches/sampler-counterexamples.md#L1203)
+[Source line 1213](../../branches/sampler-counterexamples.md#L1213)
 
 On the connected guarded quartet cycle with every second suffix table defective, a mixture of components with weights $`w_i`$ that writes at most $`\ell`$ pairs jointly per trajectory has full $`C\ge(100/99)^{n/2-\ell}/(\sum_i\sqrt{w_i})^2`$ when its other pair writes are conditional products. Both biases, the order and the exceptions may depend on earlier complete pairs. Drawing the actual joint pairs restores exact expected-polynomial physical sampling at all original fixed strengths and private orders. The full fair-root cost on the 455-edge grouped control exceeds 2.56199193448. [Physical conditional tables, full sampler and literal transfer](../../branches/paired-boundaries-on-defective-guarded-quartets.md)
 
-[Source line 1211](../../branches/sampler-counterexamples.md#L1211)
+[Source line 1221](../../branches/sampler-counterexamples.md#L1221)
 
 The exact core marginal is identical under all translations of the forbidden corners in the two private ends of each ordinary leaf. Write $d$ for the exposed host count, $p=t/(3+t)$ and $`B=4[p^2+(1-p)^2/3]`$. The sharp zero-read full moment is $`(\mathbb E B^{d/2})^2`$. A rule that always leaves at least $`\lfloor\beta d\rfloor`$ exposed rows unread can achieve polynomial moment if $`\beta\le4p`$. At every larger fixed fraction its worst-signing moment grows exponentially. With all signs known, proposals that separate the two registers of leaf endpoints given the core and a polynomial-size shared label also cost exponential moment. Exact signed pair completion costs one. [Cold sampler and pin-compatible counts](../../branches/cold-native-sampling-on-the-preparable-mixed-sheets.md) · [Sharp private-row read threshold](../../branches/the-sharp-private-corner-read-rate-on-cold-mixed-sheets.md)
 
-[Source line 1215](../../branches/sampler-counterexamples.md#L1215)
+[Source line 1225](../../branches/sampler-counterexamples.md#L1225)
 
 On every satisfiable seven-window image, an explicit uniform orientation fallback and exact fixed-word completion transfer a witness proposal of relative second moment $`C_0`$ to full cost at most $`e^{2\eta}C_0/(1-2^{-m})+2^{7m+2}e^{-32m}`$. Uniform independent source witnesses permit an exact rejection correction with a constant expected number of calls. A connected affine path supplies these witnesses directly. [Bidirectional construction and full moment](../../branches/completing-uniform-witnesses-on-the-balanced-physical-template.md)
 
-[Source line 1219](../../branches/sampler-counterexamples.md#L1219)
+[Source line 1229](../../branches/sampler-counterexamples.md#L1229)
 
 In the connected systematic encoding of $t$ unrestricted message bits, there are $W=2^t$ witnesses. Any $L$ translated nested reference flags, even chosen from all signed clauses and all solutions, have stationary one-way flux $O(L(t+1)/(2^t(N+1)))$ at the one-eighth comparator edit cap for $`L\le W`$. Starting each of $M$ runs in the stationary conditional balanced reference arm, retaining a switch from at most $T$ steps per run gives full physical $`C=\Omega(2^t/[L(t+1)MT])`$ for polynomial budgets. The two-index-range coupling gives the sharp flow order for arbitrary witness counts. On the distinct same-scope unit signings, exactly $2^t$ deterministic public flags are needed for worst-case polynomial flow, while an input-aware center crosses at zero edits. [Coded reference comparison](../../branches/translated-reference-cubes-for-coded-sat-witnesses.md)
 
@@ -266,31 +268,31 @@ On the forced-$`y`$ family of the raw common-template compiler, the complete phy
 
 At fixed $r$, a single table of those coefficients at every named Boolean word is common to the entire input-size family. On tagged satisfiable signings, any polynomial menu using this table has exponential full relative second moment on some input. With $t$ extra adaptive row reads and $h$ independent tag bits, the lower bound divides the squared target mass of the decoded Hamming ball by the menu size times its fair mass on the $h-t$ unread coordinates. Exact conditional completion preserves the bound. On the same path the normalized degree-$`(r+1)`$ word score already decides SAT. At any degree $d$, an exact draw from that normalized score followed by exact colors has moment at most $`\cosh^2 T`$ for the proved uniform log-tail bound $T$. [Protected row orders](../../branches/a-sat-decision-beyond-any-fixed-spacer-order.md) · [First informative degree](../../branches/the-first-informative-degree-of-a-physical-sat-bit.md) · [Common template and raw compiler](../../branches/one-common-physical-coefficient-table-for-each-sat-input-size.md)
 
-[Source line 1231](../../branches/sampler-counterexamples.md#L1231)
+[Source line 1241](../../branches/sampler-counterexamples.md#L1241)
 
 On a connected neutral path, $`2^{q-1}`$ vertex switches preserve the entire leading signed score histogram and all cycle products. Their respective pairs of physical orientations are disjoint and carry mass $`1-O(q^{-5})`$. A common menu of $m$ proposals costs at least $`(1-o(1))2^{q-1}/m`$ on some order. With $t$ adaptive native row queries the sharp worst-order full second moment is asymptotic to $`2^{q-1-t}`$. Reading tree-edge signs and drawing the full law at a guessed completion attains the upper bound. [Signed expansion and physical minority bound](../../branches/two-recovered-physical-centers-on-a-frustrated-expander.md) · [Weighing the two actual centers](../../branches/weighing-two-nearest-orientations-on-the-physical-path.md)
 
-[Source line 1235](../../branches/sampler-counterexamples.md#L1235)
+[Source line 1245](../../branches/sampler-counterexamples.md#L1245)
 
 At strong fixed original parameters, the full signed couplings on all expander edges have uniform log contrast $`\Omega(\log q)`$ at every exterior, while the readable unary signs determine a $q$-bit orientation of mass $1-o(1)$. Against all adaptive hard-cap $t$-row proposals the optimal worst-mask full moment is $`(1+o(1))2^{q-t}`$. With expected budget $t$ it is $`(1+o(1))[t/q+(1-t/q)2^{-q}]^{-1}`$. Sampling a uniformly guessed completion attains the upper bounds on full states. The actual signed order admits an exact source and full draw even at visible elimination width $`\Omega(q)`$. [Full physical odds and sharp row budgets](../../branches/strong-physical-cycle-preferences-on-a-signed-expander.md) · [Exact draw and deterministic tail count](../../branches/counting-and-sampling-from-a-certified-cycle-orientation.md)
 
-[Source line 1239](../../branches/sampler-counterexamples.md#L1239)
+[Source line 1249](../../branches/sampler-counterexamples.md#L1249)
 
 On a connected original body the same two opposition matchings of length $K$ support $2^q$ private orders, with $`q=\lfloor K^\alpha\rfloor`$ free cycles of length $`2b=2\lfloor K^\beta\rfloor`$ and one background cycle, for $`\alpha+\beta<1`$. At suitable fixed strengths some order gives full moment at least $`(1-qe^{-cb})^2 2^q/L`$ to every mixture of $L$ common orientation laws, even after exact completion. Reading the private order allows an exact full draw with elimination width two for all these orders. [Width criterion and exact sampler](../../branches/summing-linked-physical-marks-over-neutral-cycles.md) · [Separated long cycles and blind-menu bound](../../branches/separating-many-long-cycles-in-a-connected-physical-path.md)
 
-[Source line 1243](../../branches/sampler-counterexamples.md#L1243)
+[Source line 1253](../../branches/sampler-counterexamples.md#L1253)
 
 For each fixed $r$, a connected chain of neutral six-site cycles has hidden row orders with identical first $r$ scalar spacer coefficients at every complete Boolean assignment. The next native field is $`(2/21325)(6/25)^r\theta^{r+1}`$ per failed marked control. Polynomial menus whose orientation candidates use only the shared data have exponential full moment on some signing even with exact microscopic completion. On each signing the normalized true degree-$`r`$ log scores cost $`\log C=\Theta_{a,r}(n\theta^{2(r+1)})`$ at sufficiently strong fixed original constants. [Full moment and per-word logarithmic score](../../branches/full-physical-cost-of-finitely-many-spacer-coefficients.md) · [Literal equality through every fixed order](../../branches/hiding-a-physical-field-through-any-fixed-spacer-order.md)
 
-[Source line 1247](../../branches/sampler-counterexamples.md#L1247)
+[Source line 1257](../../branches/sampler-counterexamples.md#L1257)
 
 On a connected signed chain of six-site opposed cycles, the exact leading Gibbs proposal in each selector phase has $`\log C=\Theta_a(n\theta^4)`$ even with correct phase weights and exact full conditional completion. A singly buffered pair of repeats leaves every first-order coefficient unchanged and gives odd parity a quadratic bonus in both phases. A tied center separates the two laws. The complete six-site cycle sampler achieves $C=1$ at these fixed strengths. On a growing spacer sequence, the explicit quadratic chain gives $`C\to1`$ where the leading proposal costs $`\exp(\Theta_a(n^{1/5}))`$. [Full chain moment and corrected transfer](../../branches/the-full-cost-of-a-leading-signed-chain.md) · [Two-spacer field and literal checks](../../branches/a-physical-field-in-the-second-spacer-coefficient.md)
 
-[Source line 1251](../../branches/sampler-counterexamples.md#L1251)
+[Source line 1261](../../branches/sampler-counterexamples.md#L1261)
 
 At fixed original strengths a connected path with two opposed matchings and uniformly bounded alternating cycles can force $`\exp(\Omega(K))`$ full second moment on any polynomial menu whose old-coordinate marginals ignore the private row order. The input can select the menu member and grant exact microscopic completion. On a planted signing the physical old word lies in the strict Hamming ball of radius $m/16$ with exponentially high probability; averaging the menu over hidden signs bounds its mass on some such ball. The same distributed switch makes the named physical parity decide gap SAT to error $1/128$. Short enough cycles have an all-order exact full sampler. [Short-cycle sampler and odds bound](../../branches/sampling-short-neutral-opposition-cycles.md) · [Bounded-cycle SAT reduction and full proposal cost](../../branches/a-sat-bit-on-bounded-neutral-matching-cycles.md)
 
-[Source line 1257](../../branches/sampler-counterexamples.md#L1257)
+[Source line 1267](../../branches/sampler-counterexamples.md#L1267)
 
 On a connected row of $3m$ free four-corner cells with $`1\le bg\le64`$, expose every third cell as a separator. In each chart let the two cells of each remaining pair be conditionally independent given all separators and earlier pairs. Arbitrary mixture weights $`w_j`$ and later native completions give full $`C\ge\exp(m e^{-6bg}/8192)/(\sum_j\sqrt{w_j})^2`$. Two actual joining bonds give cross odds above 16 on four complement-related internal-ground orientations, even after averaging the remaining physical variables. Keeping the pair dependence gives exact full sampling throughout the path and cycle family. [Pair table, affinity and exact control](../../branches/strong-connectors-on-free-physical-grid-corridors.md)
 
@@ -302,75 +304,75 @@ On a fully frustrated grid tiled by $k$ unanchored cells, the physical vector of
 
 On a connected cubic family of satisfiable inputs, all matchings and the entire native row multiset are fixed. Changing their order hides a planted sign word on $m$ old cycles. The true physical law puts probability $`1-\exp(-\Omega(K))`$ within $`\alpha m/2`$ old errors. Choosing from $2^s$ order-independent old-word laws incurs full second moment at least $`(1-\exp(-\Omega(K)))^2 2^{m[1-H_2(\alpha/2)]-s}`$ on some order, even with arbitrary order-dependent completion. Here $`m=\Theta(\sqrt K)`$. [SAT reduction and finite checks](../../branches/sat-from-row-order-on-neutral-matching-cycles.md) · [Signed pair interaction](../../branches/signed-pair-interactions-from-physical-row-order.md)
 
-[Source line 1269](../../branches/sampler-counterexamples.md#L1269)
+[Source line 1279](../../branches/sampler-counterexamples.md#L1279)
 
 On $u$ chains of length $`\ell`$ with the marked order, the uniform feasible-word proposal has full relative second moment at least $`[1+(\ell+1)^u](1-h)^{2u}/4`$ for a fixed $`h<1`$. This holds for every microscopic completion. At $`u=\lceil\log_2\ell\rceil`$ both uniform label unranking and the corrected exact full sampler run in polynomial time. The correction uses the two physical peak masses and a geometric proposal for each chain end. [Sector count and density bound](../../branches/sparse-unrestricted-pairs-in-three-matchings.md) · [Physical odds and corrected sampler](../../branches/physical-bias-with-no-unrestricted-middle-pairs.md)
 
-[Source line 1281](../../branches/sampler-counterexamples.md#L1281)
+[Source line 1291](../../branches/sampler-counterexamples.md#L1291)
 
 On the same residual-character expander, the all-zero initializer and random feasible one-vertex refresh give full reverse second moment at most $`1/(1-\varepsilon)`$ after $`n^{O(1)}(n+\log(1/\varepsilon))`$ steps. Before $`B=\lfloor(m-1)/16\rfloor`$ steps that moment is infinite. The walk stores the old word and can revisit every pair. Exact checks cover 3,836 conditional updates, 13,408 pinned tilt comparisons and 15 runs on printed expanders. [Pointwise mixing and cold-start bounds](../../branches/local-refresh-under-the-strict-expander-verifier.md)
 
-[Source line 1285](../../branches/sampler-counterexamples.md#L1285)
+[Source line 1295](../../branches/sampler-counterexamples.md#L1295)
 
 On the connected residual-character expander the uniform strict-verifier target has shared bits of maximum string probability at most $`(547/548)^{\lfloor n/720\rfloor}`$ across a cut in every layout. Polynomial mixtures of polynomial-dimensional classical or quantum crossing states incur exponential full-word moment. Another family has exact width-four verified draws and an eight-state homogeneous switch sampler despite linear guarded syndrome width in every layout. [Verified-law bound](../../branches/memory-for-the-uniform-native-verifier-law.md) · [Width separation](../../branches/when-remote-literals-survive-native-loss-summation.md)
 
-[Source line 1289](../../branches/sampler-counterexamples.md#L1289)
+[Source line 1299](../../branches/sampler-counterexamples.md#L1299)
 
 On a connected degree-eight YES family the probability that a uniform affine completion passes the original verifier is at most $`(\sqrt3/2)^n`$. A connected eleven-regular family defeats ordinary conditional expectation in a specified site order. At three free bits per cell, even the largest available decrease over every parity halfspace gives loss $3n$ against a strict $43n/16$ cutoff, independently of basis and tie rule. Selecting a word from polynomially many uniform attempts leaves exponential physical second moment. Exact component counting samples verified words directly in all the bounded-rank cases. [Proofs, probabilities and signed controls](../../branches/connected-residual-clauses-after-parity-extraction.md)
 
-[Source line 1293](../../branches/sampler-counterexamples.md#L1293)
+[Source line 1303](../../branches/sampler-counterexamples.md#L1303)
 
 For the connected physical XOR path with the guarded expander observations, every order and every subcubic tree layout has a cut carrying $`h=\Omega(k)`$ old bits deterministically readable on both sides. At the original fixed strengths one physical output flip in each of a bounded number of blocks changes any one of these bits within the evidence, giving a uniform two-value conditional floor $`\epsilon>0`$. For chart-specific layouts and an arbitrary microscopic completion, the full reverse moment is at least $`(1-\epsilon)^{-h}/(\sum_j\sqrt{w_jS_j})^2`$, where $`S_j`$ bounds each chart's classical state count, quantum memory dimension, or probability-matrix rank at the cut. The explicit families cover both SAT promises with the same scopes. On low-width instances a syndrome trellis computes both switch masses in the homogeneous reference and samples an exact compatible word. [Memory lower bound and finite controls](../../branches/common-bits-across-every-guarded-syndrome-order.md) · [Constructive reference sampler](../../branches/summing-the-first-edge-on-an-affine-syndrome-trellis.md)
 
 At the first time half the expander singleton addresses have appeared, a valid suffix determines its prefix address set by complement. Summing over these sets and the common decoded old bits bounds the full physical moment below by $`\alpha/[bST2^q]`$ for success $`\alpha`$, memory dimension $S$, horizon $T$, $q$ binary feedback answers and $`b=(1-\epsilon)^{\lceil n/80\rceil}`$. Polynomial mean time per accepted draw and polynomial moment likewise require $`q+\log_2 S=\Omega(k)`$. An exact reference control on both balanced signings uses two singleton markers per raw variable, logarithmic internal memory and a linear number of occupied-address reads. [Proof and executable controls](../../branches/adaptive-orders-for-guarded-syndrome-generation.md)
 
-[Source line 1299](../../branches/sampler-counterexamples.md#L1299)
+[Source line 1309](../../branches/sampler-counterexamples.md#L1309)
 
 On connected quartets of four proper clauses per head, the exact reference heat bath from a fair old word and switch zero has mean first-pass exponent $`D(1/4\Vert1/2)`$ per head for the true $`V\lt m/16`$ verifier. Permuting enough first literal positions gives polynomial passage on the same old loss. A joint switch heat bath needs slightly more than three quarters of the heads in an exogenous block. For state-dependent invariant moves on the full physical law, a cap of $0.35n$ edits per crossing still gives exponential full second moment after polynomially many visits. A reversible update at $0.3775n$ passes in one step with exponentially high probability at every original fixed strength and order. [Exact heat bath and order transition](../../branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md) · [Fixed blocks](../../branches/how-many-heads-must-cross-with-the-affine-switch.md) · [Invariant moves and native checks](../../branches/invariant-head-moves-on-the-guarded-quartets.md)
 
-[Source line 1303](../../branches/sampler-counterexamples.md#L1303)
+[Source line 1313](../../branches/sampler-counterexamples.md#L1313)
 
 At the switched-rail order of the neutral physical grid, each interior marked rail favors one XOR of its incident face bits uniformly after earlier pairs are pinned. A cut separating $h$ marked pairs has affinity at most $`(1-\kappa^2)^{h/2}`$ with any product of the two full sides, where $`\kappa=d\theta/36>0`$. Thus polynomial mixtures, exact one-face marginals and separate exact checkerboard laws have exponential reverse moment in the grid area. A fixed geometric row cut on squares gives exponential cost in the side length. Local measurements of one shared pure state obey the same bound with the Schmidt rank in place of the mixture count. The 18 fully microscopic conditional tables have excess moment between $`9.60\cdot10^{-28}`$ and $`9.61\cdot10^{-28}`$ against their exact marginal products. [Proof, free-parent sums and full proposal draws](../../branches/independent-face-biases-on-the-neutral-physical-grid.md)
 
-[Source line 1307](../../branches/sampler-counterexamples.md#L1307)
+[Source line 1317](../../branches/sampler-counterexamples.md#L1317)
 
 At fixed admissible strengths, reordering the private repeats on one rail of alternate faces yields an exponential full moment for a uniform feasible join with exact conditional completion. The lower bound $`(1+4\delta^2)^g`$ uses $g$ chosen faces and holds at empty or extensive boundary demand, with every parent free. The printed permutation keeps all 121,659 rows in the $3$-by-$`3`$ control. A separate two-face contraction sums all parents and has four distinct physical masses. [Proof and native controls](../../branches/uniform-feasible-joins-on-the-neutral-physical-grid.md)
 
-[Source line 1311](../../branches/sampler-counterexamples.md#L1311)
+[Source line 1321](../../branches/sampler-counterexamples.md#L1321)
 
 On a rectangular $V$-vertex grid encoded by distant opposed pairs of physical path parities, every individual orientation is within $1/40$ of fair for any even boundary demand. Sampling their true marginals independently and completing the microscopic state arbitrarily has full relative second moment at least $`(40/21)^{\lceil V/2\rceil}`$. An exact draw from the opposed matching before imposing the grid demands has acceptance below $`2^{1-49V/50}`$. A joint sampler using the square faces draws the complete conditional law with moment one, including on the torus after summing four winding sectors. [Proof and controls](../../branches/physical-sampling-with-neutral-square-face-coordinates.md)
 
-[Source line 1315](../../branches/sampler-counterexamples.md#L1315)
+[Source line 1325](../../branches/sampler-counterexamples.md#L1325)
 
 On the connected path with opposed parity pairs, the matching-only draw satisfies the disjoint gates with probability below $`2^{-2p}`$. In reverse, $3p$ unread bonus mates give acceptance at most $`(1-\beta)^{3p}`$ at each fixed original strength. The two joint first-bit sectors have identical minimum and maximum weight and supplied feasible witnesses, yet the true bit distinguishes SAT with error below $`2^{-4p/5}`$. The four-variable matched-scope YES and NO controls also have the same histogram of gate tables. [Physical law, proof and executable controls](../../branches/sat-from-the-multiplicity-of-neutral-path-parities.md)
 
-[Source line 1319](../../branches/sampler-counterexamples.md#L1319)
+[Source line 1329](../../branches/sampler-counterexamples.md#L1329)
 
 The grid that gives exponential moment for a tilt about any minimum word has an exact full sampler at all original strengths. When the shared bit is zero its private pair has mass $2r+r^2$. At one the unnormalized mass including the shared bit is $2r^2$. The resulting odds stay below $r$, so all core changes can be sampled with the original physical marks. On a separate hard matching, finding the smallest number of departures from the block preferences is NP-hard. [Proof, construction and complete physical checks](../../branches/contracting-charged-parity-blocks-on-the-physical-path.md)
 
-[Source line 1323](../../branches/sampler-counterexamples.md#L1323)
+[Source line 1333](../../branches/sampler-counterexamples.md#L1333)
 
 On a connected grid with attached ternary parity pairs, every feasible syndrome has at least $h$ odd edges. At any minimum center, multiplying the original physical weight by $u$ for each omitted center bit gives full relative second moment $`\exp(\Omega_a(h))`$ for the specified fixed $`0\lt u<1`$. The associated exact rejection correction also needs exponentially many trials. For arbitrary sparse tables of bounded incidence, finding a center, counting at small fugacity and undoing the tilt gives deterministic relative scores and exact full draws in $`\exp(O_a(h))\mathop{\mathrm{poly}}\nolimits_a(L,1/\epsilon)`$ time. [Construction, proof and finite checks](../../branches/short-feasible-syndromes-on-the-physical-xor-path.md)
 
-[Source line 1331](../../branches/sampler-counterexamples.md#L1331)
+[Source line 1341](../../branches/sampler-counterexamples.md#L1341)
 
 On a connected unsigned 24-copy path, matched pairs and disjoint ternary parity equations give a plane cubic graph of growing grid width. Its homogeneous weighted join law independently chooses each alternating square orientation fairly. In a legal private order the full physical law favors one orientation by log odds at least $`(2/21325)\theta`$ after any other joins are fixed, in both canonical sectors. At the fixed admissible strengths of the construction every such reference mixture and every microscopic completion pay $`\exp(\Omega(g))`$ full second moment on $g$ charged squares. [Physical calculation and reproducible reference sampler](../../branches/planar-joins-on-the-physical-xor-path.md)
 
-[Source line 1335](../../branches/sampler-counterexamples.md#L1335)
+[Source line 1345](../../branches/sampler-counterexamples.md#L1345)
 
 For $m$ opposed parity pairs on the unsigned printed XOR path, any mixture of independent left and right lists with weights $`w_i`$ has complete second moment at least $`2^{0.99m}/(\sum_i\sqrt{w_i})^2`$. Each side can have arbitrary internal dependence and the microscopic completion is unrestricted. The proof determines the exact optimum for any finite product menu size and any orientation marginal. A separate exact sampler handles every single round of disjoint unary, binary or ternary tables. [Proof and reproducible controls](../../branches/sampling-disjoint-tables-of-physical-path-parities.md)
 
-[Source line 1339](../../branches/sampler-counterexamples.md#L1339)
+[Source line 1349](../../branches/sampler-counterexamples.md#L1349)
 
 Four clauses per scope hide each parity charge from every one- and two-position sign histogram. For $g$ independent charges and $q$ adaptive classical linear reads, the optimal worst-case chance of at most $d$ literal failures is exactly $`\Pr[\mathop{\mathrm{Bin}}\nolimits(g-q,1/2)\le d]`$. The unguarded physical law has loss below $g/2048$ with probability greater than $`1-2^{-g/40}`$. A budget of at most $511g/512$ reads therefore forces exponential full second moment on some signing. Reading the triple signs and solving their linear system returns a perfect old word. [Proof and exhaustive controls](../../branches/signed-pair-summaries-on-affine-sat.md)
 
 With coherent access to one indexed charge per query, the worst-signing native success on these same packets has a sharp transition at $`(1/2-\sqrt3/4)g`$. At $`q\le15g/32`$ the full physical second moment on some signing is at least $`(1-2^{-g/40})^2(2000/1999)^g`$, even if completion can then read every charge. [Exact minimax, thermal cutoff and controls](../../branches/coherent-indexed-reads-of-signed-xor-clauses.md)
 
-[Source line 1345](../../branches/sampler-counterexamples.md#L1345)
+[Source line 1355](../../branches/sampler-counterexamples.md#L1355)
 
 On a connected degree-eight family with $8g$ old clauses the random column basis reaches every assignment and passes with probability at most $`(8\sqrt{33}/49)^g`$. Two independent protected choices per cell force distinct native losses. A combined budget below $`(17/98-\epsilon)g`$ for changes to the frozen syndrome entries and decoded old sites still gives exponential failure. A sign-sensitive singleton vote passes the entire family. Pair-linear planted sources of degree 64 also give an exponential obstruction for sign-blind random bases. [Proof, sampler and exact controls](../../branches/random-column-bases-on-the-sparse-affine-sat-evidence.md)
 
-[Source line 1353](../../branches/sampler-counterexamples.md#L1353)
+[Source line 1363](../../branches/sampler-counterexamples.md#L1363)
 
 Bounding the strongly connected components of each single occurrence's transmission ancestry at $`O(\log k)`$ gives a perfect native verifier word in polynomial expected time from any start. In all six finite runs with individual caps one or two the aggregate transmission graph became strongly connected on all $k$ cells. These legal repairs and holds retain the all-time exponential full physical cost from irreversible guard pairs. An exact likelihood prices hitting before the first veto on the original walk. [Chronological component theorem and complete physical-word checks](../../branches/ancestral-returns-before-passage-in-the-native-split-walk.md)
 
@@ -378,7 +380,7 @@ Starting from the true passive law, the probability of passing before an ancestr
 
 For the genuine passive-start walk on the connected re-split paired expander, polynomially many candidates with subexponential ordinary or Schmidt rank across their own balanced cuts have exponential endpoint second moment. This holds after $`k/2^{25}`$ whole-site edits at time $1/32$ or any selected registered index in $`[127k/512,129k/512]`$. Swapping one side between two independent runs distinguishes the actual pair frequencies even after edits. A separate labelled-fiber charge gives a necessary occupation cost on the way to a verifier pass. Whether the actual passive process makes that passage through polynomial time remains open. [Four literal matching tests](../../branches/early-receiving-pair-correlations-in-the-native-split-walk.md) · [Rank, edits and full endpoint moment](../../branches/exchanging-two-native-walk-endpoints-across-a-balanced-cut.md) · [Occupation and growth](../../branches/receiving-pair-occupation-and-growth-in-the-native-split-walk.md)
 
-[Source line 1361](../../branches/sampler-counterexamples.md#L1361)
+[Source line 1371](../../branches/sampler-counterexamples.md#L1371)
 
 On the actual passive-start split walk, a polynomial menu of observation times stays a linear edit distance from macroscopic balanced passing configurations with wholly coherent cores. Mixed core fibers number at least $`3B/10-O(\sqrt{k\log k})`$ at directed active cut $B$. Across all fiber roles a positive fraction of the mixed words have minority depth at least three. Two balanced printed controls pass the same threshold while only the second meets these trajectory constraints. [Cut drift, minority counts and printed controls](../../branches/mixed-copy-fibers-on-the-active-split-expander-cut.md)
 
@@ -392,11 +394,11 @@ Every matched pair of the native split walk repeatedly loses all of its cores. A
 
 For the re-split paired expander, any legal failed-row trajectory from an exact passive start can only lose the $01$ marks on the named second-guard pairs. The full YES law has more than $`\lambda k/256`$ marks except with exponentially small probability. Choosing from $R$ passive starts, running any number of steps, editing up to $`\lambda k/512`$ raw centers and completing all hidden bits costs $`C\ge(1-e^{-\Omega_\lambda(k)})^2e^{kD(\lambda/512\,\|\,(2^{32}\lambda)^2)}/(2R)`$. This includes adaptive row, literal and reporting choices. The actual equal-rate native first-passage probability is still open. [Pathwise and finite-temperature proof](../../branches/irreversible-guard-pairs-in-the-native-split-walk.md)
 
-[Source line 1375](../../branches/sampler-counterexamples.md#L1375)
+[Source line 1385](../../branches/sampler-counterexamples.md#L1385)
 
 From a word with one live first-core clone at each of $`s=\lfloor2\beta k\rfloor`$ selected $Q$ sites, slot 0 passes with probability $`1-e^{-\Omega_\beta(k)}`$ by $3s$ registered steps, and slot 3 passes with probability $`e^{-\Theta_\beta(k)}`$. Both bounds tolerate $s/500$ initial edits. The genuine passive trajectory remains at least $s/4-o(k)$ edits from every such one-carrier word through any polynomial budget, across all choices of sites and slots and with arbitrary auxiliaries. The unrestricted native hit probability remains open. [Matched literal starts and complete clock bounds](../../branches/inlet-position-and-passage-in-the-native-split-walk.md) · [All-polynomial passive exclusion](../../branches/surplus-core-ones-on-the-passive-start-split-walk.md)
 
-[Source line 1379](../../branches/sampler-counterexamples.md#L1379)
+[Source line 1389](../../branches/sampler-counterexamples.md#L1389)
 
 On the canonical layout the exact minimum with active core sites $`A\subseteq P,B\subseteq Q`$ is $`|A|+|\{j\in B:N^+(j)\not\subseteq A\}|`$. From the actual passive initialization a martingale bounds the probability of ever passing while a measured product of work-flip ratios stays small at passage. All intervening consistency steps are included. A single incoming clone on an isolated outward exploration with repeated inputs to each child seeds fewer than $0.7$ distinct grandchildren in expectation. The full polynomial-horizon question remains open. [Proof and literal checks](../../branches/active-core-sets-in-the-resplit-paired-expander.md)
 
@@ -406,13 +408,13 @@ The first signal from either incoming parent extends the equal-rate negative res
 
 The equal-rate sampler on this family has exponential full physical second moment if it selects any raw word through the first $31k$ registered steps of polynomially many passive-start runs, edits at most $k/5000$ bits, and completes the other variables arbitrarily. Each active $Q$ site has a certified survival probability from the two receiver bits on each core. At physical zero the exact distance to native loss at most $r$ is $20k-2r$ for $`0\le r\le k`$. [Unit-rate bound and matching paths](../../branches/receiver-protection-in-the-unit-rate-split-walk.md)
 
-[Source line 1391](../../branches/sampler-counterexamples.md#L1391)
+[Source line 1401](../../branches/sampler-counterexamples.md#L1401)
 
 Mandatory occurrence splitting changes the walk. From every start all connected signed width-three sources of original occurrence at most two reach a perfect word in expected $O(q^3)$ flips. Original units and binaries also reach their exact optimum. Connected degree-eight complementary ternaries, including a family with linearly many uncovered rows, have quadratic expected passage. On the re-split paired expander every signed field on the full printed word has total adverse imbalance at least $`\|y\|_1/351`$. The actual asymptotic hitting probability there remains open. [Projection](../../branches/uniform-repair-after-mandatory-occurrence-splitting.md) · [Cubic refinement](../../branches/meeting-and-deletion-in-the-split-clause-walk.md) · [Partial fields](../../branches/partial-distance-certificates-on-split-clauses.md)
 
 On a connected degree-eight proper YES family with $8n$ old clauses, the exact passive initializer starts above a charge interval that every word with loss below $m/32$ must cross. Uniform failed-clause and literal choices have positive drift throughout that interval. Passing through any polynomial horizon or polynomially many starts has probability $`\exp[-\Omega(n)]`$, giving exponential full second moment for arbitrary completion of a selected word. Occurrence counts recover a perfect word on this family in linear time. A degree-seven family covers every admissible gauge at the smaller fixed tolerance $`2^{-32}m/36`$. The same walk solves satisfiable unary/binary clone-and-pad inputs in at most $3q^2$ expected flips for $q$ occurrence clones. [Full threshold and signed decoder](../../branches/failed-clause-repair-on-a-paired-bipartite-expander.md) · [All-gauge barrier](../../branches/all-gauge-small-gap-failed-clause-barrier.md) · [Projected-distance controls](../../branches/when-uniform-failed-clause-repair-passes.md)
 
-[Source line 1397](../../branches/sampler-counterexamples.md#L1397)
+[Source line 1407](../../branches/sampler-counterexamples.md#L1407)
 
 On a connected three-lead Fano circulant at $t=1/64$, polynomial mixtures of independent dispersed ports or of independent shared wires have exponential full native second moment under arbitrary completion. The optimal independent port law costs between 26,498 and 26,499 at $`2^{24}`$ dispersed sites. The same literal target has an exact full joint sampler. [Three-terminal port and wire tests](../../branches/three-lead-junctions-on-cold-native-fano-graphs.md#independent-incoming-estimates-on-the-same-native-law)
 
@@ -422,7 +424,7 @@ At $t=1/64$, polynomial mixtures of independent dispersed ports have exponential
 
 On a connected cubic sharing of the 228-row native blocks, two exterior wires can enter the same Fano packet at each released port. If each component of a polynomial cut-product library separates these free wires at linearly many stars, its full native importance moment is exponential at every fixed rational $`0\lt t<1`$, allowing arbitrary filling of the other spins. On the explicit $t=1/8$ family all true single-edge marginals are fair. Their independent product with exact conditional completion costs $67284.64$ at 128 blocks. Keeping the two wires coupled instead gives an exact expected-polynomial native draw even with arbitrary signed edges and pins. [Proof, sharp example and sampler](../../branches/two-exterior-contacts-in-one-released-fano-packet.md)
 
-[Source line 1407](../../branches/sampler-counterexamples.md#L1407)
+[Source line 1417](../../branches/sampler-counterexamples.md#L1417)
 
 Summing the three packets and eight original body tests at each released middle port gives a joint pointwise sampler on concentrated degree-four sharing with arbitrary pins. If three separate packets share one exterior each, summing their three private bits keeps each cross odds above $1/3$, giving the joint sampler on arbitrary cubic sharing graphs. Fixing those private bits on a connected literal input instead violates the ternary winding inequality precisely below $`t=3-2\sqrt2`$. [Released-port theorem and full reconstruction](../../branches/thermal-fano-sampling-with-released-physical-ports.md)
 
@@ -430,147 +432,147 @@ At $t=1/8$ an induced matching on the negatively signed dispersed family gives a
 
 At $1/64$ a change of the supplied body gives a verifiable near-optimal cubic cut with high target probability. A general polynomial-moment classical generator would therefore put SAT in RP. [Cold all-cubic family](../../branches/cold-counting-hardness-on-dispersed-cubic-fano-ports.md)
 
-[Source line 1415](../../branches/sampler-counterexamples.md#L1415)
+[Source line 1425](../../branches/sampler-counterexamples.md#L1425)
 
 At every fixed rational $`0\lt t<1`$, either four-terminal packet has cut rank three across every split into two pairs. The determinant $t^3(t-1)^3(t+1)$ rules out each local planar matchgate even under independent invertible port transformations. With all body sites supplied, an explicit winding decomposition and a half-edge chain instead give pointwise relative sampling of all exteriors and an FPRAS for every pinned native partition. These guarantees allow arbitrary signs and sharing width. [Proof, native tests and bounded-bit sampler](../../branches/thermal-sampling-of-signed-fano-exteriors.md)
 
-[Source line 1419](../../branches/sampler-counterexamples.md#L1419)
+[Source line 1429](../../branches/sampler-counterexamples.md#L1429)
 
 On the repeated XOR path, requiring odd parity on all $k$ blocks costs at least $`(49\lambda)^{-k}`$ in either free rejection trials or relative second moment with the free law as proposal. Summing each 24-output block with its marked spacers gives an exact full sampler at every original strength and private order. [Probability bounds, signed covariance and sampler](../../branches/observing-the-parity-of-the-physical-xor-outputs.md)
 
-[Source line 1423](../../branches/sampler-counterexamples.md#L1423)
+[Source line 1433](../../branches/sampler-counterexamples.md#L1433)
 
 On the unaugmented complete SAT image of raw incidence at most 8,900, every original strength and every order permit exact passive-majority sampling in expected polynomial time. A clipped active branch gives the full physical law on every gap-NO. On YES it has full second moment at least $`(1-0.52^N)^2 2^{p+m+2N}`$, which is optimal at its active-probability cap. Sufficiently many repeated positive units make even one raw defect heavier than its zero reference. [Proof, exact law and numerical checks](../../branches/passive-and-no-sampling-at-every-private-edge-order.md)
 
 On a connected family whose unconditioned law has an exact gap-NO sampler on every member, fixing $`\gamma m`$ bits to one can make the true law return a passing old word on the underlying YES instances. The clipped proposal then has exponential second moment. The same compiler gives exact full draws on arbitrary gap-NO inputs with up to $`3\gamma m/4`$ one pins and any zero pins. [Positive-pin construction and relative-mass certificate](../../branches/conditioning-an-always-negative-sat-ring.md)
 
-[Source line 1429](../../branches/sampler-counterexamples.md#L1429)
+[Source line 1439](../../branches/sampler-counterexamples.md#L1439)
 
 Every greedy table forest on a connected degree-four family has native passing probability below $(97/100)^k$ after binary SCC contraction and exact minimization of all eligible low-degree variables. A square-grid residual has growing treewidth. On the same input the numerical minimizers of components of at most four variables reduce perfect feasibility to binary clauses. [Full proof and executable controls](../../branches/a-clause-forest-after-bounded-exact-variable-elimination.md)
 
-[Source line 1433](../../branches/sampler-counterexamples.md#L1433)
+[Source line 1443](../../branches/sampler-counterexamples.md#L1443)
 
 A cycle of cells with complementary uses of forty shared bits defeats the forest even after all binary literal equivalences are contracted and equal scopes are grouped. Every order has passing probability below $(4/5)^k$ on $767k$ printed old clauses. The exact conditional zero-hub probability is at least $65536/73921$, and each such cell forces forty failed work rows on disjoint printed sites. Mixing in a full-support uniform center draw preserves the exponential full-law moment. The degree-four input variant has success below $(99/100)^k$. [Proof, exact distribution and positive elimination control](../../branches/sampling-clause-forests-after-signed-implication-contraction.md)
 
-[Source line 1437](../../branches/sampler-counterexamples.md#L1437)
+[Source line 1447](../../branches/sampler-counterexamples.md#L1447)
 
 The proper directed-copy and padding image of a signed equality cycle has $12k$ old rows. Every greedy whole-clause incidence forest keeps $4k-1$ and its uniform satisfying word passes the native threshold with probability below $(7/10)^k$. A proposal for the full augmented ring using these second-copy centers therefore has exponential relative second moment under arbitrary completion. The printed complementary-pair and implication solver recovers a perfect word. [Proof, exact tree sampler and gauge controls](../../branches/sampling-a-forest-of-printed-sat-clauses.md)
 
-[Source line 1441](../../branches/sampler-counterexamples.md#L1441)
+[Source line 1451](../../branches/sampler-counterexamples.md#L1451)
 
 A disjoint four-cycle packing leaves at least $n/32$ output bits free on the printed Margulis square. With all other microscopic variables supplied, these bits are independent and each has odds at most $`R=(342/341)^{9a}`$ in either direction. Thus any list of $`\ell`$ completed output words has mass at most $`\ell[R/(1+R)]^f`$ for $f$ erasures. The full physical conditional admits exact generation and deterministic relative evaluation at all original strengths and private orders. [Detours, physical mass and proposal costs](../../branches/physical-xor-sampling-with-an-extensive-set-of-free-outputs.md)
 
-[Source line 1445](../../branches/sampler-counterexamples.md#L1445)
+[Source line 1455](../../branches/sampler-counterexamples.md#L1455)
 
 For the full microscopic proposal toggling $d$ edge outputs from an exact observed reference, optimal rejection accepts between $`e^{-ad/32}`$ and $`e^{-ad/45}`$ of candidates. Even granting arbitrary Boolean and left-color marginals, keeping the old conditional right colors forces $`C\ge(1+1/(8\cdot342^2))^{a(1-\delta)d}`$ with $`\delta\le1/(99\cdot64)`$. Buffered four-cycles realize nearest-cut distance $`\Omega(n^{3/4})`$ at growing spatial separation. [Mean, envelope and full importance cost](../../branches/acceptance-and-second-moment-of-microscopic-xor-flips.md)
 
-[Source line 1449](../../branches/sampler-counterexamples.md#L1449)
+[Source line 1459](../../branches/sampler-counterexamples.md#L1459)
 
 For any edge word at unknown distance $`k=O(\log n)`$ from a cut, the full positive physical conditional has an exact expected-polynomial sampler and deterministic relative scores. Put $`B=(342/341)^{9ak}`$. Each of the two parent gauges of a computed nearest cut still has probability at least $`e^{-n/256}/(3B^2)`$. Any single independent parent law costs $`2^{n+1} e^{-n/128}/(9B^4)`$ or more in full relative second moment. Free-output rejection costs at least $`2^n e^{-n/256}/(3B)`$ attempts on average. [Microscopic transport and signed counting](../../branches/conditioning-the-xor-expander-near-a-cut.md)
 
-[Source line 1453](../../branches/sampler-counterexamples.md#L1453)
+[Source line 1463](../../branches/sampler-counterexamples.md#L1463)
 
 On the single-copy Margulis XOR graph with all outputs fixed to a consistent word, each exact parent gauge has physical probability at least $`e^{-n/256}/3`$. Every product law on the parents therefore costs at least $`2^{n+1}e^{-n/128}/9`$ in full relative second moment even with arbitrary completion. An exact full sampler using both active gauges and the passive chart works in expected polynomial bit time at all original strengths and orders. Rejection from the unobserved law costs at least $`2^n e^{-n/256}/3`$ draws in expectation. [Physical chart construction and costs](../../branches/full-physical-sampling-at-a-consistent-xor-expander-cut.md)
 
-[Source line 1461](../../branches/sampler-counterexamples.md#L1461)
+[Source line 1471](../../branches/sampler-counterexamples.md#L1471)
 
 On the unaugmented doubled incidence image, both balanced half conditionals and their prefix masses are computable at every original strength and private-edge order. With the first array pinned, an exact update can also release every second-copy port and any independent set of its centers. On every YES of a specified connected gap reduction, install the successful all-one anchor and initialize the second centers at a computable seed with exact physical completion. Any fixed-target stationary schedule changing at most three quarters of the added square centers per step hits a passing word by time $T$ with probability at most $`(T+1)2^{-n}`$, where $n$ is the square size in vertices. One executable joint flip corrects the added core with probability at least $`1-2^{-n}`$, leaving the original SAT bits to be found. [Arbitrary-order sampler](../../branches/half-conditionals-in-every-private-edge-order.md) · [Anchored center barrier and joint update](../../branches/independent-center-updates-after-installing-the-sat-anchor.md)
 
 A separate zero-port initialization on the original doubled image has a bound for simultaneous edits. A prescribed invariant transition may change one entire port array and up to $`\lfloor63m/512\rfloor`$ entries of the other, with arbitrary center and private updates. Passing by time $T$ has probability at most $`(T+1)2^{1-2m}`$. [Hitting bound from zero ports](../../branches/escaping-with-edits-to-both-incidence-port-arrays.md)
 
-[Source line 1479](../../branches/sampler-counterexamples.md#L1479)
+[Source line 1489](../../branches/sampler-counterexamples.md#L1489)
 
 Every bounded-contact raw implementation puts exponentially little mass on the exact nested path, by finite energy on disjoint adjacent pairs. For the decision observable, a fixed-strength equality expander on the actual window ports suffices. A specified port has error at most $`32\lambda+4\,2^{-\kappa K/64}`$ on the full doubly copied SAT image with all original ports free. The one-ring implementation uses only the native ternary entries and one ordinary connector cut. [Proof, physical comparison and literal checks](../../branches/a-fixed-strength-port-readout-from-the-two-window-endpoints.md)
 
 On the actual augmented ring, starting at the exact cold endpoint, invariant kernels that change at most $17M/18$ of the $M$ padded window bits per step have full-law second moment at least $`(1-4\,2^{-\kappa K/64})^2 2^{\kappa M/16384}/(T+1)`$ on YES. Every old variable may change jointly. A transfer-based flip of the entire window that retains the old raw bits and selectors also has exponentially small cold acceptance. [Full physical shell, exact initializer and global controls](../../branches/escaping-the-cold-augmented-port-window.md)
 
-[Source line 1489](../../branches/sampler-counterexamples.md#L1489)
+[Source line 1499](../../branches/sampler-counterexamples.md#L1499)
 
 Keeping the second incidence copy free, a greedily selected interval of $`O(d+N/\log_2(1/\lambda))`$ first-copy port masks preserves the physical decision gap. Every passive-sector port odds lies between $`\lambda/3`$ and $`3\lambda`$. Every full-law NO odds in the interval is at most $`4\lambda`$, while on YES at least a $1/54$ fraction reach $`\lambda^{15/16}`$. The full marginal of the bit at a uniform mask already distinguishes the promises at every fixed original strength. [Proof and reproducible full-ring check](../../branches/a-short-window-of-native-port-queries.md)
 
 From the exact cold anchor, any common-law-invariant mask chain with raw-only biases, cold level weight $`w_0`$ and changes of at most $(1-1/4096)N$ selectors per step reaches active by $T$ with probability at most $`2^{-3N}+(T+1)2^{-3N/2}/w_0`$. On every YES the exact passive log odds miss the full log odds by at least $`\log_2(1/\lambda)/16`$ at one in 47 or more indices of every full monotone port path. For proper triples at least one in six misses by $`\log_2(1/\lambda)/4`$. [Selector shell and passive substitution](../../branches/tempering-over-port-masks-and-reading-passive-odds.md)
 
-[Source line 1495](../../branches/sampler-counterexamples.md#L1495)
+[Source line 1505](../../branches/sampler-counterexamples.md#L1505)
 
 For a component on four classes in a prescribed cyclic order, its crossing pair coefficients and four-sign coefficient determine its exact uniform distance from every planar disk representation. One hub realizes a nearest table. Ground-state matching and true exterior fills recover perfect words on switched square grids. Two bridged $`K_{3,3}`$ packet graphs give exact disk error 3/2, and a forced rim makes every projected ground word lose three original rows against the true optimum of two. [Proof and executable solver](../../branches/four-class-fano-costs-in-a-planar-disk.md)
 
 The best summed four-terminal disk error over one common planar embedding is computable in polynomial time. Two printed cells can each fit exactly while their three compatible total errors are $1/2,1/2,3/2$. A ring of $k$ cells can realize each proper subset of its requested local orders while paying $3/2$ when all are scored. The constructor returns a verified oriented embedding and a word with actual loss at most $2D$ above the coherent optimum for the optimal summed error $D$. [Global choice and literal checks](../../branches/choosing-compatible-four-terminal-boundary-orders.md)
 
-[Source line 1501](../../branches/sampler-counterexamples.md#L1501)
+[Source line 1511](../../branches/sampler-counterexamples.md#L1511)
 
 On the ordinary connected Fano chain of $k$ printed blocks at native activity $`0\le\eta\le1`$, let each proposal chart partition its articulation bits into intervals. The chart may use the whole source to choose its partition and every internal law. If every chart cuts at least $d$ edges, any $R$-chart mixture and arbitrary completion have full native $`C\ge e^{d(1-\eta)^2/675}/R`$. Exact target interiors attain $`C\le e^{d(1-\eta)^2/4}`$ for a fixed partition. Two independent 228-row contractions certify attraction to the opposite articulation bit at every $`\eta<1`$. [Exact single-chart optimum and mixture obstruction](../../branches/independent-bands-of-native-fano-articulations.md)
 
 For word construction, the least-expensive band of omitted table ranges gives a word within $N/(19L)$ of the coherent optimum on bounded-arity planar interfaces. A fifth class at opposite rim tables changes the comparison on an actual printed word. The paired-disk minimizer loses $3k$, period 14 gives fewer than $3k$, and the unrestricted optimum is $2k$. A single unbounded-arity sharing hub can retain the calibrated NP-hard gap. [Bands and strict output comparison](../../branches/minimizing-native-fano-loss-on-planar-bands.md) · [One-hub reduction](../../branches/a-single-relayed-fano-sharing-component.md)
 
-[Source line 1507](../../branches/sampler-counterexamples.md#L1507)
+[Source line 1517](../../branches/sampler-counterexamples.md#L1517)
 
 A conflict graph gives the exact best native loss at fixed viable ports. Every body choice extends on a pseudoforest. Joint selection of free core bits and exterior fills gives perfect words on signed expander joins with at most four shared incidences per class. A quotient-only choice admitting adverse exterior signs incurs at least $k/2$ original failures on cubic joins, exceeding the registered passing threshold. The proof includes recognition after variable relabeling and all literal switches. [Theorem and executable checks](../../branches/shared-exteriors-of-fano-nae-packets.md)
 
-[Source line 1515](../../branches/sampler-counterexamples.md#L1515)
+[Source line 1525](../../branches/sampler-counterexamples.md#L1525)
 
 On a coupled hidden-switch NAE family of unbounded treewidth, a local signed symmetry certifies one genuine $2/3$-frequency choice per graph edge. Two companion rows then follow by parity alone. Every final word satisfies the full source. On a tagged linear-block chain the first pair action is trivial in every fresh block, uniform guesses preserve witnesses with probability at most $(2/3)^k$, and fair fallback passes with probability below $`2^{-k}`$. A general viable residual needs at most two branches per unresolved row. [Proof, exact stabilizer and finite controls](../../branches/orbit-certified-pairs-in-signed-nae-sources.md)
 
-[Source line 1519](../../branches/sampler-counterexamples.md#L1519)
+[Source line 1529](../../branches/sampler-counterexamples.md#L1529)
 
 On two rails, radius two on the signed quotient gives a perfect word with certainty. On connected ports joined by two-row equalities, the exact witness-completion probability at any radius is $`(2/3)^{M(r)}`$, where $M(r)$ counts decisions whose two ports have no visible equality path on a viable prefix. On the same growing expander family a small constant times $`\log n`$ leaves exponential full physical cost despite a linear erasure allowance, while a larger constant times $`\log n`$ guarantees a perfect word. [Proof](../../branches/signed-quotient-lookahead-on-nae-prefixes.md) · [Exact controls](../../experiments/signed_quotient_nae_lookahead.py)
 
 Fresh maximum-weight matching on the parity quotient gives an absolute native loss bound on every proper occurrence-split guard history. At unit costs the forced, intrinsic matched and omitted losses sum to at most $`\lfloor r/3\rfloor`$ for $r$ independent merges. The coefficient is sharp for the actual word. A connected bounded-degree work example yields $s$ forced losses on $6s$ printed positive rows while leaving zero residual deficiency. The deterministic guarantee concerns a supplied prefix and its verified lift. [Hall accounting and passing witnesses](../../branches/counting-unmatched-rows-after-nae-pair-contractions.md)
 
-[Source line 1533](../../branches/sampler-counterexamples.md#L1533)
+[Source line 1543](../../branches/sampler-counterexamples.md#L1543)
 
 On the same layout, even $`e^{cn}`$ unrestricted complete-graph pairwise components have exponential full physical second moment for some fixed $`c>0`$. Four coupled words preserve every pair table across their rows and shift each transformed marginal to a higher-entropy product. The high-density sets of a polynomial menu then miss almost all of the wired product. On exact products of $r$ nondegenerate interacting triples the necessary and sufficient order of the logarithmic menu size is $r$; $2^r$ positive components attain cost at most two. [Mixture proof](../../branches/four-coupled-words-for-dense-pairwise-mixtures.md) · [Four-row checker](../../experiments/four_coupled_words_for_dense_pairwise_mixtures.py)
 
 The best single pairwise proposal for the exact product factors across triples. A physical source proposal with factors of arbitrary arity still pays exponential cost if a sixteenth of eligible triples are uncovered on every typical exterior. On the exact product, a mixture of $O(r(4/3)^r)$ positive pairwise proposals has cost at most $5/3$. [Single-proposal formula](../../branches/optimal-pairwise-moment-on-triple-products.md) · [Mixture construction](../../branches/pairwise-menus-for-positive-triples.md)
 
-[Source line 1539](../../branches/sampler-counterexamples.md#L1539)
+[Source line 1549](../../branches/sampler-counterexamples.md#L1549)
 
 One sequence of joined-expander layouts at each original strength forces exponential full physical cost for polynomial mixtures on learned graphs of bounded Hall ratio. This includes bounded degree and dense bipartite graphs. Protected groups of increasing size also give a stretched-exponential bound for a small positive power of $`\log n`$ in the Hall ratio. A normalized linear-edge clique trial passes all the named covariance floors and fails the physical cut test. [Proof](../../branches/learned-raw-graphs-on-joined-expanders.md) · [Exact controls](../../experiments/learned_joined_raw_graphs.py)
 
-[Source line 1543](../../branches/sampler-counterexamples.md#L1543)
+[Source line 1553](../../branches/sampler-counterexamples.md#L1553)
 
 At every permitted fixed spacer, a legal layout makes the full physical second moment at least $`(31/32)^2 e^{cn}/(\sum_j\sqrt{w_j})^2`$ for mixtures of arbitrary site and edge factors on the printed raw graph. Each component may also add $o(n)$ edges. Conditional on all other raw sites, selected nonneighbors are independent in each component. True donor pins isolate physical neighborhoods where a shared selector interaction gives a uniform positive conditional covariance even after all hidden variables are summed. [Proof](../../branches/pairwise-sources-on-joined-expanders.md) · [Exact checks](../../experiments/joined_pairwise_source.py)
 
 The same layout has two raw blocks whose minimum conditional mutual information among full proposals of moment $`\le B`$ is $`\Theta(n/B)`$ after all other raw sites are revealed. The matching law preserves both block marginals and uses the exact target on a fraction $1/B$ of its draws. Polynomial moment requires linear separator size in binary variables, or exponential Schmidt rank for two local measurements of a shared pure state. [Information tradeoff and attaining laws](../../branches/information-between-joined-source-blocks.md)
 
-[Source line 1549](../../branches/sampler-counterexamples.md#L1549)
+[Source line 1559](../../branches/sampler-counterexamples.md#L1559)
 
 At fixed permitted strengths a legal marked-pin layout defeats all one-bit invariant walks from zero even when every nonempty $(j,f)$ cell has equal mass. Each cell where the scalar selector charts compete has at least $`e^{n/100}`$ words. A random-field entropy bound separates the active and passive marked counts there. The probability of hitting $`f<9n/20`$ by $T$ is at most $`(T+1)e^{-c_a1024^{-2K}n}`$. On every original layout, a separate loss-preserving swap count forces any fast route to use linearly many sites of each layer at weight $`\lfloor n/64\rfloor`$. With a third bit marking the nested path to a recovered gauge, scheduled one-bit transpositions reach it in $n/2$ steps on every layout. [Proof, cell sizes and controls](../../branches/flattening-weight-and-actual-loss-on-the-signed-expander.md) · [Exact verifier](../../experiments/flat_weight_and_actual_loss.py)
 
-[Source line 1553](../../branches/sampler-counterexamples.md#L1553)
+[Source line 1563](../../branches/sampler-counterexamples.md#L1563)
 
 At fixed compiler-permitted strengths a legal order of the original pin repetitions makes the number of marked ones distinguish the two selector phases even after both layer occupancies are flattened. From zero any single-bit invariant walk hits $`f<9n/20`$ by $T$ with probability at most $`(T+1)e^{-c_a1024^{-2K}n}`$, including walks that use the whole count grid. That event has physical mass $`1-2^{-\Omega(n)}`$. The unmarked scalar strip has expected gauge hitting time $h(h+1)$ on layers of size $h=n/2$. [Proof, tolerance and parameter range](../../branches/flattening-both-layer-counts-on-the-physical-expander.md) · [Exact controls](../../experiments/two_flat_layer_counts.py)
 
-[Source line 1557](../../branches/sampler-counterexamples.md#L1557)
+[Source line 1567](../../branches/sampler-counterexamples.md#L1567)
 
 A uniform weight histogram with exact physical conditionals has equilibrium full moment at most $n+1$. Nevertheless from zero any stationary-law-preserving one-bit kernel hits a passing word or reaches weight $`\lceil23n/50\rceil`$ by time $T$ with probability at most $`T e^{-10^{-6}n}`$ at the original strengths. The proof uses the literal variation of an isolated endpoint pair to control atypical loss inside a passive shell, and measures the distance to the balanced gauge at weights $n/3,n/2$. [Proof and exact checks](../../branches/flat-hamming-weights-on-the-physical-expander.md)
 
-[Source line 1561](../../branches/sampler-counterexamples.md#L1561)
+[Source line 1571](../../branches/sampler-counterexamples.md#L1571)
 
 Under the physical target at every original strength and layout, a positive fraction below $1/8$ of the cubic stars are monochromatic with exponentially high probability. Every tie-free optimal-Gram core has zero such stars, and a fair core has mean fraction $1/4$. The full relative second moment exceeds $`(1-o(1))^2e^{0.024k}/T`$ even with exact physical completion after each attempt. A rational two-state calculation on Petersen rings raises the exponent to $0.139k$. [Proof and executable core comparison](../../branches/physical-completion-from-the-cubic-gram-cores.md)
 
-[Source line 1565](../../branches/sampler-counterexamples.md#L1565)
+[Source line 1575](../../branches/sampler-counterexamples.md#L1575)
 
 Directly rounding the minimum-Frobenius optimal Gram fails the registered ordinary gap with probability $`1-\exp[-\Omega(k/\sqrt{\log(k+1)})]`$ on the connected $k$-block chain. The exact one-block mean is $`1/2-3\arcsin(1/8)/\pi`$. Cutwise minimization bounds long-range correlations. Polynomial attempts and fair fallbacks still incur superpolynomial full physical cost. A rank-three optimal Gram on the same chain synchronizes all block losses and gives a perfect source word with constant probability. [Proof and exact finite minimizers](../../branches/direct-hyperplane-rounding-on-the-odd-cycle-chain.md)
 
 On bridgeless cubic contacts a constructed optimal Gram has perfect-word probability at least $`1/(5\sqrt{k})`$, and a deterministic matching coordinate passes every row. On the same sources any tie-free optimal-Gram readout always passes every helper. At all original strengths and layouts, selecting among $T$ such draws or arbitrary-core, independently fair-private fallbacks gives full $`C\ge(1-o(1))^2 3^k/T`$. The physical event is a passing word with at least one failed helper. [Cubic construction and full-moment proof](../../branches/hyperplane-words-on-cubic-nae-contacts.md)
 
-[Source line 1571](../../branches/sampler-counterexamples.md#L1571)
+[Source line 1581](../../branches/sampler-counterexamples.md#L1581)
 
 On a connected proper linear parent of occurrence at most three, every maximum-weight forest lift fails $2k$ printed rows and every optimal consistent pseudoforest lift fails $k$. On the same signed quotient, a fixed collection of matroids or matched subformulas needs at least $2^k$ members to optimize every set of prices. Exact row-order optimization solves the chain directly. These are native-word results. [Prices, algorithms and literal tests](../../branches/choosing-parity-consistent-pseudoforest-representatives.md)
 
-[Source line 1575](../../branches/sampler-counterexamples.md#L1575)
+[Source line 1585](../../branches/sampler-counterexamples.md#L1585)
 
 On two connected rails of $3L$ columns, uniform feasible opposed pairs with incidence radius $2L+3$ always reach the tested prefix. Its minimum ordinary loss is zero with probability $(2/3)^L$ and $4L$ otherwise, above the maximal passing threshold $(21L-4)/8$. Fair fallback and polynomial retries leave exponential physical cost. Erasing two rail equations permits a one-loss repair. A second source survives any $`\lfloor q/54\rfloor`$ erased prefix equations at logarithmic radius with exponentially high probability, with all prefix components on at most five sites. [Proof and exact radius law](../../branches/a-gap-robust-incidence-lookahead-obstruction.md) · [Executable checks](../../experiments/gap_robust_nae_neighborhoods.py)
 
-[Source line 1579](../../branches/sampler-counterexamples.md#L1579)
+[Source line 1589](../../branches/sampler-counterexamples.md#L1589)
 
 With arm length $L$, uniform opposed-pair choices that must extend to a common word for all nearby future clauses complete with probability $(8/27)^k$ below radius $4L$, $(5/9)^k$ at $4L,4L+1$, and one from $4L+2$. Polynomial retries and fair dead-end fallback retain superpolynomial full physical cost even for radius of order $`m/(\log m)^2`$ on a chosen sequence. Repairing at most one leaf per core row preserves all its chosen equations and guarantees a passing word at long arm lengths. [Proof and exact checks](../../branches/incidence-lookahead-on-wired-nae-clauses.md)
 
-[Source line 1583](../../branches/sampler-counterexamples.md#L1583)
+[Source line 1593](../../branches/sampler-counterexamples.md#L1593)
 
 At explicit sufficiently strong fixed parameters a source sampler on the signed equality path leaves at least $`\lceil c(p)n\rceil`$ signs unread on every draw, uniformly over signings. Finishing with the true conditional gives bounded full relative second moment. Recursive vacancy tests sample the corrections using local signs and a guessed-sign branch pays for rare words lost at the hard cap. Exact expected-polynomial generation and physical conditional sampling are available. At the same strengths, replacing the guessed-sign branch by an atom and conditioning overflow on each raw word yields $`\lceil pn\rceil`$ unread signs, uniformly bounded target-to-proposal ratio, and a deterministic fully polynomial relative score for every raw or completed word. [First construction](../../branches/skipping-signs-on-a-physical-path.md) · [Scored sampler and finite checks](../../branches/scoring-a-capped-physical-path-sampler.md)
 
-[Source line 1587](../../branches/sampler-counterexamples.md#L1587)
+[Source line 1597](../../branches/sampler-counterexamples.md#L1597)
 
 At $`\gamma=1/3500`$ and every admissible strength, the full physical reverse moment is exponential for a proposal reporting any visited raw word at least twelve sweeps after a late return to at most $`10^{-50}N`$ active selectors, with raw zero fallback when no word qualifies. Polynomially many runs and arbitrary raw-preserving completion are allowed. A return equally close to the active label instead gives uninterrupted native passage after the cover repair. Both guarantees hold for exponential intervals. [All-strength basins](../../branches/both-cold-selector-basins-at-every-benchmark-strength.md) · [Likelihood supermartingale](../../branches/confinement-after-a-late-selector-phase-entrance.md) · [Fixed holding interval](../../branches/the-native-report-after-a-nearly-unanimous-selector-observation.md)
 
@@ -608,29 +610,29 @@ At every late pass from zero, active-selector occupation in the preceding eleven
 
 From zero on every site, random-scan single-site heat bath reaches more than $0.14n$ raw ones within $0.41$ sweeps with probability $`1-e^{-\Omega(n)}`$ on every legal layout. With raw zero and conditionally equilibrated private sites, reaching $n/8$ by that deadline of $T$ updates costs at most $`2T\,1000^{-n}`$. Untouched raw triples force exponential full moment through that deadline. Starting all sites at zero, the chance of a satisfying word by then is at least $`2^{-n}`$ for all sufficiently large $n$ on every layout. The first possible witness occurs at $`\lceil n/3\rceil`$ updates, with a probability given by the number of minimum cyclic covers. Through every subsequent polynomial deadline the probability of ever seeing a witness is $`\exp[-\Theta(n)]`$. The probability of passing the relaxed clause-loss test after many sweeps remains open. [Cold-start calculation](../../branches/cold-joint-scan-on-the-positive-triple-cycle.md) · [Witness theorem and checker](../../branches/exact-witness-times-in-the-joint-scan.md)
 
-[Source line 1625](../../branches/sampler-counterexamples.md#L1625)
+[Source line 1635](../../branches/sampler-counterexamples.md#L1635)
 
 At every original strength and every supplied selector allocation, a uniform random permutation of the labeled private body has probability $`1-e^{-\Omega(n)}`$ or greater of exponential full cost for all cyclic-pattern histograms through $`\lfloor\log_2 n\rfloor-B`$. Scattered true donor runs isolate each focal factor separately. Covariance between centers in different raw arcs separates the active chart from every product conditional on both separator words. The same cut argument applies to the deterministic order. [Shuffle frequency](../../branches/an-ordinary-uniform-shuffle-of-the-physical-cycle.md) · [Moment, conditional information and exact checks](../../branches/the-logarithmic-histogram-threshold-under-uniform-shuffling.md)
 
-[Source line 1629](../../branches/sampler-counterexamples.md#L1629)
+[Source line 1639](../../branches/sampler-counterexamples.md#L1639)
 
 For an arbitrary input role allocation, the private order alone now certifies exponential physical cost for wall/ones and all fixed cyclic-pattern histograms. A bounded selector path joins preassigned pin hosts in distant raw intervals. All their incident gate hosts, including disconnected ones, participate in the replica exchange. The same order gives stretched-exponential cost through an explicit positive coefficient times $`\log n`$. [Construction and exact controls](../../branches/adverse-cycle-orders-with-prescribed-selector-roles.md)
 
-[Source line 1637](../../branches/sampler-counterexamples.md#L1637)
+[Source line 1647](../../branches/sampler-counterexamples.md#L1647)
 
 At specified short original spacers, a deterministic order on each zero-sign cycle gives full $`C\ge e^{cn}/4`$ for all wall/ones histogram laws, including ideal completion. Long buffers of existing selector equality copies isolate one doubled trailing clause on each marked edge. Eligible pairs then put their zero on the marked site more frequently under the target than under any histogram proposal. The labeled ordering rule works for every allocation of the two implication directions. [Construction, constants and native controls](../../branches/a-deterministic-adverse-order-on-the-physical-cycle.md)
 
-[Source line 1641](../../branches/sampler-counterexamples.md#L1641)
+[Source line 1651](../../branches/sampler-counterexamples.md#L1651)
 
 At each original fixed spacer length, a uniform randomized polynomial-time algorithm emits one legal labeled private-edge order. With probability $`1-e^{-\Omega(n)}`$, every source proposal uniform inside its wall/ones histogram or its length-$`\ell`$ pattern histogram for $`\ell\le\lfloor\log_2n\rfloor-B`$ has exponential full importance cost. The legal slot and selector allocation is arbitrary. Given a word from a computably selected scalar model, fixed-count three-state transfer places the labeled controls. [Proof](../../branches/generating-adverse-orders-on-the-physical-cycle.md) · [Exact checks and order routine](../../experiments/generating_adverse_cycle_orders.py)
 
-[Source line 1645](../../branches/sampler-counterexamples.md#L1645)
+[Source line 1655](../../branches/sampler-counterexamples.md#L1655)
 
 For a cycle ordered in whole raw, reward and selector-edge packets, deterministic clamped counts work at fixed strengths whose least legal spacer fails the prior strip small-activity condition. Sampling and computing the exact normalized score of the emitted logarithmic histogram takes expected polynomial time. The source moment is at most $`(1+\eta)(n+1)`$ with ideal completion. Exact evaluation of an arbitrary histogram by this algorithm enumerates its fiber. [Physical counts and scored sampler](../../branches/scoring-logarithmic-histograms-on-a-packet-ordered-cycle.md) · [Exact controls](../../experiments/physical_cycle_histogram_scores.py)
 
 At every permitted fixed spacer length some legal physical order forces exponential full cost for all proposals uniform conditional on the cyclic length-$`\ell`$ pattern counts, simultaneously through $`\ell=\lfloor\log_2n\rfloor-B`$. Two arc histograms bound the envelope cost by $`\exp[O(2^\ell\log(1+n/2^\ell)+\ell)]`$. Conversely, at $`\ell=O_\epsilon(\log n)`$ the true histogram weights give $`C\le n+1`$ on every layout. A packing bound controls the mean size of the entire reconstruction fiber, including its rare large values. [Proof and conditional sampler](../../branches/growing-pattern-histograms-on-the-physical-cycle.md) · [Exact checks](../../experiments/growing_cycle_pattern_histograms.py)
 
-[Source line 1651](../../branches/sampler-counterexamples.md#L1651)
+[Source line 1661](../../branches/sampler-counterexamples.md#L1661)
 
 On the same unmodified $228k$-row Fano chain, any mixture of raw laws proportional to $`\tau^{V_{\rm NAE}}`$ has full physical moment at least $`e^{c_a k}/4`$ on a legal layout at every original fixed strength. The result covers arbitrary weights on the complete native violation vector. At an eligible packet two private fillings satisfy exactly the same clauses, while summing the six physical gates favors one bit value at both selector majorities. A rational native temperature still yields a perfect word with probability at least $`1-2^{-(137k+1)}`$. [Full-law theorem and literal checks](../../branches/native-loss-on-the-physical-fano-chain.md)
 
@@ -638,33 +640,33 @@ On the same connected source, order the gates and pins by 228-row block, with th
 
 Every optimal source Gram selects four strict inconsistent triangles per 228 rows of a connected satisfiable linear NAE core of minimum degree three. Its least selected-edge mean error is $1/76$ over favorable ties, above the registered squared gap. The fair fallback passes with probability below $`e^{-k/4}`$ on $k$ blocks. Recognizing six-row Fano packets, contracting their signed port equalities and peeling the multiplicity-weighted quotient constructs a witness. [Full Gram certificate and constructive control](../../branches/a-strict-gram-obstruction-on-a-linear-nae-core.md) · [Exact checks](../../experiments/gram_on_a_linear_nae_core.py)
 
-[Source line 1659](../../branches/sampler-counterexamples.md#L1659)
+[Source line 1669](../../branches/sampler-counterexamples.md#L1669)
 
 Every optimal signed-triangle Gram of a connected satisfiable NAE family selects a core triangle's three mutually inconsistent oppositions, each with margin $3/8$. A rank-three rational Gram and an exact sum-of-squares identity fix those entries across the entire optimal face. The fair fallback passes with probability below $`3^{-k}`$ on $k$ coupled blocks, so polynomial retries give exponential full physical importance cost. The two earlier greedy-pair counterexamples instead have the rank-one witness Gram. [Certificates, source scope and stability](../../branches/when-the-global-nae-gram-selects-an-odd-cycle.md) · [Exact controls](../../experiments/gram_selected_nae_pairs.py)
 
-[Source line 1663](../../branches/sampler-counterexamples.md#L1663)
+[Source line 1673](../../branches/sampler-counterexamples.md#L1673)
 
 On a connected $k$-block signed NAE chain, uniform feasible opposed-pair choices finish with probability $(5/9)^k$ for every fixed clause order and at most $(2/3)^k$ for adaptive order. The still-consistent two-round prefix typically excludes every passing word. A fair dead-end fallback has exactly $`\mathop{\mathrm{Bin}}\nolimits(k,3/4)`$ failed ordinary clauses, so polynomial retries leave exponential full physical importance cost. A second family has no repeated pair of variables across triples. A deterministic choice using the recoverable common witness always passes both families. [Proof and sharp lookahead thresholds](../../branches/greedy-opposed-pairs-on-a-connected-nae-source.md) · [Exact decision trees](../../experiments/greedy_nae_opposed_pairs.py)
 
-[Source line 1667](../../branches/sampler-counterexamples.md#L1667)
+[Source line 1677](../../branches/sampler-counterexamples.md#L1677)
 
 For local sign radius $d$, let $`\tau`$ be the minimum fractional mass on graph vertices whose radius-$`(d+1)`$ balls cover a total of $n/4$, capped at one per covered site. If $`2^{b+1}R(2/3)^{\tau/2}+e^{-n/9216}<1`$, some balanced signing defeats $b$ common advice bits and $R$ candidate masks with passing probability at most $`T2^{-n}`$. Conversely $`O_{\lambda,\xi}(\tau+1)`$ common bits, counting a globally selected menu index, produce a verified passing word in polynomial time. Greedy covers $n/7$, and expanding its anchors covers the required fraction at the same local radius. The move is accepted from zero with probability one at original strengths. Its one-step output has infinite full moment. [LP order and actual ball controls](../../branches/broadcasting-a-gauge-to-signed-neighborhoods.md)
 
-[Source line 1671](../../branches/sampler-counterexamples.md#L1671)
+[Source line 1681](../../branches/sampler-counterexamples.md#L1681)
 
 On the degree-nine doubled expander a single balanced signing defeats a whole menu of coordinatewise sign-dependent global flips. If the menu is polynomial and each coordinate uses edge signs within radius $d$ with $`8^d\log n=o(n)`$, every invariant raw dynamics from zero has passing probability at most $`T2^{-n}`$ by time $T$ and full $`C\ge2^{n-2}/T`$. The selection probabilities may inspect all signs. Independent opposite pairs give an exactly balanced gauge, a positive margin of failed clauses at zero and concentration for overlapping local views. For a listed fixed-radius menu the gauge is constructible in polynomial time. [Proof and literal exit checks](../../branches/global-flips-from-local-signs.md)
 
-[Source line 1675](../../branches/sampler-counterexamples.md#L1675)
+[Source line 1685](../../branches/sampler-counterexamples.md#L1685)
 
 At original physical strengths, every fixed list of at most $`2^{n/9}`$ arbitrary-size flip masks admits a balanced signed equality expander on which any raw-invariant schedule from zero has passing probability at most $`T2^{-n}`$. The hard signing can be constructed deterministically for a listed menu. Even a signing-independent transition graph allowing different moves at every word has a bound of $`T2^{-2n/3}`$ for polynomial outdegree. A single sign-derived spanning-tree gauge still supplies an effective nonlocal move. [Proof and observable bounds](../../branches/unsigned-move-menus-on-a-hidden-gauge.md) · [Exact controls](../../experiments/unsigned_raw_move_menus.py)
 
-[Source line 1683](../../branches/sampler-counterexamples.md#L1683)
+[Source line 1693](../../branches/sampler-counterexamples.md#L1693)
 
 From an exact passive-majority sample, stationary jumps of radius $7n/16$ hit a passing word by time $T$ with probability at most $`(T+1)2^{-n}`$. A sign-derived half-size move passes with probability approaching one. Its fixed orbit still has full $`C\ge2^{703n/16-3}`$, and any prescribed sequence obeys $`C\ge\exp(3\lambda n/512)/(9\prod_t L_t)`$ for maximum incoming column sums $`L_t`$. [Sector comparison](../../branches/escape-from-the-exact-passive-sector.md) · [Exact checks](../../experiments/escape_from_a_physical_passive_sector.py)
 
 At the original physical couplings, any prescribed sequence preserving the raw marginal and changing at most $7n/16$ bits per update from zero has passing probability at most $`T2^{-n}`$ by time $T$. The full moment of any completion is at least $`2^{n-2}/T`$. A tree recovers the balanced gauge, and at the fixed clamped-sampling strengths one exact two-word heat bath of radius $n/2$ succeeds with probability $`1-2^{-\Omega(n)}`$. A fixed-strength choice can exclude any specified fraction strictly below $1/2$. [Proof and executable orbit update](../../branches/passive-escape-on-a-signed-expander.md) · [Exact controls](../../experiments/signed_expander_passive_escape.py)
 
-[Source line 1689](../../branches/sampler-counterexamples.md#L1689)
+[Source line 1699](../../branches/sampler-counterexamples.md#L1699)
 
 At fixed isolated output error rate $`0\lt p<1/2`$, center-side bridges give a sufficient edit density at most $`\min\{3(1/2-p),\rho-(\sqrt2-1)p/(1-p)\}`$. Polynomial mixtures below the noisy matched-pair and cleanup lower bounds have exponential moment. A one-component count editor works on every error type and at $k=64,p=1/3$ has cap 33 and $C=6.93403905$. [Thermal proof](../../branches/noisy-center-side-edits-on-the-xor-star-chain.md) · [Exact control](../../experiments/noisy_center_side_star_edits.py)
 
@@ -672,23 +674,23 @@ With the internal bridge outputs on their centers' side, the leading clean edit 
 
 On $k$ three-leaf stars put the leaf outputs and the internal bridge outputs on each half's leaf side. A polynomial mixture of independent-across-cut draws followed by at most $r$ actual vertex or output edits has polynomial clean cost exactly when $`(k/2-r)_+=O(\sqrt{k\log k})`$. At $`r=\lfloor k/2\rfloor`$ at most eight components sample the full clean source exactly. Output-only correction on this placement needs asymptotically $2k$ edits. For $`r\le k/3`$ every polynomial mixture also has exponential full physical cost. [Proof and both bridge placements](../../branches/source-edits-on-a-chain-of-xor-stars.md) · [Enumeration](../../experiments/source_edits_on_xor_stars.py)
 
-[Source line 1697](../../branches/sampler-counterexamples.md#L1697)
+[Source line 1707](../../branches/sampler-counterexamples.md#L1707)
 
 At original fixed strengths a polynomial mixture with zero visible block and unit visible activities has joint $`C,D=1+O(n^{-2})`$ at every hidden cut-rank deficit $`g\le c_\epsilon n`$, including $`\lceil n/\sqrt{\log n}\rceil`$ asymptotically. Here $n=24k$ and $`c_\epsilon=(\epsilon/(1-\epsilon))^2/65536`$ at the physical conditional floor. A binary check matrix with overlapping rows absorbs flagged zero sites. Logarithmic sections give a polynomial density calculation. The true exterior law is the sampling assumption at arbitrary original strengths. [Proof](../../branches/overlapping-dependencies-for-thermal-xor-outputs.md) · [Exact switch-minor checks](../../experiments/overlapping_thermal_rank_dependencies.py)
 
-[Source line 1701](../../branches/sampler-counterexamples.md#L1701)
+[Source line 1711](../../branches/sampler-counterexamples.md#L1711)
 
 At the original fixed strengths, the full physical 24-copy XOR path has a polynomial mixture of terminal marginals with visible/hidden rank $`24k-\lceil\sqrt{k}\rceil`$ and joint importance moment $1+o(1)$. Conditional on all remaining spins and Boolean bits, each output is independent and both of its values have probability bounded below. Hidden incidence trees recover a uniform subset by deleting one vertex. A polynomial family of translations makes the resulting mixture dominate every full physical atom within $1+o(1)$. The unknown cost at arbitrary original parameters is sampling the exterior. [Proof](../../branches/forests-for-thermal-xor-outputs.md) · [Exact controls](../../experiments/thermal_xor_forest_proposal.py)
 
-[Source line 1705](../../branches/sampler-counterexamples.md#L1705)
+[Source line 1715](../../branches/sampler-counterexamples.md#L1715)
 
 On the signed equality cycle with $n$ edges and fixed defect probability $p$, the bounded and polynomial minimax moment thresholds for $k$ unread signs remain $`(k-2pn)_+=O(\sqrt n)`$ and $`O(\sqrt{n\log n})`$. For exact sampling one sign may always remain unread. With $u=1-2p$, the exact minimum worst-signing mean number of reads is $`n(u-u^{2n-1})/(1-u^{2n})`$. The optimal sampler copies every queried sign and has the same read cost on every signing. Two unread signs on every draw are impossible. [Parity comparison](../../branches/thermal-queries-on-a-signed-equality-cycle.md) · [Optimal variable stopping and rational LPs](../../branches/exact-mean-reads-on-a-hidden-signed-cycle.md)
 
-[Source line 1709](../../branches/sampler-counterexamples.md#L1709)
+[Source line 1719](../../branches/sampler-counterexamples.md#L1719)
 
 On three length-$`L`$ equality paths joining the same endpoints, some signing forces an exact active sampler to read every edge with probability at least $`2u^{3L}/(1+3u^{2L})`$, where $u=1-2p$. The optimal expected-read excess above the edgewise stopping bound has exponential rate $`3\log u`$ per unit path length. At six edges and $p=1/4$ the mean error parity $-1/38$ gives a rational certificate raising the bound from $279/95$ to $284/95$. A positive residual sampler attains the matching exponential rate in $L$. At $L=2,p=1/4$, an optimal rational decision tree uses $859/285$ expected reads in the worst case and $571/190$ under fair signs. These costs add over bridge-connected copies, with an additional $1/2$ per bridge. [Growing-length theorem](../../branches/exact-sign-reads-on-a-theta-graph.md) · [Finite optimum and direct sum](../../branches/optimal-sign-reads-on-six-edge-theta-chains.md)
 
-[Source line 1713](../../branches/sampler-counterexamples.md#L1713)
+[Source line 1723](../../branches/sampler-counterexamples.md#L1723)
 
 For two public edge error probabilities $`p_i`$ on positive fractions $`n_i/n`$ of a signed path, the optimal bounded and polynomial unread budgets are centered at $`2\sum_i n_ip_i`$. For sublinear excess $`\delta`$ the whole active-word minimax log moment is $`\delta^2/(4\sum_i n_ip_i^2)+O(1+\delta^3/n^2)`$. A fixed within-class allocation attains this rate, while an independent uniform mask moves the center down to $`2n\min_i p_i`$. On two edges randomizing which sign to query strictly improves the finite optimum over fixed splits. [Proof and query model](../../branches/sign-queries-at-two-thermal-rates.md) · [Exact controls](../../experiments/unequal_signed_path_queries.py)
 
