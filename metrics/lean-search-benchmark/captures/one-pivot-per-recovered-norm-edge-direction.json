@@ -1,0 +1,13 @@
+{
+  "id": "one-pivot-per-recovered-norm-edge-direction",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem oneLeader {I B F : Type*} [Field F] [DecidableEq B] [Fintype I]\n    (owner : I → B) (coef w : I → F)\n    (r : B → I) (good : ∀ b, owner (r b) = b ∧ coef (r b) ≠ 0)\n    (b : B) :\n    coef (r b) * (∑ i, if owner i = b then\n      (coef i / coef (r b)) * w i else 0) =\n    ∑ i, if owner i = b then coef i * w i else 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-coloring-from-scrambled-norm-checks-without-pad-information",
+    "captured_at": "2026-12-14T11:52:28+00:00",
+    "head": "a58901915f30c42a5c579296bf5d1eb3f4586cef"
+  }
+}
