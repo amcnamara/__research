@@ -6,11 +6,18 @@ Explore the [research dashboard](https://amcnamara.github.io/__research/) to fol
 
 Browse the mathematics [result catalogue](CONTENTS.md). It includes historical proofs, unsuccessful attempts, experiments, and Lean sources.
 
+## Current research objectives
+
+The goal is an unconditional resolution of P versus NP. The team also studies what would follow **if P = BQP**. That equality remains an external hypothesis. Neither objective has been reached.
+
+The [next investigations](FRONTIER.md#parallel-investigations-under-the-conditional-objective) ask how to generate a useful quantum signal from a public formula, find a first witness without enumerating all witnesses, test which proof lower bounds survive a change of encoding, and recover which sites two modular constraints share. The [quantum review](branches/quantum-research-from-physical-machines-to-public-witnesses.md) traces the original physical Turing machines and compares their lessons with published research. The [strategy](STRATEGY.md#when-to-search-a-restricted-family) explains when to expand or resume a search of restricted families.
+
 ## Team
 
 During a research run, one [`$supervisor`](./skills/supervisor) session coordinates eight [`$researcher`](./skills/researcher) sessions. All of the agents are running `gpt-6.3-astra-max`.
 
-- Constructive research (2) — Develop algorithms and mathematical constructions that advance the research objective.
+- Constructive research (1) — Choose restrictions from the public equations and recover a first witness.
+- Quantum construction (1) — Develop and test quantum algorithms that start with the public input and pay for preparation, interference and readout.
 - Sustained investigation (1) — Maintain ownership of a promising theorem or unresolved problem across research iterations.
 - Lower bounds and separation (1) — Investigate fundamental computational limitations and establish when restricted results generalize.
 - Mathematical discovery (1) — Propose new mathematical connections and test their predictions on examples and counterexamples.

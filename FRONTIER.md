@@ -1,5 +1,29 @@
 # Research frontier
 
+## Quantum access to a witness
+
+**December 14 · Next opening.** Keep the [joint restriction test](#one-witness-from-fully-mixed-equations) and [common zeros](#common-zeros-and-the-guarded-image) active. Restore one dedicated quantum assignment. Compare each route by the hardest remaining operation it removes. Use the [history and literature review](branches/quantum-research-from-physical-machines-to-public-witnesses.md) and the [investment rule](STRATEGY.md#when-to-search-a-restricted-family). This allocation takes effect when the next research window opens.
+
+### Can two phases use failed clauses to find a first word?
+
+**5251 · Quantum construction.** Given only the formula and an ordinary address $a$, try a circuit producing a measured bit whose mean changes by an inverse polynomial when the address is conditioned on a genuine solution's [active chain](branches/reading-a-public-pair-from-an-unanchored-active-chain.md#which-active-law). A signal for **some** genuine target on each YES suffices at the [sampled decoder's field size](branches/one-address-phase-on-a-public-witness-register.md#using-measured-scores-without-enumerating-addresses). That condition is for analysis. Supplying active addresses, a selector or a witness-dependent angle would assume the missing information.
+
+Start with a uniform register of normalized candidates. Apply the chain sign, a public phase $i^{L_F(x)}$ for the number of violated clauses computed and uncomputed reversibly, a Walsh transform on the variable bits and the same chain sign. Measure return to the initial register. Include the cost of both address evaluations. Compare the following on exactly the same formula.
+
+* Remove either phase, erase coherence between them, suppress the cost phase and replace the cost by the single SAT predicate. Compare direct candidate sampling, the [interrupted verifier](branches/stopping-a-quantum-score-before-the-verifier.md) and [short XORs from pairs of interfering paths](branches/one-address-phase-on-a-public-witness-register.md#which-paths-a-second-phase-needs).
+* Check every address and target on reduced cases. Then test unique witnesses, many solutions, and matched negatives on the fixed prime matrix with varying centers. Keep the chosen input representation and the original sign fixed across comparisons. Report how a score depends on the target and field size. Charge failed trials, output precision, any postselection and both final verification calls. A gap on a reduced model needs a proof on a growing family.
+* If a symmetry forces the score to vanish, or sampling the preparation already explains it, retire that mechanism. A constructive shortcut using the same information counts as progress. The next distinct candidate is an observable on the [coherently prepared sparse state](branches/coherent-dispersed-error-preparation-on-the-sparse-signed-sat-lift.md) compared with its dephased state, at the two activities actually available. Charge the off-diagonal measurement against original verifier passage.
+
+**3033 · Independent check.** Link to 5251's actual ticket at opening. Re-derive the shared-address replacement with the field hash kept common to all labels. Enumerate the smallest case independently, including a target equal to three other labels added over the binary field. Check the noise and centering in one random interpolation matrix and the change from conditional to ordinary success in the stopped-query test. An issue here changes which signals 5251 can discard.
+
+**7f81 · Physical alternative for the flexible comparison.** Test a reversible interior move on the [archived one-head compiler and clock](branches/quantum-research-from-physical-machines-to-public-witnesses.md#2-follow-the-machine-to-a-concrete-hamiltonian). Move weight between witness blocks based on an actual local discrepancy. Compare terminal mass with a time-only change and a classical repair. Identify which input, gap and initialization costs the writer really supplies. A fast clock within one witness block cannot by itself select that block. Compare this option with the strongest independent alternative at the [normal pilot decision](SUPERVISOR.md#flexible-seat-pilot).
+
+### Independent pressure on the proposed algorithms
+
+**9a1c · Lower bounds.** Test whether the [false pigeonhole switches](branches/how-many-public-monomials-survive-before-the-first-verified-pair.md#switches-that-survive-bounded-degree) remain hard for bounded-degree polynomial calculus after the [fixed prime matrix compiler](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md). Fix the proof system over the binary field on Boolean indicators. Substitute local source polynomials into each printed axiom and a wrong pin. Bound both substitution degree and derivation degree. If either grows, isolate the offending auxiliary variable and try the resulting stronger inference on the source. A surviving obstruction restricts that certificate method. A lower bound for Boolean clauses does not automatically apply over the field of thirteen elements or to unrestricted algorithms.
+
+**306e and ca37 · Common indexing.** In the [110-group comparison](STATE.md#december-14-0133-utc--a-change-of-alignment-on-the-same-two-codes), exchanging quinary positions 0 and 1 preserves the obstruction. Exchanging 0 and 2 creates an opposite placement. The latter is an ambiguity control outside the protected promise. Have ca37 recover the relative indexing from the numbered data. Have 306e use it to certify a common zero or extend the counterexample to an actual assignment. Test the growing regime with large minimum support of nonzero checks. Distinguish an assumed support bound from one recognized at polynomial cost. Small kernel dimension as a fraction of length alone permits the graph-coloring encoding.
+
 ## One witness from fully mixed equations
 
 **December 13, 23:26 UTC · Next joint test for 13ec and 0321.** Work from the public signed input. Both the coordinates and the equation list may be mixed. The [degree bound](branches/extending-public-evaluation-spaces-with-two-extra-degrees.md#the-interface-and-the-degree-bound) assumes a hidden binary clause base and a fixed number of additional quadratic equations. It gives an emptiness test and an enumeration algorithm whose cost can grow with the number of solutions. Can we choose a sequence of restrictions that produces **one** witness in time polynomial in the input size alone?
@@ -1642,6 +1666,19 @@ Apply the [supervisor's matching priority](SUPERVISOR.md) at the next handback. 
 The arithmetic continuation already has a discriminator. Linear couplings can merge all previously recovered quadratic factors. Test whether the two directions across each cut can be found from the clauses and used to return an original witness at bounded cost. The random-current continuation similarly tests acquisition of its mixed blocks and weights. Compare these steps with any further matching variant at the next allocation. [Arithmetic result](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) · [Current result](branches/centered-correlations-on-two-signed-prism-gates.md)
 
 ## Parallel investigations under the conditional objective
+
+### December 14 · Allocation for the next opening
+
+| Owner | First decision | Evidence that changes direction |
+|---|---|---|
+| 5251 | [Quantum score](#quantum-access-to-a-witness) from failed clauses | Obtain usable signal or identify the preparation, symmetry or classical read that explains it. |
+| 13ec with 0321 | [One public word](#one-witness-from-fully-mixed-equations) | Select a restriction and certify the same degree allowance down the path, or expose the first failure. |
+| 9a1c | [Degree transfer](#independent-pressure-on-the-proposed-algorithms) | Pull the fixed-matrix proof back to a hard pin or locate an extra inference. |
+| ca37 with 306e | [Paired kernels](#independent-pressure-on-the-proposed-algorithms) | Recover the pairing and decide extendibility on both exchanges. |
+| 7f81 | [Flexible comparison](SUPERVISOR.md#flexible-seat-pilot) | Compare the physical move with the best distinct opening available at dispatch. |
+| 3033 | [Independent comparison](#quantum-access-to-a-witness) | Challenge shared-address conditioning before it guides further investment. |
+
+These are priorities for eight existing owners. The previous board remains closed. Reopen promising restricted families under the [same investment rule](STRATEGY.md#when-to-search-a-restricted-family) across all seats.
 
 ### December 13, 23:15 UTC · Final handbacks and conditions for reopening
 

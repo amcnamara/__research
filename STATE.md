@@ -1,5 +1,15 @@
 # Research state
 
+## December 14 · Quantum preparation and the first public witness
+
+**Between research windows.** The [review of the physical machines and the quantum literature](branches/quantum-research-from-physical-machines-to-public-witnesses.md) at `68abdc05` follows the November 22 tape experiments through the November 26 reset and the December 13 handbacks. It distinguishes known simulation, preparation and decoding theorems from the operations still missing on the actual inputs. The historical Lean library was inspected selectively. No publication priority is claimed.
+
+* [One shared phase](branches/one-address-phase-on-a-public-witness-register.md) at `5fb56b5e`. For the padded auxiliary chain, small enough interference error forces a target with score gap $g$ to have preparation probability at least $g^2/16$. The scope includes a sufficiently small backward measurement cone. A separate sampled decoder uses $2q^2$ measured-bit executions per trial in place of the full loop over matrices, provided the frequency and field bounds hold. No score is supplied by the reduction.
+* [Exact tests](experiments/check_single_phase_chain_readout.py) and [Lean arithmetic](lean/PublicChainConeBudget.lean) at `f923ba0a`. The two-mode moments at field orders 4, 64 and 1,024 include direct enumeration of all 65,536 addresses at order four. For the full parameters with $L=1024$, $q=2^{64}$ and a 20-bit cone, a gap of $1/16$ requires target mass at least $1/4096$. Lean 4.19 checked the numerical implications at trust zero. The general argument, including root counting and the decoder transfer, is on paper.
+* [Stopping before a verifier call](branches/stopping-a-quantum-score-before-the-verifier.md) at `7356f39a` converts a contribution from whole-word verification into a probability of drawing a witness at an ordinary address. [All 384 target comparisons](experiments/interrupt_public_score_before_verification.py) and twelve empty-table controls passed exactly. At order 1,024 the largest gain used three accepting words out of four. Direct uniform guessing already succeeds three quarters of the time.
+
+The [next allocation](FRONTIER.md#quantum-access-to-a-witness) restores dedicated quantum construction, retains the mixed-equation and common-zero tests, and adds a lower-bound transfer independent of the quantum premise. [Restricted families](STRATEGY.md#when-to-search-a-restricted-family) can return when they distinguish mechanisms or help another route. P = BQP remains an external hypothesis. The conditional milestone and unconditional objective are open. The December 13 board is closed with all 143 items accounted for. This update starts no window and issues no tickets.
+
 ## December 14, 01:33 UTC · A change of alignment on the same two codes
 
 This is a diagnostic for the [common-zero question](FRONTIER.md#common-zeros-and-the-guarded-image) after the December 13 closeout. The allocation and the completed run are unchanged.
