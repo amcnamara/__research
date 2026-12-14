@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:54 UTC · Adaptive dense scores and rare witnesses
+
+[A single simulated history](branches/charging-true-measurement-histories-in-a-dense-witness-computation.md) suffices with polynomially many classical feedback steps and fresh work when the true squared Schmidt tails average sufficiently small. The square root of verified probability loses at most the vector error before rounding the random draws. Two equal true output laws kept a quarter and zero of a rare verified event at the same coarse cutoff.
+
 ## December 14, 11:49 UTC · An incoming check across all direction sectors
 
 [The incoming-sector audit](branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md) confirms the phased prefix bounds with 1,133 changes, or 1,132 after designated short pulses. The dephased start required the extra sectors recorded at e2020f9d6. Their complete adaptive weights are conserved even when a single outcome fixes a sector.

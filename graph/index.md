@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [True histories with adaptive sign choices](../branches/charging-true-measurement-histories-in-a-dense-witness-computation.md) charge [repeated flag measurements](../experiments/charging_true_measurement_histories_in_a_dense_witness_computation.py) through [a sum of squared branch errors](../lean/AdaptiveVerifiedMass.lean). A rare route has unit conditional error while its contribution to the full measured distance vanishes.
+
 [The incoming-sector audit](../branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md) tests short signed pulses and the corrected dephased proof at e2020f9d6. The adaptive sum is formalized in Lean. A separate cube argument charges overlapping translation signs at the incoming edge.
 
 Family 947. [Two ungrouped pad sets](../branches/from-two-sets-of-physical-positions-to-a-coloring-and-back.md) suffice to recover a graph and exchange its colorings with covering words on the two shortenings. The five-cycle control uses 54 positions in each arm of length 1,812.

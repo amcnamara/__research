@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:54 UTC · Pay for the norm the sampler loses
+
+[Carry each block up to scale](branches/charging-true-measurement-histories-in-a-dense-witness-computation.md#one-simulated-trajectory) and continue with probability equal to the squared norm retained by compression. This preserves the complete accounting in the orthogonal sum of outcome histories. Use true probability for the tail term, simulated probability for the spectral charge and a single realized path for finite-bit coupling.
+
 ## December 14, 11:49 UTC · An incoming check across all direction sectors
 
 [The incoming-sector audit](branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md) uses the full translation group for a dephased input. Local even shifts also work on connected checks if the sum of their energy bounds is linear under a fractional packing. Concentration uses the underlying independent dual bits since the shift signs can be dependent.

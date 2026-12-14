@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:54 UTC · The witness mass under adaptive control
+
+[The adaptive simulation](branches/charging-true-measurement-histories-in-a-dense-witness-computation.md) can lose a whole conditional branch. Its sufficient norm bound scales with the square root of witness mass. To escape the transfer at fixed real cut rank, a proposed uniform dense computation must leave an obstacle such as genuine weighted Schmidt tails or incompatible wire orders.
+
 ## December 14, 11:49 UTC · An incoming check across all direction sectors
 
 [The incoming-sector audit](branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md) distinguishes the dephased spectral bound from the full signed passage comparison. The connected construction has no isolated checks and no identical columns. Its incoming estimate alone gives no verifier bound for a new input family.
