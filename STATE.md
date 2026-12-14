@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:18 UTC · An entire normalized row exposes one multiplier
+
+[Public anchor interpolation](branches/one-private-multiplier-per-normalized-demand-row.md) at `8eecf77f3` gives a tight linear query price for deciding the enlarged simultaneous-cover test with complete ordered affine rows. At four names, 88 classical or 44 coherent calls still leave the two laws indistinguishable even with the other prime supplied. All 1,536 three-name formula masks and first query settings passed the reference normalization at `389923f19`. Changing five ternary rows moves their packet count from 3,665 to 3,678. Numbered clause access is a separate question.
+
 ## December 14, 10:17 UTC · A common sign for the old pair
 
 [Calibrating the ordered kernels](branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md) recovers the old component of a supplied word pair up to one overall sign on every generated amplified graph draw. Independent reversals of the 133-site groups can be removed except at individual local units, which never alter that component. The homogeneous check matrices and the public block and coordinate order remain premises. The five-block example with an isolated old row fails the same test.

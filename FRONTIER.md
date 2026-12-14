@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:18 UTC · Can the signed clause positions be kept fixed across row changes?
+
+[One private multiplier per row](branches/one-private-multiplier-per-normalized-demand-row.md) at `8eecf77f3` leaves the length of the earlier expansion variable. An edit at ternary block 102 changed five rows and added 13 packets in the scaled input. Check a fixed number of signed copies for each coefficient including zero, with the same two marker trials, original private offsets and an explicit map from each numbered address to at most one private block.
+
 ## December 14, 10:17 UTC · Losing the order within each block
 
 [Signed calibration](branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md) uses the public upper units to recover the original old symbols. With only ordered blocks, try spanning the contributions of all linear maps of both evaluation alphabets into the physical blocks. The decision to test is whether this suffices for the old pair’s exact joint zero set under independent changes of coordinates.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A complete normalized row](../branches/one-private-multiplier-per-normalized-demand-row.md) depends on one private multiplier in the specified basis. The matrix oracle needs linearly many queries. Ordinary packet lengths still change.
+
 Family 947. [Independent group reversals](../branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md) preserve the recoverable old pair up to one sign on ordered generated kernels. A singleton old row in the smaller test permits an invisible flip.
 
 Family 947. [The three-bit certificate and the sharp five-bit input](../branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md) support the joint one-condition result. A pair sum can work when every vector of the chosen basis fails.

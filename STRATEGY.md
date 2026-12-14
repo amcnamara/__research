@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:18 UTC · Which row basis transfers the small-probe result?
+
+[Reading whole affine rows](branches/one-private-multiplier-per-normalized-demand-row.md) now has the linear multiplier-query lower bound on one public normalization. Use old-zero padding to interpolate the upper polynomial, then extract each source value and the scalar at fixed positions. All lower checks and all right sides are public. One independent multiplier per remaining group of rows suffices. This is a query result on a chosen basis. Full computations may read every row.
+
 ## December 14, 10:17 UTC · Fit arbitrary linear maps on the upper alphabet
 
 [The translated-point argument](branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md#a-base-linear-map-on-the-evaluation-alphabet) forces a common extension multiplier on the old-zero positions, even if the selected points are irregular. Triangle relations propagate it to every graph block. The upper standard units and the unrotated lower layer then orient one another. This handles generated draws with the internal order supplied.

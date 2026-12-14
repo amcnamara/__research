@@ -15648,3 +15648,9 @@ experiments/check_independent_group_signs_across_two_quotient_layers.py	947
 lean/RigidityFromTranslatedEvaluationPairs.lean	947
 decision/recovering-calibration-when-the-demand-groups-have-independent-signs	947
 passage/239d81e28471ad75	947
+branches/one-private-multiplier-per-normalized-demand-row.md	947
+experiments/normalized_demand_rows_with_one_private_multiplier.py	947
+lean/AnchoredNormalizedDemandRows.lean	947
+experiments/check_joint_queries_on_actual_normalized_demand_rows.py	947
+decision/testing-the-joint-probe-bound-on-normalized-demand-check-rows	947
+passage/8bf0e1957e53d2f4	947
