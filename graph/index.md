@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Ten data tags and one reserve](../branches/one-affine-cover-or-four-homogeneous-covers.md) preserve the public support bound with exactly one affine field lift per satisfying assignment. Homogeneous systems admit four lifts, optimal under separate linear projections with a nontrivial quinary projection kernel.
+
 Family 885. [Stopping at residual rank](../branches/how-many-ordered-flags-can-spread-mass-over-the-cubic-graph.md) bounds the success of ordered fair flags with a dispersed affine output on the cubic graph. The size bound allows arbitrary column dependencies.
 
 Family 947. [Retaining directions](../branches/what-direction-only-work-retains-across-many-signed-sat-walks.md) includes [the actual work and prices](../experiments/keeping_the_direction_across_signed_sat_walks.py), [a timed return](../experiments/the_first_return_of_a_released_isolated_sat_check.py) and [the algebra of both signs](../lean/DirectionMixture.lean). A growing schedule still fails at bounded variation. The isolated-plane diagnostic alone can return at 1,134 changes.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:46 UTC · One field cover per named satisfying assignment
+
+[Forcing every auxiliary digit](branches/one-affine-cover-or-four-homogeneous-covers.md) gives exactly one affine lift and four homogeneous lifts, tight for separate linear projections with nonzero quinary nullity of the projection. Both check spaces keep the power support bound and one-percent nullity. At width 500 all 224 nonzero message pairs fail, then 14 or 56 of the 3,375 choices survive. Erasing each of the three scalar comparisons raises a fiber to six, six or eight.
+
 ## December 14, 11:46 UTC · Arbitrary affine decoders on near-linear ordered samplers
 
 [The fair output law](branches/how-many-ordered-flags-can-spread-mass-over-the-cubic-graph.md) conditional on success is almost maximally far from uniform on the cubic graph for $`\lambda b\log b/\log\log b`$ flags with fixed $`0\lt\lambda\lt1`$ and inverse-polynomial success. The result allows any affine decoder and arbitrary final filtering. A quadratic decoder with free bits already gives uniform samples.

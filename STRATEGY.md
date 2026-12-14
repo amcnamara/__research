@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:46 UTC · Pay for the extra digits on one tag
+
+[Ten, one and three residues](branches/one-affine-cover-or-four-homogeneous-covers.md#every-active-message-loses-outside-the-reserve) suffice to force every active norm message to lose outside a reserved fifteenth of the quadratic columns. Two ternary and four quinary positions per extra direction within that reserve force the digit to zero on covers. This preserves the original exponent and constant. At the field stage, counting covers of the uniform fixed affine systems now counts the named assignments exactly.
+
 ## December 14, 11:46 UTC · Pay for settings until rank is small
 
 [Greedy slices](branches/how-many-ordered-flags-can-spread-mass-over-the-cubic-graph.md#cost-of-all-earlier-settings) give a fresh injective map after freezing skipped controls. Enumerate sparse values of the chosen flags and restore all original skipped controls before the next step. A Sidon bound on the remaining rank leaves a short final list without peeling every column.

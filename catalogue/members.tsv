@@ -16020,3 +16020,9 @@ experiments/stopping_the_cubic_list_at_the_remaining_column_rank.py	885
 branches/how-many-ordered-flags-can-spread-mass-over-the-cubic-graph.md	885
 decision/stop-greedy-fair-slices-at-residual-cubic-rank	885
 passage/cca3031971ff0a5a	885
+branches/one-affine-cover-or-four-homogeneous-covers.md	947
+experiments/a_unique_cover_after_deterministic_expansion.py	947
+lean/ForcedDemandScalars.lean	947
+experiments/check_unique_affine_and_four_homogeneous_covers.py	947
+decision/forcing-a-single-affine-lift-of-every-original-demand-cover	947
+passage/6f6283743643d405	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:46 UTC · What the full signed printer adds to one field cover
+
+[The unique affine pair](branches/one-affine-cover-or-four-homogeneous-covers.md) does not control the number of complete signed words. Price all token placements, link sums, charge solutions and private gate choices. Test whether a fixed local addition can equalize these counts without removing any legal old word or changing the activation costs. Distinguish an exact projection of the altered law from an algorithm for finding its first sample.
+
 ## December 14, 11:46 UTC · Larger fair affine samplers
 
 [The rank cutoff](branches/how-many-ordered-flags-can-spread-mass-over-the-cubic-graph.md) leaves open a polynomial number of flags well above $`b\log b/\log\log b`$. A depth comparison can condition on the earlier flags. Enabled columns on the last layer give a uniform affine subspace before filtering. Its rank controls success, but the subspace may depend on the earlier tape.
