@@ -165,22 +165,34 @@ class Span:
     def __init__(self, proof, primary):
         self.proof = proof
         self.table = {}
-        self.ids = set(map(abs,primary))
+        self.order = {x:i+1 for i,x in enumerate(sorted(map(abs,primary)))}
+        self.stride = len(primary)+1
 
     def key(self, m):
-        return (any(x not in self.ids for x in m), m)
+        if not m:
+            return 0
+        i = m[0]
+        if i not in self.order:
+            assert len(m)==1
+            return self.stride**2+i
+        assert len(m)<=2
+        j = self.order[m[1]] if len(m)==2 else 0
+        return self.order[i]*self.stride + j
 
     def reduce(self, p, want=False):
-        v = p
+        # Bit-packed search and a separate termwise proof check.
+        v = sum(1<<self.key(m) for m in p)
         used = []
         while v:
-            h = max(v, key=self.key)
+            h = v.bit_length()-1
             if h not in self.table:
-                assert not want, v
-                self.table[h] = self.proof.prove(v,p,*used)
+                assert not want
+                q = total([p,*used])
+                self.table[h] = v,self.proof.prove(q,p,*used)
                 return
-            used.append(self.table[h])
-            v ^= used[-1]
+            mask,old = self.table[h]
+            used.append(old)
+            v ^= mask
         if want:
             self.proof.prove(p,*used)
 
@@ -302,21 +314,16 @@ def combine(proof, a,b, name):
     return out
 
 
-def rectangle(proof, x,y,l,u,v,r,a,b,c,name):
-    """l=xy, r=uv, a=xu, b=yv, c=lr imply c=ab.
+def rectangle(proof,x,y,l,u,v,r,a,b,c):
+    """l=xy, r=uv, a=xu, b=yv, c=lr imply c=ab at degree three.
 
-    m=yu crosses the two halves. Its inputs are old coefficients on
-    disjoint sets of holes, so its product depth is at most the new level.
+    The cubic coefficient products cancel in y*r + u*b before the
+    multiplication by x. No extra gates for mixed subsets are needed.
     """
-    m = combine(proof,y,u,name)
-    middle = add(m,conv(y,u))
-    first = lift(proof,add(conv(y,r),conv(m,v)),
-                 (add(r,conv(u,v)),y),(middle,v))
-    second = lift(proof,add(conv(x,m),conv(a,y)),
-                  (middle,x),(add(a,conv(x,u)),y))
-    return lift(proof,add(c,conv(a,b)),
-                (add(c,conv(l,r)),[ONE]),(add(l,conv(x,y)),r),
-                (first,x),(second,v),(add(b,conv(y,v)),a))
+    mid = lift(proof,add(conv(y,r),conv(u,b)),
+               (add(r,conv(u,v)),y),(add(b,conv(y,v)),u))
+    return lift(proof,add(c,conv(a,b)),(add(c,conv(l,r)),[ONE]),
+                (add(l,conv(x,y)),r),(mid,x),(add(a,conv(x,u)),b))
 
 
 def products(proof, X, k, block):
@@ -365,7 +372,7 @@ def products(proof, X, k, block):
                                 (times(fst[0],x),snd[0]))
         for i in range(1,k+1):
             keys = [(0,i-1),(i,i),(0,i)]
-            rectangle(proof,*(group[g] for group in (L,R,Q) for g in keys),name)
+            rectangle(proof,*(group[g] for group in (L,R,Q) for g in keys))
         return lo,hi,Q
 
     def fold(parts,name):
