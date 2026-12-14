@@ -1,0 +1,13 @@
+{
+  "id": "join-binary-quadratic-evaluations",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Suppose each word of a left or right fiber is represented by an XOR of listed words in all evaluation coordinates through degree two. Show that the evaluation of a joined pair is represented on the Cartesian list, including the mixed bilinear coordinates. Check the four-corner cancellation on two-word differences.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/joining-guard-witness-lists-on-a-tree-of-permission-cuts",
+    "captured_at": "2026-12-14T11:31:27+00:00",
+    "head": "e0d179822c1f3b2ea878203504289c11e5ae3468"
+  }
+}
