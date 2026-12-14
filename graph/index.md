@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The independent adaptive audit](../branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) checks the signed print and proves the worst-case cost of reusing the same tapes under adaptive majority decisions.
+
 Family 947. [A protected affine query](../branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md) uses one change at each prime and admits both trial values in each prime separately. The common support estimate carries a whole adaptive SAT search, or parallel queries after isolation. The selector remains an assumption.
 
 Family 947. [A ternary plane and two short packets](../branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md) separate the two signed profiles left indistinguishable by counts alone. The changed order admits four full signed extensions.

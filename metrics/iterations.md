@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 09:12 UTC · Family 947. [The independent adaptive audit](../branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md). About 8 active minutes including one prior. Grant 17626f454 and d460223d. Signed ce1e2d87c, ed8949ad3 and caadb073. All 30 coset trials, both 3,572,882-bit inputs and exact three-tape counts at 12, 18 and 96 flexible positions passed in signed archives. The parent fresh clock survives.
+
 December 14, 09:07 UTC · Family 947, [short packet incidence](../branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md). About 13 active minutes including one on prior work. Signed 0d6af9c2b and 29003c2e. Clean archive matched the 283-label exact elimination, four 720,340-form restrictions and four returned words on 131,567,638 clauses each. Trust-zero Lean 4.19 checked the line cover with standard axioms. Staged Markdown passed. No giant regularized print.
 
 December 14, 09:05 UTC · Family 947. [Two unsplit preparations](../branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md). About fourteen active minutes including two prior. Signed 63dab7b15, ee3cc75e9, 4b4a1d114 and 1073b3e4. Lean 4.19 trust zero checked the sixteen prices, fair margin and square completion using only standard axioms. Clean Python replays covered three parent checks, all 256 small clone words and the full 145,920 and 192,000 clause controls at 720, 718, 720 and 0. All Markdown tests passed.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:12 UTC · When a reused majority fails on adaptive affine markers
+
+[The independent adaptive audit](branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) reuses the one simultaneous guarantee for all offsets. Keep fresh solver randomness for each new prefix. Under the per-input promise alone, a worst-case fixed panel needs a number of independent tapes growing with the logarithm of the source word count.
+
 ## December 14, 09:05 UTC · Separate nonadaptive isolation from adaptive forced choices
 
 [Keep one draw for all histories](branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md#two-ways-to-obtain-a-witness). With earlier decisions retained, any reply at a flexible bit permits continuation. Use fresh amplification only under the per-input promise and verify the final source. Parallel one-bit queries can combine incompatible witnesses and use isolation first. The high-support reduction gives the needed simultaneous guarantee.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:12 UTC · When a reused majority fails on adaptive affine markers
+
+[The independent adaptive audit](branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) verifies the forced-marker transfer with fresh runs and bounds reuse of one fixed set of tapes. On 19 variables three reused votes err more than 99.95 percent of the time, while the fresh majority errs less than 15 percent.
+
 ## December 14, 09:05 UTC · An isolated witness from sixteen changed clauses per query
 
 [One common pair of demand matrices](branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md) at `17626f45` suffices for every query to a formula. Each marked bit changes one right-side coordinate per field and sixteen signed base clauses. Both trial values pass each prime separately. The three-bit tests checked 768 individual and 1,792 conditional queries. Seven assignments passed every one of 39,588,550 base clauses. A uniform bounded-error quantum solver for forced signs here would put SAT in BQP.

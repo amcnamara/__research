@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:12 UTC · When a reused majority fails on adaptive affine markers
+
+[The independent adaptive audit](branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) checks all 128 policies for unpromised questions on a new four-bit formula. Two opposite frozen-prefix answers each pass 48,094,950 clauses. Flipping just the marker controls breaks one row at each prime. Obtaining the forced sign remains open.
+
 ## December 14, 09:05 UTC · Can the same checked matrices serve all formulas of one size?
 
 [The affine transfer](branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md) changes just one coordinate per prime when asking a new question on a fixed formula. Compare the [fixed prime-thirteen matrix](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md). Test the entire formula as a choice of ternary offsets while retaining both linear support certificates. Distinguish an efficient uniform solver from advice tied to a good random draw.
