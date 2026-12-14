@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Mixed parity records](../branches/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records.md) reduce the reverse estimator cost to the ambiguity remaining after public parity tests. A controlled change of discarded basis measures a Forrelation probability. [One signed term](../lean/SingleHistoryPrice.lean) can cost more than a calculation reusing entire rows and columns.
+
 Family 947. [Find and lift an odd private block](../branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md) by detecting input algebra factors before the output split. Propagating directions and plane normals extends the construction to certain couplings with full moment variation.
 
 [The independent adaptive audit](../branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) checks the signed print and proves the worst-case cost of reusing the same tapes under adaptive majority decisions.

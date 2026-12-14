@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:16 UTC · Select a record before reversing a prefix
+
+[One ordinary initial draw](branches/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records.md#reversing-inside-the-compatible-class) specifies a class of possible discarded labels. When the classes are equal or disjoint, sample a label uniformly, reverse the fixed-label operation and score the whole effect. The second moment pays the class size times the fixed-label trace bound. No sampling from an initial distribution conditioned on a rare class is required.
+
 ## December 14, 09:00 UTC · Separate the price of finding a word from that of proving emptiness
 
 [Removing a private pair](branches/repairing-private-pairs-over-a-shared-quadratic-space.md#exact-starting-price) needs one lift for each old solution. A uniform static degree bound also needs control of every subfamily of the old tails. Eight strict intermediate cases defeat the shortcut of checking just the full and empty lists. Retain the constructive reduction even when the degree test is expensive. For nested restrictions, first locate a safe public slice, then charge the translation and the terminal solver separately. A supplied first point would assume the operation we need. Park the method on a family when the shift still requires unrestricted SAT and no other route uses the reduction.

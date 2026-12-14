@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:16 UTC · Distinguish estimating a prefix from producing a list
+
+[The reset probe](branches/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records.md#how-much-sign-access-actually-suffices) has only two possible outputs even when estimating a tap is expensive in the oracle model. A list containing both suffices. A transfer to ordinary SAT still needs explicit public signs and enough probability on verified source words. The mixed parity result applies to one ordered pass.
+
 ## December 14, 09:12 UTC · A public lift at full variation
 
 [The public six-bit test](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md#full-rank-controls-and-a-limitation) solves a growing grid with large ranks across balanced cuts. Other invertible interactions fail the direction and normal tests although all targets still have odd fibers. Finding a polynomial lift without the compatibility hypothesis remains open. The receiver’s simultaneous clearable flags need a separate solver.

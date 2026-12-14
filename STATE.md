@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:16 UTC · Mixed records after overwriting a source bit
+
+[Restricting the reverse draw](branches/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records.md) to a compatible parity class reduces the second moment from 256 to four on a measured eight-bit control. For a growing family the factors are exponential and constant respectively. With all labels ambiguous, one tap can measure Forrelation of two arbitrary supplied sign tables. The resulting promise bound concerns ordinary sign queries. Both signed physical controls still have direct classical solutions.
+
 ## December 14, 09:00 UTC · Which witness computations now avoid enumeration?
 
 **The conditional and unconditional guarantees are unchanged.** The previous review had output-sensitive enumeration or a special active restriction. The [new pair algorithm](branches/repairing-private-pairs-over-a-shared-quadratic-space.md) at `53cfb3c1d` can recover repairable pairs from mixed public Boolean quadratics, remove them even in successive layers and lift a single residual solution. Its cost is polynomial when the remaining equations have a polynomial solver. The static degree guarantee needs an initial bound. Neither this nor the measured quantum results supply a general SAT algorithm. $P=BQP$ remains an external hypothesis.
