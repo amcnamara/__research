@@ -846,6 +846,14 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 
 **Tree handback.** In about eight and a half active minutes, the [branching sampler](branches/sampling-a-character-threshold-across-a-branching-cut.md) at `2d388544e` covered a supplied tree with logarithmic width even when every order has superlogarithmic width. The first shared-syndrome discrepancy took fifteen seconds. Acquiring a useful tree is a separate obligation.
 
+### December 14, 16:00 UTC · What changes on a branching layout?
+
+**Baseline from the observed totals.** The [chain result](branches/measuring-information-between-cubic-partial-totals-before-selection.md) at `f6d16acae` removes the rank premise. Give 7f81 five minutes to compare a balanced tree with a path under the same retention. Use one flag per leaf, affine decoding and exact cubic labels. Test whether an arbitrary subcubic layout can evade the summed information cost before filtering. [Van den Nest and coauthors, Theorem 3](https://arxiv.org/pdf/quant-ph/0608060#page=8) give a description from edge Schmidt ranks. The [sparse Gibbs argument](branches/tree-cost-of-an-efficiently-prepared-sparse-sat-gibbs-profile.md) uses near-independent small blocks. Neither supplies that independence on a redundant measured tape. A cheap tree would stop the direct extension. A bound across all trees would remove the chain restriction. One balanced edge alone leaves the sum open.
+
+**Alternative.** Give the same time to the coefficient on an exact uniform cubic word on a chain. Compare an invertible affine encoding with redundant flags. A construction below one would disprove the stronger price. A restriction to one order would leave the general claim open. Even a sharp constant on that model leaves the layout assumption.
+
+**Select the baseline directly.** The pilot assignment for 7f81 at handback is `charging-information-on-a-tree-of-measured-cubic-totals`. It tests a missing model assumption. The separate r1547 changes output precision. No other owner covers arbitrary trees of these totals. No draw.
+
 ### December 14, 15:48 UTC · Information in the observed partial totals
 
 **Baseline.** Give 7f81 five active minutes to test a lower bound on the sum of the classical mutual informations of the two partial totals **before filtering**. Grant the [unequal list count](branches/approximate-psd-ranks-of-the-two-cubic-totals.md) at `7b08b1758` and the [binary likelihood test](branches/information-between-joined-source-blocks.md). [Terhal, Horodecki, Leung and DiVincenzo, Eq. (28)](https://arxiv.org/pdf/quant-ph/0202044v3#page=6) bound regularized classical mutual information from above by the preparation cost. A lower bound on the latter does not supply the proposed lower bound on the observed law.
@@ -856,6 +864,8 @@ Start with no crossing records. Compare the rare cubic branch with product contr
 
 **Select the baseline directly.** The 7f81 pilot assignment at handback is `measuring-information-between-cubic-partial-totals-before-selection`. The required total laws already occur in the reviewed calculation. The alternative lacks the public marginal source and a small conditional information bound. No draw.
 
+**Handback.** In eleven active minutes including one on prior work, [the measured likelihood test](branches/measuring-information-between-cubic-partial-totals-before-selection.md) at `f6d16acae` gave a lower bound with leading coefficient one half. The first split took 41 seconds. The stronger coefficient took 85 seconds. This uses 3033's proposed comparison and requires exact coordinates, inverse-polynomial retention and negligible selected record cost. The alternative was unrun.
+
 ### December 14, 15:38 UTC · Which later permissions distinguish outputs?
 
 **Baseline from the measured pilot.** Allow 7f81 five minutes to replace the later crossing name by the distinct affine sets it can produce after the earlier prefix row has been fixed. Grant [the single-record count](experiments/compressing_cubic_crossings_by_their_actions_on_prefixes.py) at `18d8178c0` and [the formal count](lean/OneCrossingCubicLabels.lean) at `d2353743b`. In [functional compression, Definition 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC12295830/), a common possible input at the receiver that changes the answer separates two messages. Here the receiver needs a bound on possible outputs. [Cosets of a common direction](branches/syndrome-filtered-signs.md) can coincide even for distinct messages. The direction can change with the prefix row.
@@ -865,6 +875,8 @@ Compare a growing connected example with visible permissions inside the gap imag
 **Alternative from the tree conversion.** Test the product phase on two binary integers in five minutes. [Chen and Lindsey, Theorem 4](https://arxiv.org/pdf/2404.03182#page=11) already bound entrywise error for the Fourier matrix with reversed pairing. Reading the paired indices as sites and splitting each pair suffices for the uniform phase state. The residual question would require a prescribed incompatible layout or weights outside that construction. A flat spectrum in every admissible order would exclude that substitution. One bad order leaves the question open.
 
 **Select the baseline directly.** Pilot assignment for 7f81 at handback is `counting-translated-gap-images-instead-of-crossing-records`. The original Fourier ordering test has a published construction. The baseline directly tests the information price left by r1525. No draw. No class implication is assumed.
+
+**Handback.** At [the two measured charts](branches/counting-translated-gap-images-instead-of-crossing-records.md) in `97c85f69d`, the connected eight-bit control kept 511 labels spanning 32 coordinates. The same 512 actions give one image per earlier row or 256 compatible images when turned. This saves the growing record charge at those selected cuts. The first comparison took 247 seconds of 16 active minutes including one on sources. Downstream use remains open. The alternative was unrun.
 
 ### December 14, 15:27 UTC · Opening comparison on measured controls
 
