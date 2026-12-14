@@ -1,0 +1,4375 @@
+{
+  "suite_tree": "0c5bb143784d0e04ea92a55ace3cfa84c98753c3",
+  "scorer_blob": "84ee80938441d8119acef5bc7ed7321e70add881",
+  "lean_tree": "a8c459b44854eea0de050e4bb223cb7750b8cc65",
+  "corpus_digest": "19d83715b456a3398be094ec2ba78fd9eec0be2f5b923d2916d35aa6fdbd8240",
+  "search_blob": "905bbd887b5ed36d7806a27bb4b9ed7275585928",
+  "retrieval": {
+    "entrypoint": "graph/search_archive.py",
+    "arguments": [
+      "--source",
+      "lean",
+      "--limit",
+      "5"
+    ],
+    "engine": "SQLite FTS5/BM25",
+    "python_version": "3.14.0",
+    "sqlite_version": "3.51.1",
+    "embedding_model": null,
+    "result_unit": "named Lean declaration",
+    "declaration_extractor": "graph/lean_declarations.py",
+    "extractor_blob": "811485cb5b3a06e7c0272435451f4a116a408ce2"
+  },
+  "obligation_result_unit": "named Lean declaration",
+  "file_ranks": {
+    "A connected SAT image with expensive native matching trees": null,
+    "A finite supporting line for the degree-thirty pivot price": 1,
+    "A full-temperature included-row reader on frustrated nonplanar SAT stars": 285,
+    "A noisy cold SAT parity against adaptive polynomial sign queries": 120,
+    "Acquiring a raw-site marginal on signed native bundle subdivisions": null,
+    "An integer wrong spectrum for the temperature path on the genuine retained SAT matrix": 52,
+    "Balanced cuts of the native thermal matching guard": 1,
+    "Bounding the unpinned row mean by two intact partitions": 1,
+    "Checking the rank deficit on the original edges of a signed-star tree": 1,
+    "Coherent Gibbs preparation on the actual sparse signed SAT equations": null,
+    "Cyclic marks under the exact signed socket measure": 2,
+    "Detecting a high-entropy cold SAT sampler from local votes and the original scalar": null,
+    "Deterministic star sampling on separated compact components": 76,
+    "Direct small-set sparsity in the deterministic compact SAT sampler": null,
+    "Disagreement after separate trims of the two signed SAT banks": 1,
+    "Distinct residual cubes in named-bit sum-of-squares refutations": 50,
+    "Exact mixed projective scores from empty faces": 1,
+    "Finding exceptional columns in signed exact-cover equations": 9,
+    "First-read colors for adaptive verifier witnesses": 1,
+    "Fisher zeros and cancellation in weak signed-star marginals": 288,
+    "Five-occurrence exact cover on closed orientable surfaces": 21,
+    "Four-valued signed star sums and the excess over quarter deletion": 243,
+    "From numbered parity rows to the mean of the printed ordinary clauses": 2,
+    "Full inactive matching sampling from only the original SAT pins": 4,
+    "Full matching completion from one gate copy per old name": 19,
+    "Honest words and strict verifier gaps on covers of the same compact components": 62,
+    "How many complete queried stars can contain the boundary of a retained component?": 1,
+    "How many ternary rows certify zero-loss parity moments?": 1,
+    "How much of a positive current reveals its signed parity": 353,
+    "How wide a noisy native SAT sheet must be to transmit a distant parity": 68,
+    "Integer permanents from random numerical scores on fixed satisfiable paired graphs": 47,
+    "Joining complete component laws at the compact 15+15 verifier": 66,
+    "Kernel checking the hidden addresses in three-device clause signatures": 1,
+    "Kernel proof of the two-bank native loss on the public Pauli SAT gap": 2,
+    "Literal incidence in the emitted binary matching guard": 1,
+    "Matching the choices of overlapping signed exact-cover rows": 33,
+    "Near-square noisy parity equations on the complete signed SAT lift": 35,
+    "Noisy interpolation on a long row basis and deterministic native recovery": 2,
+    "Numbered decoder loss on the side-thirteen lift": 1,
+    "One affine residual on a genuine ordinary gap": 470,
+    "One free component for two terminal color comparisons": 1,
+    "One random parity of a numerical projective score suffices for integer counting": 400,
+    "One weak parity marginal on a sign-balanced path between SAT prints": 159,
+    "One withheld cold parity bit on a stream of actual SAT equations": 400,
+    "Optimizing every pivot after a parity-only exterior proposal": 5,
+    "Passing SAT words from noisy conditional reads on one cold signed carrier": 44,
+    "Perfect matching completion with mostly inactive clause guards": 5,
+    "Placing row-basis errors in different compact exterior components": 2,
+    "Planting a perfect compact word with every signed parity target fixed": 5,
+    "Positive moments on closures of whole compact components": 1,
+    "Positive partition comparison on the numbered robust lift": 1,
+    "Pricing the original clause loss in the physical gate-pressure ratio": 4,
+    "Pricing the physical row mean by average loss on original words": 23,
+    "Quadratic sign questions and an exact reader on the same noisy frustrated plane": 46,
+    "Quantum moment levels for singleton answers to the three-copy clause test": 120,
+    "Quantum query outcomes between certified residual cubes": null,
+    "Reading binary clauses in the full fiber of a compact row basis": 15,
+    "Reading diffuse Fourier passage with two classical phase evaluations": 94,
+    "Reading missing-corner products from surviving folded SAT cycles": 1,
+    "Recovering hidden signed clauses from common guard words": 24,
+    "Rounding a four-residue star profile on the complete folded SAT reduction": 48,
+    "Sensitive blocks after adaptive oracle certificates": 1,
+    "Sharp same-question agreement for three quantum clause devices": 2,
+    "Short phase products and a long triangle audit on the signed SAT lift": 166,
+    "Signed color potentials on overlapping folded SAT domains": 1,
+    "Summing all signed star representatives at dense syndromes": 11,
+    "The absolute-error threshold for odds-calibrated cold SAT search": 120,
+    "The attainable even outputs of the signed mod-four star map": 9,
+    "The boundary of a short row set in the repaired signed socket lift": 26,
+    "The common binary guard marginal on reordered matching covers": 2,
+    "The exact intact partition of the numbered robust lift": 4,
+    "The full five-row partition and its quartic parity bound": 28,
+    "The occurrence degree at an entirely inactive matching guard": 1,
+    "The original clause optimum calibrates the unpinned physical row mean": 234,
+    "The original clause tilts in the numbered minimum-loss bound": 6,
+    "The original verifier loss determined by a pivot comparison histogram": 10,
+    "The pointwise minimum of the two five-row printers in Lean": 1,
+    "The price of q-Horn deletion on the original signed SAT reduction": 26,
+    "The signed-socket exponent at thirty-five Pauli qubits": 1,
+    "The spectral normalization of the numbered wire list": 1,
+    "The temperature response of a received ordinary clause": 84,
+    "Weak parity predictions of a projective score above the visible zero baseline": 4,
+    "What a regular matroid can predict about one withheld cold SAT parity": 371,
+    "What signed determinants reveal about a paired projective score": 13,
+    "Which row syndromes can interfere to produce a passing SAT word?": 1,
+    "Which signed controls realize the site translations on retained SAT rows": 15
+  },
+  "obligations": {
+    "adaptive-quadratic-questions-after-noising-the-withheld-sat-signs": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "49790af6f54aba0446ab228a6b7986056dd28ad818bc2702aea2abd280c4c4a9",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AffineDemandMarker.lean:60",
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/FoldedFourResidueRounding.lean:26",
+        "lean/CrossedNumberedDirections.lean:5",
+        "lean/ColoredVerifierTranscripts.lean:450"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "affine-average-loss-certificates-for-the-unpinned-physical-mean": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "1e7e7bde8fdaba61b8408f0383d2de7a87f5f70aa5331987d3f84b5037c95cd1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OldLossMomentTransfer.lean:82",
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/RobustLiteralClauseTilt.lean:171"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "auditing-the-uniform-mark-transfer-after-signed-socket-conditioning": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "661670268f09bac80167e8c3a75961a2401c51ef663a28c144da48810fe92d38",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/ExceptionalPrismWeights.lean:20",
+        "lean/PositiveVacanciesAfterNamedReadings.lean:17",
+        "lean/SeparatingOldCoordinatesThroughBlockImages.lean:7",
+        "lean/PauliSocketThirtyFive.lean:59"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "balanced-native-guard-cuts-on-a-connected-gap-hard-sat-image": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "3de1c4feec17d2e697f7eb920c8e158a50215fcfb425bfb3434a78c0c2019286",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ObservedPlanarNamingBudget.lean:21",
+        "lean/BinaryPathNativePassage.lean:25",
+        "lean/RobustPositivePartition.lean:38",
+        "lean/AdaptiveFourierGuesses.lean:114",
+        "lean/ObservedPlanarNamingBudget.lean:24"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "bounded-width-value-to-word": {
+      "split": "development",
+      "scope": "published",
+      "query_sha256": "cd027251b387c32b1f04902016d1fd41a9225ed1190331520e4c63b817750c37",
+      "status": "outside_index",
+      "archive_leads": [
+        "https://arxiv.org/abs/1911.03204v4"
+      ],
+      "archived_disposition": "Proposal 3 was parked: a value approximation still left the assignment-construction step open."
+    },
+    "coherent-short-row-syndromes-and-noisy-basis-readout-on-the-signed-sat-lift": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "b9b5a8a20d181ac01b9de3027387b347652ad87f4a4447c814965cf439fd9fb8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/BalancedStarBanks.lean:207",
+        "lean/ExactCoverFaceLoads.lean:29",
+        "lean/EmittedGuardIncidence.lean:43",
+        "lean/GuardedPrismInspection.lean:11",
+        "lean/AdaptiveOracleCertificates.lean:32"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "completing-all-occurrence-lanes-from-their-matching-gate-copies": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "3fde293e55be3059dc9cc6bcfc0afb273a0545fc16cf43695c24b327d1d47609",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/EmittedGuardIncidence.lean:10",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/FiveRowPartition.lean:47",
+        "lean/FiveRowLoss.lean:121",
+        "lean/MeasuredPlanarOrnamentCodes.lean:116"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "deterministic-star-sampling-on-separated-whole-component-banks": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "fb06bea45917fac338349d0ec7a00a86b08a46a58defc62a74800ccc16ae6a57",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/WholeComponentClosure.lean:9",
+        "lean/AvoidingHolesInHallSupportRectangles.lean:22",
+        "lean/SignedCompactCoverCounts.lean:55",
+        "lean/PaddedMatchingGuardDecision.lean:10",
+        "lean/ConnectedMeasuredSATBands.lean:39"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "disjoint-shores-union": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "99c96daf54bfd65811e0f14851f57b30f0fe854918443d9f324c8c387f05b8f1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/HallDeficiencyOfBlindMatchingIntersections.lean:64",
+        "lean/MatchingPortMass.lean:32",
+        "lean/ConnectedMeasuredSATBands.lean:46"
+      ],
+      "control": {
+        "relation": "direct",
+        "available": true,
+        "rank": 1
+      }
+    },
+    "dual-inversion-accounting": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "5f148b5b131af7d82f91dd9f599cae15012a79e632ea3a6d9be28ad2d9e1ff04",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MatchingHalfCliqueDual.lean:12",
+        "lean/RobustClauseRoster.lean:13",
+        "lean/GuardedPrismInspection.lean:59",
+        "lean/RobustClauseRoster.lean:86",
+        "lean/RobustProgram.lean:38"
+      ],
+      "control": {
+        "relation": "direct",
+        "available": true,
+        "rank": null
+      }
+    },
+    "enumerating-mixed-planar-exact-covers-from-two-empty-faces": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "6eaef9f2af613070b9a4156a4a324f36ae92862909158276dea77e96ea676078",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:6",
+        "lean/ShortParityCriterion.lean:16",
+        "lean/NativeMatchingGuardCuts.lean:9",
+        "lean/DeferredOracleParity.lean:104"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "finding-small-signed-incidence-deletion-sets-from-exact-cover-rows": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2e256b861f50ad38ebc2970b2ab3b4d0c4e3df48786fe9f63186ff38e2efacf6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/EvenOutputStarCarry.lean:17",
+        "lean/PairedHallProjections.lean:40",
+        "lean/AffinePinnedMatchingCounts.lean:10",
+        "lean/DenseSignedSATRowCounts.lean:24"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "fisher-zeros-after-cancellation-in-signed-physical-star-marginals": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2fb4f524d2cb56875e5c1b98a681bedfddbce0d418c9af6e3ca253d459612fb2",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustMinimizingOldMoment.lean:87",
+        "lean/ConnectedMeasuredSATBands.lean:46",
+        "lean/PrismCylinderDefects.lean:42",
+        "lean/DeferredOracleParity.lean:76",
+        "lean/PrismCylinderDefects.lean:29"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "four-residue-signed-star-approximation-on-the-complete-folded-sat-test": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "a3bba6da8a4d360cdc366a06091c1d1594bce97a57c347e94c30b07c0949f2da",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/GlobalCompactDeletionBudget.lean:45",
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/OppositeBankVerifier.lean:114",
+        "lean/DistantStarForestCount.lean:35"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 3
+      }
+    },
+    "freely-reoptimizing-pivots-after-a-parity-only-exterior-proposal": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "4d5cc887270a0db0a9a6e7222977b4409f81f40b6ecdab6d77e62bff0c886867",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ParallelBankSignCosts.lean:21",
+        "lean/TwoBankNativeCost.lean:22",
+        "lean/PauliBankLiteralRows.lean:41",
+        "lean/PrismJoinedStrips.lean:33",
+        "lean/SignedOverlapChoices.lean:40"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "fresh-rows-shared-column": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "ac3db004446ba3500a35b1dbcb7db8e23058022f7d1e3f0ffc8be955cd07d411",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/UnmatchedRowsAndColumns.lean:11",
+        "lean/AvoidingHolesInHallSupportRectangles.lean:22",
+        "lean/NativeMatchingGuardCuts.lean:30",
+        "lean/RobustPositivePartition.lean:20"
+      ],
+      "control": {
+        "relation": "near_miss",
+        "available": true,
+        "rank": null
+      }
+    },
+    "gate-duality-proof-state": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "48a3646a9b83ca1cb8ec8e5465aa3ff5f2012ec160b8c5ce874e02815ff22950",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MatchingHalfCliqueDual.lean:43",
+        "lean/MatchingHalfCliqueDual.lean:35",
+        "lean/MatchingHalfCliqueDual.lean:56",
+        "lean/MatchingHalfCliqueDual.lean:31",
+        "lean/TotalMatchingRailSoundness.lean:47"
+      ],
+      "control": {
+        "relation": "direct",
+        "available": true,
+        "rank": 1
+      }
+    },
+    "gaussian-witness-rounding-on-high-girth-ordinary-triples": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "58160d49ca57a3aa70102f824f8b774a9fe3bddbceddd1e5b43bf4b5368de02e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/RobustCenteredOldSum.lean:155",
+        "lean/BracketingOpposingCertificates.lean:175",
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/PinnedCubicTreeSlices.lean:69"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "intersecting-family-at-eleven": {
+      "split": "holdout",
+      "scope": "published",
+      "query_sha256": "795da117c4053d20cf8774be6dd06d032a248cea94fa7fbff6277b387d307626",
+      "status": "outside_index",
+      "archive_leads": [
+        "https://github.com/google-deepmind/formal-papers-2024/tree/6af5c481513fba8bee15b96472b1d1a729a26fbb/arxiv/2407.14091"
+      ],
+      "archived_disposition": "The pinned proved bound requires n ≥ 13 for these parameters. The nearby weaker-threshold statement unfolds the conjecture."
+    },
+    "isolation-without-uniqueness": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "877c1f31e8cf0eb8483eb3b67b1d4e2d4f3d7a29c8a5a9bab340c287ca426871",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneAlternativeLawPerPrefixLength.lean:8",
+        "lean/GuardedRATSupport.lean:40",
+        "lean/RobustSyndromeCharge.lean:9",
+        "lean/IntactFrameSums.lean:52",
+        "lean/SaturatingUnusedMatchingEdges.lean:16"
+      ],
+      "control": {
+        "relation": "near_miss",
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-cap-three-signature-separation-for-the-three-device-sat-reader": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "22aa1a4872da48e77011213b97a3f4069cb3195ba99ab51d7146a0023c44fff4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/LocalSATMatchingMaskReads.lean:50",
+        "lean/ThreeDeviceSignatureSeparation.lean:211",
+        "lean/RobustNumbering.lean:99",
+        "lean/CommonPeelEndpoint.lean:34",
+        "lean/ThreeDeviceSignatureSampling.lean:147"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 2
+      }
+    },
+    "lean-clause-tilts-for-the-original-minimum-subcube": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "89b40197cb9edce4b9780c59952618eb2682356ece91ccf0c1a6148f31628dac",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustOldThermalTables.lean:62",
+        "lean/RobustOldSubcube.lean:73",
+        "lean/PauliSocketLiteralCounts.lean:48",
+        "lean/FiveRowThermal.lean:149"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-colored-cycle-potentials-on-actual-folded-sat-domains": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "57a680c345fbf2c2adebba524d3b37303d979cf25d78bce4d06a5c4546a8c514",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FoldedMaskCyclePotentials.lean:264",
+        "lean/FoldedMaskCyclePotentials.lean:225",
+        "lean/ExclusiveFoldedMaskLayers.lean:87",
+        "lean/FoldedMaskCyclePotentials.lean:314",
+        "lean/FoldedMaskCyclePotentials.lean:214"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 1
+      }
+    },
+    "lean-colored-verifier-transcripts-for-multiple-valid-witnesses": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "62b7189e9bda0f4bbfed71452a6274323888a3c60ebe24f17026fab53babbbe5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/NoisyColdConditionals.lean:20",
+        "lean/ThreeDeviceSignatureSampling.lean:81",
+        "lean/ShortParityCriterion.lean:16",
+        "lean/RobustHub.lean:123",
+        "lean/MovingChargeReservations.lean:39"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-decoder-loss-on-side-thirteen-robust-lifts": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "b0f6a3766ae35f8d5a824cf74656caad5e443879c5dfef9de89a6cbc284f1cdd",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustOrdinaryMean.lean:213",
+        "lean/RobustDecoder.lean:126",
+        "lean/OldLossMomentTransfer.lean:119",
+        "lean/TrustedEdgeMatchesForTwoScaledQuotients.lean:26",
+        "lean/WholeComponentForestLaws.lean:19"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 2
+      }
+    },
+    "lean-disagreement-for-two-separately-trimmed-signed-banks": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "3ba152f20d3ba5c3c7d422e8ff5195ab7ad72eaa9b7909f5a06ee86b3eba06de",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SeparatelyTrimmedSignedBanks.lean:108",
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:22",
+        "lean/PauliBankTriangleCertificate.lean:15",
+        "lean/SeparatelyTrimmedSignedBanks.lean:146",
+        "lean/FoldedFourResidueRounding.lean:26"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 1
+      }
+    },
+    "lean-disjoint-sensitive-blocks-in-total-oracle-simulation": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "7983a34eb6a1a7a8bdc93d369777d2c2ea097550fce3de100c31e3043eb30242",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrunedStarSample.lean:28",
+        "lean/IncludedRowBoundaryWeights.lean:22",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/PrunedStarSample.lean:6",
+        "lean/AdaptiveOracleCertificates.lean:179"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 5
+      }
+    },
+    "lean-five-row-pointwise-loss-identity": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "4446cccbb5699a95f6a471a247c241afd181174adba392471aaec148b8200bfa",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FiveRowLoss.lean:250",
+        "lean/FiveRowSignedReindexing.lean:109",
+        "lean/FiveRowLoss.lean:388",
+        "lean/FiveRowPartition.lean:82",
+        "lean/RobustNativePositivePartition.lean:104"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 1
+      }
+    },
+    "lean-intact-gate-partition-on-the-numbered-robust-lift": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "345d89b8defa135f864ca38d6183bbc3909caa20486ddfa4a0bc1cca2b83dabf",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustIntactReference.lean:89",
+        "lean/RobustCenteredOldSum.lean:120",
+        "lean/ExceptionalPrismWeights.lean:20",
+        "lean/RobustSyndromeFiber.lean:115",
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:22"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-local-affine-projection-of-distant-pivot-stars": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9fd16b8473d8734a0ca24499dcbf1d6d0476f82e57652a18566d2fdb1d613777",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneSparePrismChange.lean:43",
+        "lean/DistantStarCertifiedProjection.lean:107",
+        "lean/IndependentBlockSum.lean:39",
+        "lean/DistantStarDeletion.lean:70",
+        "lean/ShortParityTernaryRadius.lean:53"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 4
+      }
+    },
+    "lean-local-parity-moments-from-short-row-boundary-expansion": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "4a4b9289c2e3ea85d8c6f2632a675de62a172b447c0b0ffa1bdb33127dcdad93",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TrustedEdgeMatchesForTwoScaledQuotients.lean:26",
+        "lean/IndependentBlockMoment.lean:79",
+        "lean/FreeGatesInTheMatchingCompiler.lean:43",
+        "lean/BlindSquareReportFromFourChoices.lean:19",
+        "lean/ExceptionalPrismWeights.lean:20"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-mgg-rayleigh-normalization-on-the-actual-wire-list": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c3cdba1bc419a63e9497a66fab7ed6fa4470903220c71478b5dc1c4d08e7f167",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MGGWireRayleigh.lean:182",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustThermalSecant.lean:87",
+        "lean/ExceptionalPrismWeights.lean:20",
+        "lean/FiveRowOrdinaryMean.lean:115"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-ordinary-clause-energy-on-the-complete-numbered-print": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "6fc0a00aa4213d5b56931e185848146378155138c3c527048acd24577dbd2ef3",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustOrdinaryMean.lean:213",
+        "lean/RobustThermalSecant.lean:87",
+        "lean/RobustOrdinaryMean.lean:140",
+        "lean/RobustOrdinaryMean.lean:267",
+        "lean/FiveRowLoss.lean:323"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-preorder-rank-deficit-for-signed-star-tree-messages": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "28964698c0cd30848bb70f1f5c7acc020f1a747ba52ade2dc9748c9efa3c0d19",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/StarTreeRankDeficit.lean:185",
+        "lean/PinnedCubicTreeSlices.lean:20",
+        "lean/StarTreeBinaryRank.lean:191",
+        "lean/StarTreeRankDeficit.lean:281",
+        "lean/StarTreeRankDeficit.lean:174"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 1
+      }
+    },
+    "lean-signed-socket-tilt-at-thirty-five-public-pauli-qubits": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "055d48fb08991a7c655a2444475110092a9684517a6e454b614b1778977caae8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PauliBankTriangleCertificate.lean:15",
+        "lean/PauliSocketThirtyFive.lean:44",
+        "lean/PauliSocketLiteralCounts.lean:48",
+        "lean/PauliSocketThirtyFive.lean:24",
+        "lean/UnitConflictMarker.lean:12"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-supporting-price-for-heterogeneous-fifteen-by-fifteen-star-banks": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "fbbe0cbca58ceb2c3d06990c61bc18ab1ef141d9ecf86109facec2c71b6af106",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/BalancedStarBanks.lean:92",
+        "lean/RobustCenteredOldSum.lean:155",
+        "lean/ConnectedMeasuredSATBands.lean:51",
+        "lean/OneSparePrismChange.lean:43",
+        "lean/PrismAttachedPath.lean:80"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "lean-verifier-loss-from-opposite-bank-comparison-histograms": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bdcf5efde16b7f2c63fde2f31db6f3d201224f824a102da1390524e64f0111d6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OpposedSatBankParity.lean:12",
+        "lean/OppositeBankHistogram.lean:62",
+        "lean/OppositeBankHistogram.lean:100",
+        "lean/SeparatedBankPrice.lean:21",
+        "lean/EvenOutputStarCarry.lean:39"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 2
+      }
+    },
+    "locally-consistent-pair-products-from-short-signed-star-syndromes": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "fd9ea2086dbc0ffe4d27bb2fd63e059c7239bf6f00aaaae43b8234f77697c2ff",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/EliminatingFalseProjectiveTrials.lean:27",
+        "lean/HallCutOnInstalledPairs.lean:38",
+        "lean/LocalSATMatchingMaskReads.lean:7",
+        "lean/DelayedPrismMoments.lean:17",
+        "lean/HallCutOnInstalledPairs.lean:29"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "one-bit-proof-state": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "b0736e6005f88e91c490c0bec3a632012199a3862c8721570ede1bd92501972e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/WeightedPairPin.lean:76",
+        "lean/EliminatingFalseProjectiveTrials.lean:11",
+        "lean/AffineTerminalRestrictions.lean:6"
+      ],
+      "control": {
+        "relation": "direct",
+        "available": true,
+        "rank": 1
+      }
+    },
+    "one-random-binary-hash-of-a-paired-projective-score": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "09569993c68bd64071e588da49aabe3dd01c3fc8c90b94b5694190cce9517cb1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FiveHallVotes.lean:33",
+        "lean/PrismFourLegPivot.lean:42",
+        "lean/IndependentBlockSum.lean:61",
+        "lean/ThreeDeviceSignatureSampling.lean:162",
+        "lean/DeferredOracleParity.lean:76"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "open-current-excursions-and-signed-parity-records-on-the-real-prefix-path": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9e296e2c2f9381d03d5f23e649d3290d5c3554ddc8306ef53ff95c7b8d6c7dc8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SlackDemandPivot.lean:39",
+        "lean/PrismAttachedPath.lean:80",
+        "lean/AffineTerminalRestrictions.lean:6",
+        "lean/ConnectedMeasuredSATBands.lean:51",
+        "lean/ThreeDeviceSignatureSeparation.lean:70"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "placing-dual-row-basis-residuals-in-distinct-compact-components": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "63fad372050dc4445d535f4daba01537e07a6ef92ad4a098e2e48b99dffc843b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AdaptiveOracleCertificates.lean:52",
+        "lean/BoundedVacancyCensus.lean:10",
+        "lean/RegularColdQueryCost.lean:85",
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/ConnectedMeasuredSATBands.lean:7"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "realizing-matched-compact-component-covers-with-a-global-verifier-word": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f2282ac4c7196e563aa5ca4406273b0703d775abd35d8fc840e8b27b795442d8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ConnectedMeasuredSATBands.lean:39",
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/MeasuredCoverChoice.lean:14",
+        "lean/CenteredSelector.lean:34",
+        "lean/AdaptiveFourierGuesses.lean:37"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "recovering-permanents-from-random-scores-on-paired-exact-cover-prints": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "06542efb7f69cbe8e56847bf75dab29383501cb3cccfdc36dfb09b0186715851",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MatchingPortMass.lean:17",
+        "lean/PrivateMatchingEmbedding.lean:37",
+        "lean/OldLossMomentTransfer.lean:115",
+        "lean/SignedDeterminantBlockCover.lean:115",
+        "lean/ExceptionalPrismWeights.lean:30"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "removing-shared-negations-on-the-total-bipartite-matching-function": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "ca784e6a035111ae6610f91132f6d91cbc34e464f803bc88f51d8e9bdec6bc09",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PauliBankPackedNumbers.lean:61",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:12",
+        "lean/InstalledAugmentingPathCertificates.lean:45",
+        "lean/BalancedStarBanks.lean:74",
+        "lean/SignedCompactCoverCounts.lean:29"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "repeated-helpers-distinct-scopes": {
+      "split": "development",
+      "scope": "published",
+      "query_sha256": "1e2127984fa359f4fe413899d3cca3ae168d0203129bfadc3551810b15635d25",
+      "status": "outside_index",
+      "archive_leads": [
+        "https://www.ac.tuwien.ac.at/files/pub/HoorySzeider05.pdf"
+      ],
+      "archived_disposition": "Proposal 9 replaced a repeated-scope test with five distinct third sites before dispatch."
+    },
+    "sampling-a-mostly-inactive-matching-guard-on-arbitrary-sat-topology": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8cb0876fa855733e362707a19bd6ec0e582fb45872c1c3896a326d5e4d3e117b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/MeasuredPlanarOrnamentCodes.lean:116",
+        "lean/PauliSocketThirtyFive.lean:59",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/InactiveGuardCompletion.lean:25"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": 5
+      }
+    },
+    "selecting-at-most-one-even-row-per-compact-exterior-component": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "6a3056f291dc098fc66ee0db6abf570d4e9786928ee5416c6e3f204dc2206d10",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/NativePassageFromMeasuredCoverLanes.lean:12",
+        "lean/SerialPrismBranch.lean:21",
+        "lean/AvoidingHolesInHallSupportRectangles.lean:22",
+        "lean/UnaryMeasuredPlanarPassage.lean:25",
+        "lean/AdaptiveOracleCertificates.lean:132"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "signed-sdp-rounding-prior": {
+      "split": "development",
+      "scope": "project_archive",
+      "query_sha256": "3cd00d809a45c96af103b6a9b3381e7db4ab84b7bbf0f74aca50eaf3b88a956c",
+      "status": "outside_index",
+      "archive_leads": [
+        "branches/endpoint-votes-on-the-complete-complement-paired-printer.md"
+      ],
+      "archived_disposition": "In proposal 1 the supervisor parked the constructor. The worker subsequently adopted the existing rounding argument after dispatch."
+    },
+    "summing-the-free-and-and-filler-gates-of-the-inactive-sat-compiler": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c580a5e3d2408b0c65ea52e441b88e680e91cf90aad7b72393abd6d670246b55",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/OneMissingFormAtThePair.lean:25",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/TranslatedQuadraticSignVotes.lean:45",
+        "lean/BipartitePrismCopy.lean:45"
+      ],
+      "handoff_file": {
+        "available": true,
+        "rank": null
+      }
+    },
+    "a-deterministic-comparison-row-depends-on-the-two-arguments-it-reports": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "1886e74d6254d8fb1d454a4c5579be4c888b55467e9fd18ebbc22264de61b099",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/LocalSignsInANamedComparison.lean:14",
+        "lean/LocalSignsInANamedComparison.lean:7",
+        "lean/OddSelectorLeaves.lean:22",
+        "lean/OddSelectorLeaves.lean:11",
+        "lean/TwoConstantPrism.lean:25"
+      ]
+    },
+    "a-disabled-high-among-switched-hall-anchors": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "1dff95dca405c401b5300607bf82ddd767c2d4a66fecf5943c549e77d7815324",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OppositeArcsOnInstalledHosts.lean:58",
+        "lean/OneSidedHallSwitch.lean:11",
+        "lean/AffineTerminalRestrictions.lean:6",
+        "lean/OneSidedHallSwitch.lean:35",
+        "lean/HallLiveSlice.lean:53"
+      ]
+    },
+    "a-leakage-bound-for-paired-prism-segments": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "b27e0053100a10817addc8a3612fb6eb109507a0d2d0107a005d605261ea6eeb",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrismSegmentMass.lean:38",
+        "lean/PrimeMarginalTransfer.lean:84",
+        "lean/ShuffledDemandLabels.lean:19",
+        "lean/SingletonFromPositiveBucketCounts.lean:7",
+        "lean/OppositeBitsOnASquareRing.lean:20"
+      ]
+    },
+    "a-live-answer-lost-on-the-opposite-hall-half": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "7677194c696a9067edae429e68c262740805c747e5b8aebd3dbba6e636cd2db5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallLiveSlice.lean:53",
+        "lean/HallBeforeGuard.lean:54",
+        "lean/CubicPrismActivation.lean:103",
+        "lean/OneSidedHallSwitch.lean:11",
+        "lean/InactiveGuardCompletion.lean:25"
+      ]
+    },
+    "a-local-move-before-reading-the-clock": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ae7572bcb18040e804fb5079e552c50c925f09ec7f41910d89dc0cf5de490c92",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/InteriorClockAcceptance.lean:8",
+        "lean/SignedTokenCharacters.lean:6",
+        "lean/GuardedPigeonPin.lean:10",
+        "lean/TwoPunctureTagGrid.lean:90",
+        "lean/OddSelectorLeaves.lean:11"
+      ]
+    },
+    "a-maximal-loss-after-turning-off-an-unrelated-hall-switch": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "514cb8fe1405d06fb6f184cd0e630857578bbc9e5d2f7a668e44e561157af5f4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallPunctureCompanionDescent.lean:7",
+        "lean/VirtualHallAnswer.lean:36",
+        "lean/HallPuncturesAfterOneDisabledSwitch.lean:30",
+        "lean/TwoShoreIntervalSelection.lean:7",
+        "lean/HallCliqueConnectedFamilies.lean:34"
+      ]
+    },
+    "a-passive-star-at-a-six-contact-prism-marker": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "4a40e637f17db5374ef029f34ba052a3cc9f872b6d86604af799ef84ccb4ab6a",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MeasuredPlanarSatLanePrices.lean:7",
+        "lean/QuadraticHornStarLoss.lean:27",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:18",
+        "lean/RobustHub.lean:123",
+        "lean/OddCooccurrenceCorners.lean:37"
+      ]
+    },
+    "a-required-binary-form-in-each-direction-at-the-pair-verifier": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "021b864468a50d8beaf0ef2c81440409876323085ec376dd824ff976d4bed6b5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneMissingFormAtThePair.lean:40",
+        "lean/OneMissingFormAtThePair.lean:25",
+        "lean/PublicPairSplit.lean:62",
+        "lean/CommonPeelEndpoint.lean:14",
+        "lean/DistantStarProductLaw.lean:39"
+      ]
+    },
+    "a-single-offset-in-the-ternary-arm-of-a-common-zero-test": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "105bcc7ace24f44f75e4261d25ba3ec8ae3da97751aa580faa015030ac7db651",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FixedFormulaOffsets.lean:7",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/BinaryPathNativePassage.lean:11",
+        "lean/BoundedVacancyCensus.lean:17",
+        "lean/FiveRowSignedReindexing.lean:31"
+      ]
+    },
+    "a-single-root-departure-hides-signs-in-every-partial-count": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "47acdf7f0b5ee5f8ac8268e28f54a492948d34179b45ab7933f9518e6e8c4213",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PositiveVacanciesAfterNamedReadings.lean:64",
+        "lean/BoundedPrismExcess.lean:20",
+        "lean/TokenComponentsAtDistinctSites.lean:58",
+        "lean/ExchangedPrismRotations.lean:17",
+        "lean/PrimeMarginalTransfer.lean:99"
+      ]
+    },
+    "a-single-triple-vote-after-five-hall-squares": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "4d1fa00ea16e46bcd4217031f23d7f1e645047d18e995f7dae7c88a294f080dd",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SparsePrismWeights.lean:105",
+        "lean/FiveHallVotes.lean:14",
+        "lean/BinaryMatchingWeakCut.lean:27",
+        "lean/SingletonFromPositiveBucketCounts.lean:7",
+        "lean/SixRegularPrism.lean:95"
+      ]
+    },
+    "a-weighted-cycle-with-disjoint-forbidden-pairs": {
+      "split": "development",
+      "scope": "published",
+      "query_sha256": "dc23a57eb43675a4c5c30ce17d0ab961d41c6ef86d6f490111c0b265caba13f6",
+      "status": "outside_index",
+      "archive_leads": []
+    },
+    "a-worst-sign-advantage-for-the-whitened-pair-measurement": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "e2e51d4247a34016b720ae402b85c18e75123844ca6520c145e64912f8507eb7",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/WalshPairWorstBias.lean:17",
+        "lean/WalshPairWorstBias.lean:9",
+        "lean/SevenContactDeficit.lean:66",
+        "lean/OneSparePrismChange.lean:43",
+        "lean/OrthogonalSelectorUnits.lean:39"
+      ]
+    },
+    "adaptive-labels-after-two-demand-words": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c57fff00b3afe33a46c0f83dc148d1770fa3b8d9d75179bf3dcc680d799dcd1b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MatchingLabelsAfterTheOldWords.lean:31",
+        "lean/JointDemandWindow.lean:11",
+        "lean/MatchingLabelsAfterTheOldWords.lean:40",
+        "lean/TrustedEdgeMatchesForTwoScaledQuotients.lean:46",
+        "lean/DamagedPrimeTables.lean:18"
+      ]
+    },
+    "agreeing-on-one-hall-symbol-after-the-switch": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "d365dfd30629396aab52158f739e4ac6b0ac1ea25decfc501f0606901618e143",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallBeforeGuard.lean:37",
+        "lean/RecheckingCubicSatPins.lean:16",
+        "lean/TwoLayerFoldedSatEnergy.lean:16",
+        "lean/HallBeforeGuard.lean:66",
+        "lean/SerialPrismBranch.lean:21"
+      ]
+    },
+    "aligning-a-paired-prism-row-with-an-exact-shell": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f1a2680f2931e47e571d83076bb948b72a30c5c60a07ae298248dd4ce15dfcf9",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AlignedPairedPrismShell.lean:49",
+        "lean/AlignedPairedPrismShell.lean:69",
+        "lean/AlignedPairedPrismShell.lean:73",
+        "lean/AlignedPairedPrismShell.lean:55",
+        "lean/PairedPrismRowSymmetry.lean:26"
+      ]
+    },
+    "alternating-polar-translation-product-for-ordered-guards": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f127e125b80bcaed4ae3700e767898635594a694b1169762e234ca27b068daba",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RequiredPrismTriangles.lean:8",
+        "lean/FourEvenTriplesWeakFaults.lean:23",
+        "lean/HasseCurveSubstitution.lean:74",
+        "lean/TokenMomentInterval.lean:77",
+        "lean/SeparatingHiddenTriggers.lean:65"
+      ]
+    },
+    "anchored-normalized-demand-rows": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "05070c64ec74dea8e7578e8aba9e0a2194044da5875e0c3d6e30bb84a1c9e07d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoDemandCheckSupportLayers.lean:9",
+        "lean/ProjectedAffineMask.lean:9",
+        "lean/SeparatingWrongDemandEvaluationPoints.lean:8",
+        "lean/AnchoredNormalizedDemandRows.lean:8",
+        "lean/HomogeneousProjectiveScores.lean:46"
+      ]
+    },
+    "anonymous-affine-cover-at-an-excluded-corner": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "b6420d232fe67baefd4509c7118219e279a3a32ccb9169fb2f67a31eccc5683b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AffineDemandCover.lean:70",
+        "lean/SevenCornerDomainTransform.lean:85",
+        "lean/FiniteAffineProjectionFourier.lean:42",
+        "lean/LastPaddingPairAtTheHallRankSwitch.lean:6",
+        "lean/DistantStarAffineMarginal.lean:31"
+      ]
+    },
+    "anonymous-demand-pole": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "99f7befc90ba7cf62d7d82833e1137cfdaaae9a1b1e63b4f7545921a5b67b561",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AnonymousZeroPadRecovery.lean:8",
+        "lean/AnonymousZeroPadRecovery.lean:19",
+        "lean/SeparatingWrongDemandEvaluationPoints.lean:25",
+        "lean/SeparatingWrongDemandEvaluationPoints.lean:8",
+        "lean/ClusterTensionSigns.lean:13"
+      ]
+    },
+    "balancing-demand-after-adaptive-token-pins": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "5ddbdf80f2bb159890c63bd61fbb8f00407dc29d051e214815d95d7e24f226e8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/TwoPrimeClosureSupports.lean:11",
+        "lean/MovingChargeReservations.lean:48",
+        "lean/OneSparePrismChange.lean:43",
+        "lean/SerialPoolTransfer.lean:15"
+      ]
+    },
+    "binary-pin-proof-calculus-public": {
+      "split": "development",
+      "scope": "published",
+      "query_sha256": "08f777e9b51968d6d23ee5200b0468d26ffd79004bfd26e4b07578a904acce9e",
+      "status": "outside_index",
+      "archive_leads": []
+    },
+    "binary-prime-pin-degree-derivation": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "4d8ce90b8f64e9e71db3fa6c215a83c122e3ecbcea3bb8dd5bed5b135d3ac72d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/BinaryPinSubstitution.lean:49",
+        "lean/AnchoredNormalizedDemandRows.lean:54",
+        "lean/BinaryPinSubstitution.lean:103",
+        "lean/OppositeBitsOnASquareRing.lean:20",
+        "lean/RecoveringGuardIncidences.lean:11"
+      ]
+    },
+    "bipartite-port-determinant-and-an-arbitrary-event": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "543ae2f3ffd4c9ed8737b21f22d1f5b884c3286929abf9273989f73b63e6ea39",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OppositeBipartitePrismPorts.lean:14",
+        "lean/DyadicThermalMean.lean:181",
+        "lean/OppositeBipartitePrismPorts.lean:117",
+        "lean/SeparatelyTrimmedSignedBanks.lean:136",
+        "lean/FiniteColdBlock.lean:12"
+      ]
+    },
+    "both-ends-of-one-numbered-integer-demand": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "d8495ede5e5616231785cba8700143e722ccdba631cdd3c3d3833ebd0103deb6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ExceptionalPrismWeights.lean:7",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/ExceptionalPrismWeights.lean:20",
+        "lean/TokenMomentInterval.lean:43",
+        "lean/PositiveVacanciesAfterNamedReadings.lean:64"
+      ]
+    },
+    "bounding-the-direction-space-by-three-binary-coefficients": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ceec2dcb72614e7415b1e37c006655e3c8b97b2ee548988d2a693f96166f65f0",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:39",
+        "lean/SharingANormalSearchBudget.lean:42",
+        "lean/CommonPeelEndpoint.lean:14",
+        "lean/TwoFifthsSyndromeSupport.lean:35",
+        "lean/StarTreeBinaryRank.lean:186"
+      ]
+    },
+    "bounding-the-projection-of-a-guessed-right-summary": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "e392b5d7354f74f83f0f6f130eab15c3a7eb374bad9cb5a1ee5430637df46e97",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OrderedSweepProjection.lean:26",
+        "lean/OrderedSweepProjection.lean:8",
+        "lean/OrderedSweepProjection.lean:22",
+        "lean/ControlledPrefixReadout.lean:10",
+        "lean/ControlledPrefixReadout.lean:26"
+      ]
+    },
+    "capacity-kernel-of-a-signed-three-way-demand": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f107b2d667a2454792c9e34aaef5fddbec585e21a25bba265d4c70beb6c9cb1f",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SaturatedPublicDemand.lean:38",
+        "lean/SaturatedPublicDemand.lean:23",
+        "lean/SaturatedPublicDemand.lean:15",
+        "lean/PrimeMarginalTransfer.lean:8",
+        "lean/SeparatedPrimePivotCounts.lean:3"
+      ]
+    },
+    "centered-pair-of-lifted-dense-groups": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "cf281953ba4399f25e150fc9930ab34df38160c81aa0844e903d20cc6e6efb17",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/CenteredGroupExcess.lean:7",
+        "lean/CenteredGroupExcess.lean:30",
+        "lean/TernaryShiftRecovery.lean:18",
+        "lean/BluePrismForkCharge.lean:10",
+        "lean/CenteredGroupExcess.lean:13"
+      ]
+    },
+    "central-meet-inside-one-three-block-hall-cube": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "78bf60737b28656953709f35d9fc5420af4c476c4e2e992d28bc5559b0078c46",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallVoteDepartures.lean:26",
+        "lean/OverlappingHallCubes.lean:152",
+        "lean/HallCubeSwitch.lean:53",
+        "lean/BinaryMatchingWeakCut.lean:27",
+        "lean/CentralTenNameHall.lean:10"
+      ]
+    },
+    "changing-a-weighted-diagonal-at-two-shared-directions": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "a915ed0f4aca7b8fa33a68d6adc8dbfe9258e42d6e9e638cc21c228c73da7427",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ColumnBudgetSwitch.lean:22",
+        "lean/ColumnBudgetSwitch.lean:20",
+        "lean/ColumnBudgetSwitch.lean:19",
+        "lean/EmittedGuardIncidence.lean:14",
+        "lean/FixedFormulaOffsets.lean:29"
+      ]
+    },
+    "charging-each-adaptive-equality-guess-by-the-all-negative-transcript": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "59ec407faf8f6815451279c86aae23c88160cf6741b9aacbf7fb41f2072286f3",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AdaptiveFourierGuesses.lean:114",
+        "lean/AdaptiveFourierGuesses.lean:27",
+        "lean/AdaptiveFourierGuesses.lean:37",
+        "lean/AdaptiveFourierGuesses.lean:32",
+        "lean/AdaptiveFourierGuesses.lean:73"
+      ]
+    },
+    "charging-the-list-of-prefixes-to-one-auxiliary-law-at-each-depth": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8d67095ce9d06cf007dd4ea67a2f0ca9f19e5b5c7ed04a3c5dd51951d60458ef",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneAlternativeLawPerPrefixLength.lean:28",
+        "lean/OneAlternativeLawPerPrefixLength.lean:22",
+        "lean/OneAlternativeLawPerPrefixLength.lean:16",
+        "lean/SeparatedBankPrice.lean:30",
+        "lean/SevenContactDeficit.lean:50"
+      ]
+    },
+    "checking-all-shifts-on-a-single-active-clique": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ce0f945838a57fc1622da11babdb16811f2ad3952eacf74fd523577a4fe5e034",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallBeforeGuard.lean:37",
+        "lean/TwoForbiddenSatCosets.lean:23",
+        "lean/HasseCurveSubstitution.lean:49",
+        "lean/LinkedSyndromeTaps.lean:27",
+        "lean/TranslatedPrismPackets.lean:32"
+      ]
+    },
+    "class-connectivity-on-complementary-hall-projections": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "bd64b6b97dbb5ac9f7fa2bc2d59cd4e2b15ea7ce16e78e26c01c04dc3c7302b2",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneSidedHallSwitch.lean:35",
+        "lean/OneSidedHallSwitch.lean:11",
+        "lean/TwoHallRowsThroughArbitrarySwitches.lean:136",
+        "lean/HallCubeSwitch.lean:95",
+        "lean/InactiveGuardCompletion.lean:17"
+      ]
+    },
+    "classifying-the-single-extra-neighbor-of-a-nine-contact-prism-probe": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "1aaf158d759e3edd6e515fff83355654b84aef72066b2dc7597e05e3af3862f4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneShorePrismCopy.lean:7",
+        "lean/PrismPressureHull.lean:20",
+        "lean/TwoFifthsSyndromeSupport.lean:41",
+        "lean/TwoRoutePrismRange.lean:68",
+        "lean/RigidityFromTranslatedEvaluationPairs.lean:15"
+      ]
+    },
+    "common-left-label-of-a-hidden-trigger-section": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "d96c8f3a64e75766443fa6dc46545bca85a5774bc0b505fd4cbb83fb2dd1dca6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SeparatingHiddenTriggers.lean:65",
+        "lean/OddSelectorLeaves.lean:22",
+        "lean/OddSelectorLeaves.lean:11",
+        "lean/FirstOrderedControls.lean:39",
+        "lean/LocalSignsInANamedComparison.lean:7"
+      ]
+    },
+    "common-slope-at-two-free-prism-references": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "e952cb177afbab93646ec60a1af708f2dfbf28b68cb70bbc04792a3ee7f36a95",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoFreePrismReferences.lean:6",
+        "lean/ExclusivePrismGuards.lean:34",
+        "lean/SevenRegularVacancies.lean:17",
+        "lean/AffineMirrorDraw.lean:9",
+        "lean/PauliBankCutoffTransfer.lean:57"
+      ]
+    },
+    "compare-the-two-projections-after-a-serial-prism-retap": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "17ef37fd274a56c9e5d80438176c58a33dc6d8cfd4a4ebc297d6f91f124fcea2",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SerialPrismBranch.lean:35",
+        "lean/ForcedPrismExchange.lean:32",
+        "lean/ForcedPrismExchange.lean:36",
+        "lean/RobustIntactReference.lean:21",
+        "lean/OmittedPigeons.lean:14"
+      ]
+    },
+    "compatibility-of-conditioned-affine-character-ratios": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7927dad78a5868266e64566a2d1509c45bc923989801814f4752508de5d42f5e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ShortParityGram.lean:207",
+        "lean/ShortParityGram.lean:264",
+        "lean/RobustLiteralClauseTilt.lean:171",
+        "lean/ThreeDeviceVarianceCoefficients.lean:16",
+        "lean/IndependentBlockSum.lean:50"
+      ]
+    },
+    "confluence-of-rank-one-peels": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bdc52524195923019b908b68633cbe94f005c298584e592a99efb18ddf49ffe7",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/CommonPeelEndpoint.lean:50",
+        "lean/CommonPeelEndpoint.lean:34",
+        "lean/DeletingProductRows.lean:19",
+        "lean/InstalledAugmentingPathCertificates.lean:10",
+        "lean/ShortParityTernaryRadius.lean:70"
+      ]
+    },
+    "constant-upper-shifts-and-covers-on-a-false-affine-print": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "a4bfc62bdd74bfcd0894df640ea060d3b7f8ad5138d480e2f1e34a96c9d4c9a3",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SpuriousUpperCovers.lean:24",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/EmittedGuardIncidence.lean:10",
+        "lean/SlackDemandPivot.lean:49"
+      ]
+    },
+    "count-at-one-deleted-regular-edge": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9b19a386e814b8c077a1ad46bd30299283bc189b01d1fe0e3e51aa973f26c524",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RigidityFromTranslatedEvaluationPairs.lean:50",
+        "lean/PauliSocketBinomialMode.lean:9",
+        "lean/PrismMarkedEdge.lean:23",
+        "lean/GlobalCompactDeletionBudget.lean:13",
+        "lean/OverlappingHallCubes.lean:58"
+      ]
+    },
+    "counting-sparse-residual-groups-in-an-affine-decision-tree": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ec971d515e11bac0946adcdfcd285ce40c79f22379066c8889d104ab4ff2f385",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SeparatedPrimePivotCounts.lean:3",
+        "lean/MeasuredPlanarSatLanePrices.lean:16",
+        "lean/WholeComponentClosure.lean:42",
+        "lean/DispersedOddRowLoss.lean:38",
+        "lean/DistantStarDeletion.lean:88"
+      ]
+    },
+    "couple-virtual-labels-at-a-switched-earlier-predecessor": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "bbb625fa3ee8904e3d5fbe476bf552e9e1bf89e01b005b3f0924b10c753f5bc2",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneSidedHallSwitch.lean:35",
+        "lean/HallSwitchAcrossLayers.lean:49",
+        "lean/PairedHallProjections.lean:40",
+        "lean/HallBeforeGuard.lean:37",
+        "lean/MergedForkPrefix.lean:31"
+      ]
+    },
+    "cover-the-hostile-prism-square-with-six-profiles": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "df94d2f516dbaaca828ca54276f5ca32910dae522fd8f1d6b9a3e457303d5210",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoOmissionsAtAPublicMatchingCut.lean:46",
+        "lean/SignedCycleColumnDeletion.lean:13",
+        "lean/SparsePrismWeights.lean:66",
+        "lean/TwoPunctureTagGrid.lean:12",
+        "lean/FourValuedSignedStar.lean:7"
+      ]
+    },
+    "covering-a-quadratic-pivot-with-two-transverse-sections": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9454a5eeeb03b7554362c27dcb4288358a2e92d9292d1825e2a4cfce453d4415",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoTransverseFactors.lean:63",
+        "lean/TwoTransverseFactors.lean:14",
+        "lean/TwoTransverseFactors.lean:22",
+        "lean/TwoTransverseFactors.lean:11",
+        "lean/PrimeMarginalTransfer.lean:47"
+      ]
+    },
+    "covering-one-five-color-event-with-repeated-plane-records": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8b3e005d3963da9bb8e46c8809da1489e4075a5d6ef6be1b8c6177e0708308ff",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RepeatedPlanePartition.lean:7",
+        "lean/ThreeRepeatedTernaryPoints.lean:7",
+        "lean/TwoUnitPrismLayers.lean:72",
+        "lean/TwoUnitPrismLayers.lean:50",
+        "lean/TwoUnitPrismLayers.lean:27"
+      ]
+    },
+    "covering-two-chain-costs-by-one-support-guess": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "dee9e1953f60874d21f512f8bd14fb748714fd04494b2cb39b68c19bc2debf99",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PublicPairSplit.lean:38",
+        "lean/PublicPairSplit.lean:32",
+        "lean/OppositeBankHistogram.lean:100",
+        "lean/RobustMinimizingOldMoment.lean:87",
+        "lean/RobustLiteralClauseTilt.lean:60"
+      ]
+    },
+    "cyclic-occupancies-at-a-routed-matching-interface": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "6e9795494f641a85500bc17de26177499e84a54ca658a6864fa8bb4a777c3df2",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RotatingPortLoads.lean:7",
+        "lean/RotatingPortLoads.lean:14",
+        "lean/ResiduesAroundTokenCycle.lean:23",
+        "lean/SixRegularPrism.lean:80",
+        "lean/OrthogonalSelectorUnits.lean:39"
+      ]
+    },
+    "decoding-the-common-and-private-coordinates-of-a-quadratic-branch": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "a86a856de1a337a29e300647f63d9146a6cbf333c379ed734771e596891182e3",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ReadingBothPrivateInputsAtOneControl.lean:7",
+        "lean/ReadingBothPrivateInputsAtOneControl.lean:45",
+        "lean/ReadingBothPrivateInputsAtOneControl.lean:27",
+        "lean/PublicPairSplit.lean:17",
+        "lean/RobustProgram.lean:71"
+      ]
+    },
+    "deficient-flips-in-a-public-affine-bucket": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "032d04a613d554c40e1a3aa7a92b03628a19d49ca8ec36191f147b39cc833940",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PublicBucketDeficiency.lean:17",
+        "lean/PublicBucketDeficiency.lean:10",
+        "lean/PublicBucketDeficiency.lean:28",
+        "lean/GuardedPrismReplacement.lean:10",
+        "lean/ProjectedAffineMask.lean:9"
+      ]
+    },
+    "degree-of-a-trace-over-an-arbitrary-odd-private-block": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "79f656300a241ab5ba487853b45fb277013e14276c600b0124f9defb9d0f8397",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/HallBeforeGuard.lean:37",
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/RobustCenteredOldSum.lean:120",
+        "lean/OddPrivateBlock.lean:101"
+      ]
+    },
+    "degree-seven-sixth-power-odds-at-the-marked-edge": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "719538f9e66f708eb266c40185cf24a196f1efbc12e48ae5055eaff5f3339f5e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SevenContactRotation.lean:133",
+        "lean/ExceptionalPrismWeights.lean:30",
+        "lean/SevenContactRotation.lean:26",
+        "lean/SevenContactRotation.lean:21",
+        "lean/MeasuredPlanarOrnamentCodes.lean:63"
+      ]
+    },
+    "demand-fractional-translation": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f2ed058cb5d8e7ba211b935b120b64660c41360142944aa4291a7901656f465a",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RigidityFromTranslatedEvaluationPairs.lean:15",
+        "lean/RigidityFromTranslatedEvaluationPairs.lean:34",
+        "lean/AffineMirrorDraw.lean:9",
+        "lean/PrimeWindowCopy.lean:47",
+        "lean/ActivatedPrismPath.lean:11"
+      ]
+    },
+    "demand-mask-readout": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "cbfca834cdc67008442b885ad617d9e8b24ce77df714ac0fcde8e0eaa478d03d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DemandMaskReadout.lean:45",
+        "lean/SparsePrismWeights.lean:66",
+        "lean/BinaryMatchingWeakCut.lean:27",
+        "lean/FixedSignedCopies.lean:14",
+        "lean/NumberedDemandSwaps.lean:13"
+      ]
+    },
+    "departures-on-ternary-meets-of-two-hall-words": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "3700dedca926821b140e3a84977e2976a7a11521ff94330dcb3abfafc7c76347",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallVoterCoordinate.lean:29",
+        "lean/LastPaddingPairAtTheHallRankSwitch.lean:6",
+        "lean/RobustRouting.lean:72",
+        "lean/AttainedPrismRank.lean:16",
+        "lean/BinaryMatchingWeakCut.lean:27"
+      ]
+    },
+    "descending-residual-support-potential": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f75275c84693ddf9d271d0db71a79ec0dbd374cf6ca9e5d538a77b6bf1e4a563",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DescendingSupportPotential.lean:9",
+        "lean/FirstDiscountedPrismFlag.lean:9",
+        "lean/PrismPressureHull.lean:20",
+        "lean/PrismParityWindow.lean:13",
+        "lean/ForcingOnePlanarMatchingEdge.lean:25"
+      ]
+    },
+    "determinant-of-two-proper-color-labels": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ab4a056757a505ad6fa7f0eff0ba7a99a1e0ecb805d0bb98c1182f06c56ee2c6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ColoringPfaffianCoefficients.lean:37",
+        "lean/BinaryMatchingWeakCut.lean:8",
+        "lean/ColoringPfaffianCoefficients.lean:45",
+        "lean/FourEvenTriplesWeakFaults.lean:23",
+        "lean/SquareHostSubdividedArc.lean:20"
+      ]
+    },
+    "earlier-masks-in-one-closed-hall-domain": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "98e786b934e7c23aa623cd28411059064c58a7168f70a63e2b0bd8a17204cf3e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SevenCornerDomainTransform.lean:85",
+        "lean/IntactFrameSums.lean:52",
+        "lean/PrismAttachedPath.lean:60",
+        "lean/WholeComponentClosure.lean:42",
+        "lean/RecheckingCubicSatPins.lean:65"
+      ]
+    },
+    "either-an-actual-diagonal-cube-or-two-independent-columns": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c107a4ed9ce962ca643ca92ed3766e8f29313448c85f038edccbc7271db1a4f9",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/CubicSyndromeCapacity.lean:35",
+        "lean/CubicSyndromeCapacity.lean:11",
+        "lean/CubicPrismActivation.lean:163",
+        "lean/CubicPrismActivation.lean:133",
+        "lean/ConditionedAffineCharacterGram.lean:12"
+      ]
+    },
+    "excluding-a-second-early-flag-when-two-extra-products-move": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "b58cc8aee4a4c041070bdb62576eb256a88b375e89b479b887f085dfff6971d8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FourBitsWithoutSmallDerivatives.lean:52",
+        "lean/NumberedDemandSwaps.lean:13",
+        "lean/WholeComponentForestLaws.lean:38",
+        "lean/ConnectedMeasuredSATBands.lean:22",
+        "lean/CubicPrismActivation.lean:103"
+      ]
+    },
+    "exit-pair-on-an-activated-fork-of-a-prism-path": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "eea827f6a53ea6050f8a7f6b698e21a658da270c0830bcf8d27223b9583b0579",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ActivatedPrismPath.lean:19",
+        "lean/SerialPrismBranch.lean:21",
+        "lean/MeasuredPlanarOrnamentCodes.lean:63",
+        "lean/PrismIncidenceWeights.lean:41",
+        "lean/CoveringAffineSections.lean:56"
+      ]
+    },
+    "extend-a-joint-demand-answer-by-the-largest-remaining-cylinder": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9e7eea43f3371d35ac45df88787860afe17e0e81f560834c667028e113c941e3",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/JointDemandReply.lean:4",
+        "lean/JointDemandReply.lean:38",
+        "lean/LinkedSyndromeTaps.lean:30",
+        "lean/MovingChargeReservations.lean:22",
+        "lean/RobustHub.lean:74"
+      ]
+    },
+    "finite-first-success-for-distinct-prism-addresses": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8ca8c4695d547089185f36f407ca6fbccf5aa2b537b6c145fbcdb3ae51d2e0ce",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrismFieldAnchors.lean:37",
+        "lean/SlackDemandPivot.lean:49",
+        "lean/UnsplitNativeEntropy.lean:11",
+        "lean/ProjectedPrismResidual.lean:22",
+        "lean/PositiveSyndromeSum.lean:121"
+      ]
+    },
+    "first-discounted-child-on-a-five-port-prism": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f036f76d8a27456fc0403eaafec83a58332be5952101bc710aa25cf78dafe541",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FirstDiscountedPrismFlag.lean:9",
+        "lean/EightLayerPrismWeights.lean:7",
+        "lean/SevenContactDeficit.lean:50",
+        "lean/PrismPressureHull.lean:20",
+        "lean/SpacedPrismFlags.lean:6"
+      ]
+    },
+    "first-public-pair-contractions-on-symmetric-tables": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "22f9f93cd89c2165d5d5bc5f1e9a6a166b8cb494441e092e50814ad77a1041c4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/StarTreeBinaryRank.lean:191",
+        "lean/PublicPairContraction.lean:27",
+        "lean/UnorderedCubicIntervals.lean:73",
+        "lean/PublicPairContraction.lean:12",
+        "lean/TranslatedQuadraticSignVotes.lean:45"
+      ]
+    },
+    "first-repeat-at-independent-prism-twins": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "3b4eaaed08e538a0389270556d229e3b9ab673d1072cea9513c08be4ab1513f5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/WholePrismContacts.lean:19",
+        "lean/FiniteRootOverhead.lean:38",
+        "lean/FiniteRootOverhead.lean:27",
+        "lean/RobustNativeNumbering.lean:9",
+        "lean/WholePrismContacts.lean:7"
+      ]
+    },
+    "first-visible-layer-of-a-hidden-trigger-space": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f549248e74ae826906e8653cf9a6fafcf765b491becb4ec125967a3824dec1db",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SeparatingHiddenTriggers.lean:11",
+        "lean/SeparatingHiddenTriggers.lean:36",
+        "lean/OddSelectorLeaves.lean:22",
+        "lean/OddSelectorLeaves.lean:11",
+        "lean/SeparatingHiddenTriggers.lean:65"
+      ]
+    },
+    "fixed-signed-copies": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7dd8faab68e851f830056c8b2775698c6118d626b160c70a51eacf32d1f99634",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/EndingGroupBesideMarker.lean:23",
+        "lean/CrossedNumberedDirections.lean:5",
+        "lean/FixedSignedCopies.lean:14",
+        "lean/EndingGroupBesideMarker.lean:7",
+        "lean/ThirteenDemandUnits.lean:19"
+      ]
+    },
+    "folding-the-filler-pairs-of-a-six-use-sat-guard": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "d6335cc15c4f0e90e19b9a01d6fb3fa957c79eae6c9c7268b599a4d1e78fe5f4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustReplay.lean:140",
+        "lean/BinaryMatchingWeakCut.lean:17",
+        "lean/ObservedPlanarFramePrice.lean:33",
+        "lean/FoldedGuardPools.lean:8",
+        "lean/FixedFormulaOffsets.lean:29"
+      ]
+    },
+    "forced-bridge-at-a-singleton-prism-terminal": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c04818aa7e923c7806776c106d8d0e52e97eec52848b37e231244e49581db33e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneShorePrismCopy.lean:7",
+        "lean/PrismPressureHull.lean:20",
+        "lean/PrivatePrismContact.lean:11",
+        "lean/PrivatePrismContact.lean:23",
+        "lean/PrivatePrismContact.lean:29"
+      ]
+    },
+    "forced-ranks-in-the-prescribed-check-order": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ec63dbb28fae3f48a3a4a4c4d2c337d61526455f636c45755e7ca53125956beb",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ForcedCubicRanks.lean:15",
+        "lean/ShortParityGram.lean:12",
+        "lean/ShortParityGram.lean:54",
+        "lean/ForcedCubicRanks.lean:36",
+        "lean/IndependentOracleRowProducts.lean:6"
+      ]
+    },
+    "four-position-frobenius-determinant": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "57f94d0603ba0aecd712371f5369bc83d9c64ae52f4326ed6e4699103ee76f5e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoModuliDegree.lean:6",
+        "lean/TwoRemotePrismSites.lean:71",
+        "lean/TwoFifthsSyndromeSupport.lean:28",
+        "lean/ShortParityCorners.lean:58",
+        "lean/TwoFifthsSyndromeSupport.lean:86"
+      ]
+    },
+    "four-token-switches-from-a-permutation-second-moment": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f4c309ad65405222d081867352aebec91fcd38f7c3ea5eaf89a65013ef4af227",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TokenPermutationPenalty.lean:16",
+        "lean/AvoidingHolesInHallSupportRectangles.lean:7",
+        "lean/MixedArityPrivateSupports.lean:62",
+        "lean/PrivateMatchingEmbedding.lean:41",
+        "lean/RequiredPrismTriangles.lean:18"
+      ]
+    },
+    "from-two-tilted-prism-weights-back-to-one-edge": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8ff8daf1a7fa80bb44fb5fc03c4a663bc8069c85ac5b9a4e17fdd18d1a1723b5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ClosedPrismEdge.lean:31",
+        "lean/ClosedPrismEdge.lean:15",
+        "lean/NoisyMergedPrism.lean:25",
+        "lean/ClosedPrismEdge.lean:46",
+        "lean/OneMissingFormAtThePair.lean:40"
+      ]
+    },
+    "greatest-prefix-for-pinned-blue-arms-of-the-serial-guard": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0943000d884421c291d6aaff2ea5e6abc281c12ac33e7d4df0294d04303c8f49",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MergedForkPrefix.lean:31",
+        "lean/MergedForkPrefix.lean:19",
+        "lean/MergedForkPrefix.lean:11",
+        "lean/MergedForkPrefix.lean:14",
+        "lean/StarTreeRankDeficit.lean:174"
+      ]
+    },
+    "guard-hyperplane-certificate-lift": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f4bc903e2341765f72262407a06efd55e8a9a6b2672dd63bde18aeac154fa81d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThreeBitsForAGuardPlane.lean:16",
+        "lean/SignedStarBasisDistance.lean:18",
+        "lean/TwoDemandCheckSupportLayers.lean:9",
+        "lean/ZeroDiagonalPrism.lean:77",
+        "lean/BinaryPathNativePassage.lean:25"
+      ]
+    },
+    "hall-clique-restriction-with-a-fixed-row": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "4f28bc5f112a06bf59b9ce5a5326ad61a831ca24785211c5242259cf1952c0f8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/CubicPrismActivation.lean:103",
+        "lean/OneHallSwitchAtFourIntersections.lean:25",
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:22",
+        "lean/TwoOmissionsAtAPublicMatchingCut.lean:11",
+        "lean/HallCliqueWithOneFixedRow.lean:15"
+      ]
+    },
+    "hall-companions-with-different-deletions-at-earlier-masks": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "43e373f7034f101dabe896718fd64de468f8b5c823f02dce67523a0a10abd85b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallCliqueConnectedFamilies.lean:34",
+        "lean/TwoFurtherHallSwitches.lean:10",
+        "lean/AffineDemandMarker.lean:45",
+        "lean/FiveHallVotes.lean:42",
+        "lean/HallCliqueWithOneFixedRow.lean:93"
+      ]
+    },
+    "hall-cube-six-cheap-intersections": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "d14a3bb477f0f98eee3881068a1be8f7e86ff0747ce07a27b9df2a20fce6b63b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrismIncidenceWeights.lean:26",
+        "lean/ExactCoverFaceLoads.lean:51",
+        "lean/OpposedSatBankParity.lean:22",
+        "lean/HallCubeSwitch.lean:95",
+        "lean/OverlappingHallCubes.lean:152"
+      ]
+    },
+    "hall-current-restrictions-with-unrestricted-witnesses": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "75856943cfe71461b030fb53f1cee39624493c3384809ebedcd83ce5407fb2f8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallCliqueConnectedFamilies.lean:6",
+        "lean/RobustRouting.lean:17",
+        "lean/PuncturedDemandTransport.lean:8",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:12",
+        "lean/HallCliqueConnectedFamilies.lean:34"
+      ]
+    },
+    "hidden-binary-clause-neighborhoods": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "436f6440c559d6ea29d5a9e0bd2f816838256b20c049a32551e9be68e62401de",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PauliBankPackedNumbers.lean:61",
+        "lean/CyclicPlanarPortMultiplicities.lean:57",
+        "lean/HiddenBinaryClauseNeighborhoods.lean:14",
+        "lean/CoupledFlowCentroid.lean:70",
+        "lean/ShortParityGram.lean:21"
+      ]
+    },
+    "identify-the-first-failed-integer-after-omitting-paired-groups": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "3551b6371b30f83b7bbec2a898dfd1567cc2ba5d8eecafc70b6d93fe820804cc",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SignedStarPairAudit.lean:51",
+        "lean/MeasuredCoverChoice.lean:7",
+        "lean/FiveRowLoss.lean:301",
+        "lean/CrossedNumberedDirections.lean:5",
+        "lean/MGGWireRayleigh.lean:182"
+      ]
+    },
+    "inactive-suffixes-at-the-mixed-prism-marker": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "adb1d1a438ed69a7157f3cc33ce1016ed02c17a5646ea1ea731e5661253c7b47",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DyadicThermalMean.lean:93",
+        "lean/ShortParityTernaryRadius.lean:70",
+        "lean/ShortParityTernaryRadius.lean:53",
+        "lean/BipartitePrismCopy.lean:45",
+        "lean/TranslatedPrismPackets.lean:37"
+      ]
+    },
+    "injectivity-of-a-three-site-sum-on-a-periodic-binary-array": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "a9ef7e67cbccbd0a5e03ac04bee947bf45a9f57bc3b6c5e4e27cc900d4ef89d6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MixedForkTorus.lean:40",
+        "lean/ConnectedMeasuredSATBands.lean:7",
+        "lean/ThreeBitsForAGuardPlane.lean:81",
+        "lean/MixedForkTorus.lean:32",
+        "lean/PetersenTransferAtTheCoupledMarker.lean:13"
+      ]
+    },
+    "inserting-unary-guard-cost": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "e6b7ef842b22e887f080a1cb44a00cb0d4bd6dc24402a28f8fa0b57bc7a8f6e9",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/InsertingUnaryGuardCost.lean:8",
+        "lean/InsertingUnaryGuardCost.lean:20",
+        "lean/InsertingUnaryGuardCost.lean:60",
+        "lean/InsertingUnaryGuardCost.lean:41",
+        "lean/InsertingUnaryGuardCost.lean:19"
+      ]
+    },
+    "inverting-two-commuting-signed-ternary-torus-shifts": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bb6c6172efe7303abb45ffd0ec395aefbe7acf102ef9680f76e38df34ff532da",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TernaryShiftRecovery.lean:18",
+        "lean/HasseCurveSubstitution.lean:74",
+        "lean/WholePrismContacts.lean:19",
+        "lean/TernaryShiftRecovery.lean:70",
+        "lean/CalibratedPrismPressure.lean:9"
+      ]
+    },
+    "joint-lattice-point-excluded-when-both-scalar-differences-pass": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "a057a99d5925091d14c47ba4f7fb9ac4b92411f50aa04c9120693bbbb1ca594f",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/JointDemandWindow.lean:5",
+        "lean/JointDemandWindow.lean:21",
+        "lean/ChoosingAffineRetractions.lean:60",
+        "lean/LastDegreeSixLayer.lean:31",
+        "lean/CubicChargePairTrials.lean:36"
+      ]
+    },
+    "keeping-a-cover-of-two-sections-after-a-new-restriction": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "98f847c63f29438c21b0d5552a367ee166ac7fb313a4e3a8a136f6554d4afb1f",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/CoveringAffineSections.lean:75",
+        "lean/CoveringAffineSections.lean:56",
+        "lean/NativeMatchingGuardCuts.lean:24",
+        "lean/LocalPhaseHalfSteps.lean:11",
+        "lean/AffineDemandMarker.lean:60"
+      ]
+    },
+    "leave-a-priced-hall-block-before-empty": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "bae26f0c0373d032a7533bcf30e95f49bfb32a87c7115b2d4968180be3f01aa6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FiveHallVotes.lean:48",
+        "lean/VirtualHallAnswer.lean:36",
+        "lean/HallNineNameReports.lean:12",
+        "lean/VirtualHallAnswer.lean:62",
+        "lean/TwoFurtherHallSwitches.lean:10"
+      ]
+    },
+    "lexicographic-deletion-by-earlier-changed-public-labels": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "559b573ee54cd8db50c5ab1f32388b2495293c41ebccd4c7335268e9a035fe3e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/LexPublicFiber.lean:10",
+        "lean/ForcedPrismExchange.lean:9",
+        "lean/CanonicalSATCornerOrder.lean:6",
+        "lean/NoisyGaugedParityQueries.lean:36",
+        "lean/HallLiveSlice.lean:53"
+      ]
+    },
+    "lift-any-site-pattern-to-two-matched-token-assignments": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "1458e788d3f6815e6ff35968c396d199286dfea57e7c9f7a19dd36767ef79ee1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DenseSignedSATRowCounts.lean:33",
+        "lean/ColoredVerifierTranscripts.lean:57",
+        "lean/FoldedMaskCyclePotentials.lean:85",
+        "lean/PrismParityWindow.lean:8",
+        "lean/PrismPartnerQueries.lean:7"
+      ]
+    },
+    "lifting-a-vanishing-test-through-two-independent-guards": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c9a860d6c34026837f0cd61b9f5492423fb40f4ec10dbf7639f59d721afcee3e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DoubleGuardReadout.lean:36",
+        "lean/BinaryPinSubstitution.lean:49",
+        "lean/BinaryPinSubstitution.lean:103",
+        "lean/BinaryPinSubstitution.lean:32",
+        "lean/DoubleGuardReadout.lean:54"
+      ]
+    },
+    "literal-determinism-on-a-signed-ternary-block-of-a-cubic-prism": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f6b952303d61aaa7fb449d9c017fdeda43f70c5fad639a7a3b05e5242678db66",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/CubicChargePairTrials.lean:23",
+        "lean/ThreeEdgeBasis.lean:37",
+        "lean/CubicChargePairTrials.lean:16",
+        "lean/FiveRowLoss.lean:144",
+        "lean/FiveRowThermal.lean:68"
+      ]
+    },
+    "locating-three-repeated-points-on-a-hidden-ternary-edge": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "77e0a39ffbc9a5471993fc4fe7b28cebfd3879249a0f5572533e2e0075fbc492",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThreeRepeatedTernaryPoints.lean:7",
+        "lean/AffinePinnedMatchingCounts.lean:10",
+        "lean/MeasuredCoverChoice.lean:7",
+        "lean/MovableComponentCapacity.lean:9",
+        "lean/WholeComponentForestLaws.lean:43"
+      ]
+    },
+    "many-independent-changes-of-a-given-size-at-a-signed-prism-guard": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "a8f0b65a8a53eff33fa7808f9c01c05e8c854b0867c7c01d3665f54a5baf337b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SerialPrismPoolMoves.lean:36",
+        "lean/InteriorClockAcceptance.lean:39",
+        "lean/TwoShoreIntervalSelection.lean:29",
+        "lean/RegularColdQueryCost.lean:99",
+        "lean/SeparatelyTrimmedSignedBanks.lean:157"
+      ]
+    },
+    "many-private-slots-in-a-mixed-arity-fourier-extension": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "a2e89790b60b0986e22b26dad5859009491dcd298a17b2b96fd1a067c398c63e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoPrimeClosureSupports.lean:11",
+        "lean/PinnedPrimeClosure.lean:10",
+        "lean/MixedArityPrivateSupports.lean:11",
+        "lean/HallDeficiencyOfBlindMatchingIntersections.lean:53",
+        "lean/RegularColdQueryCost.lean:20"
+      ]
+    },
+    "marked-multiplicities-at-a-joint-color-boundary": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bb7bcbdb2eddac0bd5710fc425f38dc05d99a522f96124a1e59c41cdf8d066db",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MarkedColorJoin.lean:67",
+        "lean/MarkedColorJoin.lean:15",
+        "lean/MarkedColorJoin.lean:48",
+        "lean/ExceptionalPrismWeights.lean:7",
+        "lean/PuncturedDemandTransport.lean:47"
+      ]
+    },
+    "masked-demand-read-budget": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "e717f2f5bc4c90b83c22d3e5df41bb0bf2e083dfcd9981bf5dd5e4b65a1f5509",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/IndependentOracleRowProducts.lean:26",
+        "lean/TwoFifthsSyndromeSupport.lean:13",
+        "lean/RobustLiteralClauseTilt.lean:171",
+        "lean/TwoForbiddenSatCosets.lean:39",
+        "lean/CubicPrismOffset.lean:9"
+      ]
+    },
+    "masked-multiplier-budget": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "10a1b2fe187940189ffcf3464e755cd7f822696d075f073a8a7c6ba16f85e601",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MaskedMultiplierBudget.lean:19",
+        "lean/WholeComponentForestLaws.lean:43",
+        "lean/ConflictingPrismPorts.lean:8",
+        "lean/FoldedSupportPointCollision.lean:44",
+        "lean/GuardedPrismOdds.lean:7"
+      ]
+    },
+    "matching-labels-in-two-scaled-graphs": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "b326146907c7e648b88b557ba8daf7404a67f39a8f706916d2d4f06d9b3a9fa6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TrustedEdgeMatchesForTwoScaledQuotients.lean:6",
+        "lean/IntervalSwitchAtEightContacts.lean:57",
+        "lean/SeparateTripleMarginals.lean:13",
+        "lean/TernaryShiftRecovery.lean:53",
+        "lean/PrismPressureHull.lean:20"
+      ]
+    },
+    "mixed-weight-blocking-and-interpolation": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0c73abe48254ae7539f2e7ef00b6ec3d6ef9ef1cdced5605244049b3d0077b09",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MixedChargeWeights.lean:46",
+        "lean/RecheckingCubicSatPins.lean:39",
+        "lean/RecheckingCubicSatPins.lean:51",
+        "lean/DescendingHallCompanions.lean:66",
+        "lean/WeightedPublicRestriction.lean:78"
+      ]
+    },
+    "native-zero-sum-omission": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "e51a2f62703f6b0f3c46dbaecfba5999cea71f8711e202202a6ddadbc93c9000",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OmittedPigeons.lean:14",
+        "lean/OmittedPigeons.lean:46",
+        "lean/PartialPrimeAlphabet.lean:9",
+        "lean/TwoReleasedPrismRows.lean:10",
+        "lean/PrismDeficit.lean:10"
+      ]
+    },
+    "noisy-viability-with-a-shifted-thermal-reserve": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7e32fa311683b08815c92567776b1dcbb1342610024b3715a1a35417ebd332f7",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/NoisyMergedPrism.lean:31",
+        "lean/NoisyMergedPrism.lean:17",
+        "lean/ProjectedPrismResidual.lean:38",
+        "lean/ObservedMatchingArmGap.lean:23",
+        "lean/BalancedStarBanks.lean:54"
+      ]
+    },
+    "normalized-leaves-of-a-noncommuting-boolean-border": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "93dd00cfffe3303c5fd86c8e108ce970a6aa104b7c320e899ed9571f4b35fd37",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/IndependentBooleanBorderLeaves.lean:55",
+        "lean/FirstOrderedControls.lean:39",
+        "lean/OddSelectorLeaves.lean:22",
+        "lean/SeparatingHiddenTriggers.lean:65",
+        "lean/OrderedSweepProjection.lean:22"
+      ]
+    },
+    "number-of-active-ternary-ties-at-two-charge-contacts": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "1f294c676e4fe3bf96c68114c0c8f72e4aa2e5c94029596f38d8a522ef6459fd",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PairedChargeTies.lean:7",
+        "lean/PairedChargeTies.lean:11",
+        "lean/RotatingPortLoads.lean:43",
+        "lean/UnbalancedGuardBudget.lean:89",
+        "lean/ProtectedPrismBanks.lean:12"
+      ]
+    },
+    "odd-complement-repairs-after-prescribing-matching-ports": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "040f2e15679ca0916d070688b0a020bb9191bcae9c8836d3daea9194d74cf784",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OddMatchingRepairs.lean:63",
+        "lean/OddMatchingRepairs.lean:42",
+        "lean/OddMatchingRepairs.lean:27",
+        "lean/RobustNativePositivePartition.lean:104",
+        "lean/PrismCylinderDefects.lean:25"
+      ]
+    },
+    "odd-prefix-leaves-in-a-selector-moment-row": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "1c9e4db638987bb2342b0f25dceb0cf8fe2caeece1acd2579a2bccafb1438936",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OddSelectorLeaves.lean:11",
+        "lean/OddSelectorLeaves.lean:22",
+        "lean/SeparatingHiddenTriggers.lean:65",
+        "lean/LocalSignsInANamedComparison.lean:7",
+        "lean/FirstOrderedControls.lean:15"
+      ]
+    },
+    "old-coordinates-of-block-images": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7ae92d15366dd681352af3041cd6a18fa83ab45e2cc2abd43e314ac8fa826146",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SeparatingOldCoordinatesThroughBlockImages.lean:24",
+        "lean/CoefficientsOfAffineIdentities.lean:47",
+        "lean/OddSelectorLeaves.lean:11",
+        "lean/OddSelectorLeaves.lean:22",
+        "lean/SeparatingHiddenTriggers.lean:65"
+      ]
+    },
+    "old-line-cannot-hide-a-wrong-demand-point": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "e2ae2f7bff220fe2619ad74697c3280f81779ebf0710d43943cf282282b26360",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SeparatingWrongDemandEvaluationPoints.lean:25",
+        "lean/SeparatingWrongDemandEvaluationPoints.lean:8",
+        "lean/AnonymousZeroPadRecovery.lean:8",
+        "lean/AnonymousZeroPadRecovery.lean:19",
+        "lean/FoldedMaskCyclePotentials.lean:303"
+      ]
+    },
+    "one-complementary-split-after-seven-hall-corners": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "4250f6cabb6535cbea7b000a30ba7371e33e00b6f6495b637b0acc4868eae5cc",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SevenCornerDomainTransform.lean:46",
+        "lean/OverlappingHallCubes.lean:152",
+        "lean/OneSplitOnSixHallPairs.lean:16",
+        "lean/HallCliqueAlignedPunctures.lean:25",
+        "lean/FiveRowLoss.lean:250"
+      ]
+    },
+    "one-displayed-name-on-both-faces-of-a-hall-cube": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "0bd2d7583e6078fc64b80cd59b2770fe0c654ea238cff999684d7e4991b23594",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallCubeSwitch.lean:95",
+        "lean/OverlappingHallCubes.lean:152",
+        "lean/FreeGatesInTheMatchingCompiler.lean:43",
+        "lean/NumberedDemandSwaps.lean:13",
+        "lean/ExactCoverFaceLoads.lean:51"
+      ]
+    },
+    "one-distribution-for-five-prism-vacancies": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "28d778e5dbeea76d9df8dc1ac30493926ce5b826a1ed91dad01c29576d673957",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ColdIncidentVotes.lean:7",
+        "lean/SevenContactDeficit.lean:50",
+        "lean/MixedPrismTap.lean:9",
+        "lean/HallFivePeakEntries.lean:35",
+        "lean/TransverseParityReadout.lean:45"
+      ]
+    },
+    "one-exception-on-a-sliced-hall-cube": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "d2a8fea08217f541594d1afac26ec4affc79da986c53c010a9cbdbe80138511b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/InactiveGuardCompletion.lean:25",
+        "lean/HallLiveSlice.lean:9",
+        "lean/SerialPrismBranch.lean:21",
+        "lean/MeasuredPlanarSatLanePrices.lean:7",
+        "lean/ThreeDeviceSignatureSeparation.lean:93"
+      ]
+    },
+    "one-more-degree-of-public-boolean-products": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9dbf432a08c34b204865431f0630736983a7fd70e20e843d91287ed3c6b53219",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneMoreDegreeOfPublicBooleanProducts.lean:13",
+        "lean/TwoForbiddenSatCosets.lean:27",
+        "lean/AdaptiveOracleCertificates.lean:52",
+        "lean/InvisibleBooleanActions.lean:32",
+        "lean/QuadraticJoinCentroid.lean:39"
+      ]
+    },
+    "one-or-both-closed-endpoints-outside-five-deletions": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "6197a6a60a70d9f5ef65854954577eb740b829f17e6f9d7e82b40c3b7b691bdc",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SparsePrismWeights.lean:122",
+        "lean/TwoReleasedPrismRows.lean:69",
+        "lean/OneMissingFormAtThePair.lean:40",
+        "lean/PrimeMarginalTransfer.lean:99",
+        "lean/SparsePrismWeights.lean:154"
+      ]
+    },
+    "one-private-contact-at-a-shared-prism-group": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "5ec2714b5129b146dd9e8387ea141ecfa4df9658435d3c95f5b4f8bebb2771b9",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrivatePrismContact.lean:11",
+        "lean/TwoUnitPrismLayers.lean:19",
+        "lean/PrivateSitesAcrossTwoPrismHubs.lean:11",
+        "lean/PrivatePrismContact.lean:51",
+        "lean/UntouchedPrismWeights.lean:7"
+      ]
+    },
+    "one-quarter-of-the-public-chains-with-misses": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7349a0ee159e814c6bcc5e870857a49e0d95effafcf886cb6229ee28461c3bda",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/QuarterEnvelope.lean:51",
+        "lean/FiniteRootOverhead.lean:50",
+        "lean/HiddenColorParityQueries.lean:9",
+        "lean/HiddenColorParityQueries.lean:49",
+        "lean/FiniteRootOverhead.lean:54"
+      ]
+    },
+    "one-reserved-place-for-each-affine-demand-marker": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0ecafa6f8bb2a1d5c6ef3676bee7239b919341409a7f18e8676cc3aaf4fbbcc5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/LocalSignsInANamedComparison.lean:14",
+        "lean/TwoPunctureTagGrid.lean:12",
+        "lean/AffineDemandMarker.lean:6",
+        "lean/FixedFormulaOffsets.lean:26",
+        "lean/PauliBankTriangleCertificate.lean:15"
+      ]
+    },
+    "one-sided-error-after-a-joint-parity-hit": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "198d56947ad71ddc2c00a9735e5bc0320483c1db1752f48e4548501335ad9692",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PartialDemandCrossing.lean:18",
+        "lean/PositiveVacanciesAfterNamedReadings.lean:44",
+        "lean/GuardedPrismReplacement.lean:48",
+        "lean/NoisyGaugedParityQueries.lean:46",
+        "lean/InteriorClockAcceptance.lean:8"
+      ]
+    },
+    "one-sided-switch-projected-to-its-ordinary-puncture-favorite": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "e52098139537b0a65801e15a1848054071b6f626dc89fc289e6b6ffc7d82eca2",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneSidedHallSwitch.lean:20",
+        "lean/OneSidedHallSwitch.lean:16",
+        "lean/OneSidedHallSwitch.lean:11",
+        "lean/OneSidedHallSwitch.lean:35",
+        "lean/OddCooccurrenceCorners.lean:54"
+      ]
+    },
+    "one-subcube-after-a-disabled-hall-switch": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "ff5b2261b1f81f94f0159a5fef663a45c2f83bccfaed560b80a9d0af20db0f52",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MergedForkPrefix.lean:31",
+        "lean/HallBeforeGuard.lean:37",
+        "lean/HallLiveSlice.lean:42",
+        "lean/PairedHallProjections.lean:25",
+        "lean/ForcedHallLayerMeet.lean:37"
+      ]
+    },
+    "one-successor-after-triangle-simplification": {
+      "split": "development",
+      "scope": "published",
+      "query_sha256": "31c385bb75cadc19f2703e6c4546340ed7aea079b8afefdf4ffeb7cb82df6f56",
+      "status": "outside_index",
+      "archive_leads": []
+    },
+    "one-swap-shared-across-affine-coefficients": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ed25ac2ed446218be542c3688bb5d2fbf62bd1ddd3e78cd0ae8e2ab8f64d9d36",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThreeIndexSignedSATDescent.lean:18",
+        "lean/FixedFormulaOffsets.lean:49",
+        "lean/RobustWire.lean:42",
+        "lean/BooleanPfaffianHyperplane.lean:31",
+        "lean/OneMissingFormAtThePair.lean:40"
+      ]
+    },
+    "one-triangle-sector-identity": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "702f9e08584deafa4a65c9a0501138bf7c6ef8f2424f2303ffc9e84ee96297d2",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrimeMarginalTransfer.lean:84",
+        "lean/MaskedDemandReadBudget.lean:27",
+        "lean/TwoRoutePrismRange.lean:50",
+        "lean/ChoosingAffineRetractions.lean:14",
+        "lean/FiveRowSignedReindexing.lean:31"
+      ]
+    },
+    "orthogonal-units-from-signed-selector-lists": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "376a35582af2ed0cfc40eb2feea00c4a57620990d0d3768e1582121e2dd16998",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SharingANormalSearchBudget.lean:42",
+        "lean/SeparatedPrimePivotCounts.lean:3",
+        "lean/ThreeBitsForAGuardPlane.lean:16",
+        "lean/HasseCurveSubstitution.lean:41",
+        "lean/PairedDemandQueries.lean:49"
+      ]
+    },
+    "packing-each-guard-label-into-the-extra-head-bits": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9e8e09d8d92ac0c96ad97e59d8eb70cda815e17f04406de7a42de5574aa06fc1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PackingGuardLabels.lean:10",
+        "lean/RecheckingCubicSatPins.lean:16",
+        "lean/PairedDemandQueries.lean:49",
+        "lean/BlindSquareReportFromFourChoices.lean:11",
+        "lean/CorrectingACubicProjection.lean:71"
+      ]
+    },
+    "padded-products-across-a-compressed-macaulay-layer": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "87035001a2184b4dcf3333c183310f63216b5399567b722f66a56ab72ae2779e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/IndependentOracleRowProducts.lean:26",
+        "lean/FixedSignedCopies.lean:14",
+        "lean/RequiredPrismTriangles.lean:31",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/FoldedSupportPointCollision.lean:44"
+      ]
+    },
+    "paid-incoming-contacts-on-a-viable-serial-prism-route": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "af82f6e6e2af2109452367425c602dfe3e46ae0e1f08c83fdffb0eac421bf692",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SerialPrismPoolMoves.lean:19",
+        "lean/BluePrismForkCharge.lean:28",
+        "lean/SerialPrismPoolMoves.lean:36",
+        "lean/PrismCylinderDefects.lean:25",
+        "lean/TwoOmissionsAtAPublicMatchingCut.lean:33"
+      ]
+    },
+    "pair-polars-from-affine-evaluation-tensors": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ec782c4d1debab2c5b5f571b17aa9c05c1608f488942ca77674c573636e7bf61",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PairPolarsFromEvaluationTensors.lean:35",
+        "lean/PairPolarsFromEvaluationTensors.lean:20",
+        "lean/IsolatedMatchingSlot.lean:42",
+        "lean/SevenCornerDomainTransform.lean:17",
+        "lean/UnorderedPrismPairs.lean:26"
+      ]
+    },
+    "paired-hidden-link-orientation-under-a-two-site-omission": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ac58cdaaa193282f5edc592d360898a9650a2a6bc66a3ee7967ae2ad8227289d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HiddenLinkOrientation.lean:9",
+        "lean/StarTreeRankDeficit.lean:136",
+        "lean/StarTreeRankDeficit.lean:129",
+        "lean/StarTreeRankDeficit.lean:139",
+        "lean/StarTreeRankDeficit.lean:146"
+      ]
+    },
+    "paired-prism-zero-on-a-bipartite-terminal-block": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "788791a6989cc6a003d377c25fb49e72de8cb825e5804525e485a039b0fd0df4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/BipartitePrismCopy.lean:21",
+        "lean/BipartitePrismCopy.lean:12",
+        "lean/BipartitePrismCopy.lean:8",
+        "lean/HallCutOnInstalledPairs.lean:38",
+        "lean/RigidityFromTranslatedEvaluationPairs.lean:34"
+      ]
+    },
+    "pairing-every-fair-tape": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7d5341232ed84bb3a421848b01c8f33720edf4e48958b800c4fbd5760adce3bf",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FullPrimeClock.lean:27",
+        "lean/PauliSocketLiteralCounts.lean:43",
+        "lean/PairPassesOnAnonymousRecords.lean:42",
+        "lean/TwoHallRowsThroughArbitrarySwitches.lean:136",
+        "lean/FiveRowSignedReindexing.lean:31"
+      ]
+    },
+    "parity-multiplicities-for-shared-prism-triples": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "dfb0af55b7956fe32b759787b1ffb90b607c8b0fd0717527eefca490af20ff29",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MeasuredCoverChoice.lean:7",
+        "lean/IntersectionPrismGuard.lean:11",
+        "lean/SignedDeterminantBlockCover.lean:72",
+        "lean/IntersectionPrismGuard.lean:69",
+        "lean/PuncturedDemandTransport.lean:8"
+      ]
+    },
+    "parity-of-the-rim-when-a-petersen-spoke-is-replaced-by-two-ports": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "d99d7b3d5a87852e99fbc31479a95b90865ddd40420cdb7e40d586505e0d8aa5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RequiredPrismTriangles.lean:18",
+        "lean/MatchingPortMass.lean:17",
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/ObservedPlanarFramePrice.lean:8",
+        "lean/SeparatelyTrimmedSignedBanks.lean:161"
+      ]
+    },
+    "parking-one-unsatisfied-charge-packet": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2ba45ebd6630a3562f155c95d0176073078be955728db1ed92655b7697bc4be6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ParkingOneUnsatisfiedChargePacket.lean:27",
+        "lean/ParkingOneUnsatisfiedChargePacket.lean:7",
+        "lean/ParkingOneUnsatisfiedChargePacket.lean:11",
+        "lean/FixedSignedCopies.lean:37",
+        "lean/IteratedPrismActivation.lean:13"
+      ]
+    },
+    "partial-prime-alphabet-shifts": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "19aa77d26effb642cb9025bd82fbdecf5e61ea1c080df32f0ce47b3630693129",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SharingANormalSearchBudget.lean:42",
+        "lean/ThreeDeviceSignatureSeparation.lean:93",
+        "lean/OddCooccurrenceCorners.lean:54",
+        "lean/HallLiveSlice.lean:53",
+        "lean/TrustedEdgeMatchesForTwoScaledQuotients.lean:12"
+      ]
+    },
+    "partial-signed-rows-and-modular-graph-tensions": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "04e671e1821c3a8bacdcc768a1b4544dbd848581b2887dddc5499cca7eb5ac83",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrismSectorPrefixSign.lean:8",
+        "lean/ClusterTensionSigns.lean:68",
+        "lean/ClusterTensionSigns.lean:19",
+        "lean/TokenMomentInterval.lean:77",
+        "lean/ClusterTensionSigns.lean:22"
+      ]
+    },
+    "paying-for-a-heavy-word-inside-a-moment-matched-mixture": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "1c9e47ef729b01dfd12e1f5971d6c71b75a0f10c33351e4dd82079ca18d39e0c",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HiddenProductWord.lean:8",
+        "lean/SeparatelyTrimmedSignedBanks.lean:77",
+        "lean/UnmatedShiftEvents.lean:20",
+        "lean/PauliSocketThirtyFive.lean:44",
+        "lean/FiniteFourierSamplingCosts.lean:8"
+      ]
+    },
+    "permuted-cubic-rank-price": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7f3c2dba7b5952f21e2f1b099c5cefbf69b327b1559494fce149314e6a7a1d0d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ExactCoverFaceLoads.lean:29",
+        "lean/OddMatchingRepairs.lean:63",
+        "lean/PermutedCubicRankPrice.lean:105",
+        "lean/InteriorClockAcceptance.lean:54",
+        "lean/PinnedCubicTreeSlices.lean:89"
+      ]
+    },
+    "permuted-single-successors-of-a-marked-triangle": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7aa3caf0b98d07fb07834e76b448fb34a7e63f9ad7f33aa6c6207ca6794a0107",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PermutedPrismFlags.lean:30",
+        "lean/FourTokenReroute.lean:23",
+        "lean/PermutedPrismFlags.lean:10",
+        "lean/DispersedStarFlipGrowth.lean:7",
+        "lean/RetainedRowSyndromeOrbit.lean:33"
+      ]
+    },
+    "pfaffian-observations-of-hidden-boolean-rows": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "af692b8a83d5df398475ad5ff6bd744b9b9276bb47b6729363083919fecb07f4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SharingANormalSearchBudget.lean:42",
+        "lean/StarTreeBinaryRank.lean:149",
+        "lean/WeightedPublicRestriction.lean:8",
+        "lean/ThreeDeviceSignatureSeparation.lean:93",
+        "lean/WeightedPublicRestriction.lean:78"
+      ]
+    },
+    "pinned-closure-private-site": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ea609f9a4f4548cad16fd3bc6b088f89c4e4abf9a917498b6c1b07c4c75d7916",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PinnedPrimeClosure.lean:36",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:12",
+        "lean/PinnedPrimeClosure.lean:10",
+        "lean/IndependentBlockSum.lean:61",
+        "lean/HomogeneousProjectiveScores.lean:46"
+      ]
+    },
+    "pinned-syndrome-two-totals-on-one-tap": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "239cbc437b7a8f1658edbf3ecf06040ba054340da6351d8e3876cbe9ead21673",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/LinkedSyndromeTaps.lean:8",
+        "lean/SparsePrismWeights.lean:13",
+        "lean/ThreeEdgeBasis.lean:17",
+        "lean/CoupledFlowCentroid.lean:22",
+        "lean/EmittedGuardIncidence.lean:31"
+      ]
+    },
+    "pinning-one-coordinate-of-a-free-class": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "6b6685451759bf5cc835ed9ed21ee55dc75320a86e43bebc303f069ace63b053",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/WatchedHallNames.lean:8",
+        "lean/ForcedPrismExchange.lean:9",
+        "lean/TwoForbiddenSatCosets.lean:39",
+        "lean/InstalledAugmentingPathCertificates.lean:10",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:29"
+      ]
+    },
+    "positive-extension-in-the-printed-selector-chain": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "eaede299cc2ac85b1b8596816adfd9ce1e7b510c515a9ab703ce341262d4e2c0",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FiniteColdBlock.lean:12",
+        "lean/StarCurrentCrossoverVariance.lean:6",
+        "lean/ColdWalkLeaf.lean:26",
+        "lean/MaskedMultiplierBudget.lean:7",
+        "lean/TokenMomentInterval.lean:57"
+      ]
+    },
+    "powers-of-two-in-the-eighth-layer-prism-odds": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "d6b3053a1d2bd6447fdd1ce4a667a95ec6d59c584bb8f10a3a526ad5a5b50c49",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/GuardedPrismOdds.lean:7",
+        "lean/GuardedPrismOdds.lean:33",
+        "lean/GuardedPrismOdds.lean:29",
+        "lean/PrismPressureHull.lean:38",
+        "lean/GuardedPrismOdds.lean:27"
+      ]
+    },
+    "prefix-elimination-at-paired-prism-paths": {
+      "split": "development",
+      "scope": "published",
+      "query_sha256": "1cddb7f1550358d77b23cf0864c2f9ce2b1845a6e1f02f27295eb49de3337963",
+      "status": "outside_index",
+      "archive_leads": []
+    },
+    "preserve-prism-order-and-degree": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ac1fc193af45f3cae857fd88ad111ad747d1a19ef55a1cd3988466183299c33b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrismCalibrationOrderAndEdges.lean:8",
+        "lean/PrismCalibrationOrderAndEdges.lean:18",
+        "lean/SwappedDemandMark.lean:29",
+        "lean/SignedStarBasisDistance.lean:34",
+        "lean/MatchingNullityStrata.lean:14"
+      ]
+    },
+    "preserving-a-projection-after-a-six-regular-prism-rewire": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "fdd5b0e302e58175a4ea7370ac7c6a8608f69b52af28ac672dad087b4a615c86",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneSparePrismChange.lean:15",
+        "lean/RequiredPrismTriangles.lean:8",
+        "lean/SixRegularPrism.lean:6",
+        "lean/SixRegularPrism.lean:35",
+        "lean/LastPaddingPairAtTheHallRankSwitch.lean:6"
+      ]
+    },
+    "preserving-the-diagonal-while-pinning-every-fiber-of-a-selector": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "5ebb0cec653eb5483f81d2533ef5bcc7af9234e5690519f067d519700966be6b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FixedFieldPin.lean:31",
+        "lean/OddSelectorLeaves.lean:11",
+        "lean/OddSelectorLeaves.lean:22",
+        "lean/SeparatingHiddenTriggers.lean:65",
+        "lean/LocalSignsInANamedComparison.lean:7"
+      ]
+    },
+    "price-the-blue-forks-by-a-single-prism-pool": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "925c5fdc20e8875dcd01b165177cdb72521891ade90069a0543ba4395a24fe1c",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/BluePrismForkCharge.lean:28",
+        "lean/DemandMaskReadout.lean:45",
+        "lean/BluePrismForkCharge.lean:10",
+        "lean/SixUsePrismDeficit.lean:9",
+        "lean/PrismFixedBack.lean:34"
+      ]
+    },
+    "priced-prism-odds-with-a-single-free-endpoint": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0c7a011e2b0b4c707a52ef788cb55c3b86d51694bb62ed1b6ab28630446872e8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneFreePrismEndpoint.lean:34",
+        "lean/SixClosedPrismContacts.lean:33",
+        "lean/OneFreePrismEndpoint.lean:31",
+        "lean/AffineMirrorDraw.lean:9",
+        "lean/SixClosedPrismContacts.lean:31"
+      ]
+    },
+    "prime-lift-odd-cycle": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "97dc1de84a5420e71d78053f3f55a5a25779b9a624239a00fd980379e8396cc4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrimeLiftCycle.lean:30",
+        "lean/ThreeIndexSignedSATDescent.lean:18",
+        "lean/BluePrismForkCharge.lean:28",
+        "lean/PrimeLiftCycle.lean:9",
+        "lean/RobustSyndromeCharge.lean:9"
+      ]
+    },
+    "prime-table-residual-separation": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "cecd51a4778ab62a4a050f1e29dde1458a1f6ca00f787ecea9f4faa71dc32a97",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TernaryShiftRecovery.lean:70",
+        "lean/TernaryShiftRecovery.lean:51",
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/ConnectedMeasuredSATBands.lean:22",
+        "lean/TernaryShiftRecovery.lean:18"
+      ]
+    },
+    "prime-window-copy-cycle": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "34a8de9ec3478f7109f89d70198d615b521dcfe6c4beea4f1d53a4e14de45e02",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrimeWindowCopy.lean:8",
+        "lean/PrimeWindowCopy.lean:5",
+        "lean/FoldedGuardPools.lean:28",
+        "lean/SwappedDemandMark.lean:13",
+        "lean/PauliSocketCenterResidual.lean:101"
+      ]
+    },
+    "prime-window-divergences": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "5c0cc82a10c4015f1187f1477ead4ba5e1c472b581dcd9d0ff392d7b5ea62b4e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/NoisyMergedPrism.lean:25",
+        "lean/MeasuredPlanarSatLanePrices.lean:16",
+        "lean/RequiredPrismTriangles.lean:31",
+        "lean/PrismSectorPrefixSign.lean:72",
+        "lean/LocalPhaseHalfSteps.lean:11"
+      ]
+    },
+    "prism-independent-sets-with-two-outgoing-conflicts": {
+      "split": "development",
+      "scope": "published",
+      "query_sha256": "3c53ff51cc2bffa2a1c3238681d057fc433466330bead6517e28a3b48912db42",
+      "status": "outside_index",
+      "archive_leads": []
+    },
+    "prism-joined-requests-at-the-terminal": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "da834eb182e3e0515f5ced63f922e90897268c5feb43ec69c030c5c8869589b0",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustWire.lean:59",
+        "lean/NoisyColdConditionals.lean:20",
+        "lean/RobustRouting.lean:24",
+        "lean/SingletonFromPositiveBucketCounts.lean:7",
+        "lean/ColdIncidentVotes.lean:7"
+      ]
+    },
+    "prism-projections-before-private-pins": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "83ed1d7573a8824a20f66a07fa6486b63668b992f9084fb8ffb0169b6455d583",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/WatchedHallNames.lean:8",
+        "lean/TwoSelectorPrism.lean:40",
+        "lean/PinnedCubicTreeSlices.lean:69",
+        "lean/WholeComponentForestLaws.lean:43",
+        "lean/TwoSelectorPrism.lean:33"
+      ]
+    },
+    "prism-round-down-monotone-switch-positions": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "16af0975c520e8c35d1d99424bf8704fe6ffe28cc0ac1870abc1bf77180b7596",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/GuardedComponentBudget.lean:40",
+        "lean/ExceptionalPrismWeights.lean:7",
+        "lean/MixedPrismTap.lean:9",
+        "lean/MaskedDemandReadBudget.lean:40",
+        "lean/OrderedSweepProjection.lean:8"
+      ]
+    },
+    "private-group-outside-two-closed-domains": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2f29ef17f096bd6a7d3e84482e368e2f8dc1d0c6ee39d87fa5638980cb5253ae",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PinnedPrimeClosure.lean:10",
+        "lean/TwoPrimeClosureSupports.lean:11",
+        "lean/MixedArityPrivateSupports.lean:11",
+        "lean/OneSparePrismChange.lean:32",
+        "lean/SerialPrismPoolMoves.lean:19"
+      ]
+    },
+    "private-sites-across-two-prism-hubs": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bc085b64f76504306451628356d63d74fc2e53039ab22a78a70873681f2c6c2f",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrismPressureHull.lean:8",
+        "lean/TwoUnitPrismLayers.lean:19",
+        "lean/RemotePrismException.lean:31",
+        "lean/PrivateSitesAcrossTwoPrismHubs.lean:11",
+        "lean/PrismIncidenceWeights.lean:6"
+      ]
+    },
+    "product-from-repeated-support": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "029337a3809be03ba9ad5d79966928077d76222218f4fafbca496c64e707bc3f",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ProductFromRepeatedSupport.lean:44",
+        "lean/ProductFromRepeatedSupport.lean:16",
+        "lean/SharingANormalSearchBudget.lean:42",
+        "lean/ProductFromRepeatedSupport.lean:13",
+        "lean/ThreeDeviceSignatureSeparation.lean:93"
+      ]
+    },
+    "project-odd-residues-through-a-single-matching-determinant": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "745b2010e760e87624a0ee654e28f75b240313a01bc1efaa55ecad321eca9e5d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SignedTokenCharacters.lean:6",
+        "lean/OddSelectorLeaves.lean:22",
+        "lean/TwoConstantPrism.lean:6",
+        "lean/HallDeficiencyOfBlindMatchingIntersections.lean:5",
+        "lean/OrthogonalSelectorUnits.lean:39"
+      ]
+    },
+    "promotion-from-subsumed-prism-clauses": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7ebb625cae1192fe9df3ea52d98ab3dd599470f97f68fd6499566fb4a69e65e4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/FixedFormulaOffsets.lean:7",
+        "lean/InactiveGuardCompletion.lean:25",
+        "lean/VisiblePrismEffects.lean:61",
+        "lean/TwoSelectorPrism.lean:33"
+      ]
+    },
+    "proper-mask-of-moving-guard-products": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2bc13d3b013b207635288e6b4ccc8416c077d010f70ac52509e1ad570a39f924",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ProjectingHiddenGuardDifferences.lean:26",
+        "lean/HallLiveSlice.lean:53",
+        "lean/NoisyGaugedParityQueries.lean:46",
+        "lean/ZeroDiagonalPrism.lean:77",
+        "lean/OddCooccurrenceCorners.lean:54"
+      ]
+    },
+    "protected-prism-banks-after-sparse-advance-pins": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bfca1c20ddf65f510f7fb3004623bf71d42111445499d2800a35fec8c0b28e4d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ProtectedPrismBanks.lean:34",
+        "lean/ProtectedPrismBanks.lean:48",
+        "lean/ProtectedPrismBanks.lean:12",
+        "lean/OpposedSatBankParity.lean:12",
+        "lean/PaddedMatchingGuardDecision.lean:36"
+      ]
+    },
+    "public-pair-removing-systematic-sets": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "315b9045a09691bca9b0774196504604fed33d9c63cb240d0614ed34ea34283e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PublicPairSystematicSets.lean:23",
+        "lean/ReachedSyndromeMass.lean:81",
+        "lean/PublicPairSystematicSets.lean:41",
+        "lean/CenteredSelector.lean:63",
+        "lean/PrismParityWindow.lean:8"
+      ]
+    },
+    "punctured-demand-transport": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "e0744f7d671684214cc0230897743ee53bf82ba32b59e2a4519fcedba1698ed0",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PuncturedDemandTransport.lean:8",
+        "lean/FixedFormulaOffsets.lean:26",
+        "lean/PuncturedDemandTransport.lean:17",
+        "lean/ConnectedMeasuredSATBands.lean:46",
+        "lean/JointDemandWindow.lean:11"
+      ]
+    },
+    "quarter-error-from-two-integer-prism-weights": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "165913ed5b6c1637ec42227c0a3b79862343f43fe48fb69c37d5e4a9537d039e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/UnitConflictMarker.lean:12",
+        "lean/RobustModules.lean:117",
+        "lean/BalancedStarBanks.lean:177",
+        "lean/PrismPartnerQueries.lean:45",
+        "lean/PrismFixedBack.lean:55"
+      ]
+    },
+    "rank-of-rejected-scalar-rows-before-a-public-pair": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "5ba6d7eb840c1f68296ff80895e613b36823e07e747d8b43274e925c91ee5471",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ScalarRejectionRank.lean:74",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/BluePrismForkCharge.lean:28",
+        "lean/RejectedCubicProjection.lean:95",
+        "lean/RecheckingCubicSatPins.lean:32"
+      ]
+    },
+    "realize-any-residue-vector-with-nonzero-total-by-token-transfers": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "04194bf40cde40d16181a8e0b8846b958bb5b9846523d523215386525039b191",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/WeightedExclusionTriples.lean:115",
+        "lean/RegularColdQueryCost.lean:85",
+        "lean/CyclicPlanarPortMultiplicities.lean:29",
+        "lean/FoldedMaskCyclePotentials.lean:88",
+        "lean/SignsFromOverlappingTokenLists.lean:54"
+      ]
+    },
+    "recover-a-parity-tag-after-doubling-a-cyclic-order": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "6738b67b075b1c2e1af999e960e25e61cfe3de0fe6a4a1a2a9d93c26f03f7b00",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/IsolatedMatchingSlot.lean:34",
+        "lean/IsolatedMatchingSlot.lean:31",
+        "lean/OddCooccurrenceCorners.lean:54",
+        "lean/IsolatedMatchingSlot.lean:46",
+        "lean/IsolatedMatchingSlot.lean:27"
+      ]
+    },
+    "recover-a-signed-row-from-numbered-demand-swaps": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "5dce091f0d889b4e8d21f1592066a03c4488e57082a4864a9d7577c889e40983",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/NumberedDemandSwaps.lean:13",
+        "lean/TokenMomentInterval.lean:77",
+        "lean/ConditionedAffineCharacterGram.lean:75",
+        "lean/DistantStarAffineMarginal.lean:80",
+        "lean/FixedSignedCopies.lean:23"
+      ]
+    },
+    "recover-a-token-row-on-a-matching-of-different-site-conflicts": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8e77ce5f53d30ef32fdddab4ab08d0e35ad2fba0b3067f00e9952f9579eab062",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HallDeficiencyOfBlindMatchingIntersections.lean:35",
+        "lean/AvoidingHolesInHallSupportRectangles.lean:22",
+        "lean/RobustSyndromeCharge.lean:9",
+        "lean/PairedDemandQueries.lean:20",
+        "lean/CoupledFlowCentroid.lean:70"
+      ]
+    },
+    "recover-the-mixed-base-from-affine-identities": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0e6f02f7c4c505cb16eca32c3fab9168abf9c7dbcc04a89181d1ab4461bb6b56",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/CoefficientsOfAffineIdentities.lean:47",
+        "lean/SeparatingOldCoordinatesThroughBlockImages.lean:24",
+        "lean/CoefficientsOfAffineIdentities.lean:18",
+        "lean/CoefficientsOfAffineIdentities.lean:37",
+        "lean/CoefficientsOfAffineIdentities.lean:15"
+      ]
+    },
+    "recover-the-public-selector-from-two-lead-rows": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "d81af60fcdcb5bdf7ad9466f3f67e271be5bd4429180af5aa000f528dbac121f",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PublicPairLeads.lean:7",
+        "lean/ProjectedAffineMask.lean:9",
+        "lean/OrthogonalSelectorUnits.lean:39",
+        "lean/PackedTriangleComparison.lean:115",
+        "lean/PackedTriangleComparison.lean:54"
+      ]
+    },
+    "recovering-a-prefix-with-a-shared-memory-and-discarded-labels": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "4766a062146b6464b06fe0e73778c6b9894be0e28a599e3d371a1a3c7c75fad5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SharedMemoryEffect.lean:36",
+        "lean/SingleHistoryPrice.lean:8",
+        "lean/IntervalSwitchAtEightContacts.lean:7",
+        "lean/ControlledPrefixReadout.lean:43",
+        "lean/InteriorClockAcceptance.lean:8"
+      ]
+    },
+    "recovering-one-prefix-step-from-the-xor-of-numbered-representatives": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0b60790d62d2a92161cb6a08774bffbc050ce5f1b3685a7e93aac0c4d253dac6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PairPassesOnAnonymousRecords.lean:65",
+        "lean/SignedTokenPrefix.lean:20",
+        "lean/UnorderedCubicIntervals.lean:73",
+        "lean/SignedTokenPrefix.lean:50",
+        "lean/StarTreeRankDeficit.lean:12"
+      ]
+    },
+    "recovering-the-terminating-prism-free-demand-pool": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "70bb5b47d808ce97c4eb77d6a936918049da1a8790d18193cf59aa4d3efcc398",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/EndingGroupBesideMarker.lean:7",
+        "lean/EndingGroupBesideMarker.lean:15",
+        "lean/AsymmetricPrismSlice.lean:64",
+        "lean/SevenContactRotation.lean:140",
+        "lean/UnbalancedGuardBudget.lean:89"
+      ]
+    },
+    "remaining-prime-residue-after-a-prefix-matching": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "d6bb6fe146595aec0fa043143fceb2a2da373e0fa7d52e1674c91e1aa7730e85",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/JointMatchingResidues.lean:7",
+        "lean/LocalSignsInANamedComparison.lean:7",
+        "lean/ThreeDeviceSignatureSeparation.lean:104",
+        "lean/HiddenLinkOrientation.lean:9",
+        "lean/ColdWalkLeaf.lean:9"
+      ]
+    },
+    "remote-unit-preserved-contacts-on-a-measured-prism-pair": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c5cf85fdae1537d9c249412999ff2ebafaa2c46d00fc2ba4e3813425e7c47c78",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RemotePrismException.lean:9",
+        "lean/ForcingOnePlanarMatchingEdge.lean:44",
+        "lean/ConflictingPrismPorts.lean:34",
+        "lean/QuadraticHornStarLoss.lean:27",
+        "lean/FourBitsWithoutSmallDerivatives.lean:94"
+      ]
+    },
+    "remove-partner-rows-and-columns-before-unranking": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0f60e81131c010207a14b434cbfc0bc4d70f8502c4350481bdeb955d92de5a62",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FixedFormulaOffsets.lean:26",
+        "lean/TwoOmissionsAtAPublicMatchingCut.lean:11",
+        "lean/CyclicPlanarPortMultiplicities.lean:54",
+        "lean/HallBinaryPairs.lean:69",
+        "lean/NativeMatchingGuardCuts.lean:24"
+      ]
+    },
+    "repair-a-rainbow-matching-with-two-isolated-sites-per-color": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "caa7dd1fea6e48221e022c2d2ffc5b283a45fda078059967368ba814689a2d3e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FixedFieldPin.lean:37",
+        "lean/HallCliqueDiagonalCertificate.lean:12",
+        "lean/GuardedComponentBudget.lean:34",
+        "lean/PrismFixedBack.lean:34",
+        "lean/PrismParityWindow.lean:8"
+      ]
+    },
+    "repeated-demand-two-copy-gradient": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2fd8d8be204ace976e780f52d7a0eeb8e70630adaa2a7c128ad2ed5b306656ee",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ClusterTensionSigns.lean:22",
+        "lean/RepeatedDemandTensions.lean:8",
+        "lean/ClusterTensionSigns.lean:16",
+        "lean/ClusterTensionSigns.lean:19",
+        "lean/TwoFifthsSyndromeSupport.lean:28"
+      ]
+    },
+    "repetition-and-complement-on-hidden-demand-labels": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8d2796558b6d361b2f93d186b9fef430ec6c182bad1bb25f112fd8f8fcedbbac",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SparsePrismWeights.lean:66",
+        "lean/GuardedComponentBudget.lean:34",
+        "lean/RobustNativeNumbering.lean:19",
+        "lean/SerialPrismBranch.lean:21",
+        "lean/FoldedGuardPools.lean:14"
+      ]
+    },
+    "replacing-a-product-by-a-physical-tag-on-a-marked-charge": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "46c1c258cfe17c84102c1759a42df6240c5b8aab7cde07873032c5ff634a474c",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ExchangedPrismLanes.lean:13",
+        "lean/CyclicPlanarPortMultiplicities.lean:83",
+        "lean/WeightedExclusionTriples.lean:115",
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/IndependentBlockSum.lean:61"
+      ]
+    },
+    "reproducing-local-powers-with-a-signed-coordinate-kernel": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "620e786cd15979623f748e1fcf8b01d866ba0484a12b561078acb284c660e36e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MatchingPortMass.lean:22",
+        "lean/OneMissingFormAtThePair.lean:15",
+        "lean/SeparatelyTrimmedSignedBanks.lean:58",
+        "lean/MaskedMultiplierBudget.lean:7",
+        "lean/CalibratedPrismPressure.lean:43"
+      ]
+    },
+    "resolving-mixed-flag-labels": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bbded88596a8fa62f97b7ac9e0dfa908deb660c7972dfacb30448ad78806cffd",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ResolvingMixedFlagLabels.lean:14",
+        "lean/SharingANormalSearchBudget.lean:42",
+        "lean/ResolvingMixedFlagLabels.lean:35",
+        "lean/GuardedComponentBudget.lean:7",
+        "lean/PrimeMarginalTransfer.lean:84"
+      ]
+    },
+    "restore-pinned-attachments-at-two-prism-selectors": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "14e7de64ab005f01dc0cc001a57d24d750d9c93a94325b6c22422fb78c88c5fe",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoSelectorPrism.lean:40",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/RobustOldSubcube.lean:73",
+        "lean/RequiredPrismTriangles.lean:38",
+        "lean/MeasuredPlanarOrnamentCodes.lean:13"
+      ]
+    },
+    "retain-a-serial-prism-guard-after-a-local-truth-test": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "aa4be0da6fb72c7ef22e68be1c775f64b781bce1648800d3e57a0a6c842214af",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SixUsePrismDeficit.lean:9",
+        "lean/SerialPrismContactPins.lean:11",
+        "lean/SerialPrismPoolMoves.lean:19",
+        "lean/PrismDeficit.lean:10",
+        "lean/MergedPrismSignals.lean:10"
+      ]
+    },
+    "retaining-corrected-mass-in-a-finite-fourier-generator": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "cea368d2ab4f1cba5a51d263ebd549f1f487bb1657945254e05a124c66684aae",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FiniteFourierSamplingCosts.lean:8",
+        "lean/EntropyOfOnePivotPhase.lean:6",
+        "lean/SevenContactDeficit.lean:66",
+        "lean/PrismPressureHull.lean:20",
+        "lean/PauliSocketTiltEnvelope.lean:30"
+      ]
+    },
+    "returning-to-the-first-live-block-at-five-hall-squares": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "3aaa277c2d909a6ce2ecf6daf15917ef1c44c9003b6166e8d13163f5ed1493f5",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PairedHallProjections.lean:12",
+        "lean/HallPuncturesAfterOneDisabledSwitch.lean:61",
+        "lean/OppositeArcsOnInstalledHosts.lean:58",
+        "lean/HallLiveSlice.lean:29",
+        "lean/PairedHallProjections.lean:25"
+      ]
+    },
+    "rigid-site-slope-and-gram-budget": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "97df272c930aa85a2ea5457a3d585cb412dfc4ea1c9e1ade799fc8f1cf48e111",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SlackDemandPivot.lean:24",
+        "lean/TwoFifthsSyndromeSupport.lean:78",
+        "lean/EightLayerPrismWeights.lean:21",
+        "lean/TwoShoreIntervalSelection.lean:29",
+        "lean/SlackDemandPivot.lean:16"
+      ]
+    },
+    "same-parity-weights-on-ordered-binary-pairs": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "5d21a2f12d3cbdae4fb54e3bb47c043cdc846fe9021ff467efefe524a45a551a",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThreeBitsForAGuardPlane.lean:16",
+        "lean/PrismIncidenceWeights.lean:41",
+        "lean/ThreeDeviceSignatureSeparation.lean:93",
+        "lean/WeightedPairPin.lean:18",
+        "lean/PrismMatchingParity.lean:29"
+      ]
+    },
+    "saturation-spends-only-two-dimensional-extensions": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "12f829ec33773d39c9935f6f1afca988842fed00e5871bd803cccf096b8a68f3",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SaturatingUnusedMatchingEdges.lean:16",
+        "lean/VisiblePrismEffects.lean:61",
+        "lean/AvoidingHolesInHallSupportRectangles.lean:22",
+        "lean/SaturatingUnusedMatchingEdges.lean:21",
+        "lean/SaturatingUnusedMatchingEdges.lean:13"
+      ]
+    },
+    "selector-interpolation-with-a-repeated-ordered-predecessor": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "a20c00f2c14ccbda4b96e1b7f2c3c25e57ce419535a0775b42f5b41bd7df7ad1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThreeDeviceSignatureSampling.lean:147",
+        "lean/HasseCurveSubstitution.lean:74",
+        "lean/ObservedPlanarFramePrice.lean:25",
+        "lean/PrismPressureHull.lean:8",
+        "lean/RobustNativePositivePartition.lean:57"
+      ]
+    },
+    "separate-a-prism-core-edge-with-pendant-trees": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7b4e9ff36abb2caaaef513f76cbb23946e329968412744411887421c71edaaf0",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PhysicalChargeProduct.lean:53",
+        "lean/PrismPressureHull.lean:8",
+        "lean/ForcedHallLayerMeet.lean:37",
+        "lean/MeasuredPlanarOrnamentCodes.lean:34",
+        "lean/TwoRemotePrismSites.lean:71"
+      ]
+    },
+    "separating-a-finite-list-of-annihilators-from-an-unknown-image": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "63a9e9b32ad1267100e6f3c01a3371be791acbd0212c7a93aa390e1788529496",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ProductFromRepeatedSupport.lean:23",
+        "lean/PrimeMarginalTransfer.lean:84",
+        "lean/CoveringAffineSections.lean:25",
+        "lean/InteriorClockAcceptance.lean:8",
+        "lean/PauliBankLiteralRows.lean:31"
+      ]
+    },
+    "seven-contact-finite-endpoint": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0b20e8f6e6f02a5541391c1104ab242bbd03a778c714f2ea675e372dc2ccf5f1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SevenContactDeficit.lean:18",
+        "lean/SevenContactDeficit.lean:50",
+        "lean/SevenContactDeficit.lean:66",
+        "lean/PermutedCubicRankPrice.lean:105",
+        "lean/OneSparePrismChange.lean:43"
+      ]
+    },
+    "seven-regular-three-vacancies": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "fbf6affb318130233a5bcb419808aeaf5232e6876db477f8daa3f87de2a91105",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SevenRegularVacancies.lean:49",
+        "lean/SevenRegularVacancies.lean:11",
+        "lean/TwoUnitPrismLayers.lean:50",
+        "lean/CubicChargePairTrials.lean:46",
+        "lean/TwoRemotePrismSites.lean:71"
+      ]
+    },
+    "shared-normalization-for-exclusive-prism-guards": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2e27e05cdb03d5142cca74945906fe086cd2e967aee82d13406ea8ee4798c71b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/FirstDiscountedPrismFlag.lean:9",
+        "lean/ExclusivePrismGuards.lean:34",
+        "lean/PrismPressureHull.lean:20",
+        "lean/SevenContactDeficit.lean:7",
+        "lean/DyadicThermalMean.lean:181"
+      ]
+    },
+    "sharing-a-normal-search-budget": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "940702b2ba67e3d0caab675d401c70ada1dbff1dfc13f87df6ba1eb58d5ed62d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/IndependentOracleRowProducts.lean:26",
+        "lean/FiniteRootOverhead.lean:59",
+        "lean/SharingANormalSearchBudget.lean:7",
+        "lean/ExceptionalPrismWeights.lean:7",
+        "lean/AttainedPrismRank.lean:16"
+      ]
+    },
+    "signed-directions-from-crossed-numbered-relations": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f28bc48342e7a9cbacea71161c55999a1e9fbf144ff80bea97179b67613be9bc",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/NumberedDemandSwaps.lean:13",
+        "lean/SignedCycleColumnDeletion.lean:13",
+        "lean/ConnectedMeasuredSATBands.lean:51",
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/TokenComponentsAtDistinctSites.lean:58"
+      ]
+    },
+    "signed-guard-conflicts-with-five-incidences-and-paired-exceptions": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "4bf55dfd8ed8faa8fea09c0138e14ba0ec83178b595a6b091b6021c7fb3833fc",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/PrimalDualRankBlocks.lean:31",
+        "lean/RequiredPrismTriangles.lean:18",
+        "lean/SixUsePrismDeficit.lean:87",
+        "lean/UnmatchedRowsAndColumns.lean:27"
+      ]
+    },
+    "single-unit-seven-separates-two-prism-odds": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2ed71933365ad5a3ce783a52768cc893ce324373ef6b5cfa4ab2366e1c0fb299",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneUnmarkedPrismException.lean:11",
+        "lean/TwoRemotePrismSites.lean:56",
+        "lean/ConnectedMeasuredSATBands.lean:51",
+        "lean/CenteredPrismProducts.lean:37",
+        "lean/CoveringAffineSections.lean:79"
+      ]
+    },
+    "site-signs-connected-through-partial-token-lists": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "092427ccacab67ed9cda1a9a4dced8ecc968246356f4e472be636b07fb0bfde0",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TokenComponentsAtDistinctSites.lean:58",
+        "lean/CrossedNumberedDirections.lean:5",
+        "lean/ObservedPlanarFramePrice.lean:8",
+        "lean/PrismPartnerQueries.lean:7",
+        "lean/TokenComponentsAtDistinctSites.lean:50"
+      ]
+    },
+    "six-terminal-extension-of-a-coupled-prism-coloring": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "112a7820c03fdf58a83f82410c178e8e3287f01b082b0934602f1814dbc75abe",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PetersenTransferAtTheCoupledMarker.lean:27",
+        "lean/PetersenTransferAtTheCoupledMarker.lean:13",
+        "lean/PetersenTransferAtTheCoupledMarker.lean:22",
+        "lean/TwoFifthsSyndromeSupport.lean:35",
+        "lean/RobustProgram.lean:48"
+      ]
+    },
+    "sixteen-frozen-representatives-on-a-charge-group": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "58a733450103416458de95339d9a36a97f1c5b93a06e1ab00f590ea171e87ec8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RepeatedPlanePartition.lean:25",
+        "lean/RepeatedPlanePartition.lean:32",
+        "lean/LongScanCutoff.lean:40",
+        "lean/LongScanCutoff.lean:35",
+        "lean/QuarterEnvelope.lean:51"
+      ]
+    },
+    "slack-demand-pivot-reveals-the-same-partner-on-either-end": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "88c30084059546636e9c8358edecae2ab442feeeafd2e91f9d61b8b83e3a844a",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SlackDemandPivot.lean:24",
+        "lean/RigidSiteSlope.lean:40",
+        "lean/PairedLadderSyndromes.lean:8",
+        "lean/InteriorClockAcceptance.lean:28",
+        "lean/MeasuredPlanarOrnamentCodes.lean:34"
+      ]
+    },
+    "spacing-five-two-root-intercepts": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "eb00133e10f3e18ae90d9241478c0c0cc049d158b37037b168174f2d675429a0",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SpacedPrismFlags.lean:19",
+        "lean/TwoUnitPrismLayers.lean:110",
+        "lean/TwoClosedPrismOrbits.lean:62",
+        "lean/MixedPrismTap.lean:35",
+        "lean/FivePrismContacts.lean:36"
+      ]
+    },
+    "spending-one-extra-ordinary-degree-when-a-shared-row-is-lost": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bdd8d9f10ec726dc6b783404c4daafce6fc9536aa9fdde77e38ad47f782d5e28",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DoubleGuardReadout.lean:36",
+        "lean/DoubleGuardReadout.lean:54",
+        "lean/BinaryPinSubstitution.lean:49",
+        "lean/SharedFlagDirection.lean:10",
+        "lean/ConflictingPrismPorts.lean:17"
+      ]
+    },
+    "spread-at-the-sixth-closed-prism-contact": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7a298b5a19b5b740c4a1f61defe953e426167c1c132f23e55f36cbb8309c8834",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SixClosedPrismContacts.lean:51",
+        "lean/OneFreePrismEndpoint.lean:58",
+        "lean/SixClosedPrismContacts.lean:59",
+        "lean/OneFreePrismEndpoint.lean:66",
+        "lean/SixClosedPrismContacts.lean:31"
+      ]
+    },
+    "substituting-a-disabled-switch-at-paid-hall-corners": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "060680e91ccf8eacf1be0dd679f2a4ea80fb0bb8faa830ed1c69e43e7b29637f",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PairedHallProjections.lean:25",
+        "lean/OneSidedHallSwitch.lean:35",
+        "lean/HallSwitchAcrossLayers.lean:25",
+        "lean/PairedHallProjections.lean:40",
+        "lean/HallSwitchAcrossLayers.lean:49"
+      ]
+    },
+    "summing-quadratic-repair-fibers-without-changing-degree": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "ea2b18a23b3cf7a0f6396542504925f74651b847599315ad1afb1cc0e8272797",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/QuadraticRepairTrace.lean:23",
+        "lean/RobustNumbering.lean:99",
+        "lean/FiveRowPartition.lean:82",
+        "lean/PlanarPieceBoundaryEnergy.lean:14",
+        "lean/SeparatingOldCoordinatesThroughBlockImages.lean:7"
+      ]
+    },
+    "swapped-demand-mark": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "316e1afa7a5ccf3e603c226634125e7d1ee3a89b8ddc9535ddb00c55c4f5e9cf",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DistantStarForestCount.lean:118",
+        "lean/OpposedSatBankParity.lean:12",
+        "lean/AffineDemandMarker.lean:60",
+        "lean/FourValuedSignedStar.lean:7",
+        "lean/PrimeLiftCycle.lean:17"
+      ]
+    },
+    "swapping-two-old-prefixes-under-a-clean-rotation": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "1936943198d01f40fbe09e08a210f6955db63f9f2b3fce41c6932ee597fdecf9",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ControlledPrefixReadout.lean:43",
+        "lean/OrderedSweepProjection.lean:26",
+        "lean/ControlledPrefixReadout.lean:10",
+        "lean/ControlledPrefixReadout.lean:26",
+        "lean/InteriorClockAcceptance.lean:8"
+      ]
+    },
+    "switching-all-active-suffixes-around-a-prism-ring": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bf278b5ccc34ad3eab6029a88e620d5ae6b32d35c371fd67cc3f234782cd077f",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrismSuffixRing.lean:21",
+        "lean/PrimeWindowCopy.lean:21",
+        "lean/LocalPhaseHalfSteps.lean:35",
+        "lean/PrismSuffixRing.lean:45",
+        "lean/HallCubeSwitch.lean:82"
+      ]
+    },
+    "switching-the-forced-part-of-a-prism-marker": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8d6c40e656c8cfe018ca9dda4906b050082d2759e5b451006b24118bd6051f6d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/AvoidingHolesInHallSupportRectangles.lean:7",
+        "lean/LocalSATMatchingMaskReads.lean:50",
+        "lean/HallPuncturesAfterOneDisabledSwitch.lean:30",
+        "lean/FoldedFourResidueRounding.lean:26",
+        "lean/SerialPrismBranch.lean:35"
+      ]
+    },
+    "switching-the-reference-measure-at-a-joint-vacancy": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "6ec77a59d79f7350bf4f03fa0d157d021803b44706b4a0a112d9f744ca187507",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/IntervalSwitchAtEightContacts.lean:7",
+        "lean/IntervalSwitchAtEightContacts.lean:16",
+        "lean/LocalSignsInANamedComparison.lean:7",
+        "lean/SeparatelyTrimmedSignedBanks.lean:96",
+        "lean/AdaptiveFourierGuesses.lean:114"
+      ]
+    },
+    "symmetric-difference-at-open-prism-orbits": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "8fe3e18dd05e2183ab35d14670f6341f8a3a3bc19737110b6c1f465c1e46e995",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ExceptionalPrismWeights.lean:7",
+        "lean/ExceptionalPrismWeights.lean:20",
+        "lean/SignedCycleColumnDeletion.lean:13",
+        "lean/SymmetricPrismVacancies.lean:8",
+        "lean/PlanarCutEndpointSectors.lean:19"
+      ]
+    },
+    "telescope-two-rejections-at-a-time": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f16ab976a1dd40535bcf8e7c40dbce39d02edc7b11f0cbb0632ec82860e1f2d7",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/WeightedPublicRestriction.lean:78",
+        "lean/ThreeDeviceSignatureSeparation.lean:93",
+        "lean/SharingANormalSearchBudget.lean:42",
+        "lean/WeightedPublicRestriction.lean:48",
+        "lean/PrismMatchingParity.lean:29"
+      ]
+    },
+    "testing-two-common-translation-forms-on-thirty-two-points": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "477df37856fa3755c2b1eccda96f4ee88fc518f77b3bbdd0dba42212441621f8",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/DeletingProductRows.lean:51",
+        "lean/LastPaddingPairAtTheHallRankSwitch.lean:6",
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/CyclicPlanarPortMultiplicities.lean:45",
+        "lean/TwoForbiddenSatCosets.lean:15"
+      ]
+    },
+    "the-price-of-a-single-history-in-a-reset-prefix": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "571da1f6aa2fd9a949b8fd0caa4c4987061f1fe40b4d57b612ef28a05e4a3b33",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SingleHistoryPrice.lean:8",
+        "lean/SharedMemoryEffect.lean:36",
+        "lean/SeparatelyTrimmedSignedBanks.lean:96",
+        "lean/InteriorClockAcceptance.lean:8",
+        "lean/AdaptiveFourierGuesses.lean:114"
+      ]
+    },
+    "thirteen-units-of-variation-before-every-centered-residue-occurs": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "1114622cd31b7df1320701fdb700645a8b1626dcff3bcd0f1c5411f5b7197120",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThirteenDemandUnits.lean:10",
+        "lean/ThirteenDemandUnits.lean:3",
+        "lean/ThirteenDemandUnits.lean:7",
+        "lean/JointDemandWindow.lean:5",
+        "lean/PartialDemandCrossing.lean:8"
+      ]
+    },
+    "three-color-untagged-affine-pair": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "70b042717483f466e9f6fdd7db408ef95f959a2adb94755f110e0ba781f23f3b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoAnonymousTernaryPermutations.lean:23",
+        "lean/TwoAnonymousTernaryPermutations.lean:6",
+        "lean/RobustIntactFibers.lean:61",
+        "lean/CommonPeelEndpoint.lean:14",
+        "lean/RobustSyndromeSection.lean:49"
+      ]
+    },
+    "three-edge-plane-without-any-conflicts": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c1e83f1acf3ad0f2992847f1e12e747d6b31cc092addd1c25819b7672d41bea7",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThreeEdgeBasis.lean:17",
+        "lean/ThreeEdgeBasis.lean:11",
+        "lean/EmittedGuardIncidence.lean:31",
+        "lean/RobustProgram.lean:71",
+        "lean/RobustHub.lean:65"
+      ]
+    },
+    "three-index-signed-sat-parity-descent": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "267a1e3952cfb2cf3f7064a3f31ce77f7ec8124349374527ae06918ad2da8821",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ThreeIndexSignedSATDescent.lean:18",
+        "lean/ThreeIndexSignedSATDescent.lean:23",
+        "lean/ThreeIndexSignedSATDescent.lean:11",
+        "lean/PairPassesOnAnonymousRecords.lean:21",
+        "lean/PairPassesOnAnonymousRecords.lean:24"
+      ]
+    },
+    "token-lists-from-implication-conflicts-across-distinct-sites": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "76a4da913d7bd5cdae7e265059adb354b1dea5c6214b43ea76e90d3b4b43f785",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TokenComponentsAtDistinctSites.lean:58",
+        "lean/ColdIncidentVotes.lean:7",
+        "lean/TokenComponentsAtDistinctSites.lean:50",
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:22",
+        "lean/TokenComponentsAtDistinctSites.lean:9"
+      ]
+    },
+    "trace-radical-layers-of-hidden-coordinate-classes": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0305ed36f11dce96ed23858012f3b9db4402d65cbf6c71badc9ba289618584a2",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/HiddenLiteralRadicalLayers.lean:22",
+        "lean/TwoDemandCheckSupportLayers.lean:85",
+        "lean/CoupledFlowCentroid.lean:70",
+        "lean/SeparatingOldCoordinatesThroughBlockImages.lean:24",
+        "lean/TwoDemandCheckSupportLayers.lean:9"
+      ]
+    },
+    "triangular-matrix-of-first-successes-of-minimum-controls": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c1941e3399248de8796dd9bacc7508ebc9504a9cffa40cf9957502a3d5fbcd36",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/CubicPrismActivation.lean:157",
+        "lean/GuardedAffineProjection.lean:44",
+        "lean/OddSelectorLeaves.lean:22",
+        "lean/ShortParityMoments.lean:8",
+        "lean/ShortParityBoundary.lean:127"
+      ]
+    },
+    "turning-one-hidden-flag-off-by-a-public-affine-map": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "59eb6d8d07716da3db033f06b91f4b5d13993ef0a01f540d228fc3f7454d978a",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/ChoosingAffineRetractions.lean:14",
+        "lean/CoveringAffineSections.lean:13",
+        "lean/CoveringAffineSections.lean:25",
+        "lean/CoveringAffineSections.lean:56",
+        "lean/PairPassesOnAnonymousRecords.lean:21"
+      ]
+    },
+    "two-closed-orbits-at-one-prism-edge": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "a67e1cf28ea1fe96856fdcaabb204da4fa6ca8cd3539c152e85d9eac7c36b7ac",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrismMarkedEdge.lean:23",
+        "lean/UnaryMeasuredPlanarPassage.lean:25",
+        "lean/MixedPrismTap.lean:35",
+        "lean/PrismParityWindow.lean:35",
+        "lean/TrustedEdgeMatchesForTwoScaledQuotients.lean:12"
+      ]
+    },
+    "two-directed-choices-at-a-six-regular-prism-guard": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "53bee1507159212fbeb39c782b482b24ad23cca29c575568ff207b40795665f1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SixRegularPrism.lean:35",
+        "lean/OneSparePrismChange.lean:26",
+        "lean/CommonPeelEndpoint.lean:50",
+        "lean/LastPaddingPairAtTheHallRankSwitch.lean:6",
+        "lean/ParkingOneUnsatisfiedChargePacket.lean:7"
+      ]
+    },
+    "two-exceptions-on-shared-voting-hall-punctures": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "9b02606ed780b0e94b741ea033154374c4549f3529eb0d3624794cb244804ba1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PairedHallProjections.lean:40",
+        "lean/HallVoteDepartures.lean:26",
+        "lean/HallVoteExceptions.lean:7",
+        "lean/SignedStarPairAudit.lean:51",
+        "lean/SparsePrismWeights.lean:105"
+      ]
+    },
+    "two-free-positions-and-the-four-sat-prefixes": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "bd445dce5b460bd29a0d6d2f64ebe816cef9aee0c32c2ccfab2758198e821aa9",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoFifthsSyndromeSupport.lean:28",
+        "lean/TwoFifthsSyndromeSupport.lean:41",
+        "lean/TwoFifthsSyndromeSupport.lean:35",
+        "lean/TwoFifthsSyndromeSupport.lean:72",
+        "lean/RobustGate.lean:149"
+      ]
+    },
+    "two-free-rows-of-the-regular-prism-normalization": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "110514f4cc00748ed960f401483980dde268ea2d1cb7a7f6911fb6710a66a509",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoReleasedPrismRows.lean:37",
+        "lean/BoundedPrismExcess.lean:20",
+        "lean/SignedStarBasisDistance.lean:18",
+        "lean/RobustSyndromeFiber.lean:93",
+        "lean/ZeroDiagonalPrism.lean:77"
+      ]
+    },
+    "two-hub-sector-odds-on-a-measured-prism-pair": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "c2bce60fd828d34d40cdb9e5688188d332cece88fb5fcd3737dd45416f69f992",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoRemotePrismSites.lean:82",
+        "lean/RobustModules.lean:100",
+        "lean/TwoRemotePrismSites.lean:10",
+        "lean/TwoFifthsSyndromeSupport.lean:86",
+        "lean/OneUnmarkedPrismException.lean:29"
+      ]
+    },
+    "two-layer-crossed-sat-energy": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "657a723c15440814b6737584da5f7268285bc7f5a716b5a7f93eacbaa77e0953",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/NativeMatchingGuardCuts.lean:35",
+        "lean/TwoLayerFoldedSatEnergy.lean:7",
+        "lean/PartialDemandCrossing.lean:18",
+        "lean/TokenMomentInterval.lean:17",
+        "lean/EvenOutputStarCarry.lean:39"
+      ]
+    },
+    "two-layers-of-check-support-in-the-common-zero-decision": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "389a42049627bac7c1aaebe2d60e33967d8f3c6961a22bddc064153801458253",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PrismParityWindow.lean:8",
+        "lean/TwoDemandCheckSupportLayers.lean:41",
+        "lean/IndependentBlockSum.lean:50",
+        "lean/RegularColdQueryCost.lean:85",
+        "lean/PrismCylinderDefects.lean:12"
+      ]
+    },
+    "two-more-hall-turns-below-a-punctured-square": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "7a19c7a932757399ef3fc44819f30060d44d6625c7fbfc3dacd3ee164f78cc93",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoFurtherHallSwitches.lean:10",
+        "lean/HallSwitchAcrossLayers.lean:6",
+        "lean/FiveHallVotes.lean:48",
+        "lean/CubicPrismActivation.lean:133",
+        "lean/HallCliqueConnectedFamilies.lean:34"
+      ]
+    },
+    "two-phase-return-by-affine-columns": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "be6eb11a12d72ee80c0a395873384e2696118ee35f2c3f7f95f47b79d6e45a98",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoPhaseAffineReturn.lean:123",
+        "lean/SignedCycleColumnDeletion.lean:13",
+        "lean/TwoPhaseWalshRows.lean:35",
+        "lean/TwoPhaseAffineReturn.lean:76",
+        "lean/TwoPhaseAffineReturn.lean:163"
+      ]
+    },
+    "two-positive-labels-for-one-fourier-sample": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "aa4633e581a3a3629cff75a5d5d9af4fd33124c82b750a657af5ca4d54f6e1b1",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoPositiveLabelsForOneFourierSample.lean:14",
+        "lean/MGGWireArcs.lean:47",
+        "lean/PauliBankCutoffTransfer.lean:87",
+        "lean/CleanContractionChartTickets.lean:26",
+        "lean/DeletingProductRows.lean:39"
+      ]
+    },
+    "two-prime-matching-difference-on-a-regular-triple-set": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "f7880462e8623d9ee1c52a65d1a2fbbb05654a19b5d31584576297a8d1266dfd",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/SeparateTripleMarginals.lean:5",
+        "lean/GuardedHornProfiles.lean:36",
+        "lean/SerialPrismPoolMoves.lean:8",
+        "lean/PrismDeficit.lean:13",
+        "lean/SixUsePrismDeficit.lean:21"
+      ]
+    },
+    "two-projections-after-losing-one-hall-name": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "a5022aa52e7ca14411e6e596be0748f2547f7563a460f471f83caf7b9f3dd589",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/LastPaddingPairAtTheHallRankSwitch.lean:6",
+        "lean/HallVoteDepartures.lean:26",
+        "lean/BlindSquareReportFromFourChoices.lean:19",
+        "lean/HallLiveSlice.lean:53",
+        "lean/OmittedPigeons.lean:46"
+      ]
+    },
+    "two-squares-agree-on-a-full-binary-address-stream": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "7960f5541b6387bea81904ed44bb0a9637272091a64cd2ac1a878fcf047e81e6",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/NumberedCubicFieldSizes.lean:37",
+        "lean/TwoReleasedPrismRows.lean:37",
+        "lean/SwappingCubicSatLabels.lean:11",
+        "lean/PrivateMatchingEmbedding.lean:65",
+        "lean/AlignedPairedPrismShell.lean:73"
+      ]
+    },
+    "unbalanced-guarded-prism-component-budget": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "9032ffedb94cad3ffc9fb776ae6fd27f05833bc2b35ff27a31005614e049da1b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/GuardedComponentBudget.lean:7",
+        "lean/DistantStarForestCount.lean:52",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/DistantStarForestCount.lean:43",
+        "lean/SevenContactDeficit.lean:97"
+      ]
+    },
+    "unit-closure-at-two-probes-inside-a-guard-cell": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "5f1563f95411e650baeab7d971c5468c91bdfc5ccd104ec5d6f37dc8533e3ee9",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/TwoProbesInsideAPrismGuard.lean:21",
+        "lean/RobustProgram.lean:11",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/MeasuredCoverChoice.lean:7",
+        "lean/PhysicalChargeProduct.lean:53"
+      ]
+    },
+    "unmarked-seven-and-common-nine-on-a-prism-edge": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0d90921e5d3a3ce1a80ae1698f5c45d671fd99393104b5e541865f12a4bbca12",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/OneUnmarkedPrismException.lean:29",
+        "lean/TwoRemotePrismSites.lean:82",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:18",
+        "lean/SilentRotationComparisonBudget.lean:89",
+        "lean/OneUnmarkedPrismException.lean:25"
+      ]
+    },
+    "unmated-terminal-separation-by-odd-numerators": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2787db68efd88a50ed521e1d40d4d12923725f618464a9b3287b99204dd0efb7",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/UnmatedShiftEvents.lean:7",
+        "lean/UnmatedShiftEvents.lean:16",
+        "lean/UnmatedShiftEvents.lean:12",
+        "lean/UnmatedShiftEvents.lean:9",
+        "lean/UnmatedShiftEvents.lean:20"
+      ]
+    },
+    "unpinned-contrast-beside-one-guarded-pigeon": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "137b510717abec06984514512cd5f08fdc0a14849c7508cfd26f993ee332f8bc",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/GuardedPigeonPin.lean:24",
+        "lean/GuardedPigeonPin.lean:10",
+        "lean/OrthogonalSelectorUnits.lean:28",
+        "lean/OrthogonalSelectorUnits.lean:39",
+        "lean/OddSelectorLeaves.lean:11"
+      ]
+    },
+    "untouched-vacancy-product-at-a-prism-marker": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "4b1a4aa658c7fa154807f56ea722843db7595dc5562b40336f0c5b01f74a4d9b",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/UntouchedPrismWeights.lean:18",
+        "lean/PartialDemandCrossing.lean:8",
+        "lean/SharedMemoryEffect.lean:8",
+        "lean/LastDegreeSixLayer.lean:38",
+        "lean/SharedMemoryEffect.lean:22"
+      ]
+    },
+    "virtual-hall-label-through-the-last-full-block": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "f6ecb4c1d86d94e26b676d0cd29f4cbb78535deef286a12dd3c885d8adc0fcd3",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/VirtualHallAnswer.lean:62",
+        "lean/HallSwitchAcrossLayers.lean:6",
+        "lean/VirtualHallAnswer.lean:51",
+        "lean/VirtualHallAnswer.lean:36",
+        "lean/RecheckingCubicSatPins.lean:16"
+      ]
+    },
+    "visible-evaluations-of-stable-boolean-actions": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "4c8293cc20ad17345a1d237e2dd9dd487479c4b303df6712326d6fd0c4c70a48",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/InvisibleBooleanActions.lean:32",
+        "lean/SignedStarPairAudit.lean:51",
+        "lean/ExceptionalPrismWeights.lean:7",
+        "lean/MeasuredPlanarOrnamentCodes.lean:75",
+        "lean/ParallelBankSignCosts.lean:5"
+      ]
+    },
+    "visible-ors-at-every-prism-prefix": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "0e98dac603ef91bfd20abc09dfa60b3c144fced5fc8da08fea098d1d65f7a247",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/RequiredPrismTriangles.lean:31",
+        "lean/PositiveVacanciesAfterNamedReadings.lean:44",
+        "lean/VisiblePrismEffects.lean:61",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/PositiveVacanciesAfterNamedReadings.lean:30"
+      ]
+    },
+    "weighted-exclusion-capacity-within-triples": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "70fece1d7de1a29235836c44676bd1b8ddbd8e264fab824ba8a763c795fe033d",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/WeightedExclusionTriples.lean:115",
+        "lean/WeightedExclusionTriples.lean:101",
+        "lean/MeasuredCoverChoice.lean:7",
+        "lean/WeightedExclusionTriples.lean:72",
+        "lean/WeightedPublicRestriction.lean:72"
+      ]
+    },
+    "weighted-merged-prism-signals-after-clearing-untested-switches": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "694cf3d1d7c726790b9b027f5b03c5f29303afb8c1da37fb871103d019d46018",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/MergedPrismSignals.lean:10",
+        "lean/MergedPrismSignals.lean:29",
+        "lean/SerialPrismContactPins.lean:11",
+        "lean/BluePrismForkCharge.lean:28",
+        "lean/ThreeEdgeBasis.lean:26"
+      ]
+    },
+    "weighted-moments-through-a-boolean-pin": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "2e3a779c9c76440b09ba6ab1f8ae2ab61320fcdc4a92cbd8a3805a703d73ed6e",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PairedReachedSyndromes.lean:52",
+        "lean/CyclicPlanarPortMultiplicities.lean:83",
+        "lean/FivePrismContacts.lean:9",
+        "lean/CommonPeelEndpoint.lean:50",
+        "lean/NumberedDemandSwaps.lean:40"
+      ]
+    },
+    "which-voter-can-change-the-common-hall-answer": {
+      "split": "holdout",
+      "scope": "local_lean",
+      "query_sha256": "cd142d0b5fc0de5d206e4c08ad93b03f4164a0c09c67e57f7d248ef73ad5f9f4",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/PairedHallProjections.lean:40",
+        "lean/HallVoteExceptions.lean:7",
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:22",
+        "lean/RegularColdQueryCost.lean:99",
+        "lean/TwoHallRowsThroughArbitrarySwitches.lean:136"
+      ]
+    },
+    "zero-or-identity-on-both-parity-layers-of-a-cubic-guard": {
+      "split": "development",
+      "scope": "local_lean",
+      "query_sha256": "1e2befc4664ab3db8e09c52332a344ab796d9a3ec276048feaebe4d976a7e7b7",
+      "status": "awaiting_review",
+      "top5": [
+        "lean/CoupledFlowCentroid.lean:74",
+        "lean/CoupledFlowCentroid.lean:43",
+        "lean/PrimeLiftCycle.lean:9",
+        "lean/CoupledFlowCentroid.lean:70",
+        "lean/HallVoteExceptions.lean:7"
+      ]
+    }
+  },
+  "summary": {
+    "file_lookups": 86,
+    "cited_file_top5": 37,
+    "archived_ticket_files": {
+      "queries": 40,
+      "available": 40,
+      "found_top5": 11
+    },
+    "reference_controls": {
+      "direct": {
+        "available": 4,
+        "surfaced_top5": 3
+      },
+      "near_miss": {
+        "available": 2,
+        "surfaced_top5": 0
+      }
+    },
+    "human": {
+      "queries": 312,
+      "statuses": {
+        "awaiting_review": 303,
+        "outside_index": 9
+      },
+      "usable_top5": 0,
+      "answerable": 0,
+      "usable_top5_rate": null,
+      "known_near_misses_top5": 0
+    },
+    "by_split": {
+      "development": {
+        "queries": 267,
+        "statuses": {
+          "awaiting_review": 259,
+          "outside_index": 8
+        },
+        "usable_top5": 0,
+        "answerable": 0,
+        "usable_top5_rate": null,
+        "known_near_misses_top5": 0
+      },
+      "holdout": {
+        "queries": 45,
+        "statuses": {
+          "awaiting_review": 44,
+          "outside_index": 1
+        },
+        "usable_top5": 0,
+        "answerable": 0,
+        "usable_top5_rate": null,
+        "known_near_misses_top5": 0
+      }
+    },
+    "false_direct_use_recommendations": null,
+    "retriever_output": "ranked_candidates_only"
+  },
+  "ordered_declarations_sha256": "9798646908db53dc916f230171e8b0b488e0031244da3883babcf601c33eeebe"
+}
