@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:55 UTC · Which factor gives a safe next restriction
+
+[The public reader](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md) handles every separated quadratic and finds a product basis when separation by support fails. The remaining case is a hidden ordered list of single guards plus one extra product. Test choosing a factor to pin without knowing its order, keeping a polynomial price over all subsequent choices. Basis deletion and lower selector degrees have distinct checks.
+
 ## December 14, 09:54 UTC · Logarithmic rank and multiple readouts
 
 [Branching on a shared space](branches/shared-directions-in-the-tails-of-ordered-flags.md#what-happens-at-logarithmic-rank) is affordable at logarithmic rank. The remaining cost is solving an ordered single-guard system with logarithmically many readouts. The converse also holds. Shared directions only on free bits permit immediate affine substitution.

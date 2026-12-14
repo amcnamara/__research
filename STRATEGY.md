@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:55 UTC · Keep the equations before closing the guard ideal
+
+[Testing the support of a row combination](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md#why-degree-four-suffices) detects all products on any affine section of the selector space by degree-four polynomial calculus. Use the displayed generator span for separation. Only afterwards saturate the guards once to transport the readout through arbitrary certified retractions. This distinguishes conditions that coincide on all actual solutions.
+
 ## December 14, 09:54 UTC · Keep the live parities separately
 
 [Retain all functions of the shared rows](branches/shared-directions-in-the-tails-of-ordered-flags.md#finding-the-directions-and-keeping-the-right-information) whose support starts in the current suffix. When a pivot disappears, spend one extra ordinary factor. In the proof clear the shared requirement first to preserve the same degree budget.

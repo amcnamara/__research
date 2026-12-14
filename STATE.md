@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:55 UTC · A hidden quadratic test on a list of affine guards
+
+[Two labels on the same space](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md) give a public witness for an affine guard order after arbitrary input and row mixing whenever the extra equation has no product representative modulo the displayed guards. Selector degree four exposes the missing hyperplane. After separation, paired directions and the transport lemma at 449ec8a4d keep a hit through every pin. The signed 1,793-clause examples produce 1864 and 1352. Product exceptions have a decision test, with general witness extraction still open.
+
 ## December 14, 09:54 UTC · Two shared directions across 48 levels
 
 [The ordered solver](branches/shared-directions-in-the-tails-of-ordered-flags.md) returns a verified witness or a negative answer at bounded rank of the guard requirements. Its 198-bit example needs rank two even though simultaneous linearization requires at least 46 directions after imposing every affine consequence on the positive input.

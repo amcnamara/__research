@@ -15575,3 +15575,10 @@ experiments/check_the_tail_rank_on_two_towers_of_ordered_flags.py	885
 branches/shared-directions-in-the-tails-of-ordered-flags.md	885
 decision/condition-the-two-guard-requirements-on-a-common-space	885
 passage/153fc5a8a2b4302b	885
+branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md	947
+experiments/reading_a_quadratic_test_on_mixed_one_guard_equations.py	947
+experiments/check_the_public_readout_without_a_supplied_guard_order.py	947
+experiments/check_selector_slices_for_a_product_in_mixed_guard_rows.py	947
+lean/ProductFromRepeatedSupport.lean	947
+decision/finding-a-public-word-when-a-readout-prevents-clearing-the-hidden-guards	947
+passage/a5565315d5bb077e	947
