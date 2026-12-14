@@ -1,0 +1,13 @@
+{
+  "id": "correcting-one-block-of-a-rounded-rank-factor",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a rounded column factor with one part carrying the independent output columns and another in a left kernel, correct the row factor by a map through selected output rows. Prove exactness of all columns and retain the left kernel after correction.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-decision-only-faces-of-the-public-activation-system",
+    "captured_at": "2026-12-14T16:21:23+00:00",
+    "head": "a1272a4b790af7e031b5224a91c28a0ee27fe4cd"
+  }
+}
