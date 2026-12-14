@@ -1,0 +1,13 @@
+{
+  "id": "recover-last-triangular-factor",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "F : Type*, [Field F], n : ℕ, h : 3 ≤ n, x : ℕ → F, pairSpace n a := ∀ i j, a i j ≠ 0 → i < j ∧ j+1 < n, inside n t := ∀ i j k, t i j k ≠ 0 → i < j ∧ j < k ∧ k < n ⊢ (∀ a, pairSpace n a → inside n (fun i j k => a i j * x k)) ↔ ∀ k, x k ≠ 0 → k + 1 = n",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-the-ordered-old-bits-of-an-affinely-hidden-activation-map",
+    "captured_at": "2026-12-14T15:45:46+00:00",
+    "head": "df31479c2c43f4c65894b3ef6e32d7152c59c71b"
+  }
+}
