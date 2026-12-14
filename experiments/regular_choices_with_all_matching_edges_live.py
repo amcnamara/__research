@@ -43,7 +43,7 @@ def weights(n,E,copies=5):
 
 def blow(n,E,w):
     """Return vertex count, edge list and original edge indices (-1 inside)."""
-    s=sum(w[i] for i,(u,v,_) in enumerate(E) if not u)
+    s=sum(w[i] for i,(u,v,_) in enumerate(E) if 0 in (u,v))
     N=2*s+3
     assert s>=5 and len(w)==len(E)
     F=[(v*N+i,v*N+s+2+j,0) for v in range(n) for i in range(s+2)
