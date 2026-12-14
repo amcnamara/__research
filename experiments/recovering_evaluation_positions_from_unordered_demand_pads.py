@@ -63,7 +63,7 @@ def recover(q, checks, d, m, local_dim, lower_size, lower_degree,
             zero_indices, seed, reservoir):
     """Recover one checked bijection or reject. The proof assumes honest anchors."""
     s = m-local_dim-lower_size
-    if s < 2 or s+local_dim <= m-s:
+    if s < 2:
         raise ValueError("insufficient separation")
     H = tuple(tuple(h) for h in checks)
     zero_indices = frozenset(zero_indices)
@@ -76,6 +76,11 @@ def recover(q, checks, d, m, local_dim, lower_size, lower_degree,
         raise ValueError("invalid anchors")
     K = len(reservoir)+3
     t = len(keys)+len(reservoir)
+    # When the lower interpolation covers the puncture as well as
+    # the frozen positions, even the lower section is unrestricted.
+    minimum = m if lower_degree >= t+1 else s+local_dim
+    if minimum <= m-s:
+        raise ValueError("insufficient separation")
     full = basis(q, H, d*m)
     rank = t*m-len(puncture(q, full, m, keys+reservoir))
     top_rows = rank-local_dim*t-min(t, lower_degree)*lower_size
@@ -94,8 +99,8 @@ def recover(q, checks, d, m, local_dim, lower_size, lower_degree,
             results = tuple((guess, anchor_rank(q, m, s, polynomials, labels+(guess,),
                                                 constraints)) for guess in unused)
             trials.append((site, results))
-            winners = [p for p, r in results if r >= s+local_dim]
-            if len(winners) != 1 or any(m-s < r < s+local_dim for p, r in results):
+            winners = [p for p, r in results if r >= minimum]
+            if len(winners) != 1 or any(m-s < r < minimum for p, r in results):
                 raise ValueError("failed the anchor gap")
             known[site] = winners[0]
 
