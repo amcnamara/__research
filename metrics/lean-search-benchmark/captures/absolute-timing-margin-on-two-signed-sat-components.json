@@ -1,0 +1,13 @@
+{
+  "id": "absolute-timing-margin-on-two-signed-sat-components",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem commonClock (x y a b s t z : ℝ)\n    (hx : 0 ≤ x) (hy : 0 ≤ y) (xu : x^2 ≤ 179) (yu : y^2 ≤ 179)\n    (ha : 0 ≤ a) (hb : 0 ≤ b) (eqx : a^2 = 956 - x^2) (eqy : b^2 = 956 - y^2)\n    (variation : |x-y| ≤ (669/50) * 179 * 1134 / 2^53)\n    (time : |s-t| ≤ 1/2^53) (cap : |s| ≤ 6401)\n    (margin : |s*(x*a)-z| ≤ 1/2 - 1/2^14 + 1/2^56) :\n    |t*(y*b)-z| < 1/2 := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-physical-time-of-the-simultaneous-signed-return",
+    "captured_at": "2026-12-14T12:20:20+00:00",
+    "head": "eac7c4f0ad4014e1b27f49a3d939ebf58a199e63"
+  }
+}
