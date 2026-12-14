@@ -1,0 +1,13 @@
+{
+  "id": "adaptive-acceptance-after-history-compression",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem verifiedMass (p q err : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q)\n    (he : 0 ≤ err) (h : Real.sqrt p ≤ Real.sqrt q + err) :\n    (max 0 (Real.sqrt p - err)) ^ 2 ≤ q ∧ (err ≤ Real.sqrt p / 2 → p / 4 ≤ q)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-true-measurement-histories-in-a-dense-witness-computation",
+    "captured_at": "2026-12-14T11:51:24+00:00",
+    "head": "e2a30258ba55a1aa4e3421bc68a1e96693c8ed92"
+  }
+}
