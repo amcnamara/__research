@@ -15489,3 +15489,9 @@ experiments/two_conditional_reflections_at_the_noisy_sat_projection.py	947
 lean/AffineMirrorDraw.lean	947
 decision/pricing-a-nonlocal-affine-reflection-on-intermediate-noisy-sat-states	947
 passage/6dbe478bade0e439	947
+branches/when-honest-prime-solutions-agree-on-every-small-shared-set.md	947
+experiments/coupled_marginals_on_complete_ternary_and_quinary_checks.py	947
+lean/PrimeMarginalTransfer.lean	947
+experiments/check_the_same_token_bits_on_two_complete_prime_arms.py	947
+decision/coupling-complete-prime-witnesses-on-small-shared-sets	947
+passage/ccbf402a12528c4b	947

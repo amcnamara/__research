@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:32 UTC · Use coprime masses to test signed consistency
+
+[Reproduce any shared point](branches/when-honest-prime-solutions-agree-on-every-small-shared-set.md#integral-agreement-by-reproducing-a-local-point) on small views by summing centered products over one prime's solutions. The totals are powers of the two primes. A Bézout combination gives unit mass with support inside the real solutions of each arm. This preserves local tests even when the whole systems are incompatible.
+
 ## December 14, 09:33 UTC · Recover exposure before granting a redrawn site word
 
 [Couple positive reports to first crossings](branches/a-nonlocal-affine-reflection-at-the-noisy-sat-projection.md#reading-the-old-cut-from-the-reports). The report history can reconstruct a thinner common sample, even under adaptive reordering and repeated tries. Warming the remaining weights exposes enough rows to distinguish the phases. Conditional residuals need separate verification before reusing uniform affine draws.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:32 UTC · Which dense checks change the answer?
+
+[Exact matching of small marginals](branches/when-honest-prime-solutions-agree-on-every-small-shared-set.md) leaves the wrong marker possible. A spanning list of checks in one arm would resolve the ambiguity if their whole support marginals were transmitted. Check whether the ordered distance test on its own prevents false joint covers when choosing evaluation multipliers deterministically.
+
 ## December 14, 09:33 UTC · What the whole sequence can still achieve
 
 [The two nonlocal reflections](branches/a-nonlocal-affine-reflection-at-the-noisy-sat-projection.md#the-actual-reflection-cost) cannot be used in the tested way to achieve a small sum of step errors. Bound final native verification directly if a product does not need accurate intermediate states. That requires following the actual unnormalized output across calls.

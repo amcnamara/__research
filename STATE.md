@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:32 UTC · Two complete distributions can hide a wrong marker
+
+[At the same shared positions](branches/when-honest-prime-solutions-agree-on-every-small-shared-set.md) the two field systems have complete solution distributions agreeing through one less than the smaller minimum check support. The impossible trial in the 110-group example allows two groups exactly. The other trial passed 135,805,230 base clauses jointly. Signed integral agreement holds through a smaller width.
+
 ## December 14, 09:33 UTC · Nonlocal affine reflections retain the noisy cut
 
 [On the expanding family](branches/a-nonlocal-affine-reflection-at-the-noisy-sat-projection.md) the standard hard subset and a class of adaptive reports predict which side of the intermediate cut the incoming site word occupies in equilibrium. Even granting the true conditional reflections fails to yield vanishing total projection error in the measured phase procedure. A classical draw matches the first reflected site law from the actual preceding draw.
