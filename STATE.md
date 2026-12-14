@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:48 UTC · Average active rotation costs on the two collision promises
+
+[The two-class adversary](branches/the-price-of-active-rotations-on-each-collision-promise.md) proves that even the geometric mean of the two class-average active query counts must pay the cubic-root collision price divided by the square root of the original herald rate. The bound holds for the specified full rotation with either direction and average error at most one third on each promise.
+
 ## December 14, 16:45 UTC · Two prescribed matching parities after every local symmetry is removed
 
 [With a supplied plane and no remaining menu periods](branches/when-both-matching-parities-survive-every-local-period.md), simple projected degree three admits deterministic recovery. At four, arbitrary perfect matching with two prescribed parities survives on a connected graphic quotient. Its plane is unique even without a degree bound.

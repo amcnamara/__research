@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:48 UTC · Average active rotation costs on the two collision promises
+
+[The two-class adversary](branches/the-price-of-active-rotations-on-each-collision-promise.md) uses ordinary collision hardness to obtain an adversary matrix, then charges only the squared norm on each control times its absolute angle. Relabeling the matrix independently of the algorithm permits different costs on permutations and on many-to-one functions.
+
 ## December 14, 16:45 UTC · Two prescribed matching parities after every local symmetry is removed
 
 [Remove every colliding group after the one-bit tests](branches/when-both-matching-parities-survive-every-local-period.md#remove-the-entire-bucket). Before erasure take all projected triangles of the larger menus. At degree three their components have at most four vertices and the remaining sums use at most 32 states per component. Short-row acquisition must charge the distinct lifts of each edge.

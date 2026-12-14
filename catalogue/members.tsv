@@ -16455,3 +16455,8 @@ experiments/check_period_free_marked_choices_at_two_degrees.py	947
 lean/SubcubicTriangles.lean	947
 decision/testing-two-matching-marks-after-all-local-periods-are-removed	947
 passage/74f5ad35cefce07e	947
+branches/the-price-of-active-rotations-on-each-collision-promise.md	885
+experiments/active_angular_cost_across_both_collision_promises.py	885
+lean/TwoPromisesAtARareHerald.lean	885
+decision/the-price-of-active-rotations-on-each-collision-promise	885
+passage/41e9c35f0388b5ea	885

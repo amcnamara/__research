@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:48 UTC · Average active rotation costs on the two collision promises
+
+[The two-class adversary](branches/the-price-of-active-rotations-on-each-collision-promise.md) allows phases depending on one index and its returned value. A private qubit carrying a phase chosen by the global class would reveal the answer on a single success with identical public probabilities. The lower bound concerns the specified oracle interface. Circuit descriptions need separate analysis.
+
 ## December 14, 16:45 UTC · Two prescribed matching parities after every local symmetry is removed
 
 [A single odd-demand cycle](branches/when-both-matching-parities-survive-every-local-period.md#keep-every-port-after-taking-periods) enforces the full two-mark matching problem even when all menus have size three. The next question is when many extra triangles allow both marks to be changed without disturbing a prescribed incidence sum.
