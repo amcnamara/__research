@@ -1,0 +1,13 @@
+{
+  "id": "guard-primary-quadratic-reuse",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For Boolean multilinear dynamic polynomial calculus PC with Low d (p : Poly I), does every derivation PC A d p transport along σ : (J → Bool) → I → Bool with Low 2 (fun x => σ x i) for each i, to PC B (2*d+2) (p ∘ σ) given proofs for the input equations, allowing multiplication after a cancellation?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-the-signed-guard-rejection-on-both-pigeonhole-branches",
+    "captured_at": "2026-12-14T15:31:25+00:00",
+    "head": "f2e0e2f693569c70bfe4b7475776b2d242b74898"
+  }
+}
