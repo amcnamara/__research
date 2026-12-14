@@ -103,6 +103,10 @@ def verify(builder, clique):
             digest.update(bytes(w))
             checks += len(H)
         assert all(x or y for x, y in zip(*words, strict=True))
+        back = request.decode(*words)
+        assert set(back) == set(answer)
+        assert all((answer[i] == answer[j]) == (back[i] == back[j])
+                   for i, j in combinations(answer, 2))
         total += 1
     print(total, bad, "checks", checks, "digest", digest.hexdigest())
     return total, bad

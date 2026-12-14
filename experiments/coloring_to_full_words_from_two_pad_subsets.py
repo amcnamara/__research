@@ -52,15 +52,17 @@ def measure(q, checks, m, pad):
     local = private_rows(q, W, m)
     parts = tuple(components(local, m))
     groups = defaultdict(set)
+    tests = {}
     for t in signals(q, local, W, ()):
         if any(t.name):
             groups[t.name].update(coords[i] for i, x in enumerate(t.raw) if x)
+            tests.setdefault(t.name, t.raw)
     scalar, = [name for name, group in groups.items() if len(group) > m]
     del groups[scalar]
     keys = {frozenset(group): name for name, group in groups.items()}
     if len(keys) != len(groups):
         raise ValueError("repeated support")
-    return Arm(q, H, coords, W, parts, keys, scalar)
+    return Arm(q, H, coords, W, parts, keys, scalar, tests)
 
 
 @dataclass(frozen=True)
@@ -72,6 +74,7 @@ class Arm:
     parts: tuple
     keys: dict
     scalar: tuple
+    tests: dict
 
     def read(self, sequence, required):
         rays = {self.keys[s]: i for i, s in enumerate(sequence)}
@@ -88,6 +91,26 @@ class Realization:
     chart: object
     scales: dict
     names: tuple
+
+    def read_values(self, word):
+        a = self.arm
+        if any(dot(h, word) % a.q for h in a.H):
+            raise ValueError("failed check")
+        w = tuple(word[j] for j in a.coords)
+        if sum(map(bool, word)) != sum(map(bool, w)):
+            raise ValueError("outside shortening")
+        if not dot(a.tests[a.scalar], w) % a.q:
+            raise ValueError("zero padding scalar")
+        diff = [self.scales[i]*dot(a.tests[v], w) % a.q
+                for i, v in enumerate(self.names)]
+        values = [0]*len(self.chart.values)
+        for e, (i, j) in self.chart.edges.items():
+            if i == 0:
+                values[j] = diff[e]
+        if any((values[j]-values[i]) % a.q != diff[e]
+               for e, (i, j) in self.chart.edges.items()):
+            raise ValueError("inconsistent star")
+        return tuple(values)
 
     def lift(self, colors):
         q = self.arm.q
@@ -147,3 +170,16 @@ class ColoringRequest:
         if not all(a or b for a, b in zip(x, y, strict=True)):
             raise ValueError("uncovered position")
         return x, y
+
+    def decode(self, x, y):
+        """A physical cover on the two shortenings gives a graph witness."""
+        if not all(a or b for a, b in zip(x, y, strict=True)):
+            raise ValueError("uncovered position")
+        left, right = self.three.read_values(x), self.five.read_values(y)
+        colors = tuple(zip(left, right, strict=True))
+        if any(colors[i] == colors[j] for i, j in self.three.chart.edges.values()):
+            raise ValueError("not a graph cover")
+        palette = sorted({colors[v] for v in self.vertices})
+        if len(palette) > 15-self.clique:
+            raise ValueError("too many colors")
+        return {v: palette.index(colors[v]) for v in self.vertices}
