@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:15 UTC · The signed Hall proof without a supplied chart
+
+[The signed Hall proof without a supplied chart](branches/compiling-the-failed-matching-from-the-numbered-clauses-alone.md) gives a polynomial proof writer at the rooted matching exit with a complete quadratic border. All 18 negative traces replayed, and their positive siblings extend to the same new gates. The connected controls have four demands and five places, with four demands restricted to three places. Both signs cost product depth two.
+
 ## December 14, 16:13 UTC · Recovering a cyclic choice after parity elimination
 
 [Compressed cubic ladders](branches/solving-a-mixed-ladder-after-all-edge-parities-are-gone.md) with crossed closing edges or disjoint adjacent rung swaps admit a deterministic polynomial witness procedure. It recovers at most three linear forms, then tries both values. On both 66,469-clause positives the surviving line yielded a word. Both opposite demands were empty.

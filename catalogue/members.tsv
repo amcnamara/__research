@@ -16335,3 +16335,10 @@ experiments/check_signed_ladders_with_and_without_rung_swaps.py	947
 lean/SwappedLadderPreservers.lean	947
 decision/finding-the-common-direction-without-listing-all-rank-two-selectors	947
 passage/3e4b8ca12a56eb2d	947
+experiments/compiling_a_hall_refutation_from_public_signed_choices.py	947
+experiments/replay_a_printed_cubic_extension_trace.py	947
+lean/CubicHallCompleteness.lean	947
+experiments/check_public_hall_proofs_on_a_connected_proper_cut.py	947
+branches/compiling-the-failed-matching-from-the-numbered-clauses-alone.md	947
+decision/compile-the-rooted-hall-cut-from-the-public-signed-clauses	947
+passage/d352c61f62b48f16	947

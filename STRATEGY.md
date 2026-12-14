@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:15 UTC · The signed Hall proof without a supplied chart
+
+[The signed Hall proof without a supplied chart](branches/compiling-the-failed-matching-from-the-numbered-clauses-alone.md) removes knowledge of the generator map from the binary count proof. Verify each recovered indicator on its whole local menu and derive its products in degree three before compiling the matching cut. The public writer reaches the old depth bound on the full hole family. This is a proof system comparison.
+
 ## December 14, 16:13 UTC · Recovering a cyclic choice after parity elimination
 
 [Include the images of squared operators plus themselves](branches/solving-a-mixed-ladder-after-all-edge-parities-are-gone.md#the-actions-to-compute) when using the preserver of the binary polar span. A crossed seam makes all commutators vanish. Intersecting wedge supports after squaring still exposes a common line even with many disjoint swaps.

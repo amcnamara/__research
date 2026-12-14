@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:15 UTC · The signed Hall proof without a supplied chart
+
+[The signed Hall proof without a supplied chart](branches/compiling-the-failed-matching-from-the-numbered-clauses-alone.md) closes the rooted Hall exit under the stated border hypothesis. A failed perfect matching on a graphic menu system can have no odd label requests at all. Its barrier would have to supply a different set of parity demands before the same count proof applies.
+
 ## December 14, 16:13 UTC · Recovering a cyclic choice after parity elimination
 
 [The line test](branches/solving-a-mixed-ladder-after-all-edge-parities-are-gone.md#reproduction-and-uptake) can decline a ten-rung permutation with only scalar preservers, even when the rungs give a word. Before eliminating parities the [graphic comparison](branches/which-graphic-menu-differences-allow-an-actual-choice.md) has access to the full difference columns. Its extension to an extra hidden parity concerns that earlier input.

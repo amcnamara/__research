@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The signed Hall proof without a supplied chart](../branches/compiling-the-failed-matching-from-the-numbered-clauses-alone.md) derives local indicators and a cubic refutation from the numbered clauses. A standalone trace verifier checks all original and added gates, depth, monomial products before cancellation and the final contradiction. The 4,529-clause signs need 818 new clauses each for a proper deficient subset.
+
 Family 947. [One common form for mixed cyclic menus](../branches/solving-a-mixed-ladder-after-all-edge-parities-are-gone.md) bypasses listing all rank-two polars after the edge parities have disappeared.
 
 Family 885. [Cubic erasures](../branches/what-a-cubic-verifier-can-still-charge-after-erasure.md) use [four Frobenius solutions](../lean/CubicFrobeniusPlane.lean) and [two equal-rank quotient tests](../experiments/the_visible_cube_after_erasing_a_field_or_a_complement.py). The transverse price remains sharp at inverse-polynomial retention.
