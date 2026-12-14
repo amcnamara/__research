@@ -59,14 +59,14 @@ def affine(F,word):
     return [add(F,z) for z in solver([word(polar(f)) for f in F])[1]]
 
 
-def local_order(n,R,bound,left):
+def local_order(n,R,bound,left,losses=2):
     # A polar without a local lift removes one equation but might leave
-    # every support normal. Allow both missing positions even at h=0.
-    W=best(n,R,bound+2)
+    # every support normal. Include missing positions even at zero extras.
+    W=best(n,R,bound+losses)
     if W is not None:
         return R,W,[]
     for h in range(1,left+1):
-        out=bounded(n,R,extras=h,max_jumps=bound+2)
+        out=bounded(n,R,extras=h,max_jumps=bound+losses)
         if out is not None:
             return out
 
@@ -83,7 +83,7 @@ def excess(n,P,parts):
     return sizes
 
 
-def join(n,F,P,A,bound,log):
+def join(n,F,P,A,bound,log,losses=2):
     # P is a simple basis of the attempted polar space.
     parts=split(n,P)
     if parts is None:
@@ -98,7 +98,7 @@ def join(n,F,P,A,bound,log):
     moved=[]
     for U in blocks:
         R=local_rows(n,F,U)
-        result=local_order(n,R,bound,2-len(moved))
+        result=local_order(n,R,bound,losses-len(moved),losses)
         if result is None:
             return
         H,W,X=result
@@ -118,7 +118,7 @@ def join(n,F,P,A,bound,log):
     for c in cols:
         insert(piv,c)
     extra=[f for f in F if insert(piv,word(f)) is not None]
-    if len(extra)<=2:
+    if len(extra)<=losses:
         return kept,charts,extra
 
 
