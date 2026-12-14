@@ -10,7 +10,7 @@ from random import Random
 import sys
 
 from compressing_many_dense_sign_phases_under_a_true_state_tail_bound import (
-    fwht, mesh, mul, rounded, score, span, tr, unit, verifier,
+    fwht, isolated, mesh, mul, rounded, score, span, tr, unit, verifier,
 )
 
 
@@ -302,6 +302,8 @@ def flip_and_read(k, t):
                 else:
                     a.append([z if e == (b|c) else 0 for z in row for e in range(2)])
             out[mask(v)] = a
+    learned = SignTable(t, isolated(mask(t).bit_count(), 0), lambda _: (0,))
+    assert learned.phase(k) == out
     for j in range(mask(t).bit_length()):
         out[1 << j] = mul([[1, 1], [1, -1]], out[1 << j])
     return out
@@ -442,9 +444,115 @@ def general():
     print("general local contractions", count)
 
 
+class SignTable:
+    """A sign phase on the new tree. Exterior tests use the already
+    computed representatives of disjoint subtrees, even on zero-amplitude rows.
+    """
+    def __init__(self, t, score_function, draws, refresh=True):
+        self.t = t
+        self.reps, self.table, self.panels = {}, {}, {}
+        active = set()
+        for v in nodes(t):
+            if isinstance(v, int):
+                candidates = [0, mask(v)]
+            else:
+                a, b = v
+                active.difference_update(v)
+                candidates = [x | y for x in self.reps[a] for y in self.reps[b]]
+            if v == t:
+                self.table[v] = tuple(score_function(x) for x in candidates)
+                return
+            panel = []
+            for z in draws(v):
+                u = z & ~mask(v)
+                if refresh:
+                    for done in active:
+                        i = self.index(done, z)
+                        assert not (mask(done) & mask(v))
+                        u = (u & ~mask(done)) | self.reps[done][i]
+                panel.append(u)
+            self.panels[v] = tuple(panel)
+            ids, reps, row = {}, [], []
+            for x in candidates:
+                key = tuple(score_function(x | u) for u in panel)
+                if key not in ids:
+                    ids[key] = len(reps)
+                    reps.append(x)
+                row.append(ids[key])
+            self.table[v] = tuple(row)
+            self.reps[v] = tuple(reps)
+            active.add(v)
+
+    def index(self, v, x):
+        if isinstance(v, int):
+            j = x >> v & 1
+        else:
+            a, b = v
+            j = self.index(a, x)*len(self.reps[b])+self.index(b, x)
+        return self.table[v][j]
+
+    def phase(self, k):
+        """Form the tensor product with the deterministic transitions."""
+        out = {}
+        for v in nodes(self.t):
+            a, rule = k[mask(v)], self.table[v]
+            if isinstance(v, int):
+                pairs = ((a[i], rule[i]) for i in range(2))
+            else:
+                left, right = v
+                w = width(k, right)
+                d = len(self.reps[right])
+                pairs = ((a[i*w+j], rule[b*d+c]) for i, b, j, c in product(
+                    range(width(k, left)), range(len(self.reps[left])),
+                    range(w), range(d)))
+            if v == self.t:
+                out[mask(v)] = [[row[0]*value] for row, value in pairs]
+            else:
+                labels = range(len(self.reps[v]))
+                out[mask(v)] = [[z if r == value else 0 for z in row for r in labels]
+                                for row, value in pairs]
+        return out
+
+
+def sibling(files):
+    from sampling_dense_quadratic_signs_with_few_real_directions import Quadratic
+
+    # Start with |11+> in a different grouping. Global scale is immaterial.
+    s, u = (0, (2, 1)), ((0, 1), 2)
+    k = {mask(v): [[F(1)]] for v in nodes(s)}
+    k[1] = [[0], [1]]
+    k[2] = [[0], [1]]
+    k[4] = [[F(3, 4)], [F(3, 4)]]
+    p = convert(k, s, u, F(1, 4096), stats())
+    sign = Quadratic(((0,1,0), (1,0,0), (0,0,0)), (-3,-3,6), -1, False)
+    assert all(sign.score(i) == 4*((i & 1) + (i >> 1 & 1) + (i & 1)*(i >> 1 & 1)
+                                    - 3*(i >> 2 & 1)) for i in range(8))
+
+    def exact(_):
+        # Each panel contains both equiprobable input words before projection.
+        rows = [quantile(p, u, F(j, 4)) for j in (1, 3)]
+        assert rows == [3, 7]
+        return rows
+
+    for refresh in (False, True):
+        d = SignTable(u, sign, exact, refresh)
+        assert d.panels[1] == ((0, 4) if refresh else (1, 5))
+        assert len(d.reps[1]) == 1+int(refresh)
+        outgoing = d.phase(p)
+        assert amplitudes(outgoing, u) == [a*d.index(u, i)
+                                            for i, a in enumerate(amplitudes(p, u))]
+        outgoing[4] = mul([[1, 1], [1, -1]], outgoing[4])
+        word, = (j for j, a in enumerate(amplitudes(outgoing, u)) if a)
+        assert word == (7 if refresh else 3)
+        hit = score({word ^ 6: F(1)}, files)
+        print("siblings", refresh, d.panels[1], word, hit)
+        assert hit == [int(refresh), int(refresh), 0]
+
+
 if __name__ == "__main__":
     crossings()
     general()
     files = verifier("--physical" in sys.argv)
+    sibling(files)
     smooth(files)
     full(files)
