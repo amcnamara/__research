@@ -1,0 +1,13 @@
+{
+  "id": "recovering-one-prefix-step-from-the-xor-of-numbered-representatives",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Rows of n leaves have constant XOR, with no other affine binary relations. Show that equality up to complement of prefix r k XOR leaf u i and prefix s l, with unused i and 3 ≤ k < n, forces s = r, u = r, i+1=k and l+1=k. Express constant parity by invariance on each within-row leaf switch. Finish at k=2 by recovering the unique remaining pair.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels",
+    "captured_at": "2026-12-14T08:34:55+00:00",
+    "head": "e83372e5fd030a578d0f517466df9350727e07a7"
+  }
+}
