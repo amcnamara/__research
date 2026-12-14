@@ -1,0 +1,13 @@
+{
+  "id": "exchanging-polar-partner-hyperplanes",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over binary coordinates two nonzero partner functionals coincide on a known span. Show that a common vector evaluating to one defines a shear fixing that span and exchanging their two kernels, with the induced map an involution.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-one-quadratic-that-joins-many-hidden-guard-components",
+    "captured_at": "2026-12-14T11:35:51+00:00",
+    "head": "fc1d31ccfdd102b106d327a1cf2c53f8fc43767d"
+  }
+}
