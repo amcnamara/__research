@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:53 UTC · A constraint on reusing parity endpoints
+
+[The exact five-position example](branches/choosing-between-two-parity-graphs-without-finding-the-hidden-basis.md#two-shared-positions-can-invalidate-a-word) is empty but independent copies permit a word of index 34. One shared position in each endpoint component can be reconciled by a component flip. More general role reuse and complementary corners on all three positions are outside the result.
+
 ## December 14, 16:50 UTC · A relative phase at a failed attempt
 
 [The positive forward comparison](branches/forward-cubic-attempts-with-a-common-positive-rejection.md) uses a simulation for uncontrolled queries. Test coherent control when the prepared column has a fixed positive phase relative to bypass. Charging the reference branch requires keeping its amplitude through all attempts.

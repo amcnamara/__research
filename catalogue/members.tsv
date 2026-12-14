@@ -16470,3 +16470,9 @@ experiments/testing_high_retained_input_entropy_on_biased_cubic_flags.py	885
 lean/BiasedCubicCopies.lean	885
 decision/testing-high-retained-input-entropy-on-biased-cubic-flags	885
 passage/00f33d27cb213837	885
+branches/choosing-between-two-parity-graphs-without-finding-the-hidden-basis.md	947
+experiments/opposite_parity_triggers_on_activated_cubic_lists.py	947
+experiments/check_signed_selector_search_at_the_hidden_horn_budget.py	947
+lean/RecoveringOppositeSelectorSpaces.lean	947
+decision/recovering-a-word-through-oppositely-triggered-hidden-parity-graphs	947
+passage/cd508cb979926395	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:53 UTC · Recover a span for each sign
+
+[Compare the two evaluations](branches/choosing-between-two-parity-graphs-without-finding-the-hidden-basis.md#the-sign-information-that-survives-cancellation) modulo the unconditional affine equations before choosing a cover. This removes the need for a cheap generating basis even when both selector settings impose linked parities and the rank excess grows. In the seven-part control the budget drops from eight to zero.
+
 ## December 14, 16:52 UTC · Use the product law twice
 
 [Take square roots of nonnegative bit biases](branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md#decoupling-without-discarding-the-input-entropy) so two independent draws sum to the original law. A large quadratic character forces most columns by probability weight into a span against which the input projection has a heavy atom. Chang's inequality applied to a second set of low-weight frequencies bounds the retained entropy of that projection. Both bounds use the same relative entropy to the product law.

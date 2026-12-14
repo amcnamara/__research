@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:53 UTC · The hidden budget on opposite parity choices
+
+[The signed selector algorithm](branches/choosing-between-two-parity-graphs-without-finding-the-hidden-basis.md) uses the unobserved Horn deletion cost on paired conditional equalities, with at most one shared selector in each endpoint component. On the matched 923-row files it returned NO and a verified YES where the prior rank, window and propagation tests declined. Both project objectives remain open.
+
 ## December 14, 16:52 UTC · Half the field width for biased product attempts
 
 [Independent biased flags](branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md) of polynomial length with an affine readout and inverse-polynomial retention have retained input entropy at most $`b/2+O(\sqrt b\log^2 b)`$ at mean error a fixed fraction below half. The leading half is attained at radius one quarter. Even without a product assumption, a fixed excess above half forces total correlation $`\Omega(b/(\log^2 b\log\log b))`$ on the retained law.
