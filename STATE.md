@@ -1,5 +1,15 @@
 # Research state
 
+## December 14, 12:30 UTC · Final publication of the quantum witness run
+
+[Report and all 154 handbacks](archive/quantum-queries/2026-12-14-quantum-witnesses.md) · [Decisions on the eight routes](FRONTIER.md#parallel-investigations-under-the-conditional-objective)
+
+The final review covers the research through `b50cd5dda8dbd47551aa0aeb51b4723be5235114`. The noon [hourly check](metrics/search-checkpoints/rebuilds/2026-12-14T120000Z.json) retains `a37b20e7a`. The run admitted 154 items and received all 154 back, including the seven in progress at cutoff. The last closed at 12:28:02 UTC. No outstanding work remains on `dec14-quantum-witnesses`.
+
+The [mixed equation reader](branches/several-global-quadratics-on-many-hidden-guard-components.md) recovers a chart in the presence of several hidden global quadratics. Its guarantee allows unbounded total excess across the components and requires a fixed local bound and few crossing affine constraints. [The deterministic pair](branches/one-uniform-pair-for-all-clause-activations.md) puts the missing first choice on public matrices fixed before the formula is known. In the [physical replay](branches/checking-every-power-of-the-shared-signed-sat-clock.md), reflected ground probability above 0.9999996 coexisted with about 0.472437 verified passage on the 239-site control. The same local returns do not give a growing-family guarantee.
+
+The final review checked 692 signed commits since opening and 617 evidence references. Eight closeout programs ran on the final research archive. All 137 cited Lean files and four prerequisites rebuilt at trust level zero. The checked lemmas include [CommonClockTiming.commonClock](lean/CommonClockTiming.lean) at `07d1886b2` and [the two tree multiplicity identities](lean/RestrictedTreeCrossings.lean) at `ce89ded8e`. The joint conclusions still rely on the mathematical proofs and their hypotheses. Neither an unconditional resolution nor a derivation from $P=BQP$ alone was reached.
+
 ## December 14, 12:27 UTC · A sharp cost for measured pure controls
 
 [Dispersed cubic labels](branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md) require the sum of squared Schmidt tails beyond any polynomial rank to be at least $`(2\alpha-o(1))bp`$ if retained entropy is at least $`(\alpha-o(1))b`$ bits. This assumes polynomial tape length, inverse-polynomial or greater success $p$, logarithmic guard crossing rank in tape order and an affine decoder. Free flags attain the constant. Exact polynomial rank permits only logarithmic entropy.

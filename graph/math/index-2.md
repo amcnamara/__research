@@ -2,7 +2,7 @@
 
 [All notes](README.md) · [Full source](../index.md) · [Part 1](index-1.md) · **Part 2** · [Part 3](index-3.md)
 
-[Source line 2707](../index.md#L2707)
+[Source line 2721](../index.md#L2721)
 
 | ID | Inputs, statement and status | Downstream |
 |---|---|---|
@@ -81,7 +81,7 @@
 | STD-RAINBOW | ESTABLISHED. Bérczi and Schwarcz, Discrete Math. (2022). Every rainbow-circuit-free colouring of a loopless binary matroid using its rank many colours is standard, admitting a successive cut ordering. [Published article](https://doi.org/10.1016/j.disc.2022.112830) | Context at zero rank gap for R8 |
 | R7, R8 | Binary representations and complementing a feasible induced-even support. A k-readout target is feasible exactly when a paired binary matroid of rank n+k has a rainbow circuit through a distinguished column, for independent readouts and nonzero target. On a given feasible support S, minimality is equivalent to P being injective on the nullspace of every diagonal perturbation of the induced adjacency, or to a second paired matroid being rainbow-circuit-free. [Proof](../../branches/rainbow-readouts.md) | F1 on bounded rank gap |
 
-[Source line 2786](../index.md#L2786)
+[Source line 2800](../index.md#L2800)
 
 | ID | Status, prerequisites and statement | Downstream |
 |---|---|---|
@@ -102,7 +102,7 @@
 | C1, C2, C3 | Rank-one cycle signatures in strong components after a supplied vertex deletion set, and a port-to-matching representation. Unconditional $`2^{O(h+k)}`$ $`\mathrm{poly}(m)`$ search in the former case, and a single bipartite Exact Matching decision query of $`m^{O(k+1)}`$ size in general. A cyclic construction reduces bipartite Exact Matching to braces. General fixed-$`k`$ circle search via brace nonvanishing remains conditional. [Proofs](../../branches/circulation-labels.md) | $`F1`$ on general circle signatures |
 | C4, C5, C6, C7 | Cycle deletion reduces the residual three-bit problem to two bits. Pfaffian ports give a separate deterministic subcase. A target on a connected total-zero tour has a full partition into at most k+1 labelled monochromatic closed trails, tight. The voltage cover admits spurious disjoint routings even with all eight translated terminal pairs. [Proofs and examples](../../branches/circulation-labels.md) | F1 on selecting cycles and preserving base-arc capacity |
 
-[Source line 2807](../index.md#L2807)
+[Source line 2821](../index.md#L2821)
 
 | ID | Status, prerequisites and statement | Downstream |
 |---|---|---|
@@ -122,7 +122,7 @@
 | REG-VISIBLE, REG-REPLACE, REG-OBSTRUCT, REG-GUARD | STD-ARRANGE, boundary tables, explicit extension and guarded parity circuits. Find a product hit and decide arbitrary witness sets at bounded visible width, including SP-REALIZE with no layout. Irredundant matched zero-surplus families of unbounded visible width survive bounded local affine equations and global literal implication closure. [Proof](../../branches/regularization.md) | F0 |
 | REG-POLES | BRANCH-POLE and induction on the Horton–Strahler rank h of singular subtrees. Independent pole layers give black-box product hits in $`m^{O(h+1)}`$ time for arbitrary tree height. A twenty-leaf example vanishes as a vector on one layer and survives on two. [Proof](../../branches/regularization.md) | F0 hidden trees |
 
-[Source line 2827](../index.md#L2827)
+[Source line 2841](../index.md#L2841)
 
 | ID | Status, ingredients and precise scope | Downstream |
 |---|---|---|
@@ -138,7 +138,7 @@
 | AI-CUT, AI-WIDTH, AI-REUSE, AO-ADAPT, AO-PENCIL | EX-TREE, SI-SUM, affine hyperplanes and Sidon differences. Even decision-only reductions obey tradeoffs under charged adaptive affine input queries and row masks. With only affine offsets a complemented cubic graph needs parity-query depth at least b−1 at deficiency one, and the positive graph needs depth plus deficiency at least 2b−1. Affine input-dependent coefficients compile layered branching programs at deficiency one on every input. [Adaptive masks](../../branches/adaptive-interfaces.md) · [Offset model and escape](../../branches/affine-offsets.md) | F2, F3 |
 | NS-PEBBLE | STD-NS-PEBBLE and a bounded-degree polynomial section for binary affine implication gadgets. An acyclic matched binary guard system plus one parity readout can require $`\Omega(N/\log N)`$ degree for static multilinear Nullstellensatz and have degree-two dynamic polynomial-calculus refutations. [Transfer](../../branches/static-pebbling.md) | F0, F6 |
 
-[Source line 2843](../index.md#L2843)
+[Source line 2857](../index.md#L2857)
 
 | ID | Status, prerequisites and precise use | Downstream |
 |---|---|---|
@@ -161,7 +161,7 @@
 | STD-CPM, CP-PROBE, EM-OPT-PROBE | ESTABLISHED subroutine. El Maalouly, Steiner and Wulf, ISAAC 2023, Theorem 19, find a perfect matching of prescribed red-edge parity in general graphs. A laminar optimum-dual computation finds both attainable parities within the minimum-cost matching face. This computes the binary affine hull of optimal cographic assignments and, by carrying optimum/label tables, also of EM-ARBITRARY minimizers. A private system with one further arbitrary affine site then has an exact boundary projection. [Matching theorem](https://drops.dagstuhl.de/storage/00lipics/lipics-vol283-isaac2023/LIPIcs.ISAAC.2023.28/LIPIcs.ISAAC.2023.28.pdf) · [Optimal face](../../branches/cographic-parity.md) · [Transfer](../../branches/excluded-normal-minors.md) | F0, F1, F2 |
 | OD-CARRY | Elementary integer lift of OD-PAIRS and the four-terminal Pfaffian minor identity. The first carry of a single permanent mod four is the witness tensor. A fixed column-dependence determinant lift only supplies an offset translate. A four-port Pfaffian gate cannot realize the required three-row local selection. Numeric evaluation and multivariate identity testing remain distinct. [Proof](../../branches/offset-determinants.md) | F0, F4 |
 
-[Source line 2866](../index.md#L2866)
+[Source line 2880](../index.md#L2880)
 
 | ID | Status, hypothesis and result | Outgoing edges |
 |---|---|---|
@@ -180,7 +180,7 @@
 | TP-BORDER, TP-UPDATE, TP-FOLD, TF-QUADRATIC | Injective surviving radical, compulsory terminal extensions, a single rank-two change over four elements, and pair tests by STD-ROD. An eight-vertex missing-target state realizes thirteen of sixteen signatures in each parity sector, defeating every whole-input quadratic existence filter. [Reduction and positive tests](../../branches/terminal-pfaffian-minors.md) · [Counterexample](../../branches/terminal-pfaffian-filters.md) | F0, F1, F6 |
 | QD-SCALE, QD-BASE, QD-PENCIL | Simultaneous scalar descent and STD-DMP, or a bipartite binary denominator and STD-ROD, decide noninclusion constructively. Five pencil counts give the exact number of witness sets via projective incidence. Supplied Eisenstein unit-Pfaffian lifts permit exact counting. [Proofs and input promises](../../branches/quaternary-descent.md) | F1, F4 |
 
-[Source line 2885](../index.md#L2885)
+[Source line 2899](../index.md#L2899)
 
 | ID | Status, hypotheses and result | Used by |
 |---|---|---|
@@ -205,7 +205,7 @@
 | COH22, LP25, LP26, POS13 | ESTABLISHED. Ó Conghaile (MFCS 2022) gives pinned integer-extension consistency. DISPUTED for this downstream application. The explicit complete-conflict Tseitin family in the argument of LP25 and LP26 v3 (January 8 2026, Theorem 5.9) has a pinned-integer conservation obstruction at typed width four. Suspend use of this family for either width lower bound. Other statements in those papers have separate status. Positive one-in-three hardness calibrates partial bit pins. [Precise sources and status](../../branches/cohomological-private-agreement.md) | COH-PUSH, COH-MIX, COH-PORT, COH-SELECT |
 | COH-PUSH, COH-MIX, COH-PORT, COH-SELECT | Push compatible integer families through bounded-locality Boolean maps. COH-MIX false-positive claim REFUTED on its stated encoding. The occurrence code preserves typing and level 19 suffices to reject the full biclique. A selector for each of $`t`$ supplied conflict rectangles gives an exact full-value extension algorithm in $`2^{t}`$ times polynomial size and cohomological completeness at width $`\max(3,t+18)`$. Partial Boolean pins can be NP-hard at $`t=0`$. [Constructions](../../branches/cohomological-private-agreement.md) | $`F2`$, $`F6`$ |
 
-[Source line 2910](../index.md#L2910)
+[Source line 2924](../index.md#L2924)
 
 | ID | Hypotheses and usable output | Remaining obligation |
 |---|---|---|
@@ -219,7 +219,7 @@
 | PR-SECTION, PR-ODD, PR-REACH, PR-COMP, PR-DIAG | Binary polar products have one common affine-probe barycenter. Distinguished affine lines construct it probe by probe, compute bounded-degree parity, and permit search for the opposite value off one computed target configuration on reachable sites. Bounded strongly connected component size permits both values. [Proofs](../../branches/product-readout.md) | Decide the mixed probe on its remaining exceptional target. |
 | STD-ADJOINT, STD-RECON, STD-MULTIPOINT | ESTABLISHED. Wilson, 2010 preprint, supplies the adjoint algebra of a bilinear map. Loidreau, 2004, gives linearized-polynomial reconstruction. Bostan and Schost, 2005, give fast polynomial evaluation and interpolation on special point sets. Only the quoted algebraic constructions are imported. [Wilson](https://arxiv.org/abs/1007.4329) · [Loidreau](https://doi.org/10.1016/j.crma.2004.10.004) · [Bostan and Schost](https://cs.uwaterloo.ca/~eschost/publications/BostanSchost.pdf) | SI-PRODUCT, SI-SLOPES, SM-COSET. |
 
-[Source line 2924](../index.md#L2924)
+[Source line 2938](../index.md#L2938)
 
 | ID | Inputs and claims | Downstream scope |
 |---|---|---|
@@ -234,7 +234,7 @@
 | QH-FIVE, QH-SIX, QH-TWO, QH-CENSUS | Complete enumeration up to six inputs and three quadratic outputs. Every one-copy robust triple in this range is robust at two copies; exactly three zero-wedge orbits survive at six inputs. Distinct proofs use finite autocorrelation and parity on punctured binary three-spaces. [Proof and census](../../branches/quadratic-triple-holes.md) | One-versus-many copies of three concrete pencils. |
 | PP-SPAN, PP-DEGREE | A fixed-point-free permutation in one binary product channel permits explicit spanning selectors for an entire fiber. Fixed-degree truth tests and rank-$`r`$ departures from a permutation cost $`n^{O(k+r+1)}`$ including recognition. [Proof and implementation](../../branches/product-permutation.md) | Arbitrary two-channel coupling remains open. |
 
-[Source line 2939](../index.md#L2939)
+[Source line 2953](../index.md#L2953)
 
 | ID | Inputs and operation | Scope and next obligation |
 |---|---|---|
@@ -249,7 +249,7 @@
 | QP-SYNDROME, QP-DOT, QP-DELAY, QP-CUBIC | Quadratic circuit syndromes followed by high-rank private dot products compile PO-SEED to degree four retaining its precise power horizon. Dense incomplete cubic rows at fixed output count cannot preserve their image through unbounded homogeneous restrictions. [Proof](../../branches/quartic-delayed-powers.md) | Does a different cubic delay construction exist? |
 | GM-TENSOR, GM-FLAT, GM-PROBE | Degree-h evaluations on the graph certify odd weighted counts at every power. Common affine hull of three colors classifies two-output maps supported on a flat. Bounded-degree weighted tests can be evaluated on fully coupled fibers. [Proof](../../branches/graph-moment-certificates.md) | Constructive search and ordinary input recognition. |
 
-[Source line 2954](../index.md#L2954)
+[Source line 2968](../index.md#L2968)
 
 | ID | Inputs and operation | Scope |
 |---|---|---|
@@ -263,7 +263,7 @@
 | FN-NORMAL, FN-RANK, FN-PIN | Arbitrary positive flat-supported witness search reduces to fixed complementary supports of two and three bits, with odd fibers. Low normal propagation gives witnesses. One normal input pin can propagate a full graph-coloring reduction. [Proof](../../branches/flat-normal-witnesses.md) | Ordinary fixed-coordinate conditioning fails as an unrestricted decision oracle. |
 | NC-TAIL, NC-CHANNEL, NC-PLANE, NC-PPA | Parity of residual completions gives polynomial-space O*(1.754878^t) search. Selected output channels or independent normal planes yield polynomial subclasses. Graph-moment incidences give a PPA reduction using local pairing rules. [Proof](../../branches/normal-channel-search.md) | General polynomial normal search open. |
 
-[Source line 2999](../index.md#L2999)
+[Source line 3013](../index.md#L3013)
 
 | ID | Instrument and evidence | Consequence and boundary |
 |---|---|---|
@@ -277,7 +277,7 @@
 | DC-PROJECTION, DC-COLOR, DC-HC, DC-NULLITY | Subcubic tied-weight cut interpolation realizes parity verifier bits. Fiber characters give a bounded-nullity algorithm over four elements. EXT-HC-PERM is used only for the quantitative arithmetic lower bound. [Proof](../../branches/diagonal-cut-projection.md) | Numeric evaluation gives parity-P-completeness, partially symbolic nonidentity gives NP to a parity-P oracle completeness, although Boolean cut membership is easy. |
 | CF-FIELD | For binary extension element α outside the Boolean field, conjugacy and unary spin gadgets identify the field generated by α²+α for translated bipartite projections. [Construction](../../branches/bipartite-cut-fields.md) | Untranslated binary parity-verifier predicates are unrestricted when the fields agree, and exactly complement-invariant in the quadratic extension case. |
 
-[Source line 3013](../index.md#L3013)
+[Source line 3027](../index.md#L3027)
 
 | ID | Instrument and evidence | Consequence and boundary |
 |---|---|---|
@@ -292,7 +292,7 @@
 | MT-MINOR, MT-THREE, MT-GRAPH, MT-MEDIAN, MT-READ, MT-PAIRS | A named minor dependency space lies between a line and a plane. Two coordinate recodings give circuit or cocircuit triple tests. Split gluing reduces three labels to a single central bag. [Proof and decomposition sources](../../branches/binary-matroid-three-pins.md) | Polynomial witnesses on all binary CSS charts, and on arbitrary other bags if the median admits such a chart. Dense three-readout residual reduces to a named four-element pair minor. |
 | SO-COUNT, SO-EXIST | Decorated Sylow orbit representatives give ordinary #P counts equal to each Sylow index times the true orbit count. Bézout combines the indices to give the unscaled count in GapP. Uses the established algorithms of Kantor, Babai–Luks and Arvind–Kurur with their precise scope in the note. [Proof and sources](../../branches/sylow-witness-orbits.md) | A polynomial bound on witness orbits gives SPP and one fixed cut evaluation even with exponentially many labeled witnesses. The exact graph-deck preimage count lies in GapP. |
 
-[Source line 3028](../index.md#L3028)
+[Source line 3042](../index.md#L3042)
 
 | ID | Inputs and proof | Result and limitation |
 |---|---|---|
@@ -306,7 +306,7 @@
 | CC-ROUND, CC-FIBER, CC-SEPARATE, CC-BLOCKER, CC-DISTANCE | Bounded-row integral charge rounding, two prime-field restrictions, matching blockers, and sparse CSS distance. Standard proof lower bounds, Rothvoß and good quantum LDPC codes enter separately. Black–Hertrich–Kober–Loho Theorem 1.1, October 2026 v1, is EXTERNAL-PREPRINT for the O(n⁸) virtual extension only. [Individual statements, dependencies and scopes](../../branches/charged-cut-proofs.md) | Constant-division-rank cutting planes coexist with long field proofs. One public hull has exponential ordinary extension complexity, and a different family retains a linear projected Sherali–Adams gap. |
 | SC-FIBER, SC-FACTOR, SC-SITE, SH-PORT, SH-TWO, SH-CUT, LR-SIGNATURE, LR-FOUR | Orthogonal CSS shortening, graph normalization of separated factors, and virtual sites reproducing logical state tables. [Shortening](../../branches/shortened-css-readouts.md) · [Cut gluing](../../branches/symplectic-shore-compression.md) · [Four shared directions](../../branches/finite-logical-representatives.md) | Constructive reductions for three affine graph readouts, including cuts of shared dimension four with an existential finite replacement bound. |
 
-[Source line 3042](../index.md#L3042)
+[Source line 3056](../index.md#L3056)
 
 | ID | Inputs and proof | Result and remaining cost |
 |---|---|---|
@@ -320,7 +320,7 @@
 | FG-DECIDE, FG-PREDICT, FG-ROOT, FG-GRID, FG-DIGIT | Polynomial path comparisons, root multiplicity correction and the EXT-GRID arithmetic bound. [Precision conditions and sources](../../branches/finite-field-graph-decisions.md) | Restricted equality-only decision or scalar prediction can contradict a formal arithmetic lower bound. Access to the coordinates as individual bits remains outside the model. |
 | BDR-SEPARATOR, PG-HEREDITARY, PG-CLOSED, PG-BOUND, PG-HARD | BDR finite-field restriction order, projector and arrow embeddings, LG-GEOMETRY, maximum closure, and one-point extension/coextension. [Restrictions](../../branches/grid-restriction-separators.md) · [Projective ranks](../../branches/projective-grid-rank.md) | Two NO copies can restrict to a YES grid. Hereditary projective rank is a min-cut. Finite rank of one faithful projective-injective over a varying algebra of global dimension two is gap-hard. |
 
-[Source line 3056](../index.md#L3056)
+[Source line 3070](../index.md#L3070)
 
 | ID | Inputs and proof | Result and scope |
 |---|---|---|
@@ -333,7 +333,7 @@
 | PS-SPLIT, PS-ORBIT, PS-UNITS, PS-QUATERNARY, PS-WIDTH | SYM-TWO, physical basis-unit algebra and Hermitian self-orthogonal codes. [Physical certificates](../../branches/physical-port-symmetries.md) | Two holes force a cut of order at most one. The quaternary class constructs all witnesses on indecomposable inputs, including growing width outside CSS. |
 | STD-KS21, MT-TWIST, MT-CHAIN, MT-CYCLE, MT-MONTESINOS, MT-INFLATE | ESTABLISHED Kuperberg–Samperton reduction to knot-group colourings, including the smaller-class promise. Finite involution orders, rational tangle recurrences, and independent Fox bridge bounds. [Exact hypotheses, constructions and source](../../branches/marked-twist-certificates.md) | Linear bounded-arity negative certificates on growing non-torus knots; decision on a specified rational-tangle parse and hardness under a certified exact bridge number. |
 
-[Source line 3069](../index.md#L3069)
+[Source line 3083](../index.md#L3083)
 
 | ID | Inputs and proof | Result and remaining obligation |
 |---|---|---|
@@ -346,7 +346,7 @@
 | GM-COLLISION, GM-PC, GM-LOWER, GM-INVERSE, LG-BOUNDARY | Sparse coefficient compiler, established polynomial-calculus size/degree and hard CNFs, plus an explicit eight-entry gate. [Refutation bounds and external sources](../../branches/gold-mask-refutations.md) · [Reversible alternative](../../branches/local-gold-boundaries.md) | Raw cube mask refutations inherit exponential sparse size over every proof field. A true inverse multiplier has large Boolean degree but a short field circuit. A fixed spatial rule on a line is countable at bounded width; a constant-depth planar lattice of the same gate preserves arbitrary verifiers. |
 | GS-SURFACE, GS-SHARE, MT-COUNT | Frobenius surface formula, Schur orthogonality, Holyer's cubic edge-colouring hardness, group-algebra commutator spectra and STD-KS21. [Raw groups](../../branches/group-surface-fibers.md) · [Sharing dichotomy](../../branches/group-sharing-boundary.md) · [Knot orbit counts](../../branches/marked-twist-certificates.md) | Global nonnegative surface contraction works even for a supplied multiplication table; restrictions crossing high-genus free components reduce feasibility to abelian flows. At most one nonconstant automorphism orbit is possible on any Montesinos knot meeting the compiler promises. |
 
-[Source line 3113](../index.md#L3113)
+[Source line 3127](../index.md#L3127)
 
 | ID | Inputs and proof | Result and scope |
 |---|---|---|
@@ -356,7 +356,7 @@
 | WP-DECODE, WP-APEX, ZF-GRID | Geometrically perfect code recognition and optimization (Kashyap); Moore–Robson planar cubic monotone 1-in-3; Aboulker et al. grid correlation bounds and Lee–Raghavendra–Steurer. [Code and counterexample](../../branches/walsh-code-polytope.md) · [Exact zero faces](../../branches/walsh-zero-face-lifts.md) | Exact decision for geometrically perfect recovered Walsh codes and low projection-rank shortenings. A full parity relaxation has the same zero optimum across an NP-hard family. The exact zero face can need exponential linear and superpolynomial semidefinite lifts. |
 | OG-EDGE, OG-FUSE, CA-RANK, CA-CYCLE | Pfaffian charts, compatible edge gauges, bipartite matching and rank-three contiguous cuts. [Local cover theorem](../../branches/one-in-three-matchgate-gauges.md) · [Cactus contractions](../../branches/cactus-tensor-ports.md) | The minimum number of defective local tensors equals a maximum matching. Any mixed cubic cactus disk region remains nonmatchgate, even with unbounded internal size and individually chosen external bases. |
 
-[Source line 3123](../index.md#L3123)
+[Source line 3137](../index.md#L3137)
 
 | ID | Inputs and proof | Result and scope |
 |---|---|---|
@@ -367,7 +367,7 @@
 | VT-ONE, VT-PINS, RT-LOCAL, RT-STRIPS | Grid face/projection chains (Aboulker et al.), LRS semidefinite bound, shifted unique-disjointness nonnegative rank, planar strip consistency. [Exact tangent](../../branches/single-witness-tangent.md) · [Relative LP bound and strip lift](../../branches/robust-walsh-tangent.md) | Hard LP/PSD cones at every grid witness. Any LP with relative local error o(1/log² N) is superpolynomial. A strip LP achieves O(1/log N) on the unfilled faces. |
 | IM, primitive normal form and convex flow | Gaussian pair pinning, planar exact-one gadgets, one-site Gauss coordinates, randomized support restrictions, line-graph reconstruction and weighted matching. [Affine charts](../../branches/compact-incidence-modes.md) · [Spectrum and exact algorithm](../../branches/primitive-tap-normal-form.md) · [Convex costs and weighted obstruction](../../branches/walsh-convex-flows.md) | Pairwise chart suffices without chart input; three modes already suffice for hardness on planar positive instances. Exact invariant tap support has at most 2T terms with weighted bounds; minimum and count admit a deterministic subexponential printed-size algorithm. Unit/double unsplittable graph arcs suffice for hardness even with a full image lattice. |
 
-[Source line 3198](../index.md#L3198)
+[Source line 3212](../index.md#L3212)
 
 | IDs | Inputs and proof | Result |
 |---|---|---|
@@ -378,7 +378,7 @@
 | Projective separated fibers; HP-MINOR, HP-COVER, HP-TYPES | Right general-linear Fourier orbits, private branch means, induced hypergraph matching, signed local type necessary split. [Ternary tags](../../branches/projective-tag-fibers.md) · [Heavy pairs](../../branches/heavy-pair-hypergraph-inverse.md) | Arbitrary hidden fibers under separated three-line tags; separate order-zero and deterministic unate results under heavy-pair bounds. |
 | OD-PORT, OD-THREE, OD-GIRTH, OD-LIFTS, TH-MODES, TH-WIDTH, TH-GIRTH, TH-RING | Guarded exact-one reduction, cubic equality wires, finite free-group voltages, connected lift switches, alternating local graphs, high-girth ring with a forced common bit. [Hard source](../../branches/one-defect-exact-covers.md) · [Repair and near-total replacement](../../branches/three-hole-augmentations.md) | NP-hard one-defect cubic exact covers despite every nontrivial lift. Near-perfect witness can share only $`N^{\delta}`$ triples with any perfect cover; low ambiguous-mode count admits ordinary resolution and CE proofs. |
 
-[Source line 3230](../index.md#L3230)
+[Source line 3244](../index.md#L3244)
 
 | IDs | Inputs and proof | Result |
 |---|---|---|
@@ -388,7 +388,7 @@
 | AQ common-core response | Enlarged core flags, typed-word evaluation, polar ranks on affine slices and quiet versus active displacement. [Quadratic theorem](../../branches/arbitrary-quadratic-jet-density.md) | All explicitly supplied bounded-count quadratic jets admit a deterministic fixed-error estimator, including multiple nearby centers in distant groups. |
 | IE entropy comparisons, SB-SIGN, SB-CUT, SB-LIBRARY | Fixed physical coupling, implication posets, soft cut weights and **EXT-LY26**, Liu–Yin arXiv:2611.06657v1, November 4 2026, Theorems 1.2(i) and A.1, external unreviewed preprint: subexponential randomized sampling for the specified positive log-supermodular evaluator. [Long spacers and external theorem](../../branches/implication-entropy-spin-rings.md) · [Two controls](../../branches/short-implication-spin-blocks.md) | Separated implications encode bipartite independent set approximation, a short interacting pair yields NP-hard pure implication marginals, and the optional subexponential estimator uses EXT-LY26. |
 
-[Source line 3240](../index.md#L3240)
+[Source line 3254](../index.md#L3254)
 
 | IDs | Inputs and proof | Result |
 |---|---|---|

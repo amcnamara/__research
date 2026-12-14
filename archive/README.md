@@ -11,6 +11,7 @@ Reports are grouped by the mathematical question that drove the work. A report c
 
 ## Quantum queries
 
+- [Quantum walks and the search for a first SAT witness](quantum-queries/2026-12-14-quantum-witnesses.md) · December 14, 2026
 - [Classical simulation of repeated quantum table queries](quantum-queries/2026-12-09-repeated-table-queries.md) · December 9, 2026
 
 ## Matching circuits

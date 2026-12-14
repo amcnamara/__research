@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 14, 12:30 UTC · Distinguish a first choice from a completion
+
+The [final comparison](archive/quantum-queries/2026-12-14-quantum-witnesses.md) leaves one decision with high leverage. Given the [fixed matrix pair](branches/one-uniform-pair-for-all-clause-activations.md), an activation vector, a history and a trial position, return the forced bit with bounded error whenever exactly one answer extends. Charge a polynomial clock on every input and use fresh runs for amplification. Deciding this question would supply a search procedure. The trial cannot assume the site values, a cover or a state already supported on correct answers.
+
+Test a proposed [guard extraction](branches/several-global-quadratics-on-many-hidden-guard-components.md) by reporting the largest local excess, independent crossing constraints and residual quadratic count before calling the word finder. Test a proposed walk by reporting passage on the numbered clauses after calibration, all work outcomes and decoding. The [shared clock](branches/one-return-clock-for-single-and-touching-signed-sat-checks.md) explains why high local overlap is insufficient. Park repeat fits to the same components and further variants of completion from supplied sites. The [measured-tape bound](branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md) remains useful independently of the quantum premise within its crossing and measurement hypotheses.
+
 ## December 14, 12:27 UTC · Charge the cuts between two listed totals
 
 [Project onto the retained Schmidt space](branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md#two-short-lists-at-a-cut) separately at every cut. For a fixed crossing vector, two distinct prefix totals have at most two common suffix neighbors. Count the squared off-diagonal blocks of the projector by this multiplicity. Between the first listed suffix and its last earlier listed prefix use the actual number of missed cuts and the affine slice bound.

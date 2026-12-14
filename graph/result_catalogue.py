@@ -56,7 +56,7 @@ def section(path):
         return SECTIONS[0]
     if p.suffix == ".lean" and (area in {"lean", "PhysicalPnp", "scripts", "experiments"} or len(p.parts) == 1):
         return SECTIONS[3]
-    if area in {"experiments", "scripts"} and p.suffix in {".py", ".cpp", ".json"}:
+    if area in {"experiments", "scripts"} and p.suffix in {".py", ".cpp", ".json", ".tsv"}:
         return SECTIONS[4]
     return None
 
