@@ -1,0 +1,13 @@
+{
+  "id": "two-positive-labels-for-one-fourier-sample",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem reverse_mask (N s mass accepted : ℝ)\n    (hn : 0 < N) (hs : 0 ≤ s)\n    (padded : (4*(4*N)*(4*N+4*s))*accepted ≥\n       4*((N+s)/2)*(N*mass)) : mass/32 ≤ accepted",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-a-verified-pair-after-a-noisy-quantum-comparison",
+    "captured_at": "2026-12-14T10:23:02+00:00",
+    "head": "d0cc8e2d8a67725fcba415486324f507d361ffd6"
+  }
+}
