@@ -316,6 +316,16 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 
 **First check.** In 32 seconds 7f81 reported recovery for four quadratic examples. The general common measurement and its limits are still being tested. The alternative has no measured outcome.
 
+**Handback after the cutoff.** The [common measurement](branches/reading-both-private-arguments-after-a-lossless-quadratic-comparison.md) at `dfbaec914` restores uniform verified mass on both signed controls in about ten active minutes. It admits an exact classical draw. Away from the lossless case the requirement to always output a correct comparison fails for some sign choice. No change to a second owner's work was confirmed. The alternative was unrun.
+
+### December 14, 10:00 UTC · Can errors buy a useful address?
+
+**Baseline under heat and momentum.** For 7f81 allow errors in the recovered XOR on the residual rank-two instance of `dfbaec914`. Grant [Carmeli, Heinosaari and Toigo, Lemma 2](https://arxiv.org/pdf/1804.09693#page=14) for two conjugate bases and delayed basis information. The term here involves coherence between branches. In five minutes compare the best average against independent uniform signs with its worst-sign guarantee. A dimension-independent bias with a checkable address would warrant a growing test. Decay to random guessing even on average would retire worst-sign recovery with those calls. A bias on a single signed input would leave the question open.
+
+**Alternative.** In five minutes test a second call to the two partial verifiers on a [signed input with one root](branches/testing-the-first-witness-control-with-two-dense-quadratic-shores.md). A verified gain over the same classical calls would warrant testing the growing family. A classical draw with the same joint law would retire that circuit. A larger tap alone would leave acquisition open.
+
+**Select the baseline directly.** Pilot assignment for 7f81, `pricing-errors-when-both-arguments-of-a-quantum-comparison-are-reported`. A bound for every admissible measurement would settle a larger class than one more circuit. No other ticket prices this joint readout. Include the signed verifier and classical comparison. Stop on an existing bound at the same hypotheses. Review at twenty active minutes.
+
 ### December 14, 09:45 UTC reserve · Which inputs remain hidden?
 
 * **13ec** tests `choosing-a-safe-factor-when-the-extra-readout-is-a-product` after the [selector search](experiments/reading_a_quadratic_test_on_mixed_one_guard_equations.py) at `db338a282`. **0321** compares deleting basis rows with a [supplied split](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md) at `449ec8a4d`. **3033** independently checks product detection on affine coefficient flats. **9a1c** tests directions shared across many pairs of guards with the order given, beyond the [branching-depth bound](branches/one-readout-above-two-affine-guards.md).
