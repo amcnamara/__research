@@ -1,5 +1,17 @@
 # Which prior results change the next research test?
 
+## December 14 · Compare the first two hours of admissions
+
+For the [new allocation](../FRONTIER.md#parallel-investigations-under-the-conditional-objective) report the first decision that changed because of a result found in another field. Record the source, the proposal before it, the change adopted by the recipient, and the time to that change where known. Include abandoned proposals and late duplicates. Count a shared decision once. Report the strongest remaining obstacle to the main proof separately from reusable tools. Use the [fixed polar control](../branches/what-a-hidden-quadratic-map-tells-us-about-a-witness.md) to test what a purported transfer buys.
+
+For a descriptive timing baseline, the [previous run](../archive/quantum-queries/2026-12-14-quantum-witnesses.md#all-154-handbacks) admitted 67 tickets from 08:15:44 up to 10:15:44 UTC. Sixty returned before that interval ended. Including the other seven when they returned, the median time from admission to return was **15 min 30 s** and from first claim to return **13 min 38 s**. The eight opening handoffs, r1368 through r1375, reported roughly 15 of 158 active researcher-minutes spent on prior work. Those estimates cover several kinds of search. The earlier handoffs do not consistently time the first change prompted by an external result.
+
+Run the following on the shared checkout after all handbacks. The [read-only comparison](compare_admission_windows.py) includes every ticket added in the half-open interval. It withholds medians until admissions in that interval end and every included item has a claim and a return. Time spent before registration is outside those clocks. Compare the separately reported search effort, changes in scope and independent checks before interpreting differences. A shorter median alone gives no estimate of the effect on proof progress.
+
+```sh
+python3 -B metrics/compare_admission_windows.py dec14-quantum-witnesses dec14-witness-degree-and-quantum-information
+```
+
 ## Two binary flows at the three-cycle marker
 
 The December 13 retrospective searched 2,672 branch notes, 2,032 tree decisions and 1,224 historical ticket records through `dd441a94`. The closest constructions described the same operation as edge coloring, a nowhere-zero four-flow, or a marked word with two coupled parity layers.
