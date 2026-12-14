@@ -2,7 +2,7 @@
 
 [All notes](README.md) · [Full source](../../STRATEGY.md) · [Part 1](strategy-1.md) · **Part 2**
 
-[Source line 3397](../../STRATEGY.md#L3397)
+[Source line 3401](../../STRATEGY.md#L3401)
 
 Preserve the full ternary signs when generating a word from binary scores. On regular planted sources every decreasing function of a globally ordered score can give exponential verifier failure. Parity elimination recovers a perfect word there. On a separate explicit connected repeated-scope family, every ordered Gibbs temperature fails exponentially, while independent draws from eight-word local sublevel sets pass with probability at least $`1-e^{-m/2450}`$. A general constructor needs a way to identify useful local sets across the shared variables of the original hard promise. [Global score bounds and the local cutoff](../../branches/all-temperature-sampling-from-ordered-binary-loss.md)
 
@@ -10,7 +10,7 @@ For actual commuting microscopic phase layers, fix the one shared retained spin 
 
 On a supplied ordinary double-cover template, create the root orientation coherently, send it through a lifted spanning tree and clear its temporary qubits before completing the literal word. With a common cost angle, average the printed diagonal polynomial under one-site $X$ pulses to select each required interaction. A selected path pair also converts its source triple into the missing two-qubit gate. This gives a uniform polynomial compiler at logarithmic depth for the two-cover family. [Root operation and full completion](../../branches/a-native-logarithmic-depth-witness-on-ordinary-double-covers.md) · [Uniform cost layers](../../branches/uniform-cost-phases-for-the-microscopic-cover-witness.md)
 
-[Source line 3407](../../STRATEGY.md#L3407)
+[Source line 3411](../../STRATEGY.md#L3411)
 
 Use the $6m$-bit decision budget on the **original number of printed clauses**. At $`\eta=2^{-256}`$, cutting $D$ packet clauses and centering the surrogate log partition costs at most $128D$ bits. Every private cycle of the certified type has a cut with $`D\le m/22`$ and at most 42 consecutive packets per surviving window. Preserve their order. A signed planar core with independent edge blocks across windows gives an executable benchmark; multiplying exact marginals loses the budget on interleaved triangle blocks. [Finite-window proof and failure of independent averaging](../../branches/finite-ordered-windows-for-the-cold-clause-decision.md)
 
@@ -18,45 +18,45 @@ On typical fully frustrated three-lap orders, sample the joint geometry and priv
 
 When many records have one prescribed phase, retain baseline vacancies in that chart and weight each occupied pinned site twice in every rival chart. The factor $`2^{-k}`$ at selection cancels exactly on accepted rivals. Charge the logarithm of the rival partition by whether each component meets a pinned site. This keeps the conditional race polynomial while restoring all three private start flags. [Pressure estimate and printed conditional sampler](../../branches/aligned-record-evidence-on-dense-frustrated-laps.md)
 
-[Source line 3415](../../STRATEGY.md#L3415)
+[Source line 3419](../../STRATEGY.md#L3419)
 
 When a rare remainder can pay for exact enumeration, count strict majorities by binomial inversion. Fixing at least half the records makes the private sum a binary transfer on at most $4^n$ geometry and subset choices. Pins preserve the calculation and permit exact conditional unranking. [Masses and expected cost](../../branches/counting-majorities-on-the-three-frustrated-laps.md)
 
-[Source line 3421](../../STRATEGY.md#L3421)
+[Source line 3425](../../STRATEGY.md#L3425)
 
 For native passage on a switched pair, guess the orientation or use two identical triangle records to incur exactly 16 failures on either attachment. One shared four-wise independent seed and blockwise sign choices generate a deterministic polynomial covering list all the way to the $`\sqrt{k\log k}`$ shortfall scale. The full named block sweep also supplies weighted microscopic samples. [Clause costs, list construction and second moment](../../branches/reading-attachments-to-pass-the-switched-triangles.md)
 
-[Source line 3425](../../STRATEGY.md#L3425)
+[Source line 3429](../../STRATEGY.md#L3429)
 
 Keep the direct gap formula's cold log partition at clause weight $`2^{-256}`$ as the decision target. An additive $6m$ bits still separates the promises. Use the marked planar calculation and residual trellis as an exact benchmark beyond logarithmic full-formula width. Abandon the universal strategy of enumerating all parity values shared by planar pieces, even after improving the coordinates or branching on logarithmically many affine parities. The signed packet examples force a linear-width cut. Elimination nevertheless recovers their SAT decision. When visible packets are consistent on a larger input, inspect the remaining verifier: a connected chain can occupy one third of the printed clauses and leave an arbitrary gap instance on the free variables. [Positive benchmark](../../branches/marked-planar-histograms-for-omitted-clause-parities.md) · [Recoding obstruction and gap-preserving chain](../../branches/recoding-cold-xor-loss-into-planar-pieces.md)
 
-[Source line 3431](../../STRATEGY.md#L3431)
+[Source line 3435](../../STRATEGY.md#L3435)
 
 Read the signed two-state cycle tables before enumerating shared parities. A trace test on at most four letters certifies loss histograms indexed by a fixed number of edge counts, even when the matrices themselves do not commute. Mark those counts in the positive planar determinant, then restore the private word by loss and index. When the trace varies with order, test a computable statistic of successive incidences. A single conflict count already recovers the original $6m$ guarantee for the opposite-promise wiring example. A proposal invariant under all wirings of the same types also misses passing private words exponentially on some connected YES instance. [Exact compiler, signed examples and scope](../../branches/counting-signed-edge-types-around-a-private-clause-cycle.md)
 
 Retire the coherent-start one-parity heat bath as a prescribed-time first-bit decoder on the connected corner family. At every original decoding penalty its limiting correct probability is at most $16/L$, even though it visits the correct value during a polynomial run. The general signed-input estimator still needs an operation that obtains the equilibrium response on both original promises. [Uniform obstruction and native recovery constants](../../branches/a-quantitative-reset-at-the-full-cold-decoding-penalty.md)
 
-[Source line 3437](../../STRATEGY.md#L3437)
+[Source line 3441](../../STRATEGY.md#L3441)
 
 Prioritize one global quantity on the directly printed gap formulas. At a fixed final-clause penalty $`2^{-256}`$ their source log partition is at least zero on YES and at most $-13m$ on NO, in bits. An additive $6m$ estimate is enough, and the full-cube loss histogram already computes it exactly at logarithmic character-interface width. Invest in an estimator that maintains this accuracy beyond that width on connected growing instances. Uniform packet-failure statistics now have such an opposite-promise counterexample through a linear number of rows, even at linear character-interface width. Use access to signed inputs when testing cold estimators. On proper distinct XOR packets, linearly many chosen scalar loss queries recover the charges and elimination gives the YES witness. [Matched failure data and cold partition gap](../../branches/uniform-packet-failures-on-redundant-xor-clauses.md) The counterexample with one leaking clause in a mostly disabled bank makes the gap per printed slot essential to this argument. [Finite-penalty proof and width-five controls](../../branches/finite-clause-penalties-on-neutral-path-parities.md)
 
-[Source line 3445](../../STRATEGY.md#L3445)
+[Source line 3449](../../STRATEGY.md#L3449)
 
 For the cold torus, score transitions between winding sectors on the complete native law. Independent target clipping gives vanishing total variation error at radius $(1+13t)w$. At that radius the best adaptive repair has the same 384 bits of log moment per column as the straight repair to within $`2^{-116}`$ bits. Periodic winding words obstruct polynomial moment through $(1+127/512)w$ edits. At $1.27w$, a separately scored interval proposal supplies those rare words well enough for the full reverse moment to approach one. Exact transport near $2w$ uses disjoint source fillings for fast paths and reads the remaining reversals on a single interval. Their residual masses compete for the same source atoms. [Exact mass allocations](../../branches/exact-winding-transport-at-twice-the-circumference.md) · [Rare-target scores](../../branches/short-winding-repairs-with-almost-unit-full-moment.md) [Straight repair and total variation](../../branches/straight-walls-on-the-cold-four-row-torus.md) · [Periodic profiles](../../branches/periodic-native-words-at-the-adaptive-winding-radius.md) · [Exact clipped atom scores](../../branches/rare-native-words-after-an-adaptive-winding-repair.md)
 
-[Source line 3449](../../STRATEGY.md#L3449)
+[Source line 3453](../../STRATEGY.md#L3453)
 
 Warm scalar-loss sampling with up to two chosen variable pins cannot supply the cold $6m$ log estimate on these connected hidden-sign packets, even with adaptive temperatures in $`[7/8,1]`$. Three-pin conditional means recover the ternary signs. Use this as a positive control for methods reading local labels or choosing pin sets, then test their ability to infer the cold partition on a source where the signatures alone leave a hard optimization. [Scalar sampling bound and three-pin recovery](../../branches/warm-scalar-loss-samples-with-local-pins.md)
 
-[Source line 3459](../../STRATEGY.md#L3459)
+[Source line 3463](../../STRATEGY.md#L3463)
 
 For warm signed XOR inputs, prepare sparse amplitudes on row subsets, compute their old-bit syndromes and erase the row labels by reversible decoding. At $7/8$, the absolute contribution of colliding subsets is bounded by the dual weight enumerator at $1/15$. A check on the rank of the cyclic neighborhoods makes the remaining local tree decoder sufficient on the selected degree-24 sheets. Exact private-row subtraction keeps the balanced-leaf parity measurement conclusive even when core register bits remain uncleared. [Warm preparation and exact overlaps](../../branches/preparing-warm-loss-records-by-coherent-syndrome-decoding.md)
 
-[Source line 3463](../../STRATEGY.md#L3463)
+[Source line 3467](../../STRATEGY.md#L3467)
 
 For supplied warm amplitude records, measure the scalar loss and test whether half the private-leaf Fourier bits are one. The central shell then forces even leaf loss. A smaller readout omitting $u$ private rows has conditional parity bias $`15^{-u}`$, which identifies a logarithmic omission threshold on this family. [Balanced leaf Fourier readout and exact spectra](../../branches/core-sign-parity-from-a-balanced-leaf-fourier-outcome.md)
 
-[Source line 3469](../../STRATEGY.md#L3469)
+[Source line 3473](../../STRATEGY.md#L3473)
 
 For deterministic scores, average each marked physical component and the incident crossing predicates over the same hard-block pattern. Disjoint read sets then factor. The resulting insertion recursion covers $`\eta\ge63/64`$ and preserves the original per-component selector caps. [Deterministic hard-block counts and physical scores](../../branches/deterministic-scores-for-hard-blocks-with-a-positive-crossing.md)
 
@@ -66,17 +66,17 @@ Keep the two temperature regimes as separate experimental controls. We have an e
 
 For binary observations, compare any proposed joint first-bit procedure against the three perfect matchings on a connected simple cubic graph. The two fixed rounds can be prepared together. The remaining matching uses positive OR throughout. Rejection from any two-round prefix takes exponential work even when the prefix law is exact. A uniform estimate of the joint first parity to additive $1/4$ would give SAT in BQP. [Construction and two samplable laws](../../branches/the-first-path-bit-from-three-binary-matchings.md)
 
-[Source line 3495](../../STRATEGY.md#L3495)
+[Source line 3499](../../STRATEGY.md#L3499)
 
 For a transition that needs a fresh draw at a printed prefix, test how it selects the matched parity word. The remaining formula tables already have an exact full physical sampler at any supplied prefix value. Generating the right word at a three-quarters cut gives the SAT readout, while the first bit at a $9/65$ cut is exponentially close to zero on either proper-clause promise. [Tail contraction and two cut fractions](../../branches/the-first-physical-parity-at-a-proper-matching-prefix.md)
 
-[Source line 3505](../../STRATEGY.md#L3505)
+[Source line 3509](../../STRATEGY.md#L3509)
 
 Use the two strictly positive likelihood rounds to test joint inference without postselection. Their separate full samplers are available on identical physical variables. The designated marginal still decides SAT below the proved fixed mismatch weight. For $`\eta\ge2^{-44}`$ use the exact joint physical sampler. Its clamped heat bath contracts even when linearly many tables reject zero. The unresolved penalty range lies below that threshold and above the cold reduction. [Exact joint sampler and OR-cycle control](../../branches/exact-sampling-for-two-positive-path-rounds.md) [Two positive rounds, the temperature bound and full single-round draws](../../branches/two-positive-rounds-on-the-first-physical-path-parity.md)
 
 Test a direct joint marginal algorithm on the two finite-penalty wirings. The switch chain gives the same first bit on both promises for long calibration runs. The balanced occurrence expander preserves their separation at fixed positive matching weight, including the microscopic error on a specified port. Computing this marginal on all encoded inputs to additive $1/4$ would put SAT in BQP. [First-edge proof and printable scopes](../../branches/a-fixed-soft-matching-reads-sat-with-expander-copies.md) [Physical penalty scale](../../branches/a-finite-copy-penalty-erases-the-first-path-readout.md)
 
-[Source line 3513](../../STRATEGY.md#L3513)
+[Source line 3517](../../STRATEGY.md#L3517)
 
 Recover signed rewards before pricing the two sectors. A planar dual partition handles frustrated interactions provided the common unary anchor and readout pin also admit a planar embedding. Compare both phase ratios against the full microscopic error $`Ke+4\,2^{-N}`$. The leading log odds are bounded by the capacity of any cut separating the readout from the anchor, scaled by $`d\theta`$. On the weighted corner of a fully frustrated grid, a local repair costs only $`\log 3`$ in the entropy bound. [Sector algorithm and separating cuts](../../branches/reading-a-planar-signed-cut-from-native-row-order.md)
 
@@ -84,57 +84,57 @@ For strong connectors on a free path or cycle, sum the sixteen-state interval ba
 
 For the registered corridor, draw the next two cells jointly when full moment matters. If independent endpoint draws are required, draw their conditional marginals from two copies pinned to the same prefix. The full log cost has optimal order $mB^2$ at weak connector strength $B$. To resolve a single printed connector, isolate the quadratic spacer covariances at crossed connectors and path boundaries before marginalizing later pairs. [Covariance count and sampler](../../branches/separating-physical-grid-pairs-at-one-repetition.md)
 
-[Source line 3521](../../STRATEGY.md#L3521)
+[Source line 3525](../../STRATEGY.md#L3525)
 
 Test joint order-blind marginals with the relative parities of disjoint frustrated cells. Correcting two corners pays only the local physical remainder. Backward conditional affinities and the Gram row sum price a menu even when its weights can use the full order. After logarithmic cell repetition, one shared majority decoder recovers all independent signs. For a guessed layout, absorb each strong square into a sixteen-state update. Scaling the rooted expansion before discarding its singleton terms bounds the physical mixed log differences by $`2^{-1800}`$ in row sum. A finite-chain correction and fixed-syndrome completion give an exact full draw in expected polynomial time. [Physical overlap bound](../../branches/relative-readouts-on-frustrated-physical-grids.md) · [Query costs and advice menus](../../branches/interrogating-the-order-of-a-frustrated-grid.md) · [Full physical update](../../branches/full-known-order-sampling-on-frustrated-physical-grid-cells.md)
 
 A sublinear unrestricted set cannot retain the $K/600$ decision margin. At smaller rates the physical corrections can add coherently even when the support has two equally weighted reference words. A geometric bound on chain deficits already prices the correction and gives an exact full draw at logarithmically many chains on the marked layout. Grouping distinct physical controls now realizes either sign of a cut interaction and encodes SAT on the free cycle bits. Logarithmic-width elimination of physical mark factors and strong readable unary rails give exact physical draws. On a nonplanar signed expander, the pair rewards alone now identify two complementary orientations. A verified signed Laplacian gap prices every minority set and allows an exact full sampler and deterministic relative counts around both poles. The SAT readout on two opposed matchings survives an arbitrary prescribed number of identical scalar spacer coefficients at every Boolean pin. On a public path per input size, degree $r+1$ suffices for the correct sector after normalization, and its input-dependent terms read at most eight named sites. The additional degree also controls physical ratios between tied maximizing orientations at the registered logarithmic strengths. The seven-window physical sampler requires only independent exactly uniform witnesses on its one raw input. A maximizing-orientation collision prices the rare fallback without a count. In the opposite direction a physical ratio coin removes the remaining witness bias. [Exact witness and microscopic sampling](../../branches/completing-uniform-witnesses-on-the-balanced-physical-template.md) Constant-gap readout on the resulting ordinary comparison bits would approximate the raw witness count. Test algorithms on that promised readout or on restricted incidence graphs where joint normalization can be certified. [Unconditioned witness odds](../../branches/which-native-witness-the-common-physical-template-returns.md) · [Balanced compiler](../../branches/near-uniform-sat-witnesses-on-a-common-physical-template.md) · [Constant-gap count reduction](../../branches/counting-sat-witnesses-from-constant-gap-physical-bits.md) Price the approximation error of a tractable orientation model on full draws. On the signed chain an exact leading exchange law pays exponential moment at fixed strengths. A computable quadratic field and exchange correction removes this cost on the demonstrated growing-strength sequence. [Full chain moment and corrected transfer](../../branches/the-full-cost-of-a-leading-signed-chain.md) · [Two-spacer field and literal checks](../../branches/a-physical-field-in-the-second-spacer-coefficient.md) Test joint inference algorithms on two opposed matchings with bounded alternating cycles. Local expansion gives a $1/128$ first-bit SAT decision even with exactly equal homogeneous sector counts. At the same strengths the all-order sampler applies below a smaller constant on the $`1/(a\theta)`$ length scale. [Short-cycle sampler and odds bound](../../branches/sampling-short-neutral-opposition-cycles.md) · [Bounded-cycle SAT reduction and full proposal cost](../../branches/a-sat-bit-on-bounded-neutral-matching-cycles.md) [SAT reduction and finite checks](../../branches/sat-from-row-order-on-neutral-matching-cycles.md) · [Signed pair interaction](../../branches/signed-pair-interactions-from-physical-row-order.md) [Sector count and density bound](../../branches/sparse-unrestricted-pairs-in-three-matchings.md) · [Physical odds and corrected sampler](../../branches/physical-bias-with-no-unrestricted-middle-pairs.md)
 
-[Source line 3527](../../STRATEGY.md#L3527)
+[Source line 3531](../../STRATEGY.md#L3531)
 
 For the balanced witness comparator, sum the actual zero-reference Hamming-ball masses over the normalized indices. On a unique all-one source the ball at $j-1$ costs at most $2r/n$ times its mass at $j$. Pairing near-reference states with the common witness and bounding both nonmaximal endpoints prices all stationary switch flows. A symmetric edit filter after a full draw at a transposed index attains the passage order. Apply the cutoff comparison with the source bits that the printer actually fixes, including the four free suffix bits in the powered comparator. [Tempering the reference count](../../branches/tempering-the-reference-index-of-the-physical-witness-counter.md)
 
-[Source line 3531](../../STRATEGY.md#L3531)
+[Source line 3535](../../STRATEGY.md#L3535)
 
 For the three hard binary matchings, summing all legal clause selections gives the old-word factor $`d_j+q^4`$ for $`d_j`$ true literals. On a connected high-girth test, every chart-invariant move changing at most $n/64$ truth variables stays below the passing density throughout polynomial time from fair with exponentially high probability. A global proposal can use the planted orientation on this control. Use signed-unate instances to check a single-variable implementation against the last-update bound. [Actual kernel and two controls](../../branches/truth-variable-heat-bath-under-three-matchings.md) · [Girth and time scale](../../branches/logarithmic-girth-for-the-truth-walk-barrier.md)
 
-[Source line 3549](../../STRATEGY.md#L3549)
+[Source line 3553](../../STRATEGY.md#L3553)
 
 For a disjoint family of defective boundary pairs, keep each four-entry table in the homogeneous reference. At a proposed open spacer, integrate the three colors along the imposed paths. This reduces the spacer rate to $`2\theta/5`$ and certifies the true marked correction even when an intact packet touches two different pairs. Consecutive defective packets introduce overlapping reference factors and need a new dependency estimate. [Pair tables and open-color calculation](../../branches/paired-boundaries-on-defective-guarded-quartets.md)
 
-[Source line 3553](../../STRATEGY.md#L3553)
+[Source line 3557](../../STRATEGY.md#L3557)
 
 Retire the helper-summed one-site heat bath from a fair old word as a universal verified generator. On guarded quartets, choosing false heads and accounting for their reverse selection halves the required reference block fraction. The full physical Barker update passes at a radius of $`37.75\%`$ using exact choices between two weighted old words. Use this family to check a candidate's update and its cost. Extending the move to residual clauses requires both a recognizable set of beneficial simultaneous edits and an efficient comparison of the two candidate masses. [One-site failure and literal reordering](../../branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md) · [Reversible crossing](../../branches/invariant-head-moves-on-the-guarded-quartets.md)
 
-[Source line 3559](../../STRATEGY.md#L3559)
+[Source line 3563](../../STRATEGY.md#L3563)
 
 For indexed quantum access to hidden XOR charges, distinguish passing the printed test from representing the physical loss distribution. The coherent query fractions for native passage and the thermal obstruction are about $0.067$ and $0.478$. Reading the full charge from the clauses and solving the visible equations already gives a perfect word on these inputs. The unresolved algorithmic step concerns the remaining signed clauses. [Exact indexed-access thresholds](../../branches/coherent-indexed-reads-of-signed-xor-clauses.md)
 
-[Source line 3567](../../STRATEGY.md#L3567)
+[Source line 3571](../../STRATEGY.md#L3571)
 
 On ordinary square grids, sampling the uniform affine fiber and then completing all microscopic variables exactly can require exponential work in the number of faces. A single switched rail biases a positive density of designated interior edge readings. Use the marked conditional sampler when a full grid law is needed. For the first marginal alone the constant estimate $1/2$ retains the proved $1/40$ error on the unpinned grid. [Uniform-fiber obstruction](../../branches/uniform-feasible-joins-on-the-neutral-physical-grid.md) · [Exact full correction and one-edge estimate](../../branches/physical-sampling-with-neutral-square-face-coordinates.md)
 
-[Source line 3571](../../STRATEGY.md#L3571)
+[Source line 3575](../../STRATEGY.md#L3575)
 
 For neutral affine evidence, look for independent generators whose supports are small and whose incidences on an orientation are bounded. A generator of support $b$ and at most $t$ local generators per orientation give exact physical sampling and deterministic relative scores when $`bt\le17`$. Up to logarithmically many other generators can be summed explicitly. Unit faces meet the bound on rectangles and tori for every boundary demand. The nonlinear gate construction still requires a method for comparing the multiplicities of two sectors. [Local-coordinate proof](../../branches/physical-sampling-with-neutral-square-face-coordinates.md)
 
-[Source line 3575](../../STRATEGY.md#L3575)
+[Source line 3579](../../STRATEGY.md#L3579)
 
 Test a joint inference method on the neutral opposed matching. Both first-bit sectors contain a known feasible word and share every Hamming energy, while their cardinalities already give opposite SAT decisions. In the four-variable control the gate scopes, arities and mask histograms agree, and both rounds have executable samplers. An additive $1/4$ estimate of the first physical parity across this construction would put SAT in BQP. [Fixed-scope entropy reduction](../../branches/sat-from-the-multiplicity-of-neutral-path-parities.md)
 
-[Source line 3583](../../STRATEGY.md#L3583)
+[Source line 3587](../../STRATEGY.md#L3587)
 
 Branch on a failed table to find a minimum feasible support. For logarithmically many required odd edges, suppress their removal temporarily and recover the original mass by degree-$`h`$ interpolation. Exact correction also gives a full draw. For extensive support, the grid with private ternary pairs gives an exponential moment bound for this tilt. A proposal for that regime needs to represent competing orientations of many pairs simultaneously. [Parameterized sampler and cost obstruction](../../branches/short-feasible-syndromes-on-the-physical-xor-path.md)
 
-[Source line 3593](../../STRATEGY.md#L3593)
+[Source line 3597](../../STRATEGY.md#L3597)
 
 Use the fixed consecutive equality matching when testing whether a method for disjoint tables composes. With one further round of disjoint ternary tables its first edge already reads SAT. Both single-round samplers are executable. Even a maximal coupling of their full draws agrees with probability below $`2^{-1598t}`$ on lists of $t$ encoded triples. A procedure that jointly updates the matched copies can instead be checked directly against the first-edge response. For two binary rounds the exact reference transfer supplies a deterministic control for physical log evidence and for a bit promised to have sufficiently extreme odds. [Matching construction and costs](../../branches/two-rounds-of-observations-on-the-physical-xor-path.md) · [Single-round samplers](../../branches/sampling-disjoint-tables-of-physical-path-parities.md)
 
-[Source line 3597](../../STRATEGY.md#L3597)
+[Source line 3601](../../STRATEGY.md#L3601)
 
 Use the fixed first-edge parity of the 24-output XOR path as the main decision test. The physical layout can be fixed by length. Compatible affine observations of width and degree three carry the entire formula. Either homogeneous reference already gives the required switch bias on these promised inputs. An input algorithm may therefore work on the weighted binary equations, or produce an old assignment and score it on the literal clauses. Full microscopic preparation is a sufficient route. A two-sided additive-$`1/4`$ response or a known inverse-polynomial chance of a verified word on every YES would imply SAT in BQP for a uniform polynomial-time quantum procedure. The separate hypothesis P = BQP would then imply P = NP. [Fixed-edge reduction](../../branches/sat-from-affine-observations-on-the-physical-xor-path.md)
 
-[Source line 3609](../../STRATEGY.md#L3609)
+[Source line 3613](../../STRATEGY.md#L3613)
 
 Track the two six-bit receiver words and four donor conditions per $Q$ site at successive native stopping times. Their summed lower survival probabilities protect another interval whenever they exceed the loss threshold by a linear margin. The initial profile clears it through time 33. Every later pass also needs a deficit in the recent input histories of *both* shores. [Two-parent renewal and deficit test](../../branches/both-incoming-sources-in-the-unit-rate-split-walk.md)
 
@@ -142,13 +142,13 @@ At a stopping time in the equal-rate walk, count the $Q$ sites having at least o
 
 Use the fixed pinned-site weight as a positive native control. At $w=1506$ it finds an exact printed word in linear expected work; the proof supplies the full generator and a bounded stopping charge. An independently resolved single row changes an old variable with probability proportional to its inverse fiber length. Late equal-rate tests must account for outside rows acting during that resolution. [Weighted drift](../../branches/site-dependent-failed-row-rates-on-the-split-expander.md) · [Local hitting law](../../branches/resolving-one-failed-row-on-the-split-expander.md)
 
-[Source line 3619](../../STRATEGY.md#L3619)
+[Source line 3623](../../STRATEGY.md#L3623)
 
 Estimate how much time a live tail spends with one of its own two receiving bits occupied during a downward charge excursion. A 380-state labelled-fiber comparison prices this quantity on every true microscopic word. A closure using independent sites loses a measured pair correlation by the first quarter-$`k`$ registered updates. Exchanging two independent trajectories across any balanced cut detects the loss even with a linear number of edits. An estimate of the charge-excursion probability on the actual passive process would bear directly on verifier passage. [Excursion bound](../../branches/receiving-pair-occupation-and-growth-in-the-native-split-walk.md) · [Literal pair events](../../branches/early-receiving-pair-correlations-in-the-native-split-walk.md) · [Information across cuts](../../branches/exchanging-two-native-walk-endpoints-across-a-balanced-cut.md)
 
 Match each $Q$ site to one outgoing $P$ receiver and count reactivations whose receiving cell previously had no core ones. Every cell recurrently clears under its own marked clocks, and these reactivations are necessary over a long surviving window. Given core outcomes, local-site tags and registered flags, the auxiliary posterior factors exactly across $P$ sites. This permits direct evaluation of terminal passage along a sampled public path. [Matched-cell renewal and true flows](../../branches/clearing-and-reseeding-matched-sites-in-the-native-split-walk.md) · [Registered core transcript](../../branches/native-split-passage-from-the-observed-core-transcript.md)
 
-[Source line 3627](../../STRATEGY.md#L3627)
+[Source line 3631](../../STRATEGY.md#L3631)
 
 For sampling the complete re-split law, a legal repair path from the passive initializer loses a positive density of thermal guard patterns at every possible read time. Any proposed correction that retains the visited centers must account for the missing $01$ pairs on the second guard. For native verifier passage, continue to price core transfers into empty receivers. Exact witnesses have no marked guard pairs. [Pathwise restriction and true target density](../../branches/irreversible-guard-pairs-in-the-native-split-walk.md)
 
@@ -158,35 +158,35 @@ The original repair has no moves at quiet clones. Restoring its forced Gibbs rev
 
 A drop to $`\delta(\beta)k`$ active core sites is now sufficient for high-probability native passage in a further linear number of equal-rate printed updates. The guard drift also handles histories with intermittent core activity using the observed arc failures, core descents and two first pin failures. For a positive result from the passive law it suffices to show access to this sparse region. A proof of rare passage still needs to control the larger set of possible passing states with fewer than $b$ active sites per shore. [Exact drift and two density scales](../../branches/passage-after-core-activity-drops-in-the-split-expander.md)
 
-[Source line 3643](../../STRATEGY.md#L3643)
+[Source line 3647](../../STRATEGY.md#L3647)
 
 Use the exact joint table draw as a control for a proposed approximation to one round of observations. For opposed pairs, splitting the two parity lists independently costs exponentially even with polynomially many product charts. The optimal finite product mixture is characterized by a partition of the orientations. Use the exact collision formula to evaluate a random hash partition. When its bins can be enumerated, sample one bin from the target, reweight it by its local score sum and draw the two lists independently within it. Use independent draws from the physical tilted law to choose the first word and accept a second in the same bin, restarting with probability $1/(2j)$ after miss $j$. This implements the optimal weights for that partition. A prefix with $t$ shared bits gives an executable comparison with cost $`2^{m-t}`$. For overlapping binary relations, first compute their connected components and the two possible orientations of each free component. [Joint sampler and product bounds](../../branches/sampling-disjoint-tables-of-physical-path-parities.md) · [Hash and small-bin guarantees](../../branches/hashing-and-scoring-bins-of-physical-orientations.md)
 
-[Source line 3653](../../STRATEGY.md#L3653)
+[Source line 3657](../../STRATEGY.md#L3657)
 
 The first edge of the unsigned 24-copy path now supplies a fixed SAT decision observable on every original private-edge order. Test a proposed inference procedure on compatible affine observations of width and degree three. Within either homogeneous selector reference the loss gap is already enough to read the switch, so the initial constructive test can use independent biased syndrome bits conditioned on the supplied binary linear system. A uniform response within total variation $1/4$ on both promises suffices. For a coarse score of the full observations, row width two admits signed-component sums and column degree two admits a minimum join. The case when both are three already encodes the SAT gap. [Construction and scope](../../branches/sat-from-affine-observations-on-the-physical-xor-path.md)
 
-[Source line 3657](../../STRATEGY.md#L3657)
+[Source line 3661](../../STRATEGY.md#L3661)
 
 Prioritize construction of a verifiable old center word on the complete doubled SAT image. At the specified fixed-strength packet order the passive sector is exactly samplable on both promises and the full physical law is exactly samplable on NO. The true YES center distribution passes the old test with probability $1-o(1)$. A generator can spend almost all its probability elsewhere provided it returns loss below $gs$ with known inverse-polynomial probability on every YES. Uniform polynomial time, a literal old-clause check and independent repetition then suffice for SAT in BQP. P = BQP would supply the separate final inclusion. Keep the alternative additive $N/64$ full log-partition test only for methods that return values on both promises. [Free centers and partition contrast](../../branches/checking-the-free-copy-of-the-augmented-endpoint-ring.md)
 
 Retire supplying an exact first mask and completing with the passive center conditional. Its success bound $`2^{1-125m}`$ holds for every mask. Keep the exact passive draw as an initial distribution for a different update law. The paired-expander hitting bound retires uniform failed-clause repair on all proper frontends and on the complete gap reduction that retains those templates. The unresolved ternary case requires mandatory additional occurrence splitting. [Repair theorem](../../branches/failed-clause-repair-on-a-paired-bipartite-expander.md) Uniform satisfying words of a greedy printed-clause forest already have success below $(7/10)^k$ on a connected proper frontend. A forest built after binary implication contraction and exact support grouping also has exponentially small passing probability. Resolving opposite uses of a private third bit before selecting tables gives a perfect word on the second example. Test additional source reductions by the loss of their lifted word on other connected satisfiable inputs. Continue a rule if it gives a uniform lower bound on actual passing. Move on from a rule if a connected YES family traps it above the threshold throughout every polynomial budget. An obstruction to finding a *perfect* word alone leaves this decision open. [Passive residual](../../branches/passive-completion-after-supplying-the-entire-port-mask.md) · [Printed forest and exact implication control](../../branches/sampling-a-forest-of-printed-sat-clauses.md) · [Contracted table forests and the resolved pair](../../branches/sampling-clause-forests-after-signed-implication-contraction.md)
 
-[Source line 3663](../../STRATEGY.md#L3663)
+[Source line 3667](../../STRATEGY.md#L3667)
 
 For cold dispersed Fano ports, remove the two terminal gates of each intervening winding network. Independent flips of the resulting pair and singleton parts bound the true binary interaction uniformly in the bridge size. Large bridges can be sampled through reference arrays with one conditional draw and a common port update. For a balanced three-terminal block the repeated-lead and single-lead pair sensitivities are below $0.350$ and $0.163$ before smoothing. Use the resulting uniform native sampler for comparisons on cubic incidence graphs. For larger or differently pinned components, test the measured influence sums of their full port tables. [Three-terminal calculation](../../branches/three-lead-junctions-on-cold-native-fano-graphs.md) [Four-leg comparison and exact port update](../../branches/separating-cold-dispersed-fano-stars-by-native-bridges.md)
 
 When the private field changes at a three-lead junction, remove the whole factor and compute one neighboring marginal and two conditional odds in the residual graph. Multiplying a child unary by one actual row of the removed factor controls the response even when the neighbors remain correlated. All private fields pass the resulting deletion test at $t=1/64$. For changes to an exposed packet, measure this response and its binary slices on the literal contracted table. [Junction deletion and native controls](../../branches/sampling-three-lead-fano-junctions-with-local-fields.md)
 
-[Source line 3669](../../STRATEGY.md#L3669)
+[Source line 3673](../../STRATEGY.md#L3673)
 
 For dispersed pinned ports, eliminate each shared exterior first and retain the eight native body fields per vertex. At one eighth the resulting heat bath has exact coupling from the past. A binary deletion tree extends deterministic relative counting and exact rejection sampling to $`t>(3-2\sqrt2)^2`$. A proposal that separates the same two matched port lists faces an exponential native moment even at one eighth. [Algorithms and the measured port correlations](../../branches/eliminating-exteriors-on-dispersed-cubic-fano-ports.md)
 
-[Source line 3675](../../STRATEGY.md#L3675)
+[Source line 3679](../../STRATEGY.md#L3679)
 
 For a pinned full-law proposal, compare the compatible violation lower bound to the number of pinned ones and count only free Booleans on the rare enumeration branch. That test certifies all zero pins and $`3\gamma m/4`$ one pins on a gap-NO input. Use the connected always-NO padding as a control before treating positive pins as a way to condition an unpinned sampler. A sample from the warm conditional there supplies an old word whose loss can be checked directly. [Certificate and conditional search reduction](../../branches/conditioning-an-always-negative-sat-ring.md)
 
-[Source line 3681](../../STRATEGY.md#L3681)
+[Source line 3685](../../STRATEGY.md#L3685)
 
 For the benchmark, measure the first late near-unanimous return and any earlier passing raw word. Once either label has all but $`10^{-50}N`$ selectors, the work and color conditions can now be discharged at every original strength. A likelihood comparison covers every report through an exponential interval. The remaining decision concerns which region the cold trajectory reaches and how it behaves while both populations are extensive. [Whole-path comparison](../../branches/confinement-after-a-late-selector-phase-entrance.md) · [Both observable basins](../../branches/both-cold-selector-basins-at-every-benchmark-strength.md)
 
@@ -200,7 +200,7 @@ For the ordered cycle, condition on first-ring bins of exterior selector neighbo
 
 On the site-ordered cycle, test candidate mixed entrances against the number of minority template labels in each square at fixed coordinate residues modulo three. This excludes both explicit $8N/9$ words through logarithmic time from microscopic zero, even when an observer fits the orientation separately in growing squares. A candidate with a small floor, including a near-unanimous word, needs an independent entrance estimate. [Residue comparison and labeled-probe control](../../branches/entrance-to-periodic-mixed-selectors-from-microscopic-zero.md)
 
-[Source line 3695](../../STRATEGY.md#L3695)
+[Source line 3699](../../STRATEGY.md#L3699)
 
 On the trailing-cover cycle, measure which distinct selectors wrote one in the last eleven discrete sweeps. From the same honest prefix through $`\log16`$, choosing zero or one on later selector rings yields opposite passage probabilities while preserving every raw, gate and color update rule. The adaptive private-row comparison gives exponential exclusion through $`\log30`$ at $`\gamma=1/3500`$. Early writes survive the reversal in enough distinct shear branches to meet the discrete spatial test at every regular root through 125 sweeps. Test whether the honest updates build an extensive active three-core capable of supporting native passage. [Spatial test and equilibrium separation](../../branches/spatial-precursors-through-the-cold-selector-reversal.md) Its recent Boolean history can distinguish a settled tied vote from an immediate reversal. [Native deadline and actual flips](../../branches/adaptive-private-rows-through-the-cold-reversal.md) · [Indexed Boolean readout](../../branches/recent-boolean-histories-of-cold-selector-votes.md) · [All-strength three-core test](../../branches/three-core-occupation-at-all-cold-cycle-strengths.md) [Clock comparison and continuation test](../../branches/recent-selector-writes-before-a-cold-cycle-pass.md)
 
@@ -208,73 +208,73 @@ Use a fixed-budget success probability when assessing polynomial restarts of the
 
 Track the size of instantaneous active components as well as total selector activity on the positive cycle. Joint microscopic vote bounds limit errors after the reversal. The disagreement-edge count, the free group generated by the two linear shears, and expansion force earlier occupation in components larger than any prescribed $`s\le10^7`$ at a late pass. Selecting only late visits lacking that occupation gives exponential full second moment. [Native event and proposal cost](../../branches/active-components-before-a-late-cold-pass.md)
 
-[Source line 3713](../../STRATEGY.md#L3713)
+[Source line 3717](../../STRATEGY.md#L3717)
 
 For partial XOR observations, test the retained Laplacian against the rational gap $1/5$. This accepts all masks admitting edge-disjoint three-step retained detours. Keep both values of every missing output in its physical work table. A four-cycle calculates the extra parity error caused by thermal parent differences along a detour. [Partial physical sampler](../../branches/physical-xor-sampling-with-an-extensive-set-of-free-outputs.md)
 
-[Source line 3731](../../STRATEGY.md#L3731)
+[Source line 3735](../../STRATEGY.md#L3735)
 
 Compute the eight complementary native costs by orienting the conflicts for each core setting. In the chosen embedding let $u,v$ be the crossing pair coefficients and $q$ the four-sign coefficient. A planar disk can match all eight costs exactly when $`2q=|u+v|-|u-v|`$. Replacing the quartic coefficient by that right-hand side divided by two incurs uniform error $`\delta`$, its absolute change. Recover signs by planar matching and optimize the actual exteriors for those signs. The word costs at most twice the summed errors above the coherent optimum. Use that bound or the literal score when comparing with the calibrated passing allowance. [Proof, literal fixtures and constructor](../../branches/four-class-fano-costs-in-a-planar-disk.md)
 
 Use the minimum $D$ over compatible planar embeddings before comparing the $2D$ certificate with the allowance. The printed-row solver's best-orders option recovers the rotation, planar minimum, sign word and scored native loss. If this best embedding still exceeds the allowance, the remaining questions are the actual reconstructed cost and the treatment of crossing cells outside the disk replacement. [Polynomial common-embedding optimizer](../../branches/choosing-compatible-four-terminal-boundary-orders.md)
 
-[Source line 3737](../../STRATEGY.md#L3737)
+[Source line 3741](../../STRATEGY.md#L3741)
 
 When the planar sharing incidence has bounded arity, price the least expensive residue of table ranges in breadth-first distance and minimize the surviving bands. Use the reported coherent lower bound and the scored native word. A per-period guarantee $N/(19L)$ handles perfect inputs even with extensive disk error. Charge the packet counts of omitted large cells before using this criterion. A single biconnected cell can conceal the full hard source. For the native Gibbs law of the unshared chain, propagating the articulation bit at a cut gives its exact conditional transition. Independent intervals require $`d(1-\eta)^2=O(\log k)`$ for polynomial variance. [Printed band decoder](../../branches/minimizing-native-fano-loss-on-planar-bands.md) · [Large-cell hardness](../../branches/a-single-relayed-fano-sharing-component.md) · [Thermal cuts](../../branches/independent-bands-of-native-fano-articulations.md)
 
-[Source line 3745](../../STRATEGY.md#L3745)
+[Source line 3749](../../STRATEGY.md#L3749)
 
 Target verified free-copy loss in the augmented ring. On YES, producing just the second-center word within the proved occurrence-weighted error budget suffices. The complete NO sampler on one packet order is a control. An exact endpoint mask followed by a passive residual gives an exponential center importance cost, so evaluate a proposal at the old clauses before assigning it credit for the endpoint signal. The scalar alternative is a full log partition accurate to $N/64$ bits against an evaluable passive reference on both promises. [Free-copy verifier and log-partition test](../../branches/checking-the-free-copy-of-the-augmented-endpoint-ring.md) · [Exact passive and NO sampler](../../branches/passive-and-no-sampling-on-the-augmented-port-window.md) · [Cost of passive completion](../../branches/passive-completion-after-supplying-the-entire-port-mask.md)
 
-[Source line 3757](../../STRATEGY.md#L3757)
+[Source line 3761](../../STRATEGY.md#L3761)
 
 A smaller measurement target is the scaled mean conditional log odds along the prescribed path that switches the pinned ports from zero to one. The two endpoint mass bounds give a decision gap of at least 7/16. Target additive error $1/8$ on both promises; the zero end already admits exact sampling, including its unrestricted residual copy. [Exact cold completion](../../branches/exact-completion-at-a-cold-port-anchor.md) · [Single-port decision reduction](../../branches/reading-sat-through-one-port-log-odds.md)
 
 Use a phase-changing update or a direct estimator of the released port when testing cold initialization. Exact mask normalizers and raw-only biases preserve the exponential selector-shell barrier, even for updates touching all but $N/4096$ selectors. Exact passive probabilities make the full-path threshold return NO on both promises. [Selector movement and single-bit comparison](../../branches/tempering-over-port-masks-and-reading-passive-odds.md)
 
-[Source line 3767](../../STRATEGY.md#L3767)
+[Source line 3771](../../STRATEGY.md#L3771)
 
 Try signed symmetries that preserve the previous pins and the current clause. Every pair moved to a different pair of this clause is extensible, since an impossible opposition would be unique. Marking the clause and candidate pair in the bounded-degree colored incidence graph reduces this orbit query to bounded-degree graph isomorphism. Any two distinct candidates contain an extensible pair on a viable residual, giving $2^b$ deterministic leaves or survival at least $(2/3)^b$ with uniform guesses. A coupled expander family now needs zero guesses even after arbitrary literal switches. A tagged linear chain makes the specified asymmetric fallback exponentially unlikely to pass. A second lift now admits a recovered zero-guess schedule even though a coordinate slice of its shared-site projection encodes independent sets. A guess-free path using $q$ moved-pair certificates covers at most $2^q$ affine pieces when unrolled. This distinguishes the amount of certified work from the number of unresolved branches. [Nonlinear lift and cover bound](../../branches/residual-symmetries-on-a-nonlinear-nae-projection.md) [Signed orbit test and both families](../../branches/orbit-certified-pairs-in-signed-nae-sources.md) · [Luks's bounded-valence algorithm](https://ix.cs.uoregon.edu/~luks/iso.pdf)
 
-[Source line 3777](../../STRATEGY.md#L3777)
+[Source line 3781](../../STRATEGY.md#L3781)
 
 Test the route to a favorable histogram law as well as its stationary importance cost. Flattening all raw Hamming weights on the balanced signed expander gives an equilibrium bound of $n+1$, yet the conditional distribution inside each shell still creates an exponential obstruction from zero. The true control-to-control variation of a literal private pair resolves the small concentration margin at the largest passing threshold. [Crossing proof](../../branches/flat-hamming-weights-on-the-physical-expander.md)
 
-[Source line 3787](../../STRATEGY.md#L3787)
+[Source line 3791](../../STRATEGY.md#L3791)
 
 Put the leading effort into choosing a pair of opposite evaluated literals in each original NAE clause using information from clauses that share variables. The two-word cover and compatible connector templates are available in linear time. For proposed pairs, check signed graph consistency and the physical assignment it yields. With noisy choices, minimize mean signed-edge SDP error $d$, round by a random hyperplane, and check the actual source clauses. Error $`d\lt g_F^2`$ by inverse-polynomial slack gives a polynomial-time below-gap constructor at source NO gap $`g_F`$. This test stays inexpensive on the original source before expansion into physical sites. Keep a rule that achieves the threshold on a coupled family without planted witness labels. An explicit satisfiable family with extensive frustration defeats a universal low-error claim for that rule. The SAT problem survives in selecting the pairs. [Compatible tables](../../branches/rowwise-projections-of-a-ternary-cover.md) · [Quantitative test](../../branches/rounding-a-pair-of-covering-words.md)
 
 The Gram maximizing the total signed triangle cut recovers both earlier witness controls. It also has a strict failure on coupled satisfiable inputs: three primary pairs per block have correlation $-1/2$ against alternatives $-1/8$, yet together form an odd cycle. At that selection the subsequent source edge relaxation has mean error $1/28$. Evaluate a different choice or a directly rounded raw word on these clauses. [Exact certificate and scope](../../branches/when-the-global-nae-gram-selects-an-odd-cycle.md)
 
-[Source line 3793](../../STRATEGY.md#L3793)
+[Source line 3797](../../STRATEGY.md#L3797)
 
 For physical cubic contacts, score the shared core word by its number of perfect private completions. This gives the line-graph weight $`256^{-M}`$, where $M$ counts monochromatic stars. The true core law differs pointwise by at most an $`\exp(1100\lambda k)`$ factor and an exponentially small passive correction. Any fixed-strength polynomial-cost refinement must price the remaining thermal and bridge corrections. [Core law and sampler](../../branches/physical-completion-from-the-cubic-gram-cores.md)
 
 On cubic contacts use a rational distribution on perfect matchings with uniform edge marginal $1/3$ to construct equilateral triples. A single common perpendicular direction for auxiliary vectors gives a constant passing probability at fixed gap. Releasing private helper defects remains necessary to approximate the physical law. [One hyperplane on every bridgeless cubic contact graph](../../branches/hyperplane-words-on-cubic-nae-contacts.md)
 
-[Source line 3799](../../STRATEGY.md#L3799)
+[Source line 3803](../../STRATEGY.md#L3803)
 
 On signed quotient rows, optimize head usage and orientation together when a supplied row order has logarithmically many active sites. At fixed matching deficiency enumerate transversal bases and solve the signed subproblem on each. A price-independent collection of matroids or matched subformulas can require $2^k$ choices even on a chain with constant width. Score the lifted original rows after choosing the certificate. [Joint representative algorithms](../../branches/choosing-parity-consistent-pseudoforest-representatives.md)
 
-[Source line 3803](../../STRATEGY.md#L3803)
+[Source line 3807](../../STRATEGY.md#L3807)
 
 For a supplied opposed-pair history, recompute the maximum-weight matching on its actual quotient. On proper occurrence-split guards, rank $r$ pays the forced rows, unavoidable matched penalties and omitted weight together. The unit certificate is $`\lfloor r/3\rfloor`$ and the weighted certificate uses that many largest work-row costs. For designated guard-only histories also price the excess work slots above three. The native-loss bound is sharp on consistent histories, so longer prefixes require a structural guarantee on the chosen pairs. [Matching on the contracted source](../../branches/counting-unmatched-rows-after-nae-pair-contractions.md)
 
-[Source line 3807](../../STRATEGY.md#L3807)
+[Source line 3811](../../STRATEGY.md#L3811)
 
 Test whether changing earlier pairs is essential to a proposed source-word repair. On two rails a linear-radius common-word test usually leaves a minimum loss of $4L$, yet erasing two selected equations permits a one-loss repair. On a second source, logarithmic lookahead and erasing up to $`\lfloor q/54\rfloor`$ selected pairs still leave every repair above the threshold with exponentially high probability. Traversing the printed equality relations first recovers witnesses on both sources. [Bounds and controls](../../branches/a-gap-robust-incidence-lookahead-obstruction.md)
 
 Use the connected opposed-pair chains to screen source-pair rules. Feasibility of every selected prefix and uniform choice of its next pair give exponentially small success, even under optimal adaptive clause order. On the round order, existential lookahead over fewer than $2k$ clauses still has exponential completion cost. Both the repeated-scope and linear incidence examples have a recoverable common witness. [Construction and positive controls](../../branches/greedy-opposed-pairs-on-a-connected-nae-source.md) On the wired chain a common-word incidence test needs radius $4L+2$ for certain completion. Repairing at most one occurrence leaf per core clause already gives a passing word. Test repairs against the actual ordinary loss whenever added constraints dilute the threshold. [Radius threshold and repair](../../branches/incidence-lookahead-on-wired-nae-clauses.md)
 
-[Source line 3817](../../STRATEGY.md#L3817)
+[Source line 3821](../../STRATEGY.md#L3821)
 
 Use the raw clause test to evaluate a quantum or classical generator on the complete physical reduction. The passive shell rules out polynomial escape by small stationary updates from the proved initializations and a unique inverse-polynomially gapped local ground state with pointwise-accurate raw readout. Both conclusions have an explicit reoriented complete family. Prioritize a clause-informed nonlocal move or initialization with verifiable pass probability. Keep exact clamped completion for scoring and structured conditional sampling. Success on every YES with inverse-polynomial probability puts SAT in BQP for a uniform quantum circuit and would give $P=NP$ under the external premise $`P=\mathrm{BQP}`$. [Complete-image criterion](../../branches/completing-raw-words-on-the-full-spin-reduction.md) · [Scope of the shell obstruction](../../branches/passive-start-raw-word-chains.md)
 
-[Source line 3837](../../STRATEGY.md#L3837)
+[Source line 3841](../../STRATEGY.md#L3841)
 
 For hidden signs on the physical equality path, separate the pointwise cost from the second moment. In the homogeneous active law the all-correct threshold $`-n\log_2(1-p)`$ is sufficient for bounded pointwise ratio with constant unread slack, and a clipped binomial count prices every layer. The active bounded-second-moment threshold is $`2pn+O(\sqrt n)`$. On the full ring the all-correct word already rules out a $1.46p$ unread fraction for pointwise domination, while concentration of the actual error count excludes fractions above $9p/4$ for polynomial moment. Clamped correction histories give a physical pointwise construction at $`\lceil pn\rceil`$. To narrow the physical interval, compare ordered rare words that share an error count. [Active pointwise threshold](../../branches/pointwise-sign-reads-on-the-thermal-path.md) · [Physical converse](../../branches/sign-queries-on-the-fixed-physical-path.md) · [Physical scorer](../../branches/scoring-a-capped-physical-path-sampler.md)
 
-[Source line 3841](../../STRATEGY.md#L3841)
+[Source line 3845](../../STRATEGY.md#L3845)
 
 Use independent groups of ternary small-bias seeds for the frustrated triangle start at $t=1/3$. Balanced marginals bound the minimum likelihood and the character estimates control its fluctuations on every singleton mask. This gives an evaluable polynomial-time start of optimal seed order. The remaining seed question is the sharp leading constant for uniform algorithms. [Explicit generator](../../branches/explicit-defect-seeds-on-triangles.md) · [Nonuniform optimum](../../branches/seeded-defects-on-frustrated-triangles.md)
 
@@ -282,13 +282,13 @@ For the complete physical reduction, direct the construction effort to the raw s
 
 To price an interactive full-law proposal, compare the target with the product of the proposal's own output marginals. A balanced selector cut then yields an event typical under the target, exponentially rare under the product, and of probability at least order $1/B$ under a proposal of moment $B$. This directly charges initial entanglement and expected communication, including rare feedback branches. [Information bound](../../branches/communication-across-physical-selector-cuts.md)
 
-[Source line 3849](../../STRATEGY.md#L3849)
+[Source line 3853](../../STRATEGY.md#L3853)
 
 For a cluster proposal on connected frustrated blocks, test the position of each initial violation as well as its total energy. On a chain of odd triangles the discrepancy in a specified singleton location decays by $(1-t)(1-t/2)$ per sweep. Drawing every initial location uniformly kills this discrepancy and makes bridge equilibration set the required sweep count. [Full active moment](../../branches/cluster-recoloring-on-a-frustrated-cactus.md)
 
 When testing sampler hardness on a complete gap image, check whether a removable part alone accounts for the measured variance. A connected XOR addition of $`\omega(\log M)`$ vertices suffices for superpolynomial physical cost against polynomial decomposable proposals at the proved edit density even when the added clause fraction vanishes. To test a constructive SAT sampler, sample these output-first packets conditionally and measure the cost on the old source. The physical clean-event proof can be reused locally without a factor exponential in the old variable or selector count. [Local selector and ring comparison](../../branches/local-clean-xor-padding.md)
 
-[Source line 3855](../../STRATEGY.md#L3855)
+[Source line 3859](../../STRATEGY.md#L3859)
 
 The cold positive cycle already accumulates more than $N/4$ active-selector time between $`\log3`$ and $`\log384`$. For a late-phase prediction, control the ties or evaluate native loss directly during the reversal. Almost every strict vote agrees with the local majority late, yet a balanced affine stripe can keep every spin if ties preserve the incumbent. [Microscopic excursion and stripe control](../../branches/selector-votes-through-the-cold-pin-reversal.md)
 
@@ -298,33 +298,33 @@ When a cold proposal can repair its word, count the false clauses forced by the 
 
 For late native loss on the positive cycle, measure the accumulated active-selector time in the eleven sweeps before a proposed pass. A low-loss word requires more than $n/20$ units of active-selector time, up to an exponentially small trajectory error. The cold process already exceeds this level from 13 through 14.4144259… sweeps. For fixed $`\gamma<2e^{-42}`$, untouched raw triples keep every word from passing through time 14 even on paths meeting the occupation requirement. At a stopping time chosen to detect entry into the active region, eight units of fresh updates recover the private-weight band from any entry state. On the trailing-cover order, a lower bound on the chance of a small subsequent discounted inactive occupation then gives a lower bound on the chance of passing. [Predictable clock counts and restart proof](../../branches/selector-occupation-in-the-joint-scan.md)
 
-[Source line 3865](../../STRATEGY.md#L3865)
+[Source line 3869](../../STRATEGY.md#L3869)
 
 For a candidate using a hidden separator, measure what it encodes after the raw exterior is revealed. On the buffered joined layout, lifting the candidate's posterior to target draws costs at most $`\log B`$ nats of relative entropy when its full moment is $B$. The separator must then carry at least $`I_\pi(X;Y\mid Z)-\log B`$ nats about each measured block, with $`I_\pi(X;Y\mid Z)=\Omega(n)`$. On proposal draws the sharp entropy cost is $`\Theta(n/B)`$. Turning the matching distributional construction into a sampler would require evaluating or sampling its target conditionals. [Hidden separators and exact-marginal control](../../branches/information-between-joined-source-blocks.md)
 
 For a candidate dense pairwise source, test the ratio of the four even to four odd probabilities on raw triples with a fixed exterior. Three adjacent trailing clauses force that ratio away from one on a legal joined-expander layout. The four-row reflection excludes even $`e^{cn}`$ whole-draw pairwise components on this same physical layout. For a constructive proposal, test local auxiliary choices or an explicit three-body factor and price their normalized joint draw on the full source. [Three-site obstruction](../../branches/a-three-body-obstruction-to-dense-pairwise-source-laws.md) · [Mixture bound and exact product construction](../../branches/four-coupled-words-for-dense-pairwise-mixtures.md)
 
-[Source line 3875](../../STRATEGY.md#L3875)
+[Source line 3879](../../STRATEGY.md#L3879)
 
 On the joined expanders, independent per-edge probabilities and a polynomial menu of complete bond settings both leave exponential physical importance cost. For a joint bond law, charge the shared seed entropy and the conditional divergence from the product of edge marginals against the $`\Omega_t(n/B)`$ physical requirement. An exact active bond draw attains the information order for the active target. The local cycle-rank correction gives an exact active conditional control on a fixed packing. [Edge-specific obstruction](../../branches/edge-specific-bonds-on-joined-expanders.md) · [Omitted cycle space](../../branches/omitted-cycle-rank-and-exact-active-sampling.md) · [Information cost](../../branches/correlated-bonds-on-joined-expanders.md)
 
 For a proposal that corrects cycle weights inside pieces, compute the omitted cycle rank $b$ before running global rejection. When $b$ and the largest local cycle rank are logarithmic, a sum over cycle-space cosets evaluates the normalized active spin probability exactly. Every bounded-size packing on the joined expanders costs exponentially many trials for this rejection rule. [Cost criterion](../../branches/omitted-cycle-rank-and-exact-active-sampling.md)
 
-[Source line 3881](../../STRATEGY.md#L3881)
+[Source line 3885](../../STRATEGY.md#L3885)
 
 Balance the endpoint weights by a common visible tilt when testing three copies of a fair bit. In the binary model the other six words then carry at least $9/10$ of one endpoint weight. Undoing the tilt bounds squared affinity by $12/17$ at every hidden rank. The real self-dual Lorentzian relaxation attains $3/4$. The binary supremum remains open. [Exchange and tilt](../../branches/binary-three-site-exchange-gap.md#balancing-the-endpoint-weights)
 
-[Source line 3885](../../STRATEGY.md#L3885)
+[Source line 3889](../../STRATEGY.md#L3889)
 
 Concentrate sign construction on the fully shared positive cubic block system. For systems with a private fourth in every block the earlier ternary matching algorithm applies. For $`h>0`$ fully shared blocks the constructive loss bound is one face per such block. The native gap can survive in a linear incidence system in which **all** blocks are fully shared. The incidence kernel over $`\mathbb F_3`$ gives a measurable target: a codeword with fewer than $gn/2$ zeros gives a checked below-gap word on $n$ sites. Test input-dependent choices across several rank-three checks together, including attempts to repair zeros with the original clauses. On the hard image each separate check projection is already maximal on YES and NO. A small random span has exponentially small chance of reaching the high-weight target, and bounded-support moves can be absent even on perfectly satisfiable high-girth examples. [Regular gap](../../branches/cubic-monotone-four-site-sat-gap.md) · [Codeword decoder and stopping tests](../../branches/high-weight-words-in-the-cubic-ternary-kernel.md)
 
-[Source line 3889](../../STRATEGY.md#L3889)
+[Source line 3893](../../STRATEGY.md#L3893)
 
 For zero-visible-block terminal samplers with arbitrary joint hidden weights, retire the search for a universal physical obstruction at a sublinear cut-rank deficit on the 24-copy path. Overlapping dependencies allow $`g\le c_\epsilon n`$ with a polynomially evaluable conditional and joint $`D=1+O(n^{-2})`$. Test the fixed-fraction gap to $n/2400$ or the cost of constructing the exterior law. [Overlapping dependency theorem](../../branches/overlapping-dependencies-for-thermal-xor-outputs.md)
 
 Use the signs when constructing global moves. On a hidden balanced gauge, every unsigned library with at most $`2^{n/9}`$ templates admits a signing defeating an invariant search from zero at original strengths. Selecting a polynomial library after reading $b$ bits of signing information faces the same bound when the union of its $2^b$ possibilities meets this size condition. Even an unsigned sparse graph of raw neighbors that vary with the current word admits an adverse signing. [Physical menu bound](../../branches/unsigned-move-menus-on-a-hidden-gauge.md)
 
-[Source line 3897](../../STRATEGY.md#L3897)
+[Source line 3901](../../STRATEGY.md#L3901)
 
 The thermal XOR rank test has a positive answer at a square-root deficit. Use the incidence-forest conditional given the physical exterior. It gives $C,D=1+o(1)$ even at deficits of order $`n/\log n`$ with sufficiently small fixed prefactor, where $n=24k$. Focus any stronger rank obstruction on larger deficits or on restrictions on the joint hidden law. An exterior proposal with moment $M$ lifts to the whole ring at cost at most $(1+o(1))M$ in this range. [Thermal construction](../../branches/forests-for-thermal-xor-outputs.md)
 
@@ -336,105 +336,105 @@ For choices made before a whole XOR block, compare expected private label entrop
 
 For adaptively reselected terminal proposals, count the number of segments and their label alphabet. The 24-copy path requires order $`k/\log R`$ segments even if switching times use the emitted bits. At that scale arbitrary target chunk tables already suffice to encode the physical law to bounded cost. A constructive sampler must obtain those tables or an adequate approximation from the clauses at the claimed cost. [Stopping bound and conditional-table benchmark](../../branches/refreshing-terminal-laws-on-the-xor-path.md)
 
-[Source line 3909](../../STRATEGY.md#L3909)
+[Source line 3913](../../STRATEGY.md#L3913)
 
 On the Margulis XOR sampler, a bounded repair budget of one edit per hundred free vertices still gives exponential full-ring importance cost for balanced-cut product mixtures. For constructive postprocessing, price the actual printed changes per recovered crossing parity. At the decoded level two complementary OR rules attain the threshold $`\sqrt2-1`$ with polynomial moment. On the printed source, correcting all erroneous crossing outputs gives an exact binomial benchmark for the clean cost. [Repair thresholds and explicit samplers](../../branches/sparse-repair-xor-expander.md)
 
 Use the $0.55819918$-bit activation-menu threshold as a calibration for the $t=2/5$ active triangle chain. A global list with smaller fixed exponential rate incurs exponential cost. Independent local activations give exact samples in linear time. For samplers on overlapping cycles, the remaining issue is whether those local choices respect the shared boundary distribution. [Activation pattern count](../../branches/activation-patterns-on-triangles.md)
 
-[Source line 3915](../../STRATEGY.md#L3915)
+[Source line 3919](../../STRATEGY.md#L3919)
 
 Choose signs using the original clauses at sites shared by three or more four-face blocks. Given those signs, weighted matching minimizes the actual number of failed faces. This makes a noisy predictor testable. If the mispredicted incidences comprise less than $g/2$ of all block ends relative to one perfect word, exact completion beats the NO loss fraction $g$. Measure the completed word directly. A connected cubic family admits an optimal split tour whose majority signs have minimum native loss $1/4$, as well as a compatible optimal tour. Any guarantee based solely on the optimal relaxed loss has reached its stopping example. Prioritize selecting a compatible orientation on a coupled three-contact source. [Two- versus three-contact boundary](../../branches/balanced-block-occurrences.md) · [Matching decoder and counterexample](../../branches/weighted-matching-for-pinned-balanced-blocks.md)
 
 Use necessary affine equalities when they simplify a particular family. A complete bounded-occurrence ternary gap now survives even with a full affine hull of actual perfect words. With every such equality imposed, a logarithmic-dimensional parity space can still simplify only $`O(\log N)`$ raw rows at fixed degree. For a broader construction, test an input-derived family of slices with a reason one preserves a witness. The randomized plane search already supplies the decoder when a surviving slice has logarithmic covering dimension, sufficient weight coverage and slack below the native gap. A uniform setting of the guard on the new example only selects a copy of SAT. Dense isotropic projector probes also have a stopping example. Test a clause-derived statistic or orientation before allocating further compute to independent probes. [Full affine hull](../../branches/full-affine-hull-on-a-native-gap-image.md) · [Weighted parity search](../../branches/parity-directions-for-weighted-native-loss.md) · [Probe bound](../../branches/dense-random-projector-probes.md)
 
-[Source line 3921](../../STRATEGY.md#L3921)
+[Source line 3925](../../STRATEGY.md#L3925)
 
 Move the main effort from identifying the minority shift to choosing compatible signs inside the resulting subspace. A complete native gap reduction already reveals one uniform shift, an exact rational projector and a constant spectral separation. On the satisfiable ring, a sublinear number of projector columns still leaves an asymptotic loss fraction of at least $1/8$, even with clause-dependent coefficients and fitted block thresholds under the stated tie rule. In contrast, signs certified by the individual regions synchronize exactly. Use the original source rows for scoring before spending measurements or compute on regularized layers. [Uniform-shift reduction](../../branches/regular-native-minority-kernel.md) · [Two-site response and word recovery](../../branches/sparse-projector-seeds-on-a-native-ring.md)
 
-[Source line 3927](../../STRATEGY.md#L3927)
+[Source line 3931](../../STRATEGY.md#L3931)
 
 Prioritize a procedure that reads the original signed work rows, selects global correlations and returns a verified word. For a classical pair matrix $G$, use the explicit budget $`L(G)+6T_3(G)\lt g`$, with $g$ the native NO threshold. For genuine tracial measurements the five-direction decoder remains available even when the classical budget fails. Near-linear pair sampling now supplies its statistical input. Work on preparation or selection of the matrix has higher leverage than further precision improvements. [Classical loss bound](../../branches/rounding-native-grams-with-three-shared-anchors.md) · [Tracial sampling](../../branches/estimating-native-correlations-from-sparse-pair-measurements.md)
 
 Test input-dependent spectral choices after stripping reference synchronization. Enumerating the small family of minority-count profiles supplied by a recoverable partition is one concrete test on a residual with a fractional basic SDP. Invest if the resulting spectral subspace yields a checked word below $g$ on such a coupled residual; record the coverage of the partition and the native loss. If the recovered structure is confined to the references, their removal leaves exactly the old SAT losses. If the proposed certificate accepts the high-rank conditioned pseudomoment on a gap-NO input, retire that certificate. Otherwise a persistent spectral tail without a verified word gives no expansion of coverage. A fixed list of subspaces independent of the signs and shallow conditioning of the explicit high-girth moment solution have already met their stopping tests. [Input-sensitive control](../../branches/input-dependent-directions-for-native-moments.md) · [Conditioned counterexample](../../branches/conditioned-native-spectral-tail.md) · [Minority-count spectral operation](../../branches/reading-interior-minority-modes-of-native-clauses.md)
 
-[Source line 3947](../../STRATEGY.md#L3947)
+[Source line 3951](../../STRATEGY.md#L3951)
 
 The connected sampler group can now test substantially weaker endpoint bounds. For the 24-copy XOR path, an exponent of $1/20$ on sufficiently distant logical pairs already implies exponential full physical variance. The conditional three-output calculation now settles the unrestricted ordinary terminal sampler test. For new proposals, examine each reachable clean prefix within a component. A shared global choice can pass the unconditioned triple test and still give bounded clean second moment. Keep the rank-dependent obstruction and its controls with their separate owner. A physical proposal that beats these tests warrants investment if its own second moment can be bounded on the same source. [Endpoint calculation](../../branches/complementary-minors-after-summing-private-sites.md#which-endpoint-exponent-suffices-on-the-full-ring) · [Independent transfer check](../../branches/sampler-counterexamples.md#independent-check-of-the-conditional-triple-transfer)
 
 For proposals on the full square-selector ring, count entanglement across a cut balancing the selector sites. A polynomial moment budget $B$ costs at least order $N/B$ in mean von Neumann entropy. A branch already carrying the exact target attains this representation bound. Test the preparation probability and circuit cost of such a branch from the printed clauses. [Physical cut tradeoff](../../branches/entanglement-across-physical-selector-cuts.md)
 
-[Source line 3953](../../STRATEGY.md#L3953)
+[Source line 3957](../../STRATEGY.md#L3957)
 
 For terminal proposals with joint hidden weights on the 24-copy XOR path, compute the binary rank between the outputs and the hidden sites before testing activity choices. At rank through $23.99k$ the full physical second moment grows exponentially even if the hidden distribution can use every clause. At higher rank compare the actual clean moment with the construction that mirrors $k-s$ blocks, which pays $`2^{11s}`$ at rank $24(k-s)$. A physical sampling claim also needs the cost of thermally defective outputs. [Rank obstruction and comparison law](../../branches/cut-rank-of-projected-terminal-laws.md)
 
-[Source line 3959](../../STRATEGY.md#L3959)
+[Source line 3963](../../STRATEGY.md#L3963)
 
 Retire phase-only variants of the retained-residual covariant circuit within the proved control budget on the nine-clause padding. Uniform noise syndrome is an insufficient test. Evaluate the actual native output event or its conditional Fourier-residual bound. Keep a quantum direction only when its resource changes the proved magnitude or factorization conditions and it also recovers a verified low-loss word on the residual source. For samplers that draw the shared XOR difference explicitly, use the fixed gate-error rate in the active reference and test the residual source. At rate $1/(24k)$ a prescribed balanced output has too little proposal mass for any physical completion. Three observations per difference already prove exponential physical variance for ordinary marginals of product-weighted terminal supports, including nonstable supports at full hidden cut rank. [Quantum resource bound](../../branches/fourier-residual-sectors-for-phase-changed-joins.md) · [Conditional three-copy result](../../branches/sampler-counterexamples.md#three-copies-obstruct-every-positive-projected-terminal-law)
 
-[Source line 3979](../../STRATEGY.md#L3979)
+[Source line 3983](../../STRATEGY.md#L3983)
 
 For the single marked sign, use the site-switch graph to test an exact residue algorithm and use the original clauses to verify its word. A polynomial-time quantum predictor with inverse-polynomial absolute correlation on every isolated verifier gives SAT in BQP, hence $P=NP$ under the external premise $P=BQP$. First contract private clause regions with computable modular boundary tables. Affine supports with quadratic weights can be summed at arbitrary rank. On the remaining graph, a proposed logarithmic list of edge parities can be tested against every perfect matching by characteristic-two minors, and a successful fit reused on all deletions. Preserve the distinction between arbitrary weight queries and the much smaller family of required site masks. [Switch graph](../../branches/reading-one-spin-parity-from-a-matching-norm.md) · [Recognizable clause regions](../../branches/ternary-boundary-counts-on-deduplicated-native-clauses.md) · [Learned signs](../../branches/learning-pfaffian-signs-on-actual-matchings.md)
 
-[Source line 3989](../../STRATEGY.md#L3989)
+[Source line 3993](../../STRATEGY.md#L3993)
 
 Prioritize a certificate for **one marked relative bit** under mask evidence on the same isolated verifier. Test whether complementary-demand propagation, a bounded-rank group calculation, or global equations exposed by a second field certify masks whose span has logarithmic codimension. Store the actual derived equations and verify the reconstructed witness. A nonzero sparse consequence $S(h)+bT(h)=0$ yields a linear system directly, and its computed nullity gives the exact enumeration cost. A uniform classical method meeting these budgets gives $NP=RP$ by isolation. A uniform quantum predictor with inverse-polynomial absolute mask correlation gives SAT in BQP, hence $P=NP$ under the external premise $P=BQP$. [One-bit criterion](../../branches/one-relative-active-sign-of-an-isolated-native-word.md) · [Coefficient and rank test](../../branches/recovering-the-isolated-word-from-one-mask-identity.md) · [Complementary demand tables](../../branches/affine-closure-of-complementary-guard-demands.md)
 
-[Source line 3993](../../STRATEGY.md#L3993)
+[Source line 3997](../../STRATEGY.md#L3997)
 
 Target site-specific partial predictions on the four-class reduction. Fix the free class publicly. A prediction on the other sites need only hit enough positive work triples. If it misses $b$ and disagrees with a perfect word on $k$ predicted sites, a bounded-degree Almost 2-SAT solve returns a word losing at most $b+Dk$ rows in time $`15^{Dk}\mathop{\mathrm{poly}}\nolimits(n)`$. Use a logarithmic deletion cap and verify each completed word against the original threshold. The missing uniform step is a polynomial list containing one good prediction on every YES. Test predictions obtained from sparse ternary eliminations, or from exact propagation of a small connected seed, on a coupled family beyond their proved scopes. A witness-dependent choice certifies only existence. [Error and coverage budgets](../../branches/one-free-and-two-pinned-classes-of-native-clauses.md) · [Elimination rules](../../branches/eliminating-directions-in-the-ternary-nae-code.md) · [Seed propagation](../../branches/propagating-nonlinear-labels-on-native-expanders.md)
 
 Use the full incidence graph when testing how to orient the active sites. Three publicly fixed ternary charts already cover all six local patterns on both SAT answers. Signed local messages also coincide at every depth on two opposite-answer covers. Look for a globally checked parity consequence joining multiple occurrences of the same type. A deterministic uniform constructor meeting the budget above gives $P=NP$. A bounded-error quantum constructor with polynomially checkable output gives SAT in BQP, hence $P=NP$ under the external premise $P=BQP$. [Gluing algorithm](../../branches/gluing-local-projections-of-ternary-codewords.md) · [Four public classes](../../branches/one-free-and-two-pinned-classes-of-native-clauses.md) · [Indistinguishable incidence messages](../../branches/the-sixteen-type-template-for-three-ternary-charts.md)
 
-[Source line 4001](../../STRATEGY.md#L4001)
+[Source line 4005](../../STRATEGY.md#L4005)
 
 Keep an independent scalar route at fixed precision: estimate the unconditioned equilibrium energy density or the uniform microcanonical bath-bond probability. The linear reservoir has a computable target shell and an inexpensive completion given any old word. Arbitrary selectors at hot or cold endpoints, postselection on the recentered shell at $`\ln 2`$, and fair-seed quadratic bath encoders all have quantitative stopping obstructions under their respective promises. Carry the analytic route specifically on the Hamming-stiff graph. A constructible zero-free chart with $`(1-r)^{-1}=O(\log m)`$ supplies the missing estimator there. A complete long-tube family disproves the corresponding generic chart guarantee when the Hamming margin is removed. [Public shell and calibrated inverse temperature](../../branches/a-linear-reservoir-at-one-public-energy.md) · [Quadratic entropy deficit](../../branches/entropy-of-quadratic-encoders-on-energy-shells.md) · [Analytic threshold](../../branches/complex-detours-for-the-protected-thermal-pair.md)
 
-[Source line 4007](../../STRATEGY.md#L4007)
+[Source line 4011](../../STRATEGY.md#L4011)
 
 Prioritize the sign of the relative weights of the two marked boundary conditions at the hard **intermediate** temperature. The entire ground ensemble is known, and even a Hamming-linear ground energy margin is compatible with the sign gap. An analytic estimator only needs three reduced boundary functions, yet on the protected-edge graph one has an uncancelled zero within $`O(1/\log\log m)`$ of the real continuation interval. Test whether one can compute the contribution of the nearby zeros to the relative boundary count, or find a uniformly controlled detour in the complex plane. An argument based only on the isolated ferromagnetic edge misses a sign reversal on every YES. [Thermal sign and explicit public states](../../branches/thermal-parity-at-the-exact-interaction-order.md) · [Constructive continuation and obstruction](../../branches/uncancelled-zeros-of-thermal-boundary-counts.md)
 
-[Source line 4021](../../STRATEGY.md#L4021)
+[Source line 4025](../../STRATEGY.md#L4025)
 
 Target nonzero one-site biases that give a checked high cut on the regular image. A nonlocal Gaussian with enough success already supplies them. Its connected occupation correlations alone contribute at most $1/(2D)$ in cut fraction at physical degree $D$. Search the native incidence balances before completing the logarithmic-depth circuit parameters. Use the residual with all successful partial assignments removed, or the original clone quotient where an integral slice or biased fiber is available. The exact optimum over Gaussians with individually fair sites is computable by matching and misses the target on both physical reductions. [Regular-graph decoding](../../branches/maximum-fair-gaussian-cut.md) · [Incidence construction](../../branches/positive-incidence-balances-for-nae-words.md) · [Base and lift distinction](../../branches/integer-rounding-on-the-nae-clone-matrix.md)
 
-[Source line 4027](../../STRATEGY.md#L4027)
+[Source line 4031](../../STRATEGY.md#L4031)
 
 Prioritize a global assignment or scalar estimator on the regular physical cut family. For a proposed graph-derived feature, first compute the histogram of adjacent occurrence classes on the balanced guarded YES/NO comparison. Retain original coordinates and cycle information when occurrences share the same matrix. Optimize the histogram objective and round the resulting means on the actual graph. A verified cut above $`A-\Delta/2`$ buys a decision on that instance. A proved margin on a coupled subfamily warrants expanding it; a matched histogram within $`3\Delta/8`$ with fixed slack rules out reliable recovery by every rule using that partition. Both outcomes are testable without training or sampling the uniform perfect-word law. Wider quotient graphs need their own optimization argument. Anonymous local gates and isolated nonlocal seeds with insufficient reach already have a tail bound. [Class optimizer](../../branches/rounding-regular-cuts-by-occurrence-class.md) · [Balanced comparison family](../../branches/contextual-edge-marginals-on-regular-thermal-cuts.md) · [Circuit resource bound](../../branches/global-controls-for-local-thermal-cut-circuits.md)
 
-[Source line 4041](../../STRATEGY.md#L4041)
+[Source line 4045](../../STRATEGY.md#L4045)
 
 Prioritize the signed information that survives after identifying guards representing the same original parity. On small native instances and on a recognizable coupled subfamily, run a specified deterministic selector and map its conditional conflicts to original coordinates. Align features by their actual original directions and sign conventions across pins. Test the witness score against $`d-1+\epsilon`$ in the fixed-field interpolation theorem. A uniform positive result on a subfamily buys a decoder there and leaves its complement as the next target. A positive bound for every remaining YES gives a polynomial SAT decision by verification. If the actual selector stays below threshold on a complete remaining family, retire that feature and test aggregate exclusions spanning multiple right components. Keep the hidden-switch sketch experiment on unpadded cores running across quiet hours at its existing sampling budget. [Quotient construction](../../branches/guard-conflicts-after-merging-equivalent-parities.md) · [Score and rejection test](../../branches/list-decoding-guard-conflict-distributions.md) · [Sketch budget](../../branches/sampler-distances-of-native-switch-syndromes.md)
 
-[Source line 4049](../../STRATEGY.md#L4049)
+[Source line 4053](../../STRATEGY.md#L4053)
 
 Concentrate on the native instances that remain after the pinned conflict and bucket solver. These come with explicit distributions of raw contradictions of dual score at least $6/5$ after almost every short probe, and after deletions covering every logarithmic set of free guards. Pull each contradiction back through the compiled affine guard functions. Discard patterns already impossible by wiring alone and test small-codimension flats for a positive Fourier coverage certificate of an entire bucket. Compute the centered vectors of signed literal marginals and full conflict weights across the physical probe values. List-decode the norms of their averages across field multipliers and verify all candidates. After a failed interpolation, any genuine word must have score at most the stated cutoff for every feature table tried. [Observed score formula](../../branches/list-decoding-guard-conflict-distributions.md) An isolated obstruction on a few shared guards cannot account for every certificate at a surviving bucket. [Deterministic residual and omissions](../../branches/q-horn-certificates-across-guard-buckets.md) · [Conflict meanings and index](../../branches/q-horn-guard-conflicts-and-rooted-right-components.md)
 
-[Source line 4053](../../STRATEGY.md#L4053)
+[Source line 4057](../../STRATEGY.md#L4057)
 
 Use native raw 2-SAT completion to test a proposed left word. On each right component with logarithmic projected guard dimension, compute its feasible table, combine tables over common guard coordinates, and propagate the affine equations they enforce. Where nonlinear choices survive, compute the attainable raw loss by conditioning the free guard bits. For a partition that discards a fraction $b$ of the blocks, a retained gain above $`\alpha+5b/24`$ over the fair baseline suffices. Seek an efficiently recognizable partition or a left distribution that meets this bound on the original hard component of every YES. [Decoder and quantitative test](../../branches/extracting-guard-equations-from-right-components.md)
 
 Retire a universal polynomial bound on the full projected message space of a guard order or binary tree. The growing-girth isolated reduction at the near-$`1/8`$ gap violates both bounds, and its large-rank padding can be solved independently. Small trees still give exact native histograms and minimizers where their dimensions permit. Exact greedy guard elimination also preserves the gated optimum on a surviving core. Worst-case prices on forest pieces can miss the native gap throughout a dense complete image; use signed cycles or score the actual interface when pursuing this direction. [Tree computation](../../branches/guard-trees-for-native-loss.md) · [Greedy elimination](../../branches/greedy-affine-elimination-of-native-guards.md) · [Price obstruction](../../branches/loss-budgets-for-guard-elimination.md) · [Complete-image scope](../../branches/linear-exponential-rank-with-rigid-native-switches.md)
 
-[Source line 4164](../../STRATEGY.md#L4164)
+[Source line 4168](../../STRATEGY.md#L4168)
 
 For a weak quantum proposal compare the full distribution of its measured word with a construction from the same printed clauses. On a uniquely satisfiable chain, packet-cost phases and transverse single-site mixers need depth of order at least $`N^{2\epsilon}/\log N`$ for inverse-polynomial Hamming advantage $`N^{1/2+\epsilon}`$. A circuit with independently controlled packets and sites attains that order on the same family. Test whether any useful gain survives on the nonlinear residual once deterministic parity propagation and the exact chart methods have been applied. [Circuit and classical controls](../../branches/quantum-source-advice.md) · [Chart baselines](../../branches/constructing-source-flats.md)
 
 Prioritize constructing formula-dependent proposed words on the verified original clauses. Use the binary implication cover or a computed affine restriction to generate candidates, and measure whether their common convex combinations support true source literals. A fixed polynomial list already gives worst-case bias of order $`\sqrt{\log N/N}`$ for free. A fixed power improvement on every satisfiable compiled source suffices for deterministic recovery, with hidden weights and no supplied good literal. Constant margins with logarithmic total deficit can also be used directly by branching on an actually failed source clause. Count the entropy spent on true pins or the raw loss after decoding. [Bias floor and pin budget](../../branches/weak-literal-advice.md) · [Single-call transfer](../../branches/folded-literal-advice.md) · [Computable implication cover](../../branches/adaptive-implication-pins.md)
 
-[Source line 4186](../../STRATEGY.md#L4186)
+[Source line 4190](../../STRATEGY.md#L4190)
 
 Work at the original clause variables after eliminating recognizable guards, parity definitions and small private blocks. For one unknown satisfying word $w$, try to predict the actual rejection flags of $w+u$ on a uniform mask $u$, then query the same procedure at partially shared masks. An inverse-polynomial agreement probability relative to the same $w$ suffices, even with logarithmically many flag errors. For a proposed source circuit first check whether its within-mask overlaps yield classical marginal estimates and whether its apparent shift merely encodes a search already in RP. Use the small-surplus constructor and the symmetry-breaking torus as positive controls with concealed old signs. [Flag decoder](../../branches/translated-clause-syndromes.md) · [Implicit phases and surplus](../../branches/implicit-witness-phase.md) · [Hidden signed symmetries](../../branches/source-clause-translations.md)
 
-[Source line 4210](../../STRATEGY.md#L4210)
+[Source line 4214](../../STRATEGY.md#L4214)
 
 The user accepts a rigorous proof that $`P= \mathrm{BQP}`$ implies $`P= \mathrm{NP}`$, or that $`P= \mathrm{BQP}`$ implies $`P \ne \mathrm{NP}`$, as immediate completion of the conditional research objective. Report the first such theorem with its external premise explicit. If the premise is established independently, combining the proofs resolves the mathematical question posed by Clay. An independent unconditional resolution also qualifies. [Official problem statement](https://www.claymath.org/millennium/p-vs-np/)
 
-[Source line 4240](../../STRATEGY.md#L4240)
+[Source line 4244](../../STRATEGY.md#L4244)
 
 On the two joined equality expanders, retire additional sweeps started at the global solutions whenever every step preserves the active law and changes at most seven eighths of each region. Even polynomially many such updates give exponential physical relative second moment. For a proposed regional method, charge both the crossing-edge tilt on the interiors and its orientation step. A pair of Metropolis flips that holds out sites with $c$ boundary edges can implement the latter within a factor $`2t^{-c}`$ in one update's second moment. Test the full weight distribution after the interiors have been drawn. [Time and block-size bound](../../branches/sampler-counterexamples.md#repeated-block-updates-from-the-two-global-solutions) · [Orientation comparison](../../branches/sampler-counterexamples.md#a-two-step-regional-flip)
 
-[Source line 4244](../../STRATEGY.md#L4244)
+[Source line 4248](../../STRATEGY.md#L4248)
 
 For cluster recoloring, calibrate the number of sweeps against rare-event importance weights on the equality cycle. At fixed $t$, $`n((1-t)/2)^{2s}=O(1)`$ yields bounded active moment, while every fixed number of sweeps has exponential cost. Use the wall-count recurrence for the full-ring proposal at logarithmically strengthened parameters. At fixed strengths test a correlated selector completion against the induced-matching barrier. Increasing the source sweep count alone cannot fix the product-selector proposal. [Physical cycle theorem](../../branches/physical-burn-in-on-the-equality-cycle.md) [Pointwise comparison](../../branches/swendsen-wang-burn-in-on-an-equality-cycle.md)
 
@@ -442,7 +442,7 @@ On inhomogeneous paths use class-dependent query counts. At two fixed rates, all
 
 Use the thermal error law when translating query lower bounds to importance sampling. For independent signed path edges the unread budget $k$ has a sharp polynomial threshold $`(k-2pn)_+=O(\sqrt{n\log n})`$ at defect rate $p$. Thus a linear number of unread signs is compatible with bounded cost on this active family. On a single cycle, conditioning both error parities preserves the moment thresholds. An odd random set of unread edges gives exact sampling for every signing. For two overlapping cycles on equal theta arms, exactness forces occasional full reads. The general dependence on the cycle check matrix remains open. [Exact cycle construction](../../branches/thermal-queries-on-a-signed-equality-cycle.md) [Signed path theorem](../../branches/thermal-query-threshold-on-a-signed-equality-path.md)
 
-[Source line 4254](../../STRATEGY.md#L4254)
+[Source line 4258](../../STRATEGY.md#L4258)
 
 For center-side bridge outputs, allocate a distinct private leaf to each center and to each adjacent bridge test. Independent segment transports give a certified $1/(2m)$ error in the leading edit density. The explicit sampler coordinates the center and both bridge guesses at alternate sites. Two adjacent centers and their parity contribute at least $1/256$ above three scalar minima. Apply the same consistency test to larger blocks or evaluate their uniform transports. [Placement-dependent edit cost](../../branches/center-side-bridges-on-the-xor-star-chain.md) · [Quantitative gap](../../branches/adjacent-xor-transport-gap.md)
 
@@ -460,7 +460,7 @@ Adding three ordered tautologies to each original clause preserves its witnesses
   \frac{\mu_F(x)K(w\mid x)}{Q(x)K(w\mid x)}=\frac{\mu_F(x)}{Q(x)} .
 ```
 
-[Source line 4270](../../STRATEGY.md#L4270)
+[Source line 4274](../../STRATEGY.md#L4274)
 
 On signed-equality regions, test proposals that can choose a different orientation in each region. The joined-expander example gives exponential second moment even after globally recovering the signs and taking one greedy-color pass with exact local conditionals. Given both relative words, the two orientations have explicitly computable conditional weights. At a boundary of $`O(\log n)`$ edges this costs at most polynomial overhead in the isolated active second moment, provided the regional proposals have polynomial second moments. On larger cuts, charge the change in the relative-word distribution caused by the crossing clauses. The split Metropolis update mixed with the passive product undersamples thermal defects in both regions and has exponential physical cost. Require an interior proposal to supply those joint defects at the physical scale. [Test on the full source](../../branches/sampler-counterexamples.md#the-source-moment-after-two-regional-flips) [Orientation law and remaining cost](../../branches/sampler-counterexamples.md#sampling-the-relative-orientation-of-two-regions)
 
@@ -472,15 +472,15 @@ On frustrated signed-equality expanders, recover the reference by correlation-ma
 
 Use a supplied partition when the combined signed gap is small. For a concrete test, join two $m$-vertex positive expanders by one equality and replicate their internal edges by a fixed factor giving each region a gap greater than two. The joining edge costs at most one residual constraint at each endpoint. The vector $+1$ on one region and $-1$ on the other has global Laplacian Rayleigh quotient $4/(2m)=2/m$. The regional theorem therefore gives exact sampling along a family with vanishing global gap. For $`k=O(\log n)`$, price the $2^k$ joint orientation weights and use the conditional $`2^{-|U|/4}`$ tail for each majority test. Beyond that regime, the open cost is summing or sampling the joint orientation weights efficiently. [Regional sampler and majority estimate](../../branches/frustrated-spin-charts.md#several-independently-oriented-source-regions)
 
-[Source line 4322](../../STRATEGY.md#L4322)
+[Source line 4326](../../STRATEGY.md#L4326)
 
 Prioritize ordinary source-dependent construction over evaluation identities at bounded residue degrees. Even one division-free circuit can simultaneously pass arbitrarily high finite jets at every small field point on a false input, at a cost linear in field degree and logarithmic in jet order. An exact universal substitution can recover the model count, but it needs actual dimension $2^nK$ regardless of nilpotent structure. The plausible positive route requires source information that reduces arithmetic cost or supplies a formal proof. The two-tap reduction offers an exact decision-preserving target and fixes the prime prefix under a pair of calls. Carry the constructive quotient results on the integer-lattice tail forward as worked positive examples. [Finite tests](../../branches/finite-ring-quotient-jets.md) · [Minimal perturbation](../../branches/two-tap-quotient-updates.md)
 
-[Source line 4398](../../STRATEGY.md#L4398)
+[Source line 4402](../../STRATEGY.md#L4402)
 
 The full source-proof transfer works despite changes of tags, variables, and every cyclic exponent. The working assumption that overlap prevented ordinary quotient construction has been eliminated. Raw EF and CP on both explicit knot compilers are now subsumed by the cyclic certificate for the same source. A second exact quotient format is provably equivalent to circuit IPS. These results make establishing **new coverage beyond source IPS or constructing a proof without a supplied refutation** more valuable than translating additional familiar proof systems. Uniform construction plus PIT would imply $`\mathrm{NP}=\mathrm{RP}`$; derandomization would then give $`P=\mathrm{NP}`$. Polynomial size alone gives $`\mathrm{coNP}\subseteq\mathrm{MA}`$, or $`\mathrm{NP}=\mathrm{coNP}`$ with deterministic PIT. A size lower bound in the IPS-equivalent models would already be a major arithmetic lower bound, with a further Boolean bridge needed. [Proof transfer](../../branches/cyclic-ideal-certificates.md) · [Equivalences](../../branches/field-quotient-equivalence.md) · [Genus-one comparison](../../branches/raw-whitehead-refutations.md)
 
-[Source line 4474](../../STRATEGY.md#L4474)
+[Source line 4478](../../STRATEGY.md#L4478)
 
 Preserve two quantitative graph targets. In ordinary graphs, pursue the exact connected three-direction measurement table rather than the number of helpers in its shortest witness. In saturated-block graphs, use the cactus theorem and its explicit finite-field domains when a single articulation has large degree. On the quadratic transfer, fix the remaining local dimension before spending effort on fully coupled powers. The primary success condition remains a rigorous proof of $`P= \mathrm{NP}`$ or $`P \ne \mathrm{NP}`$. The next tactical review is iteration 15, with the full strategic review at iteration 20.
 
