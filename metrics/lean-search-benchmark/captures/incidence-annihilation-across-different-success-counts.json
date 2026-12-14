@@ -1,0 +1,13 @@
+{
+  "id": "incidence-annihilation-across-different-success-counts",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a finite family X of finite subsets with real weights w, assume ∑_{S∈X, B ⊆ S} w S = 0 for every B ⊆ T. Show ∑_{S∈X} w S * f(S ∩ T) = 0 for arbitrary real f on subsets, which annihilates a cross-count block between different numbers of successes in a coherent positive subset state.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-forward-only-cubic-preparations-with-a-positive-common-reject",
+    "captured_at": "2026-12-14T16:40:52+00:00",
+    "head": "efb65b143e4afdf3053249ce395bd8dda39934c3"
+  }
+}
