@@ -1,0 +1,13 @@
+{
+  "id": "translated-star-guard",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "R : Type*, [CommRing R], [CharP R 2], r x y z xy xz yz xyz u v w : R, h := 1 + r, h*h=h, X := x + u*h, Y := y + v*h, Z := z + w*h, XY := xy + u*y + v*x + u*v*h, XYZ := xyz + u*yz + v*xz + w*xy + u*v*z + u*w*y + v*w*x + u*v*w*h ⊢ XYZ + XY*Z = (xyz + xy*z) + u*(yz+y*z) + v*(xz+x*z) + r*(w*xy + u*w*y + v*w*x + u*v*z)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-cost-of-recognizing-a-genuine-hidden-activation-origin",
+    "captured_at": "2026-12-14T15:57:19+00:00",
+    "head": "8d661ae949fa9eb5148390afe1abfa2778903853"
+  }
+}
