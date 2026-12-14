@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two fixed selector headers](../branches/recovering-the-fixed-activation-header-from-anonymous-demand-forms.md) yield the effective affine queries after two passes on the ordered pair chart. The active quinary occurrence supplies the marker orientation.
+
 Family 947. [Exact reading after a quadratic comparison](../branches/reading-both-private-arguments-after-a-lossless-quadratic-comparison.md) yields a common Clifford decoder for every lossless input and a classical sampler for its joint law. [One sign replacement](../lean/LocalSignsInANamedComparison.lean) forces every exact address measurement to respect the scalar coefficients. Identical control probabilities can conceal different verified costs.
 
 Family 947. [All single deletions can fail after product recovery](../branches/no-single-deletion-of-a-recovered-product-basis.md). Five variables are necessary and sufficient for this obstruction, even though some trials still give witnesses.

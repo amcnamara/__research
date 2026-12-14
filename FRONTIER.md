@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:05 UTC · Aligning the recovered affine coordinates
+
+[Fixed-body recovery](branches/recovering-the-fixed-activation-header-from-anonymous-demand-forms.md) preserves a common signed partition, with arbitrary reversals of whole pools. For the ordered multiplier calibration, first grant the block and coordinate order while withholding each pool polarity. Test whether sign changes erase any of the information used to extract an old word.
+
 ## December 14, 10:04 UTC · Comparing with an allowed readout error
 
 [The exact two-argument obstruction](branches/reading-both-private-arguments-after-a-lossless-quadratic-comparison.md#a-negative-even-with-eight-perfect-settings) applies to a rank-two residual despite eight settings with a certain first bit. With errors allowed, compare the best average over independent signs and the best guarantee for every sign pair. Charge the original outcome and the cost of a sign-independent measurement.

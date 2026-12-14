@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:05 UTC · The marker survives the fixed comparison body
+
+[Two rounds on anonymous pairs](branches/recovering-the-fixed-activation-header-from-anonymous-demand-forms.md) recover both systems for the single and balanced selector headers, including inputs with no satisfying word. Among the conditioned forms, the quinary occurrence determines the active marker even if its orientation was withheld. The ordered pair chart is required by this proof. The local raw diagonals can lose the fixed-edge signatures.
+
 ## December 14, 10:04 UTC · A common circuit that reveals both arguments
 
 [Exact joint reading of a quadratic comparison](branches/reading-both-private-arguments-after-a-lossless-quadratic-comparison.md) is possible for all outer signs exactly when the residual private rank and scale exponent both vanish. One Clifford circuit then yields both actual arguments. The common decoder also admits a classical sampler. On the shifted six-bit positive input, omitting the correction retained the same control probability yet reduced actual verification by a factor of sixteen.
