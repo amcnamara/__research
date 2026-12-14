@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:59 UTC · The depth of the signed counting gates
+
+[The depth of the signed counting gates](branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md) must grow logarithmically to make the three target proofs constant degree. Counting by hole attains degree three with that many product layers. At five holes the checked extension adds 2,750 ternaries to each sign and changes all three degree-three results. This comparison supplies the affine chart to the proof writer. Witness search and the class objectives remain separate.
+
 ## December 14, 15:58 UTC · Three-block probability laws before a witness
 
 [The public marginal test](branches/consistent-laws-on-three-visible-demand-blocks.md) forces the hard pigeonhole pin with at most six incident edges per hole. On the three-variable control, exact rational feasibility agrees with all 512 truth verdicts. The width comparison uses one signed event per triple and two spare blocks. Split-edge parity instances still pass on the wrong trial at a linear fraction of the original number of variables. Clean Python and Lean replay at `9ab24f310`.

@@ -16269,3 +16269,8 @@ lean/ThreeDirectionMarginals.lean	947
 experiments/check_public_block_marginals_without_a_candidate.py	947
 decision/testing-consistent-marginals-on-the-public-affine-blocks	947
 passage/3919ece410640daa	947
+experiments/counting_holes_by_binary_gates_on_the_signed_words.py	947
+lean/BinaryHoleReassociation.lean	947
+branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md	947
+decision/compile-the-signed-hole-count-at-each-product-depth	947
+passage/ed1d05ac991972dc	947

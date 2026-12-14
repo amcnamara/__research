@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:59 UTC · The depth of the signed counting gates
+
+[The depth of the signed counting gates](branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md) leaves a separate input question. Obtain the needed indicator forms from a signed file alone, then certify an actual deficient subset even when the total number of holes suffices.
+
 ## December 14, 15:58 UTC · Test whether integrality removes the parity obstruction
 
 [The split-edge parity trial](branches/consistent-laws-on-three-visible-demand-blocks.md) defeats real marginal consistency on the public pair. Test a signed integer law confined to the positive support, including its transfer to the observation tables. Existing coupled obstructions must be granted before drawing any unrestricted inference.

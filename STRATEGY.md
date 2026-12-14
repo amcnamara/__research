@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:59 UTC · The depth of the signed counting gates
+
+[The depth of the signed counting gates](branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md) is controlled by convolving over holes. During a change of label prefix, cancel the two cubic expressions for the same product before multiplying by another list. This avoids a mixed convolution and 590 extra ternaries at five holes.
+
 ## December 14, 15:58 UTC · Price every observed block in an overlapping probability law
 
 [One data position](branches/consistent-laws-on-three-visible-demand-blocks.md) in each remaining block can disclose the entire old assignment law at exponential description cost. With a total budget of $m$ touched blocks and at least three whole blocks allowed, real consistency lies between Boolean levels $`3m-6`$ and $`3m`$ for $`m\ge6`$. A single global candidate is unnecessary for the switched graph decision.

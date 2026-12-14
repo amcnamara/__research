@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The depth of the signed counting gates](../branches/how-deep-binary-counters-must-be-on-the-signed-choice-pins.md) grows logarithmically for degree-three binary proofs. Polynomially many printed gates suffice for the forced positive bit, wrong contradiction and open pin.
+
 Family 947. [Three visible blocks](../branches/consistent-laws-on-three-visible-demand-blocks.md) force the switched graph bit with local probabilities. Packing gives Boolean levels within two spare blocks. The parity obstruction survives real consistency.
 
 Family 947. [Match choices without a common origin](../branches/which-graphic-menu-differences-allow-an-actual-choice.md) after the public extraction of local menus. Quotient periods, then map every pair difference to a labelled edge. The resulting choices ask for an ordinary perfect matching with one additional vertex per odd target.
