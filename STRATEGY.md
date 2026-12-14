@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:00 UTC · A common planting on every large activation rectangle
+
+[The restricted activation test](branches/a-common-planting-after-discarding-true-activation-columns.md) controls arbitrary retained assignments by extending densities by zero. Only cuts within three of the truncation degree can contribute to the signed violation count. Control their total, the restricted mass and all factor paths before choosing one common injection.
+
 ## December 14, 16:58 UTC · Dense binary choices before and after projection
 
 [Find the menus causing a maximum rank loss](branches/when-a-dense-choice-sum-can-change-both-marks.md#charge-lost-rank-to-projected-cuts) by alternating exchanges. A minimum cut exceeding twice the edge contribution of any slot by a fixed factor leaves a quotient of dimension linear in the hidden dimension. This permits logarithmically many hidden marks. With large menus, try tight cuts and a vertex potential on the remaining matching graph.

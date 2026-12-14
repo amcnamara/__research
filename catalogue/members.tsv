@@ -16494,3 +16494,8 @@ experiments/testing_recovered_marks_on_dense_triangles_and_tight_cuts.py	947
 lean/DenseMenuRankLoss.lean	947
 decision/changing-both-marks-without-changing-a-dense-incidence-sum	947
 passage/d2b674ac3a3244c4	947
+branches/a-common-planting-after-discarding-true-activation-columns.md	947
+experiments/a_single_planting_against_answer_dependent_cuts.py	947
+lean/ClippingAPlantedRow.lean	947
+decision/a-common-planting-after-discarding-true-activation-columns	947
+passage/dc2c6f13035f2f31	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:00 UTC · A common planting on every large activation rectangle
+
+[The restricted activation test](branches/a-common-planting-after-discarding-true-activation-columns.md) checks the precise exposure order. A maximum over four residual cuts can hit four times as often as a prescribed cut. Summing all prescribed paths pays that cost. The activation lower bound still requires the normalized margin and a body independent of the received mask.
+
 ## December 14, 16:58 UTC · Dense binary choices before and after projection
 
 [One cut in a block of the expanded routes](branches/when-a-dense-choice-sum-can-change-both-marks.md#application-to-the-supplied-projection-of-the-expanded-routes) recovers exactly three totals from the supplied plane. When block sizes vary the projected vertex stars can have different weights. Can short dependencies recover the actual port pairings directly?

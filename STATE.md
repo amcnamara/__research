@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:00 UTC · A common planting on every large activation rectangle
+
+[The restricted activation test](branches/a-common-planting-after-discarding-true-activation-columns.md) keeps the original tiny-shift rank bound on every rectangle retaining the stated fractions of assignments and injections. Thus choosing a small common body at random before the activation cannot achieve two thirds success on each of these two distributions with the required normalized margin.
+
 ## December 14, 16:58 UTC · Dense binary choices before and after projection
 
 [Independent differences from different menus](branches/when-a-dense-choice-sum-can-change-both-marks.md) recover a tuple or prove impossibility before finding either mark when each slot offers at most three choices and every projected cut has at least seven edges. A single slot can carry both extra bits. Trying that slot restores the full basis in the remaining span.
