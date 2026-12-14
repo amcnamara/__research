@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:36 UTC · Restrict a hidden flag without first finding its translation
+
+[The public list of hyperplanes](branches/choosing-the-first-hyperplane-when-flags-clear-in-order.md) includes every legal normal when the previous affine search stalls and the low span is exact. A polynomial product of list lengths on one legal continuation to the bounded terminal set suffices for deterministic recovery. Both 4,751-clause signs passed, as did the later translation test on the same inputs. The proof at 215679852 leaves the cost of many ambiguous choices open.
+
 ## December 14, 09:34 UTC · A first Dense placement with no coset search
 
 [Both fields and a chosen placement](branches/acquiring-both-demand-kernels-through-hidden-five-color-packets.md) now follow from the unpinned diagonal on the prescribed layout. The algorithm returns the marker and actual site values for growing Dense systems without a kernel dimension bound. In two restricted full lists, the three completed words passed all 3,361,350 clause comparisons. The other trial can still require the joint search.

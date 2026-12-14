@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:36 UTC · Use the active directions on the opposite side
+
+[On the parity version of the occurrence construction](branches/choosing-the-first-hyperplane-when-flags-clear-in-order.md#what-the-public-active-hull-gives-on-the-opposite-side), recover the linear directions of the active hull. In the inactive low space take the kernel of differences along these directions. It exposes a binary occurrence quotient with a linear lift. A prescribed translation would require a positive one-in-three selection. Here the active hull itself also gives a cheaper word. The [prescribed shift solver](branches/one-prescribed-translation-on-a-nested-active-slice.md) gives a different shortcut on the three-level example.
+
 ## December 14, 09:34 UTC · Count before eliminating links
 
 [The ending group](branches/acquiring-both-demand-kernels-through-hidden-five-color-packets.md#recovering-the-orientation-before-eliminating-links) contributes three sites modulo five in its marker packet. Comparing a coefficient to the mark removes the local field scale and determines the whole group's orientation. This replaces an endpoint search even with 51 free coordinates over each field.

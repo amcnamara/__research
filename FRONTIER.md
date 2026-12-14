@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:36 UTC · A restriction can lose the readout
+
+[Clearing flags in order](branches/choosing-the-first-hyperplane-when-flags-clear-in-order.md) still requires a legal path with affordable branching. When a global readout is present, even a legal move of the base can discard all acceptable words. Test if two available branches covering the base can be acquired from mixed equations and used to preserve a nonzero readout on an unknown ordered system.
+
 ## December 14, 09:34 UTC · Acquisition without a common satisfying word
 
 [Both hidden check systems](branches/acquiring-both-demand-kernels-through-hidden-five-color-packets.md) are available on Dense. The plane arguments use an honest global assignment there. For affine queries test whether a full law on just one prime and the local laws at the other supply the same incidence implications on joint NO instances. The orientation shortcut needs the marker beside each block.

@@ -15506,3 +15506,10 @@ experiments/check_both_dense_kernels_from_all_untyped_labels.py	947
 lean/EndingGroupBesideMarker.lean	947
 decision/acquiring-both-demand-kernels-through-hidden-five-color-packets	947
 passage/f61bfdb77369c571	947
+branches/choosing-the-first-hyperplane-when-flags-clear-in-order.md	947
+experiments/choosing_a_public_normal_before_solving_for_the_translation.py	947
+experiments/check_one_unresolved_normal_on_ordered_public_equations.py	947
+experiments/reading_an_inactive_quotient_from_the_active_affine_hull.py	947
+lean/SharingANormalSearchBudget.lean	947
+decision/choosing-a-first-restriction-when-the-hidden-flags-clear-in-order	947
+passage/aa4811a390c2ccf8	947
