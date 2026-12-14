@@ -1,0 +1,13 @@
+{
+  "id": "internal-completions-after-fixing-boundedly-many-matching-vertices",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A balanced bipartite graph with at least four vertices per side and at most two missing neighbors per vertex satisfies Hall. For a subset of the left side with a deficient neighborhood, its size must exceed n minus two. Each vertex outside the neighborhood on the right would have at least three missing neighbors. Use this for the block after fixing one port and a bounded number of internal matching edges.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-what-dense-star-recovery-leaves-of-two-mark-matching",
+    "captured_at": "2026-12-14T17:08:56+00:00",
+    "head": "6bf668dff7f54a25c01e7ac5902c28f99cb5a7f6"
+  }
+}
