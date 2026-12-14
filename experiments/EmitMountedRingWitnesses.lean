@@ -6,14 +6,19 @@ import PhysicalPnp.BinarySATRaw
 
 open PhysicalPnp
 
-def emitCase (tag : String) (signs : List (List Bool)) : IO Unit := do
-  let source := BinarySATRaw.code (signs.map (List.map fun v => ([true], v)))
+def exportCase (tag : String) (f : BinarySATRaw.Formula) : IO Unit := do
+  let source := BinarySATRaw.code f
   let file := SingleRailSAT.file source
   IO.FS.writeBinFile (tag ++ ".source") ⟨source.toArray.map fun b => b.toNat.toUInt8⟩
   IO.FS.writeBinFile (tag ++ ".file") ⟨file.toArray.map fun b => b.toNat.toUInt8⟩
   IO.println s!"{tag} {source.length} {SingleRailSAT.stations source} {file.length}"
 
+def emitCase (tag : String) (signs : List (List Bool)) : IO Unit :=
+  exportCase tag (signs.map (List.map fun v => ([true], v)))
+
 def main : IO Unit := do
+  exportCase "eitherbit" [[([true],true),([false,true],true)]]
+  emitCase "unit" [[true]]
   emitCase "unique" [[true,true],[true,true]]
   emitCase "either" [[false,true],[true,false]]
   emitCase "neither" [[false,false],[true,true]]

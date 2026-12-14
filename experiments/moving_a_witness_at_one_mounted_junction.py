@@ -23,9 +23,19 @@ CASES = (
 
 
 def board(clauses, x):
-    """Exact order of WiringSATTriples.compile for this one-variable test."""
-    triples = [(0, 1, 2), (0, 1, 3), (0, 2, 3), ("x", "n", 1)]
-    values = {0: 1, 1: 0, 2: 0, 3: 0, "x": x, "n": 1-x}
+    return board_literals([[(1, s) for s in r] for r in clauses], {1: x})
+
+
+def board_literals(clauses, source):
+    """WiringSATTriples.compile, with names ordered by their last occurrence."""
+    triples = [(0, 1, 2), (0, 1, 3), (0, 2, 3)]
+    values = {0: 1, 1: 0, 2: 0, 3: 0}
+    labels = [u for row in clauses for u, _ in row]
+    for k, x in enumerate(labels):
+        if x not in labels[k+1:]:
+            pair = ("data", x, 1), ("data", x, 0)
+            triples.append((*pair, 1))
+            values[pair[0]], values[pair[1]] = source[x], 1-source[x]
     pins, gates = [], []
     for i, clause in enumerate(clauses):
         b = 0
@@ -39,9 +49,10 @@ def board(clauses, x):
                 pins.append((p, 1, 2))
                 break
             u, v, w = (("aux", i, j, k) for k in range(3))
-            z = int(x == clause[j])
+            x, sign = clause[j]
+            z = int(source[x] == sign)
             values[u], values[v], values[w] = (1-b)*z, b*z, b*(1-z)
-            gates.extend(((u, v, "n" if clause[j] else "x"),
+            gates.extend(((u, v, ("data", x, 1-sign)),
                           (u, p, (i, j+1, "n")), (v, n, w)))
             b |= z
     return triples+pins+gates, values
@@ -321,8 +332,35 @@ def snapshot(tag, clauses, models, digest, outdir):
     return len(p), len(rows), len(stream)
 
 
+def first_distances(outdir):
+    cases = (
+        ("unit", [(1, 1)], {1: 0}, {1: 1}, 189,
+         "f60c51a2f9c98626d0de63a90a577404da8449804233f8f1e93911716c94ffe4"),
+        ("eitherbit", [(1, 1), (2, 1)], {1: 1, 2: 0}, {1: 1, 2: 1}, 126,
+         "f04204ad09348010d0d3be21bd437c470ae4465ffc4729fdffda5bc3645ebaf7"),
+    )
+    for tag, r, x, y, dist, digest in cases:
+        tab, a = board_literals([r], x)
+        _, b = board_literals([r], y)
+        p, w, _ = ring(tab, a)
+        _, z, _ = ring(tab, b)
+        tape = encode(clauses_at(p))
+        assert sha256(tape).hexdigest() == digest
+        if outdir is not None:
+            assert (outdir / (tag+".file")).read_bytes() == tape
+            assert (outdir / (tag+".source")).read_bytes() == encode([r])
+        program, rows = mount(tape)
+        assert p == program and loss(rows, lift(z)) == 0
+        assert (loss(rows, lift(w)) > 0) == (tag == "unit")
+        cost = sum(a[t] != b[t] for edge in tab for t in edge)
+        assert count_cost(w, z) == 21*cost == dist
+        assert cost == 6+3*(tag == "unit")
+        print(tag, len(tape), "rows", len(rows), "distance", dist)
+
+
 def main(outdir=None):
     assert len({snapshot(*case, outdir) for case in CASES}) == 1
+    first_distances(outdir)
     for m in range(2, 10):
         assert time_weights(m, False)[-1] == Fraction(1, 1 << m)
         assert time_weights(m, True)[-1] == Fraction(1, 2)

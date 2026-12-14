@@ -49,9 +49,19 @@ theorem block_sums (u v : Bool) :
       (if u == v then 1 else -1) = if u || v then 0 else 4 := by
   cases u <;> cases v <;> decide
 
+/-- Give each gate one of the two occurrences in each adjacent complementary
+    prefix pair. Its three auxiliary bits occur twice, twice and once. -/
+theorem gate_cost (a b a' b' : Bool) :
+    3 * change b b' ≤
+      2 * change (!a && b) (!a' && b') + 2 * change (a && b) (a' && b') +
+        change (a && !b) (a' && !b') + change a a' + change (a || b) (a' || b') := by
+  revert a b a' b'
+  decide
+
 #print axioms accept_support
 #print axioms link_choices
 #print axioms link_cost
 #print axioms block_sums
+#print axioms gate_cost
 
 end InteriorClockAcceptance
