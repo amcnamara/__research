@@ -1,0 +1,13 @@
+{
+  "id": "old-line-cannot-hide-a-wrong-demand-point",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "variable {E : Type*} [Field E] (x y c : E) (line : Set E)\n(proper : ∃ z, z ∉ line)\n(fits : ∀ a b : E, a*y+b=0 → c*(a*x+b) ∈ line)\n(h : x ≠ y)\n⊢ c = 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-missing-evaluation-positions-from-labelled-demand-pads",
+    "captured_at": "2026-12-14T10:46:57+00:00",
+    "head": "301fa2e0e0991bb6aa438f4a66c67c3aa6b5ba91"
+  }
+}
