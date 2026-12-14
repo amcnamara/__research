@@ -1,0 +1,13 @@
+{
+  "id": "restricting-affine-relations-away-from-exceptional-groups",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For binary vectors indexed by a direct sum basis let P restrict to one group. Suppose a subspace of admissible short relations is spanned by local relations with admissible P projection and bridge vectors vanishing under P. Prove every short relation with nonempty support on each side of the group is a sum of two admissible vectors of strictly smaller support. Deduce that a support admitting a new relation outside the sum for proper subsets cannot meet both sides.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-many-independent-polar-components-under-one-affine-mix",
+    "captured_at": "2026-12-14T11:02:37+00:00",
+    "head": "045cc5edc091848c5b1abb6e83e76d2442372dec"
+  }
+}
