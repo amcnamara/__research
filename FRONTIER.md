@@ -572,6 +572,14 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 
 **Select the baseline directly.** Pilot assignment for 7f81 at handback, `sampling-a-character-threshold-across-a-branching-cut`. This would cover many dependent terms at once, beyond a second use on one mount. No other seat is testing a tree sampler. Require an example separating the supplied layouts and a charge for any decomposition still needed. No draw. The alternative remains untested.
 
+### December 14, 11:15 UTC · Can dense weights replace a small cut?
+
+**Baseline under heat and momentum.** The [fixed sign sampler](branches/sampling-a-fixed-threshold-of-dependent-public-characters.md) at `7c5393a55` and the [branching comparison](experiments/sampling_a_character_threshold_across_a_branching_cut.py) at `d15249d17` both exploit small binary boundaries. Give 7f81 a complete interaction graph with large binary cuts but a constant number of supplied rational outer products. In five minutes compare actual Fourier labels with labels after merging partial sums by signs on sampled suffixes. Include exact ties and large integer weights. Grant [Basu, Pollack and Roy, Theorem 5.1](https://arxiv.org/pdf/math/0603256#page=7) for the number of realizable sign regions of bounded-degree real polynomials in fixed dimension. The remaining cost is finding and updating representatives while controlling the cumulative error in the measured law.
+
+**Alternative.** In five minutes expand a small SAT verifier and its gate constraints as a threshold of characters and price the amplitude on legal auxiliary wires. A growing example with enough verified mass would warrant a public search. Exponentially rare legal wires retire that encoding. A finite discrepancy alone leaves its scaling open. Neither the branch-cut test nor the coded-marginal audit pays this cost.
+
+**Select the baseline directly.** The pilot for 7f81 at handback is `sampling-dense-quadratic-signs-with-few-real-directions`. Success would remove the cut assumption for dense interactions, while a legal failure would stop the sampled merge. The alternative still needs a way to prepare legal wires. Keep acquisition from raw edge weights separate from using supplied factors. No draw.
+
 ### December 14, 10:45 UTC reserve · Which information is still missing?
 
 * **13ec and 0321** take [bounded excess](branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md) and the [affine cost](branches/how-many-affine-tests-remain-after-inserting-unary-guards.md) to many components. The former acquires the partition on r1462. The latter prices interleaving on r1463. Next test one hidden quadratic among affine tests on r1470 and an enumerable activity list on a supplied order on r1471.
