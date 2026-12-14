@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:01 UTC · Reading the source after coherent reuse of memory
+
+[One work qubit](branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md) carries the clean success from $1/1024$ with fresh coins to $1/2$ on a ten-variable unique witness. Direct propagation still gives the same distribution. A logarithmic quantum register survives the general ordered sweep without defeating classical listing of heavy source words. Even discarded labels are permitted when the two controlled actions can be compared and the product of the trace losses stays polynomial.
+
 ## December 14, 08:57 UTC · Private quadratic pairs on shared inputs
 
 [A parity sum over a private pair](branches/repairing-private-pairs-over-a-shared-quadratic-space.md) preserves the starting degree allowance through every newly exposed pair. The public solver removes a growing family of mixed rows where the affine reader has no legal first fold. Twelve signed trials include positive and negative cases on 1,076 and 1,942 clauses. Any remaining equations still need their own solver.

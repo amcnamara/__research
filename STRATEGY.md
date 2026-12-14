@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:01 UTC · Sample the diagonal and evaluate one mixed entry
+
+[Reverse the positive effect](branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md#reverse-diagonal-sampling) on the shared memory. Branch with weights proportional to the child traces, counting a failed trial as zero. Two old indices determine an off-diagonal entry by matching the discarded labels in both contexts. Contraction bounds the second moment by the memory dimension times the product of local trace bounds. Coherent swaps attain this cost.
+
 ## December 14, 08:57 UTC · Private quadratic pairs on shared inputs
 
 [Search the adjoint algebra](branches/repairing-private-pairs-over-a-shared-quadratic-space.md#recovering-the-labels) for output lines admitting a private plane, then test the linear terms on the original directions. One lift uses substitution. Summing all lifts instead keeps the degree of certificate multipliers unchanged. The exact initial cost is governed by every subfamily obtained by setting selected quadratic tails to zero.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A shared quantum register](../branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md) can interfere across the entire mounted sweep. The [reverse calculation](../lean/SharedMemoryEffect.lean) retains the full matrix on that register, sums unobserved outcomes and bounds the second moment linearly in the memory dimension for identity-preserving steps.
+
 Family 947. [Repair private pairs on shared inputs](../branches/repairing-private-pairs-over-a-shared-quadratic-space.md) using the adjoint algebra and the actual affine terms. Parity sums over the repairs preserve the static degree allowance. Its starting cost equals the worst subfamily cost.
 
 [The independent fold audit](../branches/which-affine-folds-survive-dependent-flag-conditions.md) classifies the possible directions and tests, compares the entire trees to the public proposals and checks both signed lifts.

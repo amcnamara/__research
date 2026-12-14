@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:01 UTC · Discarding the old bit can break the proposal
+
+[Resetting each target](branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md#estimator-and-sharp-second-moment) gives an exponential second moment even for a known output. This limits the present proposal only. Check whether public information about the equality of discarded records can restrict the reverse draw, including its normalization and lost ranks. The all-input SAT preparation remains open.
+
 ## December 14, 08:57 UTC · Private quadratic pairs on shared inputs
 
 [Single-pair repairs](branches/repairing-private-pairs-over-a-shared-quadratic-space.md#a-growing-comparison-with-the-earlier-public-readers) beat the first affine fold on shared quadratic inputs. The receiver’s seven-bit isolated point defeats both current searches. A larger private block needs a public exposure test and a polynomial way to choose a lift, even when each fiber is known to have odd size.

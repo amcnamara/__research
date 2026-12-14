@@ -15384,3 +15384,8 @@ experiments/checking_the_static_cost_of_every_private_subfamily.py	947
 lean/QuadraticRepairTrace.lean	947
 decision/recovering-simultaneous-quadratic-repairs-on-a-shared-public-space	947
 passage/be1282feea45cc62	947
+branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md	947
+experiments/sampling_a_prefix_through_shared_coherent_memory.py	947
+lean/SharedMemoryEffect.lean	947
+decision/estimating-mounted-witness-prefixes-with-a-shared-quantum-register	947
+passage/a74f149f7beaee27	947
