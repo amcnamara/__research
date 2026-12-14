@@ -15523,3 +15523,8 @@ lean/SpuriousUpperCovers.lean	947
 experiments/check_spurious_covers_on_the_fixed_false_demand_print.py	947
 decision/testing-soundness-of-certified-multipliers-on-a-false-fixed-formula	947
 passage/32ebfd2dd603c4d9	947
+branches/listing-heavy-words-across-many-controlled-pairs-of-sweeps.md	947
+experiments/listing_prefixes_through_controlled_pairs_of_sweeps.py	947
+lean/OneAlternativeLawPerPrefixLength.lean	947
+decision/listing-heavy-words-across-many-controlled-pairs-of-sweeps	947
+passage/854ab9004c152bf3	947

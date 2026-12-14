@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:42 UTC · Retry a completed group locally
+
+[At the current prefix boundary](branches/listing-heavy-words-across-many-controlled-pairs-of-sweeps.md#one-normalized-comparison-at-each-depth), enlarge only the unfinished group. Draw the old bits of completed groups backwards with the earlier outputs fixed and later inputs already drawn. Rejected attempts keep all those controls. Separate normalization at each depth caps the list even when its comparison laws disagree across depths.
+
 ## December 14, 09:40 UTC · Check the padding before trusting a deterministic draw
 
 [If one prime protects all padding](branches/false-covers-with-certified-constant-and-distinct-multipliers.md#it-suffices-to-protect-the-padding-at-one-prime), the other interpolates every old block and admits every offset. This gives a necessary test when choosing multipliers and preserves the independent random guarantee.

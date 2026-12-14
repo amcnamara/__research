@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:42 UTC · A separate comparison law at each depth
+
+[Consecutive groups with two sweeps each](branches/listing-heavy-words-across-many-controlled-pairs-of-sweeps.md) admit a polynomial randomized list of every inverse-polynomial source word, given efficient input amplitudes and diagonal draws and small reversible intermediate summaries. A single simultaneous replacement can suppress even a quarter-mass answer exponentially. A direct classical sampler recovers the calibrated example. No uniform SAT preparation is known.
+
 ## December 14, 09:40 UTC · Certified multipliers can erase a contradiction
 
 [Identity multipliers](branches/false-covers-with-certified-constant-and-distinct-multipliers.md) at `598aa0d34` make even the full 32-clause contradiction lift at both signs. A separate construction has pairwise distinct multipliers and excludes the all-ones vector from both kernels. All support bounds hold. Signed controls passed all 81,066,590 clauses per mark in the compressed subspace.

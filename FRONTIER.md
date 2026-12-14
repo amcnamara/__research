@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:42 UTC · The first control without a heavy complete word
+
+[The listing proof](branches/listing-heavy-words-across-many-controlled-pairs-of-sweeps.md) does not expose a true marginal carrying a decision across diffuse answers. For a first control testing a Walsh correlation, compare signs combining public clause violations and a bilinear coupling with a direct calculation by summing out one shore. Singular couplings and nonlinear clause contributions need to be priced before treating the tap as a witness signal.
+
 ## December 14, 09:40 UTC · Can separate multiplier tests ever suffice?
 
 [The first unsound draws](branches/false-covers-with-certified-constant-and-distinct-multipliers.md) can be exposed by a nonzero covering word in one arm on all padding blocks. Check whether coupling the draws across the primes permits false covers while each multiplier list separately retains its original distribution.
