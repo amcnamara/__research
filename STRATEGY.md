@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:11 UTC · Decision queries expose a parity
+
+[Complete by adding admissible pair sums](branches/one-hidden-parity-in-the-differences-between-public-choices.md#recovering-a-direction-by-decision-queries-alone) before asking for a signed graph. Polynomial size follows from incidence rank. Any terminal representation realizes all walk shortcuts, including the odd loop needed for a graphic quotient. Keep the residual bit through duplicate lifts and affine squares. The general proof uses the published Guenin–Heo membership chain and Correct Parity Matching as subroutines.
+
 ## December 14, 16:06 UTC · Minimize over coincident cuts as well as proper gaps
 
 [Use unequal marginal thresholds](branches/measuring-information-between-cubic-partial-totals-before-selection.md#one-gap-forces-many-levels) when comparing the observed totals with their marginal product. In a retained word the cheapest endpoint pair bounds how often both totals can be common at a single cut. The nonnegative relative entropy integrand pays each expensive cut from the original distribution. One maximum loss on the retained word replaces an additive error at every cut. The independent factorization bound and its two-record count are retained.

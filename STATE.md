@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:11 UTC · An unmarked parity among the choices
+
+[The public reduction](branches/one-hidden-parity-in-the-differences-between-public-choices.md) at `5b5433bbd` gives deterministic extraction whenever the menu differences are an even-cycle matroid. Maximal admissible pair completion converts published matrix membership into a list of projection directions. General Correct Parity Matching handles nonlinear signs on a projected square. Implemented tests used short directions or small membership checks and bounded matching components. All sixteen original prints through 46,941 clauses passed. This changes a restricted witness tool only.
+
 ## December 14, 16:06 UTC · Information in the actual measured totals
 
 [Unfiltered mutual information](branches/measuring-information-between-cubic-partial-totals-before-selection.md) between the two partial sums, added over cuts, is at least $`(1/2-o(1))pH^2`$ for exact cubic labels on success, inverse-polynomial success probability $p$, polynomial tape length and linear retained entropy $H$. The bound uses ordinary classical probabilities and also allows side records with a joint information charge. An exponentially rare product filter has zero information and the same accepted law. This supplies a distributional obstruction. Finding witnesses on general SAT inputs remains open.

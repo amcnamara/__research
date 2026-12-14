@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:11 UTC · More than one unknown bit
+
+[Subdivided columns](branches/one-hidden-parity-in-the-differences-between-public-choices.md#why-short-sums-alone-cannot-certify-completeness) can require arbitrarily long sums to find the single usable projection. With two lost bits, separate acquisition of one direction whose quotient is even-cycle from the [matching problem on two supplied tests](branches/matching-two-probes.md). Account for alternate lifts of a single projected entry and for the revelation cost of the first direction.
+
 ## December 14, 16:03 UTC · When the origin is unnecessary
 
 [The guarded comparison](branches/recognizing-a-genuine-affine-origin-with-a-public-zero.md#two-reductions) prevents assuming that a physical witness yields its full hidden chart. The earlier signed lists preserve the actual solution test without an origin. Check whether they also preserve a small exceptional set for a common Horn orientation.

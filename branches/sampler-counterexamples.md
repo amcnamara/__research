@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Duplicated four-choice sets](one-hidden-parity-in-the-differences-between-public-choices.md#a-growing-test-that-needs-the-residual-bit) give identical projected inputs with opposite answers. The lost direction is forced by the intersection of nongraphic pair spans. Under subdivision it can have arbitrarily large distance from the origin in the generating columns.
+
 [Signed occupancy paths](how-many-message-projections-can-pass-the-same-cubic-herald.md) pass all single and double checks at three messages with success $1/49$ and lose every answer on joint insertion. A family of positive paths passes even all proper checks when only normalized outputs are compared.
 
 [The unequal sides of the bipartite choice graph](which-graphic-menu-differences-allow-an-actual-choice.md#direct-and-signed-comparisons) can rule out every selection even when all requested parities are even. Both 83,397-clause negative prints reject. Reusing the positive primary word and expanding its helpers on the opposite target lost 22 clauses on either sign.
