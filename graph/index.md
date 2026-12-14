@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Banded energy comparison](../branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md) checks the two retained arcs through negative and positive times. One binomial cutoff gives exponentially accurate Fourier truncation for both coefficients. Banded energy comparison removes the isolation assumption in the spectral step.
+
 Family 947. [The cost of interleaving supplied local orders](../branches/which-crossing-affine-tests-survive-an-interleaving.md) can stay at one when crossing rank grows. The same gap can persist between individually optimal local choices.
 
 Family 947. [Recover a coded SAT message](../branches/recovering-a-coded-sat-witness-from-small-joint-marginals.md) from short joint probabilities. [Lean survival bound](../lean/CodedWitnessPins.lean) and [the correlated affine errors](../experiments/recovering_coded_sat_witnesses_from_small_joint_marginals.py) separate a weak raw score from a useful conditional one on the same tag register.

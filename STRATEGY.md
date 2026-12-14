@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:07 UTC · The retained SAT walk has a cold spectral cutoff without isolated checks
+
+[Banded energy comparison](branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md) uses separated centers and one partner per center to price the hot conditional excitation. The full energy changes the count of excited centers by at most one. A comparison of spectral subspaces works even where ordering the two exponentials fails.
+
 ## December 14, 11:05 UTC · Charge only the crossing tests that consume a whole increment
 
 [Remove any exposed final plane](branches/which-crossing-affine-tests-survive-an-interleaving.md#exact-optimization-for-fixed-lists) before branching on the next paid move. This optimizes over the fixed local lists in polynomial time for a fixed paid allowance or a bounded number of lists.

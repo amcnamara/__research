@@ -15847,3 +15847,8 @@ lean/ExposedTerminalPlaneShuffle.lean	947
 experiments/checking_the_cost_of_every_small_polar_shuffle.py	947
 decision/pricing-crossing-affine-rows-between-supplied-polar-components	947
 passage/da9d6e7b85f05722	947
+branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md	947
+experiments/checking_both_arcs_and_the_cold_spectral_edge_on_retained_sites.py	947
+lean/BandedSpectralComparison.lean	947
+decision/a-spectral-cutoff-for-the-public-walk-without-isolated-rows	947
+passage/2a694cdcaee1c3d0	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:07 UTC · The retained SAT walk has a cold spectral cutoff without isolated checks
+
+[Banded energy comparison](branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md) passes the correlated-phase and all-work challenge. At equal temperature the argument covers the eighth-root phase per failure with arbitrary single-site phases. The unphased coherent start is stationary. A wider passage claim still needs a short-time test for its own phases.
+
 ## December 14, 11:05 UTC · Charge only the crossing tests that consume a whole increment
 
 [On the paired example](branches/which-crossing-affine-tests-survive-an-interleaving.md#growing-difference-and-scope), a poor choice among individually optimal lists can require linearly many affine tests, while the right lists merge at cost one. The receiver uses the same control to recover groups without the supplied orders.

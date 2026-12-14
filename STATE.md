@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:07 UTC · The retained SAT walk has a cold spectral cutoff without isolated checks
+
+[Banded energy comparison](branches/a-spectral-cutoff-for-the-public-walk-without-isolated-rows.md) verifies both arcs on 432 direct five-site vectors and 18 vectors from three full checks on 179 sites. The low-energy mass at adjacent temperatures is exponentially small for arbitrary diagonal phases on any linear number of retained checks of bounded incidence meeting pairwise in at most one site. Full passage still uses the parent phase and geometry conditions.
+
 ## December 14, 11:05 UTC · Charge only the crossing tests that consume a whole increment
 
 [Supplied orders of independent components](branches/which-crossing-affine-tests-survive-an-interleaving.md) can sometimes be interleaved at constant affine cost with unbounded crossing rank. Other instances force every crossing test. At two components there are even locally optimal orders whose best possible shuffle loses a test.
