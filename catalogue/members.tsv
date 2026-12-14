@@ -16631,3 +16631,9 @@ experiments/receiver_information_for_two_coherent_cubic_answers.py	885
 lean/LateParityJointScore.lean	885
 decision/charging-information-gained-by-the-receiver-of-a-late-cubic-challenge	885
 passage/a933fefb1c0f7def	885
+branches/affine-projections-pay-for-two-hidden-parity-selectors.md	947
+experiments/affine_projections_before_selecting_hidden_parity_defaults.py	947
+experiments/check_hidden_parity_defaults_without_the_rank_loss.py	947
+lean/RestrictingTheCleanParityComponent.lean	947
+decision/retaining-unsplit-affine-consequences-in-the-hidden-parity-witness	947
+passage/cc64f730cbcde23f	947

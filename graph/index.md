@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Affine projections and a checked parity witness](../branches/affine-projections-pay-for-two-hidden-parity-selectors.md) remove the rank-loss parameter for two selectors per endpoint component. The [Lean restriction lemma](../lean/RestrictingTheCleanParityComponent.lean) justifies the affine replacement argument. The [public search](../experiments/affine_projections_before_selecting_hidden_parity_defaults.py) and [full comparison](../experiments/check_hidden_parity_defaults_without_the_rank_loss.py) include both outcomes on $626$ mixed rows.
+
 Family 885. [Information gained by a receiver](../branches/information-received-after-a-late-cubic-parity-challenge.md), [direct state traces](../experiments/receiver_information_for_two_coherent_cubic_answers.py) and [score estimate](../lean/LateParityJointScore.lean). The return after applying a sign can cost more than the outward message on the same wires.
 
 Family 947. [Near-linear counting proofs on even matching graphs](undefined) give near-linear monomial cost and logarithmic product depth using fresh binary gates. The same cubic inputs require exponential ordinary binary polynomial calculus size. The checker verifies the complete arithmetic trace without the barrier. The 374-vertex case used 557,107 lines plus 10,098 for separate complements. A checked repair preserves every vertex degree and invalidates the proof.

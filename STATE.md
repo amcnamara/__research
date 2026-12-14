@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:40 UTC · One budget for a coupled parity witness
+
+[Preserving the affine equations](branches/affine-projections-pay-for-two-hidden-parity-selectors.md) gives a deterministic search for paired parity activations when each endpoint component contains at most two selector sites. From the mixed quadratic rows and a bound $k$ on the hidden Horn deletion cost, it returns a checked word or rules out every word in $`8^{2k}`$ times a fixed polynomial in input size. This removes the earlier dependence on the rank lost by separating the two roles. Both project objectives remain open.
+
 ## December 14, 17:36 UTC · Receiver information at weak bias
 
 [Independent fair inputs with a late cubic parity](branches/information-received-after-a-late-cubic-parity-challenge.md) require summed quantum information cost at least $`(1/32-o(1))\beta^2 h^2`$ bits at binary input rank $h$ and signed bias $`\beta`$ with $`\log(1/\beta)=o(h)`$. The coherent return has matching order on a basis. At width $`4097`$ the tested bias $`\beta=8194/(1+4097^2)`$ gives bounds of $`0.1189724`$ and $`0.5029823`$ bits. The reference purifies the original input and every reply counts.

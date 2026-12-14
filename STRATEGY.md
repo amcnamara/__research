@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:40 UTC · Retain consequences before choosing a selector
+
+[Compute the affine part of the original product span](branches/affine-projections-pay-for-two-hidden-parity-selectors.md#the-local-search). Test an internal endpoint parity with the selector pinned and an external parity without the pin. If the default signs conflict locally, at most four proposed forms include one that advances the hidden rank on either outcome. The [restriction lemma](branches/affine-projections-pay-for-two-hidden-parity-selectors.md#one-restriction-gives-two-conclusions) works on affine trials even when the quadratic system has no zero.
+
 ## December 14, 17:36 UTC · Keep both answers local during simulation
 
 [Use the density of correctness signs](branches/information-received-after-a-late-cubic-parity-challenge.md#a-cut-of-binary-rank) when amortization guarantees only accurate marginals. A selected product of signs costs at most one extra bit for answer conversion in the simulator. High degrees decay with binary rank. A signed low-degree approximation still controls mean bias, including when the simulated replies are correlated.

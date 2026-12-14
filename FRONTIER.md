@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:40 UTC · Where local replacement needs two selectors
+
+[The hidden deletion budget suffices](branches/affine-projections-pay-for-two-hidden-parity-selectors.md#a-conflicting-pair-of-defaults) for the paired activation problem with at most two selectors per endpoint component. In a clean component with a conflict both selectors would then use free defaults if both were at their hidden signs. Additional selectors could activate further outgoing equations on replacement. The argument also charges every dirty selector. A general bound would have to control both costs, or use another way to find a word.
+
 ## December 14, 17:36 UTC · Conditions on the incoming flags
 
 [The receiver information bound](branches/information-received-after-a-late-cubic-parity-challenge.md) matches the order of the marginal entropy price on independent input bits. The cut rank computation needs the product distribution before the fresh question. A correlated filter can change that distribution, and shared advice about the inputs can remove communication entirely. Applying this result to a general verifier would require accounting for both.
