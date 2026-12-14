@@ -1,0 +1,13 @@
+{
+  "id": "single-signed-word-from-a-demand-cover",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Use exactly the original variables and proper ternary clauses to force the placed sites, the unique link representative at every residue, and the free edge colors of each packet. Prove sorted bits are recovered from their weight and that the opposite constant link would be an extra completion.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-single-numbered-sat-completion-without-new-bits",
+    "captured_at": "2026-12-14T12:07:39+00:00",
+    "head": "9836fffd59820ede836b3e27edb58116748c1b2c"
+  }
+}
