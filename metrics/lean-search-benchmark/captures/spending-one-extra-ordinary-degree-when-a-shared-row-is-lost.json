@@ -1,0 +1,13 @@
+{
+  "id": "spending-one-extra-ordinary-degree-when-a-shared-row-is-lost",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Using BinaryPinSubstitution.PC and DoubleGuardReadout.multiply, show that the double flag proof still costs t+2 instead of t+3 when the first factor h is shared and both q and h*q have degree at most t. Cover the case h is one plus the sum of the two affine guard truth forms. Do not require that the known proof of g*h*q has any spare degree.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/conditioning-on-shared-affine-directions-in-ordered-double-guard-tests",
+    "captured_at": "2026-12-14T09:49:53+00:00",
+    "head": "b77b5c8e4ff22b68adc340e91c643ef4a4d674b5"
+  }
+}
