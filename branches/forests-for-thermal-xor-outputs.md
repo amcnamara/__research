@@ -57,7 +57,7 @@ For a fixed physical word $w$, at most one translation per group leaves fewer th
 ```
 This pointwise inequality includes words on which a single component has zero mass. The product over groups is conditional on fixed $e$. The same component matrices and translations apply to every exterior.
 
-Take $`g=\lceil\sqrt{k}\rceil`$, $`R=g\lceil k^{d+1}\rceil`$ for any fixed $`d>0`$. Then $`L=\Theta(\sqrt{k})`$, and (1) proves the claimed bounds at the original strengths. More generally $D=1+o(1)$ whenever $`R/g\to\infty`$ and $`g e^{-\gamma L/16}\to0`$ under the code length condition. This includes deficits of order $`n/\log n`$ with a sufficiently small fixed prefactor depending on the physical floor. Fixed fractional deficits have separate lower bounds. [Physical lower bound at rank $`23.99k`$](cut-rank-of-projected-terminal-laws.md)
+Take $`g=\lceil\sqrt{k}\rceil`$, $`R=g\lceil k^{d+1}\rceil`$ for any fixed $`d>0`$. Then $`L=\Theta(\sqrt{k})`$, and (1) proves the claimed bounds at the original strengths. More generally $D=1+o(1)$ whenever $`R/g\to\infty`$ and $`g e^{-\gamma L/16}\to0`$ under the code length condition. This includes deficits of order $`n/\log n`$ with a sufficiently small fixed prefactor depending on the physical floor. Fixed fractional deficits have separate lower bounds. [Physical lower bound](cut-rank-of-projected-terminal-laws.md) at rank $`23.99k`$
 
 ## How many groups can a polynomial forest menu cover?
 

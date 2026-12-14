@@ -15,7 +15,7 @@ The negative inputs are different original numbered instances. Their **wiring** 
 
 ## A fixed finite block
 
-Use the published hard-core result in [Cai et al., arXiv:1311.4451v4, Definitions 6–7 and Lemma 8](https://arxiv.org/pdf/1311.4451v4#page=7) and their [§7.2 discussion of Sly at $`(1,0,1,6)`$](https://arxiv.org/pdf/1311.4451v4#page=19). The cited version is September 21, 2015, [published in JCSS 82 (2016)](https://doi.org/10.1016/j.jcss.2015.11.009). This is an external theorem. The application at hard-core uses the explicit Sly case plus balancing, since the positive-parameter wording of Lemma 9 excludes a zero parameter.
+Use the published hard-core result in [Cai et al., arXiv:1311.4451v4, Definitions 6–7 and Lemma 8](https://arxiv.org/pdf/1311.4451v4#page=7) and their [§7.2 discussion of Sly](https://arxiv.org/pdf/1311.4451v4#page=19) at $`(1,0,1,6)`$. The cited version is September 21, 2015, [published in JCSS 82 (2016)](https://doi.org/10.1016/j.jcss.2015.11.009). This is an external theorem. The application at hard-core uses the explicit Sly case plus balancing, since the positive-parameter wording of Lemma 9 excludes a zero parameter.
 
 There are $`0\lt q_-\lt q_+<1`$ such that for any fixed terminal count $t$ per side and accuracy $`\epsilon>0`$, a finite bipartite graph of maximum degree six has the following properties. The two sets of terminals have degree at most five. Under a uniform independent set the two phases have probabilities within $`(1\pm\epsilon)/2`$. Given a phase, each joint terminal pattern has probability within $`1\pm\epsilon`$ times its independent product probability, with occupation probabilities $`q_+,q_-`$ on positive and negative terminals respectively for phase zero and interchanged for phase one.
 

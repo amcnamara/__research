@@ -1348,7 +1348,7 @@ Numbers identify families within this project. Discipline names and ordering fol
 - [1303. A hot chain hides one counting unit](catalogue/results/1301.md#result-1303)
 - [1304. Tape and information on a hypersphere](catalogue/results/1301.md#result-1304)
 - [1305. Solving the signed bond list](catalogue/results/1301.md#result-1305)
-- [1306. A 101-step decision and a $10^{23}$-update measurement](catalogue/results/1301.md#result-1306)
+- [1306. A 101-step decision](catalogue/results/1301.md#result-1306) and a $10^{23}$-update measurement
 - [1307. What can a local spin reading reveal about SAT?](catalogue/results/1301.md#result-1307)
 - [1308. From a signal speed to a statement about P](catalogue/results/1301.md#result-1308)
 - [1309. How much search survives when every pair of sensors is disjoint?](catalogue/results/1301.md#result-1309)

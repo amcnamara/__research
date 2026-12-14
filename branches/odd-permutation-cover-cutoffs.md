@@ -52,7 +52,7 @@ Apply this to the top $`A_m`$ cycle class. It has $`C_{A_m}(M)=\langle M\rangle`
                   2& m\text{ odd or }m=6 .
      \end{cases}
 ```
-Here $`\mathop{\mathrm{Aut}}\nolimits(A_m)=S_m`$ outside degree six and $`|\mathop{\mathrm{Aut}}\nolimits(A_6)|=1440`$. The same cutoff below $m$ continues to hold. Thus unmarked exact counting needs a single query, and ordinary count parity already recovers parity-SAT for even $`m\ge8`$. For the other degrees the count modulo four recovers parity-SAT. [Automorphisms of alternating groups, §2.4.1](https://beckassets.blob.core.windows.net/product/readingsample/498890/9781848009875_excerpt_001.pdf) · [ATLAS for $`A_6`$](https://brauer.maths.qmul.ac.uk/Atlas/v3/alt/A6/)
+Here $`\mathop{\mathrm{Aut}}\nolimits(A_m)=S_m`$ outside degree six and $`|\mathop{\mathrm{Aut}}\nolimits(A_6)|=1440`$. The same cutoff below $m$ continues to hold. Thus unmarked exact counting needs a single query, and ordinary count parity already recovers parity-SAT for even $`m\ge8`$. For the other degrees the count modulo four recovers parity-SAT. [Automorphisms of alternating groups, §2.4.1](https://beckassets.blob.core.windows.net/product/readingsample/498890/9781848009875_excerpt_001.pdf) · [ATLAS](https://brauer.maths.qmul.ac.uk/Atlas/v3/alt/A6/) for $`A_6`$
 
 ## OC-FILL. A sharp sheet cutoff on smooth hypersurfaces of the standard four-sphere
 

@@ -1,6 +1,6 @@
 # Three forbidden corners at nonplanar native junctions
 
-Three signed source clauses on one triple can put its actual cold marginal a fixed distance outside every normalized ternary winding table. On a connected cubic source with linearly many such triples this gives exponential **full native reverse importance moment**, including for polynomial mixtures and arbitrary conditional sampling of private bits. Both original source promises occur. The result applies to one windable factor on each original scope, and to arbitrary hidden winding circuits reporting the named source bits as dangling terminals. The circuit can use the complete signed input. [Actual $H$ tables and positive winding sampler](winding-sampling-for-signed-five-row-source-triples.md)
+Three signed source clauses on one triple can put its actual cold marginal a fixed distance outside every normalized ternary winding table. On a connected cubic source with linearly many such triples this gives exponential **full native reverse importance moment**, including for polynomial mixtures and arbitrary conditional sampling of private bits. Both original source promises occur. The result applies to one windable factor on each original scope, and to arbitrary hidden winding circuits reporting the named source bits as dangling terminals. The circuit can use the complete signed input. Actual $H$ [tables and positive winding sampler](winding-sampling-for-signed-five-row-source-triples.md)
 
 ## A signed inequality on the normalized three-bit law
 

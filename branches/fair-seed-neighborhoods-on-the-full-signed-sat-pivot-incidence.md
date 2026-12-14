@@ -66,7 +66,7 @@ More generally each independent seed affects at most $`J=\max_i|\Gamma(W_i)|`$ p
  \Pr\{\text{either optimized word passes}\}\le
         2\exp[-2\delta^2P/(225J)]
 ```
-when (3) gives a margin $`\delta>0`$. Very large forest-shaped influence sets still obey the mean estimate, while the tail depends on their measured $J$. At the certified ball radii $`J=O_D(D^{R+1})`$. The registered length loop starts at eight, and a larger $g$ requires $`D^{8g}\le L_{\rm copies}\le P`$. This gives $`J=O_D(P^{1/16})`$. Polynomially many trials are covered if their fresh conditional laws obey the same hypotheses. The constructor's fallback and globally correlated honest orientations have their own measured source geometries. [Read-$`k`$ inequality](https://arxiv.org/abs/1205.1478) · [Registered sizing loop](../experiments/regular_socket_lifts_of_balanced_pivot_rows.py)
+when (3) gives a margin $`\delta>0`$. Very large forest-shaped influence sets still obey the mean estimate, while the tail depends on their measured $J$. At the certified ball radii $`J=O_D(D^{R+1})`$. The registered length loop starts at eight, and a larger $g$ requires $`D^{8g}\le L_{\rm copies}\le P`$. This gives $`J=O_D(P^{1/16})`$. Polynomially many trials are covered if their fresh conditional laws obey the same hypotheses. The constructor's fallback and globally correlated honest orientations have their own measured source geometries. Read-$`k`$ [inequality](https://arxiv.org/abs/1205.1478) · [Registered sizing loop](../experiments/regular_socket_lifts_of_balanced_pivot_rows.py)
 
 ## Two neighboring whole stars on the original files
 

@@ -2,6 +2,14 @@
 
 [All notes](README.md) · [Full source](../../branches/sampler-counterexamples.md) · [Part 1](sampler-counterexamples-1.md) · [Part 2](sampler-counterexamples-2.md) · **Part 3** · [Part 4](sampler-counterexamples-4.md)
 
+[Source line 1653](../../branches/sampler-counterexamples.md#L1653)
+
+For every fixed legal layout and hidden signing on the $n$-edge path, the physical source error count lies in $`[7pn/8,9pn/8]`$ except with probability $`8e^{-pn/1000}+2e^{-N/2}`$, where $`p=2\lambda/(1+\lambda)^2`$. Counting connected minority selectors gives an $O(Nu^2)$ normalization penalty at the inflated body activity $u$. If a generator leaves $`k>0`$ signs unread before emitting the source, some signing gives $`C\ge(9/16)\exp((k-9pn/4)_+^2/(2k))`$ for large $n$, even with exact physical completion. A parameter-specific binomial divergence bound sharpens the unread fraction. [Proof and exact controls](../../branches/sign-queries-on-the-fixed-physical-path.md)
+
+[Source line 1657](../../branches/sampler-counterexamples.md#L1657)
+
+For the homogeneous active signed path with edge error probability $p$, $n$ edges and a hard budget leaving $k$ signs unread, the optimal worst-signing maximum likelihood ratio lies between $`L=\max(1,2^k(1-p)^n)`$ and $2048L$. This holds even for $p$ varying with $n$. A uniform query subset, two endpoint shifts and a target-binomial shift clipped to the queried-error count range give exact polynomial-time probabilities on all layers. For one unread sign the exact optimum is $1+(1-2p)^n$. The full physical all-correct test rules out $`k\ge1.46pn`$ at original strengths, while the scorable construction achieves $`\lceil pn\rceil`$ at its specified fixed strengths. [Full layer proof and LP controls](../../branches/pointwise-sign-reads-on-the-thermal-path.md)
+
 [Source line 1661](../../branches/sampler-counterexamples.md#L1661)
 
 On a path of $n$ independently signed equalities with fixed active defect probability $`0\lt p<1/2`$, let $k$ signs go unread by an adaptive sampler. Its minimax full-source relative second moment is bounded exactly when $`(k-2pn)_+=O(\sqrt n)`$, and polynomial exactly when $`(k-2pn)_+=O(\sqrt{n\log n})`$. Symmetrization reduces the exact optimum to the count $`\mathop{\mathrm{Bin}}\nolimits(k,1/2)+H`$ with an independent optimizable $H$ on queried edges. A two-component proposal attains the bounds in all thermal layers. Exact sampling costs all $n$ queries. [Proof](../../branches/thermal-query-threshold-on-a-signed-equality-path.md) · [Adaptive trace check](../../experiments/signed_path_thermal_query_threshold.py)
@@ -559,16 +567,5 @@ For some signing $h$ the full relative second moment satisfies
 ```
 
 where $`H_2`$ is binary entropy in bits. A missing positive-weight outcome gives infinite $C$. The finite event proof also applies to full-support proposals.
-
-Draw all $`h_i`$ independently and uniformly. At fixed coins the error indicator $`B_v=X_v\oplus h_v`$ is fair. Complementing all hidden bits in $`P_v`$ preserves every edge sign read by $v$ and reverses that indicator. Each independent hidden bit enters at most $k$ indicators. For nonnegative functions $`f_v`$ of their respective sets, iterated Hölder gives $`\mathbb E\prod_v f_v\le\prod_v(\mathbb E f_v^k)^{1/k}`$. At each independent coordinate apply Hölder to its at most $k$ incident factors, padding with ones, then integrate the next coordinate. Applied to $`f_v=\exp(zB_v)`$ and optimized over $`z<0`$, this gives
-
-```math
- \Pr\!\left[\sum_v B_v\le\delta n\right]\le
- \inf_{z<0} e^{-z\delta n}\big[(1+e^{kz})/2\big]^{n/k}
- =2^{-(1-H_2(\delta))n/k}
- \quad (0<\delta<1/2).
-```
-
-The complemented indicators give the other tail. The estimate persists after averaging the shared coins. Sum over the $L$ rules before selecting $h$. Some $h$ has total probability assigned to $`E_h`$ at most $`2L\,2^{-(1-H_2(1/64))n/k}`$, and every clause-selected mixture is bounded by this sum. Finally Cauchy–Schwarz on the full configurations gives $`C\ge\pi_h(E_h)^2/q_h(E_h)`$. The concentration tool is the established read-$`k`$ inequality. Its application here uses the literal-sign symmetry and the independently proved physical mass of $`E_h`$. [Gavinsky, Lovett, Saks and Srinivasan, *A Tail Bound for Read-k Families of Functions*](https://arxiv.org/abs/1205.1478)
 
 [All notes](README.md) · [Full source](../../branches/sampler-counterexamples.md) · [Part 1](sampler-counterexamples-1.md) · [Part 2](sampler-counterexamples-2.md) · **Part 3** · [Part 4](sampler-counterexamples-4.md)

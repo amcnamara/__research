@@ -23,7 +23,7 @@ Apply a Hadamard to the reply qubit. The state becomes $`(|A\rangle+(-1)^b|F_\si
 ```math
                    2^{-m/2}K^{-j}(-1)^{bj}\prod_{i\in S}\sigma_i.
 ```
-The binary-phase average used here has related applications to random quantum states. The side information in (1) is a coherent superposition of an inactive slot and *two* phase states with a hidden relative sign. [Brakerski and Shmueli, *$`Pseudo`$ Random Quantum States with Binary Phase*, v2](https://arxiv.org/abs/1906.10611)
+The binary-phase average used here has related applications to random quantum states. The side information in (1) is a coherent superposition of an inactive slot and *two* phase states with a hidden relative sign. [Brakerski and Shmueli](https://arxiv.org/abs/1906.10611), $`Pseudo`$ *Random Quantum States with Binary Phase*, v2
 
 Let $`E_S,O_S`$ be the unnormalized positive vectors on records of this parity set with even and odd $j$, respectively, and $`e_S,o_S`$ their squared norms. Under independent uniform signs, averaging the density matrix kills exactly the terms with unequal parity sets. Within each remaining block the difference of the two average densities is $`2(E_SO_S^\dagger+O_SE_S^\dagger)`$. Its nonzero eigenvalues are $`\pm2\sqrt{e_So_S}`$. The optimal trace distance and worst-case success are therefore
 ```math

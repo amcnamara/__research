@@ -11,7 +11,7 @@ Use the $`\{0,1\}`$ convention in which a false literal has value zero. In Håst
  \bar e=\frac{\delta(1-\lambda^t)}{t(1-\lambda)}
       \le \frac{\delta^2}{1-\delta}.
 ```
-This bound uses the schedule in the perfect-completeness test. [Håstad, Test $3S^e$ step 4, Test $`F3S^\delta`$ and Lemmas 6.6, 6.12–6.13](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/max3satl.pdf)
+This bound uses the schedule in the perfect-completeness test. [Håstad](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/max3satl.pdf), Test $3S^e$ step 4, Test $`F3S^\delta`$ and Lemmas 6.6, 6.12–6.13
 
 Condition first on the outer clauses coming from distinct copies as in the balanced reduction. This removes no inner choices conditional on an eligible outer tuple. Its satisfying $W$-assignments project onto all $K=2^u$ Boolean $U$-assignments. Choose one representative $y$ above each. For the two exterior queries to fold to one name, their restrictions must be equal or complementary. At these representatives those events have respective probabilities $((1-e)/2)^K$ and $((1+e)/2)^K$. The $K$ values of the random $f$ are independent, and each representative has a separate noise choice. The full satisfying domain can only reduce the two collision probabilities. The removed mass $q$ is therefore at most $2(3/4)^K$ for $`\delta\le1/2`$. Increase the fixed repetition count to give $`q\le\eta`$. For $`\eta=2^{-25}`$ the collision bound already holds at $K=64$.
 

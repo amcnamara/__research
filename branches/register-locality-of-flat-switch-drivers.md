@@ -25,7 +25,7 @@ Let $`D_j=I-2|j\rangle\langle j|`$. The Hermitian unitary $`D_j^{\otimes t}`$ ma
  V_j(\theta)=\exp\!\left(i\theta\sum_{a=1}^t |j\rangle\langle j|_a\right),
  \qquad 0\le\theta\le\pi ,
 ```
-preserves bosonic symmetry throughout. For the [normalized scaffold $`A`$](pair-transfer-gap-of-the-switch-scaffold.md) with symmetric walk $P$, its exact energy on any single initial sign power is
+preserves bosonic symmetry throughout. For the [normalized scaffold](pair-transfer-gap-of-the-switch-scaffold.md) $`A`$ with symmetric walk $P$, its exact energy on any single initial sign power is
 ```math
    \langle V_j(\theta)v_w,A V_j(\theta)v_w\rangle
        =\frac{2(1-P_{jj})}{N^3}\sin^2\theta .

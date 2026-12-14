@@ -4,8 +4,8 @@ On the received eleven-pivot SAT files, a sampler can preserve the actual free p
 
 | Vulnerable first parity | Best nine-wise passage | Best ten-wise passage | Best passage with whole first marginal uniform |
 |---|---:|---:|---:|
-| Even | 452892830996833/669933231931392 ≈ 0.676027 | 40002504069595203/61898721186283520 ≈ 0.646257 | 0.506655 |
-| Odd | 9732063671639/14516496220160 ≈ 0.670414 | 125502620429/202978099200 ≈ 0.618306 | 0.523453 |
+| Even | 452892830996833/669933231931392 $`\approx 0.676027`$ | 40002504069595203/61898721186283520 $`\approx 0.646257`$ | 0.506655 |
+| Odd | 9732063671639/14516496220160 $`\approx 0.670414`$ | 125502620429/202978099200 $`\approx 0.618306`$ | 0.523453 |
 
 The promise concerns the law of the final first-group bits conditional on the received file, the pinned contents and the requested parity. Distinct windows within each free group have the specified laws. A signed bijection creates correlations between the two different groups. Conditioning the output again on a successful native check changes its law. Previous direct and derandomized word readers attain literal loss zero with the original pins and parities. [Single-cell and coordinated full-marginal comparison](passage-probabilities-for-correlated-uniform-parity-sat-words.md)
 

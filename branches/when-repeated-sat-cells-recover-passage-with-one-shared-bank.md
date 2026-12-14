@@ -31,8 +31,8 @@ Normalize the conditional shell masses to $`w_s`$ and put $t=99/16$. Let $`L_s(h
 
 | Shared sites in the two banks | Sharp limit, even | Sharp limit, odd |
 |---|---:|---:|
-| 15 and 0 | 2219866797/3162505216 ≈ 0.701933 | 289652739/395313152 ≈ 0.732717 |
-| 15 and 6 | 4017865057/6325010432 ≈ 0.635235 | 8205392321/12650020864 ≈ 0.648647 |
+| 15 and 0 | 2219866797/3162505216 $`\approx 0.701933`$ | 289652739/395313152 $`\approx 0.732717`$ |
+| 15 and 6 | 4017865057/6325010432 $`\approx 0.635235`$ | 8205392321/12650020864 $`\approx 0.648647`$ |
 
 Consequently growth cannot restore two-thirds passage at either parity when six additional sites of the second bank are shared. The input-derived deterministic perfect section remains available there. This is a statement about these displayed structural SAT families and their prescribed marginals. General SAT and the image of an unrestricted compiler remain open.
 
@@ -50,8 +50,8 @@ For $k=0$ the unused base block can only lower the displayed bound. Using a sing
 
 | Parity | Base block | Least favorable residual | Guaranteed whole-word passage |
 |---|---:|---:|---:|
-| Odd | 6 | 10 | 45307831/67108864 ≈ 0.675139293 |
-| Even | 11 | 15 | 1253024861/1879048192 ≈ 0.666840194 |
+| Odd | 6 | 10 | 45307831/67108864 $`\approx 0.675139293`$ |
+| Even | 11 | 15 | 1253024861/1879048192 $`\approx 0.666840194`$ |
 
 The 31,535-byte rational table contains all necessary nontrivial conditional certificates, with 277 distinct shell-count and size keys. Each stored line gives parity, number of vulnerable common names, block size, a common denominator, sixteen nonnegative price numerators and positive tuple-mass numerators. Each hexadecimal digit of a tuple records one shell index. The verifier recovers its original counts and checks the full price recurrence and capacity equality. Degenerate all-good or all-bad patterns need no stored solution. The block sampler therefore needs no numerical optimization. It reads the numbered input, chooses an exact phase on a common multiple of the two probability denominators, and fills every private roster. Its cost is polynomial in the size of the received file, with block computations bounded independently of $n$. [Exact verification and same-input comparisons](../experiments/check_synchronized_shared_bank_sat_words.py)
 

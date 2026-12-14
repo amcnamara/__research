@@ -23,7 +23,7 @@ Indeed, starting from the odd noiseless triple, independent right-label signs ca
 ```math
           L_{\rm OR}\le\frac18\min(1,e[|\beta|-s_{b_0}]).
 ```
-This bound prices a real candidate word on a positive-noise input. [Håstad, Test $3S^e(u)$, step 4 and Lemma 6.9](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/max3satl.pdf#page=37) · [Exact folded atoms and price calculator](../experiments/check_positive_noise_on_shared_odd_right_labels.py)
+This bound prices a real candidate word on a positive-noise input. [Håstad](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/max3satl.pdf#page=37), Test $3S^e(u)$, step 4 and Lemma 6.9 · [Exact folded atoms and price calculator](../experiments/check_positive_noise_on_shared_odd_right_labels.py)
 
 For the registered copying steps, let $q$ bound the collision probability, $`\rho`$ the relative weight-rounding error and $`\eta`$ the relative tuple replication slack. Trimming the heavier bank deletes a fraction at most $`q/(1-q)+\rho`$. The resulting upper factor on the true loss is
 ```math

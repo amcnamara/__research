@@ -33,7 +33,7 @@ The two complementary trailing literals give the constant passive gate-pair fact
  \sigma^{-1}[P_v(j)+H_v(f)]\le W(x)/U_*
         \le\sigma e^{66Nu^2}[P_u(j)+H_u(f)]. \qquad (3)
 ```
-The lower bound retains the two homogeneous charts. [Minority enumeration and the original bound $`D_0\ge12a`$](sign-queries-on-the-fixed-physical-path.md#summing-the-two-charts-with-a-quadratic-minority-correction)
+The lower bound retains the two homogeneous charts. [Minority enumeration and the original bound](sign-queries-on-the-fixed-physical-path.md#summing-the-two-charts-with-a-quadratic-minority-correction) $`D_0\ge12a`$
 
 The original $`\rho^{D_0}\le1.01`$ gives $`a\log\rho\le0.01/12`$ and $`\rho^2-1\le3\log\rho`$. Thus $`\log(u/v)\le6(0.01)/(1400\cdot12)<3.58\cdot10^{-6}`$. In particular $`\lambda/2\le v\le u\le2\lambda\le2^{-95}`$. For $`j\le n/2`$,
 ```math

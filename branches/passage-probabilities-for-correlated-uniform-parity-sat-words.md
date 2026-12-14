@@ -12,8 +12,8 @@ Consequently the best one-draw success probability is exactly $`\sum_{(1+r)z<45(
 
 | Contacts | Even vulnerable parity | Odd vulnerable parity |
 |---|---:|---:|
-| 3 | 12398871/16777216 ≈ 0.73903 | 12766953/16777216 ≈ 0.76097 |
-| 4 | 272008527/536870912 ≈ 0.50666 | 35128317/67108864 ≈ 0.52345 |
+| 3 | 12398871/16777216 $`\approx 0.73903`$ | 12766953/16777216 $`\approx 0.76097`$ |
+| 4 | 272008527/536870912 $`\approx 0.50666`$ | 35128317/67108864 $`\approx 0.52345`$ |
 
 The input-derived signed cover and the two earlier derandomized words scored zero at all four settings. The probability bound applies when the final emitted first group must itself have the uniform marginal. Selecting the best of several independent proposals by its literal score generally changes that marginal.
 

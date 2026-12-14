@@ -5,6 +5,7 @@
 const fs = require('node:fs');
 const {execFileSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
+const {gunzipSync} = require('node:zlib');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
@@ -24,13 +25,23 @@ const protectedOpen = '$' + tick;
 const blocked = /\\(?:DeclareMathOperator|DeclarePairedDelimiters|renewtagform|newtagform|colorbox|fcolorbox|hphantom|vphantom|phantom|operatorname|Newextarrow|definecolor|mathchoice|unicode|mmlToken|tag\b)/;
 const longFiles = ['STATE.md', 'STRATEGY.md', 'FRONTIER.md', 'branches/sampler-counterexamples.md', 'graph/index.md', 'metrics/iterations.md'];
 
-// The catalogue identifies these published paragraphs by SHA-256 of the exact
-// source line. Convert their inline math only in the GitHub reading copy.
+function archivePack(id) {
+  const start = 'id="' + id + '">';
+  const at = html.indexOf(start);
+  assert.ok(at >= 0, 'Missing ' + id);
+  const bytes = html.slice(at + start.length, html.indexOf('</script>', at));
+  return JSON.parse(gunzipSync(Buffer.from(bytes, 'base64')));
+}
+
+// Only the reading copy changes. The catalogue hashes original paragraphs and
+// points to the published revision of the entire index, including its tables.
 function indexForGitHub(src) {
   const keys = new Set(read('catalogue/members.tsv').split('\n').map(s => s.split('\t')[0]));
+  const {index} = archivePack('notationpack');
   return src.split('\n').map(line => {
-    if (/^[|#]/.test(line) || !/\\\(|\$/.test(line)) return line;
     const id = createHash('sha256').update(line).digest('hex').slice(0, 16);
+    if (Object.hasOwn(index, id)) line = context.notationLine(line, index[id]);
+    if (/^[|#]/.test(line) || !/\\\(|\$/.test(line)) return line;
     if (!keys.has('passage/' + id)) return line;
     let result = '', start = 0;
     for (const token of md.parseInline(line, {})[0].children) {
@@ -96,7 +107,23 @@ function check(file, src, cache = new Set()) {
   }
   // A misindented list continuation or a table pipe can hide an entire formula.
   const literal = new Set();
+  let tableLine;
   for (const block of blocks) {
+    if (block.type === 'tr_open') tableLine = block.map[0] + 1;
+    // A single letter can be an English word. Only diagnose clear scripts
+    // in rendered prose, leaving code, existing math, URLs and file paths alone.
+    let unsupported = 0;
+    for (const token of block.children || []) {
+      if (token.type === 'link_open' || token.type === 'em_open') unsupported++;
+      if (token.type === 'link_close' || token.type === 'em_close') unsupported--;
+      if (unsupported && token.type === 'math_inline') {
+        fail(block.map ? block.map[0] + 1 : tableLine, 'Move math outside the link label or italic span');
+      }
+      if (token.type !== 'text' || !/[_^]/.test(token.content)) continue;
+      const prose = token.content.replace(/(?:https?:\/\/|www\.)\S+/g, '');
+      const bare = prose.match(/(?<![\p{L}\p{N}_\\./])(?:[a-zA-Zα-ωΑ-Ω0-9]|[1-9]\d+)(?:[_^](?:\{[^{}\n]{1,45}\}|\([^\n()]{1,38}\)|[a-zA-Zα-ωΑ-Ω0-9](?![\p{L}\p{N}_])|\d+(?![\p{L}\p{N}_])))+/u);
+      if (bare) fail(block.map ? block.map[0] + 1 : tableLine, 'Mark ' + bare[0] + ' as inline math or literal code');
+    }
     if (block.type === 'fence' || block.type === 'code_block') {
       for (let i = block.map[0]; i < block.map[1]; i++) literal.add(i);
     }
@@ -201,7 +228,7 @@ function writePreviews() {
   console.log('Wrote ' + pages.size + ' GitHub reading pages.');
 }
 
-module.exports = {md, context, check, audit, previews};
+module.exports = {md, context, check, audit, previews, archivePack};
 if (require.main === module) {
   const args = process.argv.slice(2);
   if (args[0] === '--write-previews') writePreviews();

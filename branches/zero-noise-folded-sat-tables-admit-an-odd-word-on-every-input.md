@@ -8,7 +8,7 @@ Use Håstad's $3S^e(u)$ test with the registered restriction that the $u$ clause
 ```math
  f(x|_U) B_W(g_1) B_W(g_2)=-1 .
 ```
-Every ternary row has odd literal truth parity and therefore passes. Conversely, for a fixed right character the identity for all $f$ forces precisely those projection parities. [Håstad, JACM 48 (2001), §6, Test $`3S^e(u)`$](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/max3satl.pdf#page=37) · [Registered signed addresses](which-questions-a-folded-pivot-tester-may-see.md)
+Every ternary row has odd literal truth parity and therefore passes. Conversely, for a fixed right character the identity for all $f$ forces precisely those projection parities. [Håstad, JACM 48 (2001), §6](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/max3satl.pdf#page=37), Test $`3S^e(u)`$ · [Registered signed addresses](which-questions-a-folded-pivot-tester-may-see.md)
 
 To handle multiple clauses on one unordered ternary scope $S$, form $`E_S`$, the cube of eight assignments excluding the falsifying corners of **all** signed clauses on that scope. It has at least three points since each variable occurs at most five times. A prescribed $`x_S`$ is the odd sum of at most three members of $`E_S`$ exactly when $`x_S\in\mathop{\mathrm{aff}}\nolimits_{\mathbb F_2}E_S`$. Indeed any affine basis has at most four points and the selected basis coefficients sum to one. If $`x_S\in E_S`$ use the singleton. Otherwise enumerate all triples of distinct allowed points.
 

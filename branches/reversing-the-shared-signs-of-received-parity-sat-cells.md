@@ -12,12 +12,12 @@ On the six-cell pair, the original and altered literal files both score the iden
 
 ## An attaining law indexed by the received local sections
 
-With the identical physical input dictionary, the exact six-cell maximum is **1509095755/2147483648 ≈ 0.702727472**, versus 0.642625473 on the aligned input. The distinct three-bit private edit gives **784222737/1073741824 ≈ 0.730364338**. Uniformity is required of each whole first group at its observed physical parity. The upper bounds permit arbitrarily dependent other sites, sign-aware choice of the complete law, and optimal pivots. The constructions also give each private partner its full uniform parity marginal.
+With the identical physical input dictionary, the exact six-cell maximum is **1509095755/2147483648 $`\approx 0.702727472`$**, versus 0.642625473 on the aligned input. The distinct three-bit private edit gives **784222737/1073741824 $`\approx 0.730364338`$**. Uniformity is required of each whole first group at its observed physical parity. The upper bounds permit arbitrarily dependent other sites, sign-aware choice of the complete law, and optimal pivots. The constructions also give each private partner its full uniform parity marginal.
 
 | Cells and sign change | Conditional-private independent | Previous aligned law transported from even / odd reference | Best signed law |
 |---|---:|---:|---:|
-| Three, one reversal, fixed input | 0.347244 | 0.475774 / 0.374868 | 581185227/1073741824 ≈ 0.541271 |
-| Three, one reversal, locally all even | 0.340582 | 0.406763 / 0.375609 | 577896669/1073741824 ≈ 0.538208 |
+| Three, one reversal, fixed input | 0.347244 | 0.475774 / 0.374868 | 581185227/1073741824 $`\approx 0.541271`$ |
+| Three, one reversal, locally all even | 0.340582 | 0.406763 / 0.375609 | 577896669/1073741824 $`\approx 0.538208`$ |
 | Six, three reversals, fixed input | 0.350134 | 0.443430 / 0.390775 | **0.702727** |
 | Six, three reversals, locally all even | 0.380559 | 0.432576 / 0.413893 | **0.730364** |
 
@@ -35,7 +35,7 @@ The independent comparator chooses private bits independently given the physical
 
 ## Sharp bound for conditionally exchangeable private counts
 
-On the unchanged physical input, require the vector of the cells' private vulnerable counts to be exchangeable conditional on the entire shared physical pattern. The sampler may inspect every literal, choose any distribution subject to this single symmetry and the stated first-group marginals, and optimize its other bits. Its exact passage probability on six cells is **13617189657/21474836480 ≈ 0.634099807**. With three cells it is **1719400711/3221225472 ≈ 0.533772232**. The six-cell upper bound separates this whole class from the passing signed-section law.
+On the unchanged physical input, require the vector of the cells' private vulnerable counts to be exchangeable conditional on the entire shared physical pattern. The sampler may inspect every literal, choose any distribution subject to this single symmetry and the stated first-group marginals, and optimize its other bits. Its exact passage probability on six cells is **13617189657/21474836480 $`\approx 0.634099807`$**. With three cells it is **1719400711/3221225472 $`\approx 0.533772232`$**. The six-cell upper bound separates this whole class from the passing signed-section law.
 
 Fix a common pattern of weight $a$ in the reference section and write $b=15-a$. There are $n-r$ reference cells and $r$ reversed cells. Every private count $j$ has the same marginal multiplicity $`c_j={15\choose j}`$ for $`j\equiv a\pmod2`$, and zero otherwise. This uses the physical input's parity toggle. Given the sorted multiset $`t=(j_1,\ldots,j_n)`$, exchangeability makes the indices of its entries assigned to the reversed cells a uniform $r$-subset. This remains true with repeated entries when positions are counted with multiplicity. Let $H(t)$ count the subsets $A$ satisfying
 ```math

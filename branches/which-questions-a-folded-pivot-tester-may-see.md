@@ -49,7 +49,7 @@ Write $`t=\lceil1/\delta\rceil,\ e_i=\delta\theta^{i-1}`$, $`\theta=\delta^{1+2/
  M_\delta=\frac{1/2+\delta/(1-\theta)+\delta^2/(1-\theta^c)}{t}
  \le 2\delta/3,
 ```
-since $`\theta\le\theta^c\le1/128`$. [Håstad, $`F3S^\delta(u)`$ and Lemma 6.13](https://www.cs.umd.edu/~gasarch/TOPICS/pcp/hastadopt.pdf#page=43)
+since $`\theta\le\theta^c\le1/128`$. [Håstad](https://www.cs.umd.edu/~gasarch/TOPICS/pcp/hastadopt.pdf#page=43), $`F3S^\delta(u)`$ and Lemma 6.13
 
 ## A decoder using just the two private questions
 

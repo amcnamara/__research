@@ -2,7 +2,18 @@
 
 [All notes](README.md) · [Full source](../../branches/sampler-counterexamples.md) · [Part 1](sampler-counterexamples-1.md) · [Part 2](sampler-counterexamples-2.md) · [Part 3](sampler-counterexamples-3.md) · **Part 4**
 
-[Source line 2194](../../branches/sampler-counterexamples.md#L2194)
+[Source line 2185](../../branches/sampler-counterexamples.md#L2185)
+
+Draw all $`h_i`$ independently and uniformly. At fixed coins the error indicator $`B_v=X_v\oplus h_v`$ is fair. Complementing all hidden bits in $`P_v`$ preserves every edge sign read by $v$ and reverses that indicator. Each independent hidden bit enters at most $k$ indicators. For nonnegative functions $`f_v`$ of their respective sets, iterated Hölder gives $`\mathbb E\prod_v f_v\le\prod_v(\mathbb E f_v^k)^{1/k}`$. At each independent coordinate apply Hölder to its at most $k$ incident factors, padding with ones, then integrate the next coordinate. Applied to $`f_v=\exp(zB_v)`$ and optimized over $`z<0`$, this gives
+
+```math
+ \Pr\!\left[\sum_v B_v\le\delta n\right]\le
+ \inf_{z<0} e^{-z\delta n}\big[(1+e^{kz})/2\big]^{n/k}
+ =2^{-(1-H_2(\delta))n/k}
+ \quad (0<\delta<1/2).
+```
+
+The complemented indicators give the other tail. The estimate persists after averaging the shared coins. Sum over the $L$ rules before selecting $h$. Some $h$ has total probability assigned to $`E_h`$ at most $`2L\,2^{-(1-H_2(1/64))n/k}`$, and every clause-selected mixture is bounded by this sum. Finally Cauchy–Schwarz on the full configurations gives $`C\ge\pi_h(E_h)^2/q_h(E_h)`$. The concentration tool is the established read-$`k`$ inequality. Its application here uses the literal-sign symmetry and the independently proved physical mass of $`E_h`$. [Gavinsky, Lovett, Saks and Srinivasan, *A Tail Bound for Read-k Families of Functions*](https://arxiv.org/abs/1205.1478)
 
 Reading all signed clauses incident to a source radius-$`r`$ ball permits $`P_v`$ to be the radius-$`(r+1)`$ ball. Thus $`k\le1+8\sum_{j=0}^r7^j`$. On the fixed physical wiring an analogous radius bound holds with $`k=O(D^{r+1})`$ for a constant $`D>1`$. Each edge sign is printed at a bounded number of physical slots, each slot lies in boundedly many radius-$`r`$ balls up to the factor $`D^{r+1}`$, and each hidden vertex is incident to at most eight signed edges. Include $v$ itself in each footprint. Consequently polynomial libraries have exponential cost at constant radius and superpolynomial cost whenever $`n/k\gg\log n`$. The signing may depend on the rule library. A global traversal can recover the offsets from the very same clauses.
 

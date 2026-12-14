@@ -179,6 +179,17 @@ def label(s):
     return s.replace("\\", "\\\\").replace("[", r"\[").replace("]", r"\]").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def linked_title(title, href):
+    # GitHub does not typeset math inside the label of a Markdown link.
+    text = label(title).replace("F₂", "$F_2$")
+    if "$" not in text:
+        return f"[{text}]({href})"
+    before = re.sub(r" (?:and an?|over)$", "", text.partition("$")[0].rstrip())
+    if not before:
+        return f"{text} [View result]({href})"
+    return f"[{before}]({href}){text[len(before):]}"
+
+
 def page_id(number):
     # Fixed pages keep a family URL stable even when new families are inserted.
     return f"{(int(number) - 1) // 10 * 10 + 1:03d}"
@@ -246,8 +257,8 @@ def render(items, bodies, evidence):
     for subject, nums in buckets.items():
         main.extend(["", f'<a name="subject-{subject}"></a>', "", "## " + SUBJECTS[subject], ""])
         for num in nums:
-            title = label(families[num][1])
-            main.append(f"- [{num}. {title}](catalogue/results/{page_id(num)}.md#result-{num})")
+            link = linked_title(f"{num}. {families[num][1]}", f"catalogue/results/{page_id(num)}.md#result-{num}")
+            main.append(f"- {link}")
     for num in sorted(families, key=int):
         subject, title = families[num]
         page = pages[page_id(num)]
@@ -262,12 +273,13 @@ def render(items, bodies, evidence):
             page.extend(["### " + heading, ""])
             for r in sorted(rows, key=lambda r: (r.title.casefold(), r.href)):
                 suffix = " · " + r.detail if r.detail else ""
-                page.append(f"- [{label(r.title)}]({r.href}){suffix}")
+                page.append(f"- {linked_title(r.title, r.href)}{suffix}")
             page.append("")
         if related[num]:
             page.extend(["### Families cited in these sources", ""])
             for other in sorted(related[num], key=int):
-                page.append(f"- [{other}. {label(families[other][1])}]({page_id(other)}.md#result-{other})")
+                link = linked_title(f"{other}. {families[other][1]}", f"{page_id(other)}.md#result-{other}")
+                page.append(f"- {link}")
             page.append("")
     result = {ROOT / "CONTENTS.md": main}
     result.update({CAT / "results" / (p + ".md"): lines for p, lines in pages.items()})

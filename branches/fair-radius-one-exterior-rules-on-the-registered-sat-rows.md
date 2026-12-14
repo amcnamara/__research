@@ -50,7 +50,7 @@ Integrate one independent seed at a time, applying Hölder with exponent $K$ to 
  \Pr[\text{either word passes}]
  \le 2\exp[-2\delta^2P/(225D^2)].
 ```
-The coefficient exceeds $`1.87\cdot10^{-21}`$ at the registered degree. A polynomial number of draws retains an exponential bound by a union bound. Sequential choices of rules are covered when each new draw satisfies the model conditional on the past. [Read-$`k`$ concentration](https://arxiv.org/abs/1205.1478)
+The coefficient exceeds $`1.87\cdot10^{-21}`$ at the registered degree. A polynomial number of draws retains an exponential bound by a union bound. Sequential choices of rules are covered when each new draw satisfies the model conditional on the past. Read-$`k`$ [concentration](https://arxiv.org/abs/1205.1478)
 
 Editing $a$ exterior sites after seeing the draw and the signs changes the optimized loss by at most $Da$. Since $DN=60P$, replacing $`\delta`$ in the bound by $`\delta-60a/N>0`$ allows these informed edits as well. The private-bit lower bound holds separately at every fixed shared anchor. The probability estimate thus already grants arbitrary choices of pivots, helpers, anchor and orientation after observing the sample. Conditional expectation with globally chosen seed values, or messages between different rows through their common pivot, can change the sampling law. A pivot-wide random seed, for example, can couple critical indicators whose radius-one seed sets here are disjoint. [Original pointwise identity](lean-pointwise-loss-for-both-five-row-printers.md) · [Global seed fixing on both native files](one-shore-signed-majorities-on-short-cycle-sat-stars.md)
 

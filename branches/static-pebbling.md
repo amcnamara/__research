@@ -4,7 +4,7 @@ Iteration 5. There are acyclic matched binary affine clauses on N variables with
 
 ## NS-PEBBLE. A section of bounded polynomial degree
 
-Start with a bounded-indegree directed acyclic graph on n vertices and a distinguished sink. Its pebbling contradiction consists of the source units $`x_v=1`$, the propagation axioms $`\prod_{u\in\mathrm{pred}(v)}x_u(1+x_v)=0`$ and the sink unit $`x_s=0`$. For a vertex with k≥1 predecessors in order $`a_1,\ldots,a_k`$ (their binary variables), introduce $k-1$ fresh bits $`t_1,\ldots,t_{k-1}`$. Put $`t_0=1`$ and $`t_k=x_v`$. Use k binary affine clauses with violation polynomials
+Start with a bounded-indegree directed acyclic graph on $`n`$ vertices and a distinguished sink. Its pebbling contradiction consists of the source units $`x_v=1`$, the propagation axioms $`\prod_{u\in\mathrm{pred}(v)}x_u(1+x_v)=0`$ and the sink unit $`x_s=0`$. For a vertex with $`k\ge 1`$ predecessors in order $`a_1,\ldots,a_k`$ (their binary variables), introduce $k-1$ fresh bits $`t_1,\ldots,t_{k-1}`$. Put $`t_0=1`$ and $`t_k=x_v`$. Use $`k`$ binary affine clauses with violation polynomials
 ```math
                        a_j(t_j+t_{j-1})=0,\quad 1\le j\le k .
 ```

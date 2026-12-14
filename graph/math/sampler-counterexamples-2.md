@@ -2,7 +2,15 @@
 
 [All notes](README.md) · [Full source](../../branches/sampler-counterexamples.md) · [Part 1](sampler-counterexamples-1.md) · **Part 2** · [Part 3](sampler-counterexamples-3.md) · [Part 4](sampler-counterexamples-4.md)
 
-[Source line 897](../../branches/sampler-counterexamples.md#L897)
+[Source line 889](../../branches/sampler-counterexamples.md#L889)
+
+For any shared unate source, sampling the actual local heat baths backward and then restoring the private print gives full reverse moment one under arbitrary source pins. The exact one-site worst mean reads are about 0.702439 ordinary and 0.545455 decorated. The corresponding deterministic counter also covers a fixed minority of opposite-polarity occurrences. A single remaining parity quadruple exceeds $`2-2^{-200}`$ expected reads for this rule. [Full proposal and its mixed-sign boundary](../../branches/exact-native-draws-and-counts-at-unbounded-unate-degree.md)
+
+For the full sliding-cycle law, projecting the subcube produced by independent true-subset clause markings gives a sharp degree fraction of $1/2-p$, where $p$ is the actual zero-site density. The cost on each printer is exponential below this fraction by a fixed margin even if the marked sites receive an arbitrary degree-bounded conditional amplitude and the unmarked bits stay fair and independent. The radial construction has bounded full cost at the fraction itself. [Full-event separator, exact sampler and true native scores](../../branches/full-raw-moment-on-the-sliding-triple-cycle.md)
+
+On the same native cycle, every squared raw amplitude through degree $0.2416n$ plain or $0.2988n$ decorated incurs full cost at least $`c(40001/40000)^nr^{2k}/T`$ after $T$ history-dependent trials and $k$ source edits, with $r=1/2,9/20$ respectively. Within these degree bounds a scored projection of the Gibbs amplitude can already have exponentially small total variation. A local diagonal source observable yields the sharp lower threshold for that distance. [All-mixture bounds and explicit total variation sampler](../../branches/total-variation-and-full-cost-at-raw-gibbs-degree.md)
+
+For arbitrary signed proper triples of fixed maximum occurrence $`\Delta`$, a square-amplitude law on independent fair raw names with degree per clause a fixed distance below $`0.003633364575127\ldots/\Delta`$ has exponentially small verifier success. The full native second moment is exponential on the connected YES printing after polynomial retries and arbitrary source-preserving completion. On disjoint clauses the cutoff is sharp, with exact polynomial-time draws above it by a fixed fraction. [Raw-bit degree and overlap proof](../../branches/raw-source-bit-degree-for-passing-independent-or-clauses.md)
 
 On the connected native printing of $n$ disjoint OR triples, squared polynomials in the labeled clause-failure bits have exponentially small verifier success whenever degree is below $`\delta_*n`$ by a fixed fraction, $`\delta_*=(\sqrt{29}-\sqrt{21})^2/256`$. Mixtures, polynomial retries and arbitrary completion retaining these failure bits still give exponential native order-two cost. Above the fraction a rational polynomial gives exponentially high verifier success. [Finite and asymptotic thresholds](../../branches/the-polynomial-degree-needed-to-tilt-independent-clause-loss.md)
 
@@ -681,13 +689,5 @@ On three length-$`L`$ equality paths joining the same endpoints, some signing fo
 [Source line 1649](../../branches/sampler-counterexamples.md#L1649)
 
 For two public edge error probabilities $`p_i`$ on positive fractions $`n_i/n`$ of a signed path, the optimal bounded and polynomial unread budgets are centered at $`2\sum_i n_ip_i`$. For sublinear excess $`\delta`$ the whole active-word minimax log moment is $`\delta^2/(4\sum_i n_ip_i^2)+O(1+\delta^3/n^2)`$. A fixed within-class allocation attains this rate, while an independent uniform mask moves the center down to $`2n\min_i p_i`$. On two edges randomizing which sign to query strictly improves the finite optimum over fixed splits. [Proof and query model](../../branches/sign-queries-at-two-thermal-rates.md) · [Exact controls](../../experiments/unequal_signed_path_queries.py)
-
-[Source line 1653](../../branches/sampler-counterexamples.md#L1653)
-
-For every fixed legal layout and hidden signing on the $n$-edge path, the physical source error count lies in $`[7pn/8,9pn/8]`$ except with probability $`8e^{-pn/1000}+2e^{-N/2}`$, where $`p=2\lambda/(1+\lambda)^2`$. Counting connected minority selectors gives an $O(Nu^2)$ normalization penalty at the inflated body activity $u$. If a generator leaves $`k>0`$ signs unread before emitting the source, some signing gives $`C\ge(9/16)\exp((k-9pn/4)_+^2/(2k))`$ for large $n$, even with exact physical completion. A parameter-specific binomial divergence bound sharpens the unread fraction. [Proof and exact controls](../../branches/sign-queries-on-the-fixed-physical-path.md)
-
-[Source line 1657](../../branches/sampler-counterexamples.md#L1657)
-
-For the homogeneous active signed path with edge error probability $p$, $n$ edges and a hard budget leaving $k$ signs unread, the optimal worst-signing maximum likelihood ratio lies between $`L=\max(1,2^k(1-p)^n)`$ and $2048L$. This holds even for $p$ varying with $n$. A uniform query subset, two endpoint shifts and a target-binomial shift clipped to the queried-error count range give exact polynomial-time probabilities on all layers. For one unread sign the exact optimum is $1+(1-2p)^n$. The full physical all-correct test rules out $`k\ge1.46pn`$ at original strengths, while the scorable construction achieves $`\lceil pn\rceil`$ at its specified fixed strengths. [Full layer proof and LP controls](../../branches/pointwise-sign-reads-on-the-thermal-path.md)
 
 [All notes](README.md) · [Full source](../../branches/sampler-counterexamples.md) · [Part 1](sampler-counterexamples-1.md) · **Part 2** · [Part 3](sampler-counterexamples-3.md) · [Part 4](sampler-counterexamples-4.md)

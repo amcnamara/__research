@@ -1,7 +1,7 @@
 // Run with node --test graph/test_markdown_math.cjs. Use the dashboard's actual bundled libraries.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const {md, context, check, audit} = require('./github_math.cjs');
+const {md, context, check, audit, archivePack} = require('./github_math.cjs');
 const fence = tex => '```math\n' + tex + '\n```';
 
 test('GitHub delimiters pass only the original TeX to KaTeX', () => {
@@ -55,6 +55,41 @@ test('historical dashboard corrections preserve labels, arguments and line numbe
     assert.equal(src.split('\n').length, raw.split('\n').length);
     assert.equal((md.render(src).match(/data-tex/g) || []).length, 1);
     assert.match(md.render(src), /<li>Probability\s*<div data-tex>\s*x=1\s*<\/div>\s*follows\.<\/li>/);
+  }
+});
+
+test('mark small variables and keep formulas outside GitHub link labels and italics', () => {
+  for (const s of ['the sum s_j', 'a power F^j', '2^(1−125m)', 'rank s_{i+j+2}', '| a | b |\n|---|---|\n| x_2 | ok |']) {
+    assert.throws(() => check('example.md', s), /as inline math or literal code/);
+  }
+  assert.equal(check('example.md', 'Use `s_j`, src/x_i.md, a_b_c or https://example.org/t^2.'), 0);
+  for (const s of ['[sum $s_j$](note.md)', '*the power $`F^j`$*']) {
+    assert.throws(() => check('example.md', s), /link label or italic/);
+  }
+  assert.equal(check('example.md', '[Sum](note.md) $s_j$ and *the power* $`F^j`$ of $F$.'), 3);
+});
+
+test('the archived scalar moment card and its linked paragraph have the same math', () => {
+  const {cases, docs} = archivePack('notationpack');
+  const frozen = archivePack('docpack');
+  const path = 'branches/relative-cyclotomic-roots.md';
+  const original = frozen[path];
+  const view = context.archiveNotation(original, path, frozen, docs);
+  assert.match(original.split('\n')[39], /write s_j for the normalized sum of F\^j/);
+  assert.equal(view.split('\n').length, original.split('\n').length);
+  assert.equal(cases.passage283.note, view.split('\n')[39]);
+  const formulas = md.parseInline(cases.passage283.note, {})[0].children.filter(t => t.type === 'math_inline');
+  assert.deepEqual(Array.from(formulas, t => t.content),
+    ['F', 's_{j}', 'F^{j}', 's_{j}', 'L', 'q', '2q', 'q', 'q', 'q', 'q', 'q']);
+  const edited = original.replace('write s_j for the normalized', 'write t_j for the normalized');
+  assert.equal(context.archiveNotation(edited, path, frozen, docs).split('\n')[39], edited.split('\n')[39]);
+  for (const [file, lines] of Object.entries(docs)) {
+    const src = frozen[file].split('\n');
+    for (const [i, changes] of Object.entries(lines)) {
+      const line = context.notationLine(src[i], changes);
+      assert.notEqual(line, src[i], file + ' line ' + (Number(i)+1));
+      assert.ok(!line.includes('\n'));
+    }
   }
 });
 
