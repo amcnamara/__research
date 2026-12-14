@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:42 UTC · Certify the equation span before searching for a word
+
+[Keep the variables through every branch](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md#recognition-in-the-ambient-cube). Reverse rank-one deletions with their exposing directions. At a projected kernel the unchanged ordered list costs one further supplement on return. An accepted chart separates the remaining tests for ordered evaluation.
+
 ## December 14, 10:41 UTC · Matching colors instead of vertices
 
 [The supplied pair](branches/choosing-the-edge-matches-after-reading-two-given-words.md#the-reader) needs only the transfer of ternary vertex values to the other chart. Match contacts that fix both vertex types and pair same-color clique vertices without learning their orientation. Matching all vertex identities is more expensive in the worst case.

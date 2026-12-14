@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:42 UTC · Certify the equation span before searching for a word
+
+[The minimum number of extra quadratic rows](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md) is decidable up to every fixed threshold on arbitrary input, including inconsistent lists. The certificate gives independent affine flags, their activations and the exact combinations of the original rows.
+
 ## December 14, 10:41 UTC · Matched projected labels give a checked coloring
 
 [Odd-prime scale recovery](branches/reading-a-coloring-through-independently-scaled-old-edge-quotients.md) turns aligned old quotient words into a checked coloring on a recovered graph copy. Two admissible identifications of the same lists can give opposite cover verdicts. For at least 26 vertices the worst preselected matching price is the order minus thirteen. [Choosing after reading the words](branches/choosing-the-edge-matches-after-reading-two-given-words.md) reduces the price to the floor of two thirds of the order remaining after removing the twelve-clique. Both bounds are sharp for exact readers.

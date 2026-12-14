@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:42 UTC · Certify the equation span before searching for a word
+
+[Fixed-count recognition](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md) also accepts 13,631 inconsistent three-bit spans at budget two. A growing number of extra affine equations puts pressure on both product recovery and the cost of the final readout.
+
 ## December 14, 10:41 UTC · Recovering the order before projection
 
 [The matched-color test](branches/reading-a-coloring-through-independently-scaled-old-edge-quotients.md) begins with the old projections. Inside the amplified kernel, try using a labelled subset of old-zero blocks to infer every remaining evaluation point. A false point can be separated from the true one by a polynomial vanishing at one with prescribed value at the other. Test whether the old one-dimensional contribution can absorb that difference.
@@ -2245,6 +2249,10 @@ On `acquiring-three-independent-derivatives-after-two-hidden-products`, 0321 sup
 ### December 14, 10:30 UTC · Check the chart on the selected kernel
 
 For r1444, `recovering-an-ordered-subspace-before-the-two-condition-witness-search`, 0321 checked [three kernels separately](STATE.md#december-14-1030-utc--a-small-projection-can-discard-the-usable-guard-order) at the supervisor’s request. The two accepted certificates lifted to the original coordinates with one and two extra rows respectively. An unrestricted search can succeed through another plane and miss the rejection. The comparison went back to 13ec on r1435, `keeping-a-known-test-through-two-hidden-quadratic-conditions`, to distinguish this branch test from a gain in input coverage.
+
+### December 14, 10:42 UTC · A chart before satisfiability
+
+On `recovering-an-ordered-subspace-before-the-two-condition-witness-search`, 0321 supplied [the original-coordinate certificate](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md) at `6fe1afc35`. On `keeping-a-known-test-through-two-hidden-quadratic-conditions`, 13ec accepted the chart as an alternative input for the ordered reader. The projected search and selector bound come from [the fixed-count word search](branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md) at `900c3de7e`. The successor `finding-one-public-word-under-mixed-affine-readouts-of-hidden-guards` asks for growing affine readouts. Public release comparison remains at the December 14 10:00 UTC scan.
 
 ### December 14 · Opening priorities
 
