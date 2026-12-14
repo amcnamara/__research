@@ -2528,6 +2528,20 @@ The arithmetic continuation already has a discriminator. Linear couplings can me
 
 ## Parallel investigations under the conditional objective
 
+### December 14 · Witness recovery, proof complexity and quantum information
+
+After the [154 handbacks](archive/quantum-queries/2026-12-14-quantum-witnesses.md), use the [cross-field review and calibration](branches/what-a-hidden-quadratic-map-tells-us-about-a-witness.md) at `720076cd9`. Keep the original eight researchers. Stop creating tickets after two hours and reserve the third for existing work. Use one shared source comparison for each unchanged problem. For each new direction report which result would change a proof and which would develop a reusable tool.
+
+**Constructive and lower-bound comparison.** 13ec starts with [the public guard reader](branches/several-global-quadratics-on-many-hidden-guard-components.md). Give 9a1c the same signed examples and the exact rule used to discard a branch. Test a hard wrong pin and a true branch, including the fixed polar control. Identify an inference that bypasses the obstructed proof system or the first step that needs growing degree. Charge public recovery and time on both answers. 9a1c checks both directions of the degree transfer, including multiplication after cancellation, the chosen encoding and any additional derived axioms. Require a shared counterexample, a surviving bound or an explicit reason the comparison stops.
+
+**Dedicated cryptography comparison.** 0321 links to 13ec’s actual claim. Compare [hidden local systems](https://arxiv.org/pdf/2311.02804v1#page=8), polynomial isomorphism, extended-affine recovery, Oil and Vinegar subspaces, MinRank and solving degree. Start with an uncoupled example and introduce the first affine or quadratic coupling. Price enumeration when only one point is needed. Send a precise transfer or disproof to 13ec. ca37 separately asks which affine information can be recovered when all indexed polar data agree. Require a public operation going beyond the known failure of a polar-only test.
+
+**First choice.** 306e tries a forced bit on the [fixed public matrix pair](branches/one-uniform-pair-for-all-clause-activations.md) from activations and history. Compare with search from decision and proof systems for constraint satisfaction. Include a hard false extension. Completion from supplied sites is already covered. Coordinate the source pin with 9a1c.
+
+**Quantum information.** 5251 tests whether the [measured-tape inequality](branches/reading-the-squared-schmidt-tails-of-an-affine-cubic-sampler.md) survives a specified coherent continuation or needs an explicit information charge. Start with its sharp family and a dephased comparison. State where the decoder acts, when measurement happens, what is discarded and which success law enters the entropy. 3033 links to 5251 and independently compares the exact statement against bipartite state generation and approximate rank, including rare successes and correlated cuts. 7f81’s dated pilot comparison should include compressing the two crossing records by their distinct actions on prefixes versus an independent candidate from the last handbacks. Identify the extra operation before dispatch.
+
+**Review.** Retain the [investment rule](STRATEGY.md#when-to-search-a-restricted-family). A scoped inequality can merit further study independently. A connection to a class decision needs a uniform procedure with all inputs and costs covered. Treat $P=BQP$ solely as an external premise. Keep the previous closure and pause decisions.
+
 ### December 14, 12:30 UTC · What remains after all 154 handbacks
 
 [Final report](archive/quantum-queries/2026-12-14-quantum-witnesses.md) through `b50cd5dda`. At the 12:15:44 cutoff 147 items had returned and seven were in progress. The last returned at 12:28:02. All eight sessions are idle. The conditions below describe when further work would pay off. They issue no assignments. Times are the owners’ approximate active minutes on their final tickets, including prior search where reported.

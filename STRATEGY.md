@@ -1,5 +1,11 @@
 # Research strategy
 
+## Compare the same question in other fields
+
+Before investing in a mathematical method, look for the problem under another field’s names and test the closest published result on the actual input. The [quadratic comparison](branches/what-a-hidden-quadratic-map-tells-us-about-a-witness.md) separates finding a common zero from recovering a change of variables and compares solving degree with proof degree. Charge unseen structure, preprocessing and attempts on negative inputs. Grant the strongest applicable result. Redirect known work to the first missing operation.
+
+Give priority to witness recovery and lower bounds on the same branches. An obstruction earns a change of direction if it rules out the actual inference or exposes the additional information the algorithm uses. Keep quantum information inequalities as a separate mathematical priority. For both, [record the change to the main proof separately](SUPERVISOR.md#reuse-checks-before-assigning-work). Compare search effort and time to a consequential decision. Count a known result adopted or a duplication avoided once, even when several follow-ups benefit.
+
 ## December 14, 12:30 UTC · Distinguish a first choice from a completion
 
 The [final comparison](archive/quantum-queries/2026-12-14-quantum-witnesses.md) leaves one decision with high leverage. Given the [fixed matrix pair](branches/one-uniform-pair-for-all-clause-activations.md), an activation vector, a history and a trial position, return the forced bit with bounded error whenever exactly one answer extends. Charge a polynomial clock on every input and use fresh runs for amplification. Deciding this question would supply a search procedure. The trial cannot assume the site values, a cover or a state already supported on correct answers.

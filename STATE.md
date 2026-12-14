@@ -1,5 +1,11 @@
 # Research state
 
+## December 14 · Literature comparison for the next witness tests
+
+[Fixed polar data](branches/what-a-hidden-quadratic-map-tells-us-about-a-witness.md) at `720076cd9` give the same ordered quadratic coefficients and constants on every activation pattern of a given size. Changing linear terms alone suffices to carry arbitrary proper ternary clauses. The [check](experiments/check_fixed_polar_activation.py) passed 2,048 assignment and activation comparisons on three variables and 512 single-row comparisons on four. The degree sandwich uses ordinary dynamic binary polynomial calculus in the displayed coordinates. This is a comparison control, with no claim of priority. Neither class objective changed.
+
+The [current allocation](FRONTIER.md#parallel-investigations-under-the-conditional-objective) pairs the witness and lower-bound tests, assigns a dedicated multivariate quadratic review and keeps a separate quantum information comparison. The [review criteria](SUPERVISOR.md#reuse-checks-before-assigning-work) apply to new tickets, reserve work and self-registration.
+
 ## December 14, 12:30 UTC · Final publication of the quantum witness run
 
 [Report and all 154 handbacks](archive/quantum-queries/2026-12-14-quantum-witnesses.md) · [Decisions on the eight routes](FRONTIER.md#parallel-investigations-under-the-conditional-objective)
