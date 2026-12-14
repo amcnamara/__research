@@ -1,0 +1,13 @@
+{
+  "id": "adding-squared-tail-errors-of-the-true-circuit",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "At every true-state cut the two removed pieces are orthogonal on the right, giving new² ≤ (old + local)² + tail². Is there already a Lean statement accumulating this for arbitrary cuts and steps as dist ≤ sum local + sqrt(sum tail²), without requiring any common eigenbasis or error signs?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-true-schmidt-errors-across-successive-dense-sign-truncations",
+    "captured_at": "2026-12-14T11:51:24+00:00",
+    "head": "e2a30258ba55a1aa4e3421bc68a1e96693c8ed92"
+  }
+}
