@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Cubic erasures](../branches/what-a-cubic-verifier-can-still-charge-after-erasure.md) use [four Frobenius solutions](../lean/CubicFrobeniusPlane.lean) and [two equal-rank quotient tests](../experiments/the_visible_cube_after_erasing_a_field_or_a_complement.py). The transverse price remains sharp at inverse-polynomial retention.
+
 Family 947. [Supported integer block overlap](../branches/integer-overlap-at-a-switched-parity-on-the-public-blocks.md) recovers ternary parity assignments. Separate real and integer feasibility can both hold on the same wrong pin.
 
 Family 947. [The output-space test](../branches/cubic-fibers-from-the-radical-of-the-restricted-map.md) checks the center selection and the right inverses of the activated cubic reader. Equal cosets do not force a unique labeling.

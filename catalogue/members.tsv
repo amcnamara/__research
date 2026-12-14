@@ -16324,3 +16324,8 @@ lean/SignedMarginalParity.lean	947
 experiments/check_unsigned_support_failure_in_three_demand_marginals.py	947
 decision/lifting-integer-marginals-through-the-public-demand-projections	947
 passage/56131ddab9e3c255	947
+branches/what-a-cubic-verifier-can-still-charge-after-erasure.md	885
+experiments/the_visible_cube_after_erasing_a_field_or_a_complement.py	885
+lean/CubicFrobeniusPlane.lean	885
+decision/pricing-erased-output-directions-in-the-cubic-entropy-test	885
+passage/a11ca9cea9fde034	885

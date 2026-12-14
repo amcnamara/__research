@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Erasing the subfield of a quadratic extension](what-a-cubic-verifier-can-still-charge-after-erasure.md) accepts all open words with input in the subfield and zero second output. Erasing a noncube multiple instead accepts just zero on those same words.
+
 [Duplicated four-choice sets](one-hidden-parity-in-the-differences-between-public-choices.md#a-growing-test-that-needs-the-residual-bit) give identical projected inputs with opposite answers. The lost direction is forced by the intersection of nongraphic pair spans. Under subdivision it can have arbitrarily large distance from the origin in the generating columns.
 
 [Signed occupancy paths](how-many-message-projections-can-pass-the-same-cubic-herald.md) pass all single and double checks at three messages with success $1/49$ and lose every answer on joint insertion. A family of positive paths passes even all proper checks when only normalized outputs are compared.

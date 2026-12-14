@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:12 UTC · Compare simultaneous polar equations after the projection
+
+[Quotient verification](branches/what-a-cubic-verifier-can-still-charge-after-erasure.md) can lose pairwise incidence bounds. Test three translates before charging for missing coordinates. For distinct labels assigned to one prefix row, all listed suffix totals use the same affine directions. Count the ordered tuples with common suffix across all totals once.
+
 ## December 14, 16:11 UTC · Preserve the support condition through aliases
 
 [The same wrong parity](branches/integer-overlap-at-a-switched-parity-on-the-public-blocks.md) admits a real law and an independent signed integer law. A negative contribution can cancel its companions at lower scopes while using a cell absent from every real solution. Check support before projecting to signed sums. The uniform solver for all activations remains missing.

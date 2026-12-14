@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:12 UTC · Test higher entropy after an aligned erasure
+
+[The quotient bound](branches/what-a-cubic-verifier-can-still-charge-after-erasure.md) charges two units of squared tail divided by retention per bit above the erased dimension. With the subfield itself erased, test whether exceptional lines account for all cheaper mass and whether the slope above that dimension rises to three. Preserve the causal communication price.
+
 ## December 14, 16:11 UTC · Price a decision guarantee on the public input
 
 [Supported integer tables](branches/integer-overlap-at-a-switched-parity-on-the-public-blocks.md) read off the parity pin and all source bits. Transferred random CSP examples still pass both pins through a linear number of blocks. Compare the cost of a common formulation for Boolean activation feasibility with existing bounds for optimizing a witness polytope. Retain the difference between those input models.
