@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:30 UTC · The current limit for internal matching tests
+
+[One tested ancestor](branches/one-internal-layer-of-tested-guard-flags.md) is enough for a fixed-parameter upper bound. The chain reduction uses growing positive depth. With further ancestors, choosing a spare can affect another row through a higher tested flag. That extra constraint remains unpriced.
+
 ## December 14, 11:28 UTC · Price the incoming law for successive dense phases
 
 [Uniform suffix probes](branches/sampling-dense-quadratic-signs-with-few-real-directions.md) can miss signs used by an earlier transform. For correlated input, check representative errors at each prefix against the actual conditional law. Do not charge only the number of sign patterns.

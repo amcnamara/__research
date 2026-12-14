@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:30 UTC · A tested flag can have one tested ancestor
+
+[Disjoint quadratic matching](branches/one-internal-layer-of-tested-guard-flags.md) admits deterministic $`2^{O(k\log(k+2))}(n+1)^{O(1)}`$ search on ordered unary guards whenever positive paths contain at most two tested flags. Extra high products can invalidate the terminal pruning rule. Exact prefix counts and compatible spare pairs give a complete word.
+
 ## December 14, 11:28 UTC · A dense sign phase on the uniform input
 
 [The measured dense quadratic sign](branches/sampling-dense-quadratic-signs-with-few-real-directions.md) admits a classical TV sampler at fixed real rank across successive cuts. It uses printed pair coefficients directly and arbitrary fields. Dense support may force large binary syndrome cuts in every tree. The guarantee starts from a uniform register.

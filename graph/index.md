@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [One internal layer](../branches/one-internal-layer-of-tested-guard-flags.md) permits deterministic matching search by testing the exact number of available high pairs in compatible prefixes.
+
 Family 947. [Dense signs at fixed real cut rank](../branches/sampling-dense-quadratic-signs-with-few-real-directions.md) use [a common suffix learner](../experiments/sampling_dense_quadratic_signs_with_few_real_directions.py) and the earlier integer measurement. The graph can be complete. The empirical panel is charged separately from the actual verified output.
 
 Family 947. [The common-edge calculation](../branches/matching-the-same-graph-edge-through-two-unlabelled-pad-orders.md) recovers the old verdict with only unordered pad blocks and shared graph coordinates. Independent graph permutations can change the answer on the same reduced input.

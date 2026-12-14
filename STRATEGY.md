@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:30 UTC · Keep parity corrections available
+
+[Classify each matching row](branches/one-internal-layer-of-tested-guard-flags.md#what-the-search-guesses) by a low pair, a spare high pair or an odd set of forced high pairs. A second available pair of one marked color would contradict saturation. Two later prefix bits suffice to exclude that event.
+
 ## December 14, 11:28 UTC · Group numerical prefixes by their responses
 
 [Extend only retained representatives](branches/sampling-dense-quadratic-signs-with-few-real-directions.md#learn-and-measure-on-a-bounded-clock). Test them all on the same suffixes. Bounds on realizable affine sign patterns keep each layer small. A comparison of the old and new representative on the still-unread suffix bounds the accumulated error, after which the integer Gram draw preserves interference.
