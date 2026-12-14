@@ -54,6 +54,11 @@ def group(n,F,components,bound,log):
     A=basis(sum(add(F,z)) for z in solver([word(polar(f)) for f in F])[1])
     cost=[len(U)-len(thin(n,[polar(f) for f in local_rows(n,F,U)]))
           for U in components]
+    return join_relations(components,A,cost,bound,log)
+
+
+def join_relations(components,A,cost,bound,log):
+    """Group short affine supports using supplied positive component weights."""
     log.append(("excess",tuple(cost)))
     if any(not 1<=d<=bound for d in cost):
         return
