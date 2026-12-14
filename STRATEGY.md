@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 14, 17:00 UTC · Separate finding the graph from solving its last two parities
+
+**Keep public witness recovery.** The [one-parity theorem](branches/one-hidden-parity-in-the-differences-between-public-choices.md) removes a supplied direction. The [dense comparison](branches/when-a-dense-choice-sum-can-change-both-marks.md) shows why recovering a drawing alone is a poor measure of progress. Try independent representatives on the original choices first. If they fail, recover a drawing, then try conditioning on tight cuts. Demand an actual word verified on the original signed clauses. A new deterministic lift on growing instances that defeat both tests earns more investment. If even perfect information about the drawing leaves arbitrary two-mark matching, stop varying density and attack that remaining choice or a genuinely different public decomposition. Count all failed trials.
+
+**Keep a separate proof comparison.** The [even matching obstruction](branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md) can be decided by checking a neighborhood. Its proof price depends on the allowed extensions. Grant the membership algorithm, charge the cost of every new name and test whether unique simultaneous constraints break the affine cover argument. For Lean, reuse [the dynamic transfer](lean/ExactOneOnTwinHoles.lean). Check the separate lifts of the four corners in the simultaneous case before using that argument. A single common translation has no justification. Do not spend the verification seat on a second formalization of the expansion theorem.
+
+Park further versions of the same collision oracle. The [forward comparison](branches/forward-cubic-attempts-with-a-common-positive-rejection.md) leaves open whether just one fresh classical challenge forces a large cost. Require the acceptance event to precede the challenge. A robust result would eliminate the need for a simultaneous cubic output in that argument. If a cheap strategy survives, retain the full-output premise. In either case a conditional class implication would still need a uniform preparation or a different decision reduction. The [standing allocation](FRONTIER.md#parallel-investigations-under-the-conditional-objective) carries the other routes and reopening tests.
+
 ## December 14, 17:12 UTC · Square the averaged local challenge
 
 [The cubic parity comparison](branches/one-late-parity-of-the-cube-with-only-local-answers.md) expands two masks in order. Their sum is uniform, so the same rectangle bound controls the averaged operator on the truncated state even for noncommuting observables. This leaves a linear dependence on bias. Fix the herald before asking the question.
