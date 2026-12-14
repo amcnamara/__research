@@ -99,9 +99,9 @@ def variation_classes(planes):
 
 
 class Site:
-    def __init__(self, q, local_linear):
+    def __init__(self, q, local_linear, *, table=QUADRATIC):
         self.q = q
-        self.value = [v ^ image(local_linear, x) for x, v in enumerate(QUADRATIC)]
+        self.value = [v ^ image(local_linear, x) for x, v in enumerate(table)]
         samples = [[x for x in range(64) if self.value[x] == d] for d in range(8)]
         barycenters = [xor(projection(q, x) for x in fiber) for fiber in samples]
         assert len(set(barycenters)) == 1 and all(len(fiber) % 2 for fiber in samples)
@@ -179,6 +179,7 @@ def try_coupled(sites, couplings, biases, rng):
     signals = [projection(s.q, x) for s, x in zip(sites, solutions)]
     assert all(s.value[x] == biases[i] ^ xor(image(m, z) for m, z in zip(couplings[i], signals))
                for i, (s, x) in enumerate(zip(sites, solutions)))
+    return solutions
 
 
 def main():
