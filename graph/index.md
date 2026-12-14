@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The exact clock exchange](../branches/a-false-demand-cover-on-every-fair-tape.md) checks all capacities at lengths one and two and covers every fair tape using an exchange of complete lists.
+
 Family 947. [Joint block reads](../branches/how-many-joint-block-reads-can-miss-a-false-cover.md) cost linearly many probes for the multiplier oracle on the fixed false formula. Exact small-set laws, finite fair clock, bounded coherent access and larger sufficient union thresholds are separate.
 
 Family 947. [Explicit parity prefixes](../branches/explicit-parity-prefixes-on-the-guarded-prime-host.md) allow either answer in the real test on a growing false-switch family. The closure removes many private groups from a parity block at once. Blocks are prescribed before sampling the incidence.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:13 UTC · Both prime lists can cover the false source on every fair tape
+
+[The exact clock exchange](branches/a-false-demand-cover-on-every-fair-tape.md) leaves the independent joint guarantee intact. Any test of one complete list together with both prescribed source prefixes has exactly the same law under this construction. Which joint observations suffice remains a separate question.
+
 ## December 14, 10:06 UTC · From multiplier positions to actual rows
 
 At `3550daeb3` [masked false covers](branches/how-many-joint-block-reads-can-miss-a-false-cover.md) still have the correct joint law at linearly many multiplier positions. A row of the normalized matrix might combine many of those positions. Test whether fixed interpolation points and a public opposite list can support an ordered row basis computable one unknown block at a time, while leaving enough independent positions for the original soundness bound. Physical clause addressing would need its own check.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:13 UTC · Both prime lists can cover the false source on every fair tape
+
+[The exact clock exchange](branches/a-false-demand-cover-on-every-fair-tape.md) raises the coupled false-cover probability to one at the original bounded cost. Every input tape keeps both source prefixes. Each full prime list together with those prefixes has its original distribution. Lean checks the exchange given its hypotheses.
+
 ## December 14, 10:00 UTC · A verified word without the guard order
 
 **A hidden guard system with one quadratic test now yields a word in deterministic polynomial time** when the test is separated, or when its coset modulo the guard rows contains no product of two affine bits. The [previous ordered construction](branches/readout-frontier.md#r1-affine-guards-on-a-directed-acyclic-graph) needed the order. The last audit's pair reduction needed a tractable remainder. The [new reader](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md) at `c4f0b3353` takes Boolean quadratics after arbitrary invertible affine input changes and row mixing. It needs the promise that the hidden base has at most one affine guard per variable in an acyclic order. It can handle exponentially many solutions. **The class guarantees are unchanged.** Neither a resolution assuming $P=BQP$ nor an unconditional proof follows. The equality remains an external premise.

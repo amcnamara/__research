@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:13 UTC · Both prime lists can cover the false source on every fair tape
+
+[The exact clock exchange](branches/a-false-demand-cover-on-every-fair-tape.md) pairs forbidden digit outcomes at opposite ends of the unit interval, even after reserving a quarter of the available copies at some symbols. This permits an exact correction for the incomplete period. Separate tests can still miss the false formula despite seeing both source prefixes.
+
 ## December 14, 10:00 UTC · Find the guard span before choosing restrictions
 
 For the [mixed one-guard reader](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md), compute products on the displayed row span before saturation. A unique missing coefficient direction gives a split. Once separated, use [two covering sections](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md#two-covering-sections) and transport the exact quadratic vanishing space along certified retractions. Checking one proposed translation can already encode [positive one-in-three SAT](branches/one-prescribed-translation-on-a-nested-active-slice.md) even with zero static slack. Skip that prerequisite.
