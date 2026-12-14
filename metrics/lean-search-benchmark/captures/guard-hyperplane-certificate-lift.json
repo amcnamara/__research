@@ -1,0 +1,13 @@
+{
+  "id": "guard-hyperplane-certificate-lift",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let the pivot of a nonzero binary row mask have value one on the mask. A row of the kernel basis is given by adding to its original row the pivot times its mask bit. Prove by induction that for any list of selector, mask and evaluation bits the parity of selected kernel rows equals the parity of selected old rows plus the pivot evaluation times their mask parity. In particular adjoining that mask parity as the pivot selector gives a row of zero mask parity with unchanged evaluation on every input.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-an-ordered-subspace-before-the-two-condition-witness-search",
+    "captured_at": "2026-12-14T10:37:09+00:00",
+    "head": "e4a16cc1bda2c8cdb6e463a54e37929c96dc2d1f"
+  }
+}
