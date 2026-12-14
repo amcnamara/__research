@@ -1,0 +1,13 @@
+{
+  "id": "a-local-move-before-reading-the-clock",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem accept_support {I J : Type} [Fintype I] [Fintype J] (T : J → I → ℂ)\n    (a : I → ℂ) (legal : I → Prop) [DecidablePred legal]\n    (zero : ∀ j i, ¬ legal i → T j i = 0)\n    (bound : ∀ b : I → ℂ, ∑ j, ‖∑ i, T j i * b i‖ ^ 2 ≤ ∑ i, ‖b i‖ ^ 2) :\n    ∑ j, ‖∑ i, T j i * a i‖ ^ 2 ≤ ∑ i, if legal i then ‖a i‖ ^ 2 else 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/moving-between-witnesses-at-a-violated-junction-on-the-physical-clock",
+    "captured_at": "2026-12-14T08:23:31+00:00",
+    "head": "848059f59169ba07454db8b4aab88536256d07af"
+  }
+}
