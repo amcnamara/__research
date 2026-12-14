@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Noisy cubic depth for affine permissions](../branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md) uses a [weighted omitted-rank inequality](../lean/GuardedLayerRank.lean) and [overlapping permissions on raw control tapes](../experiments/testing_noisy_cubic_outputs_with_one_layer_of_affine_permissions.py). The depth estimate covers arbitrary biases and hidden selection.
+
 Family 947. [Four distinct menus](../branches/recovering-ports-from-four-menus-without-a-graphic-projection.md) determine connections on unequal blocks before identifying marks. A target parity resolves the cost when two readings of a clean bundle agree.
 
 Family 947. [Which matching problems remain after regular star recovery](../branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) gives a deterministic witness-preserving reduction even for a unique admissible projection. All expanded edges can participate. Arbitrarily many vertex pairs retain the full set of attainable labels, and contracting recognized blocks returns the starting matching problem.

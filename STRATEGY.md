@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:19 UTC · Pay the error word once across all layers
+
+[Select enabled columns by weight inside each span](branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md#selecting-enabled-directions-by-weight). Edmonds’ base polytope prices a small subset with many projected values. Redrawing it under the retained law leaves a sparse list of changed sites, so the two-root test works without revealing the permissions. If the scan falls short, the omitted span is small. Freeze the last raw controls and recurse, charging the actual conditional log retention.
+
 ## December 14, 17:16 UTC · Recover connections before the graphic quotient
 
 [Read the cost of a pair of connections](branches/recovering-ports-from-four-menus-without-a-graphic-projection.md#two-copies-and-a-choice-of-orientations) from a parity on the public target when the two orientations look identical. On clean double bundles this contracts the choices to a smaller matching problem. Either readable pairing suffices. The 60-slot and 90-slot examples need at most one and two cuts respectively after contraction.

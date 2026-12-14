@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:19 UTC · Full-rate noisy cubic inputs require many affine layers
+
+[Overlapping affine permissions](branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md) on independent biased bits give $`H(X)\le b h_2(2\delta(1-\delta))+O(d\log^2 b)`$ for $d$ layers, polynomial length and inverse polynomial retention. The mean relative error $`\delta`$ measures the entire second output against $`X^3`$. A fixed rate excess requires $`d=\Omega(b/\log^2 b)`$. This concerns output generation before any later question.
+
 ## December 14, 17:16 UTC · Recover connections before the graphic quotient
 
 [Zero sums on four different menus](branches/recovering-ports-from-four-menus-without-a-graphic-projection.md) recover internal edges of the expanded matching graphs under unequal port multiplicities, even with one charged internal edge per block when each external bundle has at least three copies. On 242 mixed slots one charge changes three attainable totals to four. The projection follows from the recovered incidences.

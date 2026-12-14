@@ -16566,3 +16566,8 @@ lean/ThreePortDifferences.lean	947
 experiments/testing_unlabelled_ports_after_unequal_expansions.py	947
 decision/reading-marked-ports-from-four-slot-dependencies-before-the-graphic-quotient	947
 passage/66a05b836fec3527	947
+branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md	885
+experiments/testing_noisy_cubic_outputs_with_one_layer_of_affine_permissions.py	885
+lean/GuardedLayerRank.lean	885
+decision/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions	885
+passage/149e8e26ec7b020a	885

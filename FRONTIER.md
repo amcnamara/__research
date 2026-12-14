@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:19 UTC · Enabling versus correlating choices
+
+[Arbitrarily overlapping affine permissions](branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md) already have a depth price under noise. On full-rank examples freezing the first layer loses almost all entropy. Can the same cost be stated directly for [dependence only at enabled sites](branches/paying-only-for-dependence-on-enabled-guard-decisions.md) under a changed law, with the original mean error and no worst-case likelihood premise?
+
 ## December 14, 17:16 UTC · Recover connections before the graphic quotient
 
 [Ordinary graphic recognition misses the unequal inputs](branches/recovering-ports-from-four-menus-without-a-graphic-projection.md#reproduction-and-decision) before the marks are supplied. The square test resolves the blocks on that class but loses unique neighbors on the 70-slot single-copy example. General marked matching can still survive contraction when the old graph has no small set of sufficient cuts.
