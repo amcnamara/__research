@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:27 UTC · From an old graph cover to an actual pair
+
+[The old verdict](branches/matching-the-same-graph-edge-through-two-unlabelled-pad-orders.md) concerns the projected words. A simultaneous physical zero can remain. With labelled pad intervals, test whether the already known graph values admit a constructive pair of full words in the received kernels. Handle private units and any originally zero padding scalar explicitly.
+
 ## December 14, 11:27 UTC · Keep supplied guard charts together
 
 [The supplied independent split](branches/concatenating-guard-orders-before-a-crossing-quadratic.md) avoids interleaving, even with large supports. On a connected order, changes to permissions can cross in both directions. A small-rank tree would need to account for both.

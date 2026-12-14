@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:27 UTC · Use projective points only within each alphabet
+
+[The anonymous comparison](branches/matching-the-same-graph-edge-through-two-unlabelled-pad-orders.md#recover-one-reading-by-two-cancellations) splits the two triangle cancellations on each projective line independently. A term absent from one layer is absent from both of its comparisons. The scalar repeated on padding needs only a majority across a bounded list of normalized representatives.
+
 ## December 14, 11:27 UTC · Keep supplied guard charts together
 
 [Discard the repeated ambient completions](branches/concatenating-guard-orders-before-a-crossing-quadratic.md#affine-completion-and-verification), concatenate and complete once. Keep the crossing parities as explicit tests and retain all free normals for the final quadratic. A single earlier suffix table suffices.

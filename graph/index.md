@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The common-edge calculation](../branches/matching-the-same-graph-edge-through-two-unlabelled-pad-orders.md) recovers the old verdict with only unordered pad blocks and shared graph coordinates. Independent graph permutations can change the answer on the same reduced input.
+
 Family 947. [Concatenate supplied independent guard charts](../branches/concatenating-guard-orders-before-a-crossing-quadratic.md) to avoid simultaneous suffix states and retain the free directions needed by a final quadratic.
 
 [Recover guards before testing a fixed number of hidden quadratics](../branches/separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md). Degree $`h+2`$ selector calculus finds the simple polar span for $h$ extra quadratics. Projected contractions give a label cover even when some simple forms have no product lift. The order then needs to span all but $h$ polar dimensions.

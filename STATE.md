@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:27 UTC · Match old edges without naming their pads
+
+[The two measured graph supports](branches/matching-the-same-graph-edge-through-two-unlabelled-pad-orders.md) meet at a physical slot on every common edge. This matches edges before fitting any pad address. With the same graph permutation at the two primes, separate signs and even unrelated pad permutations, the reader recovers the old verdict of a supplied pair. The zero-pad partition per prime is supplied.
+
 ## December 14, 11:27 UTC · Keep supplied guard charts together
 
 [Contiguous component orders](branches/concatenating-guard-orders-before-a-crossing-quadratic.md) retain a complete quadratic list under the recovered crossing and affine budgets with polynomial local state counts. On four paired copies the interleaved peak was 7,290 keys. Contiguous copies peaked at 18.
