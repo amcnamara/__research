@@ -16037,3 +16037,8 @@ experiments/check_unpartitioned_pad_inputs_on_two_demand_graphs.py	947
 lean/PrivateComponentsOfScatteredDemandWords.lean	947
 decision/lifting-a-coloring-from-two-unpartitioned-demand-pad-unions	947
 passage/362a4e541c4f567c	947
+branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md	947
+experiments/checking_the_incoming_spectrum_after_signed_direction_releases.py	947
+lean/AdaptiveCharacterReadout.lean	947
+decision/checking-the-incoming-spectral-edge-through-signed-direction-releases	947
+passage/472173ee0d4b6a08	947

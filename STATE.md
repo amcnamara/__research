@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:49 UTC · An incoming check across all direction sectors
+
+[The incoming-sector audit](branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md) confirms the phased prefix bounds with 1,133 changes, or 1,132 after designated short pulses. The dephased start required the extra sectors recorded at e2020f9d6. Their complete adaptive weights are conserved even when a single outcome fixes a sector.
+
 ## December 14, 11:47 UTC · A coloring test on two ungrouped pad subsets
 
 [The received graph and two physical witnesses](branches/from-two-sets-of-physical-positions-to-a-coloring-and-back.md) are equivalent on the shortenings of the generated two-layer matrices. One set per prime suffices when it contains enough whole old-zero pads for interpolation. No individual blocks or prior words are given. The conclusion about arbitrary physical covers outside those shortenings still needs the soundness hypothesis.

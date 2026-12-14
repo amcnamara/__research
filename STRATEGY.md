@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:49 UTC · An incoming check across all direction sectors
+
+[The incoming-sector audit](branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md) uses the full translation group for a dephased input. Local even shifts also work on connected checks if the sum of their energy bounds is linear under a fractional packing. Concentration uses the underlying independent dual bits since the shift signs can be dependent.
+
 ## December 14, 11:47 UTC · Repair a component before knowing its block
 
 [Local support restoration](branches/from-two-sets-of-physical-positions-to-a-coloring-and-back.md#two-directions-for-physical-witnesses) uses the connected components of a systematic basis of the private space. Each stays inside its hidden true block. Full support is attainable on every component of every active block. A component where this fails can be left unchanged.

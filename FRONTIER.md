@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:49 UTC · An incoming check across all direction sectors
+
+[The incoming-sector audit](branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md) distinguishes the dephased spectral bound from the full signed passage comparison. The connected construction has no isolated checks and no identical columns. Its incoming estimate alone gives no verifier bound for a new input family.
+
 ## December 14, 11:47 UTC · Try deterministic demand checks without padding information
 
 [The paired witness test](branches/from-two-sets-of-physical-positions-to-a-coloring-and-back.md) still uses two positional subsets for the random construction. The deterministic quadratic norm construction has no evaluation masks. Its frequency bound could let the same small-support method expose every original graph edge from signed checks alone.
