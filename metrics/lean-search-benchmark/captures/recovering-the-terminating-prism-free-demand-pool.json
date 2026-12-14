@@ -1,0 +1,13 @@
+{
+  "id": "recovering-the-terminating-prism-free-demand-pool",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For j k : ℕ, assume 40*k < 135*(j+1) and 135*(j+1) ≤ 40*(k+1). Prove 40*k + 5 ≤ 135*(j+1) ∧ (135*(j+1) - 40*k - 2)%5 = 3 ∧ (40*(k+1) - 135*(j+1))%5 = 0, identifying the true ending group beside the paired marker and shift.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/acquiring-both-demand-kernels-through-hidden-five-color-packets",
+    "captured_at": "2026-12-14T09:25:50+00:00",
+    "head": "1d47305d7519bb67782c9afe92ac9761c346d596"
+  }
+}
