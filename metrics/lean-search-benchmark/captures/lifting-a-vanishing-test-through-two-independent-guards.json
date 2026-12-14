@@ -1,0 +1,13 @@
+{
+  "id": "lifting-a-vanishing-test-through-two-independent-guards",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Using BinaryPinSubstitution.Low and PC over Bool functions on the entire cube, derive x*q after the known x*(1+a), x*(1+b) and abq lines with Low 1 a, Low 1 b and Low t q. Preserve degree cap t+3 even when the proof of abq already uses this entire cap. Build multiplication by an arbitrary Low multiplier from variable multiplication and sum.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-degree-bound-with-two-affine-guards-per-flag",
+    "captured_at": "2026-12-14T09:37:59+00:00",
+    "head": "a935022f9f859f1f5127fe81c8c2b3b01f71c166"
+  }
+}
