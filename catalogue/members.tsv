@@ -16523,3 +16523,8 @@ experiments/testing_independent_small_blocks_against_a_noisy_cubic_output.py	885
 lean/CubicBlockCollision.lean	885
 decision/testing-independent-small-blocks-against-a-noisy-cubic-output	885
 passage/ee4b7b1f33d61201	885
+branches/a-biased-projection-for-the-half-rate-cubic-test.md	885
+experiments/check_a_biased_projection_of_cubic_flags.py	885
+lean/BiasedSubspacePrice.lean	885
+decision/a-biased-projection-for-the-half-rate-cubic-test	885
+passage/eda7d406226d15ac	885

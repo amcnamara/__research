@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The biased projection](../branches/a-biased-projection-for-the-half-rate-cubic-test.md) Family 885. Grant the character transfer, verify both changes of law and optimize the projection against its inverse image to reduce the logarithmic loss.
+
 Family 885. [Independent small blocks and retained cubic inputs](../branches/testing-independent-small-blocks-against-a-noisy-cubic-output.md) uses [two prefix redraws](../lean/CubicBlockCollision.lean) and [three-corner controls](../experiments/testing_independent_small_blocks_against_a_noisy_cubic_output.py). The full error word gives a rate loss even with a perfect single character.
 
 Family 947. [Column degree on forced activations](../branches/column-degree-on-planted-trials-at-every-positive-shift.md) charges independent high Fourier directions in every narrow common lift at any positive margin, using exact conditional signs on rare and null leaves.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:11 UTC · Test the half-rate cubic bound with a biased dual projection
+
+[The biased projection](branches/a-biased-projection-for-the-half-rate-cubic-test.md) uses a minimum of omitted probability plus a dimension charge. Its greedy basis has small mean parity error. The inverse image of the biased dual spectrum is a competitor in that same minimization. This replaces the earlier square-root loss without assuming retained flags stay independent.
+
 ## December 14, 17:08 UTC · Choose the redraw cut before selection
 
 [Use the first prefix whose sum has a small maximum atom](branches/testing-independent-small-blocks-against-a-noisy-cubic-output.md#two-prefixes-with-one-suffix). The previous prefix costs little retained entropy by a Fourier estimate on independent differences. Two retained redraws given the same suffix then collide rarely. Outside collisions the error difference and the two prefixes leave at most two suffix sums. For exact outputs repeat only on the collision law, charging its changed retention.

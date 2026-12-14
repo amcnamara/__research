@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:11 UTC · Test the half-rate cubic bound with a biased dual projection
+
+[The biased projection](branches/a-biased-projection-for-the-half-rate-cubic-test.md) bounds the excess over half the field width by $`O_\varepsilon(\ell^2(1+K))`$ bits for fixed mean advantage, where $`\ell=\lceil\log_2(m+1)\rceil`$ for $m$ flags and $K$ measures divergence from a product of single bits. For polynomial length and retention at least inverse polynomial the excess is at most cubic in the logarithm of field width.
+
 ## December 14, 17:08 UTC · Two redraws rule out full entropy on independent blocks
 
 [Independent small blocks](branches/testing-independent-small-blocks-against-a-noisy-cubic-output.md) with arbitrary internal dependence and additive field outputs have retained input entropy at most $`b h_2(2\delta(1-\delta))+O(\log^2 b)`$ at mean relative cubic error $`\delta\le1/2`$, polynomially many blocks and choices per block, and inverse polynomial retention. At zero error and constant retention the logarithmic order is sharp.

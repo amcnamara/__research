@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:11 UTC · Test the half-rate cubic bound with a biased dual projection
+
+[The biased projection](branches/a-biased-projection-for-the-half-rate-cubic-test.md) forces $`2^{-\Omega(b/\log^2 b)}`$ or smaller retention at any fixed entropy rate above half for polynomially many individual flags and fixed mean advantage on a field of width $b$. The biased projection uses independence inside each bit product. A general preparation with dependent flags remains outside that statement.
+
 ## December 14, 17:05 UTC · Try changing planted signs after the exposure
 
 [At unrestricted positive margins](branches/column-degree-on-planted-trials-at-every-positive-shift.md) the current proof forces some degree at least of order $`\sqrt N`$ in polynomial-size common bodies. The literal signs may also vary on the false public masks. Test whether the same signs work for all the conditional sums, charging the entire tree.
