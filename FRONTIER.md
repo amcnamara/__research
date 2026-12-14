@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:54 UTC · Logarithmic rank and multiple readouts
+
+[Branching on a shared space](branches/shared-directions-in-the-tails-of-ordered-flags.md#what-happens-at-logarithmic-rank) is affordable at logarithmic rank. The remaining cost is solving an ordered single-guard system with logarithmically many readouts. The converse also holds. Shared directions only on free bits permit immediate affine substitution.
+
 ## December 14, 09:55 UTC · Recovering the private inputs beyond paired coordinates
 
 [The measured quadratic comparison](branches/testing-the-first-witness-control-with-two-dense-quadratic-shores.md#reading-both-private-inputs-on-the-coupled-control) has a common decoding circuit on one paired example. Test whether zero residual interaction and no scale loss always supply such a circuit, with the candidate and its actual verification probability. Equality of scalar means alone does not construct this measurement.

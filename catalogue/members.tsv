@@ -15569,3 +15569,9 @@ experiments/checking_the_best_xor_of_two_partial_witness_tests.py	947
 lean/ReadingBothPrivateInputsAtOneControl.lean	947
 decision/testing-the-first-witness-control-with-two-dense-quadratic-shores	947
 passage/76106de310cfda48	947
+lean/SharedFlagDirection.lean	885
+experiments/conditioning_ordered_guards_on_shared_directions.py	885
+experiments/check_the_tail_rank_on_two_towers_of_ordered_flags.py	885
+branches/shared-directions-in-the-tails-of-ordered-flags.md	885
+decision/condition-the-two-guard-requirements-on-a-common-space	885
+passage/153fc5a8a2b4302b	885

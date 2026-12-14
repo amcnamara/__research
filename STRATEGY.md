@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:54 UTC · Keep the live parities separately
+
+[Retain all functions of the shared rows](branches/shared-directions-in-the-tails-of-ordered-flags.md#finding-the-directions-and-keeping-the-right-information) whose support starts in the current suffix. When a pivot disappears, spend one extra ordinary factor. In the proof clear the shared requirement first to preserve the same degree budget.
+
 ## December 14, 09:55 UTC · Eliminate the two inner inputs together
 
 [Find the support of the joint Gauss sum](branches/testing-the-first-witness-control-with-two-dense-quadratic-shores.md#joint-elimination) and include the original outer product in its quadratic sign. Split that affine support into shared and private coordinates, diagonalize the mixed private term and absorb both local corrections. This prices an actual control, even when both sides have flat conditional spectra. An unrestricted sign lower bound leaves public formulas open.

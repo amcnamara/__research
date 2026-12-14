@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:54 UTC · Two shared directions across 48 levels
+
+[The ordered solver](branches/shared-directions-in-the-tails-of-ordered-flags.md) returns a verified witness or a negative answer at bounded rank of the guard requirements. Its 198-bit example needs rank two even though simultaneous linearization requires at least 46 directions after imposing every affine consequence on the positive input.
+
 ## December 14, 09:55 UTC · The rank left in the first measured bit
 
 [A pair of dense quadratic phases](branches/testing-the-first-witness-control-with-two-dense-quadratic-shores.md) gives a scaled average of smaller Forrelation instances. The residual binary rank sets the oracle cost. A shared transformation on one family recovers two private inputs and their common argument. Its measured comparison can accept every address on NO. The complete signed checks remove those false positives and retain only uniform witness mass.

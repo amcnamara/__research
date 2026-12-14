@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Shared directions in the tails](../branches/shared-directions-in-the-tails-of-ordered-flags.md) charge one additional degree per dimension across all the double flags. Alternating towers separate this rank from simultaneous linearization of the written products.
+
 Family 947. [Two dense quadratic phase tables](../branches/testing-the-first-witness-control-with-two-dense-quadratic-shores.md) reduce to conditional Forrelation with an explicit rank and scale. The [shared decoder](../lean/ReadingBothPrivateInputsAtOneControl.lean) returns actual private arguments in the paired example. [The sharp flag discrepancy](../experiments/checking_the_best_xor_of_two_partial_witness_tests.py) is exponentially small on the matched signs.
 
 Family 947. [Two correct prime laws](../branches/when-two-correct-prime-draws-give-a-false-cover.md) give false covers despite exact bounded-clock marginals. Both 136-row checks pass and unilateral covers fail on the scaled test. The obstruction concerns separate tests of the random draw.
