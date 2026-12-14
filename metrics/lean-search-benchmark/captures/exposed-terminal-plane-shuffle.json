@@ -1,0 +1,13 @@
+{
+  "id": "exposed-terminal-plane-shuffle",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For an arbitrary list of steps carrying a nonnegative price monotonically increasing with the set of earlier steps, show that moving one step to the end cannot increase total price if that step costs zero there. The application is a legal shuffle of fixed component orders in which a terminal plane is exposed modulo all other normals and the fixed affine constraint space.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-crossing-affine-rows-between-supplied-polar-components",
+    "captured_at": "2026-12-14T10:59:37+00:00",
+    "head": "b52d56b8cfc265cf557fec1b605ce9a49fa36709"
+  }
+}
