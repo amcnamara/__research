@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:12 UTC · Square the averaged local challenge
+
+[The cubic parity comparison](branches/one-late-parity-of-the-cube-with-only-local-answers.md) expands two masks in order. Their sum is uniform, so the same rectangle bound controls the averaged operator on the truncated state even for noncommuting observables. This leaves a linear dependence on bias. Fix the herald before asking the question.
+
 ## December 14, 17:11 UTC · Test the half-rate cubic bound with a biased dual projection
 
 [The biased projection](branches/a-biased-projection-for-the-half-rate-cubic-test.md) uses a minimum of omitted probability plus a dimension charge. Its greedy basis has small mean parity error. The inverse image of the biased dual spectrum is a competitor in that same minimization. This replaces the earlier square-root loss without assuming retained flags stay independent.

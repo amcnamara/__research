@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [One late cubic parity](../branches/one-late-parity-of-the-cube-with-only-local-answers.md), [weighted rectangles](../lean/LateCubicParity.lean) and [ordered observables on correlated flags](../experiments/a_late_cubic_parity_and_an_early_correlated_filter.py). Early retention and local responses suffice. The Bell control separates a simultaneous readout.
+
 [The biased projection](../branches/a-biased-projection-for-the-half-rate-cubic-test.md) Family 885. Grant the character transfer, verify both changes of law and optimize the projection against its inverse image to reduce the logarithmic loss.
 
 Family 885. [Independent small blocks and retained cubic inputs](../branches/testing-independent-small-blocks-against-a-noisy-cubic-output.md) uses [two prefix redraws](../lean/CubicBlockCollision.lean) and [three-corner controls](../experiments/testing_independent_small_blocks_against_a_noisy_cubic_output.py). The full error word gives a rate loss even with a perfect single character.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:12 UTC · Paying for just one late cubic parity
+
+[One fresh question with local answers](branches/one-late-parity-of-the-cube-with-only-local-answers.md) forces a normalized squared tail sum at least $`\beta h`$ up to logarithmic fees and an additive constant on open flags. Here $h$ is the retained min entropy and $`\beta`$ is the signed reply correlation. The coefficient is sharp. Distributed Bell words give perfect answers even when simultaneous local answer strings have exponentially small success.
+
 ## December 14, 17:11 UTC · Test the half-rate cubic bound with a biased dual projection
 
 [The biased projection](branches/a-biased-projection-for-the-half-rate-cubic-test.md) bounds the excess over half the field width by $`O_\varepsilon(\ell^2(1+K))`$ bits for fixed mean advantage, where $`\ell=\lceil\log_2(m+1)\rceil`$ for $m$ flags and $K$ measures divergence from a product of single bits. For polynomial length and retention at least inverse polynomial the excess is at most cubic in the logarithm of field width.

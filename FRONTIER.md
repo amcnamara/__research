@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:12 UTC · Crossing the tape after the question
+
+[Without late communication](branches/one-late-parity-of-the-cube-with-only-local-answers.md), the cubic answer correlation has a sharp linear price. A different test would charge the actual marginal entropy of messages sent after seeing the mask. Preserve interference across repeated sends and count their original transmission costs.
+
 ## December 14, 17:11 UTC · Test the half-rate cubic bound with a biased dual projection
 
 [The biased projection](branches/a-biased-projection-for-the-half-rate-cubic-test.md) forces $`2^{-\Omega(b/\log^2 b)}`$ or smaller retention at any fixed entropy rate above half for polynomially many individual flags and fixed mean advantage on a field of width $b$. The biased projection uses independence inside each bit product. A general preparation with dependent flags remains outside that statement.

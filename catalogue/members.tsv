@@ -16528,3 +16528,8 @@ experiments/check_a_biased_projection_of_cubic_flags.py	885
 lean/BiasedSubspacePrice.lean	885
 decision/a-biased-projection-for-the-half-rate-cubic-test	885
 passage/eda7d406226d15ac	885
+branches/one-late-parity-of-the-cube-with-only-local-answers.md	885
+experiments/a_late_cubic_parity_and_an_early_correlated_filter.py	885
+lean/LateCubicParity.lean	885
+decision/testing-a-single-late-parity-of-the-cubic-output-with-local-answers	885
+passage/28c4f6ffe608a571	885

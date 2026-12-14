@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Local Bell answers](one-late-parity-of-the-cube-with-only-local-answers.md) pass every fresh linear challenge exactly while simultaneous local exclusive-or recovery has exponentially small success. Selection after the mask also admits a product-state bypass.
+
 [Controlled positive queries](controlled-forward-queries-to-a-positive-cubic-attempt.md) can distinguish the bypass expectation from its phase average. This affects the proof of the lower bound even on the same positive cubic laws.
 
 [Dense binary row ties](finding-dense-vertex-stars-in-a-space-of-binary-rows.md) reach five words per nonzero coset at the cap even for genuine choice menus. At equality in the large-shore cut test a seven-vertex marking exceeds the resulting total. On eight vertices before the line graph, changing the drawing can leave three attainable colors where the untransformed alternative had only one.
