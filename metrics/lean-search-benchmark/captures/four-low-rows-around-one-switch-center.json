@@ -1,0 +1,13 @@
+{
+  "id": "four-low-rows-around-one-switch-center",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For binary vectors E and a family of low rows at E plus one star, an edge in E contributes to at most two intersections with distinct stars. Each star giving an allowed shifted support of at most its original size intersects E in at least half of E, so at most four shifted rows are allowed. Combine this with the bound three on pairwise intersecting distinct two-sets without a common point.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-two-marks-from-near-minimum-rows-of-a-dense-projection",
+    "captured_at": "2026-12-14T16:53:15+00:00",
+    "head": "eeef40bd4406a7d99088a01c292ec76fa89120cb"
+  }
+}
