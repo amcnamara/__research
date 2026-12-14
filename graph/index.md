@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Paired decoder columns](../branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md) allow arbitrary interleaved affine permissions. A first count on the controls and a second on sparse flags bound the total fair probability of dispersed cubic output.
+
 Family 947. [A constructive lift to all physical coordinates](../branches/extending-a-given-graph-cover-to-every-scattered-coordinate.md) preserves every measured graph value. Neither larger control had a single physical cover among its supplied words. Both returned 32,760 covering pairs after repair.
 
 [The conjugate-root audit](../branches/conjugate-root-checks-on-the-two-demand-kernels.md) subtracts the subfield roots in the two-prime character estimate, recovers every scaled column independently and checks a separate power-17 comparison with sixteen finite poles.

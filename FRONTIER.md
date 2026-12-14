@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:35 UTC · What changes beyond the doubled basis
+
+[The paired argument](branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md) needs just one uniformly injective control slice and an independent raw residual. Greedy independent columns always give the first part. A dependent residual requires further accounting for the number of sparse settings or a rank bound on its surviving labels.
+
 ## December 14, 11:34 UTC · Separate evaluation labels from witness repair
 
 [The received extension](branches/extending-a-given-graph-cover-to-every-scattered-coordinate.md) uses a named interval to locate all nonfree coordinates. It is open here whether mere unions of old-zero pads can supply enough information for a comparable witness construction without recovering the evaluation indices.

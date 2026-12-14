@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:35 UTC · Two different freezes for paired columns
+
+[Freeze the later controls](branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md#the-two-freezes) to recover the earlier flags uniquely from a valid label. The short list leaves very few enabled early flags except on rare tapes. Pin these physical values next and charge all remaining tapes at the original denominator.
+
 ## December 14, 11:34 UTC · Repair each active block independently
 
 [The local search](branches/extending-a-given-graph-cover-to-every-scattered-coordinate.md#the-linear-solve-and-the-local-repairs) takes place after solving for the given graph measurements on the shortening. The signed constant representative certifies success on each active block. Filling all free coordinates separately accommodates wrongly assigned owners.

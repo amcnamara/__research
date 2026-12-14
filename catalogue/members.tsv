@@ -15971,3 +15971,8 @@ experiments/check_full_words_for_scattered_projected_covers.py	947
 lean/ScatteredOldCoverLift.lean	947
 decision/extending-a-supplied-old-cover-to-scattered-physical-demand-words	947
 passage/38f449840d7d129e	947
+experiments/paired_decoder_columns_with_interleaved_permissions.py	885
+lean/FrozenControlsAndPairedOutputs.lean	885
+branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md	885
+decision/price-dispersed-cubic-mass-with-arbitrary-interleavings-of-twins	885
+passage/cae2dcffa7e02ac1	885

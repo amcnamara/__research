@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:35 UTC · Two arbitrary copies of each decoder column
+
+[The fair cubic law](branches/freezing-controls-then-flags-on-an-interleaved-paired-decoder.md) on a doubled basis with arbitrary interleaving has joint success at most $`2^{-\Omega(b/\log^3 b)}`$ if the largest valid conditional label has mass exponentially small in $b$. Concentration on one successful atom is allowed.
+
 ## December 14, 11:34 UTC · Physical extension of an old cover
 
 [Two full kernel words](branches/extending-a-given-graph-cover-to-every-scattered-coordinate.md) can be returned from a pair covering the graph only after projection. The generated checks have separate unknown signs in one shared physical order and a labelled pad interval per prime. Even two initially vanishing padding scalars are allowed. Finding the old cover remains separate.
