@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Simultaneous unique names on both matching inputs](../branches/simultaneous-hidden-names-on-every-even-matching-input.md). Any joint affine cover gives a quadratic transfer. At fixed width, a linear number of guesses in the codimension or one chart meeting all pieces gives linear overhead. Cyclic controls charge every hidden bit.
+
 Family 947. [One choice of literal signs](../branches/common-signs-after-exposing-the-planted-edges.md) gives three-quarter degree up to a logarithm for every polynomial-size common lift on the fixed-charge public queries. The companion controls cover residual cut starts and simultaneous sign failures.
 
 Family 947. [Two selectors per endpoint component](../branches/when-two-selectors-share-a-parity-component.md) permit a propagation test after a rank cover. The measured loss is zero on growing forced paths. The unpinned counterexample isolates an unbounded cost for this cover.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:15 UTC · Simultaneous unique names on both matching inputs
+
+[Simultaneous unique names on both matching inputs](branches/simultaneous-hidden-names-on-every-even-matching-input.md) uses separate displacements on three corners of the offending square. One common displacement may fail even on three bits. Project only the verified leaves, saving the dimension of the guesses by uniqueness.
+
 ## December 14, 17:13 UTC · Choose signs after all exposure trees
 
 [Use the same signs on all leaves](branches/common-signs-after-exposing-the-planted-edges.md) after reading their actual assignment coordinates. Only a component touching an earlier exposure or the subdivision vertex can pay for just two edges. Independent sign choices per role are read through one common doubled column restriction.

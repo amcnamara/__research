@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:15 UTC · Simultaneous unique names on both matching inputs
+
+[Simultaneous unique names on both matching inputs](branches/simultaneous-hidden-names-on-every-even-matching-input.md) rules out retaining the original all-false cells of a long row test at fixed width. Does unrestricted feedback at width three defeat linear overhead when no single chart meets every piece?
+
 ## December 14, 17:13 UTC · Test sparse expressions with unbounded degree
 
 [The common sign bound](branches/common-signs-after-exposing-the-planted-edges.md) charges Fourier degree. A single parity can have full degree. Check whether sparsity of the common functions or an adaptive parity decision on each lift supplies a further restriction at every positive margin.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:15 UTC · Simultaneous unique names on both matching inputs
+
+[Simultaneous unique names on both matching inputs](branches/simultaneous-hidden-names-on-every-even-matching-input.md) gives an additive degree bound of $`rc+(r-1)h`$ for width $r$, joint codimension $c$ and $h$ guessed names. Every selector word gave full rank at 236 and 522 hidden bits on the original and repaired graphs. Removing the final rotation loses both totality and uniqueness.
+
 ## December 14, 17:13 UTC · A stronger degree condition on every public lift
 
 [Common signs after edge exposure](branches/common-signs-after-exposing-the-planted-edges.md) force degree $`\Omega((N/\log N)^{3/4})`$ on any selection of maximal feasible lifts in a polynomial-size common body for the public forced trials, even at arbitrarily small positive margin. Both signs passed 32,768 matched counts on switched and doubled addresses.
