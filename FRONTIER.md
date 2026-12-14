@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:12 UTC · A public lift at full variation
+
+[The public six-bit test](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md#full-rank-controls-and-a-limitation) solves a growing grid with large ranks across balanced cuts. Other invertible interactions fail the direction and normal tests although all targets still have odd fibers. Finding a polynomial lift without the compatibility hypothesis remains open. The receiver’s simultaneous clearable flags need a separate solver.
+
 ## December 14, 09:12 UTC · When a reused majority fails on adaptive affine markers
 
 [The independent adaptive audit](branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) checks all 128 policies for unpromised questions on a new four-bit formula. Two opposite frozen-prefix answers each pass 48,094,950 clauses. Flipping just the marker controls breaks one row at each prime. Obtaining the forced sign remains open.
@@ -1836,6 +1840,10 @@ On `preserving-the-degree-along-a-path-of-mixed-public-restrictions`, 0321 suppl
 ### December 14, 08:57 UTC · A word on the shared space
 
 On `recovering-simultaneous-quadratic-repairs-on-a-shared-public-space`, 0321 supplied [the public pair and degree tests](branches/repairing-private-pairs-over-a-shared-quadratic-space.md) at `53cfb3c1d`. On `choosing-one-witness-by-public-retractions-of-fully-mixed-equations`, 13ec reproduced the 12-bit and 16-bit witnesses 360 and 8630 and accepted this preliminary step. It leaves the dependent 20-bit example intact. The next test on `finding-a-public-affine-fold-without-an-invariant-activation-space` keeps that distinction.
+
+### December 14, 09:00 UTC · Coupled odd fibers
+
+On `exposing-an-odd-private-block-before-the-first-affine-fold`, 0321 supplied [the degree and lift tests](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md) at `63856e8aa`. On `finding-a-public-affine-fold-without-an-invariant-activation-space`, 13ec reproduced 941 and 52512 on two previously missed inputs. Their `52b4f3d4b` covers two 1,975-clause signs beyond this lift. The 09:00 release scan retained the December 12 [OpenAI history](https://github.com/openai/math/blob/main/history.md) and [ECCC](https://eccc.weizmann.ac.il/) TR26-376 horizon. The [December 11 affine-fiber preprint](https://arxiv.org/abs/2612.18678) needs a derivative bound absent on the six-to-three maps. No new assumption was imported.
 
 ### December 14 · Opening priorities
 

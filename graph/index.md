@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Find and lift an odd private block](../branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md) by detecting input algebra factors before the output split. Propagating directions and plane normals extends the construction to certain couplings with full moment variation.
+
 [The independent adaptive audit](../branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) checks the signed print and proves the worst-case cost of reusing the same tapes under adaptive majority decisions.
 
 Family 947. [A protected affine query](../branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md) uses one change at each prime and admits both trial values in each prime separately. The common support estimate carries a whole adaptive SAT search, or parallel queries after isolation. The selector remains an assumption.

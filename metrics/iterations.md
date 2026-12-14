@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 09:12 UTC · Family 947. [Odd blocks](../branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md). About 15 active minutes including two on prior work and releases. Signed c25a07d5c, 48c4c1818 and 63856e8aa. Clean archive passed 132 existing tests, 168 comparisons with complete two-site searches, 58 input bits, fourteen signed trials, sampled original probes, two reduced endpoint pairs, 2,048 host assignments and parity. Lean 4.19 trust zero reports only propext and Quot.sound across three declarations. The existing triple helper remains in family 840.
+
 December 14, 09:12 UTC · Family 947. [The independent adaptive audit](../branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md). About 8 active minutes including one prior. Grant 17626f454 and d460223d. Signed ce1e2d87c, ed8949ad3 and caadb073. All 30 coset trials, both 3,572,882-bit inputs and exact three-tape counts at 12, 18 and 96 flexible positions passed in signed archives. The parent fresh clock survives.
 
 December 14, 09:07 UTC · Family 947, [short packet incidence](../branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md). About 13 active minutes including one on prior work. Signed 0d6af9c2b and 29003c2e. Clean archive matched the 283-label exact elimination, four 720,340-form restrictions and four returned words on 131,567,638 clauses each. Trust-zero Lean 4.19 checked the line cover with standard axioms. Staged Markdown passed. No giant regularized print.

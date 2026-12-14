@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:12 UTC · A public lift at full variation
+
+[Private six-bit blocks](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md) can be recovered jointly when the common old equations prevent the earlier direct decomposition. A linear transport test extends the three-bit construction to some dense interactions of full variation. Both 11,334-clause signs passed, with at least five choices per grid site. An odd number of extensions alone still supplies no general lift algorithm.
+
 ## December 14, 09:12 UTC · When a reused majority fails on adaptive affine markers
 
 [The independent adaptive audit](branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) verifies the forced-marker transfer with fresh runs and bounds reuse of one fixed set of tapes. On 19 variables three reused votes err more than 99.95 percent of the time, while the fresh majority errs less than 15 percent.

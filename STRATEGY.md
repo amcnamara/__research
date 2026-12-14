@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:12 UTC · A public lift at full variation
+
+[Sum over a private block](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md#exact-trace-before-search) when its indicator has degree at most the number of private bits and odd mass over each old point. This preserves one degree allowance for the whole restriction path. For an actual lift at three outgoing bits, try transporting a direction and a plane normal at each site. Compatible choices confine every mixed quadratic to the first coordinates and leave a linear system with adjustable diagonal.
+
 ## December 14, 09:12 UTC · When a reused majority fails on adaptive affine markers
 
 [The independent adaptive audit](branches/when-reusing-the-solver-tapes-breaks-the-affine-marker-search.md) reuses the one simultaneous guarantee for all offsets. Keep fresh solver randomness for each new prefix. Under the per-input promise alone, a worst-case fixed panel needs a number of independent tapes growing with the logarithm of the source word count.
