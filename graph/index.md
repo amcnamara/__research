@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Cut one global coupling before ordering the hidden components](../branches/one-global-quadratic-on-many-hidden-guard-components.md). A shared plane factor gives a short list of alternative hyperplanes. The geometry and the two possible affine signs leave at most three actual quadratic rows. Short affine relations still suffice to group the pieces.
+
 [The frozen-boundary test](../branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md) proves the frozen-label commutator in Lean and sharpens the exponential score comparison for cut signed walks. The two-sided comparison holds for the fixed continuous terms. Only an upper bound returns through the positive domination steps.
 
 Family 947. [A third address class](../branches/counting-every-cover-of-the-same-demand-pair.md) removes a demonstrated bias in the number of covers. Both old nullities may differ, the scaled test counts every extra field choice and the growing theorem keeps the public power bound.

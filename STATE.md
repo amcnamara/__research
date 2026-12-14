@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:42 UTC · One global quadratic across many hidden components
+
+[The public reader](branches/one-global-quadratic-on-many-hidden-guard-components.md) recovers a guard order after one additional quadratic equation joins any number of groups of bounded polar excess. The base has one affine guard per flag and logarithmic bounds on both extra affine rows and crossing rank. A deterministic chart leaves at most three quadratic tests and logarithmically many affine tests. On the promise a randomized polynomial trial returns a verified word with probability at least three quarters on YES. No result for unrestricted SAT follows.
+
 ## December 14, 11:41 UTC · Two-sided score comparison with shared exterior spins
 
 [The frozen-boundary test](branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md) shows that shared exterior spins preserve the multiplicative estimate through repeated releases. For single-site heat baths, dropping every crossing update also freezes the controls in other balls. The bound then needs only the diameter of the score in the target ball.

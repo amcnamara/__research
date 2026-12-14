@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A useful cut absent from every single deletion](one-global-quadratic-on-many-hidden-guard-components.md#a-cut-that-needs-two-basis-positions) on 48 bits leaves a maximum piece excess of two instead of at least fourteen. At 25 and 43 bits the public search list misses the original cut altogether. Its chosen four-position mask still yields a verified word using three separate tests.
+
 [Two public score calls](a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md). Repeating the eighth-root phase gives negligible native success on the typical noisy SAT lift through two near-linear walks including coherent releases. Reversal restores some hot ground mass, which already loses on direct measurement.
 
 [Dense and product readouts on the same base](separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md#controls-that-separate-the-two-acquisition-steps) make the full polar dimension equal to the number of variables. The affine-only reader declines both. The dense example exposes a linear coefficient while the product example still has a full simple basis. A shorter list of lifted planes and a separate quadratic give both words.

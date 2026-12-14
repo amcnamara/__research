@@ -15992,3 +15992,10 @@ experiments/checking_a_signed_walk_across_two_interacting_boundaries.py	947
 lean/FrozenBoundaryScore.lean	947
 decision/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases	947
 passage/dcb81c701f7a1b39	947
+branches/one-global-quadratic-on-many-hidden-guard-components.md	947
+experiments/removing_a_global_quadratic_before_local_guard_recovery.py	947
+experiments/checking_partner_masks_and_nonlocal_affine_tails.py	947
+experiments/testing_global_quadratics_on_locally_ordered_signed_components.py	947
+lean/ExchangingPolarPartnerHyperplanes.lean	947
+decision/finding-one-quadratic-that-joins-many-hidden-guard-components	947
+passage/6b9c0ffc03354d60	947

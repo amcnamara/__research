@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:42 UTC · One global quadratic across many hidden components
+
+[Inspect the simple planes sharing one line](branches/one-global-quadratic-on-many-hidden-guard-components.md#which-coefficient-to-try). If an exterior plane meets more than two independent groups, a second exterior plane forces a common factor. Read coordinates of the other factors using a basis of the unaffected normals first. A shear proves one candidate gives a suitable decomposition. Retain actual products by paying for both affine signs and complete the missing tests after local search.
+
 ## December 14, 11:41 UTC · Two-sided score comparison with shared exterior spins
 
 [The frozen-boundary test](branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md) compares full and cut exponential moments by conjugating the skew generator. The sharp coefficient is $`2\sinh(\lambda d/2)/d`$ for one score of diameter $d$. The estimate applies before postselection. Independent matrix calculations include exterior redraws with all work outcomes.

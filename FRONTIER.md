@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:42 UTC · One global quadratic across many hidden components
+
+[Local loss and global cost](branches/one-global-quadratic-on-many-hidden-guard-components.md#paying-for-actual-lifts) differ when every hidden component has already lost an affine coordinate. Test recovery from those restricted rows alone. A constant cost per component cannot simply be added to the global readout count. Try local witness lists indexed by the crossing affine syndrome.
+
 ## December 14, 11:41 UTC · Two-sided score comparison with shared exterior spins
 
 [The frozen-boundary test](branches/a-frozen-boundary-preserves-the-exponential-score-through-walk-releases.md) allows exterior interventions controlled by frozen boundary bits at the moment step. Hadamards on two such bits make a single exterior update affect both pulled scores. Extending the complete SAT rejection bound to coherent direction records still requires its own incoming spectral control.
