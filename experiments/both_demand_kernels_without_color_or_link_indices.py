@@ -103,6 +103,9 @@ def packets(forms,*,joiner=None,stats=None,quick=True):
     if stats is not None:
         stats.update(packets=len(parts),shifts=len(hits),ones=len(ones)//2,zeros=len(zeros),
                      quick=quick)
+        # Before any field row scaling, every event is the literal shift.
+        stats["marker_shifts"] = tuple(v for _,a in result for v in a
+                                       if h[v]==h[v^1]==4)
     return tuple(sorted(result))
 
 
@@ -188,7 +191,7 @@ def observed(forms,marker,*,joiner=None,stats=None,direct=False):
                        partition=groups) for b in (0,1))
 
 
-def read(rows,rhs,marker,budget,*,direct=False):
+def normalized(rows,rhs,marker,budget):
     """True prescribed layout only. No outer cube or field moment elimination."""
     from operator import index as integer
     marker,budget = integer(marker),integer(budget)
@@ -206,4 +209,9 @@ def read(rows,rhs,marker,budget,*,direct=False):
     if space is None:
         return None
     forms = inverse(list(diagonal(space,spec)),q,next(moduli(q)),q//64)
-    return None if forms is None else observed(forms,space[marker],direct=direct)
+    return None if forms is None else (forms,space[marker])
+
+
+def read(rows,rhs,marker,budget,*,direct=False):
+    data = normalized(rows,rhs,marker,budget)
+    return None if data is None else observed(*data,direct=direct)
