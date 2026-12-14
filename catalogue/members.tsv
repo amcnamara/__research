@@ -15875,3 +15875,8 @@ experiments/sampling_a_fixed_threshold_of_dependent_public_characters.py	947
 lean/ConstrainedFourierIntervals.lean	947
 decision/sampling-a-fixed-threshold-of-dependent-public-characters	947
 passage/b25b2f5b598ec7af	947
+branches/conditioning-on-a-valid-reply-in-the-two-demand-experiments.md	947
+experiments/checking_the_forced_answer_before_and_after_the_shared_unit.py	947
+lean/ConditionalDemandAdvantage.lean	947
+decision/conditioning-on-a-valid-reply-in-the-two-demand-experiments	947
+passage/096dd317c2157886	947

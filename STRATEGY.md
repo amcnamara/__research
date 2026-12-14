@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:14 UTC · The forced demand query price survives conditioning on validity
+
+[Conditioning on the forced marker](branches/conditioning-on-a-valid-reply-in-the-two-demand-experiments.md) bounds the conditional response gap by the original gap plus the larger deletion mass, divided by one minus the smaller deletion mass. Truncating before an extra query and returning a fair bit gives an expected cost bound without expanding conditioned moments.
+
 ## December 14, 11:00 UTC · Separate a known test from the cost of finding it
 
 Use [recognition at a fixed allowance](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md) before treating a failed witness search as evidence against the guard model. Preserve the known indicator under every restriction. The [projected examples](branches/how-often-a-projected-guard-hyperplane-keeps-the-promised-budget.md) rule out relying on a typical projection when the allowance grows. Leave arbitrary logarithmic quadratic budgets open. [Internal matching tests](branches/disjoint-quadratic-readouts-on-ordered-binary-flags.md) already encode colored clique.

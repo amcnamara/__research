@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:14 UTC · The forced demand query price survives conditioning on validity
+
+[Conditioning on the forced marker](branches/conditioning-on-a-valid-reply-in-the-two-demand-experiments.md) retains the original unique-mark lower bound under the algebraic promise. Exact short-view equality need not survive conditioning. A solver restricted to draws where each body separately preserves the source remains outside this argument.
+
 ## December 14, 11:11 UTC · Beyond the ordered character list
 
 [The ordered sampler](branches/sampling-a-fixed-threshold-of-dependent-public-characters.md) already works for arbitrary printed weights in TV, even with many total relations. A tree extension needs the correct law of the two child sums under their shared syndrome and a charge for locating the cuts. Compare a real join with its independent approximation first.
