@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [The aligned price](../branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) uses [nonexceptional triples](../lean/AlignedCubicTriples.lean) and [intermediate entropy controls](../experiments/the_three_cheap_directions_of_a_projected_cubic_tape.py). At half-width $4097$ the normalized tail cost exceeds $4700$ on a law with previous leading term at most $4099$.
+
 Family 947. [Horn deletion after acquiring the full signed list](../branches/how-many-horn-exceptions-can-the-hidden-cubic-span-conceal.md) solves a dispersed pair beyond the tested windows. A common activation span can enlarge the deletion cost quadratically in the degree even for prime clauses.
 
 Family 885. [Classical information on every tree of measured cubic sums](../branches/charging-information-on-a-tree-of-measured-cubic-totals.md) compares [a path, a balanced tree and three repeated arms](../experiments/charging_information_on_a_tree_of_measured_cubic_totals.py). [The affordable radius lemma](../lean/CubicTreeLayers.lean) checks the growth recurrence and the single charge per light edge outside the anchor.

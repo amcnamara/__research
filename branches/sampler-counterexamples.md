@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Intermediate entropy after subfield erasure](the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) attains the slope three by giving the cheap accepted term the same input prefix as the rejected component. Their superposition remains a single product state in the chosen basis.
+
 [Erasing the subfield of a quadratic extension](what-a-cubic-verifier-can-still-charge-after-erasure.md) accepts all open words with input in the subfield and zero second output. Erasing a noncube multiple instead accepts just zero on those same words.
 
 [Duplicated four-choice sets](one-hidden-parity-in-the-differences-between-public-choices.md#a-growing-test-that-needs-the-residual-bit) give identical projected inputs with opposite answers. The lost direction is forced by the intersection of nongraphic pair spans. Under subdivision it can have arbitrarily large distance from the origin in the generating columns.

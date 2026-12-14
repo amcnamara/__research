@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:21 UTC · List a line when point lists lose mass
+
+[Aligned cubic tapes](branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) need two checks at each permission action. Off exceptional lines a third moment controls incident mass. On a heavy prefix line, two suffix totals in different parallel cosets have only two common prefixes. Matching parallel lists then identify one line containing the retained first coordinates.
+
 ## December 14, 16:19 UTC · Charge new clauses to the hidden exceptions
 
 [First differences at the chosen orientation](branches/how-many-horn-exceptions-can-the-hidden-cubic-span-conceal.md#the-price-of-filling-out-a-span) show that a new offending triple lies within distance two of a planted exception. Use variable deletion in the measured binary orientation constraints. Two bases of prime clauses show the resulting quadratic degree dependence can be necessary for this procedure.

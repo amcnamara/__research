@@ -16356,3 +16356,8 @@ experiments/trying_unit_propagation_before_computing_a_hidden_horn_orientation.p
 lean/HornCornersAfterMeasuredSpan.lean	947
 decision/finding-a-horn-orientation-through-redundant-hidden-triples	947
 passage/6634f9e02724a1c9	947
+branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md	885
+experiments/the_three_cheap_directions_of_a_projected_cubic_tape.py	885
+lean/AlignedCubicTriples.lean	885
+decision/testing-the-entropy-price-above-the-free-subfield-in-a-cubic-verifier	885
+passage/ef411ba33be00974	885

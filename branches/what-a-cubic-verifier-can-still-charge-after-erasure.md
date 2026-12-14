@@ -1,5 +1,7 @@
 # What a cubic verifier can still charge after erasure
 
+[An aligned erasure at intermediate entropy](the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) improves the general coefficient two above the erased dimension to three. Its two additional lists track parallel cosets.
+
 The directions of the erased bits matter. An open product tape can retain $d$ bits for free if the verifier forgets a subfield of size $`2^d`$. At the same rank, erasing a noncube multiple of that subfield can force a summed squared Schmidt tail of at least **three halves** of the retained entropy times the success probability, up to lower-order costs. The coefficient is sharp. This comparison concerns the tape and communication model only.
 
 ## The observed graph

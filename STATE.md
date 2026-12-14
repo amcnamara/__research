@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:21 UTC · The price above the free subfield
+
+[Aligned cubic verification](branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) gives a sharp lower bound $`3p(H-d)_+-o(bp)`$ on summed squared Schmidt and message tails. Here $`b=2d`$, $d$ is odd, retention $p$ is at least inverse polynomial and the tape is polynomial in length and the rank, record, communication and action costs are sublinear in bits. A family of actual retained laws at intermediate entropy matches the coefficient with a rank-one comparison.
+
 ## December 14, 16:19 UTC · Horn exceptions after recovering every signed triple
 
 [The public solver](branches/how-many-horn-exceptions-can-the-hidden-cubic-span-conceal.md) returns a physical word or proves infeasibility in polynomial time if the hidden deletion count times one plus the squared primal maximum degree is logarithmic in input length. Two 401-row tests gave opposite answers where the fixed-width and affine readers both declined. The general project goals remain open.

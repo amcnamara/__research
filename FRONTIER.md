@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:21 UTC · Make the erased cubic test observable
+
+[The aligned bound](branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) settles intermediate entropy. The three directions suggest a test available from the retained labels alone. Price collisions on each of the three projections against the true herald frequency. Include a sampler with a hidden small support and the observed filter failures.
+
 ## December 14, 16:19 UTC · A remaining gap for hidden Horn exceptions
 
 [The same 923 rows](branches/how-many-horn-exceptions-can-the-hidden-cubic-span-conceal.md#prime-clauses-and-identical-public-coefficients) admit different minimum deletion costs. Greedy unit propagation already verifies a word in that example. Guessing a fixed number of exceptions suffices in general. Is there a search with fixed polynomial exponent for a growing hidden deletion parameter and unrestricted degree?
