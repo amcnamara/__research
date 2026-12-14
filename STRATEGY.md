@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:27 UTC · Count the shared triple and interpolate one measured bit per entry
+
+[Shared sign and measured score check](branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) uses $`q(q-1)`$ measurements per trial. Multiply the binary form by the transpose of the field scaling and reindex the slopes by Frobenius. Interpolate at the unpadded label length $L$ after allowing $L-1$ nonzero slopes with zero frequency. This reduces the field and call requirements once a score gap is available.
+
 ## When to search a restricted family
 
 **December 14 · Allocation policy.** The [objective](GOAL.md) remains a rigorous unconditional resolution of P versus NP in either direction. We also pursue either implication from the external hypothesis P = BQP. Neither follows from improving a sampler on a promise alone. Maintain a route with an independent lower-bound question and one dedicated quantum construction alongside the classical search.

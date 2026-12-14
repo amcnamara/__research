@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Shared sign and measured score check](../branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) checks the conditional three-label effect, reduces measured list recovery to the original label length and attains the stopped-query constant in the small-angle limit. Family 947.
+
 [One verified pair through a hidden group of controls](../branches/one-public-word-from-hidden-trigger-products.md). Recover an affine restriction from the polar algebra and the lower terms. When its binary residual has a solution, this returns a word even on growing examples where the full solution set has no affine binary chart and every mask has high rank.
 
 Family 947. [Enumerate public words using two extra degrees](../branches/extending-public-evaluation-spaces-with-two-extra-degrees.md). All accepted assignments can be computed in polynomial input and output time under hidden binary constraints with a fixed number of mixed quadratic filters.

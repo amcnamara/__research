@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:27 UTC · Count the shared triple and interpolate one measured bit per entry
+
+[Shared sign and measured score check](branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) at `4ca57d1f` confirms the joint law for two phases. Rehashing each label preserves single means but changes the four-sign product from $141/256$ to $275/512$. The ideal signal of the three other labels at twenty rows has magnitude below $`8\cdot10^{-12}`$ before the finite field error. A separate two-state example approaches equality in the stopped verifier bound.
+
 ## December 14 · Quantum preparation and the first public witness
 
 **Between research windows.** The [review of the physical machines and the quantum literature](branches/quantum-research-from-physical-machines-to-public-witnesses.md) at `68abdc05` follows the November 22 tape experiments through the November 26 reset and the December 13 handbacks. It distinguishes known simulation, preparation and decoding theorems from the operations still missing on the actual inputs. The historical Lean library was inspected selectively. No publication priority is claimed.

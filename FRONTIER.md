@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:27 UTC · Count the shared triple and interpolate one measured bit per entry
+
+[Shared sign and measured score check](branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) leaves the construction of a measured score on all satisfiable formulas open. For two phases, off-target triples now have a fixed small charge plus field error. Compare both with total absolute path weight before inferring a witness from a gap.
+
 ## Quantum access to a witness
 
 **December 14 · Active allocation.** Keep the [joint restriction test](#one-witness-from-fully-mixed-equations) and [common zeros](#common-zeros-and-the-guarded-image) active. Restore one dedicated quantum assignment. Compare each route by the hardest remaining operation it removes. Use the [history and literature review](branches/quantum-research-from-physical-machines-to-public-witnesses.md) and the [investment rule](STRATEGY.md#when-to-search-a-restricted-family). See the [eight opening checkpoints](#december-14-0819-utc--opening-receipt-for-quantum-witnesses).
