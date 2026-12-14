@@ -680,6 +680,14 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 
 **Select the baseline directly.** Pilot assignment for 7f81 at handback, `sampling-a-character-threshold-across-a-branching-cut`. This would cover many dependent terms at once, beyond a second use on one mount. No other seat is testing a tree sampler. Require an example separating the supplied layouts and a charge for any decomposition still needed. No draw. The alternative remains untested.
 
+### December 14, 11:51 UTC · Changing the order of the score wires
+
+**Baseline under heat and momentum.** Give 7f81 five minutes to move a [compressed state](branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md) into the next score’s order. Reverse a list of entangled pairs while keeping the pairs together at both ends. Check the rank paid by adjacent swaps against direct prefix projections using the old chain. [Vidal’s Theorem 1](https://arxiv.org/pdf/quant-ph/0301063#page=3) grants the low-rank pure-state benchmark. A polynomial conversion with small true tails at the two ends would remove the common-order requirement in `fcf429381`. An expensive direct projection would redirect the search to orders with bounded intermediate cuts. A bad swap schedule alone leaves the direct conversion open.
+
+**Alternative.** Give the same researcher five minutes to replace one dense sign by a continuously varying quadratic phase in a fixed order. Try a single outer product with increasing integer weights and measure the rank across the middle cut on a uniform input. A small approximation at fixed accuracy would extend the [public score method](branches/sampling-a-dense-score-on-an-already-correlated-state.md) beyond threshold signs. A broad spectrum would redirect it to bounded phase variation. Large exact rank with a small tail would leave the approximation question open.
+
+**Select the baseline directly.** The pilot assignment for 7f81 at handback is `changing-the-wire-order-between-compressed-dense-scores`. The existing projections give an immediate way to test a missing step even when consecutive public scores require different orders. The continuous phase also changes the class of gates. The measurement trial and its separate truncation audit both keep the order fixed. No draw.
+
 ### December 14, 11:48 UTC · Measuring between dense phases
 
 **Baseline under heat and momentum.** In five minutes give 7f81 a rare measurement branch that changes the next public score and reuses the measured qubit. Compare the joint distribution including the record with a simulation following a single sampled history. The [true-state estimate](branches/compressing-many-dense-sign-phases-under-a-true-state-tail-bound.md) at `fcf429381` covers a predetermined sequence. Grant [Napp and collaborators, Lemma 1](https://arxiv.org/pdf/2001.00021#page=22) for simulation without a bond cutoff in terms of mass actually discarded. Here only average tails of the exact branch states are promised. A controlled joint error would cover adaptive measurements. A loss on rare records alone leaves that guarantee open. A failure on the whole law would redirect compression toward a stronger promise.
@@ -687,6 +695,8 @@ Start with a uniform register of normalized candidates. Apply the chain sign, a 
 **Alternative.** In five minutes test the same [dense sampler](branches/sampling-a-dense-score-on-an-already-correlated-state.md) on two incompatible qubit orders. Compare the ranks of the incoming state in each order and check whether the measured output changes. A small common order would permit reusing the existing proof. A large intermediate rank rules out that contraction, leaving other samplers open.
 
 **Select the baseline directly.** Pilot assignment for 7f81 at handback is `sampling-adaptive-dense-scores-with-averaged-true-state-tails`. It can remove the fixed-schedule hypothesis with the current order and existing compression code. The alternative first needs an order that works across both steps. The walk comparison tracks released work without compiling these dense phases. No draw.
+
+**Ordinary handback.** The researcher had already claimed `charging-true-measurement-histories-in-a-dense-witness-computation` at 11:47:52 UTC before this selection was published. That ticket covers the proposed test. No duplicate was issued and the outcome belongs to ordinary work. The next comparison above uses the remaining choice.
 
 ### December 14, 11:26 UTC · A second score on a concentrated input
 
