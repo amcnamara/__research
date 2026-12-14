@@ -1,0 +1,13 @@
+{
+  "id": "distinct-cubic-labels-across-the-gap",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem cubicGap {X W A K G : Type} [Fintype X] [Fintype W] [Fintype A] [Fintype K]\n    (w : X → W) (a : X → A) (d : X → X → G) (l : X → X → K) (f : A → A → K → G)\n    (repr : ∀ x y, w x = w y → d x y = f (a x) (a y) (l x y))\n    (sidon : ∀ x y z t, x ≠ y → z ≠ t → d x y = d z t →\n      (x = z ∧ y = t) ∨ (x = t ∧ y = z)) :\n    Fintype.card X ^ 2 ≤ Fintype.card W *\n      (Fintype.card X + 2 * Fintype.card A ^ 2 * Fintype.card K) := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/independent-psd-rank-check-of-the-filtered-cubic-tape-bound",
+    "captured_at": "2026-12-14T15:32:38+00:00",
+    "head": "751f43b450da33ed3a7545ae0ce7623b7b3bb521"
+  }
+}
