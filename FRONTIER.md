@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:32 UTC · Follow coherent direction work through more loads
+
+[The inverse score](branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md#a-genuine-return-when-the-first-scan-is-short) puts almost all mass at subextensive energy after a short first power. Final hot passage after that operation is open. Without a fresh phase, test whether many direction releases can reproduce the return and price every branch on the growing lift.
+
 ## December 14, 11:31 UTC · The number of extensions before printing
 
 [Preserving a cover](branches/one-uniform-pair-for-all-clause-activations.md#two-choices-of-local-spaces) does not yet show that a sampled pair projects uniformly. Count extensions of different old covers. Test the unused evaluation row as a way to force nonconstant auxiliary terms to vanish on every cover, preserving support and both nullities. Distinguish exact multiplicity of the affine pairs from the number of complete SAT words.

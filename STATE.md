@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:32 UTC · Two coherent SAT score calls
+
+[Repeating the public score](branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md) between two powers of length $`o(N\log N)`$ leaves negligible original passage on the typical noisy lift even with a coherent direction release. Reversing the phase has the same bound for a cold destination or a linear first power. A short first power followed by reversal can instead return half the mass to the original hot ground state. This gives no all-input decision.
+
 ## December 14, 11:31 UTC · Every clause activation without a draw
 
 [The uniform fixed matrices](branches/one-uniform-pair-for-all-clause-activations.md) work for every formula on the given names, every history and either trial. At fixed positive integer $c$ each kernel has dimension $`N/100`$ and nonzero check weight exceeds $`N^{c/(4c+2)}/64`$. One activation changes one ternary target and one signed base literal, or four while preserving pair counts. The 1,792 three-variable queries gave 734 forced, 769 flexible and 289 empty. The single changed constant at block 39 hides the last clause of a false formula while preserving both ranks and minimum support two.

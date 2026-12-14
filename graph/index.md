@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two public score calls](../branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md) with [both printed tests](../experiments/reversing_the_score_before_a_second_sat_walk.py) and [finite clock checks](../lean/TwoScoreRevivals.lean) separate a repeated phase from a reversal with real hot overlap. The latter can break the spectral premise without yielding a witness.
+
 Family 947. [One public pair without random preprocessing](../branches/one-uniform-pair-for-all-clause-activations.md) works for every formula and all trial histories with polynomial check support. One activation costs one ternary target or four balanced signs on the original base clauses. The first bit remains an independent computational obligation.
 
 Family 885. [One internal layer](../branches/one-internal-layer-of-tested-guard-flags.md) permits deterministic matching search by testing the exact number of available high pairs in compatible prefixes.

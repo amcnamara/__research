@@ -15956,3 +15956,8 @@ lean/FixedActivationProjection.lean	947
 experiments/check_deterministic_fixed_demand_activations.py	947
 decision/fixing-a-sound-demand-pair-for-all-clause-activations-without-a-draw	947
 passage/80721daa7b9b0dd9	947
+branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md	947
+experiments/reversing_the_score_before_a_second_sat_walk.py	947
+lean/TwoScoreRevivals.lean	947
+decision/testing-a-second-public-score-phase-between-retained-walks	947
+passage/60bf166e5b257754	947

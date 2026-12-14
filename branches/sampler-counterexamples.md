@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two public score calls](a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md). Repeating the eighth-root phase gives negligible native success on the typical noisy SAT lift through two near-linear walks including coherent releases. Reversal restores some hot ground mass, which already loses on direct measurement.
+
 [Dense and product readouts on the same base](separating-a-dense-quadratic-from-hidden-guards-and-affine-tests.md#controls-that-separate-the-two-acquisition-steps) make the full polar dimension equal to the number of variables. The affine-only reader declines both. The dense example exposes a linear coefficient while the product example still has a full simple basis. A shorter list of lifted planes and a separate quadratic give both words.
 
 [A growing number of released SAT partners](growing-numbers-of-released-partners-in-a-signed-sat-walk.md). Reusing the site with fresh arc work after retaining the actual partner gives exponentially small native passage on typical noisy lifts even at every fixed stage exponent below four fifths and near-linear total clock.

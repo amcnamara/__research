@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:32 UTC · Compare simultaneous returns on two small components
+
+[The single and double checks](branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md#two-rows-distinguish-a-repeated-phase) have a rational relation between the single energy and the sum of the two excited energies. Reduce the resulting equation modulo 89 to exclude even approximate simultaneous returns for a repeated phase. With phase reversal the quadratic frequencies instead bound returns away from time zero.
+
 ## December 14, 11:31 UTC · Charge the forced bit after deterministic preparation
 
 [Compile the public directions first](branches/one-uniform-pair-for-all-clause-activations.md#the-public-positions) and lift their checks against the constant coefficient in each block. The full preparation cost is polynomial without advice or soundness failures for the power guarantee. A uniform bounded-error quantum answer on forced queries is equivalent to SAT in BQP. The external premise $`P=\mathrm{BQP}`$ would then suffice for $`P=NP`$. The [random fixed pair](branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md) still gives the separate linear guarantee.
