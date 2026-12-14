@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Classical information before cubic selection](../branches/measuring-information-between-cubic-partial-totals-before-selection.md) uses a [minimum over all pairs of cuts](../lean/MeasuredCutLayers.lean) to bound the actual likelihood ratios. [The rare and product controls](../experiments/measuring_information_between_cubic_partial_totals_before_selection.py) preserve the retained distribution.
+
 Family 947. [A legal origin with a given public zero](../branches/recognizing-a-genuine-affine-origin-with-a-public-zero.md) can encode an independent satisfiability question. The changed constant is measured only when the anchor is disabled. The unmodified public witnesses remain valid in the two compared systems.
 
 Family 885. [Ordered projection checks](../branches/how-many-message-projections-can-pass-the-same-cubic-herald.md) use [a discrete endpoint estimate](../lean/CubicRetainedEndpoint.lean) and [300 exact Gram rows](../experiments/discrete_gram_controls_for_ordered_cubic_messages.py). [Signed subsets](../experiments/signed_subsets_in_a_cubic_transmission_test.py) keep the full successful vector after all double tests and erase it under simultaneous projection.

@@ -16298,3 +16298,8 @@ experiments/reading_a_physical_activation_origin_with_short_windows.py	947
 lean/TranslatedActivationOrigin.lean	947
 decision/testing-the-cost-of-recognizing-a-genuine-hidden-activation-origin	947
 passage/edc881540edb165a	947
+branches/measuring-information-between-cubic-partial-totals-before-selection.md	885
+experiments/measuring_information_between_cubic_partial_totals_before_selection.py	885
+lean/MeasuredCutLayers.lean	885
+decision/measuring-information-between-cubic-partial-totals-before-selection	885
+passage/2bb3c261b5f43ee1	885

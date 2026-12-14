@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:06 UTC · Information in the actual measured totals
+
+[Unfiltered mutual information](branches/measuring-information-between-cubic-partial-totals-before-selection.md) between the two partial sums, added over cuts, is at least $`(1/2-o(1))pH^2`$ for exact cubic labels on success, inverse-polynomial success probability $p$, polynomial tape length and linear retained entropy $H$. The bound uses ordinary classical probabilities and also allows side records with a joint information charge. An exponentially rare product filter has zero information and the same accepted law. This supplies a distributional obstruction. Finding witnesses on general SAT inputs remains open.
+
 ## December 14, 16:03 UTC · A given physical witness can conceal a hard origin
 
 [Recognition of the hidden activation family](branches/recognizing-a-genuine-affine-origin-with-a-public-zero.md) is NP-complete even with a common zero supplied. Recovering any genuine chart origin on legal inputs also suffices for satisfiable three-CNF search. A single affine term changes the answer without changing any public solutions. The conditional and unconditional goals remain open.

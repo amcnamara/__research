@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:06 UTC · Minimize over coincident cuts as well as proper gaps
+
+[Use unequal marginal thresholds](branches/measuring-information-between-cubic-partial-totals-before-selection.md#one-gap-forces-many-levels) when comparing the observed totals with their marginal product. In a retained word the cheapest endpoint pair bounds how often both totals can be common at a single cut. The nonnegative relative entropy integrand pays each expensive cut from the original distribution. One maximum loss on the retained word replaces an additive error at every cut. The independent factorization bound and its two-record count are retained.
+
 ## December 14, 16:03 UTC · Separate chart recognition from witness search
 
 [The disabled anchor](branches/recognizing-a-genuine-affine-origin-with-a-public-zero.md#necessity-under-all-chart-changes) gives a syndrome independent of the chosen chart. Shift only the constant column of the earlier cubic test to recover possible origins. The same interval method then certifies legal origins when the signed triples are local.

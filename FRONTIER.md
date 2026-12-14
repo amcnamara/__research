@@ -64,9 +64,9 @@
 
 [The charged continuation](branches/what-crosses-a-cut-before-the-cubic-tape-is-read.md) bounds entropy using the dimensions of the transmitted registers under selected transcripts. A large register may live almost entirely in a small subspace. Test compressing each message by its marginal spectrum on the true interactive trajectory, allowing dependence only on the paid classical past. Grant the archived sum-of-squares projection inequality. Check rare selected transmissions and feedback before extending the coefficient.
 
-## December 14, 15:56 UTC · Which information is paid before selection?
+## December 14, 16:06 UTC · Obtaining informative labels on a measured tape
 
-[Two transverse planes](branches/counting-translated-gap-images-instead-of-crossing-records.md#a-connected-comparison-on-the-retained-law) resolve the comparison with the later action on the same retained tape. At these selected cuts the conditional entropy bound saves a growing number of bits even against the actual mutual information in that record. The proof uses a common prefix projector. An ordinary correlation bound before filtering would need to account for missed labels without this common measure. General witness preparation remains open.
+[Classical information before selection](branches/measuring-information-between-cubic-partial-totals-before-selection.md) resolves the correlation question raised by the [two transverse planes](branches/counting-translated-gap-images-instead-of-crossing-records.md#a-connected-comparison-on-the-retained-law). Any joint distribution of exact binary flags suffices. The summed lower bound has coefficient one half. Uniform graph draws mixed with a fixed rejection have coefficient one at inverse-polynomial success. The sharp constant and a reduction requiring such high-entropy labels on hard formulas are separate open questions.
 
 ## December 14, 12:26 UTC · Nine missing local lifts after two omissions
 
