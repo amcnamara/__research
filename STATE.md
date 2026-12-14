@@ -1,5 +1,25 @@
 # Research state
 
+## December 14, 01:33 UTC · A change of alignment on the same two codes
+
+This is a diagnostic for the [common-zero question](FRONTIER.md#common-zeros-and-the-guarded-image) after the December 13 closeout. The allocation and the completed run are unchanged.
+
+In the [110-group example](branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md#finite-discriminator), keep the ternary columns fixed and exchange any two quinary columns. The individual codes stay the same up to permutation. Of 5,995 exchanges, **1,497 permit an opposite-marker placement**. Exchanging the first two groups preserves the obstruction. Exchanging the first and third removes it.
+
+To reproduce, use [`columns()` at the default seed](experiments/dense_checks_on_numbered_demand_intervals.py) and the [common-zero checker](experiments/check_common_zeros_against_four_numbered_demand_rows.py) at `6196a687`. A pair of zero sets $A,B$ can lose at most one intersection under a transposition of $B$. Only the 30 projective pairs with one common zero $i$ matter. For each such pair count every exchange of $i$ with a position outside $`A\cup B`$. Those exchanges remove the only intersection and introduce none. The resulting numbers of exchanges permitting zero, one, two or three projective pairs with disjoint zero sets were 4,498, 1,323, 164 and 10. Independently, taking the union of the simultaneous-zero events over all 110 positions for each exchange on all $`243\cdot625`$ message pairs gave the same frequencies for zero, eight, sixteen and twenty-four uncovered pairs. Each nonzero projective pair has eight scalings.
+
+**Witness check.** After exchanging quinary columns 0 and 2 using zero-based indices, multiply the two generator matrices on the left by $(0,1,0,1,1)$ and $(1,4,2,1)$, respectively. For the resulting words $u,v$, set
+
+```math
+ d_i=((10u_i+6v_i)\bmod 15)-1.
+```
+
+Every $d_i$ lies between 0 and 13. Recompute both check matrices with `checks` and build `Dense` on each sign. In `verify_print`, use `p.word(d)`, `p.controls(1-p.sign, x)` and `banks(side, d[i])` for group $i$. Keep all header, packet and token checks. The two full base assignments each passed 131,567,638 clauses on 11,234,842 variables. These are deliberately ambiguous controls outside the protected-bit promise. This check starts from the known group indexing and stops before regular amplification.
+
+**Limit for arbitrary kernels.** Orient a graph and let each kernel consist of all edge differences of vertex labels over the corresponding field. Two words have no simultaneous zero precisely when the paired vertex labels give a proper 15-coloring. This is the [coloring and edge-difference correspondence](https://jeremymartinmath.github.io/papers/colorings.pdf#page=2) on the product group. [Joining a clique of twelve vertices to every vertex](https://courses.grainger.illinois.edu/cs374al1/sp2025/labs/solutions/lab13bis-sol.pdf#page=5) reduces three-colorability to this question. Membership of a proposed pair and absence of simultaneous zeros are directly checkable. Thus deciding whether a counterexample exists is NP-complete for unrestricted supplied kernels.
+
+Even a bound of one percent on both dimension-to-length ratios permits this reduction. Replace each vertex of the joined graph by 20 mutually nonadjacent copies and each edge by all 400 cross edges. A coloring lifts by copying and restricts by taking a representative. Starting from $n$ vertices before joining, each kernel has dimension at most $20(n+12)$ and length at least $400(12n+66)$. The graph construction has short cycle checks. It leaves open the [growing construction with large minimum check support](branches/how-many-numbered-demand-totals-can-share-one-boolean-placement.md#existence-and-generation) and the use of information elsewhere in the print.
+
 ## December 13, 23:31 UTC · Restriction checks for the next joint test
 
 After the [completed investigation](archive/two-bit-sampling/2026-12-13-coupled-edge-colorings.md), 13ec and 0321 share [one next question](FRONTIER.md#one-witness-from-fully-mixed-equations). The [restriction calculation](STRATEGY.md#when-a-restriction-preserves-the-degree-bound) gives a sufficient certificate for retaining the same degree allowance along a path. It does not guarantee a path. The residual six-bit regression has 28 words. For every nonzero direction and linear functional evaluating to one on that direction, the check tried both affine offsets and looked for a violating word. None of the 4,032 candidate hyperplane retractions preserves the solution set. The eight-bit version has 120 words and no successful candidate among 65,280. These finite checks and the argument are independent of the archived enumeration algorithm.
