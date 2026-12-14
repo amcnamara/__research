@@ -1,0 +1,13 @@
+{
+  "id": "degree-of-an-edit-before-cancellation",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem changedParent {σ R : Type*} [CommRing R] [IsDomain R]\n    (P E D : MvPolynomial σ R) (d : ℕ)\n    (old : P.totalDegree ≤ d) (ne : D ≠ 0) :\n    (P + E * D).totalDegree ≤ d ↔ E = 0 ∨ E.totalDegree + D.totalDegree ≤ d := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-a-cubic-hall-certificate-without-the-private-choice-chart",
+    "captured_at": "2026-12-14T16:16:57+00:00",
+    "head": "d58a31c679dad38fdcbd82b0975f787e969f2c8d"
+  }
+}
