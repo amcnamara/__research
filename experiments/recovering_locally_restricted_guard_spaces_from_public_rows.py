@@ -174,8 +174,13 @@ def decompose(n,rows,*,bound=2,extras=1,log=None):
 
     @lru_cache(None)
     def local(I):
-        if len(I)>1 and sum(len(local((i,))[2].extra) for i in I)>extras:
-            return
+        # Ordered nonlinear rows are local. A unary can span pieces, so
+        # subtract the full local affine rank before adding lower bounds.
+        if len(I)>1:
+            singles=[local((i,)) for i in I]
+            lost=sum(max(0,len(cert.extra)-len(basis(C))) for _,_,cert,C in singles)
+            if lost>extras:
+                return
         U=[a for i in I for a in parts[i]]
         back=right_inverse(n,U)
         H=local_rows(n,F,U)
