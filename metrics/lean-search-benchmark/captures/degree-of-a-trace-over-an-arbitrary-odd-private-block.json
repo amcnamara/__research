@@ -1,0 +1,13 @@
+{
+  "id": "degree-of-a-trace-over-an-arbitrary-odd-private-block",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For k private Boolean bits and any number of retained bits, let p(x,z) have degree ≤k and let h(x,z) have degree ≤d. Prove that the F₂ sum of p times h over the k private bits has degree ≤d in the retained bits, uniformly for unbounded k. If the parity sum of p is one on every retained assignment the resulting operator fixes retained functions. Use the actual multilinear filtration in the private coordinates.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exposing-an-odd-private-block-before-the-first-affine-fold",
+    "captured_at": "2026-12-14T09:06:20+00:00",
+    "head": "52b4f3d4b99300dab37b348ab7f720c1264968bc"
+  }
+}
