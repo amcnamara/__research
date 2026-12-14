@@ -15563,3 +15563,9 @@ lean/PuncturedDemandTransport.lean	947
 experiments/check_joint_failures_of_the_two_prime_multiplier_laws.py	947
 decision/coupling-correct-multiplier-marginals-to-a-false-demand-cover	947
 passage/4ff0b170d3538650	947
+branches/testing-the-first-witness-control-with-two-dense-quadratic-shores.md	947
+experiments/contracting_two_quadratic_shores_at_the_first_control.py	947
+experiments/checking_the_best_xor_of_two_partial_witness_tests.py	947
+lean/ReadingBothPrivateInputsAtOneControl.lean	947
+decision/testing-the-first-witness-control-with-two-dense-quadratic-shores	947
+passage/76106de310cfda48	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:55 UTC · Eliminate the two inner inputs together
+
+[Find the support of the joint Gauss sum](branches/testing-the-first-witness-control-with-two-dense-quadratic-shores.md#joint-elimination) and include the original outer product in its quadratic sign. Split that affine support into shared and private coordinates, diagonalize the mixed private term and absorb both local corrections. This prices an actual control, even when both sides have flat conditional spectra. An unrestricted sign lower bound leaves public formulas open.
+
 ## December 14, 09:51 UTC · Accounting for shared randomness in the common-zero test
 
 On [the fixed false formula](branches/when-two-correct-prime-draws-give-a-false-cover.md), correct separate multiplier laws and both support certificates permit a joint draw giving false witnesses with probability above $`1-2^{-N}`$. Two separate tests whose rejection rates sum to less than that bound still accept a bad pair. Keep the original independence hypothesis until a joint substitute supports the simultaneous error estimate. The earlier one-active bounds survive because only one multiplier list enters each of them.

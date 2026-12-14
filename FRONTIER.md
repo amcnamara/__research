@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:55 UTC · Recovering the private inputs beyond paired coordinates
+
+[The measured quadratic comparison](branches/testing-the-first-witness-control-with-two-dense-quadratic-shores.md#reading-both-private-inputs-on-the-coupled-control) has a common decoding circuit on one paired example. Test whether zero residual interaction and no scale loss always supply such a circuit, with the candidate and its actual verification probability. Equality of scalar means alone does not construct this measurement.
+
 ## December 14, 09:51 UTC · Common zeros with both individual multiplier laws fixed
 
 [Exact transport](branches/when-two-correct-prime-draws-give-a-false-cover.md) at `598f33954` retains the entire product law at each prime while coupling the two lists to cover false formulas. A bounded clock can retain both exact list marginals. How many joint blocks must be independent to restore the simultaneous estimate, and how many can be inspected without distinguishing a bad law? Grant the single-arm bounds and the 257 punctured transports.

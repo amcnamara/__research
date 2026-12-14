@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:55 UTC · The rank left in the first measured bit
+
+[A pair of dense quadratic phases](branches/testing-the-first-witness-control-with-two-dense-quadratic-shores.md) gives a scaled average of smaller Forrelation instances. The residual binary rank sets the oracle cost. A shared transformation on one family recovers two private inputs and their common argument. Its measured comparison can accept every address on NO. The complete signed checks remove those false positives and retain only uniform witness mass.
+
 ## December 14, 09:51 UTC · Two correct prime draws can still cover a false formula
 
 [Coupled multipliers](branches/when-two-correct-prime-draws-give-a-false-cover.md) at `99e692d11` preserve both entire single-prime list laws on the fixed formula family. Every ideal pair covers the false full source at either first marker. On the actual fair clock the two original marginal laws remain exact and the false-cover probability exceeds $`1-2^{-N}`$. Each arm separately covers all padding only with exponentially small probability. The scaled replay at `b77b5c8e4` found disjoint zero sets of sizes 19 and 16, with no unilateral padding cover among 177,147 and 48,828,125 patterns. This concerns the choice of random checks. The independent-draw proof remains valid.
