@@ -1,0 +1,13 @@
+{
+  "id": "testing-two-common-translation-forms-on-thirty-two-points",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Which directions in a five-bit truth table admit two affine retractions that use that same direction and jointly cover the table? Check all five deletion tables and the induced four-bit quotient in the kernel using Boolean bit tables.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-whether-deleting-a-product-row-exposes-a-usable-readout",
+    "captured_at": "2026-12-14T09:58:00+00:00",
+    "head": "8ae93822ce071bb9ebfb6dce8106232ccd095f6b"
+  }
+}
