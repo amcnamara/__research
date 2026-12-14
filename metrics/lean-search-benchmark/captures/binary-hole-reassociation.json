@@ -1,0 +1,13 @@
+{
+  "id": "binary-hole-reassociation",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let R be a commutative multiplicative semigroup of coefficient vectors, with linear and quadratic degree predicates. In an equational calculus permitting multiplication of a derived quadratic equality by a linear vector, prove c = a b from l = x y, r = u v, a = x u, b = y v, c = l r and one fresh m = y u, all names linear. Never multiply a cubic equality.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-binary-counting-extensions-on-both-signed-choice-pins",
+    "captured_at": "2026-12-14T15:52:52+00:00",
+    "head": "59631361bcea19bcd09f4c91c25e4e909ec4cc0a"
+  }
+}
