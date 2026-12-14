@@ -1,0 +1,13 @@
+{
+  "id": "native-zero-sum-omission",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For f : Fin m → Fin k → ZMod p with p prime and (p−1) * k < m, prove the existence of nonempty S : Finset (Fin m) with ∀ j, ∑ i ∈ S, f i j = 0. Is there a direct Davenport theorem or a usable Chevalley Warning theorem in Lean?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-dense-field-outputs-on-the-prime-thirteen-pigeonhole-pin",
+    "captured_at": "2026-12-14T08:39:41+00:00",
+    "head": "30000d250d4d5cce6e5e5c21011da42975916f8e"
+  }
+}
