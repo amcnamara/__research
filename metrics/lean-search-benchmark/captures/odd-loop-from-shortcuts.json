@@ -1,0 +1,13 @@
+{
+  "id": "odd-loop-from-shortcuts",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A nonempty odd signed closed walk and closure under adjacent signed edge sums force a present odd loop, giving an actual labelled projection. A common endpoint shortcut in a labelled graph preserves parity.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-one-hidden-parity-above-graphic-menu-differences",
+    "captured_at": "2026-12-14T16:05:07+00:00",
+    "head": "0c78be62df1982b7e44a7921804c5000173b1d46"
+  }
+}
