@@ -46,7 +46,7 @@ def paired(A,t,backend,log):
     if result is None:
         return "outside",None
     if need not in result:
-        return "empty",None
+        return ("empty" if getattr(result,"complete",True) else "outside"),None
     matched=[]
     out=[0]*len(A)
     for j in result[need]:
