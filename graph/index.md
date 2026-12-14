@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two parities after period removal](../branches/when-both-matching-parities-survive-every-local-period.md) admit deterministic search on subcubic projections. Connected four-regular projections with a unique plane retain arbitrary two-mark matching.
+
 Family 947. [Read two mixed marks on a connected graph](../branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md) by spanning short binary rows. Enumerate the remaining directions or remove one mark with a table of the crossed menus. Projecting a forced pair and retaining only possible endpoints also gives a deterministic tree route on subcubic graphs with logarithmically many high vertices after period removal.
 
 Family 947. [Tiny shifts on public activations](../branches/tiny-shifts-on-the-planted-public-activation-rows.md) preserve an exponential nonnegative rank bound in the square root of the ambient length. The test compares actual forced trials.

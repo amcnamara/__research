@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:45 UTC · Two prescribed matching parities after every local symmetry is removed
+
+[Remove every colliding group after the one-bit tests](branches/when-both-matching-parities-survive-every-local-period.md#remove-the-entire-bucket). Before erasure take all projected triangles of the larger menus. At degree three their components have at most four vertices and the remaining sums use at most 32 states per component. Short-row acquisition must charge the distinct lifts of each edge.
+
 ## December 14, 16:44 UTC · Two ways to read a short row
 
 If every [basis row of small support](branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md#public-rows) kills the hidden directions, their common kernel contains the marks and has dimension bounded by the mark and high-vertex counts together. Otherwise the menus crossed by some basis row have all differences in its support span, even for arbitrarily many repetitions. Price their possible totals once and use a smaller mark allowance on the other slots. In the subcubic case, test every possible projected collision before paying for a [tree on the remaining menu spans](branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md#constructing-the-tree-on-unmarked-data).

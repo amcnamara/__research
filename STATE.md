@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:45 UTC · Two prescribed matching parities after every local symmetry is removed
+
+[With a supplied plane and no remaining menu periods](branches/when-both-matching-parities-survive-every-local-period.md), simple projected degree three admits deterministic recovery. At four, arbitrary perfect matching with two prescribed parities survives on a connected graphic quotient. Its plane is unique even without a degree bound.
+
 ## December 14, 16:44 UTC · Two parities on one connected quotient
 
 [Short public rows](branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md) either expose a small space containing the marks or reduce the hidden count by one after tabulating all affected menus. Bound the degrees in distinct original columns except at logarithmically many vertices. An edge may have four lifts. On a simple subcubic quotient with the same exceptions and no two-entry menus, [pair tests and an overlap tree](experiments/dropping_forced_pairs_before_a_menu_overlap_tree.py) give deterministic polynomial search without a supplied drawing. In higher degrees the joint matching step can remain.

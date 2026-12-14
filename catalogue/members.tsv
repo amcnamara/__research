@@ -16448,3 +16448,10 @@ experiments/testing_the_hub_and_the_short_support_counts.py	947
 lean/CrossedMenuDifferences.lean	947
 decision/reading-two-mixed-parities-from-short-rows-of-a-connected-graphic-quotient	947
 passage/59f8f7b7aad8cc25	947
+branches/when-both-matching-parities-survive-every-local-period.md	947
+experiments/forcing_matching_marks_with_an_odd_ring_after_removing_periods.py	947
+experiments/deleting_collision_buckets_in_a_subcubic_graphic_quotient.py	947
+experiments/check_period_free_marked_choices_at_two_degrees.py	947
+lean/SubcubicTriangles.lean	947
+decision/testing-two-matching-marks-after-all-local-periods-are-removed	947
+passage/74f5ad35cefce07e	947

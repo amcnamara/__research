@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:45 UTC · Two prescribed matching parities after every local symmetry is removed
+
+[A single odd-demand cycle](branches/when-both-matching-parities-survive-every-local-period.md#keep-every-port-after-taking-periods) enforces the full two-mark matching problem even when all menus have size three. The next question is when many extra triangles allow both marks to be changed without disturbing a prescribed incidence sum.
+
 ## December 14, 16:44 UTC · When even the vertex stars are large
 
 [The connected test](branches/short-rows-when-two-hidden-parities-share-a-connected-graph.md) scans distinct column supports. For unbounded degree, [Cong, Xu and Zhao, Corollary 14](https://arxiv.org/pdf/2608.16298#page=11) offers an independence-oracle route when stars are near the minimum weight. Test whether the span of the resulting words still misses both extra marks and whether the accepted instance still requires a joint matching answer.
