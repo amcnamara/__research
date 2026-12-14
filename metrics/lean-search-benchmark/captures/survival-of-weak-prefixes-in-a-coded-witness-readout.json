@@ -1,0 +1,13 @@
+{
+  "id": "survival-of-weak-prefixes-in-a-coded-witness-readout",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem survival {ι : Type*} [Fintype ι] (mass : List ι → ℝ) (p r : ℝ)\n    (always : ∀ s, p ≤ mass s) (hr : 0 ≤ r) (m : ℕ) (s : List ι) :\n    p * weak mass r m s ≤ (Fintype.card ι * r) ^ m * mass s",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-coded-sat-witness-from-small-joint-marginals",
+    "captured_at": "2026-12-14T10:59:06+00:00",
+    "head": "220cf069bfda2c0062db0725b6308e86fa4114be"
+  }
+}
