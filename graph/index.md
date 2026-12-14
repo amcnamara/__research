@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Block maps](../branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md) remove the internal order for the old joint zero test. A single hidden coordinate of the smaller ambiguous kernel can reverse that answer.
+
 [The rank-one path test](../branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md) checks the original row-space endpoint and turns the three-bit plane bound into exact recognition.
 
 Family 885. [Ordered guard interpolation](../branches/one-affine-guard-per-bit-with-logarithmically-many-readouts.md) finds an actual witness in randomized parameter time. A fixed tester for separate choices requires at least the logarithm of the alphabet size to test equality.

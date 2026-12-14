@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:26 UTC · A common graph after the two quotients
+
+[The projected spaces](branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md) give independently scaled columns at each prime. Test whether matched labels recover a checked coloring on the joined graph. On independently permuted edges require two admissible incidences for any proposed ambiguity about the given word pair.
+
 ## December 14, 10:24 UTC · Every rank-one choice leaves the same original guard equations
 
 [The rank-one path test](branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md) computes the minimum number of extra conditions when it is at most one. The general minimum satisfies a recurrence over directions moving some product. That recurrence alone does not bound search time at larger values.

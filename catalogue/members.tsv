@@ -15678,3 +15678,9 @@ experiments/check_all_rank_one_paths_by_growing_truth_support_normals.py	947
 lean/CommonPeelEndpoint.lean	947
 decision/the-same-remaining-equations-after-every-rank-one-guard-choice	947
 passage/74d35faa7e4942bc	947
+branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md	947
+experiments/old_zero_sets_from_full_block_images_of_demand_evaluations.py	947
+experiments/check_old_demand_zeros_without_any_internal_block_order.py	947
+lean/SeparatingOldCoordinatesThroughBlockImages.lean	947
+decision/separating-the-old-zero-set-after-permutations-inside-each-demand-block	947
+passage/746130d3405443e0	947

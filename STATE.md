@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:26 UTC · Internal coordinate order removed
+
+[Block images](branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md) recover the exact old zero sets of supplied words, with independent invertible recodings inside ordered blocks. A triangle test verifies 1,456 old covers among 3,375 supplied pairs in each layout. In the shared signed-permutation case the all-one coefficient tuples also cover every raw position. The full proof needs the generated family and the evaluation order.
+
 ## December 14, 10:24 UTC · Every rank-one choice leaves the same original guard equations
 
 [The rank-one path test](branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md) gives exact recognition of the mixed ordered guard class with one additional quadratic. The returned certificate rebuilds a full affine chart even on inconsistent inputs. All 29,212 three-bit row spaces passed the independent test.

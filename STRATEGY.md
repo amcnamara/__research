@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:26 UTC · Retain all local images
+
+[Spanning images](branches/reading-the-old-zero-set-after-losing-the-order-in-each-demand-block.md#span-all-block-maps) allows the upper alphabet to contribute to the lower evaluation layer. Their combined span contains every new part and no old part. Restrict one check to each shortened block for the old label, at a scale that can vary across both blocks and primes.
+
 ## December 14, 10:24 UTC · Every rank-one choice leaves the same original guard equations
 
 [The rank-one path test](branches/the-same-remaining-equations-after-every-rank-one-guard-choice.md) keeps equations in the original coordinates during rank-one removal. Use the common endpoint for any choice of basis and verify the ordered certificate by growing the normal spaces of the product supports.
