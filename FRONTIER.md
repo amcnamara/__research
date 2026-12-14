@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:35 UTC · Preserving degree along a path of public restrictions
+
+[Zero defects](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md#what-is-lost-without-a-small-certificate) characterize an unrestricted extension for each pin. Computing complete evaluation profiles can cost exponential time. The remaining question is how to choose a useful restriction and a concise certificate on arbitrary public equations. In particular, ruling out a hyperplane retraction still allows a larger affine slice.
+
 ## December 14, 08:29 UTC · Selecting a branch beyond binary degree
 
 [The fixed prime printer](branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md) retains the false switch obstruction for binary polynomial calculus. A public producer may select the right branch directly. A test that instead rules out the wrong branch should identify its additional inference, for example a global test on the transformed window errors. The degree comparison concerns the signed indicator print.
@@ -1707,6 +1711,10 @@ At 08:19:18 UTC the board for `dec14-quantum-witnesses` was accepting at revisio
 The December 14 opening scan found the December 12 entry still leading [OpenAI math](https://github.com/openai/math/blob/main/history.md), TR26-376 at [ECCC](https://eccc.weizmann.ac.il/), and December 14 entries on [complexity](https://arxiv.org/list/cs.CC/recent) and [quantum physics](https://arxiv.org/list/quant-ph/recent). [Baumann's hidden matching bound](https://arxiv.org/abs/2612.17560) requires a one-way message prepared without the matching. The public formula experiment grants access to its input throughout. No such split has been established. The closed robust-oracle and repeated-table trials, the pause on six-block subcases and the quarter-error reopening condition for the distance-eight obstruction remain unchanged.
 
 **Run boundary.** The existing host runner is bound to this checkout and research chat. The window opened at 08:15:44 UTC. The first scheduled slot is the 08:30 alignment. Full reviews run on the hour, with reserve checks at quarter past and quarter to. Taper before 12:15:44 UTC, stop all new issues then and reserve the fifth hour for issued work, verification and final publication by 13:15:44 UTC. The opening used no scheduled lease. Neither proof milestone is met. Invoking the external premise $`P=\mathrm{BQP}`$ on the quantum route requires a total bounded-error decision with the full polynomial cost on both answers.
+
+### December 14, 08:35 UTC · Keeping the degree along a path
+
+On `preserving-the-degree-along-a-path-of-mixed-public-restrictions`, 0321 supplied [the extension criterion](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md) at `bf5436c84`. On `choosing-one-witness-by-public-retractions-of-fully-mixed-equations`, 13ec confirmed that both first-argument pins fail on 193 words and kept the certified flags instead. The projected second step supports the comparison of orders. Count the criterion once with 3033’s independent check. The opening scan above also covered [the communication result](https://arxiv.org/abs/2612.17397), which concerns a different computational model.
 
 ### December 14 · Opening priorities
 

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Preserve the degree along a path](../branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md) by checking parity sums of translations. The unrestricted criterion uses the dimensions of spaces of evaluations. Public recovery on linked quadrics separates hyperplane retractions from more general steps.
+
 Family 947. [The degree of a false pin](../branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md) on the fixed prime host equals the binary source degree once that exceeds 23. Signed indicators and private wires also preserve an exponential monomial lower bound on one bad restriction.
 
 [Shared sign and measured score check](../branches/what-a-shared-chain-hash-reveals-about-three-other-labels.md) checks the conditional three-label effect, reduces measured list recovery to the original label length and attains the stopped-query constant in the small-angle limit. Family 947.

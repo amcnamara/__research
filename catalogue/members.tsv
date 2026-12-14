@@ -15295,3 +15295,9 @@ experiments/check_binary_pin_degree_on_a_fixed_prime_thirteen_host.py	947
 branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md	947
 decision/transport-pinned-binary-degree-through-the-fixed-prime-print	947
 passage/8238e2055f00ef8c	947
+branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md	947
+experiments/weighting_translations_across_public_quadratic_pins.py	947
+experiments/obtaining_public_pins_for_linked_six_bit_quadrics.py	947
+lean/WeightedPublicRestriction.lean	947
+decision/preserving-the-degree-along-a-path-of-mixed-public-restrictions	947
+passage/ff89b6c56a2ef7eb	947

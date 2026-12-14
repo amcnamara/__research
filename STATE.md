@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:35 UTC · Preserving degree along a path of public restrictions
+
+[Weighted translations](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md) preserve the same static degree allowance at every certified child. A rank calculation characterizes when unrestricted weights exist. On linked six-bit quadrics the public solver found a witness on each of six positive prints and a conflict on six matching negatives through 10,666 signed clauses. No affine retraction onto a hyperplane works there. Once the block directions are known, whole-block pinning is cheaper.
+
 ## December 14, 08:29 UTC · The printed cost of a single wrong choice
 
 [Signed projection at thirteen](branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md) gives $`d\le D\le\max(23,d)`$ for the binary polynomial calculus degree $d$ of a pinned formula and degree $D$ after printing. For the switched graph pigeonhole formula a wrong bit can require exponential PCR size in the number of pigeons. All 225,171,667 ternaries of a small four-pigeon instance left precisely four pigeon clauses and thirty exclusions. That instance checks the map. Growing hardness uses the graph expansion theorem.

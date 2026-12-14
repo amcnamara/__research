@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:35 UTC · Preserving degree along a path of public restrictions
+
+[Lift a child relation](branches/keeping-the-degree-when-a-public-bit-has-several-repairs.md#the-moment-test) by taking a parity sum of shifts only on the discarded side. Each nonempty shift moment must have degree strictly below its order. This pays for the branch indicator with no degree increase. The support and moment tests are linear once a polynomial list of shifts and a constant weight degree are available.
+
 ## December 14, 08:29 UTC · Control the actual product after a complemented substitution
 
 [Charge both proof lines](branches/the-degree-of-a-false-pin-after-the-fixed-prime-thirteen-compiler.md#the-proof-rules). If the mapped multiplication gives $`Q=(1+x)P`$, the intermediate product $`xP=P+Q`$ fits the same degree even when $P$ is at the cap. Preserve literal names separately for a monomial bound and pay for opposite pairs by complementarity.
