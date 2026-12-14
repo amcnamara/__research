@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:39 UTC · Exponential binary proofs on even matching graphs
+
+[Exponential binary proofs on even matching graphs](branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md) resolves the ordinary matching size test in the proof complexity investigation. Exponential size survives on connected balanced bipartite graphs. The all-vertex parity assignment fails at exactly two overloaded holes. An extra edge repairs the matching. [The signed graphic writer](branches/a-cubic-proof-for-odd-components-without-odd-labels.md) still uses fresh counting gates, which this lower bound does not cover.
+
 ## December 14, 16:39 UTC · What a hidden Horn solver can bypass
 
 [One cheap public zero](branches/the-hidden-horn-budget-after-merging-affine-copies.md#a-parameter-preserving-obstruction-to-finding-a-basis-first) coexists with the exact Hitting Set optimum over all admissible bases. Unrestricted fixed-parameter witness search remains open. A test that changes the word decision where the projected rank loss grows would bypass this certificate requirement.

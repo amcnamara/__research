@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:39 UTC · Exponential binary proofs on even matching graphs
+
+[Exponential binary proofs on even matching graphs](branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md) establishes linear degree and exponential ordinary polynomial calculus size for the published indicator encoding over characteristic two. The connected balanced graphs have maximum degree five and admit every required vertex parity together. [The linked check](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) supplies connected cubic examples. This answers the stated question in Section 6.3 of Austrin and Risse. Priority remains open and the class question is unchanged.
+
 ## December 14, 16:39 UTC · Hidden Horn cost on unbounded-degree systems
 
 [The affine quotient](branches/the-hidden-horn-budget-after-merging-affine-copies.md) gives fixed-parameter search at the hidden Horn deletion cost when every pair of positions belongs to at most one triple. On two mixed 923-row inputs it established infeasibility and returned a verified word respectively. Choosing a basis with the same deletion bound encodes Hitting Set on unrestricted inputs. The conditional and unconditional objectives remain open.

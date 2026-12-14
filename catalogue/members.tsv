@@ -16423,3 +16423,9 @@ lean/ScopeRankAfterIdentifyingAffineConstraints.lean	947
 experiments/check_hidden_horn_growth_without_pinned_literals.py	947
 decision/finding-an-extending-word-at-the-hidden-horn-deletion-cost	947
 passage/05cc0f973087df52	947
+experiments/check_even_matching_equations_on_twin_hole_graphs.py	947
+experiments/check_integer_corner_residuals_of_the_twin_load.py	947
+lean/ExactOneOnTwinHoles.lean	947
+branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md	947
+decision/bound-ordinary-binary-refutation-size-on-even-matching-graphs	947
+passage/065fc5fa1d5d108b	947

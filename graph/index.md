@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Exponential binary proofs on even matching graphs](../branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md) answers the existence question on page 38 of Austrin and Risse. Four permutations and a deleted hole give connected balanced bipartite examples of degrees three through five. The full parity system accepts and one extra edge supplies an exact matching.
+
 Family 947. [Hidden Horn search after merging affine copies](../branches/the-hidden-horn-budget-after-merging-affine-copies.md) succeeds under a rank bound or a repeated-pair cover. The best hidden deletion certificate has the exact Hitting Set cost even when all clauses are prime and every trigger can be disabled at once.
 
 Family 885. [Coherent collision test](../branches/coherent-collision-testing-at-the-original-herald-rate.md) with [retained clock and index](../experiments/the_full_attempt_in_a_cubic_collision_walk.py), [phase average](../lean/HeraldedCollisionWalk.lean) and [fixed-space truncation](../experiments/small_rotations_in_a_public_cubic_query_obstruction.py). Both graph laws give positive collision rates.

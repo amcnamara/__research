@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:39 UTC · Exponential binary proofs on even matching graphs
+
+[Exponential binary proofs on even matching graphs](branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md) uses the same source variables on two incidence copies. Each vertical edge equals one minus the load at the corresponding hole. Simulate that affine multiplication directly, account for both signs of every edge, then apply the size theorem in the target. The local conditions implement exact occupancy. The real linear vertex encoding also transfers.
+
 ## December 14, 16:39 UTC · Count free affine coordinates before deletion
 
 [The local rank bound](branches/the-hidden-horn-budget-after-merging-affine-copies.md#local-rank-and-global-cancellations) charges two extra deletions per excess nonlinear dimension. Merge pins and complementary copies, enumerate the remaining affine support by dimension and subtract those choices from the Horn budget. This covers unbounded maximum degree even on a chain without forced literals.
