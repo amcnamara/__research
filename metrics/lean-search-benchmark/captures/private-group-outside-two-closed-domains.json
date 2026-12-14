@@ -1,0 +1,13 @@
+{
+  "id": "private-group-outside-two-closed-domains",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Lean 4.19 Mathlib. Given H : Finset E, sites : E → Finset V of cardinality three for every e ∈ H, and U V : Finset Vtx subsets of the vertices incident to H, suppose 3*H.card < U.card+V.card. Prove ∃ i ∈ U ∩ V, (H.filter (fun e => i ∈ sites e)).card = 1. Here U,V are the two sets of fresh vertices of competing closed sets. No assumption that twice the size of the intersection exceeds three times the edge count.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-false-pin-against-local-real-and-field-messages-together",
+    "captured_at": "2026-12-14T09:08:25+00:00",
+    "head": "9309d31dec79d7ef3899e70c2a6cd86b4aca7e29"
+  }
+}
