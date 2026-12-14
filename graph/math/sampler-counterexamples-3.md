@@ -2,21 +2,21 @@
 
 [All notes](README.md) · [Full source](../../branches/sampler-counterexamples.md) · [Part 1](sampler-counterexamples-1.md) · [Part 2](sampler-counterexamples-2.md) · **Part 3** · [Part 4](sampler-counterexamples-4.md)
 
-[Source line 1655](../../branches/sampler-counterexamples.md#L1655)
+[Source line 1657](../../branches/sampler-counterexamples.md#L1657)
 
 For every fixed legal layout and hidden signing on the $n$-edge path, the physical source error count lies in $`[7pn/8,9pn/8]`$ except with probability $`8e^{-pn/1000}+2e^{-N/2}`$, where $`p=2\lambda/(1+\lambda)^2`$. Counting connected minority selectors gives an $O(Nu^2)$ normalization penalty at the inflated body activity $u$. If a generator leaves $`k>0`$ signs unread before emitting the source, some signing gives $`C\ge(9/16)\exp((k-9pn/4)_+^2/(2k))`$ for large $n$, even with exact physical completion. A parameter-specific binomial divergence bound sharpens the unread fraction. [Proof and exact controls](../../branches/sign-queries-on-the-fixed-physical-path.md)
 
-[Source line 1659](../../branches/sampler-counterexamples.md#L1659)
+[Source line 1661](../../branches/sampler-counterexamples.md#L1661)
 
 For the homogeneous active signed path with edge error probability $p$, $n$ edges and a hard budget leaving $k$ signs unread, the optimal worst-signing maximum likelihood ratio lies between $`L=\max(1,2^k(1-p)^n)`$ and $2048L$. This holds even for $p$ varying with $n$. A uniform query subset, two endpoint shifts and a target-binomial shift clipped to the queried-error count range give exact polynomial-time probabilities on all layers. For one unread sign the exact optimum is $1+(1-2p)^n$. The full physical all-correct test rules out $`k\ge1.46pn`$ at original strengths, while the scorable construction achieves $`\lceil pn\rceil`$ at its specified fixed strengths. [Full layer proof and LP controls](../../branches/pointwise-sign-reads-on-the-thermal-path.md)
 
-[Source line 1663](../../branches/sampler-counterexamples.md#L1663)
+[Source line 1665](../../branches/sampler-counterexamples.md#L1665)
 
 On a path of $n$ independently signed equalities with fixed active defect probability $`0\lt p<1/2`$, let $k$ signs go unread by an adaptive sampler. Its minimax full-source relative second moment is bounded exactly when $`(k-2pn)_+=O(\sqrt n)`$, and polynomial exactly when $`(k-2pn)_+=O(\sqrt{n\log n})`$. Symmetrization reduces the exact optimum to the count $`\mathop{\mathrm{Bin}}\nolimits(k,1/2)+H`$ with an independent optimizable $H$ on queried edges. A two-component proposal attains the bounds in all thermal layers. Exact sampling costs all $n$ queries. [Proof](../../branches/thermal-query-threshold-on-a-signed-equality-path.md) · [Adaptive trace check](../../experiments/signed_path_thermal_query_threshold.py)
 
 **Joint wall and ones counts at every permitted spacer length.** On the zero-sign equality cycle, fix the implication slots and selector allocation arbitrarily. At every compiler-permitted fixed $K$, some legal order of the private physical edges gives exponential full cost for every proposal uniform inside each joint wall/ones fiber, including arbitrary uniform-field mixtures and exact conditional completion. Averaging orders compares the literal transfer to polynomially many isolated activities. The all-orderings result uses sufficiently long fixed spacers. [Proof and literal transfer checks](../../branches/permuted-private-edges-on-the-physical-cycle.md)
 
-[Source line 1669](../../branches/sampler-counterexamples.md#L1669)
+[Source line 1671](../../branches/sampler-counterexamples.md#L1671)
 
 **Adaptive signed-edge queries on one expander.** For $n$ hidden gauge bits, query rank $r$ leaves $k=n-r$ independently oriented components. Conditional on the transcript the hit probability of either radius-$`d`$ phase is at most $`2\Pr(\mathop{\mathrm{Bin}}\nolimits(k,1/2)\le d)`$. A fixed connected tree of $r$ edges comes within a factor of two of the optimal adaptive rule for every signing. At $`d=\lfloor n/64\rfloor`$, a deficit $`k-2d=\omega(\sqrt{n\log n})`$ forces superpolynomial full physical second moment on some signing. On 4,096 sites rank 3,840 forces $`C>2^{48}`$. [Exact minimax formula and physical transfer](../../branches/adaptive-edge-queries-on-a-hidden-gauge.md) · [Decision-tree enumeration](../../experiments/adaptive_gauge_queries.py)
 
@@ -32,7 +32,7 @@ On a path of $n$ independently signed equalities with fixed active defect probab
 
 **05:00 audit, November 28.** Ordinary positive marginalization preserves the sharp two-word inequality for Hurwitz-stable multiaffine supports, at every latent dimension. The full positive ring law on the 24-fold XOR path therefore has exponential relative second moment against polynomial mixtures of these proposals. A seven-site nonstable binary support disproves the previously proposed cut-frequency lemma; its ordinary endpoints each have mass $1/6$ and it fails as an independent-block sampler. The three-site inequality below extends the physical variance bound to coupled nonstable components. [Proof and exact enumeration](../../branches/complementary-minors-after-summing-private-sites.md)
 
-[Source line 1689](../../branches/sampler-counterexamples.md#L1689)
+[Source line 1691](../../branches/sampler-counterexamples.md#L1691)
 
 On the connected 24-fold XOR path with $k$ independent differences, let $`\pi`$ be the full fixed-strength positive spin law. Suppose a proposal $Q$ induces on the repeated output sites a mixture of $R$ ordinary marginals of binary symmetric terminal laws. Each component may choose its matrix, bit flips, activities and any finite number of hidden sites after reading every clause. Its unnormalized joint weight on a set $S$ is
 
@@ -50,7 +50,7 @@ where $A$ is symmetric, $T$ is a fixed twist, the activities are nonnegative, an
 
 The source has $96k$ clauses and bounded occurrence. A polynomial number of components gives superpolynomial relative second moment in the indexed input length. The proof observes just three of the 24 outputs per difference. It allows full visible/hidden cut rank. [Source and fixed-strength comparison](../../branches/product-weights-on-repeated-terminal-witnesses.md#transfer-to-the-full-positive-spin-law)
 
-[Source line 1703](../../branches/sampler-counterexamples.md#L1703)
+[Source line 1705](../../branches/sampler-counterexamples.md#L1705)
 
 Let $q$ be any component's law on three selected sites after summing every other site. Write $a=q(000)$, $b=q(111)$, and $L=1-a-b$. For the fair law $`P_3`$ on these two endpoints, the Hellinger affinity satisfies
 
@@ -81,11 +81,11 @@ Set all $`x_i=s`$ and all $`y_i=t`$ in $G$. The resulting cubic has coefficients
 
 If both endpoints have probability at least $1/4$, the left side is at least $3/4$. The right side at $L=1/32$ is smaller than $3/4$, so $`L>1/32`$ and $`H^2\le a+b<31/32`$. If the smaller endpoint has probability at most $1/4$, maximizing over the other endpoint subject to $`a+b\le1`$ gives $`H^2\le(2+\sqrt3)/4<31/32`$.
 
-[Source line 1729](../../branches/sampler-counterexamples.md#L1729)
+[Source line 1731](../../branches/sampler-counterexamples.md#L1731)
 
 Inside each fixed hidden assignment the characteristic-two Plücker relation bounds two opposite exchanges using the same pair of visible activity ratios. Summing the two orientations gives $`6\sqrt{ab}\le6L+\max(a,b)`$, where $a,b$ are the endpoint probabilities and $L=1-a-b$. Balancing the endpoint weights by a common visible tilt gives conditional squared affinity at most $12/17$ at arbitrary hidden cut rank. A real self-dual Lorentzian cubic attains $3/4$ exactly, and a genuine binary terminal law attains $1/2$. On the fixed-strength 24-copy path every $R$-component mixture in the product-weighted class has full physical $`C\ge 2^{k/2}/(16R)`$. [Proof and exact checks](../../branches/binary-three-site-exchange-gap.md)
 
-[Source line 1733](../../branches/sampler-counterexamples.md#L1733)
+[Source line 1735](../../branches/sampler-counterexamples.md#L1735)
 
 Under the clean target, the $k$ observed triples are independent and have law $`P_3`$. For one proposal component expose the triples in path order. At any prefix of positive probability, the conditional law of the next three sites is covered by the inequality, including all couplings through the unexposed sites. When summing $`\sqrt{Pq}`$ over the last triple, its conditional affinity is at most $`\sqrt{31/32}`$. Zero-probability prefixes contribute zero. Iterating gives $`H(P,q)\le(31/32)^{k/2}`$. For a mixture, subadditivity of square root and Cauchy–Schwarz on the mixture weights yield $`H(P,Q_{\rm obs})\le\sqrt R(31/32)^{k/2}`$.
 
@@ -109,7 +109,7 @@ On the full physical law, every completion preserving these output probabilities
 
 The isolated active packet instead has fixed error probability $`2\lambda/(1+\lambda)^2`$. The existing bounded-depth packet sampler uses the two selector phases and a bridge correction to sample the full physical law at its certified fixed strengths. [Physical factors and body clauses](../../branches/interior-selector-marginal.md) · [Exact bounded-depth sampler and parameter scope](../../branches/causal-polymer-rejection.md)
 
-[Source line 1754](../../branches/sampler-counterexamples.md#L1754)
+[Source line 1756](../../branches/sampler-counterexamples.md#L1756)
 
 ```math
  C(\pi,Q)\ \ge\ \frac{2^{k/22}}{16(\sum_j\sqrt{w_j})^2}
@@ -135,7 +135,7 @@ The first bound follows by comparing binomial coefficients to $m^j$ and summing 
 
 **A shared switch defeats the unconditioned test.** With probability $p=23/24$ draw $P$, and otherwise draw all $k$ triples independently and uniformly on their eight outcomes. This full-support law has unconditioned squared affinity $31/32$ at every triple. After the first clean triple its next squared affinity is $123/124$. Its clean second moment is exactly $`[p+(1-p)4^{-k}]^{-1}`$, tending to $24/23$. In the two-block case the joint squared affinity is $`123/128>(31/32)^2`$. Even for an arbitrary full physical target, mixing that target with weight $c$ and an off-code law with weight $1-c$ keeps every unconditioned triple affinity squared at most $c$ while $`C(\pi,Q)\le1/c`$, provided the off-code law always prints a nonendpoint in each observed triple. This is a probability counterexample to the weaker premise. Sampling that mixture requires access to its target component.
 
-[Source line 1781](../../branches/sampler-counterexamples.md#L1781)
+[Source line 1783](../../branches/sampler-counterexamples.md#L1783)
 
 Let $`F_7`$ be the feasible-set polynomial of the seven-site matrix with row masks $(98,57,112,26,46,55,69)$. Give the 24 sites in each path block types with multiplicities $c=(4,4,4,3,3,3,3)$. Form $B$ by assigning $`B_{ij}`$ the original matrix entry for the types of $i,j$, including the diagonal. Use the matrix
 
@@ -154,13 +154,13 @@ To see the asymptotic, divide by $`2^{23k}`$. The ratio is the expectation of $`
 
 The positive *visible marginal itself* is nonstable for every $`k\ge11`$. Its polynomial is $`\prod_i(1+x_i)F_7((\sum_{i\ {\rm of\ type}\ t}(1+x_i)^{-1})_{t=0}^6)`$. Set $`z_1,\ldots,z_5=1/32-\mathrm i`$ and $`z_6=1/32`$, then choose $`z_0`$ to solve $`F_7(z)=0`$. For every visible index of type $t$ take $`x_i=kc_t/z_t-1`$. The reproducer verifies $`11c_t\Re(1/z_t)>1`$ for all seven types with integer arithmetic. Thus all $`x_i`$ have positive real part and the marginal vanishes there.
 
-[Source line 1800](../../branches/sampler-counterexamples.md#L1800)
+[Source line 1802](../../branches/sampler-counterexamples.md#L1802)
 
 On the connected 24-copy path, let $`R\ge2`$ be the menu size and $b$ the maximum number of switches after the initial draw. If $`(b+1)\log_2 R\le k/1024`$, the full physical second moment is at least $`2^{k/3}/16`$. This allows switches inside a block and even permits a stopping controller to inspect one fresh candidate per segment. In the causal model, fixing the switch positions costs at most the square of the number of possible schedules in the moment bound. Each selected label costs a factor $R$, and a block with no internal switch retains its three-copy affinity gap. Deterministic public switches at whole-block boundaries incur no timing factor.
 
 The segment count is sharp up to constants when label selection may use arbitrary conditional tables. With $`g=\lfloor\log_2R\rfloor`$, encode $g$ physical sites per label using their target conditional and a small independent write noise. Exact physical completion gives $`C\le2`$. On the clean target, packing $g$ fair logical differences per label is efficient. The physical construction needs the actual target conditionals. [Proof and sampling rules](../../branches/refreshing-terminal-laws-on-the-xor-path.md) · [Exact stopping traces](../../experiments/adaptive_labels_on_repeated_xor.py)
 
-[Source line 1806](../../branches/sampler-counterexamples.md#L1806)
+[Source line 1808](../../branches/sampler-counterexamples.md#L1808)
 
 At every original fixed strength, a legal layout of the 24-copy XOR path gives full physical moment at least $`(31/32)^2 e^{c k}/(\sum_j\sqrt{w_j})^2`$ for independent draws on the parts of any proper partition of each block. The partition, its internal joint tables and the next block index may depend on every parent and every earlier output. Observed zero parents provide true private-edge buffers around a connected set of 24 pin selectors. On a positive fraction of actual prefixes all 23 tree edges have positive output covariance, so every partition cuts a dependent pair. The bound persists with $o(k)$ unrestricted complete-block draws. A separate buffered layout gives exponent $`c_a1024^{-2K}`$ in its specified regime. A fresh shared label inside every block can represent arbitrary block laws. [Theorem and finite controls](../../branches/partitioning-writes-in-a-physical-xor-block.md)
 
@@ -168,27 +168,27 @@ With fresh shared labels and exact parents on the all-strength layout, the minim
 
 Given the entire parent vector, the singleton, other 23 writes and full completion have exact expected-polynomial draws after any prior output pins, at every original strength and in every individual private-edge order. Deterministic relative scores allow total pointwise distortion at most $`e^\epsilon`$ using relative child accuracy $`\epsilon/(192k)`$. Exact vacancy draws at inverse-polynomial scaling slack implement the two-chart choice and cover $M=1$. The printed parent vector itself has an exact expected-polynomial draw and uniform relative scores after arbitrary prior parent pins. This supplies the initialization and gives $C=D=1$ for the unrestricted two-stage path sampler. [Physical parent law](../../branches/obtaining-the-physical-parents-on-the-printed-xor-path.md) [Theorem, implementation and literal controls](../../branches/physical-xor-tables-with-the-parents-supplied.md)
 
-[Source line 1814](../../branches/sampler-counterexamples.md#L1814)
+[Source line 1816](../../branches/sampler-counterexamples.md#L1816)
 
 Even an exact draw of the physical parent vector leaves an exponential full-moment cost for a product law on each next 24-copy block. The site odds can use all parents, the entire layout and all previous blocks. One explicit layout pairs private tails separately for each parent setting and puts each copy's even-row selectors next to its pin. The marked-tail proof covers sufficiently large fixed $J$ and legal $`K\le b_aJ`$. An attractive selector law covers every prescribed allowed $a,J$ at all sufficiently long fixed $K$. In both regimes positive pair determinants recur on physical trajectories. [Joint parent/output bound and exact controls](../../branches/independent-xor-writes-given-the-actual-parents.md)
 
-[Source line 1818](../../branches/sampler-counterexamples.md#L1818)
+[Source line 1820](../../branches/sampler-counterexamples.md#L1820)
 
 A fixed layout at admissible original strengths gives $`C_{\rm full}\ge R^{-1}\exp[c_a1024^{-4K}k-O(1)]`$ when each of $R$ causal policies emits the next block from two products with arbitrary site-specific odds. In every copy, two adjacent repetitions mark the tail for parents $00$. Existing equality edges between the other units are true in the homogeneous active sector. This gives three conditional output probabilities, and at least half the four-copy tables on a typical physical trajectory have a third singular value bounded below. The proof covers any allowed $a$, sufficiently large fixed $J$, and legal $`K\le b_aJ`$, including an explicit logarithmic choice. [Theorem and literal matrix checks](../../branches/three-rates-in-a-physical-xor-block.md)
 
-[Source line 1822](../../branches/sampler-counterexamples.md#L1822)
+[Source line 1824](../../branches/sampler-counterexamples.md#L1824)
 
 On one legal connected XOR-path layout at every original fixed strength, a sampler that gives equal odds to $10$ and $01$ on the first two copies before each block has $`C_{\rm full}\ge 9\exp(\beta^2\lfloor k/2\rfloor/8)/64`$ for all sufficiently large $k$, with fixed $`\beta>0`$. It may use the complete layout and all earlier ordered blocks. Grouping two or three repetitions of the left copy's pin supplies a signed preference on at least one group after averaging orders. A sequential score test selects a common fixed layout. Typical physical histories encounter a positive density of prefixes with equal-count 24-bit words whose conditional probabilities differ by a constant. [Proof and exact checks](../../branches/exchanging-copies-in-physical-xor-blocks.md)
 
-[Source line 1826](../../branches/sampler-counterexamples.md#L1826)
+[Source line 1828](../../branches/sampler-counterexamples.md#L1828)
 
 On the original physical path, suppose $R$ latent charts make the first and third copies of each block conditionally independent given the middle copy, the entire preceding blocks and the chart. Then $`C(\pi,Q)\ge\exp(kp^{2/3}/2)/(64R)`$ with $`p=2v/(1+v)^2,\ v=\lambda\rho^{-2a}`$. A computable example fits the exact isolated two-copy transition, combines it with the passive product, and updates phase odds from the whole prefix. Isolated middle errors expose the missing dependence. Full-prefix transfer and deterministic chart counts give bounded moment at the separately strengthened strip constants. On a legal original instance with $J=15$, a fully pinned run violates the scalar component bound of that construction. [Physical bound, prefix evaluator and finite checks](../../branches/evaluating-chunks-on-the-xor-path.md)
 
-[Source line 1830](../../branches/sampler-counterexamples.md#L1830)
+[Source line 1832](../../branches/sampler-counterexamples.md#L1832)
 
 An unbounded menu of terminal laws can use a rare expensive label. If $B$ is the sum of expected conditional Shannon label entropies under the proposal and each choice precedes a whole block, both the clean and full physical moments obey $`B\ge(k/8)(C^{-1/2}-3\,2^{-k/8})_+^2`$. The physical proof bounds its output marginal above by the active noisy repeated law times $`2(1+u)^{1656k}`$, plus an exponentially small passive measure. Truncating the total realized label information gives a bound even when the controller uses the emitted prefix. The minimum $B$ for polynomial $`C\le M`$ is $`\Theta(k/M)`$. A branch of weight $1/M$ realizing the target attains the order. Allowing choices inside a block permits zero private label entropy and exact clean sampling by copying the first public bit. [Proof and finite checks](../../branches/shannon-cost-of-terminal-choices.md)
 
-[Source line 1834](../../branches/sampler-counterexamples.md#L1834)
+[Source line 1836](../../branches/sampler-counterexamples.md#L1836)
 
 Allow each component one binary symmetric terminal support, product activities on the $24k$ visible outputs and an arbitrary joint nonnegative weight on its hidden sites. All these choices may depend on the clauses. For $k$ path differences, polynomially many such components of visible/hidden cut rank at most $23.99k$ have full physical relative second moment at least $`2^{k/4096}/128`$ for sufficiently large $k$.
 
@@ -196,13 +196,13 @@ For two feasible full words, freeze their respective hidden completions. At visi
 
 For the clean target, any fixed fractional rank deficit gives exponential second moment. In the enlarged class, mirroring $k-s$ logical blocks and using twelve independent equality pairs in each other block gives cut rank $24(k-s)$ and clean second moment $`2^{11s}`$. For $k=8,s=2$ the exact value is $`4{,}194{,}304`$. Run the checker from the repository root. [Proof and constants](../../branches/cut-rank-of-projected-terminal-laws.md) · [Exact controls](../../experiments/cut_rank_of_projected_terminal_laws.py)
 
-[Source line 1844](../../branches/sampler-counterexamples.md#L1844)
+[Source line 1846](../../branches/sampler-counterexamples.md#L1846)
 
 With the same joint hidden weights, let every component have binary cut rank at most $`24k-\Delta`$. For the uniform clean repeated code, polynomial mixtures have superpolynomial second moment at every $`\Delta=\omega(\log k)`$. The partial mirror attains polynomial cost at logarithmic deficit. For $R$ components the lower bound is $`2^{\Delta/2048}(1-R e^{-\Delta/192})_+^2`$. Exact sampling takes precisely $`2^{\lceil\Delta/24\rceil}`$ components at minimum.
 
 To see what fixes the threshold, contract the selected columns of a hidden word in the paired column matroid. Linear forms annihilating *all* hidden columns give $`\Delta`$ shared leading columns, so every fiber has a maximum-weight word agreeing at the same $`\Delta`$ sites. A fair repeated word typically disagrees on at least a quarter of those sites. In each fiber, the three-site cubic gives $`\sum_x p_h(c(x))^{255/256}\le1`$, which charges the combined probability of all such light words. The full fixed-strength comparison still pays for the probability of the clean event. [Proof and exact-cover construction](../../branches/near-full-rank-clean-xor-sampling.md) · [Exact checks](../../experiments/common_mode_pivots_on_repeated_outputs.py)
 
-[Source line 1852](../../branches/sampler-counterexamples.md#L1852)
+[Source line 1854](../../branches/sampler-counterexamples.md#L1854)
 
 **Theorem.** There is an explicit connected family of satisfiable 3-CNFs with $n=s^2$ free vertex bits, $`s\ge2`$, bounded variable occurrence and linear source treewidth. Write $`\pi`$ for the **full** normalized physical law of the IS compiler with its original fixed parameters. Let $q$ be any proposal whose marginal on all original source variables is a mixture of $R$ probability distributions. Each component must factor across some partition $A,B$ of those variables, with between $n/3$ and $2n/3$ **vertex bits** in $A$. The partition may differ for every component. The edge bits may be assigned to either side. Each side's distribution, the partition, and the mixture weights may use the whole signed formula. Then
 
@@ -213,7 +213,7 @@ To see what fixes the threshold, contract the selected columns of a hidden word 
 
 A positive target atom assigned probability zero gives $`C=\infty`$. With fixed parameters the printed model has $O(n)$ local factors and $`O(n\log n)`$ bits in an indexed encoding. Polynomial $R$ therefore gives superpolynomial relative second moment even in printed bit length. The theorem applies to every choice of the completion on selector, private Boolean and physical spin variables.
 
-[Source line 1861](../../branches/sampler-counterexamples.md#L1861)
+[Source line 1863](../../branches/sampler-counterexamples.md#L1863)
 
 Take the Margulis–Gabber–Galil multigraph on $`(\mathbb Z/s\mathbb Z)^2`$. From $(i,j)$ insert one undirected edge to each of $(i+2j,j),(i+2j+1,j),(i,j+2i),(i,j+2i+1)$, reducing coordinates modulo $s$. Omit loops and keep each printed nonloop edge, including parallel copies. For each edge $e=vw$ introduce its own bit $`o_e`$. Enforce $`o_e=x_v\mathbin\oplus x_w`$ with four clauses, one forbidding the incorrect output at each input pair. Put the output literal first in every clause. This has $`m=4|E|`$ clauses and exactly $2^n$ satisfying source words. Each vertex bit occurs at most 32 times and each edge bit occurs four times. The incidence graph is connected. The source primal graph contains the underlying expander on the vertex bits. Denote by $`\mu`$ the uniform law on the satisfying words. [Expander definition and verified eigenvalue bound](https://isa-afp.org/browser_info/current/AFP/Expander_Graphs/Expander_Graphs_MGG.html)
 
@@ -235,7 +235,7 @@ For probability laws $P,Q$, set $`H(P,Q)=\sum_z\sqrt{P(z)Q(z)}`$. Grouping outco
 
 For the full source mixture $`Q=\sum_j w_jq_j`$, subadditivity of the square root and $`\sum_j\sqrt{w_j}\le\sqrt R`$ give $`H(\mu,Q)\le\sqrt R\,2^{-n/120}`$. The decoders are used separately inside each component's proof. The sampler can choose its cuts after reading every clause.
 
-[Source line 1879](../../branches/sampler-counterexamples.md#L1879)
+[Source line 1881](../../branches/sampler-counterexamples.md#L1881)
 
 Write $V$ for a complete Boolean word's body violation count, $a$ for private-edge repetitions per body clause, and $U$ for its integrated bridge factor. The read-only probe contributes the same isolated normalizer at either control. Ignore the common isolated edge and bridge scales, so the Boolean weight is $`\lambda^V U`$. On every word with all selectors active, every work clause satisfied and all source gates correct, every private body control and the probe control are true. Hence all these words have the **same** $`U_*>0`$, including all choices of the free rewards. In an arbitrary Boolean word, exactly $aV$ body controls and at most one probe control differ from that pattern. The bridge deletion comparison gives
 
@@ -266,7 +266,7 @@ because $`N\le16m=64|E|`$ and $`|E|\le4n`$. In particular the source marginal $`
 
 The expectation is over the support of $`\mu`$. Since $`\log_2(1+u)\le 2u`$ and $`1/60-1104\cdot2^{-95}>1/64`$, this proves the theorem.
 
-[Source line 1904](../../branches/sampler-counterexamples.md#L1904)
+[Source line 1906](../../branches/sampler-counterexamples.md#L1906)
 
 - A component with a balanced cut of nonnegative rank $r$ counts as $r$ products. This includes sampling the two sides independently given an $r$-valued interface, even with the partitions and both conditional laws tailored to the full formula. A mixture of such models uses the sum of their component ranks as $R$.
 - A one-pass generator in a clause-chosen **fixed** output order counts by the number of states retained when half the vertex bits have been emitted, provided future outputs are conditionally independent of past outputs given that state. A nonnegative binary tree tensor network with source variables on leaves counts by the dimension of a bond separating a balanced vertex set. Such an edge exists by the vertex-weighted centroid property on a degree-three tree. Mixtures can use different orders and trees.
@@ -275,7 +275,7 @@ The expectation is over the support of $`\mu`$. Since $`\log_2(1+u)\le 2u`$ and 
 
 **A sampler that carries the shared inputs.** On the homogeneous active isolated source, draw $`x_v`$ independently fair, then set each $`o_e=x_v\oplus x_w`$ with an independent flip of probability $`p=2\lambda/(1+\lambda)^2`$. This gives the exact source law and has an $O(n)$-factor evaluable probability. Reusing the sampled vertices conveys linearly many bits across the cuts above. The full physical guarantee additionally requires the selector and bridge analysis appropriate to the chosen strengths. The counterexample concerns the indicated second-moment guarantee at the gap-source interface. A guarantee only on a specified outer PCP image, or a variance claim for the single named observable, requires further evidence. [Constructive physical proposals](../../branches/gate-packet-spin-proposals.md)
 
-[Source line 1912](../../branches/sampler-counterexamples.md#L1912)
+[Source line 1914](../../branches/sampler-counterexamples.md#L1914)
 
 The cut bound also holds on the image of a specified reduction from arbitrary SAT. Start with any perfect-completeness bounded-occurrence gap-3SAT reduction, remove unused variables and handle empty clauses in the usual fixed trivial instances. Let its output $F$ have $`m\ge1`$ nonempty clauses, $`v\le3m`$ variables $`z_i`$, and NO gap $`\gamma`$. Keep every old clause. Choose $`n=\lceil\sqrt{1024m}\rceil^2`$ fresh vertex bits, append the expander packets above and, for each old variable $`z_i`$, append one four-clause XOR packet with parents $`z_i,x_i`$ and a fresh output. Use distinct vertices $`x_i`$. Thus $`1024m\le n\le1089m`$, and $`m'=m+4(|E|+v)\le16n+13m\le17437m`$. Each old variable gains four occurrences. All components are joined through genuine constraints to the expander. An old word has a unique consistent vector of new outputs for each value of the $n$ free bits. Every satisfying old word therefore has $2^n$ satisfying extensions. An old gap-NO gives at least $`\gamma m`$ violations on every extended word, a fraction at least $`\gamma/17437`$. Choose the compiler constants once for this gap. [Bounded-occurrence gap source and fixed spin parameters](../../branches/interior-selector-marginal.md#is-phase-a-constant-entropy-advantage-and-a-named-selector)
 
@@ -298,11 +298,11 @@ Here $`N\le16m'\le272n`$, $`m+5(|E|+v)\le21n`$, and the passive and minority bou
 
 There is a direct proposal for the new homogeneous active variables given any proposal for the old ones. Sum all appended outputs analytically, draw the $n$ independent fair vertices, then generate every edge and attachment output with the exact independent flip probability $p$. The constant row sums preserve the old normalized active source law on $z$. The conditional draws are exact under that law, so the combined relative second moment equals the old source proposal's relative second moment by cancellation of the common conditional distribution. This gives a way to remove the cost of the appended constraints while retaining the actual residual SAT sampling problem.
 
-[Source line 1931](../../branches/sampler-counterexamples.md#L1931)
+[Source line 1933](../../branches/sampler-counterexamples.md#L1933)
 
 Run these commands from the repository root. The second prints the ordered clauses in DIMACS. Variable IDs $`1,\ldots,n`$ are vertex bits and the remaining IDs follow the printed edge order.
 
-[Source line 1938](../../branches/sampler-counterexamples.md#L1938)
+[Source line 1940](../../branches/sampler-counterexamples.md#L1940)
 
 Side two has 12 source variables, 32 clauses and 16 satisfying words. The checker exhausts all 1,536 balanced choices of vertex and edge sides and checks both decoders on every model. It also checks all 420 balanced vertex cuts at side three, all eight selected finite gate identities, and 64 physical bridge comparisons using integer matrices for the actual 341/342 interactions. At side 64 the generator prints 20,224 variables and 64,512 clauses. With $R=64$, the physical theorem gives **$`C\ge 2^{54}`$** there. This last number is a bound from the proof. [Generator and exact checks](../../experiments/sampler_cut_mixtures.py)
 
@@ -310,19 +310,19 @@ The two augmented commands apply the stated $`n=\lceil\sqrt{1024m}\rceil^2`$ rul
 
 One explicit clause-dependent product proposal samples the inputs fairly, uses the correct noisy XOR on every edge internal to either side, and draws a fair output on every crossing edge, independently. If $b$ edges cross, its exact second moment against the homogeneous active source is $`[2((1-p)^2+p^2)]^b`$, by summing each edge error conditional on the input. At side two a horizontal bisection has $b=4$. At the illustrative penalty $`\lambda=1/8`$, enumeration gives $(8962/6561)^4$. Mixing the horizontal and vertical proposals with equal weights gives moment $688747536/17850625$ **against the uniform clean law**. These two finite computations use different explicitly specified targets. The theorem above supplies the full physical bound at the compiler strengths for both proposals.
 
-[Source line 1950](../../branches/sampler-counterexamples.md#L1950)
+[Source line 1952](../../branches/sampler-counterexamples.md#L1952)
 
 On the full positive Margulis XOR ring let a clause-informed mixture of $R$ balanced-cut products draw the source bits. An arbitrary randomized rule may inspect the entire draw and change up to $n/100$ vertex and edge-output bits. Its full physical second moment is at least $`2^{n/2^{42}}/(16R)`$. A crossing matching yields more than $n/39$ independent fair common bits on the clean law, and each printed edit changes at most one of the two decoded words' bits. Tilting to the common diagonal and revealing dependent coordinate pairs bounds the affinity after repair. The decoded edit threshold is exactly $`\sqrt2-1`$ per common bit. On the printed side-two graph, correcting up to zero through four crossing outputs gives clean moments $16,16/5,16/11,16/15,1$. [Proof, exact scoped threshold and finite controls](../../branches/sparse-repair-xor-expander.md) · [Reproducer](../../experiments/sparse_repair_xor_expander.py)
 
-[Source line 1954](../../branches/sampler-counterexamples.md#L1954)
+[Source line 1956](../../branches/sampler-counterexamples.md#L1956)
 
 Attach a Margulis XOR graph of $`n=\lceil\log_2(M+2)\rceil^2`$ fresh vertices to one old variable of a connected $M$-clause gap source using a single extra packet. On every YES the new clean code has physical subprobability at least $`(31/32)(1+2^{-94})^{-45n}`$ times its uniform law, even when old clauses have defects. Clearing only minority selector components touching the new controls and comparing weights at each fixed exterior removes any dependence on the old source size in this bound. A smooth decomposable proposal of size $S$ with $n/100$ adaptive edits thus incurs $`C\ge2^{n/2^{42}}/(2S)`$. Adding these clauses preserves the old minimum loss exactly. The same transfer works at every polynomial-time constructible square size $`\omega(\log M)=n=o(M)`$. [Proof, source construction and physical checks](../../branches/local-clean-xor-padding.md)
 
-[Source line 1958](../../branches/sampler-counterexamples.md#L1958)
+[Source line 1960](../../branches/sampler-counterexamples.md#L1960)
 
 On compatible buffered layouts the exact unpadded old law has bounded second moment against the padded old law on both promises. A connected contradictory-unit cycle nevertheless has an all-one atom with padded-to-unpadded likelihood ratio at least $`2^{0.99n}/4`$. The active phase is common at that atom and exponentially rare overall. One $`2^{-p}`$ branch enumerating the padded active weights corrects the pointwise loss at expected polynomial cost for $p$ old bits. [Construction, two-word matrix test and correction](../../branches/comparing-the-old-word-before-and-after-xor-padding.md)
 
-[Source line 1964](../../branches/sampler-counterexamples.md#L1964)
+[Source line 1966](../../branches/sampler-counterexamples.md#L1966)
 
 **Sampler and bound.** Let $`\pi`$ be the full positive ring law with the original fixed strengths on the connected $n=s^2$ vertex source. Write $P$ for its marginal on the vertex and edge-output bits. A proposal $q$ has source marginal $`Q=\sum_{j=1}^R w_jQ_j`$. Component $j$ partitions those bits across two sides with between $n/3$ and $2n/3$ vertices on each. It chooses a finite-dimensional pure state across that cut. Each side measures its own systems to print all its local bits. The cuts, states, mixing probabilities and measurements may use every clause. Local ancillas, hidden outcomes and private randomness are arbitrary. All resources shared between the sides enter the component label or the state. The full proposal may use any conditional completion on the remaining physical variables. Local generation of a joint law from a shared quantum state is the correlation-complexity model of Jain, Shi, Wei and Zhang. [Bipartite correlation complexity](https://arxiv.org/abs/1203.1153)
 
@@ -335,7 +335,7 @@ For the Schmidt coefficients $`s_i`$ of one normalized component, define $`h_\be
 
 In particular, at order $1/2$ a Schmidt rank bound $r$ gives $`C\ge 2^{n/40}/(8Rr)`$ because $`(\sum_i s_i)^2\le r`$. Polynomially many components with $h=o(n)$ therefore have exponential second moment in $n$ and superpolynomial second moment in the indexed input length $`O(n\log n)`$. The conclusion for $`0<\beta<1/2`$ follows from monotonicity of Rényi entropy. A complex-amplitude tree tensor network with a balanced bond of dimension $r$ supplies one such rank-bounded component.
 
-[Source line 1975](../../branches/sampler-counterexamples.md#L1975)
+[Source line 1977](../../branches/sampler-counterexamples.md#L1977)
 
 For any bipartite target $P$, let $`B_{ab}=\sqrt{P(a,b)}`$ and $`L=\|B\|_{\rm op}`$. This is exactly the maximum Hellinger affinity $`H(P,\ell\otimes r)`$ with a product law. The square roots of the two probability vectors are unit vectors, and replacing a maximizing pair of vectors by entrywise absolute values preserves optimality for $`B\ge0`$. A pure shared state with squared Schmidt coefficients of entropy $`h_\beta`$ obeys
 
@@ -356,7 +356,7 @@ At order $1/2$ there is also a pointwise statement. In the Schmidt basis let $`\
 
 Normalizing each factor gives a product envelope with multiplier $`(\sum_i s_i)^2`$. Measurement in the two Schmidt bases attains the smallest possible multiplier for that diagonal law. Indeed any product envelope with multiplier $K$ has $`\sum_i s_i\le\sqrt K\sum_i\sqrt{\ell(i)r(i)}\le\sqrt K`$.
 
-[Source line 1993](../../branches/sampler-counterexamples.md#L1993)
+[Source line 1995](../../branches/sampler-counterexamples.md#L1995)
 
 For each balanced cut we show $`L\le 2\sqrt2\,2^{-n/80}`$. Using the physical probabilities of configurations with defects gives a bound that works even for fixed $`\beta`$ arbitrarily close to one.
 
@@ -382,13 +382,13 @@ Indeed $`|S|(1-|S|/n)\ge2n/9`$. Each left label bit is the marked vertex bit, po
  \left(\frac{\sqrt{1-e}+\sqrt e}{\sqrt2}\right)^k .
 ```
 
-[Source line 2013](../../branches/sampler-counterexamples.md#L2013)
+[Source line 2015](../../branches/sampler-counterexamples.md#L2015)
 
 For any product law the $`P_0`$ contribution to the affinity is at most $`\sqrt{\|P_0\|_1}`$. The $`P_1`$ contribution is at most $`\sqrt{2}(1+u)^{138n}`$ times the displayed norm. Use $`\sqrt{x+y}\le\sqrt{x}+\sqrt{y}`$, $`\log_2(1+x)\le2x`$ for $`x\ge0`$, and $`\sqrt e\le2^{-47}`$. The two decay exponents per vertex are at least $1/2-256u$ and $`(1/2-2^{-46})/39-276u`$, respectively. Each exceeds $1/80$.
 
 On every component-specific cut apply the quantum affinity bound to this same $P$. Subadditivity of the square root and $`\sum_j\sqrt{w_j}\le\sqrt R`$ bound the mixture affinity. Grouping the other physical variables by their source word gives $`C(\pi,q)\ge C(P,Q)`$ by Cauchy–Schwarz. Jensen applied to $`(\sqrt{Q/P})^{-2}`$ under $P$ gives $`C(P,Q)\ge H(P,Q)^{-2}`$. A missing positive target atom gives infinite second moment. These inequalities prove the stated full-law bound.
 
-[Source line 2019](../../branches/sampler-counterexamples.md#L2019)
+[Source line 2021](../../branches/sampler-counterexamples.md#L2021)
 
 Fix a cut and let $`U_A,U_B`$ be the binary row spaces of the two linear maps taking a free vertex word to that side's vertex and edge bits. Write $`t=\dim(U_A\cap U_B)`$. A basis of the intersection extends separately to bases of $`U_A,U_B`$. The common basis and the two extensions together form a basis of all $n$ vertex forms, since all vertex bits appear. In these local coordinates the uniform clean law $`\mu`$ has a shared uniform $t$-bit label $z$ and independent uniform private coordinates on each side. The product affinity is exactly $`2^{-t/2}`$ by the uniform-diagonal calculation, with equality for the two uniform local marginals.
 
@@ -396,7 +396,7 @@ For $`0\le b\le t`$, the minimum clean second moment across this cut using a sin
 
 One can compute $t$ without building the codeword table. For side $A$ form the graph of edges whose **outputs** belong to $A$, retaining isolated vertices. Let $`c_A`$ count its connected components containing no vertex bit assigned to $A$. The kernel of the side's observation map consists of bits constant on each component and zero on those containing an assigned vertex. Hence its row rank is $`n-c_A`$, and $`t=n-c_A-c_B`$.
 
-[Source line 2026](../../branches/sampler-counterexamples.md#L2026)
+[Source line 2028](../../branches/sampler-counterexamples.md#L2028)
 
 ```math
  \sqrt{1-\epsilon}\,|0,0\rangle_A|0,0\rangle_B+
@@ -405,19 +405,19 @@ One can compute $t$ without building the codeword table. For side $A$ form the g
 
 On flag zero print a fixed source word, and on flag one measure the two data registers. The resulting law dominates $`\epsilon P`$ pointwise. Use the target conditional completion on the other physical sites. This gives $`C(\pi,q)\le1/\epsilon`$. The two flag sectors are orthogonal on each side, so the entanglement entropy is at most $`H_2(\epsilon)+\epsilon(n+|E|)`$ bits, where $`H_2`$ is binary entropy. With $`\epsilon=n^{-2}`$ this tends to zero while $`C\le n^2`$. The state uses the physical source probabilities and its completion uses the target conditionals. It establishes an existence counterexample to a bound based on von Neumann entropy alone. Efficient preparation on a general input is a separate requirement.
 
-[Source line 2037](../../branches/sampler-counterexamples.md#L2037)
+[Source line 2039](../../branches/sampler-counterexamples.md#L2039)
 
 On side two, the 1,536 balanced allocations have shared dimension $2,3,4$ in 44, 392 and 1,100 cases. Direct enumeration of the proposal checks all 7,200 cut and rank combinations against $`2^{t-b}`$. At the illustrative error probability $49/625$, enumeration of all 4,096 source words gives the 256 decoded label probabilities and exact maximum product affinity $923521/1562500$ for the decoded pair. The same enumeration checks the flagged mixture on this noisy source. A separate rational calculation checks 432 Born probabilities with real rotations and complex relative phases. Rational root enclosures verify 216 order-$`3/4`$ bounds with projective and noisy local measurements. The fixed-strength physical exponents above follow from the inequalities, with their margins checked in rational arithmetic. [Born and cut checks](../../experiments/born_expander_cut.py) · [Source generator and physical bridge checks](../../experiments/sampler_cut_mixtures.py)
 
-[Source line 2041](../../branches/sampler-counterexamples.md#L2041)
+[Source line 2043](../../branches/sampler-counterexamples.md#L2043)
 
 On every original-strength ring, full importance moment at most polynomial $B$ forces $`\Omega(N/B)`$ bits of classical mutual information between the output records across a balanced selector cut. With interactive local measurements this information is at most the initial pure-state entanglement plus the entropy of the public transcript. The optimal combined budget of entanglement plus expected bits is $`\Theta(N/B)`$. With a product start the optimal prefix-free expected length is $`\Theta(\max\{1,N/B\})`$. A rare exact-target transfer attains the communication bound as a representation using access to the target law. [Proof and interactive controls](../../branches/communication-across-physical-selector-cuts.md)
 
-[Source line 2045](../../branches/sampler-counterexamples.md#L2045)
+[Source line 2047](../../branches/sampler-counterexamples.md#L2047)
 
 On every original fixed-strength square-selector ring, including both gap-YES and gap-NO inputs, a component that splits the selectors nearly evenly and makes local measurements across that cut faces an exponentially small product affinity. The bound holds with the original source bits distributed arbitrarily between the parties. For polynomial mixtures, sublinear Rényi entanglement at any fixed order below one gives exponential full physical relative second moment. At order one, the least average von Neumann entanglement compatible with a polynomial moment budget $B$ is $`\Theta(N/B)`$ bits. A pure state with local flags attains the upper scale when exact target amplitudes are available. [Full statement, Schmidt truncation and physical controls](../../branches/entanglement-across-physical-selector-cuts.md)
 
-[Source line 2049](../../branches/sampler-counterexamples.md#L2049)
+[Source line 2051](../../branches/sampler-counterexamples.md#L2051)
 
 Take $k$ vertex-disjoint equality triangles and join the last vertex of each to the first vertex of the next by one equality edge. Print two padded implications per edge. The resulting satisfiable source has $3k$ variables, maximum graph degree three and $8k-2$ clauses. Its isolated homogeneous active law $P$ gives a spin word weight $`t^{d(x)}`$, where $d(x)$ counts disagreeing edges and $`0\lt t<1`$ is fixed. The gate calculation gives $`t=2\lambda/(1+\lambda^2)`$ at physical body penalty $`\lambda`$. [Padded clauses and their active edge weights](../../branches/sampler-counterexamples.md#a-connected-source-with-two-concentrated-phases)
 
@@ -460,7 +460,7 @@ For a single tree the second moment can also be minimized directly. If the two r
 
 After common factors are removed, the active homogeneous contribution at any source word $x$ is at least $`b_-^M Z_1P(x)`$. Here $`Z_1`$ denotes the isolated active partition. The full partition is at most $`b_+^M(1+\xi)^N(Z_0+Z_1)`$. At fixed nonselector bits a minority selector set $S$ costs at least $`(Jh-B)|S|`$ isolated violations, yielding the stated binomial factor. The satisfiable source gives $`Z_1\ge 2^N`$ and $`Z_0\le(1+\lambda)^{2N}\le 2^N`$. Also $`N=\lceil\sqrt{11k-2}\rceil^2\le20k`$ for large $k$. Thus the physical source marginal dominates $`\tfrac12G^{-k/4}P`$ pointwise. Projecting the second moment to the source proves the claim for every completion to selectors, auxiliary bits and physical spins. The active bound holds for every fixed $`0\lt t<1`$. The full physical bound above uses the two stated strength inequalities.
 
-[Source line 2091](../../branches/sampler-counterexamples.md#L2091)
+[Source line 2093](../../branches/sampler-counterexamples.md#L2093)
 
 A diamond has four spins $a,b,c,d$ and five equality edges $ab,ac,bc,ad,bd$. Join $k$ disjoint diamonds by single equality bridges into a path. The connected source has $4k$ variables and $12k-2$ padded implication clauses. Give each disagreeing edge active weight $`t\in(0,1)`$ and each agreeing edge weight one. Write $`D_i=a_i\oplus b_i`$ for the shared-edge disagreement. [Paired clause factors](../../branches/sampler-counterexamples.md#a-connected-source-with-two-concentrated-phases)
 
@@ -487,7 +487,7 @@ In fact this is the **minimum** active moment among all source laws whose disagr
 
 It decreases with $p$ and increases with $q$ on this range. Summing over the last discrepancy at each prefix therefore multiplies the lower bound by $`f(p,q_*)`$. Iterating proves the claim, with infinite cost if any required word is missed. The isolated-triangle construction attains equality because its other conditionals agree.
 
-[Source line 2118](../../branches/sampler-counterexamples.md#L2118)
+[Source line 2120](../../branches/sampler-counterexamples.md#L2120)
 
 Attach both adjacent bridges of every diamond at its designated shared endpoint $`a_i`$. Use the original physical strengths with body penalty $`\lambda\le2^{-96}`$ and $`t=2\lambda/(1+\lambda^2)`$. Let $P$ be the physical source marginal conditioned on the active selector majority. Conditional on all spins outside $`b_i,c_i,d_i`$, including $`a_i`$, the odds that $`D_i=1`$ under $P$ are at most $2o$.
 
@@ -505,11 +505,11 @@ The phase factor comes from pointwise domination of the projected conditional la
 
 The checker enumerates 26,160 spin-word probabilities and fifteen exact active moments, including different bridge attachment sites. A finite control sums 65,536 selector/source terms on a 13-selector cycle with padded gates, integrated rewards and a synthetic gate-dependent bridge multiplier of span $65/64$. It checks all sixteen pin-event bounds, both shared-edge odds and 276 adaptive discrepancy paths. [Reproducer](../../experiments/diamond_separator_moments.py)
 
-[Source line 2134](../../branches/sampler-counterexamples.md#L2134)
+[Source line 2136](../../branches/sampler-counterexamples.md#L2136)
 
 For every sufficiently long anchor-joined diamond chain there is a legal ordering of the two padded clauses on each equality such that every mixture of the exact active and passive source laws has full physical $`C\ge e^{\Omega(k)}`$ at the original strengths, even with the exact conditional on all other variables. Flipping a long monochromatic run of complete diamonds moves one bridge wall and preserves all labelled within-diamond relative spin patterns. The inactive source pins bias its orientation by an amount detectable across disjoint windows. The same layout rules out every law with uniform bridge-wall locations conditional on their number and the within-diamond patterns, with arbitrary global lift. A rational uniform source field on the corrected chain passes this event and has a two-state anchor transfer. [Proof and checks](../../branches/corrected-diamonds-in-the-physical-source.md)
 
-[Source line 2142](../../branches/sampler-counterexamples.md#L2142)
+[Source line 2144](../../branches/sampler-counterexamples.md#L2144)
 
 Let $G$ be the degree-eight Margulis–Gabber–Galil multigraph on the $n=s^2$ vertices of a square torus, $`s\ge4`$. Omit loops and retain parallel edges with their multiplicities. Fix vertex identifiers, clause order, selector allocation and physical wiring independently of the signs. Choose $`h\in\{0,1\}^n`$. Each edge $ij$ carries the sign $`\sigma_{ij}=h_i\oplus h_j`$. Put $`b=x_j\oplus\sigma_{ij}`$ and print the two clauses
 
@@ -555,7 +555,7 @@ Use the nearer of $`h,\bar h`$ to count the bad words, allowing both in a tie. F
 
 Indeed $`95\beta>42`$ and $`R^{16}(1+2^{-10})/\sqrt2<7/8`$. This argument uses the original bridge strength and includes nonhomogeneous selectors.
 
-[Source line 2178](../../branches/sampler-counterexamples.md#L2178)
+[Source line 2180](../../branches/sampler-counterexamples.md#L2180)
 
 Fix one proposal rule. It may use the whole unsigned wiring, all vertex identifiers and arbitrary shared random coins independent of $h$. After fixing these coins, the output $`X_v`$ may use any edge signs whose two endpoints lie in a specified vertex set $`P_v`$ containing $v$. The sets can depend on the wiring and coins. They are chosen independently of $h$, and each source vertex belongs to at most $k$ sets. Signs can be queried adaptively within a set. The rest of the proposed physical configuration can be generated arbitrarily. Now allow a library of $L$ such rules. The sampler may use **all the clauses** to select a rule or choose its mixture weights.
 
