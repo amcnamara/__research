@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:34 UTC · Repair each active block independently
+
+[The local search](branches/extending-a-given-graph-cover-to-every-scattered-coordinate.md#the-linear-solve-and-the-local-repairs) takes place after solving for the given graph measurements on the shortening. The signed constant representative certifies success on each active block. Filling all free coordinates separately accommodates wrongly assigned owners.
+
 ## December 14, 11:34 UTC · Two demand kernels checked by conjugate roots
 
 [The conjugate-root audit](branches/conjugate-root-checks-on-the-two-demand-kernels.md) keeps the two demands on the same columns. The original norm array passes. A different row set from a seventeenth power on the field or its norm-one circle gives $`35t\gt\sqrt Q`$ for a nonzero check of weight $t$. It requires a new annihilator test and more rows.

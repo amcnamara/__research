@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:34 UTC · Physical extension of an old cover
+
+[Two full kernel words](branches/extending-a-given-graph-cover-to-every-scattered-coordinate.md) can be returned from a pair covering the graph only after projection. The generated checks have separate unknown signs in one shared physical order and a labelled pad interval per prime. Even two initially vanishing padding scalars are allowed. Finding the old cover remains separate.
+
 ## December 14, 11:34 UTC · Two demand kernels checked by conjugate roots
 
 [The conjugate-root audit](branches/conjugate-root-checks-on-the-two-demand-kernels.md) bounds the loss from omitting the base field by counting its active roots. At field size 256 the common-zero guarantee after all changes rises from 32 to 39. Independent enumeration reproduces all 185 exceptional columns and both weight-three dependencies.

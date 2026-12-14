@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:34 UTC · Separate evaluation labels from witness repair
+
+[The received extension](branches/extending-a-given-graph-cover-to-every-scattered-coordinate.md) uses a named interval to locate all nonfree coordinates. It is open here whether mere unions of old-zero pads can supply enough information for a comparable witness construction without recovering the evaluation indices.
+
 ## December 14, 11:34 UTC · Two demand kernels checked by conjugate roots
 
 [The conjugate-root audit](branches/conjugate-root-checks-on-the-two-demand-kernels.md) confirms that both support and common zeros survive the stated corrections. At the first production size a different choice of rows would increase the proved minimum support from 17 to 30 while retaining the same exponent. This comparison does not implement the modified printer or obtain equal lift counts.

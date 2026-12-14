@@ -15965,3 +15965,9 @@ branches/conjugate-root-checks-on-the-two-demand-kernels.md	947
 experiments/checking_conjugate_columns_of_the_public_demand_array.py	947
 decision/conjugate-root-checks-on-the-two-demand-kernels	947
 passage/069b2df3ce0bb9ee	947
+branches/extending-a-given-graph-cover-to-every-scattered-coordinate.md	947
+experiments/extending_graph_readings_to_scattered_physical_words.py	947
+experiments/check_full_words_for_scattered_projected_covers.py	947
+lean/ScatteredOldCoverLift.lean	947
+decision/extending-a-supplied-old-cover-to-scattered-physical-demand-words	947
+passage/38f449840d7d129e	947

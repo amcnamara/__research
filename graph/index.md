@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A constructive lift to all physical coordinates](../branches/extending-a-given-graph-cover-to-every-scattered-coordinate.md) preserves every measured graph value. Neither larger control had a single physical cover among its supplied words. Both returned 32,760 covering pairs after repair.
+
 [The conjugate-root audit](../branches/conjugate-root-checks-on-the-two-demand-kernels.md) subtracts the subfield roots in the two-prime character estimate, recovers every scaled column independently and checks a separate power-17 comparison with sixteen finite poles.
 
 Family 947. [Two public score calls](../branches/a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md) with [both printed tests](../experiments/reversing_the_score_before_a_second_sat_walk.py) and [finite clock checks](../lean/TwoScoreRevivals.lean) separate a repeated phase from a reversal with real hot overlap. The latter can break the spectral premise without yielding a witness.
