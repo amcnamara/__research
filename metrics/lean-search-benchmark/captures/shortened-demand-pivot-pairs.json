@@ -1,0 +1,13 @@
+{
+  "id": "shortened-demand-pivot-pairs",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "K : Type*, inst : Field K, ι : Type*, inst' : Fintype ι\nf : ι → K, p : ι, h : f p ≠ 0\nv : ι → K, eq : ∑ i, (v i * f i) = 0\n⊢ v = ∑ i, v i • (Pi.single i (1 : K) - (f i / f p) • Pi.single p 1)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-old-demand-zeros-without-the-graph-block-partition",
+    "captured_at": "2026-12-14T11:09:40+00:00",
+    "head": "06041f9e8ab2632f564bd4ad139e65271059c3e4"
+  }
+}
