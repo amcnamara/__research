@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:54 UTC · Depth limits fair sampling at every width
+
+[The cubic output law](branches/fair-cubic-label-entropy-at-any-guard-width.md) for $d$ guard layers and success $p$ has conditional entropy at most $`(2d-1)\log(1/p)+d\log(9/4)`$ bits. At $`p=1`$ every attained label has mass at least $`2^{-d}`$. Sampling all $`2^b`$ labels uniformly at total success has exact minimum depth $b$ and minimum flag count $`2^b-1`$.
+
 ## December 14, 11:54 UTC · Adaptive dense scores and rare witnesses
 
 [A single simulated history](branches/charging-true-measurement-histories-in-a-dense-witness-computation.md) suffices with polynomially many classical feedback steps and fresh work when the true squared Schmidt tails average sufficiently small. The square root of verified probability loses at most the vector error before rounding the random draws. Two equal true output laws kept a quarter and zero of a rare verified event at the same coarse cutoff.

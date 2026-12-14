@@ -16047,3 +16047,8 @@ experiments/charging_true_measurement_histories_in_a_dense_witness_computation.p
 lean/AdaptiveVerifiedMass.lean	947
 decision/charging-true-measurement-histories-in-a-dense-witness-computation	947
 passage/536be641374dd2c9	947
+lean/FairLayerSidon.lean	885
+experiments/one_affine_slice_per_guard_layer.py	885
+branches/fair-cubic-label-entropy-at-any-guard-width.md	885
+decision/bound-cubic-output-entropy-by-the-number-of-affine-layers	885
+passage/520b1963035e387c	885

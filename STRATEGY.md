@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:54 UTC · Charge affine layers by probability
+
+[Freeze controls](branches/fair-cubic-label-entropy-at-any-guard-width.md#a-whole-layer-of-fresh-controls) in all other layers. A large intersection of the remaining affine image with the graph forces small individual label probabilities. A mixed-norm inequality charges these weights on the actual retained tapes even when the outside controls bias which labels survive.
+
 ## December 14, 11:54 UTC · Pay for the norm the sampler loses
 
 [Carry each block up to scale](branches/charging-true-measurement-histories-in-a-dense-witness-computation.md#one-simulated-trajectory) and continue with probability equal to the squared norm retained by compression. This preserves the complete accounting in the orthogonal sum of outcome histories. Use true probability for the tail term, simulated probability for the spectral charge and a single realized path for finite-bit coupling.

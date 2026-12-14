@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:54 UTC · Long ordered guard chains
+
+[The depth bound](branches/fair-cubic-label-entropy-at-any-guard-width.md) leaves arbitrary polynomial length and large depth with positive rejection open. In a sweep resetting blocks to a random common control template, each hybrid is fair. The price of crossing an invalid stretch should be compared to the dimension of the differences between nearby successful endpoints.
+
 ## December 14, 11:54 UTC · The witness mass under adaptive control
 
 [The adaptive simulation](branches/charging-true-measurement-histories-in-a-dense-witness-computation.md) can lose a whole conditional branch. Its sufficient norm bound scales with the square root of witness mass. To escape the transfer at fixed real cut rank, a proposed uniform dense computation must leave an obstacle such as genuine weighted Schmidt tails or incompatible wire orders.
