@@ -1,0 +1,13 @@
+{
+  "id": "charging-the-list-of-prefixes-to-one-auxiliary-law-at-each-depth",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem level_cap {X : Type} [Fintype X]\n    (kept : Finset X) (cover : X → ℝ) (D ρ : ℝ) (hD : 0 < D)\n    (mass : ∑ x, cover x = 1) (pos : ∀ x, 0 ≤ cover x)\n    (large : ∀ x ∈ kept, ρ ≤ 2 * D * cover x) :\n    kept.card * ρ ≤ 2 * D",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/listing-heavy-words-across-many-controlled-pairs-of-sweeps",
+    "captured_at": "2026-12-14T09:36:10+00:00",
+    "head": "215679852423395d7f3c5d39a9a8dcead085e388"
+  }
+}
