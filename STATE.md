@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:36 UTC · Receiver information at weak bias
+
+[Independent fair inputs with a late cubic parity](branches/information-received-after-a-late-cubic-parity-challenge.md) require summed quantum information cost at least $`(1/32-o(1))\beta^2 h^2`$ bits at binary input rank $h$ and signed bias $`\beta`$ with $`\log(1/\beta)=o(h)`$. The coherent return has matching order on a basis. At width $`4097`$ the tested bias $`\beta=8194/(1+4097^2)`$ gives bounds of $`0.1189724`$ and $`0.5029823`$ bits. The reference purifies the original input and every reply counts.
+
 ## December 14, 17:36 UTC · Near-linear counting proofs on even matching graphs
 
 [Near-linear counting proofs on even matching graphs](undefined) reduce the product-count gap on these inputs to a logarithmic factor. Both coordinates of a pair of carries are needed in the exchange argument. Keep the ordinary degree transfer when few new products are available. For unrestricted fresh binary gates charge the permutation proof before inferring any lower bound from the graph.

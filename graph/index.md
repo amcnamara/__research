@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Information gained by a receiver](../branches/information-received-after-a-late-cubic-parity-challenge.md), [direct state traces](../experiments/receiver_information_for_two_coherent_cubic_answers.py) and [score estimate](../lean/LateParityJointScore.lean). The return after applying a sign can cost more than the outward message on the same wires.
+
 Family 947. [Near-linear counting proofs on even matching graphs](undefined) give near-linear monomial cost and logarithmic product depth using fresh binary gates. The same cubic inputs require exponential ordinary binary polynomial calculus size. The checker verifies the complete arithmetic trace without the barrier. The 374-vertex case used 557,107 lines plus 10,098 for separate complements. A checked repair preserves every vertex degree and invalidates the proof.
 
 [The common sign comparison](../branches/counting-compatible-exposures-before-fixing-the-common-signs.md) Family 947. The same switch vector works on all exposed sets by a rank discount on positive cylinders. Independent sign and fixed-charge replays, scalar Lean checks and an explicit two-edge cut exclusion.

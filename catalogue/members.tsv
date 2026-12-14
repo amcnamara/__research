@@ -16626,3 +16626,8 @@ lean/ReorderingBinaryCountCarries.lean	947
 branches/near-linear-cubic-counting-proofs-for-the-even-matching-graphs.md	947
 decision/count-the-odd-components-with-near-linear-cubic-edge-proofs	947
 passage/68dc2e4034658941	947
+branches/information-received-after-a-late-cubic-parity-challenge.md	885
+experiments/receiver_information_for_two_coherent_cubic_answers.py	885
+lean/LateParityJointScore.lean	885
+decision/charging-information-gained-by-the-receiver-of-a-late-cubic-challenge	885
+passage/a933fefb1c0f7def	885

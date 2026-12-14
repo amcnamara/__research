@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:36 UTC · Keep both answers local during simulation
+
+[Use the density of correctness signs](branches/information-received-after-a-late-cubic-parity-challenge.md#a-cut-of-binary-rank) when amortization guarantees only accurate marginals. A selected product of signs costs at most one extra bit for answer conversion in the simulator. High degrees decay with binary rank. A signed low-degree approximation still controls mean bias, including when the simulated replies are correlated.
+
 ## December 14, 17:36 UTC · Near-linear counting proofs on even matching graphs
 
 [Near-linear counting proofs on even matching graphs](undefined) leave a logarithmic gap between the necessary number of binary products and the cost achieved with reordering. The depth bound is tight in order at bounded degree. Total gate definitions preserve the positive words. This is a proof-system result on a polynomial-time matching decision.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:36 UTC · Conditions on the incoming flags
+
+[The receiver information bound](branches/information-received-after-a-late-cubic-parity-challenge.md) matches the order of the marginal entropy price on independent input bits. The cut rank computation needs the product distribution before the fresh question. A correlated filter can change that distribution, and shared advice about the inputs can remove communication entirely. Applying this result to a general verifier would require accounting for both.
+
 ## December 14, 17:36 UTC · Near-linear counting proofs on even matching graphs
 
 Twenty-one active minutes including three on prior comparisons. Buss counting, the Krapivin–Li–Shi arithmetic abstract and Beneš routing leave a formal binary degree test. At 60 seconds parity missed 16 carry cases. The product fixed all 48 valid histories. The complete signed archive passed 1,099 labelled graphs, four full traces, four matched repairs, explicit complements and the gate clause expansions. Three Lean carry checks are axiom-free. No class consequence.
