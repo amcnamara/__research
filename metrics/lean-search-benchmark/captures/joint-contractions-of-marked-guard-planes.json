@@ -1,0 +1,13 @@
+{
+  "id": "joint-contractions-of-marked-guard-planes",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given two independent sets of normal coordinates and a list of linear contractions, show that if those contractions separate the intersection of the enlarged anchor support and the other support, then the remaining contracted support has zero intersection with the other one. For binary products sharing a signed factor, combine any collection of earlier partners without changing the common factor, and cancel all probe coefficients simultaneously.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-two-global-quadratics-across-hidden-guard-components",
+    "captured_at": "2026-12-14T12:13:51+00:00",
+    "head": "e643c2a3d85b6f9664c5a72771886539983cf6fa"
+  }
+}
