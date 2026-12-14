@@ -1,0 +1,13 @@
+{
+  "id": "four-witnesses-obstruct-a-transverse-hidden-chart",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Quadratic failure on one coordinate f : X → Bool. Four corners Par a b c d, with XOR of f a, f b, f c, f d nonzero. On each witness cell translation by z changes its value by l_i z. If XOR l_i z is zero, show no affine target chart contains all four translated points. Then for four affine normal maps show surjectivity gives a single translation.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/transporting-implicit-unique-extensions-of-the-even-matching-axioms",
+    "captured_at": "2026-12-14T17:06:34+00:00",
+    "head": "2f767d4c7aaa3ecb37649dc4204b0226fcef910b"
+  }
+}
