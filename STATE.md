@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:05 UTC · An isolated witness from sixteen changed clauses per query
+
+[One common pair of demand matrices](branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md) at `17626f45` suffices for every query to a formula. Each marked bit changes one right-side coordinate per field and sixteen signed base clauses. Both trial values pass each prime separately. The three-bit tests checked 768 individual and 1,792 conditional queries. Seven assignments passed every one of 39,588,550 base clauses. A uniform bounded-error quantum solver for forced signs here would put SAT in BQP.
+
 ## December 14, 09:07 UTC · A packet test after the equal-profile swap
 
 [Three sites touch both short packets](branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md) before the exchange of positions five and six, and none afterwards. The diagonal test therefore decides the two cases left together by signed occurrence counts. A separate literal replay extended both marker values at both fixed signs on the changed input.

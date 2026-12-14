@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:05 UTC · Can the same checked matrices serve all formulas of one size?
+
+[The affine transfer](branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md) changes just one coordinate per prime when asking a new question on a fixed formula. Compare the [fixed prime-thirteen matrix](branches/choosing-the-first-public-pair-on-a-fixed-prime-matrix.md). Test the entire formula as a choice of ternary offsets while retaining both linear support certificates. Distinguish an efficient uniform solver from advice tied to a good random draw.
+
 ## December 14, 09:07 UTC · Which tags are paired at a shift?
 
 [Terminal components](branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md) suffice for both equal-profile orders because of their final block positions. For general checks test whether the affine forms recover the ternary tag permutations on each control half. A signed packet system would avoid the need to guess that final order.

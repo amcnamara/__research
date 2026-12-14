@@ -15415,3 +15415,8 @@ experiments/check_literal_words_after_the_equal_load_exchange.py	947
 lean/ThreeRepeatedTernaryPoints.lean	947
 decision/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree	947
 passage/5c13588eb999f5f8	947
+branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md	947
+lean/AffineDemandMarker.lean	947
+experiments/check_a_live_marker_after_frozen_affine_replies.py	947
+decision/selecting-one-protected-marker-in-two-affine-demand-kernels	947
+passage/fae69285428b6399	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:05 UTC · Separate nonadaptive isolation from adaptive forced choices
+
+[Keep one draw for all histories](branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md#two-ways-to-obtain-a-witness). With earlier decisions retained, any reply at a flexible bit permits continuation. Use fresh amplification only under the per-input promise and verify the final source. Parallel one-bit queries can combine incompatible witnesses and use isolation first. The high-support reduction gives the needed simultaneous guarantee.
+
 ## December 14, 09:07 UTC · Cutting every shift
 
 [The cover of a ternary line](branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md#a-ternary-line-has-three-repeated-points) by three repeated events forces them all into its own packet. Alongside the earlier quinary test this detects short end packets by component size. Larger ones can split, but even a union of their pieces misses the two target sizes.

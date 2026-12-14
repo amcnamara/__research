@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A protected affine query](../branches/choosing-a-protected-marker-in-two-affine-demand-kernels.md) uses one change at each prime and admits both trial values in each prime separately. The common support estimate carries a whole adaptive SAT search, or parallel queries after isolation. The selector remains an assumption.
+
 Family 947. [A ternary plane and two short packets](../branches/recovering-packet-connectivity-when-both-signed-incidence-profiles-agree.md) separate the two signed profiles left indistinguishable by counts alone. The changed order admits four full signed extensions.
 
 Family 947. [The two-copy comparison](../branches/two-unsplit-fourier-preparations-on-the-signed-sat-socket-law.md) combines [the complete row orbits](../branches/the-whole-signed-exterior-word-in-a-pivot-star.md) with [finite binomial prices](../lean/UnsplitNativeEntropy.lean) and the actual signed socket conditioning. A [literal finite readout](../experiments/unsplit_mark_labels_and_native_loss_under_signed_sockets.py) tests both layouts.
