@@ -1,0 +1,13 @@
+{
+  "id": "quadratic-norm-demand",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Prove the deterministic simultaneous-zero count after removing the subfield in a quadratic norm construction. Use orthogonality with 15 characters and the multiplicative Weil estimate in the extension. Prove distance from the reverse estimate in the base field. Transfer a common zero through two supported offsets on the first two percent of each block. Bound the new length and support exponent in terms of the old length.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-deterministic-soundness-beyond-logarithmic-demand-support",
+    "captured_at": "2026-12-14T11:14:18+00:00",
+    "head": "3fa31a242460ad81d33d71de31ab9341a2f27f6c"
+  }
+}
