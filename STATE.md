@@ -4,6 +4,10 @@
 
 [With a single uniform scan](branches/what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md) every control history preserves uniformity within each parity fiber on the hot start. On a connected ring with the full registered degree this forces exponentially small witness passage for arbitrary clock lengths. On genuine lifts the same price applies after keeping the hard report and restricting to the tested nested set of active rows.
 
+## December 14, 10:03 UTC · Cubic equations decide every affine section of the product selectors
+
+[Keeping the two selector bits together](branches/selecting-an-affine-product-by-keeping-the-two-coefficient-values-together.md) decides and reconstructs products under arbitrary coefficient pins on the mixed ordered guard list with one extra quadratic. Both degrees agreed with direct truth supports on 33,791 sections. A rank-two OR example rules out defining all product selectors by quadratics in the same bits.
+
 ## December 14, 09:55 UTC · A hidden quadratic test on a list of affine guards
 
 [Two labels on the same space](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md) give a public witness for an affine guard order after arbitrary input and row mixing whenever the extra equation has no product representative modulo the displayed guards. Selector degree four exposes the missing hyperplane. After separation, paired directions and the transport lemma at 449ec8a4d keep a hit through every pin. The signed 1,793-clause examples produce 1864 and 1352. Product exceptions have a decision test, with general witness extraction still open.

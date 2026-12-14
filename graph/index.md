@@ -2,6 +2,8 @@
 
 Family 947. [Fixed random-site walks](../branches/what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md) use the [branch symmetry](../lean/RandomScanPassage.lean), [exact counts for both fixed-walk controls](../experiments/the_uniform_walk_on_four_received_syndromes.py) and [a signed port ring](../experiments/shared_ports_and_flat_native_prices_after_fixed_walks.py). The proof keeps the bound on a genuine recorded subset separate from the full repeated-mask family.
 
+[Keeping the two selector bits together](../branches/selecting-an-affine-product-by-keeping-the-two-coefficient-values-together.md) proves the cubic bound for pinned sections and checks both witness readers against full truth supports.
+
 [Find one quadratic test behind an order of guards](../branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md). A degree-four support test exposes the readout unless there is a product in its coset. Try pairs of active labels to keep the readout live. Degree-three decision survives the remaining ambiguity.
 
 Family 885. [Shared directions in the tails](../branches/shared-directions-in-the-tails-of-ordered-flags.md) charge one additional degree per dimension across all the double flags. Alternating towers separate this rank from simultaneous linearization of the written products.
