@@ -1,0 +1,13 @@
+{
+  "id": "worst-prefixes-in-a-short-coded-sat-schedule",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A binary tree combines events with probabilities x≤A and y≤B. If joint mass z≤xy+λ√(xy), 0≤λ≤δ·√(AB), prove z≤(1+δ)AB. For t≥1, 0≤h≤r, prove 2(t+1)(r−h) h^t ≤ r^(t+1) controlling the worst negative agreement at one retained tag mask.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-small-marginal-listing-on-inconsistent-code-outputs",
+    "captured_at": "2026-12-14T11:18:29+00:00",
+    "head": "f3ca3633e2b45012d0dafdf5fccd89937ed7d878"
+  }
+}
