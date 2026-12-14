@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:19 UTC · A local walk cannot supply the noisy quantum projections at vanishing total error
+
+[The fine-grid test](branches/the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md) retains the original noisy sign law. On the growing expanding family, one outer-copy group has exponentially small probability of an intermediate received loss throughout the interval from cell 2777 to 2778. Phase filters built from local reversible walk powers have a positive lower bound on the sum of the trace errors even on the true preceding states.
+
 ## December 14, 09:17 UTC · Dynamic field multiplication after real support pruning
 
 [One false switch](branches/one-false-pin-for-local-real-and-dynamic-field-tests.md) on the same prime-thirteen print survives repeated messages over any fields and local positive semidefinite tests. This works up to a fixed multiple of the cube root of the number of printed clauses. The hard inner instance uses expanding order-29 relations. The satisfying setting is still easy to find on the recovered quotient.

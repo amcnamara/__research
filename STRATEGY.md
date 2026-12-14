@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:19 UTC · Test the real incoming states at the temperature change
+
+[The half-step calculation](branches/the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md#pricing-the-incoming-states-themselves) uses total energy variance to control the curvature of one cut probability. The Gibbs mass crossing during the last half of successive steps forces a trace cost on nearly stationary directions. This argument does not require synchronization across the disjoint groups of outer queries.
+
 ## December 14, 09:17 UTC · Retain the whole conditional function
 
 [Extend from two closed domains](branches/one-false-pin-for-local-real-and-dynamic-field-tests.md#extension-kernels) by cancelling fresh incidences. This works on pins of zero signed weight and gives a common target for local functions. Decompose each term on its own domain, so multiplication uses only the support of the term and one extra name. Zero first moment on its own can fail that test.

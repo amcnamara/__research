@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:19 UTC · Nonlocal updates are still candidates for the supplied projections
+
+[The obstruction for controlled local walks](branches/the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md#from-the-stationary-cut-to-a-quantum-walk) uses a fixed group of received equations in the true signed restriction. A uniform affine solution after choosing hard rows can change many bits. Its Gibbs update needs its own comparison against that cut. An unrestricted quantum implementation remains open.
+
 ## December 14, 09:17 UTC · What can a dense affine restriction communicate?
 
 [The combined test](branches/one-false-pin-for-local-real-and-dynamic-field-tests.md#combining-the-tests) allows exact integer equations with zero expected square to enter every field. The reverse move from an arbitrary dense modular line remains unavailable. For an affine restriction in one field, a useful test is whether low-degree consequences can force other systems to remove every common local assignment.

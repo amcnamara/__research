@@ -1,5 +1,7 @@
 # Exchanging named words across the noisy SAT temperature transition
 
+[The intermediate walk test](the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md) gives a persistent cut on expanding five-use YES sources. It uses the energy of one fixed outer-copy group. Even testing the true incoming Gibbs states forces a positive total trace error for polynomial-cost local phase detection. This leaves general methods of supplying the projectors open.
+
 November 30, 2026. On the same typical noisy YES matrix, a word drawn at any of the first 2,778 temperatures has **more than 1.5% received errors** except with exponentially small probability in the number of retained equations. At every colder grid point it has **fewer than 0.11%** with the same probability qualification. The number of failed *received* equations is computable without undoing the noise, knowing a witness or running the native verifier. The resulting obstruction applies to equilibrium replica transport on the published grid, including exchanges that can modify this count by up to 1.3% of the equations. A finer grid with supplied projectors has a different guarantee.
 
 ## An observable energy gap

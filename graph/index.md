@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Intervening quantum projections](../branches/the-cost-of-local-quantum-projections-between-noisy-sat-temperatures.md) link [the noisy temperature path](../branches/exchanging-named-words-across-the-noisy-sat-temperature-transition.md) to [expanding incidence graphs](../branches/charged-small-piece-cuts-on-expanding-five-occurrence-sat-inputs.md). [Lean](../lean/LocalPhaseHalfSteps.lean) checks the scalar error and finite sum implications. The [signed walk tests](../experiments/local_walk_projections_inside_the_noisy_sat_interval.py) operate on the actual preceding amplitude vector.
+
 Family 947. [A common false pin](../branches/one-false-pin-for-local-real-and-dynamic-field-tests.md) survives real support pruning, integer tables and dynamic polynomial calculus in any number of fields with bounded local communication. Conditional extension commutes across intersecting closed supports. The reader can still find the good switch directly.
 
 [Find a retraction when the active forms mix](../branches/finding-an-affine-retraction-when-the-active-forms-mix.md). Two contraction spaces expose the missing flag together with its active forms. Resolving disjoint affine indicators leaves only the bounded core polar rank at a minimal flag. Hidden simultaneous clearance and exact quadratic vanishing data still matter.
