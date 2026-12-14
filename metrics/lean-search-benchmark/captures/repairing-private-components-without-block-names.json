@@ -1,0 +1,13 @@
+{
+  "id": "repairing-private-components-without-block-names",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem patchLocal {I R C B F : Type*} [Field F] [Fintype R]\n    (s : I → C) (t : C → B) (owner : R → C)\n    (a : R → I → F) (privateSupport : ∀ j i, a j i ≠ 0 → owner j = s i)\n    (b x : I → F) (active : B → Prop)\n    (w : R → F) (full : ∀ i, active (t (s i)) → b i ≠ 0)\n    (old : ∀ i, x i = b i + ∑ j, w j * a j i)\n    (pick : C → R → F)\n    (ok : ∀ c, (∃ u : R → F, ∀ i, s i = c → x i + ∑ j, u j * a j i ≠ 0) →\n        ∀ i, s i = c → x i + ∑ j, pick c j * a j i ≠ 0) :\n    ∀ i, active (t (s i)) → x i + ∑ j, pick (owner j) j * a j i ≠ 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/lifting-a-coloring-from-two-unpartitioned-demand-pad-unions",
+    "captured_at": "2026-12-14T11:38:54+00:00",
+    "head": "c1760f8f58cdb04564267cefb632bd9bf497a9ec"
+  }
+}
