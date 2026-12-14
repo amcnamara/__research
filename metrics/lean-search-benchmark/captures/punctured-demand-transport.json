@@ -1,0 +1,13 @@
+{
+  "id": "punctured-demand-transport",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "After tensorizing a punctured marginal transport a forbidden rectangle has sizes a,b and complement sizes u+1,v+1. Assuming 8*a*b ≤ (u+1)*(v+1) and u,v positive, prove 2*a*b ≤ u*v and deduce Hall capacities a*(b+v) ≤ (a+u)*v. When removing the sole zero vector each opposite degree is at least two.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/coupling-correct-multiplier-marginals-to-a-false-demand-cover",
+    "captured_at": "2026-12-14T09:45:41+00:00",
+    "head": "145c52fefe6b7b771a71424a306cff6244b91954"
+  }
+}
