@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 14, 10:00 UTC · Find the guard span before choosing restrictions
+
+For the [mixed one-guard reader](branches/reading-a-hidden-quadratic-test-on-ordered-guard-equations.md), compute products on the displayed row span before saturation. A unique missing coefficient direction gives a split. Once separated, use [two covering sections](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md#two-covering-sections) and transport the exact quadratic vanishing space along certified retractions. Checking one proposed translation can already encode [positive one-in-three SAT](branches/one-prescribed-translation-on-a-nested-active-slice.md) even with zero static slack. Skip that prerequisite.
+
+If products span every row, [deleting each basis member](branches/no-single-deletion-of-a-recovered-product-basis.md) can miss every promised split even on five variables. A verified opportunistic word is useful on its own input. For a guarantee, check the derivative kernel and both crossing factors through the whole path. A bound on the number of directions in one favorable plane earns investment only if the plane occurs in the public list. A legal input losing that plane or every hit after a permitted choice reopens acquisition. Continue independent lower bounds even if this succeeds. Multiple readouts and unrestricted guard interactions have different costs.
+
 ## December 14, 10:06 UTC · Price the observable in a common-zero comparison
 
 [Masking the paired evaluations](branches/how-many-joint-block-reads-can-miss-a-false-cover.md) shows a linear query requirement for multiplier oracles even with the other prime free. The proof allows coherent queries and retains the original bounded clock. The first missing transfer is a presentation of the actual normalized checks where one row depends on few hidden symbols. Keep any auxiliary matrix supplied to the solver explicit. Linear query cost alone permits polynomial computation.

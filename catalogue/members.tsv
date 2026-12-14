@@ -15623,3 +15623,4 @@ lean/MaskedMultiplierBudget.lean	947
 experiments/check_paired_block_independence_on_planted_demand_covers.py	947
 decision/testing-cross-prime-independence-on-small-sets-of-multiplier-blocks	947
 passage/bf22cecadcbb785a	947
+decision/separate-the-readout-before-closing-the-guard-equations	947
