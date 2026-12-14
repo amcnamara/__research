@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:46 UTC · What needs perfect balance in the quantum SAT score
+
+[Direction releases](branches/what-direction-only-work-retains-across-many-signed-sat-walks.md) can recover the isolated component without recovering the full state. For the [earlier native phase](branches/entropy-after-one-quantum-phase-per-signed-sat-pivot.md), test the actual optimized cost at one orientation without centering. The missing step is controlling output bias in addition to correlations at a sampled star.
+
 ## December 14, 11:44 UTC · Guard conditions across a tree cut
 
 [The tree width guarantee](branches/guarded-permissions-in-both-directions-of-a-tree-cut.md) still needs the actual presentation and a suitable decomposition. Fixed width permits acquisition on the displayed sites. A logarithmic width assumption alone does not supply this step. After one local restriction, guard coordinates can become dependent.

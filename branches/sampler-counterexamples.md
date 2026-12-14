@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Directional work through many SAT scans](what-direction-only-work-retains-across-many-signed-sat-walks.md). On the typical signed lift, a growing number of reloaded powers from one public score gives exponentially small verified mass up to 1,133 changes of temperature. The isolated spectral diagnostic can return at the next change while the earlier verified mass remains negligible.
+
 [A useful cut absent from every single deletion](one-global-quadratic-on-many-hidden-guard-components.md#a-cut-that-needs-two-basis-positions) on 48 bits leaves a maximum piece excess of two instead of at least fourteen. At 25 and 43 bits the public search list misses the original cut altogether. Its chosen four-position mask still yields a verified word using three separate tests.
 
 [Two public score calls](a-second-score-can-restore-hot-overlap-in-a-signed-sat-walk.md). Repeating the eighth-root phase gives negligible native success on the typical noisy SAT lift through two near-linear walks including coherent releases. Reversal restores some hot ground mass, which already loses on direct measurement.

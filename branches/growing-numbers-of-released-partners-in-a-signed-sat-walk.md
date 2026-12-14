@@ -1,5 +1,7 @@
 # Growing numbers of released partners in a signed SAT walk
 
+[Releasing just the direction](what-direction-only-work-retains-across-many-signed-sat-walks.md) defeats the diagonal comparison. A separate spectral proof still suppresses passage for growing schedules with bounded changes of weight.
+
 **On the typical noisy lift, even a growing number of fresh raw-partner releases leaves exponentially small native success in a positive power of the input size.** Fix $`1/5<\alpha<4/5`$, let $`\ell=\lfloor N^\alpha\rfloor`$ for $N$ exterior sites and take $k$ stages with
 ```math
  k\log N=o(\ell),\qquad \sum_{j=1}^k |t_j|=o(N\log N).

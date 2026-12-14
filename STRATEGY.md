@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:46 UTC · Keep the incoming isolated sector separate from the clock
+
+[Fourier expansion on the isolated count](branches/what-direction-only-work-retains-across-many-signed-sat-walks.md#separate-the-exact-incoming-prefixes-before-cutting-off-frequencies) bounds the incoming spectral mass before any continuous approximation. For a word-dephased start every even-translation character must be retained. Low-energy mass then stays exponentially small through arbitrarily many temperature changes.
+
 ## December 14, 11:44 UTC · Guard conditions across a tree cut
 
 [Use both directions of a cut](branches/guarded-permissions-in-both-directions-of-a-tree-cut.md#the-state-at-a-cut) to retain viable permission values. Keep quadratic evaluations for a single later test, or tensor the evaluations of a fixed number of known tests. Check compatible pairs directly at the root when only one word is required.
