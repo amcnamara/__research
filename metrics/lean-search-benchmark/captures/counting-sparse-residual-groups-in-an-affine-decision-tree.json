@@ -1,0 +1,13 @@
+{
+  "id": "counting-sparse-residual-groups-in-an-affine-decision-tree",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Lean 4.19. Let e,j,r,t : Nat, 7*e < 4*j, 2*j ≤ 2*r+3*e. If 1≤t and t≥2 implies e≥4*t, show t ≤ r. In the equality case show t=1 and (e=1 ∧ j=2) ∨ (e=2 ∧ j=4). For a family of such components plus isolated groups formalize that a global budget of at most the sum of t forces the equality case separately for every component. This will control monomial supports in a binary parity decision tree.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-adaptive-dense-binary-cuts-on-one-guarded-prime-pin",
+    "captured_at": "2026-12-14T09:24:50+00:00",
+    "head": "7c9776c4027a2ff7e19d8fac7a1a84cee9f2f8a0"
+  }
+}
