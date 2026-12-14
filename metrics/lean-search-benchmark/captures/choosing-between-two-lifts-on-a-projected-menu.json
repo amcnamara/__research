@@ -1,0 +1,13 @@
+{
+  "id": "choosing-between-two-lifts-on-a-projected-menu",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given two different lifts with the same incidence of an option under a two-bit projection, which one-bit character cuts out exactly that pair? When two or more matching components vary, do two independent realizable changes suffice to recover each label in the affine hull over the binary plane?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-duplicate-and-square-offers-under-two-supplied-parities",
+    "captured_at": "2026-12-14T16:24:22+00:00",
+    "head": "9d9e8b848eba0ad2e9c1525fe946d5108dbdb0cb"
+  }
+}
