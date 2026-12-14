@@ -1,0 +1,13 @@
+{
+  "id": "fixed-signed-copies",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For q=3 or 5 use q−1 or q signed copies of a 135-bit bundle. Complementing it gives its negative modulo q and a fixed set of variable addresses. Prove the number of positive copies gives any required coefficient, and fewer than q−1 uniform signed copies cannot encode all residues. Formalize packet link cancellation independently of its term count.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-one-physical-clause-from-a-private-demand-block",
+    "captured_at": "2026-12-14T10:22:07+00:00",
+    "head": "f70b5703727f4c47ee8b2c4d081180143766dffd"
+  }
+}
