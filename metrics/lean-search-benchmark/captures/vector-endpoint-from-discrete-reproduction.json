@@ -1,0 +1,13 @@
+{
+  "id": "vector-endpoint-from-discrete-reproduction",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given vector coefficients F on {0,...,n} with sum ‖F i‖² ≤ 1, and real Gram kernel weights W with W 0 = 1-r, sum (W i)^2 = 1-r and sum W i • F i = (1-r) • v, prove (1-r) * ‖F 0 − v‖² ≤ r * (1−‖F 0‖²) for 0 ≤ r < 1. Use in the accepted-vector contraction polynomial for ordered message checks.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-joint-message-deletions-on-a-heralded-cubic-tape",
+    "captured_at": "2026-12-14T15:56:13+00:00",
+    "head": "cf9330f759f15be74221edbefb5993d7129e3410"
+  }
+}
