@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:27 UTC · A cubic proof for odd components without odd labels
+
+[A cubic proof for odd components without odd labels](branches/a-cubic-proof-for-odd-components-without-odd-labels.md) covers matching failure after successful labelled realization and the affine span test. Earlier exits and ordinary calculus size without gates are separate. The latter has a concrete even-order test by joining two copies of a sparse incidence graph at the holes.
+
 ## December 14, 16:24 UTC · Edits that preserve a public Hall proof
 
 [The test for editing a Hall certificate](branches/which-edits-preserve-a-public-hall-refutation.md) shows how to reuse a given certificate on inputs outside the reader. It leaves acquisition on those smaller inputs open. For either signed proper cut, exactly 1,040 of 1,162 names can have signs changed independently throughout the old clauses.

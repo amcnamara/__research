@@ -16367,3 +16367,9 @@ experiments/check_the_signed_hall_refutation_after_editing_incidence.py	947
 lean/DegreeOfAnEditedHallLine.lean	947
 decision/which-edits-preserve-a-public-hall-refutation	947
 passage/c227b76e2746391e	947
+experiments/compiling_a_tutte_barrier_from_signed_graphic_menus.py	947
+lean/TaggedTutteDemand.lean	947
+experiments/check_signed_tutte_proofs_after_quotienting_choice_menus.py	947
+branches/a-cubic-proof-for-odd-components-without-odd-labels.md	947
+decision/derive-a-cubic-proof-from-the-public-graphic-barrier	947
+passage/84c290a0531facbf	947

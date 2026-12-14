@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:27 UTC · A cubic proof for odd components without odd labels
+
+[A cubic proof for odd components without odd labels](branches/a-cubic-proof-for-odd-components-without-odd-labels.md) uses a clique neighborhood to exclude every demand dummy from the Edmonds–Gallai barrier. Compute affine indicators on the original entries with one tag per place, then discharge the local products at formal degree three. The verifier checks the gate equations and polynomial trace without a graph.
+
 ## December 14, 16:24 UTC · Edits that preserve a public Hall proof
 
 [The test for editing a Hall certificate](branches/which-edits-preserve-a-public-hall-refutation.md) gives a polynomial linear test for additive changes to old clause polynomials in a fixed proof. Check every use before cancellation. The last line alone cannot certify the degree budget.

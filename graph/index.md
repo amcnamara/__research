@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A cubic proof for odd components without odd labels](../branches/a-cubic-proof-for-odd-components-without-odd-labels.md) recovers one parity from each odd component of a failed matching. Numbered files with zero odd requests and four surviving triangles give proofs at product depth one.
+
 Family 947. [The test for editing a Hall certificate](../branches/which-edits-preserve-a-public-hall-refutation.md) resolves all simultaneous deletions and all common sign changes separately for two cubic Hall proofs. Their edited words require no hidden chart for verification.
 
 Family 885. [The aligned price](../branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) uses [nonexceptional triples](../lean/AlignedCubicTriples.lean) and [intermediate entropy controls](../experiments/the_three_cheap_directions_of_a_projected_cubic_tape.py). At half-width $4097$ the normalized tail cost exceeds $4700$ on a law with previous leading term at most $4099$.

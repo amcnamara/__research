@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:27 UTC · A cubic proof for odd components without odd labels
+
+[A cubic proof for odd components without odd labels](branches/a-cubic-proof-for-odd-components-without-odd-labels.md) extends the physical proof writer through period removal and a failed nonrooted matching. A maximum matching at each single deletion locates a barrier consisting entirely of places. Four odd triangles force separate contributions across two places. On 39,865 clauses the two signs require 1,600 more clauses and one product layer each.
+
 ## December 14, 16:24 UTC · Edits that preserve a public Hall proof
 
 [The test for editing a Hall certificate](branches/which-edits-preserve-a-public-hall-refutation.md) accepts exactly the subsets of 29 deletions on each signed proper cut. Both verifiers pass on the reduced 4,500 clauses even though the public compiler declines. A same-size change restoring a matching fails on both signs at the third proof step.
