@@ -1,0 +1,13 @@
+{
+  "id": "scope-rank-after-identifying-affine-constraints",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "K : Type*, [Field K], V : Type*, [AddCommGroup V], [Module K V], [FiniteDimensional K V], S : Finset ι, g : ι → Submodule K V, A : Submodule K V ⊢ finrank K (⨆ i ∈ S, g i) + ∑ i ∈ S, finrank K (g i ⊓ A) ≤ finrank K (⨆ i ∈ S, g i ⊓ A) + ∑ i ∈ S, finrank K (g i)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-an-extending-word-at-the-hidden-horn-deletion-cost",
+    "captured_at": "2026-12-14T16:33:17+00:00",
+    "head": "45119ab177d7eba058c64b8e7aacd07f56106744"
+  }
+}
