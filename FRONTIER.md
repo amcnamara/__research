@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:29 UTC · Projection across successive groups
+
+[The two-sweep calculation](branches/testing-a-second-clean-sweep-on-a-mounted-witness.md) loses the product of two summary sizes. Repeating that global projection separately in many groups could exhaust the probability budget. Test whether complete rows can be sampled locally at every already measured group, paying a global loss only in the group containing the current prefix boundary.
+
 ## December 14, 09:21 UTC · Normalize the reverse quantum prefix by the observed traces
 
 [The local trace normalization](branches/normalizing-the-reverse-quantum-prefix-by-the-observed-traces.md) checks all 3,072 mixed entries and the three signed mounts. The damped control uses a known root and yields no new general SAT algorithm. Identical channels on fixed contexts still need their joint off-diagonal transfers.

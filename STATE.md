@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:29 UTC · Heavy words across two visits to every source bit
+
+[Two sweeps](branches/testing-a-second-clean-sweep-on-a-mounted-witness.md) allow ordinary randomized listing of heavy complete words when each pass reads the intermediate string through a reversible summary of polynomial size. The first bit can still measure Forrelation with only two states of summary, so the listing procedure uses different prefix probabilities. The clean signed control has a separate classical sampler.
+
 ## December 14, 09:21 UTC · Normalize the reverse quantum prefix by the observed traces
 
 [The local trace normalization](branches/normalizing-the-reverse-quantum-prefix-by-the-observed-traces.md) charges a reverse prefix draw by the input average of the product of its actual trace ratios times the memory dimension. With the original mixed-channel access and a supplied polynomial bound on that average, heavy prefixes remain classically accessible. A precision floor adds at most one to the budget.

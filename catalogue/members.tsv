@@ -15470,3 +15470,8 @@ experiments/contracting_complex_discarded_labels_at_a_mounted_prefix.py	947
 experiments/normalizing_reverse_traces_on_a_controlled_damping_sweep.py	947
 decision/normalizing-the-reverse-quantum-prefix-by-the-observed-traces	947
 passage/d64444098c7f7764	947
+branches/testing-a-second-clean-sweep-on-a-mounted-witness.md	947
+experiments/reversing_a_second_sweep_on_a_mounted_witness.py	947
+lean/OrderedSweepProjection.lean	947
+decision/testing-a-second-clean-sweep-on-a-mounted-witness	947
+passage/59b8cf822dcbbc85	947

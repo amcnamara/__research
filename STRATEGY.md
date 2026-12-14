@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:29 UTC · Use a dominating law to list answers
+
+[Guess the right summary](branches/testing-a-second-clean-sweep-on-a-mounted-witness.md#a-single-pass-that-covers-the-answer) in superposition. Advance both small registers at every intermediate bit. One projection gives the original matrix scaled by the inverse square root of the product of state counts. Ignoring both registers leaves enough mass for a capped list. Reversing on a known complete output samples its exact input row with inverse-polynomial acceptance.
+
 ## December 14, 09:21 UTC · Normalize the reverse quantum prefix by the observed traces
 
 [The local trace normalization](branches/normalizing-the-reverse-quantum-prefix-by-the-observed-traces.md) replaces the worst-case channel product in the prefix comparison. In a controlled damping sweep the old survival probability is exponentially small, but the new second moment is at most two on every prefix. Both statements concern the same gates.
