@@ -1,0 +1,13 @@
+{
+  "id": "decoding-the-common-and-private-coordinates-of-a-quadratic-branch",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem second_branch {X : Type} [Fintype X] [DecidableEq X]\n    (K : X → X → ℝ) (n : ℝ)\n    (self : ∀ x y, ∑ u, K x u * K u y = if x = y then n^2 else 0) (g : X → ℝ)\n    (x : X) : ∑ u, K x u * (∑ y, K u y * g y) = n^2 * g x",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-first-witness-control-with-two-dense-quadratic-shores",
+    "captured_at": "2026-12-14T09:48:25+00:00",
+    "head": "91379ab42d515d21e80603c7f7b8270fe262e275"
+  }
+}
