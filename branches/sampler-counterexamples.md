@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One native orientation on the signed SAT walk](pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md). At a fixed retained neighborhood the spin bias can be nonzero. Averaging the marks and accounting for the unselected center leaves negligible verified passage at one cold power on typical lifts.
+
 [Directional work through many SAT scans](what-direction-only-work-retains-across-many-signed-sat-walks.md). On the typical signed lift, a growing number of reloaded powers from one public score gives exponentially small verified mass up to 1,133 changes of temperature. The isolated spectral diagnostic can return at the next change while the earlier verified mass remains negligible.
 
 [A useful cut absent from every single deletion](one-global-quadratic-on-many-hidden-guard-components.md#a-cut-that-needs-two-basis-positions) on 48 bits leaves a maximum piece excess of two instead of at least fourteen. At 25 and 43 bits the public search list misses the original cut altogether. Its chosen four-position mask still yields a verified word using three separate tests.

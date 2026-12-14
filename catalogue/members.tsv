@@ -16076,3 +16076,9 @@ lean/BalancedPhysicalPlacements.lean	947
 experiments/check_how_many_placements_lift_one_demand_cover.py	947
 decision/counting-and-balancing-the-physical-placements-of-a-given-demand-cover	947
 passage/70167d05c663439f	947
+branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md	947
+experiments/one_orientation_on_retained_and_omitted_sat_banks.py	947
+experiments/passing_and_failing_orbits_of_a_single_native_sat_phase.py	947
+lean/BiasedPivotEntropy.lean	947
+decision/testing-a-single-orientation-score-on-the-signed-quantum-walk	947
+passage/fd54d7d8c486d215	947

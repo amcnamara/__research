@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 12:00 UTC · Family 947. [Bias at an omitted pivot](../branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md). Signed 503b4b18b, c65610791 and a37b20e7. Replayed 720 complex replacements, 48,960 full classes on both sign-balanced prints and the two tilt margins from signed archives. Lean 4.19 trust zero reported the usual three axioms. Draft and staged Markdown tests passed. About 14 active minutes including two on prior work.
+
 December 14, 11:56 UTC · Family 947. [The projection audit](../branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md). About 6 active minutes including one prior. Signed bc57aaa51 67a8d2617. Oseledets Theorem 2.2 supplies the single-tensor comparison. Checks passed at all 24 physical cuts of eight dense thresholds on four sites. At threshold ties the rank changes from one to four to five. Exact final TV below 0.0000000673 with bond two. Lean 4.19 at trust zero, standard axioms. Markdown passed.
 
 December 14, 11:56 UTC · Family 947, [norm graph recovery](../branches/reading-a-coloring-without-any-pad-or-block-names.md). About eight active minutes including prior search. Signed 6331f8f18, d5f46ecb1 and 7d237d5b. A clean archive matched the six matrix and word hash pairs, 413,743,177 nonzero entries including information identities and 19,493,496 nontrivial equations. The largest scaled input had 4,270,600 sites. Four Lean checks at trust zero and six staged Markdown tests passed. This is a forward witness operation on the original graph construction.

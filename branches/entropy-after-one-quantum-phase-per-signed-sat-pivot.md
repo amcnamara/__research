@@ -1,5 +1,7 @@
 # Entropy after one quantum phase per signed SAT pivot
 
+[Scoring one orientation](pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md) allows biased retained responses. Under genuine thinning a fitted fair measurement still leaves too little entropy to pass with a common phase.
+
 **Even an arbitrary complement-even phase at each original pivot leaves negligible verified passage** after a single power of length $`o(N\log N)`$ on the typical noisy signed lift. This includes the sum of both optimized orientation costs and permits different functions at every star. The thirty pairs within a pivot can be correlated. The entropy needed to lower the native score exceeds what the other incident pivots leave available.
 
 Use the [same setup](one-quantum-phase-on-each-signed-sat-pair.md#input-measurement-and-cost) as `bf7f851f9`, with $`P=59522N`$ stars and degree $`D=3571320`$. Start from the positive hot amplitudes at cell 2777 and use the 2778 uniform lazy redraw kernel with the actual noisy retained equations. Apply one diagonal unitary per original star to its sixty sites before loading the kernel. All gates commute. Linear sign characters are also allowed. Parsing, initialization, evaluation of the phases and uncomputation, the two-register walk, pivot and private completions and checking both original layouts have a polynomial clock on both promises for polynomially produced tables. Arity sixty is fixed. The upper bound allows even unpriced table choices.

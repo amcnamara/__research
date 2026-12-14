@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:00 UTC · One orientation of the native SAT score
+
+[A single native orientation](branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md) can bias a retained contact. Under genuine thinning its conditional spin bias after averaging at an unselected pivot is at most .00001748. The packed loss mean exceeds 2.81369 against a required 2.81355. This gives negligible passage on the typical signed lift for every common angle and a single cold power of length $`o(N\log N)`$, with all work and the earlier repairs.
+
 ## December 14, 11:54 UTC · Exact multiplicities on the signed base input
 
 [The physical counter](branches/how-many-signed-words-lift-one-demand-cover.md) unpacks every original SAT completion of a supplied field cover. On two equal residues all fourteen counts differ. Even sixty positives in the first pool give link factors 96 or 3,600 depending on their positions. Fixed extra clauses give every valid cover a common count, keeping both activation budgets. Four complete 3,214,074-bit words passed at least 41,213,028 clauses each. The original formula receives no equal-count claim.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:00 UTC · A common clock for two local returns
+
+[One native score orientation](branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md) does not recover a typical witness through one near-linear cold scan. For the separate [direction schedules](branches/what-direction-only-work-retains-across-many-signed-sat-walks.md), test whether a common clock can bring both isolated and touching checks down in energy at the first isolated return, 1,134 weight changes.
+
 ## December 14, 11:54 UTC · Erase the rank on a coherent solution
 
 [The physical unranker](branches/how-many-signed-words-lift-one-demand-cover.md#exact-access) writes and scores every balanced witness of a supplied field pair. Test the inverse on complete numbered words, failed controls and noncanonical auxiliary choices. A coherent inverse would have to erase the old word and leave an independent rank under a uniform amplitude law. Charge preparation of that law separately from changing representations.

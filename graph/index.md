@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One orientation](../branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md) gives local bias but leaves negligible passage under real thinning. [Scalar checks](../experiments/one_orientation_on_retained_and_omitted_sat_banks.py), [both original layouts](../experiments/passing_and_failing_orbits_of_a_single_native_sat_phase.py) and [the power inequality](../lean/BiasedPivotEntropy.lean) distinguish the uniform common-table result from arbitrary local phases.
+
 Family 947. [Prefix counts at each packet cut](../branches/how-many-signed-words-lift-one-demand-cover.md) distinguish fourteen different physical completion counts on one two-pool print. Local rank intervals make these counts equal on an augmented formula. Exact unranking and full numbered scoring pass at both activation budgets.
 
 [The projection audit](../branches/adding-true-schmidt-tails-across-noncommuting-sign-sweeps.md) splits the projection error twice, so true-state Schmidt tails add in quadrature across changing cuts. Lean proves accumulation, and the rational replay covers exact ties and noncommuting spans.

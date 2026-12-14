@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:00 UTC · Charge an orientation bias before translating the outputs
+
+[Symmetry over the raw thinning](branches/pricing-the-bias-of-one-orientation-on-the-signed-sat-walk.md#average-over-the-design-before-fixing-the-print) controls the omitted contact without imposing fairness on fixed active neighborhoods. Correcting each marginal by an independent overwrite recovers the entropy argument. This requires the intrinsic signed target law and common phase tables.
+
 ## December 14, 11:54 UTC · Pay for partial visits to each signed pool
 
 A [cut at forty signals](branches/how-many-signed-words-lift-one-demand-cover.md#the-prefix-count) sees only one incomplete visit. Count all link choices by the same ordered prefix across both arms. To keep the old satisfying set under projection, multiply link choices to six or ten and the pool binomial to 25,740 by permitting extra binary ranks. The price is linear in the printed size and the added clauses can be generated without a witness.
