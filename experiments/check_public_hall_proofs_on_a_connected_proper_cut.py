@@ -131,6 +131,10 @@ def run():
             good=fixture(k,0,sign)[3]
             r,v=check(bad,good,False)
             assert r['cut']==(k+1,k)
+    for sign in (0,1):
+        rows=encode(8,[{3,12,48,192}],sign,14)[0]
+        assert len(rows)==35 and read(rows)[0]=='outside'
+        assert compile_hall(rows) is None
     assert compile_hall([(1,2,3)]) is None and compile_hall([(0,1,-1)]) is None
 
 

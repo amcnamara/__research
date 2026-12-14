@@ -157,7 +157,10 @@ def parity(a,b):
 
 def alignment(n,F):
     """Repeat just the linear maps of choices to retain the support bases."""
-    menus,y,back = choices(n,F)
+    table = choices(n,F)
+    if table is None:
+        return None
+    menus,y,back = table
     if back is None:
         return None
     origin = roots(menus)
