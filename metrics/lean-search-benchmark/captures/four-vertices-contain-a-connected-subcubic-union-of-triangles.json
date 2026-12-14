@@ -1,0 +1,13 @@
+{
+  "id": "four-vertices-contain-a-connected-subcubic-union-of-triangles",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In an undirected simple graph of maximum degree three with every edge in a triangle, if two triangles share an edge and have distinct third vertices, prove that no edge leaves their four vertices. Thus the projected choice component fits in rank three.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-two-matching-marks-after-all-local-periods-are-removed",
+    "captured_at": "2026-12-14T16:36:22+00:00",
+    "head": "33133327210cc1391d36609c2aefa3791337395e"
+  }
+}
