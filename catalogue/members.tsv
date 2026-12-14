@@ -16637,3 +16637,4 @@ experiments/check_hidden_parity_defaults_without_the_rank_loss.py	947
 lean/RestrictingTheCleanParityComponent.lean	947
 decision/retaining-unsplit-affine-consequences-in-the-hidden-parity-witness	947
 passage/cc64f730cbcde23f	947
+archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md	045

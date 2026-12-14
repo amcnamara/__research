@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 14, 17:45 UTC · Distinguish the cost of a choice from the cost of a certificate
+
+The [closeout comparison](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md) gives two ways to test a candidate witness method. Keep the same signed reader on both arms when changing proof rules. Keep the same source state when changing who can observe an answer. Charge every new name, supplied decomposition, communication resource and success filter in its own model.
+
+For a future witness test, prefer an operation that remains valid when a third selector can affect a replaced component, or a public way to decide the required two-bit total without filling every pinned table. Require an explicit growing family missed by the current method, a clock on both answers and verification on the original input. Stop if a new graph presentation still permits arbitrary marked matching with no cheaper operation. The [whole-graph control](branches/which-matching-switches-remain-after-pinning-one-crossing.md) shows why checking all roots cannot settle this question. [Low degree with extra names](branches/near-linear-cubic-counting-proofs-for-the-even-matching-graphs.md) does not supply a general witness search.
+
+On the quantum side, identify a source that can be prepared from the formula and a verifiable output before using an information inequality toward a class decision. The [local short seed](branches/shortening-the-fresh-cubic-parity-challenge-after-the-herald.md) and the [receiver bound](branches/information-received-after-a-late-cubic-parity-challenge.md) require different challenges and communication assumptions. A dependence charge on the actual retained inputs would change that comparison. These are reopening criteria after the finite run.
+
 ## December 14, 17:40 UTC · Retain consequences before choosing a selector
 
 [Compute the affine part of the original product span](branches/affine-projections-pay-for-two-hidden-parity-selectors.md#the-local-search). Test an internal endpoint parity with the selector pinned and an external parity without the pin. If the default signs conflict locally, at most four proposed forms include one that advances the hidden rank on either outcome. The [restriction lemma](branches/affine-projections-pay-for-two-hidden-parity-selectors.md#one-restriction-gives-two-conclusions) works on affine trials even when the quadratic system has no zero.

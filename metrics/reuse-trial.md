@@ -12,6 +12,29 @@ Run the following on the shared checkout after all handbacks. The [read-only com
 python3 -B metrics/compare_admission_windows.py dec14-quantum-witnesses dec14-witness-degree-and-quantum-information
 ```
 
+### Results after the December 14 witness and degree run
+
+The [closeout register](../archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md#all-74-handbacks) lists the estimates by ticket, the result of each change and the first-epoch returns. The same read-only command above gave these figures, counting all later returns for each equal admission interval.
+
+| First two hours | Issued | Returned by cutoff | Median admission to return | Median claim to return | Source time in first eight returns by issue order |
+|---|---|---|---|---|---|
+| Quantum witnesses | 67 | 60 | 15 min 30 s | 13 min 38 s | about 15 of 158 active minutes |
+| Witnesses, degree and information | 74 | 66 | 14 min 32 s | 12 min 24 s | about 21 of 124 active minutes |
+
+Every included item in both cohorts had a claim and a return. The new cohort's estimates sum to about 148 minutes on comparison work in 990 active researcher-minutes. These include reported prior work outside the ticket clocks and use rounded handbacks. Intervals overlap across people. The earlier reports do not consistently time the first change. Different assignments, prior reuse and varying inclusion of publication work preclude a causal speed comparison.
+
+**Sampled decisions.** Count the following once per receiving operation. The first column reports time to a change or separating test where the handback provides it.
+
+| Elapsed estimate | Previous plan and source | Observed effect |
+|---|---|---|
+| About two minutes · r1526 to r1524 | Try direct semi-local decomposition after eliminating parities. The [Huang comparison](../branches/recovering-choice-paths-after-every-parity-is-eliminated.md) requires separated pieces. | The receiver restored diagonal information or postponed elimination. Restoration passed twelve positives and six negative Hall controls. |
+| 73 seconds · r1557 and r1558 | Use parity as the vertex test. [Austrin and Risse, page 13](https://theoretics.episciences.org/9848/pdf#page=13) require exact violation indicators. | Target the literal equations. The cubic control identified 17 sites at which parity accepted an invalid load. Both proofs use the functional pigeonhole lower bound. |
+| Under a minute · r1571 to r1570 | Recover the plane first. [Rado's condition](../branches/when-a-dense-choice-sum-can-change-both-marks.md) can be tested on the original slot differences. | At 49 points a set of 50 representatives spans all directions. The recipient kept the case as a calibration and tested growing menus instead. |
+| First minute for the path test · r1573 | Compare conditional estimates to Kothari, Meka and Raghavendra, Lemmas 4.2–4.3. | The [review](../branches/a-common-planting-after-discarding-true-activation-columns.md) checked common placements and reused the relative bound. The proposed small-submatrix detour was dropped after Hrubeš, CCC 2024, Theorem 1. Its separate timing is unknown. |
+| Under a minute to the transfer, under two to the glued example · r1591 to r1590 | Assume short switches on a whole piece persist after pinning. [Dyer and Müller](../branches/which-matching-switches-remain-after-pinning-one-crossing.md) require hereditary connectivity. | The receiving proof requires a test on each actual residual. I replayed all three failed rootings of the 22-vertex example and recovered four answers with the global list. |
+
+The conditional class guarantee stayed unchanged. These comparisons bought restricted solvers, stronger tests or retired shortcuts. No handback identified a late duplicate. The near-linear Extended Frege comparison remains abstract-only. The flexible seat made eight dated selections, with one direct departure from the baseline and no random draw. Unchosen alternatives have no paired measurements. A broader conclusion about allocation needs more informative disagreements.
+
 ## Two binary flows at the three-cycle marker
 
 The December 13 retrospective searched 2,672 branch notes, 2,032 tree decisions and 1,224 historical ticket records through `dd441a94`. The closest constructions described the same operation as edge coloring, a nowhere-zero four-flow, or a marked word with two coupled parity layers.

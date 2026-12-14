@@ -20,6 +20,8 @@ Reports are grouped by the mathematical question that drove the work. A report c
 
 ## SAT witnesses
 
+- [Finding witnesses, proving matching obstructions and charging quantum information](sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md) · December 14, 2026
+
 - [Exact SAT witnesses and verifier loss bounds](sat-witnesses/2026-12-06-exact-witnesses-and-loss-bounds.md) · December 6, 2026
 - [Numbered SAT clauses and verifier thresholds](sat-witnesses/2026-11-30-numbered-clauses-and-verifier-thresholds.md) · November 30, 2026
 
