@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:55 UTC · Count the affine tests after inserting unary guards
+
+[The optimal affine cost](branches/how-many-affine-tests-remain-after-inserting-unary-guards.md) charges exactly one test whenever a new plane fails to grow after quotienting by the affine rows, plus a possible constant contradiction. It is computable over all orders at bounded excess of normal dimension over polar dimension.
+
 ## December 14, 10:54 UTC · Quantum phases on individual SAT pairs
 
 [The measured walk after one phase per signed pair](branches/one-quantum-phase-on-each-signed-sat-pair.md) has negligible passage on the typical genuine lift for a single power of length $`o(N\log N)`$ at the adjacent cold weight. The calculation permits every work outcome, the earlier near-kernel repair and complementary signs. Distinct omitted partners suppress the response. The repeated cycle still passes on a positive fraction of draws.

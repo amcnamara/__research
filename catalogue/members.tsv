@@ -15794,3 +15794,10 @@ experiments/receiving_a_pair_phase_next_to_a_retained_sat_equation.py	947
 lean/OneIncidentPair.lean	947
 decision/testing-quantum-pair-phases-on-the-genuine-retained-sat-kernel	947
 passage/46343fbcecaae7d0	947
+branches/how-many-affine-tests-remain-after-inserting-unary-guards.md	947
+experiments/inserting_unary_guards_between_ordered_polar_planes.py	947
+experiments/minimizing_affine_tests_on_lifted_polar_families.py	947
+lean/InsertingUnaryGuardCost.lean	947
+experiments/checking_affine_insertion_costs_against_unary_chains.py	947
+decision/inserting-affine-rows-into-an-ordered-list-of-hidden-polar-planes	947
+passage/2493b61f27c536ea	947

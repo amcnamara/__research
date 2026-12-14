@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 10:55 UTC · Family 947. [Unary insertion](../branches/how-many-affine-tests-remain-after-inserting-unary-guards.md). About 12 active minutes including one on prior methods. Signed 80fbb9ff1, 45c85f8e8, 739b07949, 9d3da8bf6 and 39c7663ac. Clean archive, 93,507 order checks, 29,212 minima, six signed inputs, shortened prints, parity and fixed host. Two Lean 4.19 axiom-free results and both Markdown checks passed.
+
 December 14, 10:54 UTC · Family 947. [One phase per original pair](../branches/one-quantum-phase-on-each-signed-sat-pair.md). Signed c8b2686ee, 2c3ed29b8 and bf7f851f9. About nine active minutes including two on prior work. The clean archive checked 3,840 branch responses at the adjacent weights, 673 bank differences and 160 rate vectors. The two complete cycle replays again crossed the threshold on some draws. Lean 4.19 with trust zero checked the three scalar results with standard axioms. Draft and staged math checks passed.
 
 December 14, 10:53 UTC · Family 885. [Ordered support walks](../branches/short-moves-between-all-accepted-ordered-outputs.md). Eleven active minutes including one on prior work. `a43fffa7f` verifies the triangular first-hit inequality in Lean. `afbdacb00` and `571a2e30e` checked 50,176 boundary queries and 98,496 walks. `b2b5b6136` checked 48,600 suffixes, 3,000 additive gates and the literal cubic relation. `952693b9` gives both error bounds. Four archive suites, Lean trust zero and Markdown passed.

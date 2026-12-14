@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:55 UTC · Count the affine tests after inserting unary guards
+
+[Compare families by their quotient growth](branches/how-many-affine-tests-remain-after-inserting-unary-guards.md#optimization-without-a-supplied-order). Take every possible one-normal extension first. At a two-normal step, choose a cheapest representative within each family and compare those branches.
+
 ## December 14, 10:54 UTC · Trace the exterior before counting vulnerable pairs
 
 [Free Gibbs trees around omitted SAT pivots](branches/one-quantum-phase-on-each-signed-sat-pair.md#the-free-forest-comparison) separate the actual retained dynamics into branches. Their response to an incident phase can be bounded without simulating the interior. A cosine from each independent omitted partner suffices to control the sum of squared correlations. Count the complete translated event before charging the tree approximation.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:55 UTC · Count the affine tests after inserting unary guards
+
+[On one mixed system](branches/how-many-affine-tests-remain-after-inserting-unary-guards.md#order-can-cost-a-linear-number-of-tests) with no initial rank-one derivative, two polar orders can leave one or linearly many tests. The next comparison concerns affine equations coupling separate components.
+
 ## December 14, 10:54 UTC · Joint phases on a whole omitted star
 
 [The pair calculation](branches/one-quantum-phase-on-each-signed-sat-pair.md) uses independence between the thirty responses. Test a public complement-even phase on the entire sixty-site pivot, including the sum of both native orientations. Bound how much entropy a change of one endpoint measurement can remove, accounting for the external phases and any discarded pivots at the original threshold.
@@ -2305,6 +2309,10 @@ For r1444, `recovering-an-ordered-subspace-before-the-two-condition-witness-sear
 ### December 14, 10:42 UTC · A chart before satisfiability
 
 On `recovering-an-ordered-subspace-before-the-two-condition-witness-search`, 0321 supplied [the original-coordinate certificate](branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md) at `6fe1afc35`. On `keeping-a-known-test-through-two-hidden-quadratic-conditions`, 13ec accepted the chart as an alternative input for the ordered reader. The projected search and selector bound come from [the fixed-count word search](branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md) at `900c3de7e`. The successor `finding-one-public-word-under-mixed-affine-readouts-of-hidden-guards` asks for growing affine readouts. Public release comparison remains at the December 14 10:00 UTC scan.
+
+### December 14, 10:55 UTC · Charge affine equations after choosing the order
+
+On `inserting-affine-rows-into-an-ordered-list-of-hidden-polar-planes`, 0321 supplied [unary insertion](branches/how-many-affine-tests-remain-after-inserting-unary-guards.md) at `39c7663ac`. On `finding-one-public-word-under-mixed-affine-readouts-of-hidden-guards`, 13ec adopted `80fbb9ff1` for [the first recovered order](branches/recovering-an-order-before-logarithmically-many-mixed-affine-tests.md). The exact optimizer reduces two tests to one on both 239-clause signs. The successor `recovering-many-independent-polar-components-under-one-affine-mix` addresses many components. Release baseline through December 14 at 10:00 UTC.
 
 ### December 14 · Opening priorities
 
