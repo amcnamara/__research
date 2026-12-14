@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:28 UTC · Test small shifts on planted clause rows
+
+[The simultaneous factorization](branches/decision-faces-for-the-public-clause-activations.md) lets a decision body choose its shift. Test whether conditional Fourier control on the planted set can replace an additive error by a loss proportional to the mass of a partial assignment. Include zero-mass prefixes and the cost of high-degree terms.
+
 ## December 14, 16:28 UTC · A connected quotient can hide the same two bits
 
 [The terminal cut](branches/two-hidden-parities-from-a-cut-between-choice-columns.md) requires distinct projected components. On a connected graph test the row space for short supports. They include vertex cuts at bounded degree. A row that sees a hidden bit should localize the affected menus by its crossing differences. Compare the exact matching residual after permitting every local period quotient.

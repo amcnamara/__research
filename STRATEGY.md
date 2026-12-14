@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:28 UTC · Keep the precision in a common decision test
+
+[Exact factor correction](branches/decision-faces-for-the-public-clause-activations.md) turns real existence at an inverse-exponential shift into polynomial bit descriptions when width and exponent are polynomial. Charge uniform acquisition separately. The direct planted CSP lower applies to a specified gap. Even on the four-name public trial a new positive point preserves all decisions while making the minimum false loss arbitrarily small.
+
 ## December 14, 16:28 UTC · Pay for a lost mark by the component it splits
 
 Guess one terminal from each of two circuits of marks. [Minimize rank sum](branches/two-hidden-parities-from-a-cut-between-choice-columns.md#terminal-circuits) by matroid intersection. Losing one terminal leaves a full basis on that side, so any split costs strictly more connectivity than it can save. The intersection of the minimizing original spans is the desired subspace. Validate the graphic quotient separately. If only one matching component varies in two independent directions, keep its joint requirement.

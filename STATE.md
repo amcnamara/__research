@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:28 UTC · A decision test on activated zero faces
+
+[The public face test](branches/decision-faces-for-the-public-clause-activations.md) uses the violation counts on all assignments consistent with the pins. Granting Hrubeš's monotone separation theorem, a width $r$ factorization after a positive shift has exact positive rational factors of width $`r+1`$ at a dyadic shift at most half as large. The grid cost depends on width, entry magnitude and shift. Two irrational controls and 46,080 planted comparisons passed. Constructing the test remains open.
+
 ## December 14, 16:28 UTC · Recovering two unmarked parities
 
 [Two circuits on opposite sides](branches/two-hidden-parities-from-a-cut-between-choice-columns.md) expose the full hidden plane by deterministic minimum cuts of the labelled choice columns. Six projected components suffice when each triple separately carries all three nonzero marks. In dimension $h$ use two disjoint circuits of rank $h$ carried on different components. No partition or tree is supplied. The [matching step](experiments/retaining_both_marks_on_projected_choice_menus.py) retains both bits. Both signs through 142,538 clauses gave checked hits and exact exclusions on the bounded component tests.
