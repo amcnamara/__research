@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:35 UTC · One verified word with several fully mixed conditions
+
+[One-word search](branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md#cost-of-all-trials) now handles any fixed number $k$ of extra rows without a supplied order. The exponent of the input size still depends on $k$. Independent chart recovery can provide the ordered calculation before witness search. The [disjoint matching instance](experiments/disjoint_matching_tests_on_colored_choices.py) at aead36af7 has one triangular permission row per bit and one matching parity per pair of colors. Selector trees permit at most one leaf per color, and each odd matching forces an allowed pair. Thus removing the dependence of the polynomial exponent on the hidden count with a computable parameter factor would give fixed-parameter search for Multicolored Clique. This implication alone does not exclude such an algorithm. A distinct possible test is to bound the common support of all exceptional polars.
+
 ## December 14, 10:32 UTC · When the retained equations meet the phase
 
 [On the signed cycle](branches/a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md) the actual hot kernel with unused phase sites gives a mixture of opposite rotations on local tests. With active retained sites the simple characters may no longer be eigenvectors. Test a public starting phase on the real retained heat bath. Control spectral spread, the full work outcome and the probability of passing after private completion.

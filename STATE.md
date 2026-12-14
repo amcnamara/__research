@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:35 UTC · One verified word with several fully mixed conditions
+
+[The projected search](branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md) at 900c3de7e gives deterministic polynomial-time witness extraction for each fixed number of additional quadratic conditions beyond an acyclic affine guard per bit. The input and output charts can both be hidden. No bound on the number of words is needed. The two-condition reader passed the 611, 764 and 995 signed triples on both signs, where the five earlier searches declined. This is a promise on the supplied row span. No unrestricted conclusion follows.
+
 ## December 14, 10:32 UTC · A long uniform scan crosses the native cutoff
 
 [An odd sign on a cycle](branches/a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md) forces at least one failed pair. Applying a phase for each failure and running one linear power of the walk yields two limiting bands. Half the words pass the numbered verifier despite a linear number of pair failures. Direct or dephased passage is exponentially rare. A simple classical path gives a perfect assignment on the same family. The phase acts on sites missed by pruning.

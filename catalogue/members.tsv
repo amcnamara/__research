@@ -15706,3 +15706,10 @@ experiments/verified_outputs_of_a_long_scan_on_overlapping_prism_pairs.py	947
 lean/LongScanCutoff.lean	947
 decision/testing-a-long-coherent-power-on-a-signed-heat-bath-restriction	947
 passage/85bc36d0860eaa0d	947
+branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md	947
+experiments/keeping_an_extra_test_live_on_mixed_quadratic_rows.py	947
+experiments/probing_the_projection_of_a_large_guard_difference_space.py	947
+experiments/testing_two_hidden_conditions_on_signed_guarded_triples.py	947
+lean/ProjectingHiddenGuardDifferences.lean	947
+decision/keeping-a-known-test-through-two-hidden-quadratic-conditions	947
+passage/987193a3cdbe3c3d	947

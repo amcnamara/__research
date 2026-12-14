@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[A low-dimensional projection finds one word under any fixed number of fully mixed conditions](../branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md). An equation separated from the public row span becomes part of a single polynomial that stays nonzero through the remaining pins. A projection either keeps a moving product or supplies a second projection that keeps one. The exponent depends on the number of extra conditions.
+
 Family 947. [Long scan on overlapping signed pairs](../branches/a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md) uses [exact arc moments](../experiments/long_heat_bath_power_on_a_frustrated_signed_cycle.py), [classical contraction and original word scores](../experiments/verified_outputs_of_a_long_scan_on_overlapping_prism_pairs.py) and [the two native margins](../lean/LongScanCutoff.lean). The public phase has no perfect label, yet the hot walk passes asymptotically half the time. All retained equations use separate sites.
 
 Family 947. [Fixed signed clause positions](../branches/one-private-demand-block-behind-a-numbered-clause.md) transfer $`\Omega(D)`$ classical and coherent reads to the base SAT instance. Ten assignments pass, and 530 probes recover all 53 hidden multipliers in the scaled example. The required operation is feasibility of the enlarged system.

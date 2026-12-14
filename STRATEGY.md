@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:35 UTC · One verified word with several fully mixed conditions
+
+[Project the difference columns](branches/one-word-under-a-fixed-number-of-fully-mixed-quadratic-conditions.md#project-the-equations-of-a-difference-space) onto one binary functional before enumerating candidates. With $h$ unknown rows beyond a triangular space and no rank-one move, some useful projection has at most $`h2^h+h+1`$ independent bits. Either its kernel retains a moving product or its mask reveals the other projections needed to do so. Debit one unknown condition and keep the complement as an explicit acceptance test.
+
 ## December 14, 10:32 UTC · Check a local walk comparison at the scale of the score
 
 [After the full work readout](branches/a-long-walk-on-overlapping-signed-pairs-with-no-perfect-phase-label.md#why-the-work-gives-two-rotations), the angle difference of two nearby modes determines a local observable. Even when the average pair failure stays exactly half, the empirical score can separate into two bands. Charge enough joint tests to control both tails before using local averages to claim passage.
