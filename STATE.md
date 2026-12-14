@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:08 UTC · Two redraws rule out full entropy on independent blocks
+
+[Independent small blocks](branches/testing-independent-small-blocks-against-a-noisy-cubic-output.md) with arbitrary internal dependence and additive field outputs have retained input entropy at most $`b h_2(2\delta(1-\delta))+O(\log^2 b)`$ at mean relative cubic error $`\delta\le1/2`$, polynomially many blocks and choices per block, and inverse polynomial retention. At zero error and constant retention the logarithmic order is sharp.
+
 ## December 14, 17:05 UTC · Common degree for all positive shifts
 
 [The planted trial test](branches/column-degree-on-planted-trials-at-every-positive-shift.md) requires $`\Omega(N/(d\log N))`$ independent Fourier directions above degree $d$ in every selection of maximal feasible lifts of a polynomial-size common body. This holds for $`3\le d\le c\sqrt N`$, with no lower bound on the positive shift. At shift zero the unshifted count has a polynomial cubic dictionary.

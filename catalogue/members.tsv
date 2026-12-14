@@ -16518,3 +16518,8 @@ lean/ConditioningLowDegreeActivationFactors.lean	947
 experiments/check_degree_under_rare_and_null_conditioning.py	947
 decision/testing-the-fourier-degree-of-activation-factors-at-arbitrary-positive-shifts	947
 passage/3760ff62dbdd84ec	947
+branches/testing-independent-small-blocks-against-a-noisy-cubic-output.md	885
+experiments/testing_independent_small_blocks_against_a_noisy_cubic_output.py	885
+lean/CubicBlockCollision.lean	885
+decision/testing-independent-small-blocks-against-a-noisy-cubic-output	885
+passage/ee4b7b1f33d61201	885

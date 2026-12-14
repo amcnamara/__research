@@ -52,9 +52,9 @@
 
 [The rank obstruction](branches/tiny-shifts-on-the-planted-public-activation-rows.md) reaches shifts exponentially small in the square root of the number of free names. Polynomial descriptions may still have smaller margins. Determine whether tiny shifts admit a common width bound or whether high-frequency losses can be removed entirely. Unrestricted public preprocessing is also outside the face model.
 
-## December 14, 16:52 UTC · Which local sources admit the character argument?
+## December 14, 17:08 UTC · Can many output coordinates force the half rate on blocks?
 
-[Biased independent flags](branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md) now give the leading half under a retained Shannon entropy hypothesis. An arbitrary distribution on three corners of a binary square need not admit a convolution square root after translation. The assigned block trial tests whether this prevents a corresponding entropy conclusion with unrestricted dependence inside each small block. Conditional permission histories remain separate.
+[Independent blocks](branches/testing-independent-small-blocks-against-a-noisy-cubic-output.md) rule out full rate below half error. Three corners per symplectic plane make one error parity identically zero above three quarters input rate. The [individual bit argument](branches/testing-high-retained-input-entropy-on-biased-cubic-flags.md) would need more than that character for multivalued blocks. At higher noise the half-rate question remains. Affine permissions between layers have a separate test.
 
 ## December 14, 16:39 UTC · Exponential binary proofs on even matching graphs
 

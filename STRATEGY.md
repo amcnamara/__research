@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:08 UTC · Choose the redraw cut before selection
+
+[Use the first prefix whose sum has a small maximum atom](branches/testing-independent-small-blocks-against-a-noisy-cubic-output.md#two-prefixes-with-one-suffix). The previous prefix costs little retained entropy by a Fourier estimate on independent differences. Two retained redraws given the same suffix then collide rarely. Outside collisions the error difference and the two prefixes leave at most two suffix sums. For exact outputs repeat only on the collision law, charging its changed retention.
+
 ## December 14, 17:05 UTC · Count the directions after cancellation
 
 [Common column degree](branches/column-degree-on-planted-trials-at-every-positive-shift.md) is stable under conditioning on events of arbitrarily small positive mass. A vertex argument bounds how many low-degree mixtures can arise from a small space of higher coefficients. This concerns the functions of the assignment indexing the columns, distinct from the number of hidden coordinates.
