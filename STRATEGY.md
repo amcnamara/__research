@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 14, 11:21 UTC · Transfer the moment across a growing packing
+
+[The interaction picture](branches/growing-numbers-of-released-partners-in-a-signed-sat-walk.md#a-boundary-term-changes-only-one-score) makes each boundary generator see just one of the packed scores. Bound the relative rate of the whole negative exponential moment to avoid an additive tail error per ball. Cut off the sum of excess Fourier frequencies to keep the total physical evolution time short.
+
+## December 14, 11:20 UTC · Pass the signed environment between children
+
+[Use the exact prefix multiplicities at a tree join](branches/sampling-a-character-threshold-across-a-branching-cut.md#conditional-sums-at-a-genuine-join). Convolve conditional sums only after fixing compatible syndromes. In a draw contract away the sibling with its counts for the left child. Use the resulting signed left vector and residual integer rank to draw the right child.
+
 ## December 14, 11:15 UTC · Cancel old symbols on two triangles
 
 [Shortening and localization](branches/restoring-old-demand-zeros-when-graph-coordinates-are-scattered.md#locating-each-measured-direction) use the support of a nonzero old word to isolate local rows from pairs of systematic pivots. Once two triangles cancel the old symbols, their evaluation supports meet at just the required graph edge. Individual free coordinates can still be exchanged without changing any old symbol.

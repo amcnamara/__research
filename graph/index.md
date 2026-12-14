@@ -1,5 +1,9 @@
 # Mathematical dependency graph
 
+Family 947. [Growing raw partner releases](../branches/growing-numbers-of-released-partners-in-a-signed-sat-walk.md) use [the full densities](../experiments/growing_raw_partner_records_on_the_signed_sat_walk.py), [a crossing interaction](../experiments/the_first_boundary_term_in_a_signed_sat_patch.py) and [a weighted rate estimate](../lean/OnePivotInAnExponentialMoment.lean). The relative exponential moment pays for growing schedules below the four-fifths exponent from a single public phase.
+
+Family 947. [A branching cut for measured thresholds](../branches/sampling-a-character-threshold-across-a-branching-cut.md) uses [signed subtree environments](../experiments/sampling_a_character_threshold_across_a_branching_cut.py). [Two span checks](../lean/CharacterCutWitnesses.lean) support a family of pair interactions with a logarithmic tree and a quadratic increase in minimum ordered cut dimension.
+
 Family 947. [Reading the scattered graph positions](../branches/restoring-old-demand-zeros-when-graph-coordinates-are-scattered.md) uses eleven named pads in the reduced examples. The pair and triangle tests recover all nonfree positions despite independent signed permutations on the two arms.
 
 [Conditioning on the forced marker](../branches/conditioning-on-a-valid-reply-in-the-two-demand-experiments.md) tests both signed marker orientations and the doubled support denominator. With three ternary shares a public bit becomes biased by one third across the two conditioned laws, meeting the sharp bound.

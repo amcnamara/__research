@@ -15886,3 +15886,14 @@ experiments/check_demand_zeros_after_cross_block_coordinate_exchanges.py	947
 lean/PivotPairsInAShortenedDemandSpace.lean	947
 decision/recovering-old-demand-zeros-without-the-graph-block-partition	947
 passage/80f09eca6bf404fe	947
+branches/sampling-a-character-threshold-across-a-branching-cut.md	947
+experiments/sampling_a_character_threshold_across_a_branching_cut.py	947
+lean/CharacterCutWitnesses.lean	947
+decision/sampling-a-character-threshold-across-a-branching-cut	947
+passage/a781ca3378f105e2	947
+branches/growing-numbers-of-released-partners-in-a-signed-sat-walk.md	947
+experiments/growing_raw_partner_records_on_the_signed_sat_walk.py	947
+experiments/the_first_boundary_term_in_a_signed_sat_patch.py	947
+lean/OnePivotInAnExponentialMoment.lean	947
+decision/pricing-growing-numbers-of-raw-work-releases-in-a-signed-walk	947
+passage/16fa4526a6ceb86c	947

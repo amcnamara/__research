@@ -1,5 +1,13 @@
 # Research frontier
 
+## December 14, 11:21 UTC · Recompute the score between coherent powers
+
+[The measured partner bound](branches/growing-numbers-of-released-partners-in-a-signed-sat-walk.md) uses dephasing before each new load. With a clean or direction release instead, try a fresh public phase and its inverse. Check whether it restores a low-energy component, and test which restored outcomes pass the original native comparison.
+
+## December 14, 11:20 UTC · Identify which character cuts a proposal supplies
+
+[The tree construction](branches/sampling-a-character-threshold-across-a-branching-cut.md) needs an explicit layout at logarithmic width. It acquires all syndrome tests and keeps the verifier probabilities accurate on the original input. A large intersection of support spans can still conceal simple numerical structure among the signed coefficients.
+
 ## December 14, 11:15 UTC · Remove the evaluation labels from scattered measurements
 
 [Scattered coordinates](branches/restoring-old-demand-zeros-when-graph-coordinates-are-scattered.md) leave an alignment problem when the pads lose their public addresses. If the two prime arms share the physical permutation, the common-zero property of the inner codes could force an overlap of their visible graph supports. A wrong public edge name can change the observed answer.

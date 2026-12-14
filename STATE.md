@@ -1,5 +1,13 @@
 # Research state
 
+## December 14, 11:21 UTC · A growing number of SAT partner records
+
+[Releasing each actual neighbor word](branches/growing-numbers-of-released-partners-in-a-signed-sat-walk.md) gives exponentially small verified mass in a positive power of size on the typical noisy lift. From the phased hot start, total length $`o(N\log N)`$ allows $`N^\eta`$ stages at either adjacent cell for every fixed $`0<\eta<4/5`$. Work-only adaptive measurements and the original near-kernel edits are included. Direction uncomputation has a different cost.
+
+## December 14, 11:20 UTC · A branching cut for a fixed sign measurement
+
+[The tree sampler](branches/sampling-a-character-threshold-across-a-branching-cut.md) preserves interference at correlated joins, with polynomial classical TV cost for supplied logarithmic cut rank and arbitrary binary coefficients. On one- and two-site characters a tree can have width $h$ while every ordered syndrome layout has width at least $`h^2`$ for logarithmically growing $h$. This lower bound concerns the ordered representation.
+
 ## December 14, 11:15 UTC · The graph blocks can be scattered
 
 [Restoring live coordinates](branches/restoring-old-demand-zeros-when-graph-coordinates-are-scattered.md) needs named old-zero pads in a specified interval at each prime. The other coordinates can be signed and permuted independently across all remaining blocks. On the generated family every supplied word gives its old zeros in public order. The two primes share the public edge indexing.
