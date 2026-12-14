@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:45 UTC · The transcript to charge for a hidden word
+
+[The all-negative transcript](branches/charging-adaptive-guesses-on-the-all-negative-fourier-transcript.md) bounds success in an adaptive search by the reference average of its distinct proposals weighted by the sign likelihood. A two-sided comparison also prices the real cost through the first hit, with a sharp factor at equal laws. This applies to the hidden quadratic Fourier example under the parent oracle hypothesis.
+
 ## December 14, 10:44 UTC · A long power on the actual retained equations
 
 [The walk at the adjacent cold weight](branches/a-long-uniform-scan-with-phases-on-every-full-sat-parity.md) has smaller than inverse-polynomial passage on typical successful noisy lifts for a single power of length $`o(N\log N)`$. This allows a product of public phases on all full-star parities before loading the walk, preserving every work outcome. Even choosing a nearby syndrome, an arbitrary preimage and further edits under the existing allowances leaves the hit negligible. The local phase on individual literal pairs is outside this result.

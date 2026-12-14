@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:45 UTC · Pay real sign and equality calls
+
+[The real stopped-cost bound](branches/charging-adaptive-guesses-on-the-all-negative-fourier-transcript.md#if-real-trials-stop-on-success) needs an upper and lower likelihood comparison on bounded cylinders. A finite sign construction may instead give only an additive approximation. Price additive errors for the whole adaptive tree before applying the oracle result to any such construction.
+
 ## December 14, 10:44 UTC · Literal-pair phases on the real heat bath
 
 [Parity-preserving translations](branches/a-long-uniform-scan-with-phases-on-every-full-sat-parity.md#extending-the-flips-used-by-the-verifier) leave an even number of flips per packed star. A public phase on each pair of that star breaks this symmetry. Check whether tracing the other pairs suppresses each pair's correlation enough for the original score, with the true hot input, retained equations and the full work register.

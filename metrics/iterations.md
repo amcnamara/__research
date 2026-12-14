@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 10:45 UTC · Family 947. [Counting distinct adaptive guesses](../branches/charging-adaptive-guesses-on-the-all-negative-fourier-transcript.md). Ordinary proof during a missed handback selection. At 45 seconds the incorrect charge gave 17/32 against certain success. Signed a9de50715 and d988cde1. Seven Lean 4.19 declarations at trust zero, exact repeated sign and proposal controls through all four caps, clean archive and Markdown passed. About six active minutes with one prior. Carries 2fc6771d to expected costs.
+
 December 14, 10:44 UTC · Family 947. [Retained equations at the adjacent cold weight](../branches/a-long-uniform-scan-with-phases-on-every-full-sat-parity.md). Signed eb40f2807, 8a26c231a and f0b54f490. About twelve active minutes including two on prior work. The clean archive recovered the 38,760- and 51,000-clause controls and checked the spectral sum through 96 cells. Three Lean 4.19 modules built with trust zero. The four new reports used only standard axioms. Draft and staged math tests passed.
 
 December 14, 10:42 UTC · Family 947. [Certifying the original guard chart](../branches/certifying-an-ordered-guard-subspace-in-the-original-equations.md). About 13 active minutes including one on prior methods. Signed e4a16cc1b, 2cfc9c48d, 88beb1786 and 6fe1afc35. Clean archive matched all 29,212 spaces, tested kernels seven, two and four, eight signed inputs, both short verifiers, odd center and 2,048 assignments. Lean 4.19 trust zero on three axiom-free statements and both Markdown checks passed.

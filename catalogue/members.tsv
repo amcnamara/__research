@@ -15759,3 +15759,8 @@ experiments/two_continuous_clocks_for_the_retained_native_sat_walk.py	947
 lean/GaugeOnRetainedPatches.lean	947
 decision/testing-a-long-power-with-the-actual-retained-heat-bath	947
 passage/5ccc48ad11868cd4	947
+branches/charging-adaptive-guesses-on-the-all-negative-fourier-transcript.md	947
+experiments/charging_the_all_negative_fourier_transcript.py	947
+lean/AdaptiveFourierGuesses.lean	947
+decision/charging-adaptive-guesses-on-the-all-negative-fourier-transcript	947
+passage/e781aa533e4f04b0	947

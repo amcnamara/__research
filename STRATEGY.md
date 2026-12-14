@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:45 UTC · Which queries precede success?
+
+[Group sign tables by the sign replies on the negative run](branches/charging-adaptive-guesses-on-the-all-negative-fourier-transcript.md#the-all-negative-run). On each record every real successful target must occur among its proposals. A lower likelihood estimate lets us sum the work until each target would be reached in that fixed order. This keeps repeated signs, repeated guesses and variable path lengths explicit.
+
 ## December 14, 10:44 UTC · Separate a spectral edge from local propagation
 
 [Isolated retained equations](branches/a-long-uniform-scan-with-phases-on-every-full-sat-parity.md#isolated-rows-at-the-two-true-weights) can exclude a low-energy interval for any phase at the adjacent weight. Expand the two arc coefficients into continuous evolutions on the remaining spectrum. Compare a single event including all allowable translations before paying the error from truncating the evolution.
