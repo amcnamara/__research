@@ -1,0 +1,13 @@
+{
+  "id": "forcing-messages-at-every-scalar",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A three-sector projection activates another scalar on every reserved coefficient. For odd fields three and five show every private nonzero digit loses one position, and erasing any coefficient allows it. Check the mixed Fourier margins for indicators of 10,1,3 tags. Give a reduction from the old affine pair to a unique new pair and classify exactly the homogeneous choices.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-a-single-affine-lift-of-every-original-demand-cover",
+    "captured_at": "2026-12-14T11:40:58+00:00",
+    "head": "617447be729ef4e8e26e8e1693a90f0d88c3d068"
+  }
+}
