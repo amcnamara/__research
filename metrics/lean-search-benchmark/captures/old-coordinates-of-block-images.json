@@ -1,0 +1,13 @@
+{
+  "id": "old-coordinates-of-block-images",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]\n(g : V →ₗ[K] K) (N W : Submodule K V) (kill : ∀ v ∈ N, g v = 0)\n(x : V) (decompose : x ∈ N ⊔ W)\n⊢ g x = 0 ↔ x ∈ N ⊔ (W ⊓ LinearMap.ker g)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-the-old-zero-set-after-permutations-inside-each-demand-block",
+    "captured_at": "2026-12-14T10:22:41+00:00",
+    "head": "f70b5703727f4c47ee8b2c4d081180143766dffd"
+  }
+}
