@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:20 UTC · Retain the linear information charge at a rare parity bias
+
+[The joint miss estimate](branches/adding-the-misses-of-one-late-parity-challenge.md) sums the two moments before bounding interference. Use the discarded work vector in the mixed term, keep the signed observable averaged over masks and fix the cuts before the challenge.
+
 ## December 14, 17:19 UTC · Pay the error word once across all layers
 
 [Select enabled columns by weight inside each span](branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md#selecting-enabled-directions-by-weight). Edmonds’ base polytope prices a small subset with many projected values. Redrawing it under the retained law leaves a sparse list of changed sites, so the two-root test works without revealing the permissions. If the scan falls short, the omitted span is small. Freeze the last raw controls and recurse, charging the actual conditional log retention.

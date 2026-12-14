@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:20 UTC · Retain the linear information charge at a rare parity bias
+
+[The joint miss estimate](branches/adding-the-misses-of-one-late-parity-challenge.md) gives a positive floor of $`1522\beta`$ after normalizing by retention at $`\beta=2^{-256}`$ on the 4097-bit control, where the previous uniform two-list allowance is inconclusive. Choosing a cut after seeing the challenge raises the positive mass to one half on a product input.
+
 ## December 14, 17:19 UTC · Enabling versus correlating choices
 
 [Arbitrarily overlapping affine permissions](branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md) already have a depth price under noise. On full-rank examples freezing the first layer loses almost all entropy. Can the same cost be stated directly for [dependence only at enabled sites](branches/paying-only-for-dependence-on-enabled-guard-decisions.md) under a changed law, with the original mean error and no worst-case likelihood premise?

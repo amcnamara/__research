@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The joint miss estimate](../branches/adding-the-misses-of-one-late-parity-challenge.md) Family 885. Same prechallenge model and filter, one uniform classical question and local answers. A four-site state with noncommuting observables tests the mixed term simultaneously at all cuts.
+
 Family 885. [Noisy cubic depth for affine permissions](../branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md) uses a [weighted omitted-rank inequality](../lean/GuardedLayerRank.lean) and [overlapping permissions on raw control tapes](../experiments/testing_noisy_cubic_outputs_with_one_layer_of_affine_permissions.py). The depth estimate covers arbitrary biases and hidden selection.
 
 Family 947. [Four distinct menus](../branches/recovering-ports-from-four-menus-without-a-graphic-projection.md) determine connections on unequal blocks before identifying marks. A target parity resolves the cost when two readings of a clean bundle agree.

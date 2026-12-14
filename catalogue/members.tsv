@@ -16571,3 +16571,8 @@ experiments/testing_noisy_cubic_outputs_with_one_layer_of_affine_permissions.py	
 lean/GuardedLayerRank.lean	885
 decision/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions	885
 passage/149e8e26ec7b020a	885
+branches/adding-the-misses-of-one-late-parity-challenge.md	885
+experiments/adding_the_misses_of_one_late_parity_challenge.py	885
+lean/ManyLateParityMisses.lean	885
+decision/adding-the-misses-of-one-late-parity-challenge	885
+passage/8b92b9fb1ca8748b	885
