@@ -1,0 +1,13 @@
+{
+  "id": "incompatible-false-trials-on-an-activation-cube",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A family of rejected inputs has the property that for every pair the sum equals the sum of two accepted inputs. Affine constraints separating accepted and rejected inputs need an injection from the rejected family to the separating tests. Include activation-independent equalities, which vanish on every pair midpoint.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-hidden-variables-for-activation-decisions-at-every-margin",
+    "captured_at": "2026-12-14T16:49:45+00:00",
+    "head": "1c9ea55bf3858f7fb1b8a60bd00809dd2a1696a9"
+  }
+}
