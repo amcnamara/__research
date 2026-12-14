@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:31 UTC · The number of extensions before printing
+
+[Preserving a cover](branches/one-uniform-pair-for-all-clause-activations.md#two-choices-of-local-spaces) does not yet show that a sampled pair projects uniformly. Count extensions of different old covers. Test the unused evaluation row as a way to force nonconstant auxiliary terms to vanish on every cover, preserving support and both nullities. Distinguish exact multiplicity of the affine pairs from the number of complete SAT words.
+
 ## December 14, 11:30 UTC · The current limit for internal matching tests
 
 [One tested ancestor](branches/one-internal-layer-of-tested-guard-flags.md) is enough for a fixed-parameter upper bound. The chain reduction uses growing positive depth. With further ancestors, choosing a spare can affect another row through a higher tested flag. That extra constraint remains unpriced.

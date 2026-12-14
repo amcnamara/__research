@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:31 UTC · Charge the forced bit after deterministic preparation
+
+[Compile the public directions first](branches/one-uniform-pair-for-all-clause-activations.md#the-public-positions) and lift their checks against the constant coefficient in each block. The full preparation cost is polynomial without advice or soundness failures for the power guarantee. A uniform bounded-error quantum answer on forced queries is equivalent to SAT in BQP. The external premise $`P=\mathrm{BQP}`$ would then suffice for $`P=NP`$. The [random fixed pair](branches/one-fixed-pair-of-demand-matrices-for-all-formulas-of-a-size.md) still gives the separate linear guarantee.
+
 ## December 14, 11:30 UTC · Keep parity corrections available
 
 [Classify each matching row](branches/one-internal-layer-of-tested-guard-flags.md#what-the-search-guesses) by a low pair, a spare high pair or an odd set of forced high pairs. A second available pair of one marked color would contradict saturation. Two later prefix bits suffice to exclude that event.

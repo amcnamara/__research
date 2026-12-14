@@ -15950,3 +15950,9 @@ lean/OneTestedAncestor.lean	885
 branches/one-internal-layer-of-tested-guard-flags.md	885
 decision/keep-rigid-matching-products-under-one-tested-ancestor	885
 passage/abb57a193d1c510e	885
+branches/one-uniform-pair-for-all-clause-activations.md	947
+experiments/fixed_demand_activations_without_a_random_draw.py	947
+lean/FixedActivationProjection.lean	947
+experiments/check_deterministic_fixed_demand_activations.py	947
+decision/fixing-a-sound-demand-pair-for-all-clause-activations-without-a-draw	947
+passage/80721daa7b9b0dd9	947

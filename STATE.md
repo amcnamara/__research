@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:31 UTC · Every clause activation without a draw
+
+[The uniform fixed matrices](branches/one-uniform-pair-for-all-clause-activations.md) work for every formula on the given names, every history and either trial. At fixed positive integer $c$ each kernel has dimension $`N/100`$ and nonzero check weight exceeds $`N^{c/(4c+2)}/64`$. One activation changes one ternary target and one signed base literal, or four while preserving pair counts. The 1,792 three-variable queries gave 734 forced, 769 flexible and 289 empty. The single changed constant at block 39 hides the last clause of a false formula while preserving both ranks and minimum support two.
+
 ## December 14, 11:30 UTC · A tested flag can have one tested ancestor
 
 [Disjoint quadratic matching](branches/one-internal-layer-of-tested-guard-flags.md) admits deterministic $`2^{O(k\log(k+2))}(n+1)^{O(1)}`$ search on ordered unary guards whenever positive paths contain at most two tested flags. Extra high products can invalidate the terminal pruning rule. Exact prefix counts and compatible spare pairs give a complete word.

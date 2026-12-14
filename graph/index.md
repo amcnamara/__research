@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One public pair without random preprocessing](../branches/one-uniform-pair-for-all-clause-activations.md) works for every formula and all trial histories with polynomial check support. One activation costs one ternary target or four balanced signs on the original base clauses. The first bit remains an independent computational obligation.
+
 Family 885. [One internal layer](../branches/one-internal-layer-of-tested-guard-flags.md) permits deterministic matching search by testing the exact number of available high pairs in compatible prefixes.
 
 Family 947. [Dense signs at fixed real cut rank](../branches/sampling-dense-quadratic-signs-with-few-real-directions.md) use [a common suffix learner](../experiments/sampling_dense_quadratic_signs_with_few_real_directions.py) and the earlier integer measurement. The graph can be complete. The empirical panel is charged separately from the actual verified output.
