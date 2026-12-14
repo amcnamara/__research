@@ -19,7 +19,7 @@ def xor(values):
     return acc
 
 
-def restricted(p,seed):
+def restricted(p,seed,*,fixed=None):
     rng = Random(seed)
     def fresh():
         return rng.getrandbits(159)
@@ -31,6 +31,14 @@ def restricted(p,seed):
     x[2] = x[1]
     for d in range(6,p.last):
         x[d] = fresh()
+    pins = {p.last:p.k}
+    if fixed is not None:
+        # Separate physical positions can be driven by one constant input.
+        assert set(fixed)<=set(p.source) and set(fixed.values())<={0,1}
+        assert fixed.get(p.last,p.k)==p.k
+        x.update(fixed)
+        x[2] = x[1]
+        pins.update(fixed)
     for seg in p.frees:
         for d,_ in seg:
             x[d] = fresh()
@@ -51,7 +59,7 @@ def restricted(p,seed):
             if (q,e) in p.shift:
                 h = p.shift[q,e]
                 d = p.pin[e[0]]
-                law = {t:split(x[d]^1^t,q) if d!=p.last or t==p.k else [0]*q
+                law = {t:split(x[d]^1^t,q) if d not in pins or t==pins[d] else [0]*q
                        for t in range(2)}
                 x.update((i,law[0][j]^law[1][j]) for j,i in enumerate(g))
                 x.update((i,law[0][j]^law[1][(j+1)%q]) for j,i in enumerate(h))

@@ -2,7 +2,8 @@
 
 Input to observed(): a list of unpinned normalized forms and the marker form.
 The public read() entry obtains these by inverting only the ordered unit rows.
-Use on Dense, including repeated, absent or opposite columns.
+Use on Dense, including repeated, absent or opposite columns. For direct
+AffinePrint use direct=True, preserving the independent pool orientations.
 """
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -168,7 +169,7 @@ def placement(reports):
     raise ValueError("no uniform extreme on either trial")
 
 
-def observed(forms,marker,*,joiner=None,stats=None):
+def observed(forms,marker,*,joiner=None,stats=None,direct=False):
     """Read two affine systems for each marked bit. Inputs use bit zero as one."""
     if stats is None:
         stats = {}
@@ -181,12 +182,13 @@ def observed(forms,marker,*,joiner=None,stats=None):
     local = {3:[],5:[]}
     equations = {q:f(h,joiner=joiner,stats=stats.setdefault(q,{}),packet_rows=local[q])
                  for q,f in ((3,three),(5,five))}
-    groups = orient(forms,groups,marker,local,stats)
+    if not direct:
+        groups = orient(forms,groups,marker,local,stats)
     return tuple(align({q:list(numbered(equations[q],q,ids,marker,b)) for q in (3,5)},
                        partition=groups) for b in (0,1))
 
 
-def read(rows,rhs,marker,budget):
+def read(rows,rhs,marker,budget,*,direct=False):
     """True prescribed layout only. No outer cube or field moment elimination."""
     from operator import index as integer
     marker,budget = integer(marker),integer(budget)
@@ -204,4 +206,4 @@ def read(rows,rhs,marker,budget):
     if space is None:
         return None
     forms = inverse(list(diagonal(space,spec)),q,next(moduli(q)),q//64)
-    return None if forms is None else observed(forms,space[marker])
+    return None if forms is None else observed(forms,space[marker],direct=direct)

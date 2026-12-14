@@ -56,11 +56,10 @@ def one_gate():
 def torus(q,seq,p,ctrl,rng):
     """Respect the physical edge of a fixed comparison, even inside a packet."""
     fixed = [i for i,x in enumerate(seq) if abs(x)==p.last]
-    assert len(fixed)<=1
-    k = (p.sign^int(seq[fixed[0]]<0)) if fixed else 0
+    k = (p.sign^int(seq[fixed[0]]<0)) if len(fixed)==1 else 0
     d = Demands(k,spread=len(seq)-2,segments=0)
     pins = list(d.source)
-    if not fixed:
+    if len(fixed)!=1:
         d.last = d.new(0)
         d.rows[9] = (d.last if k else -d.last,3,4)
         d.L += 2
@@ -73,13 +72,14 @@ def torus(q,seq,p,ctrl,rng):
                   for row,o in zip(d.rows,d.where,strict=True)]
         d.pin = {v:rename.get(h,h) for v,h in d.pin.items()}
         pins[i],pins[-1] = pins[-1],pins[i]
-    forms,_,indices,x = restricted(d,rng.getrandbits(64))
+    constants = {pins[i]:p.sign^int(seq[i]<0) for i in fixed}
+    forms,_,indices,x = restricted(d,rng.getrandbits(64),fixed=constants)
     def keep(j):
         owner = d.owner[j//2+1] if j<2*d.n else d.where[(j-2*d.n)//7]
         return owner and owner[0]==q
     labels = [f for f,j in zip(forms,indices,strict=True) if keep(j)]
     targets = [(x[j],ctrl[abs(i)]^int(i<0))
-               for j,i in zip(pins,seq,strict=True) if j!=d.last]
+               for j,i in zip(pins,seq,strict=True) if j not in constants]
     return embed(labels,targets,rng)
 
 
