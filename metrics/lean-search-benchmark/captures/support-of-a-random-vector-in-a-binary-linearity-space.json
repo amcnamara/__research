@@ -1,0 +1,13 @@
+{
+  "id": "support-of-a-random-vector-in-a-binary-linearity-space",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a nonempty finite family of binary linear forms, each coordinate occurring anywhere is active in half the forms by translation. If each support has size at most d, the union of supports has size at most 2d. Exchange the two sums over coordinates and forms.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-affine-parity-queries-on-the-columns-of-a-public-decision",
+    "captured_at": "2026-12-14T17:16:37+00:00",
+    "head": "92a84f196fe24b71b9fd89c9334a357fdc574792"
+  }
+}
