@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 08:46 UTC · From dense modular totals to a common partial matching
+
+[Explicit window errors](branches/how-many-native-field-totals-detect-the-missing-pigeon.md) still require linearly many final affine equations on a growing graph family. The comparison gives the tester all partial matchings. One count in each field, binary and thirteen, detects through 25 pigeons. Any two such affine reports allow an omission at 26. The exposed integer Hall sum refutes immediately. The field calculation gives no unrestricted SAT lower bound.
+
 ## December 14, 08:42 UTC · Price explicit repairs at every first affine cut of a quadric
 
 [Weighted repairs on a quadric](branches/how-many-weighted-translations-does-one-quadric-pin-require.md) at `9bc9cee1` gives the exact weight degree $r$ on the extending side of every first cut of the split quadric on $2r+2$ variables. At least $`2(2^r-1)`$ explicit translations are necessary. The opposite side has $`2^r`$ missing dimensions at degree $r$ only. Both mixed pins on the linked twelve-bit example preserve the two extra degrees.

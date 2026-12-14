@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 08:46 UTC · Price reports by their support after elimination
+
+[Project dense native expressions](branches/how-many-native-field-totals-detect-the-missing-pigeon.md#which-field-changes-are-sound) before measuring the cost of a field change. On a path completed to an expander, the singleton reduction leaves just two free choices per pigeon. This forces all affine relations into the span of the demand equations, so a single common zero-sum omission tests every reported value at once.
+
 ## December 14, 08:42 UTC · Price explicit repairs at every first affine cut of a quadric
 
 [Weighted repairs on a quadric](branches/how-many-weighted-translations-does-one-quadric-pin-require.md) can use an ordered product of two-bit operators despite an exponential explicit list. The joint upper construction with 0321 has $`(3^{r+1}-1)/2`$ shifts but a linear description. Acting on fixed-degree monomials costs polynomial time. Finding good compressed operators on general mixed inputs and charging their use over a whole path remain separate requirements.

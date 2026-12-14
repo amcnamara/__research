@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Dense field reports on a wrong switch](../branches/how-many-native-field-totals-detect-the-missing-pigeon.md) require one prime-thirteen entry per twelve pigeons, rounded up, when the final comparison is exact feasibility of the reports on partial matchings. The proof permits local field changes after cancellation.
+
 [Weighted repairs on a quadric](../branches/how-many-weighted-translations-does-one-quadric-pin-require.md) forces exponential shift lists at every first affine cut of a split quadric. The explicit and compressed operators give different costs. The independent replay includes both weakened tests. Family 947.
 
 Family 947. [Aligned numbered kernels](../branches/recovering-the-relative-site-indexing-of-two-numbered-common-zero-kernels.md) recover every token pool before the common-zero test. Of the two quinary exchanges only the second admits an opposite word.

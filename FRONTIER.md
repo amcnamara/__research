@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 08:46 UTC · Real capacity after the modular reports
+
+[Separate the final matching test from its inputs](branches/how-many-native-field-totals-detect-the-missing-pigeon.md). A short list of required residues over two fixed fields still accepts a proper partial matching. The next operation to compare is an unbranched real relaxation on the actual Boolean clauses, with neither the pigeon demands nor the wire names supplied. The earlier signed reader and the explicit Hall algorithm remain available.
+
 ## December 14, 08:42 UTC · Price explicit repairs at every first affine cut of a quadric
 
 [Weighted repairs on a quadric](branches/how-many-weighted-translations-does-one-quadric-pin-require.md) rules out shortening an explicit shift certificate by changing the affine normal on a split nonsingular quadric. In a separate seven-bit example, even constant first moments and certified transport of every participating shift leave two missing quadratic dimensions. Keep the affine second-moment test.

@@ -15337,3 +15337,8 @@ experiments/check_static_rows_after_two_weighted_pins.py	947
 lean/WeightedPairPin.lean	947
 decision/how-many-weighted-translations-does-one-quadric-pin-require	947
 passage/a67cd53ee07e2b3e	947
+experiments/combining_dense_window_errors_at_a_pigeonhole_pin.py	947
+lean/OmittedPigeons.lean	947
+branches/how-many-native-field-totals-detect-the-missing-pigeon.md	947
+decision/count-dense-affine-answers-before-the-pigeonhole-capacity-test	947
+passage/214cf4721bfe3fa3	947
