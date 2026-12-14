@@ -1,0 +1,13 @@
+{
+  "id": "lifting-binary-vertex-indicators-on-twin-holes",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For neighbor list L of distinct edges, Poly denotes Boolean polynomial functions in BinaryPinSubstitution. Given all distinct incident conflicts PC B D (x_i * x_j) and length L + 1 ≤ D, derive both PC B D (exactOneViolation L + empty L) and PC B D (exactOneViolation (vertical L :: L)) where vertical L is one plus the parity load. Connect the dynamic degree transfer to all doubled perfect matching axioms.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-ordinary-binary-polynomial-calculus-on-even-matching-graphs",
+    "captured_at": "2026-12-14T16:31:01+00:00",
+    "head": "4f94693b6b7c9c58f9b874a4fcd1ab68407c3037"
+  }
+}
