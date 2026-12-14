@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Independent group reversals](../branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md) preserve the recoverable old pair up to one sign on ordered generated kernels. A singleton old row in the smaller test permits an invisible flip.
+
 Family 947. [The three-bit certificate and the sharp five-bit input](../branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md) support the joint one-condition result. A pair sum can work when every vector of the chosen basis fails.
 
 [Seven directions per plane complete the hidden product case](../branches/seven-directions-per-plane-for-one-hidden-quadratic-test.md). Rank-one steps preserve a triangular guard span with at most one exception. One trial plane has a triangular kernel and at most seven nonzero displacements modulo periods. On either covering section just one known quadratic remains.

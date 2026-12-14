@@ -15642,3 +15642,9 @@ experiments/three_bits_for_the_earliest_guard_plane.py	947
 lean/ThreeBitsForAGuardPlane.lean	947
 decision/finding-a-triangular-derivative-kernel-inside-a-large-direction-space	947
 passage/a12e9d8b383040be	947
+branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md	947
+experiments/calibrating_independent_signs_in_two_ordered_demand_quotients.py	947
+experiments/check_independent_group_signs_across_two_quotient_layers.py	947
+lean/RigidityFromTranslatedEvaluationPairs.lean	947
+decision/recovering-calibration-when-the-demand-groups-have-independent-signs	947
+passage/239d81e28471ad75	947

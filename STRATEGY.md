@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:17 UTC · Fit arbitrary linear maps on the upper alphabet
+
+[The translated-point argument](branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md#a-base-linear-map-on-the-evaluation-alphabet) forces a common extension multiplier on the old-zero positions, even if the selected points are irregular. Triangle relations propagate it to every graph block. The upper standard units and the unrotated lower layer then orient one another. This handles generated draws with the internal order supplied.
+
 ## December 14, 10:17 UTC · Sharpness of the joint three-bit bound
 
 [Project the derivative column](branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md#why-three-bits-suffice) at the earliest coordinate in the fixed forms. It suffices that one useful plane be small. With two extra products a column in the projection kernel can have rank two, so excluding rank one alone no longer justifies the count.

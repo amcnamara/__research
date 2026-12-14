@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:17 UTC · Losing the order within each block
+
+[Signed calibration](branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md) uses the public upper units to recover the original old symbols. With only ordered blocks, try spanning the contributions of all linear maps of both evaluation alphabets into the physical blocks. The decision to test is whether this suffices for the old pair’s exact joint zero set under independent changes of coordinates.
+
 ## December 14, 10:17 UTC · Sharpness of the joint three-bit bound
 
 [The formal projection](branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md#formal-scope) certifies the search bound in the joint one-condition proof once the hidden order supplies the distinct labels and the vertical line has no nonzero column. For the second hidden condition, check the case without lower-rank directions first.

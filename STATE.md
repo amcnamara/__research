@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:17 UTC · A common sign for the old pair
+
+[Calibrating the ordered kernels](branches/calibrating-a-reversed-sign-at-every-ordered-demand-group.md) recovers the old component of a supplied word pair up to one overall sign on every generated amplified graph draw. Independent reversals of the 133-site groups can be removed except at individual local units, which never alter that component. The homogeneous check matrices and the public block and coordinate order remain premises. The five-block example with an isolated old row fails the same test.
+
 ## December 14, 10:17 UTC · Sharpness of the joint three-bit bound
 
 [Three bits are necessary](branches/three-bits-for-the-first-coordinate-of-a-guard-plane.md#sharp-dimension-and-a-failed-basis) on one five-variable span. The only plane giving a nonzero direction has seven classes besides periods. All three basis vectors can fail, as they do on two signed inputs. A pair sum succeeds on both.
