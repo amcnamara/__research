@@ -1,0 +1,13 @@
+{
+  "id": "partitioned-vertex-with-one-of-three-port-sets",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem partitionedVertex {R ι : Type*} [CommRing R] [CharP R 2]\n    (Q C : AddSubgroup R) (p : ι → R) (s t u : Finset ι)\n    (sep : Disjoint s t)\n    (pairs : ∀ i j, i ≠ j → p i * p j ∈ Q)\n    (last : ∀ q ∈ Q, ∀ k, q * p k ∈ C)\n    (one : 1 + ∑ i ∈ s, p i + ∑ j ∈ t, p j + ∑ k ∈ u, p k ∈ C) :\n    indicator (∑ i ∈ s, p i) (∑ j ∈ t, p j) (∑ k ∈ u, p k) ∈ C := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-even-matching-indicators-before-the-size-transfer",
+    "captured_at": "2026-12-14T16:28:45+00:00",
+    "head": "7ab10c72fa8a46127d04fd1531cf7c90f267890e"
+  }
+}
