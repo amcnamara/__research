@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:02 UTC · Separate a partial cubic output from a retained amplitude
+
+[Joint projections](branches/how-many-message-projections-can-pass-the-same-cubic-herald.md) keep the full successful vector including private work. The next comparison changes what the verifier observes. Retain the input field element and only a binary quotient of the cube. Test a subfield kernel against a transverse choice of the same dimension.
+
 ## December 14, 15:59 UTC · Free variables on the satisfiable parity branch
 
 [The free-variable calculation](branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md) separates the order cost on the actual four-hole primaries. At cap three pure lex misses 33 minimal leaders in each sign even with three added bits. This leaves a general witness transfer open.

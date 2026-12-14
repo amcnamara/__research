@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Ordered projection checks](../branches/how-many-message-projections-can-pass-the-same-cubic-herald.md) use [a discrete endpoint estimate](../lean/CubicRetainedEndpoint.lean) and [300 exact Gram rows](../experiments/discrete_gram_controls_for_ordered_cubic_messages.py). [Signed subsets](../experiments/signed_subsets_in_a_cubic_transmission_test.py) keep the full successful vector after all double tests and erase it under simultaneous projection.
+
 Family 947. [The free-variable calculation](../branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md) extends the good-pin comparison by a cap identity and gives the signed lex separation before gate expansion.
 
 Family 947. [Select a row basis and independent zero factors together](../branches/forced-triples-and-sparse-choice-paths-on-a-parity-quotient.md) on forced triples with a three-slot cut bound. Separate restoration covers sparse rooted paths.

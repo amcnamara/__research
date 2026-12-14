@@ -16285,3 +16285,9 @@ branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md	947
 experiments/checking_free_slack_and_lex_on_the_satisfiable_parity_child.py	947
 decision/free-boolean-coordinates-on-the-satisfiable-parity-branch	947
 passage/ce366945d0a6b13b	947
+branches/how-many-message-projections-can-pass-the-same-cubic-herald.md	885
+experiments/signed_subsets_in_a_cubic_transmission_test.py	885
+lean/CubicRetainedEndpoint.lean	885
+experiments/discrete_gram_controls_for_ordered_cubic_messages.py	885
+decision/testing-joint-message-deletions-on-a-heralded-cubic-tape	885
+passage/49de70163c2a81e8	885

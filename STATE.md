@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:02 UTC · How many quantum sends a joint test must cover
+
+[The simultaneous check](branches/how-many-message-projections-can-pass-the-same-cubic-herald.md) has threshold of order $`\min\{n,\sqrt{n\log b}\}`$ for $n$ sends at a cut with inverse-polynomial success in field width $b$. This uses equality of unnormalized successful vectors. Every proper test can preserve a normalized conditional state while simultaneous insertion erases it. The number of required tests can still be exponential.
+
 ## December 14, 15:59 UTC · Free variables on the satisfiable parity branch
 
 [The free-variable calculation](branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md) confirms the satisfiable lower bound at `519943176` and gives every filtered proof space after affine slack mixing. Both four-hole signed primary systems have last fall degree three and pure lex solving degree four. The public witness remains easy to recover.

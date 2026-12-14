@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:02 UTC · Keep the herald amplitude in the comparison
+
+[Ordered projection checks](branches/how-many-message-projections-can-pass-the-same-cubic-herald.md) give a bounded polynomial on the disk. Apply discrete reproduction to its coefficients to price the error on simultaneous projection. Signed subsets encoding the OR approximation dual then test this bound on actual wires with private work retained.
+
 ## December 14, 15:59 UTC · Free variables on the satisfiable parity branch
 
 [The free-variable calculation](branches/free-boolean-coordinates-on-the-satisfiable-parity-branch.md) allows an exact reduced basis check even in a non-graded order. Keep the degree-compatible hypothesis for the step from last fall and reduced basis degree to solving degree.

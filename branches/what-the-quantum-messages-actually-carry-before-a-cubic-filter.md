@@ -1,5 +1,7 @@
 # What the quantum messages actually carry before a cubic filter
 
+[Larger insertion tests](how-many-message-projections-can-pass-the-same-cubic-herald.md) have a sharp order for inverse-polynomial success if the full unnormalized successful vector is preserved. Three wires already defeat testing each pair.
+
 The [coherent continuation bound](what-crosses-a-cut-before-the-cubic-tape-is-read.md#model-and-price) charged each transmitted register by its dimension. One can instead pay for an occupied subspace and add the probability outside it to the squared tail budget. The coefficient is sharp even for a product input. Retrospective tests of the accepted output fail on a round trip with just **two messages per cut**. Restricting those tests to compatible final records gives a positive result.
 
 ## True incoming marginals
