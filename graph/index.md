@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Tiny shifts on public activations](../branches/tiny-shifts-on-the-planted-public-activation-rows.md) preserve an exponential nonnegative rank bound in the square root of the ambient length. The test compares actual forced trials.
+
 Family 885. [Measured cubic verification with unknown errors](../branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md) compares [preselection prices, covering and Walsh counts](../experiments/testing_hamming_errors_in_the_second_cubic_coordinate_on_a_tree.py). [The sparse Fourier bound](../lean/CubicErrorFourier.lean) checks the algebraic cancellation of the vertical subspace size.
 
 Family 947. [Exponential binary proofs on even matching graphs](../branches/why-an-even-matching-graph-can-require-exponential-binary-proofs.md) answers the existence question on page 38 of Austrin and Risse. Four permutations and a deleted hole give connected balanced bipartite examples of degrees three through five. The full parity system accepts and one extra edge supplies an exact matching.

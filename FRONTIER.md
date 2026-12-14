@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:42 UTC · Look below the planted shift threshold
+
+[The rank obstruction](branches/tiny-shifts-on-the-planted-public-activation-rows.md) reaches shifts exponentially small in the square root of the number of free names. Polynomial descriptions may still have smaller margins. Determine whether tiny shifts admit a common width bound or whether high-frequency losses can be removed entirely. Unrestricted public preprocessing is also outside the face model.
+
 ## December 14, 16:41 UTC · Unknown error positions and biased flags
 
 [An affine series of independent biased flags](branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md#independent-biased-flags) can pass a cubic test with a fixed relative error below half only exponentially rarely when its largest unfiltered input mass has nearly the uniform exponent. Can the same restriction use high retained Shannon entropy at nonnegligible success? A uniform input with constant second output succeeds half the time already at the middle radius on odd field dimension.

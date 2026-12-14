@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:42 UTC · A small shift on genuine forced trials
+
+[Weighted cut exposure](branches/tiny-shifts-on-the-planted-public-activation-rows.md) gives nonnegative rank above $`2^{mz}`$ for shifts $`2^{-6mz}\le\epsilon\le1`$ at $`N\ge m^2 2^{2^{25}z}`$ free names and sufficiently large planted size $m$. Every false trial has a true sibling. Every required compatible mask forces a unique full word. The two finite signs gave 2,520 false rows and 322,560 exact violation counts.
+
 ## December 14, 16:41 UTC · Unknown errors in measured cubic verification
 
 [Only the retained error entropy](branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md) is needed to extend the measured tree and path costs. With retained input entropy $H$, error entropy $h$ and $`g=1+\log_2(m/p)+h=o(H)`$, the unfiltered tree cost is at least $`(3/2-o(1))pH\log_2(H/g)`$. A separate affine rank test with $V$ possible errors and $`H=b-o(b)`$ requires $`b-\log_2 V-o(b)`$ vertical directions for $`\log_2 V\le(1-\delta)b`$ at fixed $`\delta\gt0`$. Linear hashing supplies the matching leading rank for coverage.

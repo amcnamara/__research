@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:42 UTC · Use only frequencies visible after each exposure
+
+[The residual graph argument](branches/tiny-shifts-on-the-planted-public-activation-rows.md) keeps one injection for all candidate factors. Charge low-frequency errors relative to the mass of an exposed answer and retain the entire high-frequency cost, even at zero mass. Pruning limits the cut count to a constant times the square root of the planted size per exposed edge. The result excludes normalized activation tests with the stated margin on forced inputs.
+
 ## December 14, 16:41 UTC · Move the error into the offset
 
 [Classify successful words by their error](branches/testing-hamming-errors-in-the-second-cubic-coordinate-on-a-tree.md#why-the-prices-stay-unconditioned). For each offset run the exact tree code with the same unfiltered edge prices. Scale thresholds with the rarity of that offset and average the actual prices before bounding them. One unknown bit error can span the entire field under linear closure. In the separate affine support calculation use the Fourier support of the union of vertical cosets to cancel the size of the vertical space.
