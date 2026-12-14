@@ -1,0 +1,13 @@
+{
+  "id": "reproducing-local-powers-with-a-signed-coordinate-kernel",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Under a bound on the combined support, a locally independent uniform law integrates the reproducing polynomial for one target cylinder. Exhibit the cancellation when one coordinate lies outside the query and prove that two coprime masses give an integral common law of mass one.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/coupling-complete-prime-witnesses-on-small-shared-sets",
+    "captured_at": "2026-12-14T09:25:32+00:00",
+    "head": "7c9776c4027a2ff7e19d8fac7a1a84cee9f2f8a0"
+  }
+}
