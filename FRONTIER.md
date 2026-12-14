@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:17 UTC · When one flag must be cleared first
+
+[The simultaneous proof](branches/finding-an-affine-retraction-when-the-active-forms-mix.md#why-only-the-core-polars-remain) uses the ability to clear a flag while leaving every other bit alone. In a nested presentation, a later flag may be cleared only once its predecessors are zero. Test whether the public affine labels still give a safe first pin without computing a translation for every proposed label. Compare the cost of supplying the translation with that of finding one word, and check which degree allowance survives a whole path.
+
 ## December 14, 09:16 UTC · Distinguish estimating a prefix from producing a list
 
 [The reset probe](branches/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records.md#how-much-sign-access-actually-suffices) has only two possible outputs even when estimating a tap is expensive in the oracle model. A list containing both suffices. A transfer to ordinary SAT still needs explicit public signs and enough probability on verified source words. The mixed parity result applies to one ordered pass.

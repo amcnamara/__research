@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:17 UTC · The active forms can mix with a hidden flag
+
+[One witness from mixed quadratics](branches/finding-an-affine-retraction-when-the-active-forms-mix.md) at bf6e70acf no longer requires invariant activation spaces. Assume that each hidden flag can be cleared separately and that the old solution set has no affine move and only a bounded number of quadratic relations. The exact public degree-two space then suffices to choose an affine restriction at every step. The deterministic reader solved two 1,975-clause signs in eight steps and rejected both 1,959-clause controls. The earlier separated filter also worked on those positives. No arbitrary SAT algorithm follows.
+
 ## December 14, 09:16 UTC · Mixed records after overwriting a source bit
 
 [Restricting the reverse draw](branches/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records.md) to a compatible parity class reduces the second moment from 256 to four on a measured eight-bit control. For a growing family the factors are exponential and constant respectively. With all labels ambiguous, one tap can measure Forrelation of two arbitrary supplied sign tables. The resulting promise bound concerns ordinary sign queries. Both signed physical controls still have direct classical solutions.

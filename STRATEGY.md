@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:17 UTC · Preserve the active forms together with the flag
+
+[Two contractions](branches/finding-an-affine-retraction-when-the-active-forms-mix.md#a-polynomial-list-containing-this-space) reveal an enlarged space even when the active forms alone are lost. Simultaneous affine tests recover indicators of individual values on that space. Resolve which indicator, if any, becomes one after a translation. At a hidden flag with minimal old constraints and then fewest neighbors, those trials remove all product polars. The old bound suffices to solve the remaining equations. The [odd private block procedure](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md) provides a complementary first step on two checked inputs with no offered affine move.
+
 ## December 14, 09:16 UTC · Select a record before reversing a prefix
 
 [One ordinary initial draw](branches/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records.md#reversing-inside-the-compatible-class) specifies a class of possible discarded labels. When the classes are equal or disjoint, sample a label uniformly, reverse the fixed-label operation and score the whole effect. The second moment pays the class size times the fixed-label trace bound. No sampling from an initial distribution conditioned on a rare class is required.

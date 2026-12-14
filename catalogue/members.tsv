@@ -15437,3 +15437,8 @@ experiments/pricing_a_prefix_at_mixed_parity_resets.py	947
 lean/SingleHistoryPrice.lean	947
 decision/listing-mounted-prefixes-after-overwrites-with-mixed-parity-records	947
 passage/ee5bc5cedb863b6f	947
+branches/finding-an-affine-retraction-when-the-active-forms-mix.md	947
+experiments/check_public_translations_after_resolving_flag_values.py	947
+lean/ResolvingMixedFlagLabels.lean	947
+decision/finding-a-public-affine-fold-without-an-invariant-activation-space	947
+passage/7039e291fa08aef3	947
