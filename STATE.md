@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:46 UTC · One guard per variable survives every affine retraction
+
+[Two covering sections](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md) describe an unknown ordered one-guard system. Any legal affine retraction preserves this description. With a separate quadratic readout, compute the vanishing quadratics once by degree-three polynomial calculus and transport them along the entire chosen path. An uncertified second restriction can lose a necessary relation.
+
 ## December 14, 09:44 UTC · Two requirements on one active flag
 
 [Weighted moment spans](branches/one-readout-above-two-affine-guards.md) give actual ordered witnesses at bounded branching depth. A seven-bit system first needs degree three with one such flag. A balanced binary tree of them can force linear degree for a single pin even with reuse of earlier deductions.

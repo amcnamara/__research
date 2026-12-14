@@ -15534,3 +15534,9 @@ experiments/check_two_affine_guards_and_a_single_readout.py	885
 branches/one-readout-above-two-affine-guards.md	885
 decision/two-guards-above-a-single-affine-readout	885
 passage/388823590b6be8c3	885
+branches/keeping-the-readout-live-through-mixed-affine-restrictions.md	947
+experiments/transporting_readouts_under_public_affine_retractions.py	947
+experiments/checking_a_mixed_guard_path_without_translations.py	947
+lean/CoveringAffineSections.lean	947
+decision/transporting-guarded-evaluation-spans-through-mixed-readout-restrictions	947
+passage/5f14f0231dd995e6	947

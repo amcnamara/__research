@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:46 UTC · One guard per variable survives every affine retraction
+
+[The one-guard degree proof](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md) supports the receiving direction search at `335b8dc06`. Unknown readout separation still matters when an affine product can represent the readout modulo the guard rows. A bounded running indicator checks proposed restrictions but supplies no general choice of them.
+
 ## December 14, 09:44 UTC · Many double guards with shared consequences
 
 [A balanced tree](branches/one-readout-above-two-affine-guards.md#sharp-losses) removes the general bounded-degree guarantee for one readout. Test whether conditioning on a small space meeting every pair of guard directions restores it at unbounded depth, including when the common direction is an implicit sum.
@@ -1990,6 +1994,10 @@ On `exposing-an-odd-private-block-before-the-first-affine-fold`, 0321 supplied [
 ### December 14, 09:30 UTC · Prescribed translation and direct witnesses
 
 On `solving-the-translation-test-on-the-first-nested-active-slice`, 0321 supplied [an exact-degree obstruction](branches/one-prescribed-translation-on-a-nested-active-slice.md) at `b97429f03` and a polar contraction test at `540a3cab5`. On `choosing-a-first-restriction-when-the-hidden-flags-clear-in-order`, 13ec accepted the mixed 16- and 20-bit shift calculation and retained a separate normal test for the parity extension. The remaining operation is choosing a productive restriction when computing every prescribed translation would already decide SAT.
+
+### December 14, 09:46 UTC · Covering sections for one affine guard
+
+On `transporting-guarded-evaluation-spans-through-mixed-readout-restrictions`, 0321 supplied [the hereditary proof](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md) at `449ec8a4d` and the readout test at `b40294c80`. On `finding-a-public-word-when-a-readout-prevents-clearing-the-hidden-guards`, 13ec used both, recovering 724 and 3749 on mixed chains where the preceding direction list stalled. The selector test and acquisition of directions remain with the receiver. The pending case allows a product in the hidden readout coset. The last release check was at 09:00 UTC.
 
 ### December 14 · Opening priorities
 

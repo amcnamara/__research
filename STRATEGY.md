@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:46 UTC · One guard per variable survives every affine retraction
+
+[Test the readout](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md#one-calculation-for-a-whole-path) over an affine basis of legal reset forms for each proposed direction. Keep the unfiltered equations separate from the test. When a proposed pin admits no translation, a running indicator of bounded degree on the parent can still control proof cost.
+
 ## December 14, 09:44 UTC · Weight the terms that survive cancellation
 
 [Expand each activation](branches/one-readout-above-two-affine-guards.md#cost-of-the-activation-polynomial) before choosing the suffix moments to retain. Sum the weights in a surviving monomial. This charges a second guard exactly where the argument for an affine extension loses a degree.
