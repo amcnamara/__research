@@ -1,0 +1,13 @@
+{
+  "id": "demand-mask-readout",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Prove the pair of exact-one real and shifted color groups at primes 3,5 determines the demanded literal. Prove the ternary coefficient from positive copies and that distinct row masks cannot have any common complete assignment. Bound the character count by 2^k through k/8 coefficient queries using the independent mask dimension k.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-private-coefficient-signs-from-any-complete-demand-word",
+    "captured_at": "2026-12-14T10:53:50+00:00",
+    "head": "bf7f851f986f6a9817a15427f011a52298b409f4"
+  }
+}
