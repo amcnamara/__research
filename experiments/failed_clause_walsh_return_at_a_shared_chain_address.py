@@ -253,9 +253,9 @@ def path_term(tests, ternary, subsets):
     return x, value
 
 
-def classical_bit(rows, tests, bits):
+def classical_bit(rows, tests, bits, terminal=0):
     """Fixed fair-bit clock. The mean of twice the bit minus one equals
-    2^(n-k) times the original return probability, k=ceil(log2(9^m)).
+    2^(n-k) times the terminal probability, k=ceil(log2(9^m)).
     """
     base = 3**len(tests)
     z = bits((base*base-1).bit_length())
@@ -264,6 +264,7 @@ def classical_bit(rows, tests, bits):
     phase = 0
     for sign, code in zip((1, -1), divmod(z, base)):
         x, t = path_term(tests, code, (bits(len(c)) for c in tests))
+        x ^= terminal
         phase += sign*(failed(rows, x)+2*chain(tests, x)+int(t == -1)*2)
     return int(phase % 4 == 0) if phase % 2 == 0 else bits(1)
 
