@@ -40,17 +40,19 @@ def propose(n,R):
                 yield v
 
 
-def selector_space(n,F,*,early=False):
+def selector_space(n,F,*,early=False,cap=4):
     """Detect a hidden hyperplane using B(s,t) f(x) f(x+s) in coefficient PC.
 
     A list of at most cubic initial rows suffices. After echelon insertion
-    multiply every row of degree below four by each selector variable.
+    multiply each row of degree below the cap by each selector variable.
     """
     m = len(F)
     small = terms(n,3)
-    cols = terms(m,4)
+    if cap<3:
+        raise ValueError('selector rows require degree three')
+    cols = terms(m,cap)
     pos = {w:i for i,w in enumerate(cols)}
-    lower = len(terms(m,3))
+    lower = len(terms(m,cap-1))
     shift = [[1<<pos[t|a] for t in cols[:lower]] for a in units(m)]
     def product(X,z):
         p = 0
@@ -109,13 +111,13 @@ def factors(n,f):
         return D,E
 
 
-def product_finder(n,F):
+def product_finder(n,F,*,cap=4):
     """Under the triangular promise find an actual product on any affine slice.
 
     Pins are pairs (coefficient mask, required parity). The zero product and
     affine functions are products. Use a pin to exclude zero when necessary.
     """
-    full,extend = selector_space(n,F)
+    full,extend = selector_space(n,F,cap=cap)
     def find(pins=()):
         span = extend(full.copy(),((mask<<1)|bit for mask,bit in pins))
         if 0 in span:
@@ -136,9 +138,9 @@ def product_finder(n,F):
     return find
 
 
-def product_basis(n,F):
+def product_basis(n,F,*,cap=4):
     """A basis in row-selector coordinates, with checked affine factors."""
-    find = product_finder(n,F)
+    find = product_finder(n,F,cap=cap)
     out = []
     for _ in range(len(F)):
         for normal in kernel(len(F),[c for c,_ in out]):
