@@ -1,0 +1,13 @@
+{
+  "id": "reversing-blockers-on-positive-ancestor-paths",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Depth order puts increasing even depths before decreasing odd depths. For ordered roles with selected depths p+1 and q+1, prove depth order reverses on the predecessor depths q,p. Use this and the reversed positions of blockers to prove passing to prefixes cannot introduce a positive-path collision under equal path-head profiles.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-disjoint-terminal-matchings-on-unary-guard-forests",
+    "captured_at": "2026-12-14T11:01:28+00:00",
+    "head": "a590a7f59feb34ff1284b7864b46924e515f052b"
+  }
+}
