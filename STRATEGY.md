@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:13 UTC · Recovering a cyclic choice after parity elimination
+
+[Include the images of squared operators plus themselves](branches/solving-a-mixed-ladder-after-all-edge-parities-are-gone.md#the-actions-to-compute) when using the preserver of the binary polar span. A crossed seam makes all commutators vanish. Intersecting wedge supports after squaring still exposes a common line even with many disjoint swaps.
+
 ## December 14, 16:12 UTC · Compare simultaneous polar equations after the projection
 
 [Quotient verification](branches/what-a-cubic-verifier-can-still-charge-after-erasure.md) can lose pairwise incidence bounds. Test three translates before charging for missing coordinates. For distinct labels assigned to one prefix row, all listed suffix totals use the same affine directions. Count the ordered tuples with common suffix across all totals once.

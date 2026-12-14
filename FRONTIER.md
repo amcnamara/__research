@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:13 UTC · Recovering a cyclic choice after parity elimination
+
+[The line test](branches/solving-a-mixed-ladder-after-all-edge-parities-are-gone.md#reproduction-and-uptake) can decline a ten-rung permutation with only scalar preservers, even when the rungs give a word. Before eliminating parities the [graphic comparison](branches/which-graphic-menu-differences-allow-an-actual-choice.md) has access to the full difference columns. Its extension to an extra hidden parity concerns that earlier input.
+
 ## December 14, 16:12 UTC · Test higher entropy after an aligned erasure
 
 [The quotient bound](branches/what-a-cubic-verifier-can-still-charge-after-erasure.md) charges two units of squared tail divided by retention per bit above the erased dimension. With the subfield itself erased, test whether exceptional lines account for all cheaper mass and whether the slope above that dimension rises to three. Preserve the causal communication price.

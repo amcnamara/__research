@@ -16329,3 +16329,9 @@ experiments/the_visible_cube_after_erasing_a_field_or_a_complement.py	885
 lean/CubicFrobeniusPlane.lean	885
 decision/pricing-erased-output-directions-in-the-cubic-entropy-test	885
 passage/a11ca9cea9fde034	885
+branches/solving-a-mixed-ladder-after-all-edge-parities-are-gone.md	947
+experiments/recovering_an_affine_line_before_decoding_a_switched_ladder.py	947
+experiments/check_signed_ladders_with_and_without_rung_swaps.py	947
+lean/SwappedLadderPreservers.lean	947
+decision/finding-the-common-direction-without-listing-all-rank-two-selectors	947
+passage/3e4b8ca12a56eb2d	947

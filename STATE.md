@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:13 UTC · Recovering a cyclic choice after parity elimination
+
+[Compressed cubic ladders](branches/solving-a-mixed-ladder-after-all-edge-parities-are-gone.md) with crossed closing edges or disjoint adjacent rung swaps admit a deterministic polynomial witness procedure. It recovers at most three linear forms, then tries both values. On both 66,469-clause positives the surviving line yielded a word. Both opposite demands were empty.
+
 ## December 14, 16:12 UTC · Which cubic directions are erased
 
 [The partial cubic verifier](branches/what-a-cubic-verifier-can-still-charge-after-erasure.md) keeps $x$ and a quotient of its cube. At field width $`b=2d`$ for odd $d$, erasing the subfield admits $d$ bits on a product input. Erasing a noncube multiple instead forces summed squared input and message tails of at least $`(3/2)pH-o(bp)`$ for inverse-polynomial retention $p$ and sublinear record and rank costs, where $H$ is retained entropy. The coefficient is sharp.
