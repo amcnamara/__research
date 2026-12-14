@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:38 UTC · Exponential matching refutations on connected cubic graphs in characteristic two
+
+[The cubic matching construction](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) answers the even-order existence question of Austrin and Risse (§6.3) for their perfect matching indicators. On connected simple cubic graphs with exactly two vertices left unmatched by a maximum matching, ordinary polynomial calculus can require linear degree and exponential monomial size over characteristic two. The construction has bridges. This is a proof-system result. The class question stays open.
+
 ## December 14, 16:30 UTC · Public collisions measure a necessary cost
 
 [The heralded output test](branches/detecting-cubic-information-cost-from-visible-collisions.md) applies to fresh independent runs of the aligned cubic tape. A rank drop on the public quadratic detects a shared exceptional line. Small collision probability forces a cost in the hidden joint records, transmission or initial tails. At half-width $511$ an analytic polynomial attempt budget certifies $`\Delta/p\gt100`$ under open flags, no continuation and rank one. Unknown sparse supports can hide a linear separation from polynomially many measurements.

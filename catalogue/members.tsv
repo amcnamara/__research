@@ -16404,3 +16404,8 @@ experiments/what_two_visible_cubic_labels_can_certify.py	885
 lean/ObservableCubicCover.lean	885
 decision/detecting-the-cubic-information-cost-from-heralded-output-collisions	885
 passage/0af4596dc3499d54	885
+branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md	947
+experiments/cubic_regular_matching_from_the_twin_hole_loads.py	947
+lean/CubicMatchingPortSums.lean	947
+decision/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two	947
+passage/a52ef73d7cfe5406	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:38 UTC · Exponential matching refutations on connected cubic graphs in characteristic two
+
+[The cubic matching construction](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) passes all local Boolean and vertex equations on graphs through 1,430 vertices. A parity solution there violates 17 indicators. The proof reaches maximum degree three, where the triple term first appears. General proof systems with extension gates remain outside the lower bound. Matching itself remains polynomial-time decidable.
+
 ## December 14, 16:30 UTC · Compare public samples with coherent preparation
 
 [Independent measured attempts](branches/detecting-cubic-information-cost-from-visible-collisions.md) can distinguish the concentration statistic at a cost of order $`\sqrt{k}/p`$ for large enough contrast at scale $`1/k`$. A separate comparison needs the purification and inverse of an original attempt, including its failure and all work. Price both sparse collision detection and a matching obstruction with those same operations.

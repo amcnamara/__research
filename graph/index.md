@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The cubic matching construction](../branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) Family 947. Verify twin-hole indicators and complete a path replacement with odd attachments. At maximum degree three the linear degree and exponential size lower bounds hold even with matching deficit two.
+
 Family 885. [Observable collisions](../branches/detecting-cubic-information-cost-from-visible-collisions.md) use [one record entropy charge](../lean/ObservableCubicCover.lean) and [matched public histories](../experiments/what_two_visible_cubic_labels_can_certify.py). The hidden chart is unnecessary when the public vector map can be evaluated.
 
 Family 885. [Joint disclosure on a measured cubic tree](../branches/charging-only-joint-record-information-on-a-cubic-tree.md) uses [the cost of selecting a private tuple](../lean/SelectedTreeRecords.lean) and [conditional edge tables on masked arms](../experiments/charging_only_joint_record_information_on_a_cubic_tree.py). A fixed number of record reads can miss all of the retained information.

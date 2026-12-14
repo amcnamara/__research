@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:38 UTC · Exponential matching refutations on connected cubic graphs in characteristic two
+
+[The cubic matching construction](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) keeps the exact indicator when an old incident list is partitioned at a path vertex. Use three permutations, copy the horizontal variables on both sides of the twin construction and put one minus the local load on a vertical edge. Affine pullback transfers degree. Apply the size theorem on the final edge variables because substitution can expand monomials.
+
 ## December 14, 16:30 UTC · Pass from a latent record to observable collisions
 
 [Cover each record fractionally](branches/detecting-cubic-information-cost-from-visible-collisions.md) by lines of compatible inputs. Divide each label probability by its whole collision neighborhood mass. Summing over one line costs at most one. Conditioning on an unknown record then costs a relative entropy rather than requiring access to the record.
