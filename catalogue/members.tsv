@@ -15389,3 +15389,8 @@ experiments/sampling_a_prefix_through_shared_coherent_memory.py	947
 lean/SharedMemoryEffect.lean	947
 decision/estimating-mounted-witness-prefixes-with-a-shared-quantum-register	947
 passage/a74f149f7beaee27	947
+branches/recovering-the-multipliers-in-the-two-quotient-support-test.md	947
+experiments/mixing_the_lower_and_upper_checks_at_different_public_pivots.py	947
+experiments/recovering_rotations_of_a_truncated_quotient_from_ordered_checks.py	947
+decision/recovering-the-multipliers-in-the-two-quotient-support-test	947
+passage/1899613f4898eada	947

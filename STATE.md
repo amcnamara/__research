@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:02 UTC · Which multiplier ambiguity survives the ordered support test?
+
+[The independent multiplier audit](branches/recovering-the-multipliers-in-the-two-quotient-support-test.md) determines the whole multiplier space on ordered generated checks. At the maximum complete degree the uncertainty is one common scalar. A nonempty partial coefficient reduces it to a base-field scalar. The old part of a supplied kernel word can therefore be recovered without a graph or seed.
+
 ## December 14, 09:01 UTC · Reading the source after coherent reuse of memory
 
 [One work qubit](branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md) carries the clean success from $1/1024$ with fresh coins to $1/2$ on a ten-variable unique witness. Direct propagation still gives the same distribution. A logarithmic quantum register survives the general ordered sweep without defeating classical listing of heavy source words. Even discarded labels are permitted when the two controlled actions can be compared and the product of the trace losses stays polynomial.

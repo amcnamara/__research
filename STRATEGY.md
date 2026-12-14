@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:02 UTC · Which multiplier ambiguity survives the ordered support test?
+
+[The independent multiplier audit](branches/recovering-the-multipliers-in-the-two-quotient-support-test.md) requires every power-basis multiple. At three and five a false multiplier passed both monomials using an old row and failed both additional tests. The actual reader includes these tests. A physical transposition preserved distance but lost admission.
+
 ## December 14, 09:01 UTC · Sample the diagonal and evaluate one mixed entry
 
 [Reverse the positive effect](branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md#reverse-diagonal-sampling) on the shared memory. Branch with weights proportional to the child traces, counting a failed trial as zero. Two old indices determine an off-diagonal entry by matching the discarded labels in both contexts. Contraction bounds the second moment by the memory dimension times the product of local trace bounds. Coherent swaps attain this cost.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:02 UTC · Which multiplier ambiguity survives the ordered support test?
+
+[The independent multiplier audit](branches/recovering-the-multipliers-in-the-two-quotient-support-test.md) keeps deterministic support separate from the probability of false covers. It recovers the old part of each word under the ordered construction. Finding a pair with no common zero remains open.
+
 ## December 14, 09:01 UTC · Discarding the old bit can break the proposal
 
 [Resetting each target](branches/estimating-mounted-witness-prefixes-with-a-shared-quantum-register.md#estimator-and-sharp-second-moment) gives an exponential second moment even for a known output. This limits the present proposal only. Check whether public information about the equality of discarded records can restrict the reverse draw, including its normalization and lost ranks. The all-input SAT preparation remains open.
