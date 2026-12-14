@@ -1,0 +1,13 @@
+{
+  "id": "public-activation-projection",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For any vector x of public activation directions, an arbitrary product of local field spaces with no nonzero constant word at either prime cannot absorb the repeated activation column. Prove injectivity after taking the local quotient and global old checks. Then prove existence of a no-common-zero pair for all fixed activation and live reply histories if and only if existence before adding the local spaces.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/fixing-a-sound-demand-pair-for-all-clause-activations-without-a-draw",
+    "captured_at": "2026-12-14T11:25:28+00:00",
+    "head": "3ede3a39ce3d9cfa5fe13d23a487bb633f9327ba"
+  }
+}
