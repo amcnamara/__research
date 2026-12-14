@@ -1,0 +1,13 @@
+{
+  "id": "lost-polar-under-one-affine-pin",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a Boolean alternating bilinear form B and a linear form L with L d = true, prove that B vanishes on ker L times ker L iff B is the wedge of L and the contraction B d. For a product polar that stays nonzero and whose contractions lie in a local subspace P, prove both product normals belong to P.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-new-affine-links-after-one-hidden-coordinate-is-lost",
+    "captured_at": "2026-12-14T11:50:15+00:00",
+    "head": "db16b567eda438c3f736653ae85a1748abb92249"
+  }
+}
