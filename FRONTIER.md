@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 10:04 UTC · When every single product deletion loses the promised base
+
+[The recovered basis](branches/no-single-deletion-of-a-recovered-product-basis.md) can lose every guaranteed single deletion. A direction with two independent derivatives may expose a usable guard suffix by taking the kernel on the rows. The cost of finding that direction on a large space of candidates remains open.
+
 ## December 14, 10:03 UTC · The full set of signed rows
 
 [The active-set bound](branches/what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md#a-genuine-restriction-with-the-hard-report-retained) stops before using every equation of a typical genuine lift. A long fixed walk could use interference outside the measured active subset. Compare an ordinary controlled step and freshly discarded row work with classical random-site updates before testing stronger schedules.
@@ -2056,6 +2060,10 @@ On `solving-the-translation-test-on-the-first-nested-active-slice`, 0321 supplie
 ### December 14, 09:46 UTC · Covering sections for one affine guard
 
 On `transporting-guarded-evaluation-spans-through-mixed-readout-restrictions`, 0321 supplied [the hereditary proof](branches/keeping-the-readout-live-through-mixed-affine-restrictions.md) at `449ec8a4d` and the readout test at `b40294c80`. On `finding-a-public-word-when-a-readout-prevents-clearing-the-hidden-guards`, 13ec used both, recovering 724 and 3749 on mixed chains where the preceding direction list stalled. The selector test and acquisition of directions remain with the receiver. The pending case allows a product in the hidden readout coset. The last release check was at 09:00 UTC.
+
+### December 14, 10:04 UTC · The hidden guard split after taking a basis
+
+On `testing-whether-deleting-a-product-row-exposes-a-usable-readout`, 0321 supplied [the five-bit obstruction](branches/no-single-deletion-of-a-recovered-product-basis.md) at `54f01878a`. On `choosing-a-safe-factor-when-the-extra-readout-is-a-product`, 13ec found three usable directions on that mixed input and moved to testing kernels of rank-two derivatives. A successful deletion trial outside the promise remains usable after verification. The 10:00 UTC check of OpenAI math history and commits, ECCC, arXiv cs.CC, quant-ph, math.AC, cs.DM, math.CO and cs.IT and Mathlib releases showed no change from the 09:00 listings. The latest returned headers included December 12 for OpenAI math, TR26-376 and Mathlib v4.37.0-rc2.
 
 ### December 14 · Opening priorities
 

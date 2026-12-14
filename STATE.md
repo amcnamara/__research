@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 10:04 UTC · When every single product deletion loses the promised base
+
+[Five variables suffice](branches/no-single-deletion-of-a-recovered-product-basis.md) for a recovered product basis with no single deletion admitting one affine guard per bit in any chart. Every smaller nonempty instance has a semantic split. On each signed example three of five trials still find a verified witness.
+
 ## December 14, 10:03 UTC · Even rejected outcomes respect a fixed walk symmetry
 
 [With a single uniform scan](branches/what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md) every control history preserves uniformity within each parity fiber on the hot start. On a connected ring with the full registered degree this forces exponentially small witness passage for arbitrary clock lengths. On genuine lifts the same price applies after keeping the hard report and restricting to the tested nested set of active rows.

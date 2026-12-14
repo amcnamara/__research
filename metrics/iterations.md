@@ -1,5 +1,7 @@
 # Iteration ledger
 
+December 14, 10:04 UTC · Family 947. [Deleting a recovered product row](../branches/no-single-deletion-of-a-recovered-product-basis.md). About 17 active minutes including two on prior work. Signed a9f5e5c7d, f779b798a and 54f01878a. Clean replay of the five-bit example, 65,870 four-bit candidate spans, two 150-clause signs, both original probes and shortened endpoints, central parity and 2,048 host checks. Lean 4.19 trust zero for three finite table results and both Markdown checks passed.
+
 December 14, 10:03 UTC · Family 947. [A fixed heat bath on numbered words](../branches/what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md). Signed 5037212b3, 8ae93822c and 67e3ff3f. About fifteen active minutes including two on prior methods. A clean archive matched 576 direct comparisons, six printed controls, a compressed full-degree template of 416,654 pivots and the signed survival suite. Lean 4.19 trust zero checked the two covariance statements using standard axioms. Draft and staged math tests passed.
 
 December 14, 10:03 UTC · Family 947. [Keeping the two selector bits together](../branches/selecting-an-affine-product-by-keeping-the-two-coefficient-values-together.md). About 11 active minutes including one prior. Code `34a6fdc0c`, proof `f5a7965a`, parent `c4f0b3353`. A clean replay found 22,984 hits and 10,807 misses. Both direct degree closures agreed on every section. Four hits and four misses on the outside grid. The unpinned linear mask keeps its previous bound.

@@ -15593,3 +15593,8 @@ experiments/selecting_an_affine_product_with_cubic_coefficient_equations.py	947
 experiments/check_product_selectors_by_duality_on_every_coefficient_flat.py	947
 decision/selecting-an-affine-product-by-keeping-the-two-coefficient-values-together	947
 passage/95ee1c09d9344137	947
+branches/no-single-deletion-of-a-recovered-product-basis.md	947
+experiments/deleting_a_product_from_a_mixed_guard_basis.py	947
+lean/DeletingProductRows.lean	947
+decision/testing-whether-deleting-a-product-row-exposes-a-usable-readout	947
+passage/6e95ee5adac2d678	947

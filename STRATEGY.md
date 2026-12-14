@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 10:04 UTC · When every single product deletion loses the promised base
+
+[Single-row omission](branches/no-single-deletion-of-a-recovered-product-basis.md#other-combinations-and-the-public-reader) can be tried before factor restrictions. A decline gives no contradiction. On the five-bit example there are seven good hyperplanes in the failed basis, all using a pair of rows.
+
 ## December 14, 10:03 UTC · Test the real improvement on each recorded branch
 
 [Retaining the work](branches/what-a-fixed-site-walk-can-read-on-a-signed-sat-restriction.md#what-the-rejected-outcome-measures) changes how often a branch occurs. It can leave almost the same conditional pass probability throughout. Price a fresh row load, a reset and a longer coherent power separately before using an exponential change in a trigger rate to claim an advantage.
