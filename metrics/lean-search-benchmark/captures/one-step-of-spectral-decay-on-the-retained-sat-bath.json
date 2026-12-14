@@ -1,0 +1,13 @@
+{
+  "id": "one-step-of-spectral-decay-on-the-retained-sat-bath",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a real inner product space and bounded linear H,Q,W on it, assume j‖Qx‖² ≤ ⟪Qx,H(Qx)⟫, Q is orthogonal, Q(H x) = Q(H(W x)) (band condition), ‖Q(H x)‖ ≤ c ‖Q x‖ at the maximizing state x with c≤j, ‖Q(H y)‖ ≤ M ‖y‖ and ‖W x‖²=‖Q x‖²+‖W x - Q x‖². Prove (M²+(j-c)²)‖Q x‖² ≤ M²‖W x‖² for nested energy thresholds.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-spectral-edge-with-correlated-phases-and-all-walk-outputs",
+    "captured_at": "2026-12-14T11:00:00+00:00",
+    "head": "5cb194907e2f697570172795b61604b80a2579dc"
+  }
+}
