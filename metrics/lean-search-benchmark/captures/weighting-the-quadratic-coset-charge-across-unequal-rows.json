@@ -1,0 +1,13 @@
+{
+  "id": "weighting-the-quadratic-coset-charge-across-unequal-rows",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "[Fintype α], w K M D : α → ℝ pointwise nonnegative, ∀ a, (M a)^2 ≤ K a * (M a + D a). Show (∑ a, w a * M a)^2 ≤ (∑ a, w a * K a) * ((∑ a, w a * M a) + ∑ a, w a * D a). Then use a lower bound L ≤ ∑ a, w a * M a to prove L ≤ A + √(A*B) with A = ∑ a, w a * K a, B = ∑ a, w a * D a.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-translated-gap-images-instead-of-crossing-records",
+    "captured_at": "2026-12-14T15:49:47+00:00",
+    "head": "8c593941fee0f43218c2e740ff2aca9a3783bb74"
+  }
+}
