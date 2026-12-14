@@ -1,0 +1,13 @@
+{
+  "id": "nonzero-prefix-odds-on-reoriented-guards",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a fixed suffix let each position in a physical prefix carry positive rational odds one_i/den_i ≤ 1/2 and value in {disabled,zero,one}. Disabled positions have all den_i possible control weights. Show that 2^(number of ones) times product weight of all controls realizing the physical prefix is at most product of denominators. Also prove complementing the controls to enforce one_i ≤ den_i/2 transforms x_i=z_i g_i to x'_i=x_i XOR flip_i*g_i and preserves the inverse.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-only-the-dependence-of-biased-guard-choices",
+    "captured_at": "2026-12-14T12:06:01+00:00",
+    "head": "c7bae7e6b8f797c4039674f72a807effa6b2d889"
+  }
+}
