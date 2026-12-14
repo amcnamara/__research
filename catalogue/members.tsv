@@ -16539,3 +16539,9 @@ experiments/check_two_shared_selector_sites_at_a_hidden_horn_budget.py	947
 lean/PairPropagationInAnActivatedParityList.lean	947
 decision/keeping-shared-selectors-consistent-in-a-hidden-parity-witness	947
 passage/1cf771f611eb876f	947
+branches/common-signs-after-exposing-the-planted-edges.md	947
+experiments/common_signs_after_a_conditional_cut_exposure.py	947
+lean/CommonSignsOnPlantedActivationTrials.lean	947
+experiments/check_both_public_readings_of_a_signed_placement.py	947
+decision/choosing-common-literal-signs-after-exposing-private-assignment-positions	947
+passage/7f009549872e890b	947

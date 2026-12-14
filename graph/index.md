@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One choice of literal signs](../branches/common-signs-after-exposing-the-planted-edges.md) gives three-quarter degree up to a logarithm for every polynomial-size common lift on the fixed-charge public queries. The companion controls cover residual cut starts and simultaneous sign failures.
+
 Family 947. [Two selectors per endpoint component](../branches/when-two-selectors-share-a-parity-component.md) permit a propagation test after a rank cover. The measured loss is zero on growing forced paths. The unpinned counterexample isolates an unbounded cost for this cover.
 
 Family 885. [One late cubic parity](../branches/one-late-parity-of-the-cube-with-only-local-answers.md), [weighted rectangles](../lean/LateCubicParity.lean) and [ordered observables on correlated flags](../experiments/a_late_cubic_parity_and_an_early_correlated_filter.py). Early retention and local responses suffice. The Bell control separates a simultaneous readout.

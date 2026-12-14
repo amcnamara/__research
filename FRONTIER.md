@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 17:13 UTC · Test sparse expressions with unbounded degree
+
+[The common sign bound](branches/common-signs-after-exposing-the-planted-edges.md) charges Fourier degree. A single parity can have full degree. Check whether sparsity of the common functions or an adaptive parity decision on each lift supplies a further restriction at every positive margin.
+
 ## December 14, 17:14 UTC · Keep the unsplit affine consequences
 
 [At hidden cost two](branches/when-two-selectors-share-a-parity-component.md#a-loss-that-changes-the-required-cover), the split cover price grows without bound while every site can take both values. The original products reveal one shared parity that controls all the new parts. Recovering its effect before selecting defaults might remove this obstruction.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 17:13 UTC · A stronger degree condition on every public lift
+
+[Common signs after edge exposure](branches/common-signs-after-exposing-the-planted-edges.md) force degree $`\Omega((N/\log N)^{3/4})`$ on any selection of maximal feasible lifts in a polynomial-size common body for the public forced trials, even at arbitrarily small positive margin. Both signs passed 32,768 matched counts on switched and doubled addresses.
+
 ## December 14, 17:14 UTC · Paired choices in a hidden parity witness
 
 [Propagating both occurrences of a shared site](branches/when-two-selectors-share-a-parity-component.md) decides each admissible signed activation input in fixed-parameter time in the hidden Horn deletion budget and the measured loss of rank on identifying the two roles. At zero loss, both growing comparisons through sixteen pairs used zero guesses. The bare budget remains open. Both project objectives are unchanged.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 17:13 UTC · Choose signs after all exposure trees
+
+[Use the same signs on all leaves](branches/common-signs-after-exposing-the-planted-edges.md) after reading their actual assignment coordinates. Only a component touching an earlier exposure or the subdivision vertex can pay for just two edges. Independent sign choices per role are read through one common doubled column restriction.
+
 ## December 14, 17:14 UTC · Pay for dependence before separating two roles
 
 [Measure the two ranks](branches/when-two-selectors-share-a-parity-component.md#measuring-the-cost-before-choosing-signs) on the same public quadratic products. Each lost dimension costs at most three additional deletions for the cover proof. Bound the cost on the original components and couple the defaults only in components surviving impossible-arm removal.
