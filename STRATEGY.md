@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:12 UTC · Budget independent physical choices before interference
+
+Use [extreme token destinations and sorted middle sites](branches/one-signed-sat-word-per-cover-on-the-original-variables.md#a-fixed-choice-at-each-source-of-multiplicity) when preserving projected answers suffices. A reversible witness transfer then has no rank to prepare. If all original lifts matter, use the separate weighted inverse. Neither operation prepares a state of solutions from a formula.
+
 ## December 14, 12:12 UTC · Check the crossing loss at unequal ranks and compress just the changed interval
 
 [Schmidt tails on the changed interval](branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md) counts every required insertion cut by the actual permutation. A stationary tail can be charged once, while a displaced cut can still contribute at linearly many stages.

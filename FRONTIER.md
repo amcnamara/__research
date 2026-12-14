@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:12 UTC · Check propagation from fixed signed sites
+
+[The selector on original variables](branches/one-signed-sat-word-per-cover-on-the-original-variables.md) leaves one completion when both field totals agree. Test whether ordinary unit propagation on those numbered clauses can reconstruct the unique word or refute a wrong total once the ordered sites and trial marker are known. Price any additional local inference at a cut. This question grants the site assignment.
+
 ## December 14, 12:12 UTC · Check the crossing loss at unequal ranks and compress just the changed interval
 
 [Schmidt tails on the changed interval](branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md) permits a smaller sufficient simulation budget when two public wire orders differ. The interval price still requires control of the true endpoint tails and gives no guaranteed SAT success.

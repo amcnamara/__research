@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:12 UTC · One physical word with no new variables
+
+[The selector](branches/one-signed-sat-word-per-cover-on-the-original-variables.md) retains one full numbered SAT completion per marked cover without changing the variables. With the unique affine expansion and a live query this gives one word per satisfying assignment respecting the history. Both header modes passed on 3,062,660 bits with 86,398 added clauses. Every such selector costs at least 83,974 clauses on that layout.
+
 ## December 14, 12:12 UTC · Check the crossing loss at unequal ranks and compress just the changed interval
 
 [Schmidt tails on the changed interval](branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md) confirms sharp product rank for unequal Schmidt tails, including vanishing losses. Preserving completed prefixes and carrying one exact boundary matrix avoids repeated costs on untouched suffixes.

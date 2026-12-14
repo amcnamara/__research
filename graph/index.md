@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A fixed selector with no new wires](../branches/one-signed-sat-word-per-cover-on-the-original-variables.md) keeps one complete SAT word per marked field pair. The two-pool cost lies between 1,659 and 1,714 clauses even allowing mixed additions. Both large header modes pass.
+
 [Schmidt tails on the changed interval](../branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md) checks unequal noncommuting tails and the exact boundary carry in a partial sweep.
 
 Family 885. [The dependence of enabled choices](../branches/paying-only-for-dependence-on-enabled-guard-decisions.md) prices actual physical laws against the best independent biases. The size bound permits arbitrary acceptance and charges its probability separately.

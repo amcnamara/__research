@@ -16134,3 +16134,9 @@ branches/charging-only-the-changed-interval-in-a-schmidt-order-conversion.md	947
 experiments/checking_crossing_orders_on_the_changed_interval_only.py	947
 decision/charging-only-the-changed-interval-in-a-schmidt-order-conversion	947
 passage/6c9fb06c9b24c39f	947
+branches/one-signed-sat-word-per-cover-on-the-original-variables.md	947
+experiments/one_physical_word_per_marked_demand_cover.py	947
+lean/SinglePhysicalDemandWord.lean	947
+experiments/check_one_physical_word_per_marked_demand_cover.py	947
+decision/choosing-a-single-numbered-sat-completion-without-new-bits	947
+passage/2f40dedd21350f1c	947
