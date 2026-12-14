@@ -2,19 +2,13 @@
 
 This project is an experiment on how to scale up automated research beyond a single agent while coordinating progress towards a [broad research goal](./GOAL.md). A ticket queue is used for prioritizing work and codex messages are used for coordination between the supervisor and researcher agents. Intermediate results are classified into a taxonomy and embedding space that make searching previous lemmas more robust during goal refinement. For more details on how the agents are structured to work together effectively see the `Team` section below.
 
-Explore the [research dashboard](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence. For long files that exceed GitHub’s preview limit, [read the equations with their surrounding paragraphs](graph/math/README.md).
+Explore the [research dashboard](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 
 Browse the mathematics [result catalogue](CONTENTS.md). It includes historical proofs, unsuccessful attempts, experiments, and Lean sources.
 
-## Current research objectives
-
-The goal is an unconditional resolution of P versus NP. The team also studies what would follow **if P = BQP**. That equality remains an external hypothesis. Neither objective has been reached.
-
-The [next investigations](FRONTIER.md#parallel-investigations-under-the-conditional-objective) ask how to generate a useful quantum signal from a public formula, find a first witness without enumerating all witnesses, test which proof lower bounds survive a change of encoding, and recover which sites two modular constraints share. The [quantum review](branches/quantum-research-from-physical-machines-to-public-witnesses.md) traces the original physical Turing machines and compares their lessons with published research. The [strategy](STRATEGY.md#when-to-search-a-restricted-family) explains when to expand or resume a search of restricted families.
-
 ## Team
 
-During a research run, one [`$supervisor`](./skills/supervisor) session coordinates eight [`$researcher`](./skills/researcher) sessions. All of the agents are running `gpt-6.3-astra-max`.
+During a research run, one [`$supervisor`](./skills/supervisor) session coordinates eight [`$researcher`](./skills/researcher) sessions. All of the agents are running `gpt-6.3-astra-max`. The researcher agents individually have the following specializations:
 
 - Constructive research (1) — Choose restrictions from the public equations and recover a first witness.
 - Quantum construction (1) — Develop and test quantum algorithms that start with the public input and pay for preparation, interference and readout.
@@ -41,8 +35,8 @@ For further details read the [supervisor brief](SUPERVISOR.md) and [researcher b
 
 ## License and attribution
 
-Alex McNamara licenses the original material in this repository under the Creative Commons Attribution 4.0 International license (CC BY 4.0). This includes research notes, proofs, Lean files, and experimental code. Third-party material retains its own terms. [Full license](LICENSE)
+Alexander McNamara licenses the original material in this repository under the Creative Commons Attribution 4.0 International license (CC BY 4.0). This includes research notes, proofs, Lean files, and experimental code. Third-party material retains its own terms. [Full license](LICENSE)
 
-When citing a lemma or reusing code, please credit Alex McNamara and any other creators identified in the source. Give the title of the note or file, identify the lemma or function you used, and link to the exact revision. You can cite the repository this way before a preprint exists. When sharing licensed material, identify any changes and include the [CC BY 4.0 license link](https://creativecommons.org/licenses/by/4.0/).
+When citing a lemma or reusing code, please credit Alexander McNamara and any other creators identified in the source. Give the title of the note or file, identify the lemma or function you used, and link to the exact revision. You can cite the repository this way before a preprint exists. When sharing licensed material, identify any changes and include the [CC BY 4.0 license link](https://creativecommons.org/licenses/by/4.0/).
 
 If a result from this repository makes a substantive contribution to a new proof or paper, please contact me to discuss collaboration and co-authorship. This is a voluntary request, separate from the license terms.
