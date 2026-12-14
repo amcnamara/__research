@@ -1,0 +1,13 @@
+{
+  "id": "two-light-suffix-neighbors",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let mu : V → Real be nonnegative, bounded by sigma, W : I → Real be nonnegative with sum ≤ R. For every pair-index i : I let neighbors i : Finset V have card ≤ 2. Prove sum_v mu(v) sum_{i: v∈neighbors(i)} W(i) ≤ 2*sigma*R by commuting finite sums. This is the off-diagonal trace estimate for the actual quantum prefix operators. Also prove the signed affine suffix syndrome transition dropping one row at a time.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/locating-the-heavy-partial-sum-on-a-coherent-guard-tape",
+    "captured_at": "2026-12-14T12:13:35+00:00",
+    "head": "2d136f0a452a0d6aaa429c261364475253cb4909"
+  }
+}
