@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:11 UTC · A rank test for the old cubic readings
+
+[The output-space test](branches/cubic-fibers-from-the-radical-of-the-restricted-map.md) checks the input to the ordered cubic reader under every transverse slicing choice. Equal fibers leave a separate origin-recognition problem, as at `b33ef1430`. The general cubic witness task stays open.
+
 ## December 14, 16:11 UTC · More than one unknown bit
 
 [Subdivided columns](branches/one-hidden-parity-in-the-differences-between-public-choices.md#why-short-sums-alone-cannot-certify-completeness) can require arbitrarily long sums to find the single usable projection. With two lost bits, separate acquisition of one direction whose quotient is even-cycle from the [matching problem on two supplied tests](branches/matching-two-probes.md). Account for alternate lifts of a single projected entry and for the revelation cost of the first direction.

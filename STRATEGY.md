@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:11 UTC · A rank test for the old cubic readings
+
+[The output-space test](branches/cubic-fibers-from-the-radical-of-the-restricted-map.md) isolates the genuinely free directions before using a single shift to determine the center offset. Some other radical shifts still change a linear activation, even when the center bit is zero.
+
 ## December 14, 16:11 UTC · Decision queries expose a parity
 
 [Complete by adding admissible pair sums](branches/one-hidden-parity-in-the-differences-between-public-choices.md#recovering-a-direction-by-decision-queries-alone) before asking for a signed graph. Polynomial size follows from incidence rank. Any terminal representation realizes all walk shortcuts, including the odd loop needed for a graphic quotient. Keep the residual bit through duplicate lifts and affine squares. The general proof uses the published Guenin–Heo membership chain and Correct Parity Matching as subroutines.

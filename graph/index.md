@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The output-space test](../branches/cubic-fibers-from-the-radical-of-the-restricted-map.md) checks the center selection and the right inverses of the activated cubic reader. Equal cosets do not force a unique labeling.
+
 Family 947. [Extract an unmarked parity over graphic choices](../branches/one-hidden-parity-in-the-differences-between-public-choices.md). A polynomial number of even-cycle recognition queries exposes a usable projection column. Matching with one prescribed bit preserves duplicates and all four entries of a projected affine square.
 
 Family 885. [Classical information before cubic selection](../branches/measuring-information-between-cubic-partial-totals-before-selection.md) uses a [minimum over all pairs of cuts](../lean/MeasuredCutLayers.lean) to bound the actual likelihood ratios. [The rare and product controls](../experiments/measuring_information_between_cubic_partial_totals_before_selection.py) preserve the retained distribution.

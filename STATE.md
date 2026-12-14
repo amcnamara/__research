@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:11 UTC · A rank test for the old cubic readings
+
+[The output-space test](branches/cubic-fibers-from-the-radical-of-the-restricted-map.md) recovers the old readings from two rank tests on a legal mixed quadratic map. Every accepted reading lifts to one full coset. The last-bit separation passed Lean at trust zero. The two signed marker controls preserve 43 and 32 accepted readings respectively.
+
 ## December 14, 16:11 UTC · An unmarked parity among the choices
 
 [The public reduction](branches/one-hidden-parity-in-the-differences-between-public-choices.md) at `5b5433bbd` gives deterministic extraction whenever the menu differences are an even-cycle matroid. Maximal admissible pair completion converts published matrix membership into a list of projection directions. General Correct Parity Matching handles nonlinear signs on a projected square. Implemented tests used short directions or small membership checks and bounded matching components. All sixteen original prints through 46,941 clauses passed. This changes a restricted witness tool only.
