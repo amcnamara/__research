@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 11:15 UTC · Remove the evaluation labels from scattered measurements
+
+[Scattered coordinates](branches/restoring-old-demand-zeros-when-graph-coordinates-are-scattered.md) leave an alignment problem when the pads lose their public addresses. If the two prime arms share the physical permutation, the common-zero property of the inner codes could force an overlap of their visible graph supports. A wrong public edge name can change the observed answer.
+
 ## December 14, 11:14 UTC · The forced demand query price survives conditioning on validity
 
 [Conditioning on the forced marker](branches/conditioning-on-a-valid-reply-in-the-two-demand-experiments.md) retains the original unique-mark lower bound under the algebraic promise. Exact short-view equality need not survive conditioning. A solver restricted to draws where each body separately preserves the source remains outside this argument.

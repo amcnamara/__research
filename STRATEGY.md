@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 11:15 UTC · Cancel old symbols on two triangles
+
+[Shortening and localization](branches/restoring-old-demand-zeros-when-graph-coordinates-are-scattered.md#locating-each-measured-direction) use the support of a nonzero old word to isolate local rows from pairs of systematic pivots. Once two triangles cancel the old symbols, their evaluation supports meet at just the required graph edge. Individual free coordinates can still be exchanged without changing any old symbol.
+
 ## December 14, 11:14 UTC · The forced demand query price survives conditioning on validity
 
 [Conditioning on the forced marker](branches/conditioning-on-a-valid-reply-in-the-two-demand-experiments.md) bounds the conditional response gap by the original gap plus the larger deletion mass, divided by one minus the smaller deletion mass. Truncating before an extra query and returning a fair bit gives an expected cost bound without expanding conditioned moments.

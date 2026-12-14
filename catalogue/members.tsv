@@ -15880,3 +15880,9 @@ experiments/checking_the_forced_answer_before_and_after_the_shared_unit.py	947
 lean/ConditionalDemandAdvantage.lean	947
 decision/conditioning-on-a-valid-reply-in-the-two-demand-experiments	947
 passage/096dd317c2157886	947
+branches/restoring-old-demand-zeros-when-graph-coordinates-are-scattered.md	947
+experiments/restoring_graph_blocks_from_numbered_pad_measurements.py	947
+experiments/check_demand_zeros_after_cross_block_coordinate_exchanges.py	947
+lean/PivotPairsInAShortenedDemandSpace.lean	947
+decision/recovering-old-demand-zeros-without-the-graph-block-partition	947
+passage/80f09eca6bf404fe	947

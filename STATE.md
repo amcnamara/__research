@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 11:15 UTC · The graph blocks can be scattered
+
+[Restoring live coordinates](branches/restoring-old-demand-zeros-when-graph-coordinates-are-scattered.md) needs named old-zero pads in a specified interval at each prime. The other coordinates can be signed and permuted independently across all remaining blocks. On the generated family every supplied word gives its old zeros in public order. The two primes share the public edge indexing.
+
 ## December 14, 11:14 UTC · The forced demand query price survives conditioning on validity
 
 [Conditioning on the forced marker](branches/conditioning-on-a-valid-reply-in-the-two-demand-experiments.md) confirms every six-site fiber at both marks before and after row subtraction. Moving the unit to the subtracted row admits both answers in a forced-zero case. Even on separately conditioned valid inputs, mean query cost remains of order $DN$ with observed stopping and per-input error at most one third.

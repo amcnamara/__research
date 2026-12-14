@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Reading the scattered graph positions](../branches/restoring-old-demand-zeros-when-graph-coordinates-are-scattered.md) uses eleven named pads in the reduced examples. The pair and triangle tests recover all nonfree positions despite independent signed permutations on the two arms.
+
 [Conditioning on the forced marker](../branches/conditioning-on-a-valid-reply-in-the-two-demand-experiments.md) tests both signed marker orientations and the doubled support denominator. With three ternary shares a public bit becomes biased by one third across the two conditioned laws, meeting the sharp bound.
 
 Family 947. [Sample a fixed sign threshold](../branches/sampling-a-fixed-threshold-of-dependent-public-characters.md) with [the restricted Walsh recurrence](../experiments/sampling_a_fixed_threshold_of_dependent_public_characters.py) and [two Lean identities](../lean/ConstrainedFourierIntervals.lean). In the four-term example two characters interfere at exactly the verified label. Independent projection misses a quarter of the raw law.
