@@ -181,10 +181,11 @@ def check(h, n, edges):
             48 * m + 54 * n + 15,
         )
     residual = [check_lines(G) for G in (D, P, C)]
-    expected = h == n
+    # All these controls have a source matching saturating the holes.
+    assert h in (n, n + 1)
     for G in (D, P, C):
         matched = nx.max_weight_matching(G, maxcardinality=True)
-        assert (len(G) == 2 * len(matched)) == expected
+        assert len(G) - 2 * len(matched) == 2 * (h - n)
     print(
         "h,n,m,components,N,M,max terms,bad parity",
         h,
@@ -194,7 +195,7 @@ def check(h, n, edges):
         len(C),
         C.size(),
         residual,
-        false_parity_solution(C) if not expected else "-",
+        false_parity_solution(C) if h > n else "-",
     )
     return C
 
