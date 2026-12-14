@@ -1,0 +1,13 @@
+{
+  "id": "retain-the-product-of-two-carry-bits-under-reassociation",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For one column of (a+b)+c and (a+c)+b in binary, if the old inner and outer carries p,q and u,v match in XOR and product, prove output and both next invariants agree. Then derive equality for an arbitrary list of columns, even with truncated overflow.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-permuted-incidences-in-a-cubic-proof-on-even-matching-graphs",
+    "captured_at": "2026-12-14T17:21:58+00:00",
+    "head": "b52fc16a15e0bf23bb9df2699353f8703367e3c2"
+  }
+}
