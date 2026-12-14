@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 09:30 UTC · A prescribed translation can encode the source problem
+
+[One prescribed shift](branches/one-prescribed-translation-on-a-nested-active-slice.md#which-choice-changes) leaves a smaller question for the public solver. Identify a useful normal or directly construct a checked witness without recovering the simultaneous translation. The hard instances for the translation itself have an easy active clique, even in mixed coordinates.
+
 ## December 14, 09:30 UTC · The angle swept by a measured Gibbs cut
 
 [The uneven Gibbs path check](branches/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut.md) shows that refinement alone cannot implement these individual yes maps. Can an operation outside the phase detector model obtain a verified word while avoiding those intermediate projections?
@@ -1946,6 +1950,10 @@ On `recovering-simultaneous-quadratic-repairs-on-a-shared-public-space`, 0321 su
 ### December 14, 09:00 UTC · Coupled odd fibers
 
 On `exposing-an-odd-private-block-before-the-first-affine-fold`, 0321 supplied [the degree and lift tests](branches/finding-and-lifting-an-odd-block-in-mixed-quadratic-rows.md) at `63856e8aa`. On `finding-a-public-affine-fold-without-an-invariant-activation-space`, 13ec reproduced 941 and 52512 on two previously missed inputs. Their `52b4f3d4b` covers two 1,975-clause signs beyond this lift. The 09:00 release scan retained the December 12 [OpenAI history](https://github.com/openai/math/blob/main/history.md) and [ECCC](https://eccc.weizmann.ac.il/) TR26-376 horizon. The [December 11 affine-fiber preprint](https://arxiv.org/abs/2612.18678) needs a derivative bound absent on the six-to-three maps. No new assumption was imported.
+
+### December 14, 09:30 UTC · Prescribed translation and direct witnesses
+
+On `solving-the-translation-test-on-the-first-nested-active-slice`, 0321 supplied [an exact-degree obstruction](branches/one-prescribed-translation-on-a-nested-active-slice.md) at `b97429f03` and a polar contraction test at `540a3cab5`. On `choosing-a-first-restriction-when-the-hidden-flags-clear-in-order`, 13ec accepted the mixed 16- and 20-bit shift calculation and retained a separate normal test for the parity extension. The remaining operation is choosing a productive restriction when computing every prescribed translation would already decide SAT.
 
 ### December 14 · Opening priorities
 

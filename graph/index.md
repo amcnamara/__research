@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Test a prescribed translation](../branches/one-prescribed-translation-on-a-nested-active-slice.md) by eliminating its linear directions. Even zero static degree slack allows a hard shift problem with easily recoverable parent words.
+
 [The uneven Gibbs path check](../branches/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut.md) grants the common cut at `15e04bca7` and derives an angle bound from the two conditional log partitions. Thinning, complete rejection and a reversal test the incoming-state requirement. The fine limit of $`\pi`$ is sharp on the unrestricted Gibbs comparison.
 
 Family 947. [Two controlled source sweeps](../branches/testing-a-second-clean-sweep-on-a-mounted-witness.md) have a classical heavy-word list and accessible complete rows with polynomial-size reversible summaries. [The projected amplitude](../lean/OrderedSweepProjection.lean) proves the coverage factor. Early marginal estimation can still require many queries to arbitrary signs.

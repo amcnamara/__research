@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 09:30 UTC · A prescribed translation can encode the source problem
+
+[Clear a prescribed active slice](branches/one-prescribed-translation-on-a-nested-active-slice.md#remove-the-linear-directions) by projecting out its linear translation directions. Test for an affine flat of zeros on the residual. If that fails, allow direct assignment or a different normal. Exact static degree at every step does not justify insisting on one direction shared by all active words.
+
 ## December 14, 09:30 UTC · The angle swept by a measured Gibbs cut
 
 [The uneven Gibbs path check](branches/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut.md) uses a Hermitian test on the destination vector and a centered event. Its proof also applies with a different bound on disturbance of the centered vector, provided the same accepted environment amplitudes satisfy the two contractions.

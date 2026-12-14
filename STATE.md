@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 09:30 UTC · A prescribed translation can encode the source problem
+
+[Choosing a common shift](branches/one-prescribed-translation-on-a-nested-active-slice.md) from a given active hull can encode positive one-in-three SAT, even when every vanishing polynomial has a static proof at its own degree. Both signs have easy parent witnesses. A separate polynomial calculation recovers shifts on three missed mixed examples.
+
 ## December 14, 09:30 UTC · The angle swept by a measured Gibbs cut
 
 [The uneven Gibbs path check](branches/the-angle-cost-of-repeatedly-measuring-a-gibbs-cut.md) extends the local walk obstruction to uneven steps and strengthens the lower bound on the sum of incoming-state errors to 2.334 up to vanishing terms. Measuring the success rate matters even with a perfectly clean conditional state.
