@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 15:45 UTC · Degree on both signed choices
+
+[The degree of both choices](branches/the-degree-of-both-choices-on-the-hidden-pigeonhole-guards.md) leaves the price of deliberately adding new counting gates to the signed input. Any proposed constant-degree implementation of the Hall comparison must account for the number of binary products along a path, its printed size and its use of the recovered labels.
+
 ## December 14, 15:44 UTC · When the choices lack a common origin
 
 [Four overlapping triples](branches/choosing-a-witness-by-matching-hidden-odd-demands.md#cost-checks-and-stopping-case) admit no simultaneous independent origins, though every even target occurs. Test a public graph representation of their **differences**, a translation per menu and the cost of a factor with prescribed vertex parities. Preserve the distinction between selecting one local choice and recovering the menus after eliminating the parity equations.

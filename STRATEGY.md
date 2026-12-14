@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 15:45 UTC · Degree on both signed choices
+
+[The degree of both choices](branches/the-degree-of-both-choices-on-the-hidden-pigeonhole-guards.md) uses a restriction that preserves even parity by occupying two holes. Charge helper variables by their actual degree in original bits. A long XOR chain over a single product layer remains quadratic. When free coordinates mix with the active ones, choose the active echelon pivots in the requested monomial order before counting standard terms.
+
 ## December 14, 15:44 UTC · Count demands after recovering choices
 
 [Align the menus](branches/choosing-a-witness-by-matching-hidden-odd-demands.md#finding-the-origins) by equal pair sums. Collected local solutions need only one representative per syndrome. Keep the cross equations visible, or apply [path restoration](branches/recovering-choice-paths-after-every-parity-is-eliminated.md) on the covered diagonal quotients. This puts the global inference in an integer matching test. A proof-degree bound on the rejected child is unnecessary.

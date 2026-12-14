@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 15:45 UTC · Degree on both signed choices
+
+[The degree of both choices](branches/the-degree-of-both-choices-on-the-hidden-pigeonhole-guards.md) grows linearly in the hole count for binary last fall and degree-compatible solving. The good trial still has a hard forced linear equation. All 608 lifted permutations passed the signed checks. At five holes, degree three misses all three target equations. The public matching reader solves both trials. This separates an inference cost from the search for one point. The class objectives remain open.
+
 ## December 14, 15:44 UTC · Choosing a branch by odd demands
 
 [The matching reader](branches/choosing-a-witness-by-matching-hidden-odd-demands.md) at `0e28417f3` solves mixed local choices deterministically when the public menus can be translated to subsets of zero and one independent label set. It handles arbitrarily many crossing parities. On five holes both good 27,607-clause prints yielded words, while the wrong branches required six labels in five slots. The dynamic degree needed for contradiction grows linearly in the number of holes. This is a restricted search result. Neither class objective changes.

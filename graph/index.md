@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The degree of both choices](../branches/the-degree-of-both-choices-on-the-hidden-pigeonhole-guards.md) grows linearly in the number of holes even on the true trial. The public reader uses integer matching on recovered syndromes.
+
 Family 947. [A public branch from matching odd demands](../branches/choosing-a-witness-by-matching-hidden-odd-demands.md) recovers independent choices from translated overlaps. A failed augmenting search proves a deficit of slots even on growing binary proof-degree obstructions.
 
 Family 947. [Recover hidden choice paths after all parity substitutions](../branches/recovering-choice-paths-after-every-parity-is-eliminated.md) by degree-three Pfaffian consequences, then match the restored affine syndromes.
