@@ -2,21 +2,21 @@
 
 [All notes](README.md) · [Full source](../../FRONTIER.md) · [Part 1](frontier-1.md) · [Part 2](frontier-2.md) · **Part 3**
 
-[Source line 5681](../../FRONTIER.md#L5681)
+[Source line 5685](../../FRONTIER.md#L5685)
 
 Can a constructor use joint parity information on the old variables to distinguish the two-sheet cover from its gap-NO partner and keep the native word below budget on general YES inputs? Check the resulting word on all original clauses. On a specified full reduction even the exact two-site projections of all patches of at most $`c\log\log n`$ clauses are universal for some fixed $`c>0`$, and projecting onto three sites yields at most an old clause. At the measurement interface, finite-depth consistency on a pure input can persist on constant-gap NO examples up to linear depth if the device has exponential dimension. [Patch limit and gap reduction](../../branches/source-incidence-powering.md) · [Finite-memory tests](../../branches/measurement-memory-test.md) · [Depth and dimension](../../branches/measurement-history-depth.md)
 
-[Source line 5695](../../FRONTIER.md#L5695)
+[Source line 5699](../../FRONTIER.md#L5699)
 
 Can one construct on every YES a common Gram below the $16g^4/3$ mean-determinant threshold? On the padded family it must leave the face of the supplied contextual Gram by a quantitative amount. For a supplied fixed-rank rational candidate, enumerating its hyperplane sign patterns checks its best native word exactly. Classical agreement on each entire private clause block still permits a common Gram on NO. [Rounding and block tests](../../branches/contextual-source-projection.md) · [Determinant bound](../../branches/local-gram-rank-rounding.md#a-local-determinant-and-a-classical-word)
 
-[Source line 5705](../../FRONTIER.md#L5705)
+[Source line 5709](../../FRONTIER.md#L5709)
 
 **Immediate conditional target.** Starting from $`P= \mathrm{BQP}`$, derive either $`P= \mathrm{NP}`$ or $`P \ne \mathrm{NP}`$. On the equality path, SAT in BQP would suffice. On the active sampler path, a randomized polynomial-time decision for all SAT instances would suffice as well. Report either proved implication with $`P= \mathrm{BQP}`$ identified as its external premise. [Conditional targets](../../branches/quantum-spin-contraction-scale.md#what-would-complete-the-main-research-goal)
 
 **Active objective.** Find a clause-dependent sampler that reuses shared variables and handles many mutually dependent residual clauses on the gap-reduction image. The XOR example requires transmitting linearly many independent bits across every balanced cut in the stated product-mixture model. The signed-equality example requires sufficient sign information and sufficiently rare source defects. Test the full physical $C$ for a specified proposal, or verify that it finds a low-violation word on each gap-YES input with inverse-polynomial probability. Revisit the arithmetic update when a concrete identity suggests how to construct it. [Connected counterexamples](../../branches/sampler-counterexamples.md) · [Direct gap-source criterion](../../branches/gate-packet-spin-proposals.md#removing-the-trailing-literal-bias-from-an-arbitrary-formula)
 
-[Source line 5721](../../FRONTIER.md#L5721)
+[Source line 5725](../../FRONTIER.md#L5725)
 
 | Proposal property | Verified consequence and next test |
 |---|---|
@@ -47,11 +47,11 @@ Can one construct on every YES a common Gram below the $16g^4/3$ mean-determinan
 | A uniform polynomial-time procedure samples source assignments on general gap inputs, and its density may be unavailable. | A known polynomial bound $`C(\mu,Q)\le P`$ on YES suffices for the low-temperature target $`\mu(x)\propto a^{V_F(x)}`$. Directly checking $`V_F<\gamma m/2`$ succeeds with probability at least $1/(4P)$ on YES and zero on NO. Constructing such a uniform polynomial-time proposal would give $`\mathrm{NP}=\mathrm{RP}`$. [One-sided criterion](../../branches/gate-packet-spin-proposals.md#removing-the-trailing-literal-bias-from-an-arbitrary-formula) |
 | A full-support sequential source proposal has a polynomial ratio of the largest to smallest $`a^{V_F(x)}/Q(x)`$ on YES. | If each word has one path and the next-bit probabilities are deterministically comparable in polynomial time on both outcomes, follow the more probable bit at each prefix. For large YES sources this gives a word below the original NO violation threshold. Enumerating small sources completes a deterministic polynomial-time SAT decision, hence $`\mathrm P=\mathrm{NP}`$. [Greedy gap-search proof](../../branches/gate-packet-spin-proposals.md#when-a-sequential-proposal-already-gives-deterministic-gap-search) |
 
-[Source line 5765](../../FRONTIER.md#L5765)
+[Source line 5769](../../FRONTIER.md#L5769)
 
 For the compiled sparse binary polynomial $f$, odd order $L$, and tag degree $d$, the ordinary polynomial $`f^{2^d-1}-1`$ is divisible by $X^L-1$ exactly on negative inputs. Its numerator already has a short circuit. Grant different outcomes for the complexity of the **division-free circuit for the quotient**. The consequences use the same polynomial identity test as the related finite-field mask construction. [Cyclic compiler and inverse](../../branches/cyclic-euler-norms.md) · [Quotient verification on masks](../../branches/gold-mask-refutations.md)
 
-[Source line 5784](../../FRONTIER.md#L5784)
+[Source line 5788](../../FRONTIER.md#L5788)
 
 1. **Find a grouping from the formula.** Start from the sparse cubic that encodes an ordinary SAT instance. With the known normalization, the moment is $1+(4^r-1)S/2^m$, where $S$ counts satisfying verifier words, $m$ is their bit length, and $r$ is the amplification parameter. Summing the repeated copies conditional on a fixed word already gives this identity. The missing operation is to combine *different* words while retaining the contribution of a single satisfying word. Try the row and column groupings from Anthropic’s contraction on the factors that still share verifier bits. Supply the rule for choosing each grouping using only the input. [Fiber identity](../../branches/cubic-fourier-accuracy.md) · [Anthropic’s grouping argument](https://github.com/anthropics/formal-math/tree/16a5ce41304fcdaea4e0be7c132e1c361dc26da5/eth#the-key-idea-in-condensed-form-interpretable-by-ai-models)
 2. **Test overlapping constraints and account for all work.** Start with the pinned cycle below. Then use growing mixed instances in which shared bits enter both affine and nonlinear constraints, such as bounded-fan-in AND/XOR circuits encoded as CNF with a pinned output. Give the method only the formula. Include inconsistent inputs, single-witness inputs and inputs with several witnesses. Record the cost of recognizing the family and finding an order, the number of groups, the largest intermediate representation, arithmetic bit lengths and any error amplified by cancellation. Compare the resulting decision bound with propagation, elimination, width-based contraction and the applicable fixed-width SAT baseline. Charge any conversion to the homogeneous hypergraph and carry its approximation error to the final threshold. [Bounded-degree transfer](../../branches/homogeneous-fourier-selector.md) · [SAT counting baseline](../../branches/deformation.md)
@@ -60,13 +60,13 @@ For the compiled sparse binary polynomial $f$, odd order $L$, and tag degree $d$
 4. **Use the existing topology controls.** Test a candidate arithmetic transfer against the endpoint pairings of the six-strand knot with 120 extra colorings and against the growing negative families with known proofs. Record which global implication the comparison settles. [Examples and certificate](../../branches/marked-knot-certificates.md) · [Growing controls](../../branches/marked-twist-certificates.md)
 
 
-[Source line 5792](../../FRONTIER.md#L5792)
+[Source line 5796](../../FRONTIER.md#L5796)
 
 On a cycle with $2k$ bits impose $`x_i\oplus x_{i+1}=b_i`$ (indices cyclic), and pin $`x_0`$. Even parity of the $`b_i`$ gives a unique assignment by propagation. Flipping one edge gives none. Split even-indexed variables from odd-indexed ones. Multiplying the $k$ disjoint alternating edge constraints first gives a permutation matrix across that cut because each setting of one side determines exactly one setting of the other, in either direction. Its rank is $2^k$. An explicit sum of products of a left function and a right function therefore needs at least $2^k$ terms. The permutation itself has a short description. The final satisfaction matrix has rank one on the consistent cycle and zero on its mate. Enumeration confirmed all three ranks for $k=2$ through $7$. Propagating around the cycle solves both inputs in linear time.
 
 Across any partition a unique witness gives the outer product of its two indicator vectors. A small final rank alone gives no algorithm for finding those vectors. For an approximate contraction, a sufficient numerical target follows directly from the fiber identity above. If $`C\geq1`$ bounds the combined two-sided multiplicative error, the no-instance and every yes-instance have disjoint estimate intervals whenever $`C^2<1+(4^r-1)/2^m`$. Check this after all transformations and cancellations on the original scale.
 
-[Source line 5814](../../FRONTIER.md#L5814)
+[Source line 5818](../../FRONTIER.md#L5818)
 
 1. On the two-tap family, use a structural property of the actual source to construct its ordinary Fermat divided-difference quotient. The arbitrary-extension jet tests are now priced explicitly, and switching two pairs from one baseline removes any extra coordinate-field obligation. [Two-tap equivalence](../../branches/two-tap-quotient-updates.md)
 2. Seek a saving down to $`\lfloor k/\log k\rfloor`$ gates at a positive fraction of field points for the negative CE scalar, or an exact ordinary proof produced by other means. The general-purpose interpolation circuit nearly reaches this size even on false inputs; a successful improvement must exploit the source decision. [One-point threshold](../../branches/finite-field-quotient-complexity.md)
@@ -75,7 +75,7 @@ Across any partition a unique witness gives the outer product of its two indicat
 5. Address unrestricted coverage of arithmetic or knot proofs in the next strategic review. The next tactical and strategic reviews are both due at iteration 40.
 
 
-[Source line 5822](../../FRONTIER.md#L5822)
+[Source line 5826](../../FRONTIER.md#L5826)
 
 1. Exploit the constructive eventual lattice criterion on actual negative proof inputs. Determine which nonmembership claims before the guaranteed threshold admit a source proof, with explicit degree, size and uniformity on the original ordinary quotient. [Period algorithm](../../branches/packing-replication-semigroups.md) · [Ordinary affine product](../../branches/affine-product-side-search.md)
 2. Find an output-sensitive certificate or rounding rule for nonconstant directed ternary clocks on strongly connected inputs where the two-tree obstruction passes. The universal clock compiler makes the unrestricted version a genuine SAT target. [Clock rigidity](../../branches/reflexive-clock-compiler.md)
@@ -84,11 +84,11 @@ Across any partition a unique witness gives the outer product of its two indicat
 5. Return to raw sign-chart recovery, stronger unrestricted proof synthesis, or a topologically different route before the strategic review at iteration 40. The representation of arbitrary witness costs has already made many further coding enhancements redundant. [Witness complexity](../../branches/witness-generated-replication.md)
 
 
-[Source line 6031](../../FRONTIER.md#L6031)
+[Source line 6035](../../FRONTIER.md#L6035)
 
 Iteration 6 gives arbitrary-deficiency optimization on completed normals excluding $`M(K_{3,3})`$, and deterministic search under three additional single-minor exclusions at deficiency one. The residual contains explicit unsplit failures on every size from six sites. Use the following more discriminating questions.
 
-[Source line 6044](../../FRONTIER.md#L6044)
+[Source line 6048](../../FRONTIER.md#L6048)
 
 0. **F0. Positive surplus and interacting components.** FI-CYCLE settles all completely matched exact flats; REG-REPLACE settles the explicit hidden branching examples even with extra tests of bounded combined rank. Polynomial search on general positive-surplus single flats remains open. Test first whether a hidden short-support or projective shift pays for restrictions while preserving one finite solution. PR-MINOR, PR-FORM and PR-PIN handle private pairs and supplied tangent directions. For unrestricted nonlinear witnesses, SN-TREE handles a connected overlap graph and FI-OPERATOR handles directed guards with few induced strong sets. Test whether joining low-cost components through a few independent parity interactions still permits efficient search when their raw overlap graph is disconnected. An algorithm aiming only at existence need not count solutions of the unrestricted abstract problem. [Private projection](../../branches/private-projections.md) · [Projective search](../../branches/projective-search.md) · [Shared normals](../../branches/shared-normal-trees.md)
 1. **F1. Three boundary parities.** Decide three arbitrary affine readouts on a general unmarked symmetric graph. R1 handles all fixed readout counts on directed acyclic inputs, and R2–R3 cover circle diagrams with a low-genus tour embedding or a bounded number of chord coordinates. Three dense labels at arbitrary genus now reduce to bipartite Exact Matching. Find an unconditional algorithm beyond the low-rank strong components of C1, or establish the weaker group-signature oracle needed on the two-in/two-out graphs. Handle the defects in the preprint argument before promoting the brace route. An algorithm on circle graphs still needs a separate argument for arbitrary symmetric adjacency. An alternate exact route R7 seeks a rainbow circuit through a distinguished column in a paired matroid of rank n+k. R8 turns support minimality into a rainbow-circuit-free colouring with gap at most k. Test structure at rank gap three and whether it helps locate the unknown support. Account for graph recognition, pivot choice, and certificate construction on the claimed input class.
