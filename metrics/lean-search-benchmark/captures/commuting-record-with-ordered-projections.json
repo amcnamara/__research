@@ -1,0 +1,13 @@
+{
+  "id": "commuting-record-with-ordered-projections",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a real Hilbert space, let P i be linear orthogonal projectors and F be a linear readout commuting with each P i. Prove ‖F (x − P k … P 1 y)‖² ≤ ‖F (x−y)‖² + ∑ i, ‖F (x−P i x)‖² for arbitrary y, including ordered repetitions, without requiring the P i to commute with one another.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-true-message-spectra-across-a-coherent-cubic-continuation",
+    "captured_at": "2026-12-14T15:45:47+00:00",
+    "head": "df31479c2c43f4c65894b3ef6e32d7152c59c71b"
+  }
+}
