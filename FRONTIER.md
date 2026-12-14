@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 16:19 UTC · A remaining gap for hidden Horn exceptions
+
+[The same 923 rows](branches/how-many-horn-exceptions-can-the-hidden-cubic-span-conceal.md#prime-clauses-and-identical-public-coefficients) admit different minimum deletion costs. Greedy unit propagation already verifies a word in that example. Guessing a fixed number of exceptions suffices in general. Is there a search with fixed polynomial exponent for a growing hidden deletion parameter and unrestricted degree?
+
 ## December 14, 16:18 UTC · Information exposed by a chosen layout
 
 [The sharp order for measured cubic totals](branches/charging-information-on-a-tree-of-measured-cubic-totals.md) assumes one fixed tree and the exact output. The all-tree result lies between leading coefficients three halves and two. If the observer has a separate transcript at each edge, it could change the marginal lists available to the receiver. Individual independence from the label need not imply joint independence. The measured law still needs a separate transfer to a coherent procedure or to a hard family of verified witnesses.

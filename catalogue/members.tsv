@@ -16347,3 +16347,12 @@ experiments/charging_information_on_a_tree_of_measured_cubic_totals.py	885
 lean/CubicTreeLayers.lean	885
 decision/charging-information-on-a-tree-of-measured-cubic-totals	885
 passage/10751281297989ef	885
+branches/how-many-horn-exceptions-can-the-hidden-cubic-span-conceal.md	947
+experiments/horn_deletions_on_the_measured_cubic_span.py	947
+experiments/check_horn_deletions_that_change_under_identical_mixed_rows.py	947
+experiments/pricing_the_number_of_extra_horn_deletions_by_degree.py	947
+experiments/check_prime_clause_growth_on_the_measured_horn_list.py	947
+experiments/trying_unit_propagation_before_computing_a_hidden_horn_orientation.py	947
+lean/HornCornersAfterMeasuredSpan.lean	947
+decision/finding-a-horn-orientation-through-redundant-hidden-triples	947
+passage/6634f9e02724a1c9	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 16:19 UTC · Horn exceptions after recovering every signed triple
+
+[The public solver](branches/how-many-horn-exceptions-can-the-hidden-cubic-span-conceal.md) returns a physical word or proves infeasibility in polynomial time if the hidden deletion count times one plus the squared primal maximum degree is logarithmic in input length. Two 401-row tests gave opposite answers where the fixed-width and affine readers both declined. The general project goals remain open.
+
 ## December 14, 16:18 UTC · A tree saves a power of the measured information cost
 
 [On any fixed subcubic tree](branches/charging-information-on-a-tree-of-measured-cubic-totals.md) the unfiltered mutual informations of the two partial totals sum to at least $`(3/2-o(1))pH\log_2 H`$ at success $p$, growing retained entropy $H$ and leaf count divided by success polynomial in $H$. A balanced tree attains leading coefficient at most two on uniform cubic labels. At 1,024 field bits a single rare law costs above 997.95 bits on a caterpillar and below 67.74 on a balanced tree. The tree theorem covers arbitrary dependence, including three repeated copies of each flag.

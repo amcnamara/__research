@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 16:19 UTC · Charge new clauses to the hidden exceptions
+
+[First differences at the chosen orientation](branches/how-many-horn-exceptions-can-the-hidden-cubic-span-conceal.md#the-price-of-filling-out-a-span) show that a new offending triple lies within distance two of a planted exception. Use variable deletion in the measured binary orientation constraints. Two bases of prime clauses show the resulting quadratic degree dependence can be necessary for this procedure.
+
 ## December 14, 16:18 UTC · Find a region with predictable exterior sums
 
 [Orient each low-cost edge](branches/charging-information-on-a-tree-of-measured-cubic-totals.md#a-region-with-predictable-boundary) from the predictable side. A smallest head side has a local root even when no single root works globally. Give expensive edges zero length in that region. Consecutive balls charge each nonanchor edge at most once. A finite split into unequal lists saves one third of the boundary description. Integer addition of the list ranks would require an extra hypothesis.
