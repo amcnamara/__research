@@ -1,0 +1,13 @@
+{
+  "id": "forcing-one-side-to-contain-every-private-unit",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem one_side {ι V : Type*} [AddCommGroup V] (P Q : AddSubgroup V) (u : ι → V)\n    (unit : ∀ i, u i ∈ P ∨ u i ∈ Q)\n    (pair : ∀ i j, i ≠ j → u i + u j ∈ P ∨ u i + u j ∈ Q) :\n    (∀ i, u i ∈ P) ∨ (∀ i, u i ∈ Q)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/sampling-a-character-threshold-across-a-branching-cut",
+    "captured_at": "2026-12-14T11:17:30+00:00",
+    "head": "29d1ea3320ec244ce9908c1d9345fc566963e354"
+  }
+}
