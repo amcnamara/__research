@@ -16103,3 +16103,9 @@ experiments/changing_the_wire_order_between_compressed_dense_scores.py	947
 lean/CrossingSchmidtSupports.lean	947
 decision/changing-the-wire-order-between-compressed-dense-scores	947
 passage/d157fc285fd5dc1d	947
+branches/removing-the-rank-register-from-a-balanced-demand-word.md	947
+experiments/inverse_rank_on_balanced_demand_words.py	947
+lean/BalancedDemandRank.lean	947
+experiments/check_rank_cleanup_on_balanced_demand_words.py	947
+decision/erasing-the-physical-rank-register-of-a-balanced-demand-witness	947
+passage/f7108da1a97b057b	947

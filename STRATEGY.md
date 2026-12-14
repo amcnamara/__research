@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:06 UTC · Separate the conversion from its input state
+
+Use [the physical exchange](branches/removing-the-rank-register-from-a-balanced-demand-word.md#remove-only-an-independent-register) on both trial signs and retain the measured SAT verifier. Equal conditional probabilities do not force coherent independence. Opposite phases on half the ranks of one cover destroy its interference with the other. On a true uniform state, the exact exchange and finite rank conversion avoid any postselection.
+
 ## December 14, 12:04 UTC · Preserve a target prefix and the old relative order
 
 [Insert the next site](branches/changing-the-wire-order-between-compressed-dense-scores.md#build-the-new-order-without-guessing-a-state) with an exact operator of bond four and reapply the rational projection sweep. Every intermediate cut is a union of one old and one new prefix. The trace norm of their overlapping support maps charges the product rank. Count each old cut at most once per insertion and each target cut at most twice the number of sites overall.

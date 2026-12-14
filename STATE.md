@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:06 UTC · A clean inverse on numbered balanced witnesses
+
+[The inverse](branches/removing-the-rank-register-from-a-balanced-demand-word.md) recovers the marked logical cover and its exact rank, exchanging registers reversibly. Two flat streams each exceeded 41 million clauses. Their 190,589-bit ranks and both histories survived fresh site permutations. The rank clears to inverse-exponential accuracy in polynomial time on a uniform coherent state. Acquiring such a state remains open.
+
 ## December 14, 12:04 UTC · Each dense score can use its own order
 
 [Changing the compressed chain](branches/changing-the-wire-order-between-compressed-dense-scores.md) needs a small sum of squared Schmidt tails only at the endpoint orders. For overlapping regions, the squared tail at the product rank on their union is at most the sum of the two individual squared tails. Noncommuting leading projectors attain equality. The successive public dense scores may use unrelated wire orders under this condition.

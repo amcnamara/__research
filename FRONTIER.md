@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:06 UTC · Select one completion without adding variables
+
+The [balanced inverse](branches/removing-the-rank-register-from-a-balanced-demand-word.md#invert-every-choice) retains every old word under projection and therefore needs a rank. If that retention condition is dropped, can fixed extra clauses on existing wires isolate exactly one complete SAT word per cover, preserving every marker and history? Charge the original token choices, link weights and all packet cycles.
+
 ## December 14, 12:04 UTC · Crossings without an intermediate order promise
 
 [The labelled wire test](branches/changing-the-wire-order-between-compressed-dense-scores.md) handles endpoint orders with exponentially expensive alternative swap schedules. For a tree analogue it remains necessary to produce a sequence of local regroupings and construct the actual factors when several outside legs survive a merge. A small rank on the desired cuts alone supplies no such factors.
