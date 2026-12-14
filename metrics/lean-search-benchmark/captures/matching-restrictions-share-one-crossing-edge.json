@@ -1,0 +1,13 @@
+{
+  "id": "matching-restrictions-share-one-crossing-edge",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For perfect matchings restricted to complementary shores, prove that agreeing on the identity of the one selected crossing edge suffices for the two local incidence predicates to glue to a perfect matching, including parallel copies. Conversely project a global matching to both sides.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-two-parity-matchings-across-a-full-tight-cut-decomposition",
+    "captured_at": "2026-12-14T17:28:19+00:00",
+    "head": "7d88b28dbe403839d06d4f55f12d8c292dc617b3"
+  }
+}
