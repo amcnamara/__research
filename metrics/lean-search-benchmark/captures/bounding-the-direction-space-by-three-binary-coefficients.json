@@ -1,0 +1,13 @@
+{
+  "id": "bounding-the-direction-space-by-three-binary-coefficients",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For derivatives in a fixed binary plane projected onto the earliest guard coordinate, if every nonzero column difference modulo periods has rank two, show that the projected bits on two distinct prefix labels and the single exceptional row determine the full column.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-a-triangular-derivative-kernel-inside-a-large-direction-space",
+    "captured_at": "2026-12-14T10:08:55+00:00",
+    "head": "7eb3c8985d7a8d907aa176cd9d913cea2d5acac4"
+  }
+}
