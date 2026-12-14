@@ -16116,3 +16116,12 @@ experiments/separating_the_mixed_norm_products_by_private_signs.py	947
 lean/TailSquaresOfASignedDemandCoset.lean	947
 decision/lifting-a-graph-coloring-without-the-private-norm-column-signs	947
 passage/098d51c97e93a15a	947
+branches/a-tree-on-the-original-products-after-private-pins.md	947
+experiments/retaining_product_pairs_through_private_linear_pins.py	947
+experiments/verify_private_product_codes_by_direct_restriction.py	947
+experiments/keeping_the_given_pairs_on_restricted_signed_inputs.py	947
+experiments/acquiring_a_product_tree_from_the_paired_normal_spaces.py	947
+experiments/checking_every_fixed_side_of_a_product_tree_split.py	947
+lean/SplittingPairedNormalSpaces.lean	947
+decision/keeping-a-product-tree-through-private-affine-restrictions	947
+passage/21f4cfbce2f4b5b9	947

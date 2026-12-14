@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:09 UTC · Acquire the tree from the product pairs
+
+[Keep both factor slots even when a guard collapses](branches/a-tree-on-the-original-products-after-private-pins.md#width-under-private-pins). Solve affine equations first, retain the unused directions for future tests and apply the Oum–Seymour approximation as in [marked parity observations](branches/affine-overlap-cuts.md). This removes the supplied-tree requirement at logarithmic width.
+
 ## December 14, 12:08 UTC · Separate mixed terms from pure products
 
 [The signed coset](branches/recovering-a-signed-constant-from-the-private-norm-coset.md#solve-for-the-linear-terms) can be corrected by solving for the mixed coefficients alone. Remove the support of the two-site changes before multiplying rows. Restore the reserve afterwards, filling a zero endpoint at every move without losing any filled site.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Acquire the tree from paired affine observations](../branches/a-tree-on-the-original-products-after-private-pins.md) and recover all primary directions after many private pins.
+
 Family 947. [Hidden private column signs](../branches/recovering-a-signed-constant-from-the-private-norm-coset.md) allow deterministic recovery of full-support representatives under a rank test. At the two primes respectively, ten and nine changes to the scaled generator realize a construction guaranteeing this test at all sizes.
 
 Family 947. [Recover the physical rank and clear it](../branches/removing-the-rank-register-from-a-balanced-demand-word.md) on the coherent uniform state. The reversible maps preserve the original assignment and leave preparation separate. Raw replays cover both header modes and independent site permutations.

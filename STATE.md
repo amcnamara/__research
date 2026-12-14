@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:09 UTC · Acquire the tree from the product pairs
+
+[Paired affine observations](branches/a-tree-on-the-original-products-after-private-pins.md) of logarithmic branch-width suffice for deterministic search through a fixed number of quadratic tests. An independent private pin per group adds at most one to the optimum width. The implementation finds its own tree and verifies the original signed words.
+
 ## December 14, 12:08 UTC · Invert a prescribed graph difference without column signs
 
 [Linearizing the coordinate squares](branches/recovering-a-signed-constant-from-the-private-norm-coset.md) produces a covering pair from a proper coloring on aligned norm blocks. The original scaled matrices pass the required rank test. A deterministic choice of private signs guarantees it for a modified generator at every size, preserving the original support and hole bounds.

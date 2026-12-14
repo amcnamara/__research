@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:09 UTC · Acquire the tree from the product pairs
+
+[The renewed tree calculation](branches/a-tree-on-the-original-products-after-private-pins.md) still needs the factors. A small-width product list in an arbitrary mixed equation space remains unproved. The noon UTC primary release comparison matched the 11:00 listings for ECCC through TR26-376, six arXiv categories, OpenAI math through 0a7d702ba and Mathlib v4.37.0-rc2.
+
 ## December 14, 12:08 UTC · Recover the private components for the inverse
 
 [The reverse operation](branches/recovering-a-signed-constant-from-the-private-norm-coset.md) still receives block membership and an aligned graph. Test whether private rows of weight above half a block identify one component per measured edge on the anonymous inputs. Check whether any detached reserve needs an edge assignment at all.
