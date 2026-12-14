@@ -1,0 +1,13 @@
+{
+  "id": "prefix-binary-quadratic-moments",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If a suffix evaluation through degree two is the XOR of a listed family of suffix evaluations, prove that prefixing every word with the same Boolean bit preserves this exact equality on the constant, linear and quadratic coordinates. Then transfer a later quadratic hit to a member of the family.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-short-activity-lists-on-logarithmic-affine-syndromes",
+    "captured_at": "2026-12-14T11:15:27+00:00",
+    "head": "9b02badcba02e19dc857e2b38e097cf779012a3a"
+  }
+}
