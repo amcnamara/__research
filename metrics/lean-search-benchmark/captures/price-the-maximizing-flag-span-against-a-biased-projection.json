@@ -1,0 +1,13 @@
+{
+  "id": "price-the-maximizing-flag-span-against-a-biased-projection",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem subspacePrice {H b r k a ell delta mass outside w : ℝ}\n    (hell : 0 ≤ ell) (hdelta : 4 * ell * delta = 1) (hd : 0 ≤ delta)\n    (hcode : H ≤ r + ell * (1 + k + 2 * mass))\n    (hmax : mass ≤ outside + delta * (w - r))\n    (hw : w ≤ b - r + 2 + 8 * a) (hm : outside ≤ 8 * a) :\n    H ≤ b / 2 + 1 + ell * (1 + k) + (16 * ell + 4) * a := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-half-rate-bound-under-a-changed-flag-law",
+    "captured_at": "2026-12-14T17:05:05+00:00",
+    "head": "f5c7b79e694ee25ec737386d93ccc6003c4ae072"
+  }
+}
