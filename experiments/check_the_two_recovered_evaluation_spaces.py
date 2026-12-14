@@ -118,15 +118,17 @@ def constants():
     assert 15**10 * F(14, 15) ** 1000 < F(1, 4)
     assert F(1, 500) + F(1, 125 * 32) == F(9, 4000)
     assert F(9, 4000) + F(31, 4000) == F(1, 100)
-    assert F(1, 256) < F(31, 4000) * F(100, 99) < F(1, 100)
+    assert F(99, 100 * 256) + F(2, 256 * 4000) < F(31, 4000) < F(99, 10000)
     assert F(9, 4000) + F(2, 256 * 4000) <= F(23, 10000)
     assert F(1, 100) + F(2, 256 * 4000) <= F(101, 10000)
     active = F(127, 256) - F(1, 100)
     assert active * F(9, 100) > F(43, 1000)
     assert active * F(19, 100) > F(92, 1000)
-    assert (1 - F(2, 100)) * F(99, 100) > F(97, 100)
+    # Distinct pivot sets can leave only 98 percent of the positions
+    # shared, even inside a block at which both polynomials are active.
+    assert (1 - F(2, 100)) * F(98, 100) > F(96, 100)
     # Per ten thousand coordinates, losses including conditioning.
-    u = 2**5 * 15**101 * F(14, 15) ** 9700
+    u = 2**5 * 15**101 * F(14, 15) ** 9600
     v = 2**5 * 3**101 * 5**23 * F(2, 3) ** 430
     w = 2**5 * 5**101 * 3**23 * F(4, 5) ** 920
     assert max(u, v, w) < F(1, 512)
