@@ -36,6 +36,13 @@
 
 [Quadratic norms](branches/deterministic-common-zeros-with-polynomial-check-support.md) preserve and decode every original pair with independent noise at both primes. For fixed positive integer $c$, both kernels have dimension $`N/100`$ and every nonzero check has weight above $`N^{c/(4c+2)}/64`$. The existence of a covering pair stays NP-complete with a public support test. The scaled lengths 3,423,000 and 3,912,000 returned zero and 2,389 holes in the tested assignments. Projection and the clique obstruction rule out every assignment to the latter. Seven Lean lemmas check arithmetic and projection given the estimates.
 
+**11:30 UTC check.** The [conjugate column replay](experiments/checking_conjugate_columns_of_the_public_demand_array.py) at `bdcafcd35` uses the [original character estimate](branches/deterministic-common-zeros-with-polynomial-check-support.md#extension-field-counts-the-holes) from `e643e2e68`. For a nontrivial term with $r$ distinct active roots, those roots lie in the base field. Removing that field costs at most $`Q-r`$ in addition to $`(r-1)Q`$, giving $`r(Q-1)`$ in place of $`rQ`$. The two lower bounds on surviving simultaneous zeros use the same deletions. Both suffice for the fixed matrices.
+
+| Field size | Columns charged | Original estimate | With the active roots excluded |
+|---|---:|---:|---:|
+| 256 | 352 | 32 | 39 |
+| 1,048,576 | 5,497,552,897 | 15,118,255,172 | 15,118,270,463 |
+
 ## December 14, 11:22 UTC · Fair controls and distinct graph outputs
 
 [The probability bound](branches/fair-control-mass-on-a-cubic-ordered-image.md) uses short dependencies among affine decoder columns. It excludes appreciable success spread over exponentially many cubic labels on explicit high-nullity decoders, even allowing arbitrary final filtering. Requiring a valid label can be easy when all success mass is on one label.
