@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Separate several mixed quadratics before choosing the guard order](../branches/several-global-quadratics-on-many-hidden-guard-components.md). Common factors in each nonzero polar quotient class restrict all intergroup effects to a bounded set of lines and isolated planes. Contract marked entries simultaneously. The cost of restoring signed products is bounded by the dimension of the probe values for each signed factor.
+
 Family 947. [Changing a tree tensor network](../branches/converting-between-two-supplied-quantum-state-trees.md) uses only the supplied endpoint layouts and current factors. The [converter and exterior panels](../experiments/converting_between_two_supplied_quantum_state_trees.py) preserve the original measured coordinates. The [two multiplicity identities](../lean/RestrictedTreeCrossings.lean) count the nodes of a restricted tree.
 
 Family 947. [Anonymous graph-to-cover recovery](../branches/aligning-private-rows-to-graph-rays-with-no-block-names.md) assigns each private row to a measured edge by physical intersection. On the original scaled clique, an incorrect alignment retains every triangle and passes all individual equations while leaving 64,577 common holes.

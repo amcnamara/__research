@@ -16158,3 +16158,10 @@ experiments/converting_between_two_supplied_quantum_state_trees.py	947
 lean/RestrictedTreeCrossings.lean	947
 decision/converting-between-two-supplied-quantum-state-trees	947
 passage/070d03dde8a63c86	947
+branches/several-global-quadratics-on-many-hidden-guard-components.md	947
+experiments/cutting_several_global_quadratics_out_of_hidden_components.py	947
+experiments/trying_both_quadratic_connections_before_the_guard_chart.py	947
+experiments/comparing_one_and_two_cuts_across_mixed_guard_components.py	947
+lean/SimultaneousPolarCuts.lean	947
+decision/separating-two-global-quadratics-across-hidden-guard-components	947
+passage/4343e67057f2e3fa	947

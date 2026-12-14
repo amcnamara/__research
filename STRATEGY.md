@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 12:21 UTC · Cut marked planes together and keep the affine signs
+
+[Simultaneous contraction](branches/several-global-quadratics-on-many-hidden-guard-components.md#the-public-simultaneous-cut) separates the anchor from the remaining components. Add to the anchor each support that meets its enlarged span. This bounds the number of promotions and exposes coordinates separating the remaining intersection. Group products by their actual signed factor and cancel the probe values against earlier partners. Recompute the simple polar span after the cut, then recover omitted equations by taking a complement in the original input.
+
 ## December 14, 12:20 UTC · Split the old tree in the order of the new branches
 
 [Rejoin at most four subtrees](branches/converting-between-two-supplied-quantum-state-trees.md#constructing-the-cuts-and-the-factors) at a time. Residual projection is needed only on the resulting new children after an initial sweep. Each mixed old vertex appears at most once per target split. A new comparison requires two leaves in the target child and a third in its sibling, all in the same old cluster. Pass completed sibling representatives through fresh exterior samples before learning a quadratic sign.

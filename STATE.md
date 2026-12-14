@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 12:21 UTC · Several hidden quadratic tests across many ordered components
+
+[The public reader](branches/several-global-quadratics-on-many-hidden-guard-components.md) at `df46697c5` now covers any fixed number of extra quadratic equations across independent hidden guard components with bounded individual excess. Total excess can grow. The counts of extra affine equations and independent crossing affine relations must be logarithmic. Deterministic processing recovers an order and all complementary tests. A randomized polynomial trial gives a verified word with probability at least three quarters on every covered positive input. This does not settle either project objective.
+
 ## December 14, 12:20 UTC · A different tree for each measured score
 
 [Tree tensor conversion](branches/converting-between-two-supplied-quantum-state-trees.md) constructs the target factors from just the old network and the new layout. Each charge comes from a cut in each of the two supplied trees. Under small summed true tails and fixed real interaction rank at the score cuts, the classical sampler follows a polynomial sequence of branching quadratic signs. Using the original exterior after a sibling merge can turn a certain verified word into a rejection.

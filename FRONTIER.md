@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 12:21 UTC · What still costs extra equations
+
+[Several global tests](branches/several-global-quadratics-on-many-hidden-guard-components.md#recovering-groups-and-bounding-the-price) leave a bounded total number of missed products at fixed extra count. The price of an arbitrary proposed split can be larger than the number of chosen cuts. The independent comparison confirms two more missed lifts on the shared anchor. A next distinction is whether many omitted products can be charged locally without incurring one global test per component. A factor tree can now be acquired at logarithmic width given the factor presentation. Neither its width nor that presentation follows from the public hypotheses.
+
 ## December 14, 12:20 UTC · Supplying useful tree layouts remains separate
 
 The [hierarchical tensor conversion](branches/converting-between-two-supplied-quantum-state-trees.md) removes the need to supply factors at each new score. For quantum access to a witness, the remaining questions include how to obtain the initial state, choose useful trees from the formula and prove success on the entire verified word. The classical bound applies even where a direct exchange sequence encounters a flat exponential spectrum. It uses true endpoint tails and by itself gives no test for obtaining them.

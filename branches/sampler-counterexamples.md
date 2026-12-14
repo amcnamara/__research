@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two mixed products through a single anchor](several-global-quadratics-on-many-hidden-guard-components.md#comparisons-on-actual-inputs) leave minimum largest excess 9, 13 and 21 over the earlier single cuts on 36, 48 and 72 bits. Joint masks restore excess two per component with both tests retained. The recovered ordered trial returns checked words 2048, 2048 and 8388608. The comparison concerns the prior cut list on these presentations.
+
 [Simultaneous steering with one clock](one-return-clock-for-single-and-touching-signed-sat-checks.md). The first single-check return can also steer the touching pair. Neither spectral diagnostic yields a passing word on the typical noisy lift, and both specific clocks leave extensive excitation on three-check components of the intended histories.
 
 [Four private path closures](after-one-private-coordinate-disappears-in-each-guard-component.md#comparisons-on-actual-restrictions) yield 120 words after one odd parity. Each triangle needs one additional equation in an ordered presentation. The intact reader declines, while local tables also handle twelve triangles with 8386560 true words. In the two wider groups, ordering the strongest affine joins first leaves one crossing parity.
