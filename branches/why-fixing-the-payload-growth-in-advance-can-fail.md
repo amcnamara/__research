@@ -168,14 +168,28 @@ As in the [earlier simulation](the-exact-clock-threshold-with-hidden-keys.md#imp
 
 The comparison of all residues is proved in [AllResiduesOnAPaddedClockColumn.lean](../lean/AllResiduesOnAPaddedClockColumn.lean), `PaddedColumn.residues` at `f2bd8eb5b`. In [ManyHiddenClockedKeys.lean](../lean/ManyHiddenClockedKeys.lean), `HiddenClockKeys.Probe.missing_dictionary` at `ef100da30` proves the repeated estimate with an arbitrary menu. In its notation take $r=s$, $`L=L_t`$, and bound the number of tables containing a fixed set of $Lr$ keys by the size of the entire sample space times $`2^{-3nLr}`$. The lemma restricts the table family to the ones having no working dictionary. It permits different choices of the failing descriptor at each stage. The prediction calculation uses [adaptive advice and the volume bound](../lean/AdaptiveClockedKeyPredictions.lean) at `ded650dc5`. All passed clean signed Lean 4.19.0 replays with standard axioms and mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The uniform machine, address and hybrid arguments above are by hand.
 
+[SelectingOnePaddedClockTable.lean](../lean/SelectingOnePaddedClockTable.lean) at `9794b7a52` connects the two counts on the same finite sample space. The theorem `ClockChoice.prescribed` works with the actual graph of one key per row. Distinct answers in one row have no simultaneous extension. The final theorem `ClockChoice.choose_table` quantifies over a menu of deterministic trees and, independently, a list of pairs consisting of a scale and an accessible prefix. Its conclusion chooses the table **first**, then gives for every pair one dictionary working for all of that pair's reference procedures. To instantiate it, take
+
+```math
+|I|=M,\quad |W|=2^{3n-1},\quad m=3M/4,\quad
+\text{depth}=Mq,\quad r=s,\quad L=L_t,\quad \tau=s^{-6}.
+```
+
+Here $I$ indexes rows and $W$ is the space of possible tails of the key after removing the first bit. The slot for each pair permits all $s$-bit descriptions. The budget hypothesis bounds the sum of lost **numbers of tables** by less than $`(2|W|)^M`$. The two fraction estimates above give this after multiplication by that cardinality. Numerical growth estimates, the compilation to menus and the infinite stage construction remain by hand. A common signed archive at `9794b7a52` passed all seven CLOCK modules with eighteen printed declarations and all three finite suites.
+
 The [finite checker](../experiments/check_adaptive_padded_column_bounds.py), signed at `61a641719`, passed from a clean archive. It tested 1,050,698 set and input combinations through four bits. With a claimed bound of one, twelve actual distinct positives fooled every modulus through twelve on a missing five-bit input. All twelve would themselves be jointly positive. Among 32,768 five-row tables and two advice values, fourteen table and advice pairs required more entries to serve two probe orders at once than the harder order alone. Allowing the worse advice, 268 tables had no working set of size below two and two had none of size below four. The checker also tested same-level feedback, 72 scale budgets with three early skips, an irregular allowance and 60 compact column encodings. These are finite probes of the estimates.
 
 ```sh
 python3 -B experiments/check_adaptive_padded_column_bounds.py
 # From a matching mathlib project, with PNP pointing to the checkout.
-lake env lean --trust=0 -DwarningAsError=true "$PNP/lean/AllResiduesOnAPaddedClockColumn.lean"
-lake env lean --trust=0 -DwarningAsError=true "$PNP/lean/ManyHiddenClockedKeys.lean"
-lake env lean --trust=0 -DwarningAsError=true "$PNP/lean/AdaptiveClockedKeyPredictions.lean"
+out=$(mktemp -d)
+lake env bash -ec '
+export LEAN_PATH="$2:$LEAN_PATH"
+for name in ManyHiddenClockedKeys AdaptiveClockedKeyPredictions AllResiduesOnAPaddedClockColumn SelectingOnePaddedClockTable
+do
+  lean --trust=0 -DwarningAsError=true -R "$1/lean" -o "$2/$name.olean" "$1/lean/$name.lean"
+done
+' -- "$PNP" "$out"
 ```
 
 This closes the case of a prescribed subpolynomial allowance **for a relativizing deduction**. It leaves the ordinary existence of an error at each step of the changing schedule open. No conclusion about ordinary P versus NP follows even upon assuming $`\mathrm P=\mathrm{BQP}`$ externally.
