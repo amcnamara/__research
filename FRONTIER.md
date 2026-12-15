@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:24 UTC · Find the common line before splitting factors
+
+[The two-name argument](branches/one-affine-direction-at-the-parity-order-boundary.md#the-possible-intersection-lines) uses the single affine direction. Can the fundamental incidence graph locate possible intersection lines at general affine rank without listing all vectors in the span? Keep the [direct word test](branches/a-common-signed-conjunction-on-parity-paths.md) on the same input.
+
 ## December 15, 13:17 UTC · Which directions give useful replies
 
 [The forward passive reduction](branches/recovering-a-passive-parity-as-the-number-of-witnesses-grows.md) retains all ranks. At four solutions the discarded rank can hold the only signal in the tested streams. The three-word reverse injection leaves a new question at a growing cap. Does an independent example at a mixed direction always yield useful signed agreement on the actual public history, and what does the width cost? The learner and suitable suppliers remain open.

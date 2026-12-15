@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:24 UTC · One exceptional factor can create many cycles
+
+[The quotient by the shared line](branches/one-affine-direction-at-the-parity-order-boundary.md#what-the-quotient-leaves-to-assign) can have unbounded cycle rank in the incidence graph between factors and names. Fixing one factor on one side leaves a forest when the original affine rank is one. Use the original names for the two side counts.
+
 ## December 15, 13:00 UTC · Test what the reader can actually use
 
 **Keep public witness recovery first.** To turn the external equality $`P=BQP`$ into $`P=NP`$ by this route, it would suffice to put the original SAT decision problem in BQP. The [average-bias reduction](branches/one-witness-from-the-average-over-forced-histories.md) tells us what a callable algorithm must supply. Keep the measurement, conditioning and clock on the given signed input. Charge inactive rows, failed histories and verification. A higher probability of a forced bit earns a prediction test only if the bit can also be read.

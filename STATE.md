@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:24 UTC · Polynomial recognition with one affine direction
+
+[The measured order certificate](branches/one-affine-direction-at-the-parity-order-boundary.md) at loss one has a polynomial test with one independent affine coefficient row, even at unrestricted order. On $223706$ equations the signed order is $30$ and the projected order is $13$. A single inactive selector already gives the word.
+
 ## December 15, 13:00 UTC · What one passive reply can reveal
 
 **Main proof unchanged.** At noon a [callable predictor](branches/one-witness-from-the-average-over-forced-histories.md) with inverse-polynomial mean correlation on forced histories of every satisfiable input would suffice to recover a verified word under the stated clock. We still lack that algorithm. The advance concerns a weaker form of access on a restricted input. Neither the implication from the external premise $`P=BQP`$ nor an unconditional resolution of P versus NP follows.
