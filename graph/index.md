@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Two rotations](../branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md), [cubic receiver price](../branches/pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md), [composition in Lean](../lean/ModularFactorComposition.lean) and [actual receiver contractions](../experiments/rotating_the_two_directions_of_a_quantum_receiver.py). The [quantum XOR comparison](../branches/what-receiver-information-buys-in-a-quantum-xor-game.md) includes [coherent exchange with both references](../experiments/swapping_the_two_halves_of_a_quantum_xor_question.py).
+
 Family 947. [One parity for all signed slot products](../branches/how-affine-cells-price-the-signed-neutral-slot-proofs.md) gives a conditional exponential size bound on refutation and one true neutral exclusion using ECCC TR26-316, Corollary 6.13. Both signs still have checked polynomial counting proofs with new gates.
 
 Family 885. [Scalar report phases](../branches/testing-when-scalar-phases-suffice-for-independent-signed-reports.md) attain the joint optimum on independent signed one-target groups. [Lean](../lean/SignedPhaseProjection.lean) checks the common-axis inequality. The [physical comparison](../experiments/testing_when_scalar_phases_suffice_for_independent_signed_reports.py) recovers four unequal groups and checks both signs and dead pins on 119 clauses.

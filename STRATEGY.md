@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:00 UTC · Use the same contraction twice
+
+[Fit the rotations](branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md) to the whole purified input at the true sends. Shift the time argument of one direction at a time. This controls two factorizations of one operator on arbitrary inputs. For the [late response](branches/pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md), insert flag kets after choosing factors and test a positive square on the independent memory. The operator estimate supplies no protocol implementing the contraction.
+
 ## December 15, 07:59 UTC · One parity for all signed slot products
 
 [One parity for all signed slot products](branches/how-affine-cells-price-the-signed-neutral-slot-proofs.md). Price products after the inverse chart and use one common affine partition across every gate. Theorem 6.18 of ECCC TR26-316 permits short proofs for quadratic factors on the source itself. Apply its Corollary 6.13 only after deriving all weighted gate clauses with affine factors.

@@ -1,5 +1,7 @@
 # Charging wire entropy with rare joint quantum advice
 
+[The direct receiver comparison](pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md) resolves the smaller conditional charge at this same scale of prior information via two factorizations of one operator.
+
 A wire can carry a coherent superposition of a vacuum and a very long message. Its scheduled dimension can therefore overstate its entropy. For the [selected late parity](what-average-quantum-information-buys-before-a-late-cubic-parity.md), the actual wire entropies still sum to at least
 
 ```math

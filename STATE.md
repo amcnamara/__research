@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:00 UTC · Information received with rare joint advice
+
+[Two modular rotations](branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md) give a single operator approximation. On the [late cubic question](branches/pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md) the summed half-normalized receiver information is at least $`(3\sqrt3/8192-o(1))\beta^2 h^2`$ bits for prior joint Holevo information $`\chi=o(\beta h)`$ and $`\log_2(1/(p\beta))=o(h)`$. At $`4097`$ flags the lower bound exceeds $`0.0011913`$ bits per success where the block charge is vacuous. The [quantum XOR corollary](branches/what-receiver-information-buys-in-a-quantum-xor-game.md) prices the swap game to within a constant factor in its stated range of biases.
+
 ## December 15, 07:59 UTC · One parity for all signed slot products
 
 [One parity for all signed slot products](branches/how-affine-cells-price-the-signed-neutral-slot-proofs.md). Under ECCC TR26-316 Corollary 6.13 compact signed trials need $`2^{\Omega(\sqrt N)}`$ distinct products of affine forms on $N$ old names, even with binary semantic inferences. Sixteen public extension replays passed. These proof costs leave direct witness search separate.
