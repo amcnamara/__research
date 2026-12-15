@@ -1,0 +1,13 @@
+{
+  "id": "disabling-one-arm-on-every-layer-of-the-two-sign-selector-test",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over the binary field a selector arm spans the other occurrence through the two endpoint links. For variables x y at private/shared endpoints, j∈J nonempty finite, retain guard P j iff guard truth. For f : V → W linear, p : J → V, L : Submodule K V with f(L)=0 and f(p j) the jth standard basis vector of J→₀K, same-class g : I → V with g i - p (label i) ∈ L, prove the span of L and the g i is the span of L and the p j iff Function.Surjective label. Witness or projection obstruction.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-compatible-selector-arms-in-a-hidden-parity-basis",
+    "captured_at": "2026-12-15T08:58:48+00:00",
+    "head": "991203cb43cf5476c10293edf01cc6535e0b1588"
+  }
+}
