@@ -1,0 +1,13 @@
+{
+  "id": "nonzero-clean-edit-on-selected-component-rows",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem locate {K V X Y : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (A : Submodule K V) (T : Set V) (span : A ≤ Submodule.span K T)\n    (row : V →ₗ[K] K) (candidate : V → Prop)\n    (S : Set V) (basis_span : Submodule.span K T ≤ Submodule.span K S)\n    (test : ∀ f ∈ S, ¬candidate f → row f = 0)\n    (g : V) (hg : g ∈ A) (p q : X → Y → K) (low high : X) (actual proposed : Y)\n    (identity : row g = p low proposed - p high proposed)\n    (cross : ∀ y, p low y + q low y - (p high y + q high y) =\n      p low actual + q low actual - (p high actual + q high actual))\n    (incoming : q low proposed = q high proposed)\n    (edit : p low actual + q low actual ≠ p high actual + q high actual) :\n    ∃ f ∈ S, candidate f ∧ row f ≠ 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/locating-a-charged-split-in-the-measured-parity-dependencies",
+    "captured_at": "2026-12-15T07:59:45+00:00",
+    "head": "abd2e5ecf84ea70de1536f27be1ff2cf2993eee4"
+  }
+}
