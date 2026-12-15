@@ -1,0 +1,13 @@
+{
+  "id": "one-selector-per-affine-proof-translation",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given an affine substitution φ between formal polynomial calculus systems and an affine selector E, if each axiom p has E * φ(p) derivable at d+1, derive E * φ(q) at d+1 for each degree-d derived q. Charge the extra unit at the actual multiplication step.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-change-of-variables-at-two-reversed-square-links",
+    "captured_at": "2026-12-15T11:07:49+00:00",
+    "head": "77e60df949e67a9bf943010ddd484fc2aed16ce6"
+  }
+}
