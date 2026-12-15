@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Simulating a quantum interaction on its full purification](implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md) charges every coherent reflection. The hard input activated by two identical rare tags forces exponential communication in the information divided by squared error. The simulation bound allows arbitrarily costly local computation and does not prepare a signed witness.
+
 [The middle colour at 39 edges](a-false-colour-with-signed-and-nonnegative-pair-weights.md) has no cover. A common nonnegative pair matrix admits signed integer support on every positive row and even admits a symmetric integer mate. At 48 edges only the separate probes are certified on the indicated support. In both cases the binary cubic reader lists all covers.
 
 [Prescribing the incidence girth](preserving-every-cover-at-each-prescribed-even-girth.md) keeps the 13, zero and 22 cover counts and the false branch with 119 supported probes. A sum in each colour identifies the three port values even on pair tables. This explains why the [shorter pair certificate](checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md) survives too. The count refers to covers before further choices of signed auxiliary bits.

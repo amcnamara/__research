@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:43 UTC · Which simulation resources can actually be obtained?
+
+[One execution](branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md) can be simulated at communication cost exponential in its receiver information for fixed accuracy. Check the coherent shared-state reflection and common simulator independently. Any transfer to a uniform algorithm needs to supply the shared state and local matrices at charged cost. A version allowing only a prescribed set of shared states must account for [Harrow and Leung's resource separation](https://arxiv.org/pdf/0803.3066#page=3). Keep the conditional class objective open.
+
 ## December 15, 08:43 UTC · Test when the core is determined by its second moments
 
 [The pair calculation on the two finite pieces](branches/when-two-moments-force-every-choice-in-a-girth-replacement.md) carries the pinned separation through every fixed even incidence girth from eight up, including the stronger test on every conditional row and the degree-three rejection. The visible boundary cuts remain. The finite rank test leaves rigidity at larger girths undecided.

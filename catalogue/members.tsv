@@ -16921,3 +16921,8 @@ experiments/lifting_a_false_pin_with_signed_pairs_through_both_girth_caps.py	947
 lean/FreezingSymmetricPairTables.lean	947
 decision/when-two-moments-force-every-choice-in-a-girth-replacement	947
 passage/ae0278b32cc0a905	947
+branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md	885
+lean/AmplifyingTheCompressedInteraction.lean	885
+experiments/amplifying_one_compressed_interaction_on_its_original_input.py	885
+decision/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information	885
+passage/3ed109a9eaa816a2	885

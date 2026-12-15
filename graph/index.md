@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [One-shot simulation of an interactive quantum protocol](../branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md) follows by a coherent shared-state test and [amplification on the entire singular interval](../lean/AmplifyingTheCompressedInteraction.lean). [Two-message controls](../experiments/amplifying_one_compressed_interaction_on_its_original_input.py) retain both reference qubits. A rare hard input witnesses the exponential scale for a specified purification.
+
 [The pair calculation on the two finite pieces](../branches/when-two-moments-force-every-choice-in-a-girth-replacement.md) compares prescribed-girth matchings by their truncated moment arrays. The finite pair maps are injective with support. Mixed signed moments alone have a free top order. Family 947.
 
 Family 885. [Joint phase rounding](../branches/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs.md) uses four real coordinates across arbitrary products of one-qubit cells. [Signed transfers](../experiments/rounding_joint_report_work_to_one_phase_on_growing_signed_inputs.py) include 1,686 clauses on 650 sites. [Lean](../lean/RoundingSharedReports.lean) checks the product norm and the clipping budget. The output rule currently uses a known successful word.

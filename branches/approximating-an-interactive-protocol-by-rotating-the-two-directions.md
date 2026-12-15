@@ -1,5 +1,7 @@
 # Approximating an interactive protocol by rotating the two directions
 
+[A later implementation](implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md) uses two local unitaries, arbitrary prior entanglement and communication exponential in the information cost at fixed accuracy. The approximation lemma below supplies the overlap and the two norm bounds it needs.
+
 December 15, 2026. Joint test `charging-receiver-information-by-two-modular-rotations-of-the-sent-registers`, family 885.
 
 **Question.** Can we use the information gained by the receiver at each send in place of [the entropy of the wire](the-entropy-of-the-messages-after-a-cubic-challenge.md)? A useful approximation must act on the original input space. Its error is tested on the actual purification, whereas [the ordered product estimate](pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md#ordered-pairs-of-questions) needs bounds valid on other inputs too.

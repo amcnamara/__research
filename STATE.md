@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:43 UTC · Simulating one complete quantum interaction
+
+[The two directional bounds give an implementation](branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md) using arbitrary finite shared entanglement. For a fixed schedule, half receiver information $C$ on the whole purification and vector error $\varepsilon$, communication is at most $`2^{O(C/\varepsilon^2)}(1+\log(1/\varepsilon))`$ qubits. This includes all output registers. One simulator works on a convex set with a common information bound. A rare instance of [the Anshu–Touchette–Yao–Yu task](https://arxiv.org/pdf/1611.08946#page=6) requires exponential dependence on that ratio for a specified density in purified distance. The resource dimension, local computation and time to find the simulator remain unbounded. No class conclusion follows.
+
 ## December 15, 08:43 UTC · Test when the core is determined by its second moments
 
 [The pair calculation on the two finite pieces](branches/when-two-moments-force-every-choice-in-a-girth-replacement.md) forces the internal assignment at girths eight and ten by degree-two equations over every field. In both cases the impossible middle choice of the 39-edge example still has a nonnegative pair table and supported signed integer witnesses on all its conditional rows. Products on different pieces distinguish signed arrays without support.

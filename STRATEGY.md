@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:43 UTC · Amplify a block and retain the whole output
+
+Use [the two factorizations](branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md) on one Hermitian matrix with the interaction in its off-diagonal block. The matrix Grothendieck inequality then supplies [a common shared vector around local contractions](branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md#turning-two-factorizations-into-one-physical-block). Keep the overlap bound until after amplification. It controls the error outside the desired block as well as inside it. A bound on the communicated qubits alone does not bound the time needed to implement either local operation.
+
 ## December 15, 08:43 UTC · Test when the core is determined by its second moments
 
 [The pair calculation on the two finite pieces](branches/when-two-moments-force-every-choice-in-a-girth-replacement.md) uses a six-dimensional kernel and 21 symmetric coefficients. Their integer restrictions have maximal minors of gcd one for both finite socket lists. At any fixed girth use port restriction and expand complemented choices against an incident row to transfer nonnegative and supported signed moments. The unrestricted source problem remains open.
