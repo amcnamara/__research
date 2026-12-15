@@ -4,6 +4,40 @@ const assert = require('node:assert/strict');
 const {md, context, check, audit, archivePack} = require('./github_math.cjs');
 const fence = tex => '```math\n' + tex + '\n```';
 
+test('the bundled highlighter preserves source text and recognizes evidence languages', () => {
+  for (const [language, source, token] of [
+    ['py', 'def check(x):\r\n    return x < 2 and x > 0\r\n', 'keyword'],
+    ['lean', '/-! Doc /- nested -/ -/\ntheorem eq (α : Nat) : α = α := by rfl\n', 'title'],
+    ['cpp', '#include <vector>\n', 'meta'],
+    ['json', '{"text": "<img src=x> & $x$"}', 'attr'],
+    ['tsv', 'cold\thot\n1\t2.5\n', 'number'],
+    ['sh', 'echo "$x"', 'variable']
+  ]) {
+    const html = context.highlightCode(source, language);
+    assert.ok(html.includes('hljs-' + token), language);
+    const escaped = html.replace(/<\/?span\b[^>]*>/g, '');
+    assert.equal(escaped, md.utils.escapeHtml(source).replace(/\r/g, '&#13;'), language);
+  }
+  assert.equal(context.highlightCode('<tag>', 'unknown'), '');
+});
+
+test('only labeled code fences get syntax colors alongside Markdown and TeX', () => {
+  const rendered = md.render([
+    '**Proof** with $x$ and `$x$`.', fence('x^2'),
+    '```python\nprint("$x$ <script>")\n```',
+    '```lean\n#check Nat\n```',
+    '```unknown\n$y$ <b>\n```', '```\nreturn x\n```'
+  ].join('\n\n'));
+  assert.match(rendered, /<strong>Proof<\/strong>/);
+  assert.equal((rendered.match(/data-tex/g) || []).length, 2);
+  assert.ok(rendered.includes('<code>$x$</code>'));
+  assert.match(rendered, /language-python"><span class="hljs-built_in">print/);
+  assert.ok(rendered.includes('$x$ &lt;script&gt;'));
+  assert.match(rendered, /language-lean"><span class="hljs-built_in">#check/);
+  assert.ok(rendered.includes('<code class="language-unknown">$y$ &lt;b&gt;\n</code>'));
+  assert.ok(rendered.includes('<pre><code>return x\n</code></pre>'));
+});
+
 test('GitHub delimiters pass only the original TeX to KaTeX', () => {
   const tex = '2^h\\#\\mathrm{SAT}(F)';
   const wrapped = '$`' + tex + '`$';

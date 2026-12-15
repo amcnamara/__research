@@ -14,7 +14,7 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.resolve(root, file), 'utf8');
 const html = read('graph/research-tree.html');
 const context = vm.createContext({});
-for (const [, script] of html.matchAll(/<script data-(?:markdown|katex)="(?![^"]*auto-render)[^"]*">([\s\S]*?)<\/script>/g)) {
+for (const [, script] of html.matchAll(/<script data-(?:markdown|katex|syntax)="(?![^"]*auto-render)[^"]*">([\s\S]*?)<\/script>/g)) {
   vm.runInContext(script, context);
 }
 const app = html.slice(html.lastIndexOf('<script>') + 8);
