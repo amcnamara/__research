@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Counting the calls before a single phase](../branches/counting-early-verifier-queries-for-a-single-report-phase.md) gives the exact cost for a hidden accepted work value and a general upper bound with every failed trial charged. [The signed checks](../experiments/counting_early_verifier_queries_for_a_single_report_phase.py) compare public inspection, hidden training, and extra raw access. [Lean](../lean/CappedTrainingAngles.lean) checks the short rotations and the cap inequality.
+
 Family 947. [A balanced population of forced signs](../branches/a-late-answer-from-a-fixed-population-of-forced-signs.md) retains at least half the cutoff rate and the full rate up to the type deficit. Ordering the matching preserves both clocks.
 
 [The finite entanglement bound](../branches/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists.md) verifies both quantum XOR bounds with smoothed Gaussian matrices, an explicit rank and a uniform shared-label charge. Family 885.

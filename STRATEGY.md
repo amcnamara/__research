@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:40 UTC · Prepare the normalized word before querying
+
+[Normalize the word from the first preparation](branches/counting-early-verifier-queries-for-a-single-report-phase.md#normalize-the-word-before-spending-a-query) without using the mixer. Amplify only the remaining flag, mixing a direct trial with a bounded random number of iterations. Keep the original norm inside the amplitude inequality. Its mean square costs at most the reciprocal of the fitted dimension, even though an individual flag can vanish.
+
 ## December 15, 09:37 UTC · Use the first physical endpoint
 
 [Order the random matching](branches/a-late-answer-from-a-fixed-population-of-forced-signs.md#keep-the-requested-physical-sign) before conditioning. A uniform first endpoint is uniform even given the file. The two conditional active weights average separately and conditioning can only lower mean information. In the coded alternative, charge the classical event of all line counts by relative entropy once.

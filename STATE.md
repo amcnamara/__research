@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:40 UTC · Charge each early query to the unchanged mixer
+
+[Training with coherent calls](branches/counting-early-verifier-queries-for-a-single-report-phase.md) gives at least $`\kappa/32768`$ raw verification probability with $`O(1/\sqrt{p\kappa})`$ early calls, counting inverses. Here $p$ lower bounds the original success and $`\kappa`$ the squared Frobenius norm of the verified transition. A connected signed example forces order $`1/\sqrt p`$ calls for constant success at $`\kappa=1`$ when only the oracle is given. Its public equality gate displays the required label.
+
 ## December 15, 09:37 UTC · A uniform population of opposite answers
 
 [The fixed population](branches/a-late-answer-from-a-fixed-population-of-forced-signs.md) forces retained information of order $`r\beta^2`$ at geometric weight $`o(\beta^2 A)`$, even for vanishing bias. The full cutoff rate holds up to a loss of $`\log_2(2^r/\binom r{r/2})`$ bits per file. The test includes coherent probes of other signed activations.

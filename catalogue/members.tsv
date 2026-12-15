@@ -17119,3 +17119,8 @@ lean/BalancedLateSlots.lean	947
 experiments/check_balanced_opposite_slots_on_real_activations.py	947
 decision/charging-a-late-activation-on-a-fixed-population-of-both-signs	947
 passage/d9c6d5cc819977d7	947
+branches/counting-early-verifier-queries-for-a-single-report-phase.md	885
+experiments/counting_early_verifier_queries_for_a_single_report_phase.py	885
+lean/CappedTrainingAngles.lean	885
+decision/counting-early-verifier-queries-for-a-single-report-phase	885
+passage/58f721bc0ebc88f9	885
