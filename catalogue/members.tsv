@@ -18099,3 +18099,8 @@ experiments/buying_the_public_hash_signal_with_only_classical_probes.py	947
 lean/ClassicalHashTranscripts.lean	947
 decision/buying-the-public-hash-signal-with-only-classical-probes	947
 passage/c61704016d23ce5a	947
+branches/where-the-two-square-tests-stop-on-entangled-pencils.md	885
+experiments/where_two_local_squares_stop_on_entangled_pencils.py	885
+lean/KernelOfAMatchedSquare.lean	885
+decision/testing-a-moving-quantum-wire-on-two-entangled-pencil-vectors	885
+passage/5c62a54b398d0c54	885

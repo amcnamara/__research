@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:54 UTC · Preserve the algebra through the strongest square
+
+[Conjugate a maximal-rank square witness by its kernel vectors](branches/where-the-two-square-tests-stop-on-entangled-pencils.md#why-the-residual-space-can-stay-an-algebra) to keep the joint residual space multiplicatively closed. At a halt the left and right spanning columns can be different. Test the same physical coordinate jointly before pricing a wire.
+
 ## December 15, 13:53 UTC · Test discoveries at the count where both prices meet
 
 [Keep the marked address fixed](branches/buying-the-public-hash-signal-with-only-classical-probes.md#a-discovered-mark-must-still-survive) while removing one point per zero quadruple. Four-wise independence then limits the probability that the address survives a forced test. After revealing an adaptive classical transcript use the uniform posterior on the unseen domain. Only short all-zero transcripts have to pay across two counts.

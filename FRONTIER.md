@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:54 UTC · A joint comparison after the local squares stop
+
+[On the sheared pencil](branches/where-the-two-square-tests-stop-on-entangled-pencils.md#opposite-minimal-indices) the diagonal witness on each side is indefinite and their sum is positive off scalars. Can the joint payment be localized to a live position without multiplying the error by the number of active sites? Keep the two original Schmidt lists.
+
 ## December 15, 13:53 UTC · Can a coherent sender gain more from location information?
 
 [The sharp transcript bound](branches/buying-the-public-hash-signal-with-only-classical-probes.md#short-transcripts-that-found-nothing) uses individual classical probes. For coherent probes the posterior after looking at the queried addresses can change the delivered state. The [count-only estimate](branches/acquiring-count-advice-before-the-public-history.md) permits such probes but excludes address information. Public signed inspection still bypasses hidden search on the small examples.

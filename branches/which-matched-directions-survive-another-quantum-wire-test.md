@@ -1,5 +1,7 @@
 # Which matched directions survive another quantum wire test?
 
+[The algebraic stopping rule](where-the-two-square-tests-stop-on-entangled-pencils.md) gives a rank-two entangled support where no square removes anything, and a regular pencil where two steps suffice.
+
 Take a fixed finite bipartite state $`\rho`$ with marginals $`a,b`$, restricted to their supports. Two placements $`W,Y`$ of a wire of dimension $m$ use local isometries on $n$ copies and their own arbitrary finite shared pure resources independent of the input. Keep all work. The wire is produced on the left in $W$, on the right in $Y$. Define
 ```math
  L=(W-Y)^\dagger(W-Y),\qquad e^2=\mathrm{Tr}(\rho^{\otimes n}L),\qquad

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [A stopping rule and two pencils](../branches/where-the-two-square-tests-stop-on-entangled-pencils.md), [exact checks and physical qubit](../experiments/where_two_local_squares_stop_on_entangled_pencils.py), [Lean square tests](../lean/KernelOfAMatchedSquare.lean). Opposition of the two diagonal contributions leaves an obstruction even with arbitrary fixed blocking.
+
 Family 947. [How much one revealed address saves](../branches/buying-the-public-hash-signal-with-only-classical-probes.md). [Adaptive transcripts and both costs](../experiments/buying_the_public_hash_signal_with_only_classical_probes.py) and [exceptional sets with too many zero quadruples](../lean/ClassicalHashTranscripts.lean).
 
 Family 947. [Independent matching readings across ternary strips](../branches/how-many-ternary-readings-can-cross-the-same-strip.md). A single late trit distinguishes the strings.

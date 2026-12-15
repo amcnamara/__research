@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:54 UTC · An obstruction with two entangled pencil vectors
+
+[The two local squares](branches/where-the-two-square-tests-stop-on-entangled-pencils.md) stop exactly on algebras with a spanning trace-preserving column on each side. A sheared three-dimensional example has no common bit and retains this obstruction on any nonzero part of every tensor power. Uniform continuity for that input remains open. A rotated regular example with two repeated eigenvalues succeeds in two steps.
+
 ## December 15, 13:53 UTC · The price of showing the reader a marked address
 
 [Classical probes before the hash](branches/buying-the-public-hash-signal-with-only-classical-probes.md) cost order $`N\min(1,2^{(3d-H)/2})`$ for a count message at growing $`H=\log_2(N/T^2)`$ with $`q=2^d`$ widths. A separate arm transmitting one actual location attains order $`N\min(2^{d-H/2},2^{-H/4})`$. Even the entire classical transcript needs that much to preserve both receiver budgets and a constant fraction of the informed verified score at all counts. This is a hidden membership bound.
