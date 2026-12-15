@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:25 UTC · The cutoff rate under an arbitrary ratio of query weights
+
+[With geometric mean](branches/the-cutoff-rate-for-two-unequal-quantum-query-weights.md) $`o(\beta^2 A)`$, one late answer needs at least $`(1-o(1))\log_2(2/(1+\sqrt{1-\beta^2}))`$ bits of retained information per position. This improves the weak-bias coefficient to $`1/(4\ln2)`$. The physical signed oracle still permits an ordinary scan.
+
 ## December 15, 09:24 UTC · Using several independent parities to rule out a missing colour
 
 [Using several independent parities to rule out a missing colour](branches/how-many-independent-parities-can-rule-out-one-missing-colour.md) gives a family where two dense summaries suffice but even their sum alone needs linear degree. With all projective signatures the necessary rank reaches the logarithmic bound and the degree drops to exactly four. A direct word satisfies the other signed request.

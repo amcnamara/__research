@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:25 UTC · A phase that blocks the pairwise proof
+
+[One fair top bit](branches/the-cutoff-rate-for-two-unequal-quantum-query-weights.md#a-limitation-of-using-only-the-differing-directions) in the signed table can make different rivals use orthogonal Walsh vectors without altering answer probabilities. Under the fixed residual rule even sharing the terminal workspace cannot improve the cutoff. A stronger information bound needs a step that changes these cross entries.
+
 ## December 15, 09:24 UTC · Using several independent parities to rule out a missing colour
 
 [Using several independent parities to rule out a missing colour](branches/how-many-independent-parities-can-rule-out-one-missing-colour.md) settles the rank question for prescribed binary summaries on the cyclic surplus. On the actual colour choices test instead whether the ternary sums are available at low degree before integer saturation, and whether they return a complete word.

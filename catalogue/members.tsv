@@ -17062,3 +17062,9 @@ lean/KeepingOneFilteredBlockSeparate.lean	947
 branches/how-many-independent-parities-can-rule-out-one-missing-colour.md	947
 decision/test-a-prescribed-space-of-colour-summaries-before-the-first-pin	947
 passage/2c0ddc6791107956	947
+branches/the-cutoff-rate-for-two-unequal-quantum-query-weights.md	947
+experiments/paired_overlaps_in_a_coded_late_answer.py	947
+lean/CodedLateAnswer.lean	947
+experiments/check_coded_late_answers_on_both_signed_inputs.py	947
+decision/charging-a-coded-set-of-answers-against-geometric-query-weight	947
+passage/bd022a7e4aa05532	947

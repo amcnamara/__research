@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The cutoff-rate comparison](../branches/the-cutoff-rate-for-two-unequal-quantum-query-weights.md) handles arbitrarily unequal coherent query weights. An output-invisible phase on the numbered inputs blocks the direct pair correction above this rate.
+
 Family 947. [Using several independent parities to rule out a missing colour](../branches/how-many-independent-parities-can-rule-out-one-missing-colour.md) identifies the exact rank cost on the cyclic surplus with binary critical number. Every proper subspace of the projective example keeps exponential proof size. The full set gives a quartic proof.
 
 [The signed majority check](../branches/a-false-majority-bit-on-the-original-signed-matching-clauses.md) preserves the budget for every section of the printed clauses. A four-site support check recovers the matching equations. The public tests include one false majority pin at both finite girths. Family 947.

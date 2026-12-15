@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:25 UTC · Charge one whole encoded label
+
+[An average of the tensor cross witnesses](branches/the-cutoff-rate-for-two-unequal-quantum-query-weights.md#a-late-label-with-many-possible-values) fixes the input amplitudes, has small filtered norm and has every diagonal label block equal to the identity divided by the alphabet size. This gives the information estimate directly and avoids charging extra payloads once for every bit. Use one orthogonal pair comparison per rival and work only on differing digits.
+
 ## December 15, 09:24 UTC · Using several independent parities to rule out a missing colour
 
 [Using several independent parities to rule out a missing colour](branches/how-many-independent-parities-can-rule-out-one-missing-colour.md) charges the entire subspace supplied to one dynamic proof. Use the advancing occupancy equations for the upper bound and project the two disjoint systems separately after each mixed multiplication. With unrestricted imports one dense sum already settles the wrong choice.
