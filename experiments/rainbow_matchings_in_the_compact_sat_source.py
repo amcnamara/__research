@@ -33,7 +33,7 @@ def printed_rows(q, triples):
 
 
 class RainbowSource:
-    def __init__(self, rows):
+    def __init__(self, rows, *, allow_disconnected=False):
         self.source = ThreeRowSource(rows)
         site_index = {}
         self.local = []
@@ -69,8 +69,12 @@ class RainbowSource:
             if len(endpoints) != 2 or endpoints[0] == endpoints[1]:
                 raise ValueError("the two rare occurrences need distinct numbered rows")
             xy.add_edge(*endpoints, key=i)
-        if not nx.is_connected(xy) or set(dict(xy.degree()).values()) != {3} or not nx.is_bipartite(xy):
+        if not allow_disconnected and not nx.is_connected(xy):
             raise ValueError("expected a connected cubic bipartite rare-row graph")
+        if set(dict(xy.degree()).values()) != {3} or not nx.is_bipartite(xy):
+            raise ValueError("expected a cubic bipartite rare-row graph")
+        # Each connected component may swap these two colours. This preserves
+        # the actual rows, but not every caller accepts a disconnected graph.
         side = nx.bipartite.color(xy)
         order = [{r: j for j, r in enumerate(sorted(r for r in xy if side[r] == v))} for v in (0,1)]
         colors = sorted(sorted(c) for c in nx.connected_components(colored))
