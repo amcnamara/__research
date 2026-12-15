@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 14:27 UTC · The computational gap in comparing witnesses
+
+[The fixed-background comparison](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#protocol-and-finite-score) gives the exact average bound with free choice of direction. The [one-way state estimate](branches/the-shared-state-behind-an-accurate-equality-test.md) certifies a shared pair near that bound. It leaves the choice of encoding open. For public circuits it remains to find a usable advantage over a shared random hash. [The resulting quantum sampler](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#sampling-without-a-count) would cover typical generated outputs. A rare prescribed output and the classical sampler premise for [private verifier views](branches/forecasting-the-private-tape-from-a-simulated-view.md) still need separate arguments.
+
 ## December 15, 14:21 UTC · The cost of rejecting pinned branches
 
 [At one deletion per hidden product](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#what-survives-at-one-deletion-per-product), each complete setting of the remaining deletions admits at most one side of a conflict. The cost of failed branches remains open. [A single cycle](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#any-nonconstant-truth-table-at-one-conflict) realizes any nontrivial partition of those settings with exponentially many sites. For odd majority neither side forces a new equation on the remaining deletion bits below half the number of those bits. A stronger selection rule would need to choose the conflict or account for rejections.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 14:27 UTC · Equality of two satisfying strings
+
+[With prior entanglement](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md), two qubits forward compare $16$ names perfectly, one each way exactly $12$, optimizing the schedule with Bob answering. [Improving on random hashing](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#what-an-improvement-on-public-circuits-would-give) by an inverse polynomial on every circuit with exactly two witnesses would imply $`\mathrm{NP}\subseteq\mathrm{BQP/poly}`$ for polynomial circuit families and $`\mathrm{SZK}\subseteq\mathrm{BQP}`$ with a uniform procedure. Charge each quantum preparation. The comparison advantage remains a hypothesis.
+
 ## December 15, 14:21 UTC · A hidden parity path forces progress on both signs
 
 [An unpinned word](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#the-unpinned-cube) takes polynomial time with at most one deletion per hidden product. With old pins and one deletion per direct summand, [search](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#search-with-pins) costs $`2^k`$ times a polynomial for $k$ remaining deletions. No order, rank or selector bound is required. One literal pin switches the verdict on the same $8486$ measured equations.

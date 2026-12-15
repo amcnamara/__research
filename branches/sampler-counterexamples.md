@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A shared entanglement test](the-shared-state-behind-an-accurate-equality-test.md#size-of-the-error-and-controls) can have a vanishing score deficit while a direct lower estimate of the Bell fraction is zero. Adding one unused Bell direction to every yes effect makes the estimate fail. Removing the large eigenvalues of the average effect restores a linear loss bound. At unequal ranks this particular channel need not be optimal.
+
 [The four central columns of a ternary crossing](crossing-two-independent-readings-on-one-ternary-strip.md#the-three-visits) allow an unwanted exit for each possible input. Two groups on the actual return eliminate all such exits. In the resulting chain the exponential number of input choices coexists with an efficient reconstruction by bridges.
 
 [A classical search before the hash](buying-the-public-hash-signal-with-only-classical-probes.md#the-address-arm) can save a square root of the number of public widths by sending one found word on a separate arm. On 1,680 five-subsets with a zero quadruple, the choices of that word have different probabilities of surviving a forced question. A lower bound using the complete transcript must allow adaptive selection.

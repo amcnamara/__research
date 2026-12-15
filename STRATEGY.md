@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 14:27 UTC · Compare designated words on one public circuit
+
+[Fix one transcript after teleportation](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#one-teleportation-transcript). The matched acceptance lies below two commuting means. A weighted harmonic bound and a common partial trace exclude the last perfect name at a fixed split. For the algorithmic test, compare one pair throughout slot replacements. Sample a single correctness sign on a random challenge bit. Save the classical backgrounds and decoder matrices, and run fresh comparisons when decoding a planted parity.
+
 ## December 15, 14:21 UTC · Trace a high pair through the hidden spanning list
 
 [Conflicting parity classes](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#why-either-surviving-child-pays) can contain no deletion. If one wrong parity at low is forced, fix either sign and start at the high endpoint together with its active trigger. Follow the quadratic names of hidden pairs until a deletion is reached. One deletion per direct summand ensures this site is new. The search never needs the path or the deletion names.
