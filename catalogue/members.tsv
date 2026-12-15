@@ -17366,3 +17366,10 @@ lean/TwoSteeredLabels.lean	947
 experiments/check_half_label_steering_on_signed_activations.py	947
 decision/bounding-the-prior-schmidt-rank-for-one-bit-late-parity-activation	947
 passage/a8d75ceaca544817	947
+branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md	947
+experiments/choosing_a_ternary_arc_after_zeroing_an_alternating_circuit.py	947
+experiments/putting_alternating_circuits_through_a_ternary_grid.py	947
+experiments/testing_a_singular_ternary_request_after_a_circuit_is_deleted.py	947
+lean/ConstantDifferencesOnTernaryCircuits.lean	947
+decision/choosing-a-prescribed-arc-without-a-transitive-diamond	947
+passage/626ac89662cd89dc	947

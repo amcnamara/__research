@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:43 UTC · Separation by an alternating circuit
+
+[Zeroing one circuit](branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) solves every external reading away from a single negative link off that circuit when suppressing its vertices leaves a four-edge-connected graph with unbalanced signs. The circuit visits each vertex once and both unused ends must lead off it. The growing grid has only singleton and adjacent-pair cuts through six. On both 269,730-clause signs the witness separates copies of the same projected arc.
+
 ## December 15, 10:40 UTC · The prior rank threshold for one bit
 
 [With one classical flag](branches/the-prior-rank-for-one-classical-flag.md) the maximum added parity correlation over the best free reading of the same encoding is of order $`\min(R/s,1/\sqrt s)`$ at pure prior Schmidt rank cap $`R\ge2`$ for $s$ possible words. The full order begins at rank $`\sqrt s`$. Both flag values count. At five bits and rank nine the signed test gives $0.010562$ additional correlation, checking $961$ directed pairs for the optional per-request rotation.

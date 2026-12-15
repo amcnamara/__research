@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:43 UTC · Separate equality signs from flow incidence
+
+[Suppressing a circuit](branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) makes formerly paired ends opposite in value. Their conservation columns remain ordinary incidence. Common values propagate with signs, so a negative product recovers the final unit of rank needed for a prescribed difference. The grid comparisons still admit a one-change shortcut at the smaller sizes.
+
 ## December 15, 10:40 UTC · Use the flag and the prior space for different estimates
 
 [The Schmidt rank comparison](branches/the-prior-rank-for-one-classical-flag.md) combines activation support mass from the dimension with total squared mass from communication. A one-bit steering test on two labels achieves the resulting order. The average construction needs no rotation. A shared uniform scalar, or an explicitly rounded law, spreads the guarantee across requests.

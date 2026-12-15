@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A circuit of zero readings](../branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) leaves ordinary conservation and signed equality. A negative cycle in a four-edge-connected remainder permits one extra prescribed difference.
+
 Family 947. [Prior rank for a flag](../branches/the-prior-rank-for-one-classical-flag.md) locates the one-bit gain threshold at the square root of the number of words, with the same received memory and four individual calls. A shared rotation is optional for mean correlation.
 
 Family 885. [Asymmetric calls for two successive report projections](../branches/paying-asymmetric-mixer-costs-for-two-successful-report-projections.md). [The signed reader](../experiments/paying_asymmetric_mixer_costs_for_two_successful_report_projections.py) checks both signs, unknown initial probability and removal of one phase bank. [Lean](../lean/TwoHiddenWorkBanks.lean) checks the negative-frequency budget and the probability charge.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Same projected arc, different sheets](why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) gives two 269,730-clause hits. Both uniform choices give only constants on every cyclic cover in this family. The independent transversal is applied after circuit removal. One visible change also suffices on the tested smaller covers.
+
 [Two hidden sets of phase labels](paying-asymmetric-mixer-costs-for-two-successful-report-projections.md) force order $`1/\sqrt\kappa`$ inverse calls to recover a constant fraction of the transition guarantee on the same mixer. Initial verification has probability $1/4$. With one set of phases removed a single inverse suffices. Both implementations reveal the hidden label on inspection.
 
 [Rank-constrained play](the-leading-error-of-rank-one-play-with-a-discarded-pair.md) charges a common discarded pair for every label of the game. The asymptotic applies to a fixed finite experiment. It gives no efficient way to acquire the labels from a changing public file.

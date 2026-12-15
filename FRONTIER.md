@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:43 UTC · A single circuit fixes every reading when zeroed
+
+[Alternating circuit removal](branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) leaves a sharp question when one circuit exhausts all arcs. Give its visits in cyclic order and charge an increment and its negative at the two positions for each cell. Test a real requested arc after granting the small rank changes, ternary probes and cut methods.
+
 ## December 15, 10:40 UTC · The contribution of a small prior tail
 
 [The minimum-rank order](branches/the-prior-rank-for-one-classical-flag.md) uses a prior whose entropy in bits grows with the length of the hidden word. High rank with almost all mass on a few directions remains possible. Test how much of the collision budget can come from such a tail at fixed added correlation. Truncation by trace distance alone incurs an error larger than the weak signal.
