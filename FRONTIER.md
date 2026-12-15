@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:16 UTC · Where the affine comparison still loses
+
+[The extra leaf weight](branches/extra-weight-for-the-final-affine-point.md) cannot exceed $`1-1/(2\ln2)`$ in this experiment. A fixed known number of affine solutions allows a different test, prescribing a random flat of that size. Compare the Gowers bound for a singleton with the power probability and verify whether all target flats can be selected after the public table is built.
+
 ## December 15, 13:15 UTC · More than two nearby ternary colours
 
 [Every pair extends](branches/when-two-nearby-ternary-readings-have-eight-distinct-endpoints.md) under the long-cycle and eight-endpoint hypotheses. With many disjoint requests, a successful pattern can differ across pairs. Test whether independent conserved readings and all pairwise extensions still allow an impossible last value at positive density and growing width.

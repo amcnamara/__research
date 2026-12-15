@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:16 UTC · A further discount for the actual power tags
+
+[The retained-plane comparison](branches/extra-weight-for-the-final-affine-point.md) improves the denominator in the affine forcing implication to $`\alpha\log_2 L+1.045`$ at numerator two for every fixed $`\alpha\gt0`$. The conclusion remains $`\mathrm{NP}\subseteq\mathrm{P/poly}`$ conditional on the stated pruning guarantee. The certificate uses 343 rational endpoints and the signed trial checks 384 completed words. Thin random subsets limit a change to the leaf alone.
+
 ## December 15, 13:15 UTC · Nearby requests with distinct endpoints
 
 [One ternary pattern](branches/when-two-nearby-ternary-readings-have-eight-distinct-endpoints.md) gives all nine pairs at any distance on steps $`k,k+1`$ with $`k\ge2`$ and $`n\ge52k+40`$, provided the requests and reversals have eight distinct endpoints. At eight sites one pair can fail despite every linear projection taking all three values. Changing the offsets into one site restores it on both signed layouts.

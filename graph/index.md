@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Every retained plane](../branches/extra-weight-for-the-final-affine-point.md) lowers the toll on power tags. The affine conditional threshold has denominator $`\alpha\log_2 L+1.045`$, with a separate upper control on the final weight.
+
 Family 947. [Two nearby ternary choices](../branches/when-two-nearby-ternary-readings-have-eight-distinct-endpoints.md) realized on a common pattern beyond a linear size bound. Smaller layouts can miss one pair despite full projections.
 
 Family 885. [A joint projection gap](../branches/two-different-projection-tests-on-a-moving-quantum-wire.md), [two matrix bases](../experiments/two_local_squares_on_an_entangled_matrix_pencil.py), [Lean gap and cost](../lean/AddingDifferentMarkedDirections.lean). The two kernels are different, with gap $`0.96953545`$ on a rank-two entangled input.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:16 UTC · Keep a plane even when it is not isolated
+
+[Every four-point affine plane](branches/extra-weight-for-the-final-affine-point.md) in the free tags supplies a distinct kernel vector. Jensen on the number of additional survivors and a conditional fifth-point estimate turn these dependencies into an extra terminal weight $`901/20000`$. Below density $`2^{-d/4}`$ the entire terminal payment fits the error. This stronger bound uses the odd-power code.
+
 ## December 15, 13:15 UTC · Carry two compatibility equations across one interval
 
 [Move both colours](branches/when-two-nearby-ternary-readings-have-eight-distinct-endpoints.md) on a two-dimensional kernel. Choose a left response independent of an available right column and then a right response independent of the chosen left one. To find a successful translate at larger steps, delete two consecutive residues avoiding four tails. Parity of interior prefixes preserves the two responses.
