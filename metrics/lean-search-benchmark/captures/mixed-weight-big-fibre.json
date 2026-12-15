@@ -1,0 +1,13 @@
+{
+  "id": "mixed-weight-big-fibre",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If the useful weight S is bounded by six times M, has mean at least M/2, and the harmful weight has mean at most 9M/4, prove that the expected ratio of good weight G to all weights is at least 1/78 assuming G ≥ S. Use Cauchy with a zero convention.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/combining-many-split-hashes-in-one-signed-choice",
+    "captured_at": "2026-12-15T13:40:54+00:00",
+    "head": "af78975e0a39f0abf090e7a267d71852b4c6c2a0"
+  }
+}
