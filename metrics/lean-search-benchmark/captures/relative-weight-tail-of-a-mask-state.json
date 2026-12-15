@@ -1,0 +1,13 @@
+{
+  "id": "relative-weight-tail-of-a-mask-state",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For nonnegative relative eigenvalue contributions normalized to one, bound their total weight above a likelihood threshold by their relative entropy with a linear loss in the log threshold.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-retained-hash-by-information-on-forced-histories",
+    "captured_at": "2026-12-15T11:50:34+00:00",
+    "head": "8eb6a716e319e359e9c3cb26b46bd65d5ea467b7"
+  }
+}
