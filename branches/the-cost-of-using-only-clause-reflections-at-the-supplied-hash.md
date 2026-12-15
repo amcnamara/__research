@@ -183,3 +183,59 @@ At distance two there are two shared neighbors. The inner product of the two int
 A separate check covers 198 pairs of restricted path products on seven bits. The largest entrywise ratio to the enlarged bound was $`0.245645`$ rounded up. For an isolated missing word we also evaluated the full inverse on the symmetric subspace. The cube adjacency between successive normalized layers has entries $`\sqrt{(j+1)(d-j)}`$ by counting edges. Exponentiating this tridiagonal matrix at $`-\beta/2`$ and dividing by $`(\cosh\beta)^{d/2}`$ gives $D$ on those layers. With $`d=n=512`$, the relative loss from $`\gamma_d`$ is about $`0.00928`$ at radius one, $`0.0000765`$ at two and $`0.000000366`$ at three. These are floating-point controls, without simulating the polynomial synthesis clock.
 
 The signed archive replays matched. The two Lean files use Mathlib with Lean 4.19 at trust zero and report `propext`, `Classical.choice` and `Quot.sound`. They check the indicated estimates, leaving the uniform circuit transformations and probability law to the argument above. No new circuit having the required ordinary success on all positive instances is obtained here. In particular, granting $`P=\mathrm{BQP}`$ does not furnish that preparation.
+
+## Final diagnostic · Which sign needs coherent control?
+
+A natural question about (1) is whether the location of the missing point can be obtained just by running the compressed cube dynamics, without making the simulated logical computation depend on the formula. On a specific family, **the distinction between a sign and an uncontrolled phase decides this test**. This diagnostic deliberately restricts what the last program sees. The real public problem gives the entire formula. In particular the following lower bound on that program is not a QBIAS lower bound.
+
+For every $n$-bit $w$, print every triple of sites and, in the same relative order, the seven clauses forbidding patterns other than the restriction of $w$. Index each by the triple and its nonzero three-bit difference from that restriction. The compiler gets the signed input. It has a single solution, easily recovered classically. On a forced seed $`w=b+Ru`$ for a unique free label $u$. Here use the full punctured cube as $W$. All invalid words violate some clause through **each** physical variable, because a triple can contain that variable and one where the word differs. Thus positive unions of violation spaces give both sides of each physical reading on $W$. Grouping by the actual forbidden value gives $`x_i`$, while grouping by the difference bit gives $`x_i+w_i`$. The latter grouping uses just the clause indices. Apply a left inverse to $`x+b`$ or $`x+w`$ respectively. In particular the product of signs and the two short-seed averages work in either labelling. Extra scalar signs cancel in the averages.
+
+Extend the polar isometry by a zero column at $u$ and call the square matrix $`T_u`$. Put $`\Pi_u=T_u T_u^*`$, $`J_u=I-\Pi_u=|g_u\rangle\langle g_u|`$. This $`J_u`$ denotes a rank-one projector only in this diagnostic. The two clean phase gates for parity index $p$ are
+```math
+ A_{u,p}=J_u+T_u Z_p T_u^*,\qquad
+ B_{u,p}=J_u+(-1)^{p\cdot u}T_u Z_p T_u^* .
+```
+Here $`Z_p`$ acts on the **full** logical cube. The gates result by exponentiating the two readable bit projections at time $`\pi`$, taking identity on the omitted physical direction. They use the actual controlled queries of (1) and can have any prescribed inverse-polynomial accuracy on clean work. The finite computation below uses the exact blocks.
+
+### With relative control
+
+A controlled comparison $`B_{u,p}A_{u,p}`$ between Hadamards on the control writes $`p\cdot u`$ everywhere on $`\Pi_u`$. Repeating for a basis of parities produces $u$ there, and zero on $`J_u`$, without mixing these subspaces. The exceptional weight on the uniform input is at most $`n^2 2^{-d}`$. This particular read uses $d$ auxiliary bits. In the public problem absolute values would already be available from the printed formula. To test the small-work construction even **without** the absolute readings, use the relative gates to run the logical computation in coordinates $`y+u`$. Flips commute with this translation and the orthogonal signs now read those coordinates. The desired label is zero. Use the independent translation and logical Hadamards of (4) to target zero, undoing the translation after moving to its first neighbor. In this application the omitted fraction is exactly $`2^{-d}`$. All nonzero offsets are present. The erasure test needs only to check whether a shifted relative label is zero, which takes controlled relative bits and a counter. Thus the comparison (1) reaches $`\mathbb E\gamma_d`$ up to the stated additive tolerance using logarithmic ancillary work. Even though $u$ is not given to this program, the **relative grouping of actual signed clauses** supplies the direction it needs. This is a positive example with ordinary classical elimination or inspection available.
+
+### Keeping the same geometry but hiding the relative control
+
+For the adverse test give a subsequent program the width, affine system, basis, mask and polarity. Allow arbitrary gates independent of the plant given that data. Grant ideal clean evolutions
+```math
+ \exp(-i t' T_u H T_u^*)
+```
+for any plant-independent Hermitian $H$ on the cube and work, extending $`T_u`$ by identity on work in the tensor product. The clock bounds the sum of $`|t'|\|H\|`$ and the number of calls by a polynomial. This grants controlled absolute signs, all compressed bit moves, reflection about the span and their inverses. Allow also coherent tests of equality to the actual word and either proposed sign, and **bare** $`B_{u,p}`$ calls with classically selected $p$. Here equality tests can check the physical word and its sign together. An isolated sign oracle returning the answer without a candidate word is not supplied. No coherent choice of making a relative call or of its index is included. There is no access to the individual signed clauses, their compilation or arbitrary unused columns of a synthesis unitary in this adverse test.
+
+[The global phase argument of Araújo, Feix, Costa and Brukner](https://arxiv.org/pdf/1309.7976#page=2) distinguishes controlled from uncontrolled unknown operations. Here the ambiguity is **not** a global phase on the whole input. At a nonzero relative parity the two unitaries after the sign adjustment are distance two in operator norm. We have to charge the residual and the dependence of every compressed evolution on the missing word. We use the [query comparison of Bennett, Bernstein, Brassard and Vazirani, Theorem 3.3](https://arxiv.org/pdf/quant-ph/9701001#page=7) in the form of a direct hybrid.
+
+Choose the plant uniformly. Conditioning on a fixed pre-mask seed, consistency, forcing and basis leaves $u$ uniform on $`K=2^d`$ labels. The mask remains fresh since a singleton forces every mask. For an operator family $`L_u`$ use
+```math
+ \mathcal N(L)=\sup_{\|\psi\|=1}
+        \left(K^{-1}\sum_u\|L_u\psi\|^2\right)^{1/2}.
+```
+This norm is unchanged on adding arbitrary spectator registers. A fixed right factor or a uniformly bounded left factor costs at most its operator bound. Set $`Q_u=|u\rangle\langle u|`$, $`E_u=I-Q_u`$, $`M=D^2`$, $`M_u=E_u M E_u+Q_u`$. Then
+```math
+ \mathcal N(Q)=K^{-1/2},\quad
+ M_u-M=-Q_u M-E_u M Q_u+Q_u,\quad
+ \mathcal N(M_u-M)\le(2n^2+1)K^{-1/2}.
+```
+Both positive matrices have minimum eigenvalue at least $`n^{-2}`$. Integrate the resolvent identity in the scalar representation
+```math
+ \lambda^{-1/2}=\frac{2}{\pi}\int_0^\infty(\lambda+s^2)^{-1}\,ds .
+```
+The two resolvent norms cost at most $`(n^{-2}+s^2)^{-2}`$ together, with the fixed one on the right. Its integral including the factor $`2/\pi`$ is $`n^3/2`$. Since
+```math
+ T_u=D(M_u^{-1/2}-Q_u),
+```
+both $`\mathcal N(T-I)`$ and $`\mathcal N(T^*-I)`$ are at most $`3n^6/\sqrt K`$ using $`\|D\|\le n`$. For the adjoint use the same bound on the Hermitian inverse-root difference with $D$ on the right. The compressed Hamiltonian differs from $H$ on a fixed input by at most $`6n^6\|H\|/\sqrt K`$ in this norm. Integrating against the reference evolution gives this times $`|t'|`$ for the corresponding query.
+
+For a bare relative call we can multiply its entire unitary by $`(-1)^{p\cdot u}`$ without changing any probabilities. Its difference from $`A_{u,p}`$ is then at most twice the projection $`J_u`$ in amplitude. The matrix with columns $`g_u`$ has norm at most $n$ by the same single-site singular values as $D$. Hence $`\mathcal N(J)\le n/\sqrt K`$. The absolute call has the evolution bound above. A verification call on a supplied candidate differs from constant failure by at most $`2/\sqrt K`$ in the same norm since each candidate can be right for at most one $u$.
+
+Telescope against the plant-independent reference evolution. Even with classical choices, apply each comparison to the unnormalized reference branches, which are independent of $u$. Their squared norms sum to one, and a scalar phase on a measured branch has no observable effect. Equivalently use trace distance for classical records and average the one-call bounds by Cauchy–Schwarz. This gives an average final distance at most a polynomial times $`K^{-1/2}`$. The reference answer itself has signed bias at most $`K^{-1/2}`$ averaged over masks and plants. Indeed the public tags are distinct, so the mean square over uniform masks of the average of their signs is $`1/K`$. The polarity is independent.
+
+Finally on a singleton source forcing at width $m$ costs $`2^{-m}`$, independent of the plant. Widths above $`n/2`$ have negligible conditional mass, with $`d\ge n/2`$ elsewhere. The signed score averaged over the plants is negligible, ruling out a positive inverse-polynomial guarantee on every one of them for this subsequent program. This lower bound survives giving the clean comparison gates polynomial accuracy if the cumulative error is chosen below the requested advantage. It cannot discard leakage through a physical implementation which exposes more than that interface. The extra information exists in the actual public problem.
+
+[The control](../experiments/keeping_the_sign_when_controlling_a_tilted_clause_readout.py) uses six names, the same affine row as the previous replay, each of 32 possible plants in that bucket, and 32 parity indices. All 1,024 relative identities agree, including the scalar discrepancy on the omitted ray. The two metric averages agree as well. The observed norm $`\mathcal N(T-I)`$ is $`0.34318046`$, and the ray mass at the uniform state is $`0.11165844`$. The controlled comparisons recover the missing label with probability at least $`0.88834155`$ on every plant, with the full inverse checked. Even the bare product can change this small state, with minimum squared overlap $`0.60323667`$. The two printed examples have 2,087 names and 7,987 base clauses each, with 512 signed candidate lifts in total. These controls isolate the direction available to a controlled reading. For a general formula no simultaneous relative indexing by a single solution has been exhibited.
