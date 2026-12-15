@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Choosing a phase before seeing the mixer](preserving-a-verified-report-phase-through-a-low-rank-transition.md#exact-cost-of-one-rule-across-a-partition-of-mixers) costs a further factor $p$ on the same connected signed verifier with original success $p$. A common randomized rule for all groups has worst verified success at most $`p^2/r`$, attained simultaneously. A rule reading the group flips from the public circuit attains $p/r$. Here $r$ is the rank of the reduced transition to the actual successful state. This limits a uniform conversion across mixers. It gives no hardness for the signed clauses alone.
+
 [Cubic matching expanders](preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md) keep a constant unsatisfied fraction on the unguarded order-29 input and preserve one solution with a false switch on the guarded version. Both defeat the same joint test through linear width on the matching variables. The graph has exact prescribed girth and even its smallest cyclic cut has that size. The gap assertion concerns the unguarded instance.
 
 [One cover through a single open path](finding-one-cover-when-colour-choices-grow-exponentially.md) gives deterministic signed answers on toroidal pairs with exponentially many different covers. The false choice admits positive weights and a signed integer vector on their support. Two inconsistent paths can return the required parity.
