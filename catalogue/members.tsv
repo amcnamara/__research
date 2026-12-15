@@ -17167,3 +17167,11 @@ lean/TracialFlagComparison.lean	885
 experiments/covering_both_flags_with_singular_sign_sums.py	885
 decision/removing-maximal-entanglement-near-perfect-quantum-xor-bias	885
 passage/53dd66ad69225ef6	885
+branches/choosing-ternary-square-readings-across-two-edge-cuts.md	947
+experiments/choosing_signed_squares_on_both_sides_of_a_two_edge_cut.py	947
+experiments/reading_either_end_of_a_cut_ternary_square_network.py	947
+experiments/lifting_a_signed_reading_over_a_cactus_of_square_pieces.py	947
+experiments/a_prescribed_colour_requiring_many_changes_of_square_line.py	947
+lean/TernaryTerminalPermission.lean	947
+decision/joining-ternary-square-completions-across-two-edge-cuts	947
+passage/e17643eccf835fed	947

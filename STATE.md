@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:53 UTC · Square choices across all two-edge cuts
+
+[Signed biadjacency rank](branches/choosing-ternary-square-readings-across-two-edge-cuts.md) removes the minimum-cut assumption for a public word with no requested colour on a connected partition of three-cycle squares. Either end of a cut-open link can be prescribed. A joint table is needed when both matter. Logarithmic pieces give exact polynomial search for a single signed request. Both previously missed 1,440-clause words now verify, but a centred 990-clause test needs dependent selections far from either uniform line after expansion.
+
 ## December 15, 09:52 UTC · Near-perfect common lists give unentangled signs
 
 [A comparison using a trace](branches/removing-entanglement-from-a-near-perfect-common-list.md) covers the unentangled question left by the matrix rounding. If quantum XOR bias in the common-list relaxation tends to one, then unentangled bias tends to one uniformly in question dimension. At one there is an actual perfect product strategy. A terminating gap search uses truncated polynomial moments. The argument requires both square bounds on the same lists. The weighted relaxation for arbitrary entanglement has a known counterexample to this conclusion.

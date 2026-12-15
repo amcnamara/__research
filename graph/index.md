@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Both ternary readings at every cut](../branches/choosing-ternary-square-readings-across-two-edge-cuts.md) drops the minimum-cut condition for unpinned square words and solves prescribed colours on logarithmic pieces. Two different global lifts can have identical one-terminal projections.
+
 Family 885. [Central traces on two flags](../branches/removing-entanglement-from-a-near-perfect-common-list.md) remove entanglement at near-perfect common-list bias. [Skew matrices](../experiments/covering_both_flags_with_singular_sign_sums.py) need more than a single invertible linear combination. [Lean](../lean/TracialFlagComparison.lean) checks the cyclic equality, scalar limits, clipping and rational contraction. The quantitative threshold search terminates without a rate claim.
 
 Family 947. [Many pins](../branches/a-physical-request-through-many-pins-and-mixed-parity-proofs.md) gives a direct physical false request with adaptive local tests. [Lean](../lean/JoiningTwoProbesOnTriangleWitnesses.lean) joins two probe proofs. [The public receiver](../experiments/reading_triangle_components_before_a_physical_pin.py) finds one raw coordinate and both answers on the complete controls. [The finite matching comparison](../experiments/check_one_majority_bit_after_all_activation_names_are_scrambled.py) recovers the opposite choice on all four measured inputs, without materializing their ambient dimensions.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Centred series with a prescribed colour](choosing-ternary-square-readings-across-two-edge-cuts.md) have a common unexpanded solution. On a visible series of length $k$ the two target readings require at least $`3k`$ choices of each line. Every independent-basis proposal and every bounded change from either uniform line has zero hit probability for large $k$. A supplied dependent choice verifies, and the series can be contracted.
+
 [Resampling after training](separating-initial-acceptance-and-report-overlap-in-verifier-training.md#signed-examples-and-failures) loses a factor $r$ on a connected signed partition into groups of size $r$. Fourier phases agree with the retained work only at their own frequency. Reusing the phase gives $1/d$ conditional success on $d$ indices and independent redrawing gives $1/(rd)$. The proof covers growing groups. Two separately charged rotations recover order $1/d$ before conditioning. A public reader still solves these clauses directly.
 
 [The unentangled near-one implication](removing-entanglement-from-a-near-perfect-common-list.md) uses the trace norm of the game and a single list for all four square bounds. Vanishing loss for arbitrary shared entanglement alone does not imply this conclusion. The phase angles used at the end are fixed locally and can share a single deterministic choice.

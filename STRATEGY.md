@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:53 UTC · Save the two actual arc readings
+
+[Transported square tables](branches/choosing-ternary-square-readings-across-two-edge-cuts.md) have nine joint entries per incidence with a separating cycle. A single open reading always permits completion. Preserve dependence across cuts and test a required pair before lifting. For a large piece with one requested edge, analyse admissible deviations from a common ternary solution. Account for the series contraction before claiming a growing gain.
+
 ## December 15, 09:52 UTC · Use the common-list hypothesis where it matters
 
 [Three bias measures](branches/removing-entanglement-from-a-near-perfect-common-list.md) tend to one together. To seek an explicit rate, work on the physical purification, where an almost consistent family of local matrices covers the identity on both sides. Retain adjoints, reverse the words on the other side and return individual local contractions. One linear combination can be singular for every choice of coefficients. Test any quantitative iteration on a residual reached only by long products.

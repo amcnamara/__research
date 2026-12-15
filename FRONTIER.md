@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:53 UTC · Find a nonzero deviation at the requested site
+
+[The eleven-cell control](branches/choosing-ternary-square-readings-across-two-edge-cuts.md) has verified lifts at both missed readings. All independent choices and all selections with fewer than three exceptions fail there. A visible series of length $k$ forces at least $`3k`$ of each line. Look for a public dependent choice on a growing connected core beyond that series, or an obstruction after contracting the visible repetitions. Grant the exact terminal algorithm on logarithmic pieces.
+
 ## December 15, 09:52 UTC · Can short products find the missing subspace?
 
 [The comparison by central traces](branches/removing-entanglement-from-a-near-perfect-common-list.md) supplies a computable threshold without a useful rate. Distinguish a loss in choosing long products from the final square-root loss of classical phase signs. A concrete finite replacement should cover a singular odd-dimensional block and preserve both flag sectors in the original normalization. A finite rank bound on the shared entanglement alone would still leave this step open.
