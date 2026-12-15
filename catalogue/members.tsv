@@ -17682,3 +17682,9 @@ lean/AffineLinesOnPermutedHeads.lean	947
 experiments/checking_dense_shifts_on_permuted_ternary_stretches.py	947
 decision/testing-two-affine-values-after-permuting-widely-spaced-heads	947
 passage/670bb04a67eb2154	947
+branches/how-much-of-the-hash-is-in-the-late-state.md	947
+experiments/relative_weights_in_a_retained_hash.py	947
+lean/RetainedHashInformation.lean	947
+experiments/check_information_on_the_forced_and_uniform_hash_laws.py	947
+decision/charging-the-retained-hash-by-information-on-forced-histories	947
+passage/aab9bc1ecd847e83	947

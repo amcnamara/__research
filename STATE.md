@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:00 UTC · Retained information on two laws of the same seeds
+
+[The late state](branches/how-much-of-the-hash-is-in-the-late-state.md) needs $`(1+o(1))\beta\log_2(M\beta)`$ forced-seed information well above free bias, with $M$ solutions and correlation $`\beta`$. A perfect answer on the original seed law costs $`(\log_2 M)^2/(2q)+O((1+\log_2 M)/q)`$. The affine control attains exact prices of about $3.490$ and $0.615$ bits. The measurement bound permits noncommuting states.
+
 ## December 15, 12:00 UTC · All three readings after distant changes
 
 [Actual affine lines supply all three values](branches/one-affine-line-for-three-ternary-readings-after-permuting-distant-heads.md). On the simple single tour with nonidentity head permutation, gaps of at least seven and no two-edge cut, arbitrary shifts of total zero allow every single conserved reading. The same two signed exclusions on the unpermuted ring now admit words.

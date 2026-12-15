@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:00 UTC · Recover in the requested bucket
+
+[The perfect price](branches/how-much-of-the-hash-is-in-the-late-state.md) uses exact answers to distinguish different right sides for fixed hash rows. Compare a weak aggregate reply with finding a witness on the same uniformly requested hash, keeping a planted right side separate. Plain source search can be easy on disjoint triples.
+
 ## December 15, 12:00 UTC · All three readings after distant changes
 
 [The six-position test can fail](branches/one-affine-line-for-three-ternary-readings-after-permuting-distant-heads.md#signed-comparison-and-limits) even with an immediate zero solution. A named interior colour still needs its actual local decoding, since the exterior linear observation gives no general simultaneous guarantee.

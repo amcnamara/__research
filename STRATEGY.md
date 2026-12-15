@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:00 UTC · Keep the independent signed mean
+
+[The spectral comparison](branches/how-much-of-the-hash-is-in-the-late-state.md) uses distinct tag sums to suppress large buckets and a projected hash row on the smaller ones. Keeping the free signed mean permits a quadratic gain cost at a tie. A fake index in place of an explicit failure flag attains the large-bias information rate. Finding the survivor still costs work.
+
 ## December 15, 12:00 UTC · All three readings after distant changes
 
 [Leave one path free in the quotient](branches/one-affine-line-for-three-ternary-readings-after-permuting-distant-heads.md#assigning-the-joins). Two nonadjacent equal jump targets absorb prescribed endpoints off a tree plus one chord. This leaves a free flux on that chord, or a free difference on a tree cut, for a whole affine line of solutions.
