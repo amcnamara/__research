@@ -31,10 +31,10 @@ Write $`D(F)=\max(2,\deg_{\rm PC}(F))`$ for the false trials. Then
 
 ```math
 D(N)=D(P_*),\qquad
-D(P)\le D(F)\le D(P)+1\quad (F\in\{P_*,P_g\}).
+D(F)\le D(P)\le D(F)+1\quad (F\in\{P_*,P_g\}).
 ```
 
-In the second comparison **each** normalized degree lies between $`D(P)`$ and $`D(P)+1`$. We do not assert that a strict inequality is needed.
+Correction on December 15. The original display at `2a2bd5c23` reversed the roles of the two degrees. Adding the normalization to $P$ can lower the refutation degree by one. This direction follows from the proof below. The exact degrees on the step-two family are unchanged.
 
 First, a reading $u$ is the linear weighted sum of its three option bits. Its option at $a$ equals $`1-(u-a)^2`$ by [the degree-two indicator calculation](one-link-option-or-two-interior-colours-on-a-ternary-tour.md#what-counts-as-one-name). Affine pinning of the reading and pinning its option are interchangeable at a floor of two. In particular under $`u+v=0`$ the option at $a$ is equal to that at $`-a`$ on the other wire. Subtract their squares and factor out $`u+v`$. This is a degree-two derivation of a **linear** equality. Multiplication of the resulting line by one bit still costs two. Vertex-colour totals and every pair product at a changed destination therefore transfer at two, even for a pair of changed incidences. Conservation is a linear combination of the original totals. This proves the first equality, including a coincident destination cell. The unpinned systems have the same correspondence without the requests.
 
