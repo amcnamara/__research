@@ -1,0 +1,13 @@
+{
+  "id": "rare-activation-sector",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Bound the interference left after removing a common high projection: covariance loss is charged once by the free response and once by the rare-sector trace inequality.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-one-sided-erasure-at-exponentially-small-parity-bias",
+    "captured_at": "2026-12-15T09:57:31+00:00",
+    "head": "48cfe3acf7d0fe3fc25a32112086e79457cf66de"
+  }
+}
