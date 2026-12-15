@@ -1,0 +1,13 @@
+{
+  "id": "changing-a-coherent-position",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A coherent random position in identical Bell pairs gives empirical eigenvalues. Bound the product price for perturbed phases by adding an entrywise shift if the original prices are at least a quarter. What is the error of approximating a row allocation by square roots of integer frequencies and charging the overlap when unequal local pairs are erased?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/playing-two-succinct-bell-questions-by-coherent-random-placement",
+    "captured_at": "2026-12-15T11:28:47+00:00",
+    "head": "956db42f308cd4b7c2d48547939bbd2008f3477b"
+  }
+}
