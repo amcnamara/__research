@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Which parity questions can start a call?](../branches/which-parity-questions-can-start-a-call.md) A spectral bound on the nonzero entries of a low-rank matrix and four sibling calls determine the maximum gain on a fixed encoding up to constants at every retained dimension. At one qubit, a better free encoder wins from three hidden bits onward.
+
 Family 947. [One transitive diamond](../branches/separating-two-arcs-with-one-transitive-diamond.md) suffices for two named ternary arc readings on a simple directed contraction with no nontrivial four-edge cuts. The proof uses one equation on six terminals.
 
 Family 885. [Counting scarce inverse calls in the original signed monitor](../branches/counting-scarce-inverse-calls-in-a-signed-work-search.md). [The implementation](../experiments/counting_scarce_inverse_calls_in_a_signed_work_search.py) tests the work left after each controlled batch and sums signed frequency coefficients. [Lean](../lean/InverseWorkBudget.lean) checks crossing mass, the aggregate success bound and the batch recurrence.

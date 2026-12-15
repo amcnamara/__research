@@ -17302,3 +17302,9 @@ lean/TwoArcsAtOneDiamond.lean	947
 experiments/checking_the_two_arc_choices_against_the_printed_loss.py	947
 decision/separating-two-ternary-arc-readings-without-a-four-edge-piece	947
 passage/ff35491047978a19	947
+branches/which-parity-questions-can-start-a-call.md	947
+experiments/counting_nonzero_calls_in_a_parity_word.py	947
+lean/SparseParityAccess.lean	947
+experiments/check_parity_calls_on_small_subspaces.py	947
+decision/counting-parity-questions-that-can-start-a-late-read	947
+passage/191606d5d84c57b5	947

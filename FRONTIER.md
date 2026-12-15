@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:26 UTC · A transmitted bit and a large receiving space
+
+[The bound on possible activations](branches/which-parity-questions-can-start-a-call.md) uses the dimension that remains available to the reader. Test a single flag from a local measurement of prior entanglement. Account for both outcomes on the identical memory before comparing the free response with erasure by four absolute position queries. A short message alone imposes no small dimension on the receiving space.
+
 ## December 15, 10:26 UTC · Remove the diamond before testing a new choice
 
 [Two signed arc requests](branches/separating-two-arcs-with-one-transitive-diamond.md) motivate a search on growing contractions without a transitive diamond. First grant the six-terminal subspace test, cubic probes and small changes of one independent basis. Find a surviving requested link or certify impossibility on the reduced piece.

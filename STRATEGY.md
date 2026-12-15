@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:26 UTC · Count possible activations before bounding their amplitude
+
+[A weighted support estimate](branches/which-parity-questions-can-start-a-call.md) handles an arbitrary sign matrix under independent word and question priors. For squared norm $\lambda$ after scaling by the square roots of the priors, the mass of possible calls is at most $`\lambda D^2`$ in retained dimension $D$. The gain over a free measurement of the same state is at most $`4\lambda D^{3/2}`$. The bound charges zero patterns even when the nonzero amplitudes are vanishingly small. It requires genuine zero weight on one sign.
+
 ## December 15, 10:26 UTC · Use a subspace of a nonlinear boundary table
 
 [One transitive diamond](branches/separating-two-arcs-with-one-transitive-diamond.md) has only 123 of 243 conserved tuples. The 81 with zero incoming sum suffice by a linear section, a second local solution and two units of excess rank away from singletons. A similar test on an eight-cell image gives both 900-clause words.

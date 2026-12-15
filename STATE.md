@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:26 UTC · The benefit of a call on the same retained state
+
+[One free sign on every parity](branches/which-parity-questions-can-start-a-call.md) permits extra correlation of order $`\min(D^{3/2}/s,\sqrt{D/s})`$ over the best free reader of that very encoding, for $s$ possible words and memory dimension $`2\le D\le s`$. Four physical slots attain this order on both signs. Among one-qubit encoders the advantage over the best free encoding disappears at three hidden bits. Across word lengths three through six the replay checked $10640$ logical lifts.
+
 ## December 15, 10:26 UTC · One transitive diamond separates every pair of arcs
 
 [Six-terminal completion](branches/separating-two-arcs-with-one-transitive-diamond.md) gives a prescribed signed word on a centred chart with one negative link, a simple contraction and no nontrivial four-edge cut, when four cells form a transitive diamond. The only forced link is the negative itself. Without the patch the 720-clause comparison has two inseparable arcs. The cubic root survives, either first choice fails.
