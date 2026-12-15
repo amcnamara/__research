@@ -1,0 +1,13 @@
+{
+  "id": "select-odd-probes-with-bounded-congestion-at-every-slot-option",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Start with s≥2 and slot-option loads c on a support of at most 4(s+2) points. At step t use positive excess d=max(0,s*c-t). Increment a set of four of minimum d sum. If s times this sum is at most the sum of all d, prove sum d² grows by at most 4(s−1)²+4(s+2) in one step. After more than (s−1)² times that bound, prove t>(s−1)*max c. This yields a repeated odd-demand contradiction at each physical capacity.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-counts-used-to-choose-a-witness-on-the-signed-guard",
+    "captured_at": "2026-12-15T07:10:10+00:00",
+    "head": "e68f5d08936a53cb8c1293b906ea8366d542f2b7"
+  }
+}
