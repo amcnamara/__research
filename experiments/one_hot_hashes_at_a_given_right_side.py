@@ -44,13 +44,14 @@ def new_trial(p, original, m, rng):
     return u, v, R, rng.getrandbits(1)
 
 
-def original_trial(n, trials):
+def original_trial(n, trials, *, allow_free=False):
     """Ordered public layout only. Decode even the dormant rows, then check both arms."""
     chart = HashBody(n, [])
     h = tuple(a-1 for i, a, b in trials[0][:chart.prefix])
     source = read_source(chart, trials[0])
     p = HashBody(n, source)
-    if n % 3 or any(v not in (0, 1) for v in h) or trials != public_rows(p, None, h):
+    if ((not allow_free and n % 3) or any(v not in (0, 1) for v in h)
+            or trials != public_rows(p, None, h)):
         raise ValueError("wrong public layout")
 
     def block(i, w):
