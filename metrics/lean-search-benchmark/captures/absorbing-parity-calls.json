@@ -1,0 +1,13 @@
+{
+  "id": "absorbing-parity-calls",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Compare the inner product loss with active query mass under coherent abort. If p ≤ 2d and d² ≤ pL then p ≤ 4L. Bound the square root of the total accepted mass by one plus the square root of the leakage.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/allowing-small-positive-query-weight-on-the-cheaper-parity-sign",
+    "captured_at": "2026-12-15T10:53:52+00:00",
+    "head": "bf89b62ebe005ab6f37d6a972a4cc3dc80499c95"
+  }
+}
