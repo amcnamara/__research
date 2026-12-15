@@ -3505,6 +3505,8 @@ At revision 1710 the eight researchers and the separate coordinator each had a l
 
 At revision 1718 four were ready and four had been taken since entry, including the earlier r1710. Further projections, growing-rank bounds and positive-gap variants await evidence from the current trials. The reviewed revision stays at `56cf3d36c`.
 
+**Later handoff in the same slot.** The 306e trial retained both outcomes of the steering measurement, including a nonzero contribution by the failed preparation. That separated the resource question from success of one particular encoder. At r1720 compare [the retained support bound](branches/which-parity-questions-can-start-a-call.md) and [the transmitted collision bound](branches/the-dimension-of-a-late-parity-memory.md) with a single transmitted flag and a fixed prior Schmidt rank. Determine how much entanglement is needed for a gain of order $`1/\sqrt{s}`$ over the best free measurement of the same encoding on $s$ words. Five follow-ups were open at revision 1720. The tests for 13ec, 7f81 and 306e issued earlier in the slot had already started. The open tasks for 9a1c, 0321, ca37, 3033 and 306e take effect at handback.
+
 #### December 15, 10:00 UTC · Where the next choice can fail
 
 The [hourly evidence](STATE.md#december-15-1000-utc--which-requested-choices-survive-the-cuts) stops at `56cf3d36c`. The right column records transfers made during the audit, including new work for review next hour. Eight researchers and the coordinator were active at entry. Three more tasks had already been issued. The five additions r1702–r1706 each change the mathematical question or give an independent check.
