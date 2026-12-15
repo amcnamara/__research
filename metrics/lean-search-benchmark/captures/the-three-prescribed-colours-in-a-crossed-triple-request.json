@@ -1,0 +1,13 @@
+{
+  "id": "the-three-prescribed-colours-in-a-crossed-triple-request",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Prove that a bijection forcing colour 1 to 2 on one directed edge, a reverse three-cycle and a transposition of 1,2 on two other edges, together with integer balance of all three colours, forces the second edge to use 2 to 1 and the last to use 0 to 0. Compare the two-colour torus case. Use Lean Std with implicit integer counts for all untouched edges.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-cover-when-two-open-paths-can-cancel",
+    "captured_at": "2026-12-15T09:10:17+00:00",
+    "head": "d5e982315761e5b7d51371e2f0f0562d774a28f7"
+  }
+}

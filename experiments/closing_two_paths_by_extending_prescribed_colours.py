@@ -129,7 +129,7 @@ def finish(n, E, F, frame, log, backend):
 
 
 def search(T, request, log, backend=None):
-    graph = identify(T)
+    graph = identify(T, parallel=True)
     if graph is None:
         return None
     sides, E = graph

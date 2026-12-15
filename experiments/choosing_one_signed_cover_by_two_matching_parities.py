@@ -17,7 +17,7 @@ from matching_two_parities_after_fixing_a_boundary_edge import bipartite_cpm
 from rainbow_matchings_in_the_compact_sat_source import RainbowSource, buckets
 
 
-def identify(T):
+def identify(T, *, parallel=False):
     names = {}
     parts = defaultdict(list)
     for s in (0, 1):
@@ -46,7 +46,7 @@ def identify(T):
             options[U[a].index(x), U[b].index(y)] = i
         edges.append((a, b, options))
     G = nx.Graph((a, b) for a, b, _ in edges)
-    if len(G.edges) != len(edges) or not nx.is_connected(G):
+    if (not parallel and len(G.edges) != len(edges)) or not nx.is_connected(G):
         return None
     return lhs, edges
 
