@@ -1,0 +1,13 @@
+{
+  "id": "comparing-a-binary-tilt-to-the-averaged-response-moment",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For finite spectral outcomes u∈[0,1], p,q∈[0,1] with strictly positive q and p on common support, sum p=sum q=1, sum p*u ≥ β. Given sum q*exp(t*u) ≤ (1-r)*exp(t*a)+r*exp(t) with 0≤a<β<1 and 0<r<b=(β−a)/(1−a), t=log(b*(1−r)/(r*(1−b)))/(1−a), prove ∑ p log(p/q) ≥ b log(b/r)+(1−b) log((1−b)/(1−r)). Prefer allow zeros of p and only q>0. Supply the mean and mgf inequality as assumptions, no reliance on operator functional calculus.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-rare-quantum-advice-under-a-hard-bound-on-transmitted-qubits",
+    "captured_at": "2026-12-15T07:29:26+00:00",
+    "head": "d2eb10a8a8c3f6c07eacabf44ec72f0ef218d2e9"
+  }
+}
