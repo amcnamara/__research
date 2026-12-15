@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:04 UTC · Which part of the readout could move?
+
+[Approximate parity independence](branches/one-erasure-flag-from-all-the-cubic-parities.md) forces a single readout given an external reference. On the physical systems alone the opposite action stays hidden. Any use of the readout in a further comparison has to respect this difference. The two orientations use different conditional experiments, leaving open whether their success events can be compared on one pure state.
+
 ## December 15, 12:00 UTC · Recover in the requested bucket
 
 [The perfect price](branches/how-much-of-the-hash-is-in-the-late-state.md) uses exact answers to distinguish different right sides for fixed hash rows. Compare a weak aggregate reply with finding a witness on the same uniformly requested hash, keeping a planted right side separate. Plain source search can be easy on disjoint triples.

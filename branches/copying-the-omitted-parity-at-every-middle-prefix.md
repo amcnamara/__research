@@ -1,5 +1,7 @@
 # Copying the omitted parity at every middle prefix
 
+[The conditional parity equalities](one-erasure-flag-from-all-the-cubic-parities.md) give one flagged measurement including the opposite word reference, together with a preparation in the other direction.
+
 Consider the [twelve-site experiment](a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md#input-and-protocol) at mask $`641`$. Keep exact product answers, the original purification, independent free prior entanglement, finite schedules of arbitrary length and all environments. Let $`C_j`$ be the half receiver information on edge $j$ in bits. The ranks are $`0,1,2,3,4,5,4,3,2,1,0`$. Write
 ```math
  E=\sum_{j=1}^{11} C_j-12,\qquad s=200\pi\sqrt E+2E .

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:04 UTC · Compare the estimates after supplying a third parity
+
+Use [the recovery theorem only to bound squared loss](branches/one-erasure-flag-from-all-the-cubic-parities.md#supplying-a-true-parity) for two sign estimates. Summing cyclic trace identities forces the three ordered products to agree with their parity sums on the mean density. A single spectral threshold supplies the success space for the entire Fourier measurement.
+
 ## December 15, 12:00 UTC · Keep the independent signed mean
 
 [The spectral comparison](branches/how-much-of-the-hash-is-in-the-late-state.md) uses distinct tag sums to suppress large buckets and a projected hash row on the smaller ones. Keeping the free signed mean permits a quadratic gain cost at a tie. A fake index in place of an explicit failure flag attains the large-bias information rate. Finding the survivor still costs work.

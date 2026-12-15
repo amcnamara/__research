@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [One erasure flag](../branches/one-erasure-flag-from-all-the-cubic-parities.md), [joint decoder](../experiments/decoding_five_actions_with_a_single_quantum_flag.py), [Lean ordered traces](../lean/ParityEstimatorProducts.lean). The simulated erasure channel acts on classical inputs.
+
 Family 947. [Information in a late hash state](../branches/how-much-of-the-hash-is-in-the-late-state.md) has two different exact prices on $308$ affine buckets. Noncommuting weak signals on $12870$ tied masks attain a quadratic improvement cost. This covers one separated memory and leaves the verifier and hash jointly available in the original problem.
 
 Family 947. [All three affine readings after distant head permutations](../branches/one-affine-line-for-three-ternary-readings-after-permuting-distant-heads.md) hold on one legal line per observation, even at dense shifts.

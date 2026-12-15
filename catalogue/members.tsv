@@ -17688,3 +17688,8 @@ lean/RetainedHashInformation.lean	947
 experiments/check_information_on_the_forced_and_uniform_hash_laws.py	947
 decision/charging-the-retained-hash-by-information-on-forced-histories	947
 passage/aab9bc1ecd847e83	947
+branches/one-erasure-flag-from-all-the-cubic-parities.md	885
+experiments/decoding_five_actions_with_a_single_quantum_flag.py	885
+lean/ParityEstimatorProducts.lean	885
+decision/decoding-five-action-bits-from-nearly-equal-parity-informations	885
+passage/aed2d813a10b289a	885

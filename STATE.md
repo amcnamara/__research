@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:04 UTC · Five bits or a known erasure
+
+At [any priced prefix](branches/one-erasure-flag-from-all-the-cubic-parities.md) of the tagged exchange, on the independent replacement **including the opposite word reference**, one measurement reads the whole action with probability $`q/4+o(1)`$ and returns a wrong flag with probability $`O(E^{1/4})`$. Here $q$ is the cumulative middle price and $E$ the total excess. The reverse preparation from a classical erasure label also has vanishing error. No such physical access to the reference is supplied.
+
 ## December 15, 12:00 UTC · Retained information on two laws of the same seeds
 
 [The late state](branches/how-much-of-the-hash-is-in-the-late-state.md) needs $`(1+o(1))\beta\log_2(M\beta)`$ forced-seed information well above free bias, with $M$ solutions and correlation $`\beta`$. A perfect answer on the original seed law costs $`(\log_2 M)^2/(2q)+O((1+\log_2 M)/q)`$. The affine control attains exact prices of about $3.490$ and $0.615$ bits. The measurement bound permits noncommuting states.
