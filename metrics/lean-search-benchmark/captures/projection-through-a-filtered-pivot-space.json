@@ -1,0 +1,13 @@
+{
+  "id": "projection-through-a-filtered-pivot-space",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For Boolean functions f : A → B → Bool with lines formed by lifting axioms from either input set, XOR, and multiplication by one variable only on lower-degree slices, prove that each projected row fun b => reduceA (fun x => f x b) a is a permitted B line. Assume reduction by a filtered idempotent binary linear map preserving constants with kernel closed under single-coordinate multiplication on low degree, and a lower-degree B space closed under XOR. Deduce nonrefutation for the disjoint union when B alone cannot derive one.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-several-linear-colour-totals-on-the-cyclic-surplus",
+    "captured_at": "2026-12-15T09:19:42+00:00",
+    "head": "29436a1217e5827930575f926e798f94efcde2c2"
+  }
+}
