@@ -16981,3 +16981,8 @@ experiments/when_two_wrong_colour_paths_cancel.py	947
 lean/ParityOfTheOpenPath.lean	947
 decision/choosing-one-colouring-when-the-signed-triples-have-exponentially-many-covers	947
 passage/c6754bbc6270b33f	947
+branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md	885
+lean/PinchTheWrongReply.lean	885
+experiments/pinching_wrong_answers_after_a_cubic_reply.py	885
+decision/charging-perfect-replies-near-the-silent-information-threshold	885
+passage/50c62ce44dcf888a	885

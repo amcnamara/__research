@@ -1,5 +1,7 @@
 # Charging the deficit of joint information in a cubic answer
 
+[Zero wrong answers](when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md) allow separating the wrong subspace. A binary equality example forces a logarithmic loss in the resulting fitted-output comparison.
+
 Consider the [uniform question with dependent private input](when-a-uniform-cubic-question-is-correlated-with-the-private-input.md). A classical record can give a silent answer at a joint information budget of $`p\,d(\beta)`$ nats. At a fraction $`1-\delta`$ of this budget the old receiver bound lost $`\delta^2`$. The following comparison loses just $`\delta`$, even for noncommuting quantum records.
 
 For $`0\lt\beta\le\beta_0\lt1`$, $`0\lt p,\delta\le1`$ and $`\log(1/(\delta p\beta))=o(h)`$, the minimum summed half-normalized receiver information over the product-marginal model below has order

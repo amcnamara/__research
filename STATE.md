@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:59 UTC · Perfect reported signs
+
+[When every reported answer is correct](branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md), the attempted receiver cost is at least order $`\delta p h^2/(1+\ln(1/\delta))`$ for joint dependence $`(1-\delta)p\ln2`$ and $`\log(1/(\delta p))=o(h)`$. The logarithm is necessary for the comparison using squared change of a fitted output. No tested protocol attained this saving.
+
 ## December 15, 08:57 UTC · Finding one signed cover by leaving a single path open
 
 [Two matching parity tests](branches/finding-one-cover-when-colour-choices-grow-exponentially.md) solve the three choices on paired toroidal grids of unbounded width, even with all nontrivial three-edge cuts excluded. Width four has over a billion covers. Ordinary fractional and supported integer feasibility survive the wrong pin, which singleton testing can reject. The public solver extends either true choice through the original clauses.

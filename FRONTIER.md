@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:59 UTC · Charge the true protocol on a noisy advance record
+
+[The binary loss test](branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md#a-comparison-with-a-vacant-answer-direction) does not implement the global correction it prices. Test a fully supported noisy answer with perfect nonaborting correction on the actual question law. Apply the answer as a phase and reverse the communication on the same purification. Price both directions and separate exogenous shared triggers from a late success decision.
+
 ## December 15, 08:57 UTC · Can two prescribed paths be met simultaneously?
 
 [One open path](branches/finding-one-cover-when-colour-choices-grow-exponentially.md) gives a word without a complete list. Two inconsistent paths cancel at lengths four and 22 on the circulating test. Compare matching linkage with selectable matchings, retaining both endpoint requirements and all other edges of the same complementary factor.

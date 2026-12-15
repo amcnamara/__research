@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:59 UTC · Separate only wrong answers
+
+[Pinch wrong outcomes](branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md#pinching-and-retaining-the-correct-and-rejected-directions-together) before moving the bounded commutator. The left polar decomposition compares correct and rejected directions together. At zero actual error the entire fitted wrong mass comes from the squared vector change. Even a small positive error changes the accounting.
+
 ## December 15, 08:57 UTC · Check the full matching parity before removing two ends
 
 [An alternating class on each circle and the odd path](branches/finding-one-cover-when-colour-choices-grow-exponentially.md) forms a perfect matching on the larger graph. If all such matchings have the same parity, the circles balance one by one. A parity calculation after deleting occupied ends now controls the path. This avoids forming a low-degree basis of all solutions.

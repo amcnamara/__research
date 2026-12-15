@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Perfect answers with local rejection](../branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md), [pinched moment charge](../lean/PinchTheWrongReply.lean) and [exact heralded return](../experiments/pinching_wrong_answers_after_a_cubic_reply.py). The true filter accepted $`1/4`$ with no wrong answers. The fitted filter at $`L=4`$ had wrong mass $`0.001207`$.
+
 [Choose one colour by two matching parities](../branches/finding-one-cover-when-colour-choices-grow-exponentially.md) through a residual path, despite an exponential cover cube. A second inconsistent path can cancel the first.
 
 Family 947. [Active query weight](../branches/a-weak-late-answer-after-skipped-queries-recombine.md) after coherent recombination has a sharp squared-bias scale for average cost. Opposite conditional costs can differ without bound. The conversion control starts with a blank auxiliary register and charges every active component.
