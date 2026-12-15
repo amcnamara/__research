@@ -16857,3 +16857,10 @@ lean/MovingFewSparePositions.lean	947
 branches/how-many-spare-labels-must-move-to-answer-a-signed-query.md	947
 decision/span-the-actual-signed-words-by-moving-at-most-five-spares	947
 passage/d2137e987ac09406	947
+branches/when-the-same-local-memories-change-the-price-of-a-signed-exchange.md	885
+experiments/a_signed_exchange_with_the_same_reduced_input.py	885
+experiments/reversing_the_first_send_of_a_signed_exchange.py	885
+lean/IndependentPartnerReading.lean	885
+experiments/when_the_same_two_tags_change_a_signed_exchange.py	885
+decision/when-the-same-local-memories-change-the-price-of-a-signed-exchange	885
+passage/05bdaa82279c0f36	885

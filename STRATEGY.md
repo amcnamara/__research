@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:25 UTC · When the same local memories change the price of a signed exchange
+
+[The exchange comparison](branches/when-the-same-local-memories-change-the-price-of-a-signed-exchange.md) tests whether the first local density stays fixed after conditioning on the other record. With an appropriate Bell state, independent tags give exactly $`2^{C_2/2}/(d-1)`$ bias in silence for order-two Sibson capacity $`C_2`$. A linked guess can beat this even at the same local information.
+
 ## December 15, 08:18 UTC · A minimum list of actual signed answers
 
 [A minimum list of actual signed answers](branches/how-many-spare-labels-must-move-to-answer-a-signed-query.md) uses the tight minimum to enumerate partial tuples and a permutation ball to cover the spare choices. On cyclic pinned prints this bypasses derivation of all neutral exclusions. Keep simultaneous requests separate.

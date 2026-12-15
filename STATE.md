@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:25 UTC · When the same local memories change the price of a signed exchange
+
+[The exchange comparison](branches/when-the-same-local-memories-change-the-price-of-a-signed-exchange.md) keeps the local densities identical at every pair. For a target bias $`\beta\sim d^{-3/4}`$ the independent records require $`\Theta(\beta^2\log d)`$ receiver information while the linked records allow silence. Short classical records suffice.
+
 ## December 15, 08:18 UTC · A minimum list of actual signed answers
 
 [A minimum list of actual signed answers](branches/how-many-spare-labels-must-move-to-answer-a-signed-query.md) serves any single affine query by a minimum basis of real witnesses. The compact hard trial needs 44 primary or 86 complete words among 17,280. The rejected trial returns no words. The three-shore comparison still charges acquisition of the rare covers.

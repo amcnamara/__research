@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:25 UTC · When the same local memories change the price of a signed exchange
+
+[The exchange comparison](branches/when-the-same-local-memories-change-the-price-of-a-signed-exchange.md) confirms the one-sided price in its stated regime. For smaller bias it distinguishes two couplings using lines over a binary extension field. At dimension $64$ the linked bias reaches $0.041996$ without messages and the independent upper bound is below $0.019957$. The bound on communication does not include creating the initial memory.
+
 ## December 15, 08:18 UTC · A minimum list of actual signed answers
 
 [A minimum list of actual signed answers](branches/how-many-spare-labels-must-move-to-answer-a-signed-query.md). The sharp universal radius is three for primary readings and five for all old names. Even an exact affine hull need not give a joint assignment to two bits. On the three-shore controls the remaining lift cost after a rare basis is one witness per free majority site.
