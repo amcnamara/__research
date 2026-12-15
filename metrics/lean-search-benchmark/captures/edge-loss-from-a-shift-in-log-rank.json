@@ -1,0 +1,13 @@
+{
+  "id": "edge-loss-from-a-shift-in-log-rank",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "How do we charge loss in the same joint position assignment when a small fraction escapes the cross-block comparison? Use a sine density on a logarithmic interval and bound the square of the shift by reciprocal frequency weights. Lower bound the surviving discrepancy via a tangent test even with arbitrary mismatched prior atoms.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/the-worst-shared-dimension-for-two-maximally-entangled-questions",
+    "captured_at": "2026-12-15T12:03:15+00:00",
+    "head": "e7de26f1f612135153b36c43ba99970f8efd2c40"
+  }
+}
