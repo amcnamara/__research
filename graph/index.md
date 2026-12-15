@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Signed pair classes on parity paths](../branches/a-common-signed-conjunction-on-parity-paths.md) with [the public cover](../experiments/choosing_signed_conjunctions_to_cover_the_measured_parities.py), [rank-one prints and the cycle](../experiments/check_signed_controls_on_rank_one_parity_paths.py) and [branch equivalence](../lean/OneSignedPairInsteadOfATriple.lean).
+
 Family 947. [Two costs of excluding a distant ternary answer](../branches/the-degree-of-a-missing-pair-at-arbitrary-ternary-distance.md) gives exact degree three for the failed paired trial at every separation on the short-step family. The original clauses cost four. Direct scalar deduction at twelve cells costs five.
 
 Family 947. [An affine comparison with precommitted forms](../branches/charging-an-affine-parity-to-the-next-empty-region.md) attains leading numerator $2$ for fresh parity with a conditional nonuniform consequence. The proof accounts for dependence of each new row on all earlier choices.

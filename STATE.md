@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:08 UTC · A binary solve across a rank-one path system
+
+[The signed pair test](branches/a-common-signed-conjunction-on-parity-paths.md) returns a verified word or exclusion on two measured files of $461958$ equations each. Both have a hidden budget of twelve. The required explicit deletion count and the selector count grow in this family. Every two-site binary control misses the tested exclusion. Three visible sites suffice.
+
 ## December 15, 13:10 UTC · Two costs of excluding a distant ternary answer
 
 [Two costs of excluding a distant ternary answer](branches/the-degree-of-a-missing-pair-at-arbitrary-ternary-distance.md) keeps the signed first request fixed on both layouts. At 1,080 clauses each has two live second answers. The missing trial costs three after importing totals and four on the raw signed clauses, uniformly on the growing separated cycle. The twelve-cell scalar exclusion needs degree five without the second pin.

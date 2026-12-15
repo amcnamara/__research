@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:08 UTC · Charge a choice shared by many gates
+
+[Identifying signed conjunctions](branches/a-common-signed-conjunction-on-parity-paths.md#the-public-test) modulo the full product span gives two interchangeable keys per gate. Picking a vertex cover of size $h$ leaves at most $`2^h`$ binary solves. A forced zero key covers every path of the bisection reduction and its terminal pins.
+
 ## December 15, 13:10 UTC · Two costs of excluding a distant ternary answer
 
 [Two costs of excluding a distant ternary answer](branches/the-degree-of-a-missing-pair-at-arbitrary-ternary-distance.md) replaces the split on the conserved flux by multiplying one affine factor at a time. Transporting it down the first interval kills every obstruction from the second. For the lower bound every extra option can be expressed with three old indicators in a strengthened twelve-cell system.

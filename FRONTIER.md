@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:08 UTC · A circuit with many signed choices
+
+[The repeated ports](branches/a-common-signed-conjunction-on-parity-paths.md#a-single-circuit-need-not-have-a-small-cover) force the cover size to grow with only two hidden deletions at cut rank one. The all-zero word still works. A search using both hidden deletions and rank-one cuts without a cover bound remains open.
+
 ## December 15, 13:10 UTC · Two costs of excluding a distant ternary answer
 
 [Two costs of excluding a distant ternary answer](branches/the-degree-of-a-missing-pair-at-arbitrary-ternary-distance.md) separates checking a proposed second value from propagating its exclusion without the trial axiom. The scalar gap at twelve cells leaves the deduction cost on the original option bits to test.
