@@ -1,0 +1,13 @@
+{
+  "id": "two-reply-gap-in-the-one-sided-equality-bound",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let E be a real inner product space, w : E a unit vector. For i : Fin 13 let P i, B i, Q i, C i : E →ₗ[ℝ] E be idempotent self-adjoint projections with every B i commuting with every P j, every C i with every Q j. Suppose Q i * P i = 0, P i (B j w) = Q i (C j w) = 0 for i ≠ j, ‖P i w‖^2 = ‖Q i w‖^2 = 1/4 and ‖P i (B i w)‖^2 = ‖Q i (C i w)‖^2 = r. Prove r < 1/16 - 1/82944. Specifically need to bound the norm of w minus the sum of all joint projections minus the i-th unused part by a Cauchy bound from sequentially subtracting P j starting with i.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-whether-earlier-interactive-equality-bounds-exclude-thirteen",
+    "captured_at": "2026-12-15T21:46:19+00:00",
+    "head": "1a8802b88b3954227247d0a9435efbdfab81d6a2"
+  }
+}
