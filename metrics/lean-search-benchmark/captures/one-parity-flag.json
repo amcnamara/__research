@@ -1,0 +1,13 @@
+{
+  "id": "one-parity-flag",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For s≥2, u²=s²+1 and v²=s³+9s²/4+s+1 with u,v nonnegative, prove (v−2u−s/2+1)(v+2u+s/2−1)=(s−2)(u−1)², strict positivity precisely at s>2, and 2u−1>√(2s²+1).",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-one-transmitted-bit-to-activate-a-late-parity-read",
+    "captured_at": "2026-12-15T10:30:01+00:00",
+    "head": "f909c852e7bdebfd4795a1cc70724e6fe0936487"
+  }
+}
