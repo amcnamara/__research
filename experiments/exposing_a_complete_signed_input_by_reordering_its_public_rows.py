@@ -212,6 +212,51 @@ def compact(table):
           "minimum relative to half", min(prices), "tiny parity/best threshold 3/4")
 
 
+def compressed_menu(table):
+    """Count the collision charge before and after truncating the field value.
+
+    Each old label determines seven variable bits in the registered input.
+    The two classes have equal total weight, with repeats allowed.
+    """
+    k, t, keep = 6, 4, 5
+    q = 1 << k
+    assert q >= 2*t*t*((7-1)//k) and 1 << keep >= 2*t*t
+    mod = modulus(k)
+    pools = [[y for y in table if table[y][0] == j] for j in (0,1)]
+    tests = [([1]*64,pools[1]+pools[1][:16]),
+             ([1]*33+pools[0][:31],[2]*47+pools[1][:17]),
+             (pools[0][:64],pools[1]+pools[1][:16]),
+             ([1]*4,[3,17,19,3])]
+    # Recheck that these are actual disjoint positions before introducing
+    # the smaller field. Check the entire selector space, including zero.
+    accepted = mixed = passed = 0
+    for X, Y in tests:
+        assert all(table[x][0] == 0 for x in X) and all(table[y][0] == 1 for y in Y)
+        n = len(X)
+        assert n == len(Y)
+        cost = 0
+        for z in range(q):
+            at = {w:polynomial(w,7,k,z) for w in set(X+Y)}
+            for r in range(q):
+                mapping = {w:multiply(r,p,k,mod) % (1 << keep) for w,p in at.items()}
+                xs = list(map(mapping.get,X))
+                ys = list(map(mapping.get,Y))
+                a, b = Counter(xs), Counter(ys)
+                collisions = sum(v*b[u] for u,v in a.items())
+                passed += 1
+                cost += collisions
+                if t*t*collisions > n*n:
+                    continue
+                accepted += 1
+                mixed += any(t*(a[u]+b[u]) > 2*n for u in a.keys() & b.keys())
+                w, _, _ = threshold(xs,ys,t)
+                assert (n-w)*t <= n
+        assert t*t*cost <= q*q*n*n
+    assert mixed
+    print("compressed menu", passed, "point/multiplier tests", accepted,
+          "admissible,", mixed, "with a mixed heavy class")
+
+
 def main():
     a, ordinary = signed_orders(0)
     b, _ = signed_orders(1)
@@ -222,6 +267,7 @@ def main():
               "first", min(differing))
     weighted(ordinary)
     compact(ordinary)
+    compressed_menu(ordinary)
 
 
 if __name__ == "__main__":
