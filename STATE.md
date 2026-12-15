@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 23:42 UTC · Preserving one extension by excluding a pair pattern
+
+**FIND remains open.** On [a programmed strip](branches/programming-one-strip-of-disjoint-ternary-requests.md), [one last request](branches/when-one-more-request-restores-an-arbitrary-formula.md) can turn an easy witness problem into arbitrary SAT. A [safe deletion rule](branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md) could choose any eligible pair of target bits and prohibit just one of the four patterns by a single signed literal. On a live instance it must avoid deleting the unique viable pattern when there is one. The reduction supplies polynomially many distinct earlier witnesses per pattern, bounds the calls on dead inputs and verifies the final assignment. No uniform rule meeting this guarantee is known here.
+
 ## December 15, 23:40 UTC · Which public gates can be used in the two-word test?
 
 **BIAS stays open.** On any proper formula with exactly two satisfying words, a [uniform polynomial-time procedure proposing a parity with a local correction](branches/two-public-words-with-a-local-correction-to-the-cut.md) would suffice if it separates the two words with probability at least $`1/2+L^{-\nu}`$ for every sufficiently large description length $L$ and one fixed exponent $`\nu\gt0`$. The correction may be any Boolean function of a fixed number of positions chosen from the whole proper assignment, including auxiliary gates. The procedure sees the clauses and neither word. The reduction would give a polynomial clock and signed correlation at least $`2/3`$ on each forced history. This would imply $`\mathrm{NP}=\mathrm{RP}`$. No such procedure is known here.

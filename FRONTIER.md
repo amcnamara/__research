@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 23:42 UTC · Can the clauses identify one safe prohibition?
+
+In the [pair test](branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md), the eligible graph has minimum degree greater than a chosen logarithmic cutoff. At each full pair, every pattern has many actual lifts after any one release is removed. Can a deterministic polynomial procedure select one eligible pair and one pattern it can discard while preserving at least one true extension? Count all preprocessing and repeated calls, including timeouts on dead histories. Opposite forced values can have identical relaxed target sets. [Local support](branches/when-every-small-view-of-a-false-trial-still-extends.md) and [binary tests on the earlier words](branches/when-one-binary-question-picks-out-a-ternary-release.md) have distinct limits. Neither result excludes a procedure that uses the public source directly.
+
 ## December 15, 23:40 UTC · A common exponent across tag widths
 
 Can the public coefficients alone select a [cut that distinguishes the two solutions](branches/which-mixed-gates-preserve-the-hidden-pair-test.md) of the hidden binary system more often than chance by a fixed inverse polynomial? Take a unique payload on $n$ names and tag width $k$ of order $`C\log_2 n`$. Choose $C$ after fixing the exponent. A uniform nonzero tag parity has separation probability $`1/2+1/(2(2^k-1))`$ for every pair. That gives an inverse polynomial at any one fixed logarithmic scale. Its exponent grows with $C$. Require one exponent across the growing choices of this constant, count all proper gate names and charge preparation without a supplied payload. A method working only on generated payloads with known answers would leave the worst-case search step open.

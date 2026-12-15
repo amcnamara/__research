@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 23:42 UTC · Test a deletion against the entire current formula
+
+Keep the [binary history of prohibitions](branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md) separate from the original source constraints. Use binary satisfiability to list scarce extensions and peel the graph on pairs exhibiting all four patterns. If each removed vertex has at most $d$ later neighbours, at most $`1+H2^d`$ targets remain on $H$ bits. This gives a polynomial stopping test for $`d=O(\log H)`$. When peeling stalls, expose earlier words at each full pair. A decision must account for the source clauses and the history together. [Importing previous rejections](branches/which-earlier-polynomial-answers-survive-the-last-request.md) within the proved degree limits still permits false targets.
+
 ## December 15, 23:40 UTC · Choosing a bit without a supplied solution
 
 Seek a computable sign from the public formula. A [single parity](branches/a-single-parity-separating-two-hidden-public-words.md) can now include a [bounded number of nonlinear inputs](branches/two-public-words-with-a-local-correction-to-the-cut.md). Charge the choice of positions after inspecting the formula. On the hidden binary system also allow [tag-dependent linear combinations of its output rows](branches/which-mixed-gates-preserve-the-hidden-pair-test.md). A single proposal must apply to both possible assignments. A procedure evaluating the entire hidden matrix on a supplied word can simply find the changing coordinate by elimination. That shortcut lies outside this test.

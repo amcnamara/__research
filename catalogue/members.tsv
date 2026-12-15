@@ -18380,3 +18380,11 @@ lean/RankOneTagIncidence.lean	947
 branches/which-mixed-gates-preserve-the-hidden-pair-test.md	947
 decision/obtaining-a-signed-advantage-from-public-gates-on-the-joint-law	947
 passage/e0d6f3df16c42a6f	947
+decision/preserving-one-extension-when-all-local-views-survive	947
+passage/2c0b50e3a1703456	947
+branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md	947
+branches/when-one-binary-question-picks-out-a-ternary-release.md	947
+experiments/keeping_one_solution_by_deleting_a_single_pair_pattern.py	947
+experiments/when_a_binary_test_picks_the_last_ternary_release.py	947
+lean/DeletingOneMeasuredPair.lean	947
+lean/ParityOfPairedReleases.lean	947
