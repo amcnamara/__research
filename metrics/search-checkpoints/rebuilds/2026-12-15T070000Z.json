@@ -1,0 +1,115 @@
+{
+  "scheduled_utc": "2026-12-15T07:00:00Z",
+  "reviewed_commit": "923b5506f865a467908196e918a3c645a03a4f50",
+  "manifest": "metrics/search-checkpoints/761703d4bd3623687d33ca5856d96a2b6b32dbdfff0bf4730f25a8904dab038f-lean-bm25.json",
+  "manifest_sha256": "bb3a5c3d21698ded5d53e47228af80d8d2e2600c9b04ccdba1fdbed3c284b7bb",
+  "accuracy": {
+    "suite_tree": "16efa8bae47c164acef85ed2b94f6bb3b1692d6a",
+    "scorer_blob": "84ee80938441d8119acef5bc7ed7321e70add881",
+    "results": "metrics/search-checkpoints/evaluations/7d54d7994bc5d038dba2cc79e21434fa0017d893cd01294a4627b939a4413e85.json",
+    "sha256": "7d54d7994bc5d038dba2cc79e21434fa0017d893cd01294a4627b939a4413e85",
+    "summary": {
+      "file_lookups": 86,
+      "cited_file_top5": 36,
+      "archived_ticket_files": {
+        "queries": 40,
+        "available": 40,
+        "found_top5": 10
+      },
+      "reference_controls": {
+        "direct": {
+          "available": 4,
+          "surfaced_top5": 3
+        },
+        "near_miss": {
+          "available": 2,
+          "surfaced_top5": 0
+        }
+      },
+      "human": {
+        "queries": 438,
+        "statuses": {
+          "awaiting_review": 429,
+          "outside_index": 9
+        },
+        "usable_top5": 0,
+        "answerable": 0,
+        "usable_top5_rate": null,
+        "known_near_misses_top5": 0
+      },
+      "by_split": {
+        "development": {
+          "queries": 376,
+          "statuses": {
+            "awaiting_review": 368,
+            "outside_index": 8
+          },
+          "usable_top5": 0,
+          "answerable": 0,
+          "usable_top5_rate": null,
+          "known_near_misses_top5": 0
+        },
+        "holdout": {
+          "queries": 62,
+          "statuses": {
+            "awaiting_review": 61,
+            "outside_index": 1
+          },
+          "usable_top5": 0,
+          "answerable": 0,
+          "usable_top5_rate": null,
+          "known_near_misses_top5": 0
+        }
+      },
+      "false_direct_use_recommendations": null,
+      "retriever_output": "ranked_candidates_only"
+    },
+    "comparison": {
+      "reviewed_commit": "d0d8deeb76aa898b59c4bf075a35e972e8d47702",
+      "basis": "published",
+      "results": "metrics/search-checkpoints/evaluations/7d54d7994bc5d038dba2cc79e21434fa0017d893cd01294a4627b939a4413e85.json",
+      "sha256": "7d54d7994bc5d038dba2cc79e21434fa0017d893cd01294a4627b939a4413e85",
+      "changes": {
+        "file_lookups": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {}
+        },
+        "reference_controls": {
+          "direct": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {},
+            "newly_available": [],
+            "no_longer_available": []
+          },
+          "near_miss": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {},
+            "newly_available": [],
+            "no_longer_available": []
+          }
+        },
+        "archived_ticket_files": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {},
+          "newly_available": [],
+          "no_longer_available": []
+        },
+        "human_answerable": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {}
+        },
+        "human_known_near_misses": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {}
+        },
+        "status_changes": {}
+      }
+    }
+  }
+}
