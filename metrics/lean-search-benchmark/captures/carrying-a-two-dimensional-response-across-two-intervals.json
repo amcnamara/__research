@@ -1,0 +1,13 @@
+{
+  "id": "carrying-a-two-dimensional-response-across-two-intervals",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A recurrence along a gap has one free response and two projected coordinates. Insert errors in the recurrence to get an independent response at the second boundary. Check an alternating two-step cancellation and an adjacent-coordinate endpoint separation.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/retaining-the-first-colour-on-nearby-disjoint-ternary-links",
+    "captured_at": "2026-12-15T13:02:50+00:00",
+    "head": "48845e8fef67a69b74775473de51abab8b136ed9"
+  }
+}
