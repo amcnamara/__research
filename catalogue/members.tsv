@@ -17466,3 +17466,10 @@ lean/PinningTheEndpointsOfAnUnknownParityLink.lean	947
 experiments/check_a_missing_gate_on_the_measured_square_cycle.py	947
 decision/charging-only-missing-quadratic-dimensions-in-parity-search	947
 passage/707eb531512e7f9b	947
+branches/one-sign-per-active-interval-of-a-ternary-tour.md	947
+experiments/separating_ternary_arcs_by_the_parity_of_crossing_chords.py	947
+experiments/checking_translated_intervals_on_the_old_ternary_readings.py	947
+experiments/testing_the_run_parities_against_actual_ternary_arcs.py	947
+lean/TernaryRunsOnOneCircuit.lean	947
+decision/choosing-a-prescribed-arc-on-one-alternating-euler-circuit	947
+passage/898a74df29e76c88	947

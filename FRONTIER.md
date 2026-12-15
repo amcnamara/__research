@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:04 UTC · When two exceptional links move together
+
+[The interval rule](branches/one-sign-per-active-interval-of-a-ternary-tour.md) supplies positive-chart words for several readings. With two negative links, exchange heads before translating. The specified value must then differ from the mean of their two tails. Test when setting both tails to zero separately loses a real word.
+
 ## December 15, 11:04 UTC · Two deletions in a single endpoint component
 
 [The rank deficit](branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md) vanishes on the repeated pair where the two endpoints are both deleted. A selector can then trigger at low. Can offering the targeted pair give progress on both values even when many selectors compete to set that parity?

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:04 UTC · One sign for each interval of a ternary tour
+
+[Induced chord degrees](branches/one-sign-per-active-interval-of-a-ternary-tour.md) give an exact binary test on a proposed support. Translated single intervals separate all requested pairs on helical grids of unbounded width. Two intervals recover both signs on a 1,080-clause instance where one interval and one first-visit impulse both fail. A single change in another basis also works.
+
 ## December 15, 11:04 UTC · A single missing equation on a long parity cycle
 
 [The search](branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md) can use the sum of the measured block ranks minus the joint rank in place of affine rank. In a $31$-column example, $29$ different locations of the missing equation explain the same public input. With the extra operation enabled the search finishes exclusion or witness in $27$ or $7$ nodes on the two measured inputs with over a million bits each.

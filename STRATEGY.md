@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:04 UTC · Translate before charging branching
+
+[Translate the arc readings](branches/one-sign-per-active-interval-of-a-ternary-tour.md) and check signs on maximal active intervals. The grid has requests with a direct minimum of four branching vertices and a translated solution using just one interval. Count the intervals after a common translation.
+
 ## December 15, 11:04 UTC · Charge a forced neighbor on either branch
 
 [One bit anywhere on the active path](branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md#charging-a-pin-with-no-guessed-component) can determine a site of an unknown deficient block. This pays for each such choice without branching over block names. With monomial order $d$, public rank deficit $t$ and at most one deletion per component, the search takes $`(8d+12)^{k+(d+1)t}`$ times polynomial work at deletion budget $k$.
