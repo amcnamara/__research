@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:47 UTC · Which order of restrictions preserves the affine promise?
+
+[The fixed order](branches/the-forced-prefix-charge-for-odd-power-tags.md) costs $`C/d+O(d^{-2})`$ at depth $d$. Test a predetermined pool of nearly unbiased linear forms of the tag. A fresh independent right side may charge the parity score to the chance of losing every survivor. Account for rank conditioning, the extra source slots and the original affine graph promise.
+
 ## December 15, 12:47 UTC · Separate projections with no perfectly shared bit
 
 [The one-sided estimate](branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md) leaves the case where each algebra has a nontrivial orthogonal projection and none has a projection as mate. Can the two coupled finite witnesses control a fixed wire even on entangled laws outside the product and mixture tests?

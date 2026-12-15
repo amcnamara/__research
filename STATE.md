@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:47 UTC · A fixed-order prefix test for the signed public tags
+
+[The independent hybrid check](branches/the-forced-prefix-charge-for-odd-power-tags.md) replaces the leading constant $3$ for injective tags by $`C=2.632843018\ldots`$ for odd powers. Conditional on arbitrary pruning forcing a fresh bit with probability $`c/\log_2 L`$ on nonempty hidden affine graphs of at most $`L^\alpha`$ words, $`\alpha\gt C/c`$ suffices for $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. The advice needs only untouched witnesses. All 65,536 subsets at depth four and 360 completed marked words passed. This verifies a conditional implication, with no algorithm for producing the filters.
+
 ## December 15, 12:47 UTC · A projection test on one local algebra
 
 [For any fixed density](branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md) where one local algebra of matched operators has only trivial orthogonal projections, the independent squared error is $`d\le C_\rho m^{5/8}e^{1/4}`$ for true vector error $`e\le1`$ and wire dimension $m$. The estimate is uniform over all tensor powers and both independent prior resources. An entangled eight-dimensional law passes only on the left. At wire dimension $`129`$ it gives $`e^2=0.0002423944`$ and $`d=0.2710586`$.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:47 UTC · Evaluate the force event on the unchanged region
+
+[Odd-power rank](branches/the-forced-prefix-charge-for-odd-power-tags.md) makes the truncated score exact through $`2t`$ distinct words and leaves error at most $`2^{1-2t}`$. Enumerate at most $`2t+1`$ from each displayed affine component. Keep the transformation's full input and compare all replacements before fixing one tester by averaging. The first replacement lowered the observed score in the whole-circuit example.
+
 ## December 15, 12:47 UTC · Choose one position before retaining the spectator sites
 
 [One designated member of each support](branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md#one-designated-site-per-support) suffices. Keep only its matched directions and retain every other centered direction. The probability of leaving all other positions as spectators exactly cancels the reciprocal geometric correlation weight. This avoids assuming that projection onto the matched operators contracts the geometric norm.

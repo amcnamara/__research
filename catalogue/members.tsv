@@ -17849,3 +17849,9 @@ experiments/one_sided_lowerings_on_a_noncommuting_entangled_input.py	885
 lean/RecurrentCornerAndSpectatorWeights.lean	885
 decision/testing-a-one-sided-square-witness-for-a-fixed-wire-on-entangled-inputs	885
 passage/3129006fbeacf961	885
+branches/the-forced-prefix-charge-for-odd-power-tags.md	947
+experiments/a_weighted_prefix_for_forced_odd_power_masks.py	947
+lean/WeightedOddMaskPrefixes.lean	947
+experiments/coded_affine_filters_on_whole_hybrid_graphs.py	947
+decision/checking-the-regional-union-hybrid-with-actual-odd-power-tags	947
+passage/b61e162dd7d43f6f	947
