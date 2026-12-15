@@ -1,0 +1,13 @@
+{
+  "id": "public-order-exposure",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Sum over disjoint pairs of hidden labels of the number of row orders separating each pair is at most the sum over those orders of the number of labels queried on the all-negative path. Finset.sum_comm Finset.sum_boole Finset.card_le_card_of_injOn",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-public-access-transfer-against-exact-forced-decisions",
+    "captured_at": "2026-12-15T23:23:35+00:00",
+    "head": "ed23a2217696989fcf315dd9481e47e3cc9dfa04"
+  }
+}
