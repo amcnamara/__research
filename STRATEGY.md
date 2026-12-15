@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:50 UTC · An early probe on the original witnesses
+
+[Split the trigger probability](branches/pricing-a-count-message-before-the-verified-public-hash.md#randomizing-the-count-message) between the sender before the hash and the receiver at the offered width. A wrong width can still be expensive. Search the original space with increasing caps first and abort on any mark. This protects the ordinary and forced costs while retaining the useful contribution on the correct width.
+
 ## December 15, 12:47 UTC · Evaluate the force event on the unchanged region
 
 [Odd-power rank](branches/the-forced-prefix-charge-for-odd-power-tags.md) makes the truncated score exact through $`2t`$ distinct words and leaves error at most $`2^{1-2t}`$. Enumerate at most $`2t+1`$ from each displayed affine component. Keep the transformation's full input and compare all replacements before fixing one tester by averaging. The first replacement lowered the observed score in the whole-circuit example.

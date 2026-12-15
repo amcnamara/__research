@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Advice sent before a hash](../branches/pricing-a-count-message-before-the-verified-public-hash.md). [Original rows and early stopping](../experiments/pricing_a_count_message_before_the_verified_public_hash.py) and [arithmetic for packing and trigger costs](../lean/CountMessagePrice.lean).
+
 Family 947. [The odd-power prefix test](../branches/the-forced-prefix-charge-for-odd-power-tags.md) has leading constant $`2.632843018\ldots`$ for a fixed order. It verifies the advice step with overlapping affine components and both signs of the public odd-power masks. The consequence for arbitrary pruning on small hidden affine graphs remains nonuniform.
 
 Family 885. [One local projection test](../branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md), [seven noncommuting directions](../experiments/one_sided_lowerings_on_a_noncommuting_entangled_input.py), [Kraus and spectator identities](../lean/RecurrentCornerAndSpectatorWeights.lean). One witness yields $`d\le C_\rho m^{5/8}e^{1/4}`$. Two give $`C_\rho m^{3/4}\sqrt e`$.

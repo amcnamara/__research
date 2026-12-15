@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:50 UTC · Advice can be short even when the count is unknown to the reader
+
+[The sparse advice procedure](branches/pricing-a-count-message-before-the-verified-public-hash.md) gives the sender only the count and charges abstention. No public procedure to produce those message probabilities is supplied. The original clauses can also reveal a much cheaper section. A bound for arbitrary readers of the signed input remains open.
+
 ## December 15, 12:47 UTC · Which order of restrictions preserves the affine promise?
 
 [The fixed order](branches/the-forced-prefix-charge-for-odd-power-tags.md) costs $`C/d+O(d^{-2})`$ at depth $d$. Test a predetermined pool of nearly unbiased linear forms of the tag. A fresh independent right side may charge the parity score to the chance of losing every survivor. Account for rank conditioning, the extra source slots and the original affine graph promise.

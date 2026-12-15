@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:50 UTC · Randomizing the count message
+
+[Advice before one hash](branches/pricing-a-count-message-before-the-verified-public-hash.md) can be shorter if the sender sometimes abstains. On the full cube with $`q-2`$ names and unit expected budgets, keeping a constant fraction of each informed verified score takes $`\log_2 q+O(1)`$ deterministic bits or $`\log_2\log_2 q+O(1)`$ randomized bits. Both costs average over the sender's coins. The sender receives the witness count externally. The necessity proof assumes hidden membership access.
+
 ## December 15, 12:47 UTC · A fixed-order prefix test for the signed public tags
 
 [The independent hybrid check](branches/the-forced-prefix-charge-for-odd-power-tags.md) replaces the leading constant $3$ for injective tags by $`C=2.632843018\ldots`$ for odd powers. Conditional on arbitrary pruning forcing a fresh bit with probability $`c/\log_2 L`$ on nonempty hidden affine graphs of at most $`L^\alpha`$ words, $`\alpha\gt C/c`$ suffices for $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. The advice needs only untouched witnesses. All 65,536 subsets at depth four and 360 completed marked words passed. This verifies a conditional implication, with no algorithm for producing the filters.
