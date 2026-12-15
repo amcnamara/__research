@@ -1,0 +1,13 @@
+{
+  "id": "classical-hash-transcripts",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a uniform M-subset of an affine binary space of size N, bound the probability it contains at least M/2 zero-XOR quadruples by 4 E[D²]/M². Derive E[D²] by sorting ordered pairs of quadruples into overlaps 4,2,1,0 with structure counts N³,N⁴,N⁵,N⁶ and using M^4 ≤ N. This pays the exceptional forced histories in the classical sender lower bound.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/buying-the-public-hash-signal-with-only-classical-probes",
+    "captured_at": "2026-12-15T13:46:43+00:00",
+    "head": "85c7ad9199f67795d0dc67716e050582fbaf0f43"
+  }
+}
