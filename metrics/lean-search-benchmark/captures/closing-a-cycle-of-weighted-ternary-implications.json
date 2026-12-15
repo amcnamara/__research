@@ -1,0 +1,13 @@
+{
+  "id": "closing-a-cycle-of-weighted-ternary-implications",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a field K and a finite nonempty set of affine readings x i on multivariate polynomials, suppose an ordinary PC proof at cap 3 derives all (x i - 1)*x j, including the diagonal, and (∑ i, w i • x i) - C s where s ≠ 0, s ≠ ∑ i, w i. Derive 1 at cap 3, with no case split. Use Der.byAffine on the weighted row after degree fall and linear combination of the implication rows.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/refuting-a-missing-colour-inside-the-full-ternary-affine-hull",
+    "captured_at": "2026-12-15T12:01:42+00:00",
+    "head": "7bbfd43231d67f47541fd1ba1ab443ba81038ce0"
+  }
+}
