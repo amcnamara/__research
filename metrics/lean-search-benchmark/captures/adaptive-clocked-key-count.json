@@ -1,0 +1,13 @@
+{
+  "id": "adaptive-clocked-key-count",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A finite table has M independent cells. Each key has a Boolean label and T possible tails. For every strategy using q adaptive exact-address probes, prove that at most V*T^M*(1+1/T)^q of the (2*T)^M tables are well predicted, when each output prediction allows at most V Boolean vectors. A known positive cell must not be charged as a new hit. Permit nonuniform selection from S strategies by multiplying by S. Check the Hamming volume factor at radius M/4.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-one-verifier-exponent-through-padded-diagonal-inputs",
+    "captured_at": "2026-12-15T22:14:24+00:00",
+    "head": "627e55ea703cdc623b07f314bf6e65371cc1832a"
+  }
+}
