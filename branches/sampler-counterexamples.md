@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Searching a public hash bucket](reading-a-forced-mask-by-searching-the-public-hash-bucket.md) gains a logarithmic factor in forced score at fixed search cost. Even the full affine hull can dilute an easily recognized translated radius-one ball exponentially. Reading the signed local tables gives a polynomial list of exact sections.
+
 [Pairing spectral groups](playing-two-short-quantum-questions-with-no-prior.md) implements near-flat play with no shared resource at play time. Choosing the two descriptions costs adaptive trace estimates, even though the earlier many-Bell strategy needs no such preparation.
 
 [A single additive offset](three-prescribed-ternary-values-without-a-common-centre.md) restores all three values on the 720 trial formerly allowing one. A second adjacent pair at a position with unequal recurrence responses can give a shared pattern for every reading.
