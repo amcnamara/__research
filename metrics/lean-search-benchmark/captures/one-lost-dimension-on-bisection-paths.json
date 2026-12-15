@@ -1,0 +1,13 @@
+{
+  "id": "one-lost-dimension-on-bisection-paths",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem balanced (m k a b cut L : Nat) (sizes : a + b = m + m)\n    (margin : 3*k < L) :\n    (2+L*a+3*cut ≤ 2+L*m+3*k ∧ 2+L*b+3*cut ≤ 2+L*m+3*k) ↔\n    a = m ∧ b = m ∧ cut ≤ k\ntheorem whole (n s q m : Nat) (size : m+m=n) (large : 2 ≤ m)\n    (cap : n ≤ s + q*m) (loss : s+q ≤ 2) :\n    s=0 ∧ q=2",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-unbounded-physical-order-at-one-lost-parity-dimension",
+    "captured_at": "2026-12-15T12:44:21+00:00",
+    "head": "c701e625b0dd0dbb0a8887e971323fc477d7517c"
+  }
+}
