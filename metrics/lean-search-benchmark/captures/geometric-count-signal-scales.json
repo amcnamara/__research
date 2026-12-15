@@ -1,0 +1,13 @@
+{
+  "id": "geometric-count-signal-scales",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "How can Lean prove the weighted square-root Hardy comparison for the reach costs of one stopped count sender at multiple caps and the two-test distance charge including long runs?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/acquiring-count-advice-before-the-public-history",
+    "captured_at": "2026-12-15T13:32:37+00:00",
+    "head": "bb8e12232b78ab551d341589bba44ce07dafba5e"
+  }
+}
