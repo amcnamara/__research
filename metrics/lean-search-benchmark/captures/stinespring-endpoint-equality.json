@@ -1,0 +1,13 @@
+{
+  "id": "stinespring-endpoint-equality",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "H : Type*, [NormedAddCommGroup H], [InnerProductSpace ℂ H], x y : H, p q : ℝ\nhp : 0 ≤ p, hq : 0 ≤ q, hx : ‖x‖^2+p = 1, hy : ‖y‖^2+q = 1\ninner : (inner ℂ x y).re = 1\n⊢ x = y ∧ p = 0 ∧ q = 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-simultaneous-endpoint-extension-on-a-split-tagged-record",
+    "captured_at": "2026-12-15T10:39:48+00:00",
+    "head": "59d37be6c49626d06dba265a78c3ff7a57a913c7"
+  }
+}
