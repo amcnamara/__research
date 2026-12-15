@@ -1,0 +1,13 @@
+{
+  "id": "capped-training-angles",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Prove the small-q estimate for a capped uniform number of coherent trials using the sine chord on [0,π/2] and at least the upper half of the iterations. Combine with the BBHT formula and direct half branch to derive q ≤ 16(q+1/L²)F. Include zero and unit probabilities. Formalize the scaled γ-weighted allowance or the angular induction for the hidden label if possible.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-early-verifier-queries-for-a-single-report-phase",
+    "captured_at": "2026-12-15T09:30:00+00:00",
+    "head": "e56a2a356d593ba5a687f2f75c3a5661482adcb0"
+  }
+}
