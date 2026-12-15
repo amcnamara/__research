@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The zero and unit words](turning-a-noisy-parity-direction-into-one-passive-answer.md#the-square-root-rank-can-be-necessary-for-these-views) on $r$ active names have full-rank overlap only $`2^{-r(r+2)}`$ at the first fitting width. At $`r=\lfloor\sqrt{\log_2 n}\rfloor`$ the diagonal reply still has inverse-polynomial agreement, while every tested view with fewer fixed columns has fair labels.
+
 [Taking every output at one public input](hiding-a-large-prescribed-number-of-satisfying-words.md#checks) isolates with certainty on a full function graph. Hiding the input coordinate in a four by four table cuts the chance to $1037/2048$ against a benchmark of $27/64$. Using $4096$ outputs gives $0.421944$ on the same control.
 
 [Four independent solutions](recovering-a-passive-parity-as-the-number-of-witnesses-grows.md#a-rank-that-cannot-just-be-discarded) give positive signed numerator $`1/32768`$ at width three even when all 2,857 cells from two fixed row combinations are exactly fair. For four points on a plane the same residual rule gives a negative total despite a positive highest-rank term.
