@@ -8,7 +8,7 @@ requested flow. No degree bound is imposed on the integer carries.
 from collections import Counter, defaultdict
 from functools import cache
 from itertools import product
-from math import prod
+from math import comb, prod
 
 from releasing_one_vertex_of_a_programmed_matching import signed, valid
 
@@ -59,29 +59,31 @@ class ImpossibleTrace(Exception):
     """A formal input tuple cannot describe a legal word."""
 
 
-def product_test(tests):
+def product_test(tests, field=3):
     """Polynomial for the indicator that every requested value is attained.
 
     Each input polynomial should vanish. Monomials are tuples of Boolean
-    names, and coefficients are integers read modulo three.
+    names, and coefficients are read modulo two or three.
     """
+
+    assert field in (2, 3)
 
     def mul(A, B):
         p = Counter()
         for a, x in A.items():
             for b, y in B.items():
                 p[tuple(sorted(set(a + b)))] += x * y
-        return {a: x % 3 for a, x in p.items() if x % 3}
+        return {a: x % field for a, x in p.items() if x % field}
 
     P = {(): 1}
     for f in tests:
         q = Counter({(): 1})
-        q.subtract(mul(f, f))
+        q.subtract(mul(f, f) if field == 3 else f)
         P = mul(P, q)
     return P
 
 
-def terms(query, equations, tape):
+def terms(query, equations, tape, field=3):
     """Partition each monomial by its finitely many actual input transcripts."""
     result = Counter()
     for names, c in equations.items():
@@ -107,21 +109,21 @@ def terms(query, equations, tape):
                 continue
             if good:
                 result[tuple(sorted(token.items()))] += c
-    return {a: c % 3 for a, c in result.items() if c % 3}
+    return {a: c % field for a, c in result.items() if c % field}
 
 
-def insert(B, w):
+def insert(B, w, field=3):
     """A row of actual prefix values, with sparse modular-residue addresses."""
     while w:
         j = min(w)
         if j not in B:
-            B[j] = {a: x * w[j] % 3 for a, x in w.items()}
+            B[j] = {a: x * w[j] % field for a, x in w.items()}
             return True
         r = B[j]
         w = {
             a: v
             for a in w.keys() | r.keys()
-            if (v := (w.get(a, 0) - w[j] * r.get(a, 0)) % 3)
+            if (v := (w.get(a, 0) - w[j] * r.get(a, 0)) % field)
         }
     return False
 
@@ -163,7 +165,7 @@ class Frontier:
             return tuple(w[t] for t in self.after[v])
 
 
-def forward(P, forms, mod, tape, U, stats=None, ternary=None):
+def forward(P, forms, mod, tape, U, stats=None, ternary=None, field=3):
     """Read parameters in one order. Keep actual histories spanning the states."""
 
     def modulus(e):
@@ -199,7 +201,7 @@ def forward(P, forms, mod, tape, U, stats=None, ternary=None):
         target = tuple((e, b) for (a, e), b in word if a == "sum")
         if all(last[e] >= 0 or b == 0 for e, b in target):
             w[keep, tuple((e, b) for e, b in target if last[e] >= 0)] += c
-    basis = [((), {a: x % 3 for a, x in w.items() if x % 3}, {})]
+    basis = [((), {a: x % field for a, x in w.items() if x % field}, {})]
     peak = 1
     for i, k in enumerate(keys):
         new = defaultdict(dict)
@@ -230,8 +232,8 @@ def forward(P, forms, mod, tape, U, stats=None, ternary=None):
                             break
                     else:
                         z[tuple((a, u) for a, u in keep if a != k), tuple(remain)] += c
-                z = {a: x % 3 for a, x in z.items() if x % 3}
-                if insert(new[v], z):
+                z = {a: x % field for a, x in z.items() if x % field}
+                if insert(new[v], z, field):
                     layer.append((v, z, prefix | {k: b}))
         basis = layer
         peak = max(peak, len(layer))
@@ -406,16 +408,16 @@ class Carrier:
 
         return value
 
-    def search(self, tests, chart, stats=None):
+    def search(self, tests, chart, stats=None, field=3):
         if not self.U.valid:
             return False
 
         def view(ask):
             return chart(self.bits(ask), ask)
 
-        P = terms(view, product_test(tests), self.tape)
+        P = terms(view, product_test(tests, field), self.tape, field)
         result = forward(
-            P, self.forms, self.M.mod, self.tape, self.U, stats, self.ternary
+            P, self.forms, self.M.mod, self.tape, self.U, stats, self.ternary, field
         )
         if result is False:
             return False
@@ -433,13 +435,74 @@ class Carrier:
         assert valid(word, self.M.cnf)
         out = chart(w, ask)
         assert all(
-            sum(c * prod(out(i) for i in r) for r, c in f.items()) % 3 == 0
+            sum(c * prod(out(i) for i in r) for r, c in f.items()) % field == 0
             for f in tests
         )
         return word, ask
 
 
-def blocks(A, pins, targets, linear, degree, K):
+def isolate(length, rows, frozen, degree):
+    """Try to isolate the zero guards by a binary test of bounded degree.
+
+    Rows are ternary constraints, retaining just their homogeneous
+    Z parts. Frozen guards cannot change. Return a list of squarefree
+    monomials in actual guard indices or None if impossible. Cost
+    exponential in length, polynomial at logarithmic length.
+    """
+    free = [i for i in range(2 * length) if i not in frozen]
+    # Vary only whole, free pairs. If one separator existed, translating
+    # it would span all functions of a ternary kernel with these coordinates.
+    complete = [i for i in range(length) if not {2 * i, 2 * i + 1}.intersection(frozen)]
+    n = len(complete)
+    r = sum(any(row.get(i, 0) % 3 for i in complete) for row, _ in rows)
+    dim = sum((1 << i) * comb(n, i) for i in range(min(degree, n) + 1))
+    if 3 ** max(n - r, 0) > dim:
+        return None
+    coords = [
+        [row.get(i // 2, 0) for i in free]
+        for row, _ in rows
+        if any(j < length for j in row)
+    ]
+    if len(coords) == 1 and 3 * (degree + 1) <= len(free):
+        # Every three positions contain a nonempty zero sum modulo three.
+        return None
+    width = 1 << len(free)
+    powers = sum(1 << i for i in range(width) if i.bit_count() <= degree)
+    basis = {}
+    # Nonzero points must evaluate the separator to zero. An evaluation
+    # is the indicator of all allowed submonomials of its support.
+    for z in range(1, width):
+        if any(
+            sum(v for i, v in enumerate(linear) if (z >> i) & 1) % 3
+            for linear in coords
+        ):
+            continue
+        row = 1
+        for i in range(len(free)):
+            if (z >> i) & 1:
+                row |= row << (1 << i)
+        row &= powers
+        while row:
+            j = row.bit_length() - 1
+            if not j:
+                return None
+            if j not in basis:
+                basis[j] = row
+                break
+            row ^= basis[j]
+    # Back substitute with the constant coefficient forced to one.
+    f = 1
+    for j in sorted(basis):
+        if (f & basis[j]).bit_count() & 1:
+            f |= 1 << j
+    return [
+        tuple(v for i, v in enumerate(free) if (z >> i) & 1)
+        for z in range(width)
+        if (f >> z) & 1
+    ]
+
+
+def blocks(A, pins, targets, linear, degree, K, field=3):
     """Generate parameter spaces covering all nonzero extensions.
 
     Linear inputs are echelon rows on Z followed by T, so counting rows
@@ -455,7 +518,13 @@ def blocks(A, pins, targets, linear, degree, K):
         return
     rank = sum(any(i < L for i in row) for row, _ in linear)
     owners = A.owners()
-    if 2 * (rank + 2 * degree) + len({owners[i] for i in pins if i in owners}) >= N:
+    assert field in (2, 3)
+    frozen = {owners[i] for i in pins if i in owners}
+    if field == 3:
+        outside = 2 * (rank + 2 * degree) + len(frozen) >= N
+    else:
+        outside = isolate(L, linear, frozen, 2 * degree) is not None
+    if outside:
         yield None
         return
     Ts = sorted(T)
@@ -528,17 +597,17 @@ def cost(tests):
     return sum(max((len(t) for t in f), default=0) for f in tests)
 
 
-def circuit(A, pins, tests, targets=None, linear=(), stats=None):
+def circuit(A, pins, tests, targets=None, linear=(), stats=None, field=3):
     """Use the actual Boolean gate names of the compact program."""
     from answering_small_public_views_of_the_matching_program import Scopes, independent
 
     linear = independent(A.length + A.M.h, linear)
     if linear is False:
         return False
-    for T in blocks(A, pins, targets or {}, linear, cost(tests), Scopes(A.M)):
+    for T in blocks(A, pins, targets or {}, linear, cost(tests), Scopes(A.M), field):
         if T is None:
             return
-        z = T.search(tests, lambda w, _ask: w, stats)
+        z = T.search(tests, lambda w, _ask: w, stats, field)
         if z:
             assert valid(z[0], A.extra)
             return z[0]

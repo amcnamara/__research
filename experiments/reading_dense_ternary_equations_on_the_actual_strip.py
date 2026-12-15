@@ -274,11 +274,11 @@ class Strip:
         return W
 
 
-def read(D, fixed, tests, linear=(), targets=None, stats=None):
+def read(D, fixed, tests, linear=(), targets=None, stats=None, field=3):
     """Explicit reference implementation. Costs grow rapidly with degree.
 
-    Tests are F3 polynomials on original names. Each must vanish.
-    Affine rows use Z then T. targets additionally fixes individual T trits.
+    Tests are F2 or F3 polynomials on original names. Each must vanish.
+    Ternary affine rows use Z then T. targets additionally fixes individual T trits.
     """
     R = recover(D)
     if R is None:
@@ -313,12 +313,12 @@ def read(D, fixed, tests, linear=(), targets=None, stats=None):
 
         if any(rail(i) != val[i] for i in slots) or not view.permits(rail):
             continue
-        for T in blocks(A, required, targets, linear, d, K):
+        for T in blocks(A, required, targets, linear, d, K, field):
             if T is None:
                 missed = True
                 break
             T.tape.update(view.tape)
-            result = T.search(tests, view.chart, stats)
+            result = T.search(tests, view.chart, stats, field)
             if result:
                 w, ask = result
                 return view.recover(lambda i, B=w: B[1 + i % M.B] ^ int(i >= M.B), ask)
