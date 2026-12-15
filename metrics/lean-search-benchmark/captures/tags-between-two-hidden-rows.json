@@ -1,0 +1,13 @@
+{
+  "id": "tags-between-two-hidden-rows",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let two binary matrices with respective first rows a,b be nonadjacent in the graph of rank-one differences. Label each possible middle vertex t on an incident edge by the scalar v=0 or 1 of its prescribed first-row difference. A witness row with difference not in {0,a+b} forces t to one of two explicit vertices. Any adjacent pair has all common neighbors using the original edge label. Use this to bound signed exposure of arbitrary tag multipliers.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/obtaining-a-signed-advantage-from-public-gates-on-the-joint-law",
+    "captured_at": "2026-12-15T23:32:37+00:00",
+    "head": "88b3affc2d92f0bbfa76f858927e501e7d1dde94"
+  }
+}

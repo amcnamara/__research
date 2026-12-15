@@ -47,15 +47,13 @@ def edges(g):
             else:
                 assert len(shared) <= 2
                 count[0, len(shared)] += 1
-    small = [0] * n
-    total = 0
+    incidences = [0] * n
     for c in graph.values():
-        if len(c) ** 2 <= n:
-            for v in c:
-                small[v] += len(c) - 1
-        else:
-            total += len(c)
-    assert sum(small) ** 2 <= 9 * n**3 and total**2 <= 4 * n**3
+        for v in c:
+            incidences[v] += 1
+    wedges = sum(d * (d - 1) for d in incidences)
+    assert wedges <= 2 * (count[0, 1] + 2 * count[0, 2])
+    assert sum(incidences) ** 2 <= 4 * n**3
     return count
 
 
