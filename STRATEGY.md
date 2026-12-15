@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:27 UTC · The forbidden option with only the first colour fixed
+
+[The forbidden option with only the first colour fixed](branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md) uses actual indicator rows on five trits at each cut. Compare the forward and reverse spaces by joint rank before extending a local calculation across identical cells. Retain the scalar degree-five example when a representation discards these options.
+
 ## December 15, 13:24 UTC · One exceptional factor can create many cycles
 
 [The quotient by the shared line](branches/one-affine-direction-at-the-parity-order-boundary.md#what-the-quotient-leaves-to-assign) can have unbounded cycle rank in the incidence graph between factors and names. Fixing one factor on one side leaves a forest when the original affine rank is one. Use the original names for the two side counts.

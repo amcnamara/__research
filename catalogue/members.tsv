@@ -17986,3 +17986,8 @@ experiments/check_single_affine_parity_order_on_measured_lists.py	947
 lean/TwoSharedNamesAfterAParityLift.lean	947
 decision/recognizing-parity-order-with-a-single-affine-direction	947
 passage/0620f82e61771501	947
+lean/UnpinningOneOption.lean	947
+experiments/carrying_a_forbidden_ternary_option_through_a_cycle.py	947
+branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md	947
+decision/deriving-a-forbidden-ternary-option-before-it-is-pinned	947
+passage/241efbfe706a9368	947

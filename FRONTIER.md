@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:27 UTC · The forbidden option with only the first colour fixed
+
+[The forbidden option with only the first colour fixed](branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md) closes direct propagation on the two-colour family. In the dense matching test, distinguish how many inputs any exclusion needs from the maximum degree of a derivation through the ordered cells.
+
 ## December 15, 13:24 UTC · Find the common line before splitting factors
 
 [The two-name argument](branches/one-affine-direction-at-the-parity-order-boundary.md#the-possible-intersection-lines) uses the single affine direction. Can the fundamental incidence graph locate possible intersection lines at general affine rank without listing all vectors in the span? Keep the [direct word test](branches/a-common-signed-conjunction-on-parity-paths.md) on the same input.

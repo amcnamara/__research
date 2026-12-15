@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:27 UTC · The forbidden option with only the first colour fixed
+
+[The forbidden option with only the first colour fixed](branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md) settles the direct comparison on the separated cycle. Both 1,080-clause signs retain two verified alternatives. Repeated cubic elimination at two cuts propagates the other unit at exact degree three on options and four on the printed clauses.
+
 ## December 15, 13:24 UTC · Polynomial recognition with one affine direction
 
 [The measured order certificate](branches/one-affine-direction-at-the-parity-order-boundary.md) at loss one has a polynomial test with one independent affine coefficient row, even at unrestricted order. On $223706$ equations the signed order is $30$ and the projected order is $13$. A single inactive selector already gives the word.

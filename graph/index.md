@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The forbidden option with only the first colour fixed](../branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md) costs degree three directly in the native equations and four on the signed clauses at every allowed separation. The scalar comparison at twelve costs five.
+
 Family 947. [One affine direction and two names](../branches/one-affine-direction-at-the-parity-order-boundary.md) with [the forest assignment](../experiments/one_affine_direction_in_the_physical_order_test.py), [signed tests](../experiments/check_single_affine_parity_order_on_measured_lists.py) and [arithmetic bounds](../lean/TwoSharedNamesAfterAParityLift.lean).
 
 Family 947. [Passive parity with logarithmically many witnesses](../branches/recovering-a-passive-parity-as-the-number-of-witnesses-grows.md). [Exact rank, mask and signed verification checks](../experiments/recovering_a_passive_parity_as_the_number_of_witnesses_grows.py) and [the finite expansion and its total weight](../lean/GrowingPassiveParity.lean).
