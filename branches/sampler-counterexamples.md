@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[When every child contains a single retained leaf](testing-an-arbitrary-isolator-on-one-shared-register-per-table.md#isolation-on-the-tree), the full harmonic law charges one unit despite no transition to emptiness. Removing the single-child subset fixes this. [Three exposed maps](how-well-can-an-arbitrary-filter-separate-two-witnesses.md#small-games-and-tests) left outsiders in at least 126 of 128 trials for each of three sizes. Twenty-one maps had no sampled failure.
+
 [A single count qubit](sending-one-quantum-state-about-the-count-before-a-public-hash.md#controls) has three noncommuting tests that each accept the intended fresh state with certainty. In sequence the last accepts only 0.1296 of its intended inputs. Separating the count levels bounds the earlier tests’ total disturbance in the verified hash search.
 
 [With three one-hot witnesses](removing-public-hash-rows-from-passive-replies-with-three-witnesses.md#why-two-extra-blocks-can-matter), a passive reply can be exactly fair at every shifted mask with one auxiliary linear row combination, even with all row constants disclosed. At width two a second combination gives a coefficient of $`1/64`$ from that one reply, accounting for signed numerator $`1/256`$.

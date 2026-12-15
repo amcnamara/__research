@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:11 UTC · Arbitrary pruning on two words and on long tables
+
+[Beating one half on exactly two satisfying assignments](branches/how-well-can-an-arbitrary-filter-separate-two-witnesses.md) by any inverse-polynomial additive margin implies NP has polynomial-size circuits. Independent retention is optimal up to inverse-polynomial error for counts bounded by any polynomial in the arity or a fixed sublinear power of length, under the corresponding nonuniform hardness assumption. [An arbitrary pruning guarantee](branches/testing-an-arbitrary-isolator-on-one-shared-register-per-table.md) of $\omega(1/n)$ in arity $n$ at all lengths implies subexponential circuits for SAT. Polynomial lengths have a separate threshold $\omega(1/\sqrt{n\log n})$. No uniform decision claim.
+
 ## December 15, 13:08 UTC · A binary solve across a rank-one path system
 
 [The signed pair test](branches/a-common-signed-conjunction-on-parity-paths.md) returns a verified word or exclusion on two measured files of $461958$ equations each. Both have a hidden budget of twelve. The required explicit deletion count and the selector count grow in this family. Every two-site binary control misses the tested exclusion. Three visible sites suffice.

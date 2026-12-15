@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:11 UTC · Testing the arity and advice costs
+
+[The shared-register transfer](branches/testing-an-arbitrary-isolator-on-one-shared-register-per-table.md) pays for an arbitrary filter by evaluating each retained candidate in a known region. Can this comparison cover even smaller improvements at polynomial lengths? [Exactly two words](branches/how-well-can-an-arbitrary-filter-separate-two-witnesses.md) suffice for a nonuniform implication above half. Establish which transfers allow uniform computation from the circuit alone. For larger polynomial powers of description length, test the same finite game with fewer source slots than target words.
+
 ## December 15, 13:08 UTC · A circuit with many signed choices
 
 [The repeated ports](branches/a-common-signed-conjunction-on-parity-paths.md#a-single-circuit-need-not-have-a-small-cover) force the cover size to grow with only two hidden deletions at cut rank one. The all-zero word still works. A search using both hidden deletions and rank-one cuts without a cover bound remains open.

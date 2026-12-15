@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:11 UTC · One register per table
+
+[Use a common witness for every address of the same table](branches/testing-an-arbitrary-isolator-on-one-shared-register-per-table.md#the-grouped-sources). Sample a prefix of whole blocks and a harmonic subset of the next block with the one-element term removed. The singleton charge is at most the chance of dropping to an empty child. [For a polynomial number of possible words](branches/how-well-can-an-arbitrary-filter-separate-two-witnesses.md#a-uniform-set-of-addresses-after-the-filter-is-fixed) choose a uniform target size from the dual of the independent retention game. At short lengths precommit a few hash tables, then exclude each bucket missing the target. Price all register bits, all slots and each repetition.
+
 ## December 15, 13:08 UTC · Charge a choice shared by many gates
 
 [Identifying signed conjunctions](branches/a-common-signed-conjunction-on-parity-paths.md#the-public-test) modulo the full product span gives two interchangeable keys per gate. Picking a vertex cover of size $h$ leaves at most $`2^h`$ binary solves. A forced zero key covers every path of the bisection reduction and its terminal pins.
