@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Just counting the failures](retaining-work-on-the-actual-count-of-failed-signed-clauses.md) makes one retained qubit strictly better than any scalar phase of the same count. A connected 24-clause example attains both minimum requirements of seven counts and three target occurrences. The raw gap exceeds $1/44000$. Full named failures on the same prints still permit optimal scalar phases, and the known classical answer is cheaper.
+
 [Eliminated right parities](restoring-the-paired-slots-after-eliminating-all-label-equations.md) share two directions per pair. An action on the polar relations recovers six pairs from 120 mixed quadratics and 104 inputs. Both shifted primaries lose 37 clauses on the impossible count.
 
 [Hiding the controls from the first operation](preparing-a-signed-witness-from-the-failure-pattern-alone.md#connected-clauses-that-separate-the-two-models) changes certainty to exponential loss in a connected signed family. Three quarter-probability triggers would expose each target often enough with raw controls. On identical reports even unlimited retained work gives minus probability at most $509/1024$ per group and a product moment bound. A complex scalar phase attains the resulting success bound.
