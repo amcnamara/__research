@@ -1,0 +1,13 @@
+{
+  "id": "independent-and-conditioned-partner-replies",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For m hidden shifts t and m public guesses v, let Q(t,v) be a real array with the same sum of squared entries q in each row. For any real amplitude vector a with energy at most one and guess-dependent b(v,t) with each row of energy at most one, show that the square of ∑ v, ∑ t, a(t) Q(t,v) b(v,t) is at most m q. Show that for a symmetric guess channel with diagonal θ strictly between 1/m and 1, q = θ² + (1−θ)²/(m−1) is strictly smaller than θ.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-one-sided-leakage-on-the-signed-quantum-exchange",
+    "captured_at": "2026-12-15T08:18:36+00:00",
+    "head": "3ed461388ee87fdfc02f8e8fd39ab1761040b5d9"
+  }
+}
