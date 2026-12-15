@@ -1,0 +1,13 @@
+{
+  "id": "charge-the-middle-only-when-the-predominant-direction-changes",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For r : ℕ, 0 < r, s E : ℝ, 0 ≤ s, E = s^2, cost : Fin r → ℝ, reverse : Fin r → ℝ with ∀ i, 0 ≤ reverse i, D : ℕ → ℝ. Suppose D 0 = 5, D r ≤ 755*s, ∑ i, cost i ≤ 2 + E and ∀ i, D i.val - D (i.val+1) ≤ 2*cost i + 2845*s + 132*Real.sqrt (reverse i). Prove 1/2 ≤ E + 1800*(r:ℝ)*s + 66*Real.sqrt ((r:ℝ)*∑ i, reverse i), and deduce 1 ≤ (7200*(r:ℝ))^2*E if ∑ i, reverse i = 0.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-both-tagged-endpoints-on-the-true-input-through-an-unbounded-schedule",
+    "captured_at": "2026-12-15T10:39:48+00:00",
+    "head": "59d37be6c49626d06dba265a78c3ff7a57a913c7"
+  }
+}
