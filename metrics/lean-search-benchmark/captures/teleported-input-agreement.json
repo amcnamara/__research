@@ -1,0 +1,13 @@
+{
+  "id": "teleported-input-agreement",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On a fixed classical transcript of a teleported interactive equality protocol, averaging the diagonal acceptance gives a contraction L below commuting positive local effects X,Y. Show L is below Z=sqrt(XY) via a positive two-by-two block. For unit psi, c=E L, use vectors (c psi, -X psi) to show c^3 E(X-L) ≤ 4(E XY - c^2). Deduce a strict loss if any quantum message goes to Alice while Bob outputs. Prove the sharp test against random distinct pairs from these inequalities, with no assumption of one-sided error.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel",
+    "captured_at": "2026-12-15T13:52:47+00:00",
+    "head": "de2ec6a44d7fbc3f670930175d3eff2a61afff4a"
+  }
+}
