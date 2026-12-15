@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:16 UTC · A shared translation removes the visibility loss
+
+[The one-report bound](branches/preparing-a-verified-witness-from-the-signed-public-input.md) is attained exactly in the stated mixer class. In the connected example, each target becomes visible on seven of sixteen control settings. A second translated report makes a balanced phase possible on the same signed file. The open cost for a general preparation is obtaining the rest of the word when the two reduced propagation trials fail.
+
 ## December 15, 07:15 UTC · What survives unrestricted products between the two banks
 
 [The four stopping laws](branches/four-stopping-costs-for-one-forced-public-bit.md) leave arbitrary quadratic replies open on the general public input. Try a third independent bank, charging each quadratic term to a player who sees its two inputs. A transfer from multiparty disjointness must work with the actual hard distribution and a single-bit output. A cheap query that uses all three owners would delimit the result.

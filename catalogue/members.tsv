@@ -16655,3 +16655,8 @@ experiments/check_four_stopping_laws_on_disjoint_activations.py	947
 experiments/two_direct_parity_reads_on_planted_and_maximal_trials.py	947
 decision/testing-a-forced-public-choice-without-reconstructing-common-slacks	947
 passage/556f6be6364bb034	947
+branches/preparing-a-verified-witness-from-the-signed-public-input.md	885
+experiments/preparing_a_verified_witness_from_the_signed_public_input.py	885
+lean/SignedViolationVisibility.lean	885
+decision/preparing-a-verified-witness-from-the-signed-public-input	885
+passage/b6cf6ca4b51629f9	885

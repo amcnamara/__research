@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:16 UTC · The cost of one public score before amplification
+
+[One simultaneous violation report](branches/preparing-a-verified-witness-from-the-signed-public-input.md) from a uniform input loses exponentially on a connected signed switch, even if the circuit reads all but the tested sites and then mixes coherently while preserving their $X$ labels. One extra translated report attains certainty. On the same inputs the [direct trial reader](branches/reading-one-forced-bit-through-private-demand-blocks.md) already writes a verified word, so this changes no general SAT guarantee.
+
 ## December 15, 07:15 UTC · One public choice without evaluating common slacks
 
 [Two adaptive parities](branches/four-stopping-costs-for-one-forced-public-bit.md) decide every signed planted and maximal input behind the previous bound. Three simultaneous parities are necessary and sufficient on the signed union. In the same public format, two independent set pairs force $`\Omega(n^3)`$ adaptive parity reads in expectation on each of the four outcome laws, even for a receiver unconstrained on flexible or dead choices. This input cost is polynomial. Both restricted receivers return verified witnesses on live arms.

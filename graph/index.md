@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [A signed violation report and its translation](../branches/preparing-a-verified-witness-from-the-signed-public-input.md) gives an exact exponential limit for a single report in a controlled mixer model. [Replayed attempts](../experiments/preparing_a_verified_witness_from_the_signed_public_input.py) on both signs check every terminal pattern. [Lean](../lean/SignedViolationVisibility.lean) verifies the joint overlap inequality used for the bound.
+
 Family 947. [Four costs for one public choice](../branches/four-stopping-costs-for-one-forced-public-bit.md) gives a two-query bypass for the old planted comparison and a cubic lower bound on four new laws. At eight positions per half one ordinary parity achieves exactly five eighths on the forced laws. A joint product parity is exact there.
 
 Family 885. [Receiver cost after correlated selection](../branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md), [mask and filter controls](../experiments/conditional_row_estimates_for_late_cubic_questions.py) and [conditional row proof](../lean/SelectedCubicRowPairs.lean). One earlier test can make a rank-four question trivial. A fresh uniform question retains the quadratic price on average.

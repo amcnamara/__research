@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:16 UTC · Count simultaneous visibility
+
+[Fix the controls](branches/preparing-a-verified-witness-from-the-signed-public-input.md#what-a-single-report-can-change) at a signed score and count the names the whole vector of violated clauses can distinguish. The set of minus labels in an $X$ measurement must fit inside that set. An exponential moment of its size bounds overlap after arbitrary controlled erasure. Charge the unconditional probability before choosing an amplification clock.
+
 ## December 15, 07:15 UTC · Count which product terms a single reply combines
 
 [The public slot comparison](branches/four-stopping-costs-for-one-forced-public-bit.md) charges two communication bits plus the mixed binary rank per reply. An ordinary parity has no mixed rank. A joint parity of paired products can answer the new forced question in one read with probability three quarters, but its implementation uses a linear scan of the private slots. Distinguish this stronger access from the complexity of a selected lift.
