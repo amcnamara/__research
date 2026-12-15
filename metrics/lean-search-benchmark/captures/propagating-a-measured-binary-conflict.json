@@ -1,0 +1,13 @@
+{
+  "id": "propagating-a-measured-binary-conflict",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "{σ K : Type} [Field K] {S : Set (MvPolynomial σ K)} {d : ℕ}\n{G P Q R a c : MvPolynomial σ K}\n(guard : G.totalDegree + 2 ≤ d)\n(afP : P.totalDegree ≤ 1) (afQ : Q.totalDegree ≤ 1)\n(afA : a ∈ Submodule.span K (insert 1 (Set.range X)))\n(afC : c ∈ Submodule.span K (insert 1 (Set.range X)))\n(left : FormalAffinePC.Der S d (G * P)) (right : FormalAffinePC.Der S d (G * Q))\n(bridge : FormalAffinePC.Der S d (G * (P*c + Q*a - R))) :\nFormalAffinePC.Der S d (G * R)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/converting-a-parity-midpoint-exclusion-into-a-measured-refutation",
+    "captured_at": "2026-12-15T12:24:11+00:00",
+    "head": "a8c99f756bbf7056831b2c96e8010cb5551c9809"
+  }
+}
