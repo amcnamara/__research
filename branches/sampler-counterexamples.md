@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[An opaque accepted work value](counting-early-verifier-queries-for-a-single-report-phase.md) makes constant success on a connected signed family cost order $`\sqrt d`$ early calls to the mixer or its inverse for a fixed work state and one report phase. Here $d$ counts possible work values. The proof gives the exact optimum at each budget and tests both signs through $d=64$. Reading the explicit equality gate recovers the value without queries. The public signed instance itself has a direct linear reader.
+
 [Dependent ternary choice](one-ternary-equation-per-square-in-a-signed-cover.md) gives a connected signed control with 155 covers. A proposal supported on the 270 independent selections gives a single cover, missing all 31 hits of triple 0. This is a finite support separation. The recovered circuit phases choose an actual hit on both signs.
 
 [Near-perfect quantum XOR rounding](near-perfect-quantum-xor-games-from-two-matrix-bounds.md) uses synchronized involutions, then a common state supplying all weights in the second relaxation. It gives a comparison for signed payoffs of trace norm at most one. No ability to find a satisfying assignment follows from a relaxation for two cooperating parties.
