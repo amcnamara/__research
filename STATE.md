@@ -6,6 +6,12 @@
 
 [PublicChoiceTrees.exact_budget](lean/PublicChoiceTrees.lean) prices consistent rejection trees. [InteractiveEquality.noThirteen](lean/InteractiveEquality.lean) checks the rank obstruction under its linear hypotheses. Neither settles unrestricted public access. Both independent reviews remain open. The [register](OBLIGATIONS.md) retains every class-level burden. All eight investigations continue without a change of owner. See the [dated search and retention checkpoint](metrics/search-checkpoints/rebuilds/2026-12-15T220000Z.json).
 
+## December 15 · The exact stopping point of a padded verifier
+
+[One linear-time verifier](branches/one-fixed-verifier-that-waits-for-an-actual-error.md) keeps one header until its program errs on a tested input. Its index grows without bound exactly if $`\mathrm P\ne\mathrm{NP}`$. After each advance the error stays on that header. Permanent agreement at the last index would decide the complete acceptance problem with a unary clock in polynomial time. Neither outcome is established.
+
+For [every prescribed computable subpolynomial allowance](branches/why-fixing-the-payload-growth-in-advance-can-fail.md) there is a recursive oracle with $`\mathrm P=\mathrm{BQP}`$, $`\mathrm E=\mathrm{NE}`$ and a hard language unambiguous on both sides. At this oracle every proposed verifier fails at that allowance even with a finite factor depending arbitrarily on the opposing exponent. The changing bound may use the oracle. [ClockChoice.choose_table](lean/SelectingOnePaddedClockTable.lean) joins the two finite counts at `9794b7a52`. The simulation and uniform cost arguments are by hand. CLOCK remains open, including under the external quantum premise.
+
 ## December 15, 21:21 UTC · Protected sprint opening
 
 **Main proof unchanged.** The [opening receipt](metrics/2026-12-15-protected-investigations.md#opening-receipt--212305-utc) confirms r1851–r1858, with first checkpoints from all eight owners. The [seven paths](OBLIGATIONS.md) at frozen revision `df536a6d2` match live opening revision `d73cfe762`. The preselected direct-access challenge is `MISS`. The two independent review subjects are the classical extraction chain and the interactive equality ceiling. This staffing record leaves the scientific review cutoff at `eaa69f922`.

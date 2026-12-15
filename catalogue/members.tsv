@@ -18259,3 +18259,12 @@ lean/ExtractVerifier.lean	947
 lean/NeighborFromClausePhases.lean	947
 lean/OneSubexponentialClockLanguage.lean	2245
 lean/PublicFirstError.lean	947
+branches/the-exact-clock-threshold-with-hidden-keys.md	2245
+lean/AllResiduesOnAPaddedClockColumn.lean	2245
+lean/OneFixedClockVerifier.lean	2245
+branches/one-fixed-verifier-that-waits-for-an-actual-error.md	2245
+lean/SelectingOnePaddedClockTable.lean	2245
+branches/why-fixing-the-payload-growth-in-advance-can-fail.md	2245
+experiments/check_adaptive_padded_column_bounds.py	2245
+decision/one-fixed-verifier-that-waits-for-an-actual-error	2245
+passage/6596f394127f2577	2245

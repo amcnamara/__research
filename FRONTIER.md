@@ -6,6 +6,10 @@ The [first review](metrics/2026-12-15-protected-investigations.md#first-hourly-r
 
 On the separation routes, distinguish a gate true at the positive input from an arbitrary gate, a fixed ordinary verifier from oracle-dependent certificates, and a failure on fully visible inputs from expensive rejection trees. For deterministic search require one coherent choice across all exposed constraints, with a bound on dead branches. The equality review must separate the earlier bound at equality, the strict converse and any computational transfer.
 
+## December 15 · One verifier through a changing exponent
+
+The [clock calculation](branches/one-verifier-against-every-padded-polynomial-clock.md) characterizes a fixed fraction of clock bits by one subexponential nondeterministic language. The [rate can be exact](branches/the-exact-clock-threshold-with-hidden-keys.md) relative to an oracle. The [adaptive verifier](branches/one-fixed-verifier-that-waits-for-an-actual-error.md) fixes its own time and certificate bounds and changes only the lengths assigned to old words. The missing step is to rule out a last agreeing interval or prove one exists. The [prescribed-width comparison](branches/why-fixing-the-payload-growth-in-advance-can-fail.md) takes the growth rule before the oracle. Interchanging those quantifiers reverses the conclusion.
+
 ## December 15 · The next unrestricted tests
 
 Use the [standing investigation table](#parallel-investigations-under-the-conditional-objective) and [current roles](SUPERVISOR.md#allocating-researchers-across-proof-routes). The [claim register](OBLIGATIONS.md) states the exact burden on each path. The [opening receipt](metrics/2026-12-15-protected-investigations.md#opening-receipt--212305-utc) confirms all eight live assignments. Earlier rotations are closed.

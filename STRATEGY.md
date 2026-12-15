@@ -10,6 +10,10 @@ Give promising arguments three to six hours across reviews. Use the fifth-iterat
 
 Hold staffing at eight researchers pending [comparable evidence](metrics/research-capacity.md#decision-rule-for-staffing). If independent reconstruction or formal review becomes a measured bottleneck, test those capacities first under a separate staffing decision. Assess survival under review, elapsed time and cost. Keep unknowns explicit.
 
+## December 15 · Price the actual input of the diagonal
+
+Keep [one fixed verifier and its assigned intervals](branches/one-fixed-verifier-that-waits-for-an-actual-error.md). Any attempt to prove it keeps advancing must force an error on the current frozen predicate at its own padded length. A simulation budget for an earlier word or a hierarchy with a growing upper exponent does not suffice. [Fixing the payload growth first](branches/why-fixing-the-payload-growth-in-advance-can-fail.md) can lose all disagreements relative to an oracle chosen for that growth. Reopen a fixed allowance with a mechanism that the oracle construction cannot implement.
+
 ## December 15, 14:30 UTC · Choose the next test by what the reader can compute
 
 [The completed comparison](archive/sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) leaves the [average forced answer](branches/one-witness-from-the-average-over-forced-histories.md) as the leading criterion. On resumption, require the reader to start with public clauses and account for failures and preparation on the same input. Keep a proposed method if it gives inverse-polynomial verified mass on a growing family beyond the direct reader. Set it aside if it only redistributes isolated witnesses or presupposes the needed answer. The [specified intersection](branches/which-word-survives-the-mixed-public-hash.md) separates the first of those cases.
