@@ -163,8 +163,12 @@ class Frontier:
             return tuple(w[t] for t in self.after[v])
 
 
-def forward(P, forms, mod, tape, U, stats=None):
+def forward(P, forms, mod, tape, U, stats=None, ternary=None):
     """Read parameters in one order. Keep actual histories spanning the states."""
+
+    def modulus(e):
+        return 3 if ternary and e in ternary else mod
+
     if not P or not U.valid:
         return False
     active = sorted({x for word in P for (a, x), b in word if a == "sum"})
@@ -175,13 +179,18 @@ def forward(P, forms, mod, tape, U, stats=None):
     representatives = set()
     for k in sorted((linear | fixed) - set(keys)):
         if k[0] == "y" and k not in fixed:
-            col = tuple(forms[e].get(k, 0) % mod for e in active)
+            col = tuple(forms[e].get(k, 0) % modulus(e) for e in active)
             if not any(col) or col in representatives:
                 continue
-            representatives.update((col, tuple(-i % mod for i in col)))
+            representatives.update(
+                (col, tuple(-i % modulus(e) for i, e in zip(col, active, strict=True)))
+            )
         keys.append(k)
     last = {
-        e: max((i for i, v in enumerate(keys) if forms[e].get(v, 0) % mod), default=-1)
+        e: max(
+            (i for i, v in enumerate(keys) if forms[e].get(v, 0) % modulus(e)),
+            default=-1,
+        )
         for e in active
     }
     w = Counter()
@@ -211,8 +220,8 @@ def forward(P, forms, mod, tape, U, stats=None):
                     remain = []
                     for e, r in p:
                         t = (
-                            (r - forms[e].get(k, 0) * b) % mod
-                            if k[0] in ("s", "y")
+                            (r - forms[e].get(k, 0) * b) % modulus(e)
+                            if k[0] in ("s", "y", "u")
                             else r
                         )
                         if last[e] != i:
@@ -237,10 +246,35 @@ def forward(P, forms, mod, tape, U, stats=None):
     return False
 
 
+def target_forms(h, rows, fixed):
+    """Particular target plus its homogeneous directions, as affine rows."""
+    from answering_small_public_views_of_the_matching_program import close_at, pivots
+
+    basis = pivots(h, rows + close_at(fixed))
+    if basis is False:
+        return False
+    values = {}
+    for i in reversed(range(h)):
+        if i not in basis:
+            values[i] = (0, {("u", i): 1})
+            continue
+        row = basis[i]
+        z = row[-1]
+        f = Counter()
+        for j in range(i + 1, h):
+            if row[j]:
+                b, g = values[j]
+                z -= row[j] * b
+                for key, slope in g.items():
+                    f[key] -= row[j] * slope
+        values[i] = (z % 3, {k: v % 3 for k, v in f.items() if v % 3})
+    return values
+
+
 class Carrier:
     """One fixed guard vector and one choice of primary data off the large part."""
 
-    def __init__(self, M, G, S, E, x, targets, pins, K, paths):
+    def __init__(self, M, G, S, E, x, targets, pins, K, paths, affine=None):
         rows = [M.cnf[c] for i in S for c in M.windows[i]]
         # Propagate all forced carry bits before taking the frontier.
         pins = pins.copy()
@@ -273,6 +307,20 @@ class Carrier:
             self.tape["p", i] = range(2)
             self.tape["d", i] = range(9)
         self.forms = {}
+        self.ternary = {}
+        if affine is not None:
+            for i in G:
+                if ("t", i) not in self.tape:
+                    continue
+                del self.tape["t", i]
+                key = len(M.edges) + i
+                b, f = affine[i]
+                self.ternary[key] = b
+                self.forms[key] = f
+                self.tape["sum", key] = range(3)
+                self.tape["order", i] = range(2)
+                for k in f:
+                    self.tape[k] = range(3)
         self.traffic = defaultdict(dict)
         self.constant = Counter()
         for e in range(len(M.edges)):
@@ -306,7 +354,16 @@ class Carrier:
         @cache
         def target(i):
             a, b = M.digits[M.h + i]
-            return (X[a], X[b]) if a in X else ask(("t", i))
+            if a in X:
+                return X[a], X[b]
+            key = len(M.edges) + i
+            if key not in self.ternary:
+                return ask(("t", i))
+            t = (ask(("sum", key)) + self.ternary[key]) % 3
+            if t != 1:
+                return t // 2, t // 2
+            first = ask(("order", i))
+            return first, 1 - first
 
         @cache
         def pay(i):
@@ -357,15 +414,17 @@ class Carrier:
             return chart(self.bits(ask), ask)
 
         P = terms(view, product_test(tests), self.tape)
-        result = forward(P, self.forms, self.M.mod, self.tape, self.U, stats)
+        result = forward(
+            P, self.forms, self.M.mod, self.tape, self.U, stats, self.ternary
+        )
         if result is False:
             return False
 
         @cache
         def ask(key):
             if key[0] == "sum":
-                return (
-                    sum(a * ask(v) for v, a in self.forms[key[1]].items()) % self.M.mod
+                return sum(a * ask(v) for v, a in self.forms[key[1]].items()) % (
+                    3 if key[1] in self.ternary else self.M.mod
                 )
             return result[key] if key in result else self.tape[key][0]
 
@@ -383,9 +442,9 @@ class Carrier:
 def blocks(A, pins, targets, linear, degree, K):
     """Generate parameter spaces covering all nonzero extensions.
 
-    linear may constrain the L true release trits. Pin target trits
-    separately. The threshold checks include the actual guards a given
-    pin might change.
+    Linear inputs are echelon rows on Z followed by T, so counting rows
+    with an entry on Z gives the rank of the projection to those columns.
+    The threshold checks include the actual guards a given pin might change.
     """
     M, N, L = A.M, A.count, A.length
     if pins.get(M.one, 1) != 1:
@@ -394,11 +453,9 @@ def blocks(A, pins, targets, linear, degree, K):
     if len({i % N for i in G}) != N:
         yield None
         return
+    rank = sum(any(i < L for i in row) for row, _ in linear)
     owners = A.owners()
-    if (
-        2 * (len(linear) + 2 * degree) + len({owners[i] for i in pins if i in owners})
-        >= N
-    ):
+    if 2 * (rank + 2 * degree) + len({owners[i] for i in pins if i in owners}) >= N:
         yield None
         return
     Ts = sorted(T)
@@ -412,10 +469,19 @@ def blocks(A, pins, targets, linear, degree, K):
         for i in Ts
     ]
     for a in product(range(2), repeat=N):
-        if not any(a) or not all(
-            (sum(c * (a[2 * i] + a[2 * i + 1]) for i, c in row.items()) - b) % 3 == 0
-            for row, b in linear
-        ):
+        if not any(a):
+            continue
+        constraints = []
+        consistent = True
+        for row, b in linear:
+            zpart = sum(c * (a[2 * i] + a[2 * i + 1]) for i, c in row.items() if i < L)
+            rest = {i - L: c for i, c in row.items() if i >= L}
+            if rest:
+                constraints.append((rest, (b - zpart) % 3))
+            elif (b - zpart) % 3:
+                consistent = False
+                break
+        if not consistent:
             continue
         x = [a[i % N] for i in range(M.h)]
         path = routes(M, G, x, 450 * L)
@@ -441,13 +507,19 @@ def blocks(A, pins, targets, linear, degree, K):
                     break
             if not ok:
                 continue
+            affine = None
+            if constraints:
+                frozen = {i: b + c for i, (b, c) in zip(Ts, t, strict=True)}
+                affine = target_forms(M.h, constraints, targets | frozen)
+                if affine is False:
+                    continue
             for pay in product(range(2), repeat=len(ss)):
                 w = fixed | dict(zip((M.pay[i] for i in ss), pay, strict=True))
                 if any(w[v] != pins.get(v, w[v]) for v in (M.pay[i] for i in ss)):
                     continue
                 if any(not valid(w, [M.cnf[j], M.cnf[M.h + j]]) for j in ss):
                     continue
-                U = Carrier(M, G, S, E, x, targets, pins | w, K, path)
+                U = Carrier(M, G, S, E, x, targets, pins | w, K, path, affine)
                 if U.U.valid:
                     yield U
 
@@ -460,7 +532,7 @@ def circuit(A, pins, tests, targets=None, linear=(), stats=None):
     """Use the actual Boolean gate names of the compact program."""
     from answering_small_public_views_of_the_matching_program import Scopes, independent
 
-    linear = independent(A.length, linear)
+    linear = independent(A.length + A.M.h, linear)
     if linear is False:
         return False
     for T in blocks(A, pins, targets or {}, linear, cost(tests), Scopes(A.M)):

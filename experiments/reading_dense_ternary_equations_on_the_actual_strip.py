@@ -278,7 +278,7 @@ def read(D, fixed, tests, linear=(), targets=None, stats=None):
     """Explicit reference implementation. Costs grow rapidly with degree.
 
     Tests are F3 polynomials on original names. Each must vanish.
-    Only Z trits occur in linear. targets prescribes arbitrary T trits.
+    Affine rows use Z then T. targets additionally fixes individual T trits.
     """
     R = recover(D)
     if R is None:
@@ -295,7 +295,7 @@ def read(D, fixed, tests, linear=(), targets=None, stats=None):
             linear.append(({i: 1}, z))
         elif targets.setdefault(i - L, z) != z:
             return False
-    linear = independent(L, linear)
+    linear = independent(L + A.M.h, linear)
     if linear is False:
         return False
     view = Strip(R, fixed)

@@ -20,6 +20,7 @@ from routing_low_degree_queries_to_active_ternary_sites import (
     forward,
     product_test,
     routes,
+    target_forms,
     terms,
 )
 
@@ -177,6 +178,66 @@ def charged():
     print("routed register", stats, "pay sum only", M.h % 3, flush=True)
 
 
+def mixed():
+    # Eliminate arbitrary T columns after fixing Z. Compare with literal
+    # enumeration, then use the residues together with label corrections.
+    rng = Random(1854)
+    got = 0
+    for dim in range(1, 7):
+        for _ in range(40):
+            rows = [
+                (dict(enumerate(rng.choices(range(3), k=dim))), rng.randrange(3))
+                for _ in range(rng.randrange(dim + 2))
+            ]
+            fixed = {j: rng.randrange(3) for j in range(dim) if rng.randrange(6) == 0}
+            expected = {
+                t
+                for t in product(range(3), repeat=dim)
+                if all(t[j] == v for j, v in fixed.items())
+                and all(
+                    (sum(t[j] * v for j, v in row.items()) - b) % 3 == 0
+                    for row, b in rows
+                )
+            }
+            F = target_forms(dim, rows, fixed)
+            assert bool(expected) == bool(F)
+            if not F:
+                continue
+            free = sorted({k for a, g in F.values() for k in g})
+            image = set()
+            for z in product(range(3), repeat=len(free)):
+                u = dict(zip(free, z, strict=True))
+                image.add(
+                    tuple(
+                        (F[j][0] + sum(c * u[k] for k, c in F[j][1].items())) % 3
+                        for j in range(dim)
+                    )
+                )
+            assert image == expected
+            got += 1
+    print("target planes", got, 240 - got, flush=True)
+
+    M = Model(2, [(), (1, -2)])
+    A = Paired(M, 4)
+    # rank one on Z, rank seven on T. Duplicate a mixed row.
+    first = ({1: 1, 2: 2, 4: 1, 5: 2}, 2)
+    rows = [first, first] + [({4 + j: 1, 4 + j + 1: -1}, 1) for j in range(1, 7)]
+    a, b = M.digits[M.h]
+    results = []
+    for rhs in range(3):
+        f = {(a,): 1, (b,): 2, (): -rhs}
+        w = circuit(A, {}, [f], linear=rows)
+        assert w and (w[a] + 2 * w[b]) % 3 == rhs
+        z = [w[M.digits[i][0]] for i in range(A.count)]
+        v = [z[i] + z[i + 1] for i in range(0, 8, 2)] + [
+            w[x] + w[y] for x, y in M.digits[M.h :]
+        ]
+        assert all((sum(v[i] * c for i, c in q.items()) - r) % 3 == 0 for q, r in rows)
+        results.append(v[4:])
+    assert circuit(A, {}, [{(a,): 1, (b,): 2, (): -1}], {0: 2}, rows) is False
+    print("mixed rank", results, flush=True)
+
+
 def raw(seed):
     C, J, L = encode(3, [1, -1], [{0, 2}, {0, 2}], seed)
     D, tr = shuffle(pad(C, J), seed + 14)
@@ -267,6 +328,7 @@ def raw(seed):
 
 if __name__ == "__main__":
     automata()
+    mixed()
     charged()
     for seed in (37, 38):
         raw(seed)
