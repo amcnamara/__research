@@ -1,0 +1,13 @@
+{
+  "id": "retention-after-a-hidden-shear",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a fixed retained set, let q(h,x) be its density in fibre x after a hidden shear h. Show that the weighted sum over h of sum_x q(h,x)^2 is bounded by b/Q^2 + d b^2/Q^2 when b retained addresses each belong to one fibre and pairs collide with probability at most d, Q the fibre size. Bound squared deviation of the retained mean on a prefix from the pair variance. Can a uniform comparison of all inclusion probabilities up to order K be charged to the Poisson generating polynomial truncated at K? Give the Boolean alternating sum identity for one fixed number of successes.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/hiding-an-exact-large-witness-count-in-a-public-circuit",
+    "captured_at": "2026-12-15T13:20:39+00:00",
+    "head": "59687ecaa4cd95136f82bcff17c9dcaf2cc0e289"
+  }
+}
