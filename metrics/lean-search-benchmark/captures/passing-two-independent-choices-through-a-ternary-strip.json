@@ -1,0 +1,13 @@
+{
+  "id": "passing-two-independent-choices-through-a-ternary-strip",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a ternary input r of a returned wire and an ordered horizontal state (x,−x), derive the exact complete four-state relation through three successive visits of the same displaced wire. Prove that neither spurious outputs nor a third input can occur once the two neighbouring groups satisfy their actual short-link equations.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/crossing-two-independent-choices-on-one-ternary-strip",
+    "captured_at": "2026-12-15T13:58:56+00:00",
+    "head": "a749cf1c7fb647184bd2e9b8202dd6129fd19e01"
+  }
+}
