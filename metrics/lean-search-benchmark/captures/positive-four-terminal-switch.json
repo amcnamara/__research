@@ -1,0 +1,13 @@
+{
+  "id": "positive-four-terminal-switch",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over ZMod 3, a cell has equal input and output sums and at least one pair equal. Prove the five-cell wheel enforces equality of the unordered boundary pairs and lifts both permutations, via four conservation eliminations and a finite check. Prove local weighted orthogonality between the two choices at a cell and classify the four boundary lines in the difference quotient.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/propagating-a-single-request-through-an-arbitrary-four-terminal-ternary-network",
+    "captured_at": "2026-12-15T10:49:12+00:00",
+    "head": "7cdef77cb5751508bdd3039b9450ed91e1045ca4"
+  }
+}
