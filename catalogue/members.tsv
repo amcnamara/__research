@@ -18121,3 +18121,11 @@ experiments/checking_two_ternary_pairs_with_just_the_middle_columns_changed.py	9
 lean/ChangedTernarySeparator.lean	947
 decision/testing-an-interaction-between-two-copied-ternary-pairs	947
 passage/c1d06da700d05ea0	947
+branches/forecasting-the-private-tape-from-a-simulated-view.md	947
+experiments/scoring_private_tapes_after_an_exceptional_prefix.py	947
+experiments/testing_the_joint_likelihood_of_a_private_view.py	947
+experiments/replaying_weighted_private_tape_forecasts.py	947
+lean/PrivateTapeLogLoss.lean	947
+lean/PrivateTapeClippedTest.lean	947
+decision/forecasting-the-private-tape-from-a-simulated-view	947
+passage/ec0996291a88cd82	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 14:07 UTC · A bounded test for the private verifier tape
+
+[Forecasting the verifier's private tape](branches/forecasting-the-private-tape-from-a-simulated-view.md) charges the appended private tape once by multiplying empirical verifier forecasts, with each prefix evaluated using a separate simulator circuit. Testing the score on accepting views and clipping their next sampling weights requires a number of nested sampler constructions controlled by the fixed gap. A real-view sampler is unnecessary.
+
 ## December 15, 14:07 UTC · Two ternary requests interact across four columns
 
 [Try each row at a single exceptional segment](branches/which-two-copied-ternary-choices-can-interact.md#deciding-the-request-from-signed-clauses). Agreement with the immediate neighbours still leaves 17 rows on each large failed trial. Closing the remaining paths removes them all. The extra work per chart is linear at the fixed cap.

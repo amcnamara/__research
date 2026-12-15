@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 14:07 UTC · A bounded test for the private verifier tape
+
+[Forecasting the verifier's private tape](branches/forecasting-the-private-tape-from-a-simulated-view.md) uses a fixed number of nested samplers and tries every resulting schedule. A shrinking gap in $`c-\epsilon-s`$ with substantial simulation error can make both costs superpolynomial. Preserve uniformity against tests depending on the whole instance. The conditional argument supplies no filter on the original equations.
+
 ## December 15, 14:07 UTC · Two ternary requests interact across four columns
 
 [Nesting of allowed values](branches/which-two-copied-ternary-choices-can-interact.md#which-exits-survive-the-return) prevents this layout from enforcing a permutation of all three values. Every admitted pair of inputs can leave unchanged. The [single-strip crossing](experiments/checking_two_crossing_readings_on_a_ternary_strip.py) uses the earlier fixed horizontal states and a different displacement. The result leaves several interacting high-degree segments open. No implication for general witness choice.

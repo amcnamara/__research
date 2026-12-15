@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 14:07 UTC · A bounded test for the private verifier tape
+
+[Forecasting the verifier's private tape](branches/forecasting-the-private-tape-from-a-simulated-view.md) shows what the [uniform sampling hypothesis](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) would buy for classical private-coin arguments with polynomially many rounds. With completeness $c$, computational soundness $s$ and uniform honest-view simulation error $`\epsilon`$, any fixed positive $`c-\epsilon-s`$ suffices for $`\mathrm{BPP}`$. Negligible error permits inverse-polynomial $`c-s`$. The hypothesis and worst-case witness problem remain open.
+
 ## December 15, 14:07 UTC · Two ternary requests interact across four columns
 
 [One changed group of four columns](branches/which-two-copied-ternary-choices-can-interact.md) excludes exactly one of nine joint choices while leaving each individual reading unrestricted. All possible return sums are included. Restoring the group restores all six excluded signed trials through 146,160 clauses.

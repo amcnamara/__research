@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Forecasting the verifier's private tape](../branches/forecasting-the-private-tape-from-a-simulated-view.md) gives a uniform $`\mathrm{BPP}`$ decision under [joint posterior sampling](../branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) for private-coin honest-verifier arguments at a fixed gap above the simulation error. Family 947.
+
 Family 947. [Two copied ternary pairs interact across four columns](../branches/which-two-copied-ternary-choices-can-interact.md). The relation omits one joint choice and cannot enforce a nonconstant function on all three trits.
 
 Family 947. [A center of a translated cross](../branches/which-word-survives-the-mixed-public-hash.md) can be exponentially less likely than a uniformly chosen witness to survive a forced mixed history. The signed source reveals the same center in polynomial time.
