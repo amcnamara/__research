@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The singular receiver check](../branches/checking-two-directions-on-the-support-of-an-interactive-input.md) checks the singular case with the norm-preserving trajectory identity, two separate contour shifts on the same operator and a smaller kernel constant. Family 885.
+
 Family 947. [Early quantum returns on both public branches](../branches/nearly-cubic-quantum-reads-to-preserve-one-public-choice.md). Dual laws, adaptive coherent lists and a sharp single-query control with $`512/675`$ dead exit probability.
 
 Family 885. [Two rotations](../branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md), [cubic receiver price](../branches/pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md), [composition in Lean](../lean/ModularFactorComposition.lean) and [actual receiver contractions](../experiments/rotating_the_two_directions_of_a_quantum_receiver.py). The [quantum XOR comparison](../branches/what-receiver-information-buys-in-a-quantum-xor-game.md) includes [coherent exchange with both references](../experiments/swapping_the_two_halves_of_a_quantum_xor_question.py).

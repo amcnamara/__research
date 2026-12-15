@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:09 UTC · Checking two directions on the support of an interactive input
+
+[The singular receiver check](branches/checking-two-directions-on-the-support-of-an-interactive-input.md) sums the path frequencies in each direction. Every unmatched zero eigenvalue with nonzero overlap yields divergence in the same direction. This identifies the limit of common smoothing. Supported powers alone give a different valid completion away from the tested state.
+
 ## December 15, 08:01 UTC · Control the return event before comparing costs
 
 [Low real degree](branches/nearly-cubic-quantum-reads-to-preserve-one-public-choice.md#the-ordinary-signed-oracle) applies to the measured event of returning a specified bit by the budget. For menus of binary-degree probes, factor their signs by missing party and pay the log of the coherent list size at each call. Keep all measured histories in the same bound.

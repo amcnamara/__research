@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:09 UTC · Checking two directions on the support of an interactive input
+
+[The singular receiver check](branches/checking-two-directions-on-the-support-of-an-interactive-input.md) verifies both factor orientations. Keeping both question operators fixed before inserting flags gives a second moment of $0.08169$ in the three-send test. Skipping the projection between replies gives $0.16367$.
+
 ## December 15, 08:01 UTC · Quantum access to the two ordered activations
 
 [Ordinary coherent queries](branches/nearly-cubic-quantum-reads-to-preserve-one-public-choice.md) to signed row addresses cost $`\Omega((n-h)^{3-\eta})`$ in expectation for every fixed $`\eta\gt 0`$ on separate laws for the two forced answers, either answer and no answer. An algorithm may measure and adapt. A single coherent call on full parity masks recovers all bits, paying the full address length.

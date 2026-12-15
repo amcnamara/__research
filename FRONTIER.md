@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:09 UTC · Checking two directions on the support of an interactive input
+
+[The singular receiver check](branches/checking-two-directions-on-the-support-of-an-interactive-input.md) raises the late receiver certificate at $`h=4097`$ to over $0.0024961$ bits per retained draw. The proof still needs the true marginals and a full input reference. It supplies no low-communication implementation.
+
 ## December 15, 08:01 UTC · A late prefix with a retained state and fresh reads
 
 [The quantum charge](branches/nearly-cubic-quantum-reads-to-preserve-one-public-choice.md) grants no advance information about the activations. If a public history picks one of many independent term tests after preprocessing, how much can a stored quantum state save when later coherent reads may visit every test? Compare the sharp random access rate and bound the entire late clock.
