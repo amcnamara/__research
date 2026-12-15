@@ -1,0 +1,13 @@
+{
+  "id": "pairing-four-ternary-tails-across-a-fixed-cut",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In the additive group modulo three, four elements with zero sum pair to opposites exactly when the number of nonzero entries is even. Prove the obstruction by reducing the boundary of two disjoint square regions to a common nonzero parameter under the local equal input pair or equal output pair disjunction.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pairing-four-unavoidable-reversals-for-one-requested-ternary-value",
+    "captured_at": "2026-12-15T12:19:45+00:00",
+    "head": "d987fed17d56a1663588989dcc2c09560c937dd5"
+  }
+}
