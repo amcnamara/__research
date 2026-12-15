@@ -17289,3 +17289,8 @@ experiments/retaining_the_reference_indices_of_a_signed_rational_game.py	885
 lean/NormalizingPairedTraceWords.lean	885
 decision/one-algebra-for-three-perfect-play-tests	885
 passage/316e4dea1a7e482c	885
+branches/counting-scarce-inverse-calls-in-a-signed-work-search.md	885
+experiments/counting_scarce_inverse_calls_in_a_signed_work_search.py	885
+lean/InverseWorkBudget.lean	885
+decision/counting-scarce-inverse-calls-in-a-signed-work-search	885
+passage/7c317cdd0e75b25f	885

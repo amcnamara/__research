@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Counting scarce inverse calls in the original signed monitor](../branches/counting-scarce-inverse-calls-in-a-signed-work-search.md). [The implementation](../experiments/counting_scarce_inverse_calls_in_a_signed_work_search.py) tests the work left after each controlled batch and sums signed frequency coefficients. [Lean](../lean/InverseWorkBudget.lean) checks crossing mass, the aggregate success bound and the batch recurrence.
+
 [One modular algebra](../branches/one-algebra-for-three-perfect-play-tests.md) separates complete return, arbitrary final remainder and the supremum by tests of marginal powers. Signed complex identities now simplify before comparison. Family 885.
 
 Family 885. [Two free ends](../branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md), [trace factorization](../lean/TaggedExchangeSupport.lean), [signed word and support checks](../experiments/zero_information_on_the_two_ends_of_a_tagged_exchange.py). Matching the two outside minima increases the least possible charge on the central edge from $`2`$ to $`2.5`$.

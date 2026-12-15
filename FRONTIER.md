@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:25 UTC · Can the second projection share the first batch?
+
+[One reversal per batch](branches/counting-scarce-inverse-calls-in-a-signed-work-search.md#reversing-one-trial-in-a-batch) prepares a normalized successful pullback at known initial probability. The second step of [the two-rotation algorithm](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md) has an entire work subspace and an unknown input in it. Compare two positive principal angles and a kernel before charging the same query price a second time.
+
 ## December 15, 10:24 UTC · One paired algebra decides three perfect-play questions
 
 [One modular algebra](branches/one-algebra-for-three-perfect-play-tests.md) reduces the finite test for explicit rational games to a basis of size at most $`d^2+e^2`$ with powers through $de$ for support ranks $d,e$. Alternating binomial multiplicities require unboundedly many powers. What is the best general truncation in the support ranks?

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:25 UTC · A product law for two query budgets
+
+On [the signed hidden work input](branches/counting-scarce-inverse-calls-in-a-signed-work-search.md), $Q$ forward and $R$ inverse queries before a fresh verification attain probability of order $`\min(1,(Q+1)(R+1)/d)`$ with no image hint on $d$ labels. This is sharp for fixed hidden phases and for arbitrary unknown outgoing work. One inverse still requires linear forward cost. The public equality gate reveals the label.
+
 ## December 15, 10:24 UTC · One paired algebra decides three perfect-play questions
 
 [One modular algebra](branches/one-algebra-for-three-perfect-play-tests.md) decides limiting success, finite perfect play and complete return in dimension at most $`d^2+e^2`$ on supports of sizes $d,e$. Finite play tests normalized marginal powers through $de$. A two-dimensional algebra can first fail arbitrarily late. Two valid complex rational inputs exposed equality checks corrected in `f790ebe52`.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:25 UTC · Reverse one test in an entire batch
+
+A [known start and clean success test](branches/counting-scarce-inverse-calls-in-a-signed-work-search.md#reversing-one-trial-in-a-batch) let a single inverse keep the success amplitude after testing many positions. Both surviving branches leave the same unobserved work. To price the converse, compare marked and empty states only at zero signed frequency and telescope the difference between positive and negative mass.
+
 ## December 15, 10:24 UTC · One paired algebra decides three perfect-play questions
 
 [One modular algebra](branches/one-algebra-for-three-perfect-play-tests.md) keeps both marginal weights and integer translates. A pair of four-dimensional examples has identical unweighted normalized letters in all translates, but only Alice can realize the directed channel. The smaller finite test factors each original word into an element of the same algebra and one marginal power.
