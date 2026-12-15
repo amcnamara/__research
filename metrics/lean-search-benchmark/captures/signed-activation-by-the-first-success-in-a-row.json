@@ -1,0 +1,13 @@
+{
+  "id": "signed-activation-by-the-first-success-in-a-row",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a finite list of observed branch bits and their independent absence probabilities in (0,1), define the first-success conditional preparation recurrence. Prove without assuming its output law that the probability of the prescribed OR times the conditional branch weight is exactly the independent mass for every observed word, including all zeros and empty list.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/coupling-dependent-reveal-sets-to-a-verified-signed-output",
+    "captured_at": "2026-12-15T07:26:11+00:00",
+    "head": "c037f24f0d80fe9189a23124e05a439ebed6b246"
+  }
+}
