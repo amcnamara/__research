@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:07 UTC · Read a count scale from empty query attempts
+
+[Simulate the search](branches/sending-one-quantum-state-about-the-count-before-a-public-hash.md#the-empty-computation-gives-a-measurement) at empty membership and test whether a random early call is reached. The average test on ranks near a transition level has constant power on that message. It has geometrically small power on later messages. Testing spaced levels in increasing order keeps the disturbance bounded on one copy. This produces a single count measurement for the dimension bound.
+
 ## December 15, 13:05 UTC · Two active comparisons for one idle sector
 
 [The protected block argument](branches/when-returning-the-cubic-tag-costs-half-a-bit.md#two-different-roles-for-the-active-block) uses optimal incoming information to preserve a label ensemble at the helper. The active list in the chosen block compares translated idle states. Its conjugate under the tag change supplies the active list with the same initial receiver marginal as the blank. Only this latter list enters the guessing bound.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:07 UTC · The sender still needs the count
+
+[The coherent count comparison](branches/sending-one-quantum-state-about-the-count-before-a-public-hash.md) closes a dimension saving for one unassisted message about the size alone. It assumes no additional description of the actual hidden set. With a polynomial expected gate premise the measurement of the count scale can be implemented in polynomial time. Acquiring such advice from a signed input remains a different task.
+
 ## December 15, 13:05 UTC · Learning an active parity in feedback
 
 [The half-bit lower bound](branches/when-returning-the-cubic-tag-costs-half-a-bit.md) uses invariance under all active character translations. If the helper learns one action parity, or a first forward send precedes the feedback, can the exact readout retain the $`7/4`$-bit incoming price at dimension six with less reverse information?

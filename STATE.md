@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:07 UTC · A count message retained through the search
+
+[One unassisted quantum state](branches/sending-one-quantum-state-about-the-count-before-a-public-hash.md) about the count needs the same order of dimension as the randomized classical alphabet to preserve a constant of the informed score. This holds with the message still available at the mask and during adaptive queries. The lower bound uses the forced budget alone and requires hidden membership access. Visible signed tables solve the controls directly.
+
 ## December 15, 13:05 UTC · The reverse fee at the restored cubic readout
 
 [If all feedback comes first](branches/when-returning-the-cubic-tag-costs-half-a-bit.md) and gives the external helper no active action at each refined exterior flag, exact readout at forward dimension six and incoming fee $`7/4`$ bits requires the full $`1/2`$ bit in reverse. The rephased tag attains it in both orientations. The result includes arbitrary word-coordinate controls retaining that coordinate and arbitrary independent prior entanglement. The original line supplies no such helper.

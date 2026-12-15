@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A quantum count message through the search](../branches/sending-one-quantum-state-about-the-count-before-a-public-hash.md). [Noncommuting effects, active costs and original returns](../experiments/sending_one_quantum_state_about_the_count_before_a_public_hash.py) and [the sequential distance argument](../lean/QuantumCountWindow.lean).
+
 Family 885. [The restored exchange with feedback first](../branches/when-returning-the-cubic-tag-costs-half-a-bit.md), [coherent programs in both orientations](../experiments/translating_one_returned_tag_sector.py), [translated supports and costs](../lean/TranslatingOneReturnedTagSector.lean). Under the given action restriction the full reverse price is necessary.
 
 [The finite harmonic check](../branches/pruning-at-the-finite-harmonic-price-of-a-witness-set.md) with [frozen witnesses](../experiments/challenging_one_slot_on_a_fixed_pruning_region.py), [the two finite laws](../experiments/charging_every_level_of_an_independent_witness_filter.py) and [the simultaneous loss inequality](../lean/ExcessHarmonicDeletion.lean). Family 947.
