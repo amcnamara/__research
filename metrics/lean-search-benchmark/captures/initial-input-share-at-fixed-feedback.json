@@ -1,0 +1,13 @@
+{
+  "id": "initial-input-share-at-fixed-feedback",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For squared communication dimensions A,U let D=AU and normalised path means f,g in [0,D]. Bound the matched effect by a weighted harmonic mean. For t in (0,1/4], 0 ≤ x ≤ 1/t, y ≥ 0, certify (x y + 1 - t x)(x+(1-t)y) ≥ (2-t)^2 x y with equality away from zero only at x=y=1 or (1/t,0). Rule out the last perfect name by a common partial trace rank count. For the one-way rigidity test clip g at 4 and charge the discarded mass and the remaining local price to the square losses of sqrt f and sqrt(fg).",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel",
+    "captured_at": "2026-12-15T14:12:09+00:00",
+    "head": "7a779c2951295e1a81cde58f91a2b1cb2d579a8e"
+  }
+}
