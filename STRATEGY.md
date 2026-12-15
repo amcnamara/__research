@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:01 UTC · Control the return event before comparing costs
+
+[Low real degree](branches/nearly-cubic-quantum-reads-to-preserve-one-public-choice.md#the-ordinary-signed-oracle) applies to the measured event of returning a specified bit by the budget. For menus of binary-degree probes, factor their signs by missing party and pay the log of the coherent list size at each call. Keep all measured histories in the same bound.
+
 ## December 15, 08:00 UTC · Use the same contraction twice
 
 [Fit the rotations](branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md) to the whole purified input at the true sends. Shift the time argument of one direction at a time. This controls two factorizations of one operator on arbitrary inputs. For the [late response](branches/pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md), insert flag kets after choosing factors and test a positive square on the independent memory. The operator estimate supplies no protocol implementing the contraction.

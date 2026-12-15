@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:01 UTC · A late prefix with a retained state and fresh reads
+
+[The quantum charge](branches/nearly-cubic-quantum-reads-to-preserve-one-public-choice.md) grants no advance information about the activations. If a public history picks one of many independent term tests after preprocessing, how much can a stored quantum state save when later coherent reads may visit every test? Compare the sharp random access rate and bound the entire late clock.
+
 ## December 15, 08:00 UTC · A hidden sign with correlated quantum memory
 
 [Quantum XOR questions](branches/what-receiver-information-buys-in-a-quantum-xor-game.md) admit a receiver price from the entangled bias without prior leakage. Test the coherences of a pair of distinct basis states when both sites inherit memory correlated with the unordered pair. Compare computational dephasing, a freely chosen local measurement and independently shared entanglement.

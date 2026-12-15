@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:01 UTC · Quantum access to the two ordered activations
+
+[Ordinary coherent queries](branches/nearly-cubic-quantum-reads-to-preserve-one-public-choice.md) to signed row addresses cost $`\Omega((n-h)^{3-\eta})`$ in expectation for every fixed $`\eta\gt 0`$ on separate laws for the two forced answers, either answer and no answer. An algorithm may measure and adapt. A single coherent call on full parity masks recovers all bits, paying the full address length.
+
 ## December 15, 08:00 UTC · Information received with rare joint advice
 
 [Two modular rotations](branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md) give a single operator approximation. On the [late cubic question](branches/pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md) the summed half-normalized receiver information is at least $`(3\sqrt3/8192-o(1))\beta^2 h^2`$ bits for prior joint Holevo information $`\chi=o(\beta h)`$ and $`\log_2(1/(p\beta))=o(h)`$. At $`4097`$ flags the lower bound exceeds $`0.0011913`$ bits per success where the block charge is vacuous. The [quantum XOR corollary](branches/what-receiver-information-buys-in-a-quantum-xor-game.md) prices the swap game to within a constant factor in its stated range of biases.
