@@ -1,0 +1,13 @@
+{
+  "id": "all-residues-on-a-padded-clock-column",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A column on N bits contains at most B distinct positive strings. Explain why a fixed x belongs iff for every modulus d in 1..4*(N*B+1) there is a positive string congruent to x modulo d. Prove the separating modulus bound with an explicit product of differences and an elementary lower bound on the lcm of consecutive integers. No algorithm is given for enumerating the positives.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-one-verifier-exponent-through-padded-diagonal-inputs",
+    "captured_at": "2026-12-15T22:26:34+00:00",
+    "head": "00754bb765bf32113316e03bd2536a4d24ccd463"
+  }
+}
