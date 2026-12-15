@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:20 UTC · Recognize columns after removing the spares
+
+[Normalize the shared spare set](branches/choosing-the-same-slots-for-two-sets-of-odd-demands.md) before giving the real columns to graphic recognition. Full demands admit a flow cut. If another drawing changes the odd counts, minimum weight matching prices the active slots without reconstructing the old drawing. Compare any relaxation with exact red matching and the recorded permanent and Pfaffian bounds.
+
 ## December 15, 07:19 UTC · Sparse proof size on even matching rectangles
 
 [Compare the rules before importing a matching bound](branches/which-even-matching-bounds-follow-from-the-rectangle-obstruction.md#projecting-a-proof-onto-partial-matchings). Sum and collision equations allow a short pair count at surplus two. The same argument on the shared slots fails when a neutral spare can leave a vacancy. Fixed Extended Frege rules can be simulated by fresh cubic gates with linear size overhead. Their dependency depth still needs a separate bound.

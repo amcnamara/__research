@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:20 UTC · Two demands on the same slot
+
+[Public capacity recovery](branches/choosing-the-same-slots-for-two-sets-of-odd-demands.md) selects one witness for translated rectangular choices with a common spare pool. Both separate assignments pass on the wrong pin, but nine odd requirements need eight slots with no allowed overlap. The right pin uses five real slots and satisfies every clause. A neutral spare retains the upper bound on a larger input for the separate degree audit. The main proof remains open.
+
 ## December 15, 07:19 UTC · Sparse proof size on even matching rectangles
 
 [Riis’s rectangle obstruction](branches/which-even-matching-bounds-follow-from-the-rectangle-obstruction.md) gives a prior degree lower bound for some complete bipartite graphs of even order. A random partial matching now gives exponential nonzero term counts in vertex order for the unbarred sum and collision equations. With independent literal complements and vertex indicators the resulting exponent scales as the square root of vertex order. The separate cubic audit retains the linear exponent with literals.

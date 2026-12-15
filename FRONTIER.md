@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:20 UTC · How much sharing is needed
+
+[One common spare pool](branches/choosing-the-same-slots-for-two-sets-of-odd-demands.md) allows a polynomial witness. Many private pools already encode three-dimensional matching, even with seven options per slot. At two pools the required counts can couple. Charge acquiring their coordinates, then test what deterministic inference survives a prescribed red count. The linked degree comparison receives the paired neutral slot restriction.
+
 ## December 15, 07:19 UTC · Sparse proof size on even matching rectangles
 
 [The dense comparison](branches/which-even-matching-bounds-follow-from-the-rectangle-obstruction.md#literal-indicators-with-both-signs) found no earlier identical cubic theorem. Priority remains open. The literal restriction estimate leaves a gap to linear exponent on dense inputs. Reopen for a proved improvement to that comparison or a transfer to an actual public choice. The independent cubic audit and the upper bound with fresh binary names stand.

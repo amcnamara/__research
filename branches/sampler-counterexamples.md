@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The seven-entry slots](choosing-the-same-slots-for-two-sets-of-odd-demands.md) admit separate matchings on both sides of the rejected pin. The public joint test finds nine odd requirements on eight single-use positions. On another valid drawing one side displays only three of five odd entries, but minimum active count still gives seven against the allowance five. Both 104,573-clause signs verify the sibling and exclude this pin.
+
 [One signed violation report](preparing-a-verified-witness-from-the-signed-public-input.md) gives exponentially small verified mass on a connected switch with two opposite literal occurrences per tested site. This holds even with free access to the other bits and any final operation preserving the tested $X$ labels. One extra translated report attains certainty in that model. Direct propagation on both trials is cheaper.
 
 [The mixed cycle with private cliques](keeping-the-same-matching-edge-on-both-sides-of-every-tight-cut.md) realizes three of four matching totals. Disjoint marked cycles survive deletion of any two vertices. At 138 vertices all 9,592 old potential tests decline, while preserving the actual edge through the tight cuts recovers every attainable label. On the six-cycle independent side totals falsely include both single-bit labels.
