@@ -1,0 +1,13 @@
+{
+  "id": "combining-local-reads-on-intersecting-clause-subspaces",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given orthogonal projections P_i, sum M and inverse on its range R, and approximations F_i satisfying ||F_i v − O(P_i v)|| ≤ ε||P_i v||, prove ||ΣF_i R x − O x||² ≤ L κ² ε² ||x||² for x in ran M, where κ² bounds the norm of R, paying L rather than L² after squaring. Used to infer the orientation of nonviolating bits from overlapping violation lists.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T22:56:03+00:00",
+    "head": "96f5dbbfbcee91e3d825a077eae48c90df9007cd"
+  }
+}
