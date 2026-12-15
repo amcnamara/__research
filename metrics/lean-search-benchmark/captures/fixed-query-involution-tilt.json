@@ -1,0 +1,13 @@
+{
+  "id": "fixed-query-involution-tilt",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For an involution F in a normed unital C-star algebra and ‖F−star F‖ ≤ 2*u, deduce ‖F‖ ≤ u+√(1+u²). Use the quadratic norm inequality on (star F−F)*F.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-ordered-query-bound-with-negative-adversary-weights",
+    "captured_at": "2026-12-15T08:49:55+00:00",
+    "head": "8071d98186835d89a1a4f4cef57181b83ac79401"
+  }
+}
