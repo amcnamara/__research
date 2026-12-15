@@ -17,6 +17,13 @@ def arm(x, b):
 
 
 def check_layout():
+    # Unchecked multiplication reserves 8*3 slots and would use stride 32.
+    odd = Late([Stage(5, 3, 2, 1, ())], 1)
+    assert (odd.width, odd.stride) == (15, 16)
+    sparse = odd.pack([(7 << 12, 0), (0, 7 << 12)], pads=3)
+    for i in (0, 1):
+        h = odd.history(i)
+        assert tuple(odd.receive(h, public_rows(odd, sparse, h))) == (i,)
     layout = Late([Stage(4, 3, 2, 1, ())], 2)
     assert (layout.n, layout.stride, len(layout.banks)) == (398, 16, 768)
     addresses = {}

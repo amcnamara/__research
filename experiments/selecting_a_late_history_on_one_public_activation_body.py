@@ -15,6 +15,12 @@ class Late(Certificate):
         super().__init__(stages, k=2, gadget=1, prefix=h)
 
     def block(self, idx):
+        # The group register can have invalid encodings. Multiplication allows
+        # for those patterns too. Only address the verified group range.
+        bits = (self.width-1).bit_length()
+        for wire in idx[bits:]:
+            self.require(-wire)
+        idx = idx[:bits]
         stride = 1 << len(idx)
         assert self.width <= stride < 2 * self.width
         assert self.stride in (None, stride)
