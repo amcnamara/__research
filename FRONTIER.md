@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 14:18 UTC · Two diffuse shared states on the same entangled input
+
+[The coherent selector](branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md#a-shared-selector-defeats-the-influence-only-shortcut) makes the omitted label term $`5/2`$ times the vacuum square even as all individual position probabilities vanish. Its independent error still vanishes with its true error. The remaining question on the sheared pencil is whether a different qubit placement can keep that independent error positive when both shared states have diffuse Schmidt lists.
+
 ## December 15, 14:08 UTC · When the crossing still separates
 
 [An arbitrary number of independent crossings](branches/crossing-two-independent-readings-on-one-ternary-strip.md#public-reconstruction-by-horizontal-bridges) can lie along one strand with only five missing links per piece after cutting bridges. A reduction from an arbitrary formula would still need a way to make those choices interact under the same displacement without retaining this decomposition. Neither hardness nor a general extension rule follows from the crossings.

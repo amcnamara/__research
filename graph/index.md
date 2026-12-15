@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [One Schmidt list and the joint test](../branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md), [smoothed labels and the selector](../experiments/smoothing_spectators_on_the_three_dimensional_pencil.py), [Lean moment and threshold checks](../lean/SmoothedSpectatorLoss.lean). Each placement keeps its own prior. The same retained list pays on the input of one contraction and the output of the other.
+
 Family 947. [One horizontal choice through many vertical choices](../branches/crossing-two-independent-readings-on-one-ternary-strip.md). The final wire agrees even when cut. Fixed boundary pairs followed by horizontal bridges give a public witness with at most five free matching values per piece.
 
 [Forecasting the verifier's private tape](../branches/forecasting-the-private-tape-from-a-simulated-view.md) gives a uniform $`\mathrm{BPP}`$ decision under [joint posterior sampling](../branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) for private-coin honest-verifier arguments at a fixed gap above the simulation error. Family 947.

@@ -1,5 +1,7 @@
 # Where the two square tests stop on entangled pencils
 
+[Testing one common position](when-one-schmidt-list-controls-the-stalled-entangled-pencil.md) gives uniform continuity on the stalled pencil when either shared resource has a sufficiently concentrated Schmidt spectrum. The two bare square tests still stop.
+
 The [repeated square tests](which-matched-directions-survive-another-quantum-wire-test.md) have an exact stopping rule. They can stop on a rank-two density with no perfect common bit, even if we first group arbitrarily many copies and restrict to any nonzero part of their support. Thus a proof of general fixed-wire continuity needs another step. A second rank-two density below passes the tests only after changing the residual space.
 
 Keep the two original placements of an $m$-dimensional wire by local isometries, all output work, and two arbitrary finite shared pure resources independent of the input and possibly different. On $n$ copies of the physical state $`\rho`$ write $e$ for their vector error on a purification and $d$ for their squared error on a purification of the product of the marginals. The question is whether $d$ goes to zero with $e$ uniformly in $n$ and the resources for fixed $m$.

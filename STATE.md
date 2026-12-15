@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 14:18 UTC · A fixed wire on the sheared entangled pencil
+
+[Either Schmidt list suffices](branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md) for continuity on this three-dimensional input if $R$ weights carry all but a vanishing probability and $`R e^2\to0`$, where $e$ is the true vector error. The other resource can have arbitrary finite dimension. This removes the number of active copies from the bound after the separate square tests stop. Two arbitrary diffuse resources remain open.
+
 ## December 15, 14:00 UTC · Recovering a seed from a generated output
 
 **Main proof unchanged.** At 13:00 a [callable predictor](branches/one-witness-from-the-average-over-forced-histories.md) with sufficient average correlation on every satisfiable input would recover a verified word. The missing step remains obtaining that prediction efficiently from the public input. The new conditional result gives a uniform sampler for each supplied circuit under a strong two-witness hypothesis. It controls the average over generated outputs. The accepting output of a SAT verifier can have exponentially small mass. Neither a resolution from the external assumption $`P=BQP`$ nor an unconditional resolution follows.

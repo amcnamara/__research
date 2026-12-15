@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 14:18 UTC · Read the shared resource at the squared error scale
+
+[The joint square at the same position](branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md#using-the-same-head-twice) gives a bound using the better of the original two lists. In particular, split a list $`\xi`$ at $`0\lt e\lt1`$. At most $`1/e`$ entries exceed $e$ and all others have surprisal at least $`\log(1/e)`$. Thus $`\sum_r\min(\xi_r,e^2)\le e+H(\xi)/\log(1/e)`$. On this pencil a nonvanishing independent error at fixed wire dimension and vanishing true error would require entanglement entropy of order at least $`\log(1/e)`$ in **both** placements.
+
 ## December 15, 14:00 UTC · What the witness sampler must deliver
 
 **Keep the public reader first.** The [mixed filter](branches/one-total-width-for-mixed-signed-witnesses.md) isolates some witness often enough on every satisfiable proper ternary input. A useful next result would compute the answer on the original signed histories with inverse-polynomial correlation under the forced law and pay for every attempt. Check the reduction on that same law, including failed and invalid draws. The [existing callable reduction](branches/one-witness-from-the-average-over-forced-histories.md) applies under its own distribution and clock. An efficient quantum solution on the complete SAT reduction would make $`P=BQP`$ sufficient for $P=NP$. That external premise supplies no algorithm here.
