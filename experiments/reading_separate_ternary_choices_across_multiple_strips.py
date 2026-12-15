@@ -138,7 +138,7 @@ def connect(tables, log):
     return sol
 
 
-def solve(U, k, d, g, h, S, fixed, log, cap=4):
+def solve(U, k, d, g, h, S, fixed, log, cap=4, *, join=connect):
     n = len(U)
     if n % 2 or k % 2 == 0 or not fixed:
         return
@@ -171,7 +171,7 @@ def solve(U, k, d, g, h, S, fixed, log, cap=4):
                 break
             tables += local
         else:
-            Y = connect(tables, log)
+            Y = join(tables, log)
             if Y is None:
                 unknown = True
                 continue
