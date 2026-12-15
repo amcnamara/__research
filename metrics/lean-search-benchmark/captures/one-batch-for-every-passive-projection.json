@@ -1,0 +1,13 @@
+{
+  "id": "one-batch-for-every-passive-projection",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For positive reference masses Q on a finite alphabet and normalized P, the second moment of likelihood P/Q on H independent samples is (sum P^2/Q)^H. For a uniform mask with conditional signed mean x and Bernoulli sign reference a, show the chi squared divergence is (x-a)^2/(1-a^2), for abs a < 1.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-pooled-rank-reduction-on-dependent-witnesses",
+    "captured_at": "2026-12-15T13:37:29+00:00",
+    "head": "c95955116701ab6e7d5a724de41eaf3fce4a1c92"
+  }
+}
