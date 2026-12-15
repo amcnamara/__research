@@ -158,7 +158,78 @@ def signed():
     print("physical", words, len(maps), costs, sqrt(np.prod(costs)), by_shift)
 
 
+def erased():
+    """Erase the entire word on just one sign. Charge every call.
+
+    Registers are blank, 32 inactive labels and 32 enabled labels.
+    The first two sectors are untouched by all of the phase retrievals.
+    """
+    k = 5
+    s = 1 << k
+    host = Shift(2, 12, (0,)*7+(1,), k)
+    locations = {a: host.n+slot(host.n, c) for c, a in host.banks.items()}
+    C = code(k)
+
+    def encode(u, v):
+        return ((16*u, 2+16*u), (48-16*v, 52-16*v), (4048, 4043))
+
+    pairs = [(encode(u, u), encode(v, v ^ j))
+             for u, v, j in product(range(4), range(4), (1, 2))]
+    entries = []
+    words = 0
+    for x in range(s):
+        data = (pairs[0],)+tuple(pairs[(x+3*j) % len(pairs)][::b]
+                                for j, b in enumerate(C[x]))
+        trials = public_rows(host, data, host.history(1))
+        for j in range(1, s):
+            # Use exactly the same received body for every assignment.
+            h = host.history(j)
+            fresh = tuple(tuple((i, 1+d, 1+d) for i, d in enumerate((*h, b)))
+                          +trials[b][host.mark:] for b in (0, 1))
+            assert [a for a, *_ in host.receive(fresh, j)] == [int(C[x, j-1] < 0)]*2
+            words += 2
+        offsets = dict((i, t) for i, t, _ in trials[0][host.mark:])
+        entries.append([((1-offsets.get(locations[1 << i, 0, p, 0, d, 0], 1)) << i)
+                        for i in range(k) for p in (0, 1) for d in (4, 5)])
+    assert words == 1984
+    print("erasure", host.n, len(host.banks), words, len(entries[0]))
+    for p in (1/64, 1/256):
+        original = np.zeros((s, 1+2*s))
+        original[:, 0] = sqrt(1-p)
+        original[:, 1:s+1] = np.eye(s)*sqrt(p)
+        eig = np.linalg.eigvalsh(original@original.T/s)
+        info = -eig@np.log2(eig)
+        assert np.allclose(eig[:-1], p/s)
+        for rev in (-1, 1):
+            adv = []
+            w = {1: [], -1: []}
+            for j in range(s-1):
+                # Swap the enabled and inactive labels of one orientation.
+                labels = (C[:, j]*rev == 1)
+                positions = 1+np.flatnonzero(labels)
+                z = original.copy()
+                z[:, np.r_[positions, s+positions]] = z[:, np.r_[s+positions, positions]]
+                a = z[:, s+1:]
+                costs = np.zeros(s)
+                for step in np.array(entries).T:
+                    costs += norms(a)
+                    a[:] = np.take_along_axis(a, step[:, None] ^ np.arange(s), axis=1)
+                assert np.allclose(a[:, 0], labels*sqrt(p))
+                assert np.allclose(a[:, 1:], 0)
+                # Interfere blank with the zero enabled label. Every
+                # remaining component is assigned to the other sign.
+                out = (z[:, 0]+a[:, 0])**2-1
+                adv.append(np.mean(C[:, j]*rev*out))
+                for sign in (-1, 1):
+                    w[sign].extend(costs[C[:, j]*rev == sign])
+            assert max(w[-1]) == 0 and np.allclose(w[1], 4*k*p)
+            beta = sqrt(p*(1-p))+p/2
+            assert np.allclose(adv, beta) and info < cap(k, beta, 0)
+            print("erased", rev, p, beta, info, cap(k, beta, 0), max(w[1]))
+
+
 if __name__ == "__main__":
     advice()
     frame()
     signed()
+    erased()
