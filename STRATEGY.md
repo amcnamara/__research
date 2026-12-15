@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:41 UTC · Joining ternary strips
+
+[Close the cyclic tables on their starting assignments](branches/when-the-total-between-ternary-strips-loses-a-request.md#a-cycle-with-no-compatible-word). Every strip can accept all three orders on both sides while one decrement prevents a complete word.
+
 ## December 15, 13:40 UTC · Find the shared line independently of its support
 
 [One additional start](branches/recovering-the-line-of-a-parity-split-before-assignment.md#recovering-candidates-without-a-support-bound) in a directed graph on basis and nonbasis items suffices after the two-coordinate lift. Precharge every name in the projected line on both sides. The affine rank bounds how many factor colors must be fixed before the remaining incidence graph is a forest.

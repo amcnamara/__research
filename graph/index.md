@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A ternary cycle where every local total is compatible](../branches/when-the-total-between-ternary-strips-loses-a-request.md). Ordered pairs resolve it at arbitrary width.
+
 Family 947. [Intersection lines and assignment](../branches/recovering-the-line-of-a-parity-split-before-assignment.md) with [the public order test](../experiments/ordering_parity_parts_by_the_rank_of_the_affine_terms.py), [checks on the mixed inputs](../experiments/check_intersection_lines_of_summed_parity_products.py) and [the two reach and rank lemmas](../lean/NestedReachAcrossAParitySplit.lean).
 
 Family 947. [Bits and trits on one body](../branches/successive-choices-on-bits-and-trits-in-one-signed-history.md) admit exact product reading. Independent row widths give the sharp worst order for a single source-independent rectangle, including translated prefixes.

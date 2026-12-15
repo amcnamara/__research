@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:41 UTC · Joining ternary strips
+
+[Retain the ordered pair at fixed total](branches/when-the-total-between-ternary-strips-loses-a-request.md). Three states per boundary suffice for a growing number of strips with two missing matching values per boundary after fixing the reversals.
+
 ## December 15, 13:40 UTC · Arbitrary order at bounded affine rank
 
 [Order recognition](branches/recovering-the-line-of-a-parity-split-before-assignment.md) for parity products at total loss one takes $`2^\alpha`$ times a polynomial for affine rank $`\alpha`$. At rank two the successful intersection can involve four quadratic names. The same $7091$ measured equations have a word by one binary solve.

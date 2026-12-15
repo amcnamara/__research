@@ -18042,3 +18042,9 @@ experiments/check_intersection_lines_of_summed_parity_products.py	947
 lean/NestedReachAcrossAParitySplit.lean	947
 decision/recovering-the-intersection-line-at-bounded-affine-rank	947
 passage/b2783845a34bcc35	947
+branches/when-the-total-between-ternary-strips-loses-a-request.md	947
+experiments/joining_ternary_strips_across_unpinned_links.py	947
+lean/JoiningTernaryStrips.lean	947
+experiments/checking_a_cycle_of_locally_complete_ternary_strips.py	947
+decision/joining-ternary-strips-through-their-unpinned-matching-links	947
+passage/e927e734fbcd00c3	947
