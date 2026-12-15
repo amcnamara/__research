@@ -238,7 +238,7 @@ def positive_search(P, e, g, value, log, limit=8):
     return None
 
 
-def read(C, literal, log=None, limit=8):
+def read(C, literal, log=None, limit=8, *, backend=positive_search):
     if log is None:
         log = []
     try:
@@ -264,7 +264,7 @@ def read(C, literal, log=None, limit=8):
                 answer = center
             else:
                 P, sc, e, g, v = H
-                X = positive_search(P, e, g, v, log, limit)
+                X = backend(P, e, g, v, log, limit)
                 if X is None:
                     continue
                 if X is False:
