@@ -1,0 +1,13 @@
+{
+  "id": "recovering-a-verified-coefficient-at-the-original-forced-seed",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given real mask response coefficients and valid hulls of size 1/p_i, show that a signed average c over a retained set with pre-mask mass u and total forced mass P implies (cP)^2 ≤ u ∑_i w_i p_i∑_{a∈A_i} f_{i,a}². Recover the slice from signed values before the transform by a character cancellation identity, keeping conditional output weights.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T22:33:50+00:00",
+    "head": "884567caa3ded9ac216410cbe3407d361bbed382"
+  }
+}
