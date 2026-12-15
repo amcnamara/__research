@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:39 UTC · Two disjoint spare pools
+
+[Two chains of complete slots](branches/aligning-two-private-spare-pools-through-paths-in-the-real-choices.md#two-long-paths) can require a growing number of columns to express the true line. Separate incidence drawings still recover a usable line. Flexible graphs outside the path guarantee and public menus after eliminating all affine rows remain open here.
+
 ## December 15, 07:37 UTC · Paired slots before affine elimination
 
 [Two pools](branches/two-overlapping-spare-pools-and-general-exact-matching.md) retain an arbitrary red perfect matching even with three common spare names. The old one-pool solver declines both signed examples. After public pairing, the deterministic range and congruence test rejects the odd count on a graph with a triangle, yet two disjoint cycles already leave gaps that test cannot settle. The randomized operation is available on a recovered display.

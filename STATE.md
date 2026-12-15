@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:39 UTC · Two disjoint spare pools
+
+[Private spare pools](branches/aligning-two-private-spare-pools-through-paths-in-the-real-choices.md) can be aligned by labelled incidence paths when each real graph is three-connected. A shared real corner or a cut coloring also suffices. Knowing the active parity in each pool repairs the lost direction. Different incidence pairings can encode exactly the same 49 tuples.
+
 ## December 15, 07:37 UTC · Two overlapping spare pools
 
 [General Exact Matching](branches/two-overlapping-spare-pools-and-general-exact-matching.md) is equivalent under deterministic polynomial decision queries to choosing one entry per mixed slot with two rectangular sides and two spare pools sharing at least three names. Two slots per edge already preserve the problem through a signed triple encoding. Known randomized construction applies after recovery. Under the external premise $`\mathrm{P}=\mathrm{BQP}`$ this decision step would also be in deterministic polynomial time. No implication for the unrestricted problem follows.

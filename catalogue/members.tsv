@@ -16723,3 +16723,9 @@ experiments/testing_red_matching_after_pairing_signed_slots.py	947
 lean/TwoSparePools.lean	947
 decision/choosing-a-signed-witness-with-two-shared-spare-pools	947
 passage/f10a35b6ffc899d7	947
+branches/aligning-two-private-spare-pools-through-paths-in-the-real-choices.md	947
+experiments/aligning_two_disjoint_spare_pools_by_incidence_paths.py	947
+experiments/checking_disjoint_pools_after_two_long_paths.py	947
+lean/TwoPoolParityProjection.lean	947
+decision/recovering-a-public-exchange-certificate-for-two-colour-matching	947
+passage/f76d4e9be2192b2c	947

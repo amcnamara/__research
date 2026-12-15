@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:39 UTC · Two disjoint spare pools
+
+[Retain both idle counts](branches/aligning-two-private-spare-pools-through-paths-in-the-real-choices.md#the-remaining-matching-cost) before a graphic projection. Use two colors for internal edges and a third for the rest. Deza et al. Theorem 3.4 gives randomized search after recovery. Under the external equality of polynomial classical and bounded-error quantum time, edge conditioning suffices on the certified class.
+
 ## December 15, 07:37 UTC · Stop at an acquired colour count
 
 For the [two-pool reduction](branches/two-overlapping-spare-pools-and-general-exact-matching.md) grant Deza, Gerard, Ma and Pokutta, version 2, Theorem 3.4 on the acquired graph. A positive exact decision can be lifted one edge at a time, retaining residual isolates. The remaining structural question is whether a usable slot display survives elimination of all linking parities when the two right occurrence directions are identified across each pair.
