@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:36 UTC · A common frame for separate ternary requests
+
+[Through ten simple four-edge-connected cells](branches/one-pairing-for-many-separate-ternary-requests.md), each chart with four unavoidable reversals has one minimum switching that covers every feasible individual exterior request. At ten cells 44 presentations need more than one pairing. This is a finite comparison.
+
 ## December 15, 12:34 UTC · Extra free coordinates at the binary critical width
 
 [Eliminating free bits](branches/a-free-affine-factor-on-the-binary-public-activation.md) preserves the old uniform and exact planted recovery rates from a padded decoder at every rank. A weak aggregate reader on a polynomially padded product would still give a regular binary decoder on the original triples. No such general decoder follows from the elimination.

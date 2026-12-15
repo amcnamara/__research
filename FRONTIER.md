@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:36 UTC · A common frame for separate ternary requests
+
+[Three separate 900-clause requests](branches/one-pairing-for-many-separate-ternary-requests.md#exhaustive-finite-comparison) can reuse a pairing two at a time only. Whether one feasible request can defeat all pairings without any two-edge cut remains open.
+
 ## December 15, 12:34 UTC · Independent rows still leave a middle range
 
 [The signed NOR control](branches/a-free-affine-factor-on-the-binary-public-activation.md) has one word on six triples and two free bits. At eleven independent rows, cutoff one declines while cutoff three succeeds. Distinguish a supplied hard restriction from behavior on a typical binary request. Additional free coordinates alone cannot justify bypassing the latter.

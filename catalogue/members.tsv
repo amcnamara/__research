@@ -17807,3 +17807,11 @@ lean/PaddedTripleWidth.lean	947
 experiments/free_bit_padding_on_numbered_hash_requests.py	947
 decision/reading-a-fixed-binary-hash-after-eliminating-the-free-source-bits	947
 passage/920b8b5da68b3b0a	947
+branches/one-pairing-for-many-separate-ternary-requests.md	947
+experiments/one_fixed_pairing_across_every_conserved_ternary_wheel.py	947
+lean/EveryConservedWheelReading.lean	947
+experiments/checking_a_pairing_on_every_ternary_wheel_request.py	947
+experiments/a_single_pairing_for_all_small_ternary_arc_requests.cpp	947
+experiments/three_separate_ternary_requests_with_no_common_pairing.py	947
+decision/testing-four-reversed-ternary-links-without-a-two-edge-cut	947
+passage/07e48f8e53dd4beb	947

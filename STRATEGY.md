@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:36 UTC · A common frame for separate ternary requests
+
+[Delete the negatives before choosing a tree](branches/one-pairing-for-many-separate-ternary-requests.md#an-unbounded-family-with-a-fixed-pairing). Minimality and four-edge connectivity leave at least two positive edges on every cut. When the five-cell wheels realize all conserved quadruples, this suffices for every single request under one pairing.
+
 ## December 15, 12:34 UTC · Account for the full word in the mask
 
 [The Gaussian reader](branches/a-free-affine-factor-on-the-binary-public-activation.md) works with few residual equations, few triples or few directions in the affine relaxation. Every forced question is easy for logarithmically many triples. When the number $k$ of triples grows faster than $`\log n`$, the low and high ranges have negligible total forced weight. Keeping only old coordinates in the power tag can reverse a verified answer.

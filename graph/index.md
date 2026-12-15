@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One pairing for many separate ternary requests](../branches/one-pairing-for-many-separate-ternary-requests.md) compares minimum switches on all simple charts through ten cells without two-edge cuts and routes all individual requests on an unbounded family.
+
 Family 947. [Binary hash elimination with unused source bits](../branches/a-free-affine-factor-on-the-binary-public-activation.md) keeps the original critical decoding target. At every rank the fresh right-side guesses have the same cost as choosing the planted completion. A supplied full-rank path tests the concise public reader on $155975$ names.
 
 Family 885. [Charging the external reference](../branches/the-price-of-reading-an-external-cubic-reference.md), [actual orientations](../experiments/transferring_the_word_reference_of_a_completed_exchange.py), [Lean errors](../lean/HalfErasureReferencePrice.lean). Physical one-way and interactive access differ even with free entanglement.
