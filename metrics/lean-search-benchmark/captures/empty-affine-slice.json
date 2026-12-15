@@ -1,0 +1,13 @@
+{
+  "id": "empty-affine-slice",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In a current affine slice the unconditional chance of a constant functional is the probability of a dependent row plus the remaining probability times twice the conditional empty probability. If both subspace errors are bounded by e, bound the force score by a difference of consecutive weighted survival probabilities plus 2e. Include an induction telescoping this finite inequality.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-a-forced-parity-by-the-next-empty-affine-slice",
+    "captured_at": "2026-12-15T12:59:57+00:00",
+    "head": "7bac453b1d4df44b8eeb4e93e9373c88aad10069"
+  }
+}
