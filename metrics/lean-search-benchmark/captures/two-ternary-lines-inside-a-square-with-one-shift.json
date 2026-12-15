@@ -1,0 +1,13 @@
+{
+  "id": "two-ternary-lines-inside-a-square-with-one-shift",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "At a cubic bipartite four-cycle with exactly one edge translating colours by one modulo three, characterize the boundary values admitting a local proper colouring and a unique internal lift as two affine planes. For a partition of the contracted four-edge-connected graph, use the boundary count to control the dimension lost after imposing both rows at each chosen square.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-signed-witness-by-ternary-slope-equations",
+    "captured_at": "2026-12-15T09:27:45+00:00",
+    "head": "12bcd6f410cda0841f3ab18d0de260d1b19a9016"
+  }
+}
