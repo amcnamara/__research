@@ -1,0 +1,13 @@
+{
+  "id": "erasing-the-unknown-image",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Verify that splitting off the uniform component after one forward label comparison acts by a damped planar rotation. Prove the exact sine recurrence and an unconditional progress bound for the batch when only the hit amplitude has the extra attenuation.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/searching-one-permutation-with-no-spare-labels-or-marked-image",
+    "captured_at": "2026-12-15T11:15:32+00:00",
+    "head": "67ef24fef19c921fe7ba21713518fc415727d6bb"
+  }
+}
