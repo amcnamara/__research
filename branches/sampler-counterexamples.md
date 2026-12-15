@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A coherent choice between two phases](testing-retained-work-on-the-full-failure-report-for-two-targets.md) beats every scalar phase of the complete named failures by more than $1/3000$ in raw verification probability. Nine signed triples on five sites leave one word. Reading a single extra control restores optimal scalar success. The final unitary preserves the two individual target sectors and uses the known answer.
+
 [All 119 surviving probes](every-supported-singleton-on-a-false-colour-choice.md) on a false distortion-colour choice separately have a rational solution and a support-compatible signed integer solution. The same witnesses copy to connected expansions. [Reading the actual offers](which-colour-survives-the-cubic-equations-on-a-signed-choice.md) gives zero covers there and 13 and 22 at the other two colours before expansion.
 
 [Just counting the failures](retaining-work-on-the-actual-count-of-failed-signed-clauses.md) makes one retained qubit strictly better than any scalar phase of the same count. A connected 24-clause example attains both minimum requirements of seven counts and three target occurrences. The raw gap exceeds $1/44000$. Full named failures on the same prints still permit optimal scalar phases, and the known classical answer is cheaper.
