@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [The first unequal log moment](../branches/the-sharp-error-of-returning-a-shared-entangled-pair.md) sets the leading cost of returning a pure pair under local isometries. [Dyadic cases and quantile controls](../experiments/returning_a_shared_pair_after_matching_log_moments.py) include the first three signed exchanges. [Lean](../lean/ReturningSchmidtMoments.lean) checks four steps including a bound on the sum of the Taylor remainders.
+
 Family 947. [Which parity questions can start a call?](../branches/which-parity-questions-can-start-a-call.md) A spectral bound on the nonzero entries of a low-rank matrix and four sibling calls determine the maximum gain on a fixed encoding up to constants at every retained dimension. At one qubit, a better free encoder wins from three hidden bits onward.
 
 Family 947. [One transitive diamond](../branches/separating-two-arcs-with-one-transitive-diamond.md) suffices for two named ternary arc readings on a simple directed contraction with no nontrivial four-edge cuts. The proof uses one equation on six terminals.

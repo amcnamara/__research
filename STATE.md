@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:29 UTC · The entanglement needed for a clean return
+
+[The leading error for pure exchanges](branches/the-sharp-error-of-returning-a-shared-entangled-pair.md) depends on the first unequal moment of the logarithm of inverse Schmidt probability. For a single shared pair of rank $D$ serving every target of rank at most $m$, optimal worst root fidelity loss is asymptotic to $`(\pi^2/2)(\ln m/\ln D)^2`$ when $`2\le m`$ and $`\ln m=o(\ln D)`$. Local operations have no time bound. The comparison requires the same pair back. [Independent checks](branches/one-algebra-for-three-perfect-play-tests.md) on the earlier exact game decision caught two symbolic equality bugs, corrected and replayed at `f790ebe52`.
+
 ## December 15, 10:26 UTC · The benefit of a call on the same retained state
 
 [One free sign on every parity](branches/which-parity-questions-can-start-a-call.md) permits extra correlation of order $`\min(D^{3/2}/s,\sqrt{D/s})`$ over the best free reader of that very encoding, for $s$ possible words and memory dimension $`2\le D\le s`$. Four physical slots attain this order on both signs. Among one-qubit encoders the advantage over the best free encoding disappears at three hidden bits. Across word lengths three through six the replay checked $10640$ logical lifts.

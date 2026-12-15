@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:29 UTC · When the referee can discard the shared state
+
+[The sharp rate](branches/the-sharp-error-of-returning-a-shared-entangled-pair.md#signed-exchanges-exhibiting-every-order) is exact for signed exchanges where the shared state returns. In the [rank-one game](branches/deciding-perfect-quantum-play-and-finite-attainment.md) compare several orthogonal labels demanding different amounts of entanglement and allow one common final pair of arbitrary rank. Does a shift of the average entanglement leave a cost governed by the spread of the individual changes? Separate labels held by the referee from correlations visible only to the players.
+
 ## December 15, 10:26 UTC · A transmitted bit and a large receiving space
 
 [The bound on possible activations](branches/which-parity-questions-can-start-a-call.md) uses the dimension that remains available to the reader. Test a single flag from a local measurement of prior entanglement. Account for both outcomes on the identical memory before comparing the free response with erasure by four absolute position queries. A short message alone imposes no small dimension on the receiving space.

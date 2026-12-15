@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A universal returned pair](the-sharp-error-of-returning-a-shared-entangled-pair.md) has a sharp asymptotic accuracy in terms of Schmidt rank. The rate counts the resource alone. The local operations may still use the entire description of both states. No hard input is reconstructed by the accuracy estimate.
+
 [The six-terminal exclusion](separating-two-arcs-with-one-transitive-diamond.md) leaves 23 common boundary tuples. None separates the two named arcs at 720 clauses. The two cubic children refute a pin that survives cubic closure at the root.
 
 [The same hidden work with a few inverse calls](counting-scarce-inverse-calls-in-a-signed-work-search.md) permits verified probability of order $`\min(1,(1+Q)(1+R)/d)`$ with $Q$ forward and $R$ inverse training calls on $d$ labels. Replacing most forward calls by classical requests loses this guarantee even at fixed work phases. The fresh trial and its original clauses stay unchanged.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:29 UTC · Match the count of Schmidt amplitudes
+
+[Convolution in log probability](branches/the-sharp-error-of-returning-a-shared-entangled-pair.md#a-universal-construction-in-log-probability) represents tensoring by a question state. Integrate the count of amplitudes before matching. Taking the displacement of each individual Schmidt component first loses the cancellation between distributions of equal entropy. Keep the error of the returned vector separate from the cost of local computation.
+
 ## December 15, 10:26 UTC · Count possible activations before bounding their amplitude
 
 [A weighted support estimate](branches/which-parity-questions-can-start-a-call.md) handles an arbitrary sign matrix under independent word and question priors. For squared norm $\lambda$ after scaling by the square roots of the priors, the mass of possible calls is at most $`\lambda D^2`$ in retained dimension $D$. The gain over a free measurement of the same state is at most $`4\lambda D^{3/2}`$. The bound charges zero patterns even when the nonzero amplitudes are vanishingly small. It requires genuine zero weight on one sign.

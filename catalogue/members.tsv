@@ -17308,3 +17308,8 @@ lean/SparseParityAccess.lean	947
 experiments/check_parity_calls_on_small_subspaces.py	947
 decision/counting-parity-questions-that-can-start-a-late-read	947
 passage/191606d5d84c57b5	947
+branches/the-sharp-error-of-returning-a-shared-entangled-pair.md	885
+experiments/returning_a_shared_pair_after_matching_log_moments.py	885
+lean/ReturningSchmidtMoments.lean	885
+decision/the-sharp-entropic-cost-of-a-universal-returned-pair	885
+passage/ab93e682b6ccdb47	885
