@@ -98,6 +98,31 @@ theorem crossing (x r a b c d y : F) (hx : x ≠ 0) :
     subst a b c d
     exact ⟨⟨hr,rfl,rfl⟩,⟨hr,rfl,rfl⟩,(transport x r y hx hr).mpr hy⟩
 
+-- Cut the last wire. Its two ends are now independent parameters r and t.
+-- The equality below must follow from the three groups themselves.
+theorem openVertical : ∀ x r t y : F, x ≠ 0 → r ≠ 0 → t ≠ 0 →
+    (pass (atState x) (E (r+1) r t t) (atState y) ↔ t = r ∧ y = x-1) := by
+  unfold pass
+  decide
+
+theorem crossingOpen (x r t a b c d y : F) (hx : x ≠ 0) :
+    (pass A (U r a b) A ∧ pass A (G t c d) A ∧
+      pass (atState x) (E a b c d) (atState y)) ↔
+      t = r ∧ r ≠ 0 ∧ a = r+1 ∧ b = r ∧ c = r ∧ d = r ∧ y = x-1 := by
+  have h := crossing x r a b c d y hx
+  constructor
+  · rintro ⟨hu,hg,he⟩
+    obtain ⟨hr,ha,hb⟩ := (split r a b).mp hu
+    obtain ⟨ht,hc,hd⟩ := (merge t c d).mp hg
+    have eq : t = r := by
+      rw [ha,hb,hc,hd] at he
+      exact ((openVertical x r t y hx hr ht).mp he).1
+    rw [eq] at hg
+    exact ⟨eq,h.mp ⟨hu,hg,he⟩⟩
+  · rintro ⟨eq,rest⟩
+    rw [eq]
+    exact h.mpr rest
+
 theorem return_index (k j : Nat) (h : 1 ≤ k) :
     j+(k-1)+(k-1)+2+k = j+3*k := by omega
 
@@ -111,6 +136,8 @@ theorem return_index (k j : Nat) (h : 1 ≤ k) :
 #print axioms transport
 #print axioms extra
 #print axioms crossing
+#print axioms openVertical
+#print axioms crossingOpen
 #print axioms return_index
 
 end TwoIndependentStripReadings
