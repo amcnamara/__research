@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:02 UTC · The cost of erasure at exponentially small gaps
+
+[When one sign has zero query weight](branches/when-the-erased-activation-sector-has-vanishing-weight.md), the information for a late parity is of order $`\beta^2\min(2^k,k+\log(1/\beta))`$ bits throughout. The rare component sets the leading cost when $`k\ll\log_2(1/\beta)\ll 2^k`$ with both ratios diverging. For even smaller gaps the free noisy word reaches the leading bound.
+
 ## December 15, 10:00 UTC · One passive site can transmit a clause
 
 [The two-selector test](branches/two-parity-selectors-and-one-shared-passive-site.md) gives a polynomial original-word decision with two sites per component, zero affine part and every arm separately removable. Adding one shared passive site per component permits an exact 3-SAT reduction under those same algebraic tests. Each component needs only one deletion. The total budget grows.

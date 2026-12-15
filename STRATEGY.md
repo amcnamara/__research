@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:02 UTC · Use the same qubit map twice
+
+[Compress with the actual file label](branches/when-the-erased-activation-sector-has-vanishing-weight.md#common-leakage-for-two-states) on both states. Equality of mean leakages preserves the difference of their coherences. Averaging active projections across parity requests before compressing restores the leading coefficient at small gap without a spectral floor.
+
 ## December 15, 10:00 UTC · Test whether a parity failure fixes both sites
 
 [At two sites](branches/two-parity-selectors-and-one-shared-passive-site.md#two-sites-give-binary-implications), a wrong parity prescribes the two disabling values in the other pair. Use binary implications for its parity and exclude simultaneous requests for different words. A passive site can instead transmit equality conditional on a third bit.

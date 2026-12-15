@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:02 UTC · Distinguish entropy from physical storage
+
+[The positive reference](branches/when-the-erased-activation-sector-has-vanishing-weight.md#received-signs-and-numerical-controls) retains a sixteenth of the actual coherence on five hidden bits. The signed reader needs $20$ slots and a large state space even when its information is tiny. Compare a hard memory limit separately.
+
 ## December 15, 10:00 UTC · Which passive sites have to be shared?
 
 [The shared-site construction](branches/two-parity-selectors-and-one-shared-passive-site.md#six-products-with-one-passive-site) uses one passive value read from two different components. Check whether limiting each passive site to a single external component permits elimination at arbitrary deletion budget. Keep the measured closure and the actual mixed equations.

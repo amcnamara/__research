@@ -17216,3 +17216,9 @@ lean/SixTriggersWithOnePassive.lean	947
 experiments/check_binary_phases_and_shared_passive_inputs.py	947
 decision/finding-a-word-with-two-selectors-and-unboundedly-many-passive-endpoints	947
 passage/4acc8f65c8f09f4b	947
+branches/when-the-erased-activation-sector-has-vanishing-weight.md	947
+experiments/compressing_two_rare_activation_sectors.py	947
+lean/RareActivationSector.lean	947
+experiments/check_erasing_one_sign_at_vanishing_parity_bias.py	947
+decision/pricing-one-sided-erasure-at-exponentially-small-parity-bias	947
+passage/2c741113fd57bbac	947
