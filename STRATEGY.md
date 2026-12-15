@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:17 UTC · The finite isolation game for every polynomial witness bound
+
+[The length comparison for the independent retention game](branches/the-independent-retention-game-at-every-polynomial-witness-bound.md) keeps both population ranges on the same public graph. After exposing all source slots and maps, redraw only the hits at one prescribed tag. For a high retained mean it suffices to test a subcollection with logarithmic mean. The full population tail uses fresh maps before exposure.
+
 ## December 15, 13:16 UTC · Keep a plane even when it is not isolated
 
 [Every four-point affine plane](branches/extra-weight-for-the-final-affine-point.md) in the free tags supplies a distinct kernel vector. Jensen on the number of additional survivors and a conditional fifth-point estimate turn these dependencies into an extra terminal weight $`901/20000`$. Below density $`2^{-d/4}`$ the entire terminal payment fits the error. This stronger bound uses the odd-power code.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:17 UTC · The finite isolation game for every polynomial witness bound
+
+[The length comparison for the independent retention game](branches/the-independent-retention-game-at-every-polynomial-witness-bound.md) on counts $1$ through $`\lfloor L^\alpha\rfloor`$ has a uniform polynomial-time sampler to every inverse-polynomial precision. At fixed $`\alpha\ge1`$, beating its value by $`L^{-c}`$ with $`0\lt c\lt1/2`$ on every sufficiently large circuit length $L$ implies $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. This covers singleton selection and forcing a fresh odd-power parity.
+
 ## December 15, 13:16 UTC · A further discount for the actual power tags
 
 [The retained-plane comparison](branches/extra-weight-for-the-final-affine-point.md) improves the denominator in the affine forcing implication to $`\alpha\log_2 L+1.045`$ at numerator two for every fixed $`\alpha\gt0`$. The conclusion remains $`\mathrm{NP}\subseteq\mathrm{P/poly}`$ conditional on the stated pruning guarantee. The certificate uses 343 rational endpoints and the signed trial checks 384 completed words. Thin random subsets limit a change to the leaf alone.

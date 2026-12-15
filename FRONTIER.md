@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:17 UTC · The finite isolation game for every polynomial witness bound
+
+[The length comparison for the independent retention game](branches/the-independent-retention-game-at-every-polynomial-witness-bound.md) still leaves margins with exponent $`c\ge1/2`$ unresolved at large length exponents. Can a thinner set of slots keep the same guarantee against all subsets chosen after map exposure? Large sparse sets of promised counts would also need an exact size construction.
+
 ## December 15, 13:16 UTC · Where the affine comparison still loses
 
 [The extra leaf weight](branches/extra-weight-for-the-final-affine-point.md) cannot exceed $`1-1/(2\ln2)`$ in this experiment. A fixed known number of affine solutions allows a different test, prescribing a random flat of that size. Compare the Gowers bound for a singleton with the power probability and verify whether all target flats can be selected after the public table is built.

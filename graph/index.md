@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The length comparison for the independent retention game](../branches/the-independent-retention-game-at-every-polynomial-witness-bound.md) with [conditioned hits](../experiments/resampling_hits_on_one_exposed_witness.py), [a uniform sampler and fixed advice](../experiments/learning_a_single_retention_law_for_every_population.py) and [the disagreement price](../lean/ResamplingOneExposedHit.lean). Family 947.
+
 Family 947. [Every retained plane](../branches/extra-weight-for-the-final-affine-point.md) lowers the toll on power tags. The affine conditional threshold has denominator $`\alpha\log_2 L+1.045`$, with a separate upper control on the final weight.
 
 Family 947. [Two nearby ternary choices](../branches/when-two-nearby-ternary-readings-have-eight-distinct-endpoints.md) realized on a common pattern beyond a linear size bound. Smaller layouts can miss one pair despite full projections.
