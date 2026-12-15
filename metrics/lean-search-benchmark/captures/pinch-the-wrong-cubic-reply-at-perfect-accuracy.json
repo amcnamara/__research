@@ -1,0 +1,13 @@
+{
+  "id": "pinch-the-wrong-cubic-reply-at-perfect-accuracy",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given r≥0, b≥0, b≤e, u≥0, v≥0, t≥0, t² ≤ e−b, z ≤ u*x+v*y, x²+y²≤slack, and score−budget+slack ≤ a*e + 2*t*z + r*b, prove score−budget≤(a+u²+v²+r)*e; conclude δP/2 ≤ (131+r)m C from a+u²+v²≤131, e ≤ m C, test≥(1−δ/4)*P, budget≤(1−3δ/4)*P.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-perfect-replies-near-the-silent-information-threshold",
+    "captured_at": "2026-12-15T08:55:14+00:00",
+    "head": "b3fae7b34fe8b862023f3454fe27ac0a42e359ed"
+  }
+}
