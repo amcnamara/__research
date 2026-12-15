@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:14 UTC · Charge dimension before the late call
+
+[Preserved cross inner products](branches/the-dimension-of-a-late-parity-memory.md) let us use the initial binary pretty-good measurement errors even after fresh calls. Summing over parities gives a whole-word measurement with no file access. This bounds the qubit saving uniformly in the bias, while the earlier mutual information saving can grow. The two-bit example gives strict improvement under the fixed dimension constraint. It charges the real four positions and keeps a shared Bell pair separate.
+
 ## December 15, 10:13 UTC · Sharp silent transfer when both sites already know the label
 
 [The synchronized transfer](branches/the-exact-silent-error-when-both-sides-carry-the-label.md) certifies the common simulator by convexity of the compressed physical blocks. Pairing the real arguments of the Poisson kernels halves the information term in the general estimate. The exact single-transfer bound uses a stronger hypothesis on the inputs. The two labels already agree coherently and neither site holds any further system besides the message and the shared resource.

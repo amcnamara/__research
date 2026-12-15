@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Hard memory for late parities](../branches/the-dimension-of-a-late-parity-memory.md) charges all physical qubits or a prior-entangled message. Preserved root fidelity and the initial pretty-good decoder bound the gain by six stored qubits. Four sibling calls raise the one-qubit optimum on the actual two-bit source.
+
 [The synchronized transfer](../branches/the-exact-silent-error-when-both-sides-carry-the-label.md) checks opposite shifts, uniform minimax and the return of the shared vector. The exact coherent-label overlap is the infimum over the convex input promise of the sum of the largest eigenvalues of its subnormalized diagonal blocks. Family 885.
 
 Family 885. [Hidden receiving labels and the signed monitor](../branches/training-without-inverting-a-mixer-that-relabels-its-work.md). [The signed experiment](../experiments/training_without_inverting_a_mixer_that_relabels_its_work.py) compares inversion with and without phases. [Histogram replay](../experiments/replaying_the_visit_histogram_of_a_tagged_work_oracle.py) tests a classical column simulation. [Lean](../lean/ForwardWorkVisitBudget.lean) checks finite coverage and the unvisited probability recurrence.

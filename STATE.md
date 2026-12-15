@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:14 UTC · A physical memory limit for the late parity
+
+[One-sided readings](branches/the-dimension-of-a-late-parity-memory.md) require $`2^b\ge 1+(2^k-1)\beta^2/2`$ for $b$ retained qubits, $k$ hidden bits and correlation $\beta$. With shared entanglement and $b$ sent qubits use $`4^b`$. A free classical grouping costs at most six more stored qubits. At $k=2$ a single qubit improves from $`1/\sqrt3`$ to about $0.586724$ with four calls to the sibling history. Both orientations passed $768$ verified lifts on the public pair.
+
 ## December 15, 10:13 UTC · Sharp silent transfer when both sites already know the label
 
 [The synchronized transfer](branches/the-exact-silent-error-when-both-sides-carry-the-label.md) keeps the reference and returns its shared state in the target. For one message and a coherent copy of the label at each site, the exact worst squared error over convex families follows the polygon through $`(\log_2 k,2-2/k)`$. A flat pair of rank $`\lceil\sqrt d\rceil`$ suffices and sometimes that rank is necessary for message dimension $d$.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:14 UTC · How many parity requests can initiate a call
+
+[The finite one-qubit gain](branches/the-dimension-of-a-late-parity-memory.md) uses a request whose free-sign states all lie on a single ray. At growing word length, test how many independent masks can permit nonzero active amplitudes on a positive fraction of files with a small fixed memory. Compare the possible change of correlation with direct free measurements on exactly the same record. A sent qubit with arbitrary prior entanglement can leave a much larger support.
+
 ## December 15, 10:13 UTC · Sharp silent transfer when both sites already know the label
 
 [The synchronized transfer](branches/the-exact-silent-error-when-both-sides-carry-the-label.md) has worst vector error $`\sqrt C`$ through one bit of receiver information $C$ when the message has dimension at least two. How much of this remains with a quantum system left on the sending side or with several successive transfers?
