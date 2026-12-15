@@ -1,0 +1,13 @@
+{
+  "id": "one-flag-entropy",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Check the scalar operator-budget transfer: if the removed mass and finite Fourier head give negligible normalized gain, tail energy q is bounded by 14ε+8R/s, and g is normalized mean gain, prove g^8 ≤ C(ε+R/s) with the finite head and rare losses explicit. Include the tilted two-eigenvalue obstruction to an unbanded cutoff.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-a-small-prior-tail-before-the-late-parity-read",
+    "captured_at": "2026-12-15T10:44:17+00:00",
+    "head": "782d8038fda2de92b26fb440e50bd2a1a950b86c"
+  }
+}
