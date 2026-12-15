@@ -1,0 +1,13 @@
+{
+  "id": "dyadic-direction-overlap",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In Lean can one prove nonvanishing of the scaled signed overlap over a finite support when only its top term is odd, and bound the discarded small Fourier terms in an arbitrary weighted scalar product by the first spectral norm and the second square sum?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/turning-a-noisy-parity-direction-into-one-passive-answer",
+    "captured_at": "2026-12-15T13:21:56+00:00",
+    "head": "d459b255e8fe871f8023d83d65a26fc93ade7c38"
+  }
+}
