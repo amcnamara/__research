@@ -17350,3 +17350,8 @@ lean/TaggedExchangeGap.lean	885
 experiments/the_two_wires_in_a_recovered_tagged_exchange.py	885
 decision/separating-bounded-schedules-from-the-sum-of-the-tagged-cut-prices	885
 passage/4e6e7079a8dee459	885
+branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md	885
+experiments/mixing_invisible_labels_with_a_common_discarded_pair.py	885
+lean/DiscardingEntanglement.lean	885
+decision/the-leading-cost-of-discarding-entanglement-in-a-rank-one-game	885
+passage/4ce733c1c55ba51b	885

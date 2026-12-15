@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:38 UTC · Recover the labels before comparing their error
+
+[Imaginary powers with strictly positive referee effects](branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md#recovering-the-central-projections) recover the central labels even for nonorthogonal referee states. Weight the difference by the square root of the actual density. In the projected trace the error from moving a label is then quadratic. Complete each label separately with all the missing target factors to cancel an arbitrary discarded state.
+
 ## December 15, 10:36 UTC · Carry the recovery environment through the comparison
 
 [The two purification alignments](branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md#local-approximation-at-a-nearly-free-end) first control the output of a recovery on the real input, with the travelling register and the recovery environment on opposite sides of the comparison. Transferring this estimate to independent memories allows a second alignment on the sender's normalized Choi state. Charge changes to information on the $`19`$-qubit reference.

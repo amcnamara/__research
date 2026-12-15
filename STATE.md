@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:38 UTC · A common final state changes the entanglement price
+
+[Rank-one games approaching perfect play](branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md) now have a sharp asymptotic loss at prior rank $D$. At the first order $r$ where changes of log cumulants vary over the minimal summands, the loss is asymptotic to $`C_r^2\sigma^2/(4(r!)^2(\ln D)^{2r})`$, with variance $`\sigma^2`$ of those changes. If no order varies then a finite pair suffices. A signed version prices bias. This is for each fixed game. No uniform bound for converging input families or complexity class change.
+
 ## December 15, 10:36 UTC · Fixed delivery limits keep the tagged prices apart
 
 [At the twelve-site exchange](branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md) with mask $`641`$, every exact protocol using at most $t$ transmissions at each edge costs at least $`12+[2(320t+100)5^t]^{-2}`$ bits. The bound is uniform in message lengths, workspace and prior entanglement. A long controlled test distinguishes the two complementary supports at vanishing cost on the true one.

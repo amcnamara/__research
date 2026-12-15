@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:38 UTC · Moving referee states
+
+[The constants for fixed games](branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md#checks-and-scope) can fail near a merger of two labels. Interchange ranks one and four at equal weights, with referee rays at angle $\gamma$. Swapping labels costs at most $\gamma$ in vector error. Compare coherent mixtures of label swap and rank exchange as $\gamma$ passes the reciprocal logarithm of the allowed prior rank. Price the actual optimal error with the referee unchanged.
+
 ## December 15, 10:36 UTC · What survives with arbitrarily many messages?
 
 [The cap gap](branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md) decreases exponentially in the per-edge delivery limit. A controlled test of the complementary support rules out a uniform global approximation by the same argument. Can a vanishing total price at one end force a local description on the original support alone, even over long schedules?

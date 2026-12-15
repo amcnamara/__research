@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [The spread of entanglement changes](../branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md) prices arbitrary finite priors in a fixed limit-one game. [Rotations and exact cumulant cancellations](../experiments/mixing_invisible_labels_with_a_common_discarded_pair.py) test the interference and [four Lean lemmas](../lean/DiscardingEntanglement.lean) check scalar leakage and the centered functional.
+
 Family 885. [The fixed delivery gap](../branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md), [Lean scalar comparison](../lean/TaggedExchangeGap.lean), [recovery and controlled support tests](../experiments/the_two_wires_in_a_recovered_tagged_exchange.py). The minimum under a fixed cap exceeds $`12`$ by a uniform positive amount at mask $`641`$.
 
 Family 947. [An unknown deletion on a parity path](../branches/one-hidden-deletion-along-a-long-parity-path.md) gives a [public search](../experiments/paying_for_one_hidden_site_on_a_long_forced_parity_path.py) at bounded monomial order, zero affine part and at most one deletion per endpoint component. [Lean](../lean/DisablingAlongAnActivatedParityPath.lean) checks the local overwrite and path determination. [The checker](../experiments/check_monomial_components_at_the_hidden_horn_budget.py) covers both measured answers, a chain with $101$ sites and a two-deletion failure.
