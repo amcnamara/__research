@@ -1,5 +1,9 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two hidden sets of phase labels](paying-asymmetric-mixer-costs-for-two-successful-report-projections.md) force order $`1/\sqrt\kappa`$ inverse calls to recover a constant fraction of the transition guarantee on the same mixer. Initial verification has probability $1/4$. With one set of phases removed a single inverse suffices. Both implementations reveal the hidden label on inspection.
+
+[Rank-constrained play](the-leading-error-of-rank-one-play-with-a-discarded-pair.md) charges a common discarded pair for every label of the game. The asymptotic applies to a fixed finite experiment. It gives no efficient way to acquire the labels from a changing public file.
+
 [A universal returned pair](the-sharp-error-of-returning-a-shared-entangled-pair.md) has a sharp asymptotic accuracy in terms of Schmidt rank. The rate counts the resource alone. The local operations may still use the entire description of both states. No hard input is reconstructed by the accuracy estimate.
 
 [The six-terminal exclusion](separating-two-arcs-with-one-transitive-diamond.md) leaves 23 common boundary tuples. None separates the two named arcs at 720 clauses. The two cubic children refute a pin that survives cubic closure at the root.
