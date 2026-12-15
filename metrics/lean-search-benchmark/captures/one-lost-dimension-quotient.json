@@ -1,0 +1,13 @@
+{
+  "id": "one-lost-dimension-quotient",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over F₂ let U,V be subspaces of a finite vector space E and f : E →ₗ[F] E have kernel of dimension at most one. Given Disjoint (U.map f) (V.map f), show finrank F U + finrank F V ≤ finrank F (U ⊔ V : Submodule F E) + 1. Prove converse disjointness when ker f = U ⊓ V.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-recovered-parity-parts-by-exact-partition-enumeration",
+    "captured_at": "2026-12-15T12:21:45+00:00",
+    "head": "807a37c63d8e265c798bba23d8fa11f451fdf66e"
+  }
+}
