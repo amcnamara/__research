@@ -89,6 +89,13 @@ def audit(n):
             q = P[idx]
             d = pc(c, S, q, int(target))
             assert d in (2, 3)
+            if d == 2:
+                # Restore the omitted coefficient by translation invariance.
+                row = tuple(q) + ((-sum(q[1:])) % 3,)
+                assert n == 6 and row in (
+                    (0, 1, 2, 1, 2, 1, 2),
+                    (1, 2, 2, 2, 2, 2, 2),
+                )
             caps[d] += 1
         if has.any():
             miss += 1
