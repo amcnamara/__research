@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One late colour](../branches/one-late-colour-on-a-satisfiable-switch-prefix.md) compares circulation with a directed two-path demand on the same input. [Five-cell switch](../experiments/which_four_ternary_terminals_can_pass_a_colour.py) · [physical reader](../experiments/switches_for_a_late_third_colour_in_the_signed_clauses.py) · [three supplied witnesses](../experiments/a_known_word_before_asking_for_a_third_switch_colour.py) · [imbalance replay](../experiments/balancing_every_prescribed_colour_before_routing.py) · [Lean checks](../lean/FiveSquaresForASwitch.lean).
+
 Family 885. [Comparing the two pins of the signed verifier by its own failed rows](../branches/choosing-a-work-bit-from-the-same-ordered-clause-report.md). [Physical and restricted readers](../experiments/choosing_a_work_bit_from_the_same_ordered_clause_report.py) test coin and deterministic votes on 30 inputs. [Lean](../lean/TwoMarkedClauseReports.lean) checks the forced flip, counts and threshold arithmetic.
 
 Family 947. [A positive price on the cheaper sign](../branches/a-vanishing-price-on-the-cheaper-parity-sign.md) gives the sharp conditional weight scale for one transmitted bit at a fixed number of slots, using both flag outcomes and actual public addresses.

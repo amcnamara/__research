@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:03 UTC · One more prescribed colour can encode disjoint paths
+
+[A five-square switch](branches/one-late-colour-on-a-satisfiable-switch-prefix.md) is the smallest of its type among five possible positive four-terminal relations. Recovered networks with at most two prescribed colours reduce to circulation. Adding one request of the third colour is NP-complete even with full words supplied for all two-colour sublists and a simple four-edge-connected effective graph. A solver free to choose the initial history still has an easy word. No class implication.
+
 ## December 15, 10:59 UTC · One signed input for the vote and the final check
 
 [Two singleton failure reports](branches/choosing-a-work-bit-from-the-same-ordered-clause-report.md) count the two pin values bijectively. The deterministic vote on the mask alone requires a PP comparison in the worst case for a fixed bit at exact half success. A deterministic polynomial procedure suffices at every inverse-polynomial relaxation. Both anchored words are available directly.

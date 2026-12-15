@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:03 UTC · A hard extension can be avoided
+
+[The two exceptional links](branches/one-late-colour-on-a-satisfiable-switch-prefix.md#one-more-colour) without the prescribed matching have a direct completion. Determine what forces a solver to address the hard history on the original signed clauses, or give an efficient escape on a larger class of that input. Check that transported signs and any supplied earlier readings are really present. Keep a prefix-free choice separate from an arbitrary extension.
+
 ## December 15, 10:59 UTC · Precision on the report itself
 
 [Counting both pinned sectors](branches/choosing-a-work-bit-from-the-same-ordered-clause-report.md#relax-the-threshold-and-use-a-direct-reader) removes the separate circuit from the work-bit problem. The strict majority transfer still requires resolving one word in an exponential space. Approximate both conditional densities additively by deterministic truncated clause branching. This closes the inverse-polynomial regime for this specific vote.

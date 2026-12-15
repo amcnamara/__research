@@ -17439,3 +17439,11 @@ experiments/choosing_a_work_bit_from_the_same_ordered_clause_report.py	885
 lean/TwoMarkedClauseReports.lean	885
 decision/choosing-a-work-bit-from-the-same-ordered-clause-report	885
 passage/610e9623f63426a9	885
+branches/one-late-colour-on-a-satisfiable-switch-prefix.md	947
+experiments/switches_for_a_late_third_colour_in_the_signed_clauses.py	947
+experiments/a_known_word_before_asking_for_a_third_switch_colour.py	947
+experiments/which_four_ternary_terminals_can_pass_a_colour.py	947
+lean/FiveSquaresForASwitch.lean	947
+experiments/balancing_every_prescribed_colour_before_routing.py	947
+decision/propagating-a-single-request-through-an-arbitrary-four-terminal-ternary-network	947
+passage/3d633b24c954ad3d	947

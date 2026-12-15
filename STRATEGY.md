@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:03 UTC · Count every colour before attempting a linkage
+
+[Delete the prescribed switch links](branches/one-late-colour-on-a-satisfiable-switch-prefix.md#the-effect-of-the-whole-prescription) and count positive imbalance separately by colour and vertex. The corresponding reversed demands restore Euler balance. [Cavallaro, Kawarabayashi and Kreutzer, preprint Theorem 1.2](https://arxiv.org/pdf/2402.13716v1#page=4) would give fixed-parameter search at this total. Ignoring the zero colour would omit a growing matching in the hard examples.
+
 ## December 15, 10:59 UTC · Balance failures before making a comparison
 
 [Split one of seven forbidden control triples](branches/choosing-a-work-bit-from-the-same-ordered-clause-report.md#a-switch-in-numbered-clauses). A single forced-bit flip pairs acceptance with one marked failure. Balance a vote over all assignments and reverse it only on those two reports. A common default on each side contributes no bias, and a unique extra word controls ties. Price the comparison using all assignments before conditioning.
