@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [The missing fraction of joint information](../branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md), [moment elimination](../lean/CoherentCubicTilt.lean) and [singular output tests](../experiments/testing_the_entropy_price_of_a_coherent_cubic_answer.py). At eigenvalue ratio $`2^{4000}`$ replacing the matrix derivative by a scalar product missed by $`0.31311`$.
+
 Family 947. [Carry all permitted boundary choices through nested cuts](../branches/capping-mixed-three-edge-cuts-by-pinned-triple-decisions.md) and compile mixed pieces onto a pinned cubic prism.
 
 Family 947. [A weak late answer](../branches/the-information-price-of-a-weak-late-answer-at-expected-cost.md) costs the full information rate at measured mean $`o(\beta A)`$. The bound permits adaptive use of a retained state and an independent late question. The active-amplitude control gives a separate cost model.

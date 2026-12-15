@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:49 UTC · Which outcomes can be given an unbounded log weight?
+
+[The linear cost near the silent budget](branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md) holds for weak bias. The logarithm of the incorrect outcome diverges at perfect accuracy. Test separating this outcome from the bounded score on correct and rejected outputs. Check whether an extra logarithmic factor is required by the comparison or by the actual interaction.
+
 ## December 15, 08:48 UTC · Passing arbitrary pins across three-edge cuts
 
 [The prism with fixed zeros](branches/capping-mixed-three-edge-cuts-by-pinned-triple-decisions.md#compiling-a-mixed-piece-back-to-ordinary-incidence) fits arbitrary positive ternary rows into a linear number of triples without nontrivial three-edge cuts. Dropping the zeros immediately recovers binary equations. Test whether removing auxiliary pins can retain the same degree and coherent pair comparisons.

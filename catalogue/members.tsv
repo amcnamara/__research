@@ -16947,3 +16947,8 @@ experiments/carrying_the_coherent_false_pin_through_the_prism.py	947
 lean/ThreePortColourBalance.lean	947
 decision/choosing-across-nested-three-edge-cuts-without-a-known-copy-size	947
 passage/eafa347d70c0a0a3	947
+branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md	885
+lean/CoherentCubicTilt.lean	885
+experiments/testing_the_entropy_price_of_a_coherent_cubic_answer.py	885
+decision/pricing-quantum-memory-near-the-silent-cubic-question-threshold	885
+passage/ae22b4aff4692628	885

@@ -1,5 +1,7 @@
 # When a uniform cubic question is correlated with the private input
 
+[A fixed test on both outputs](charging-the-deficit-of-joint-information-in-a-cubic-answer.md) matches the classical mixing order for shrinking deficits when bias stays bounded away from one. This uses the overlap defect before dropping any rejected output.
+
 The mask, the flags and the memory can be independent in every pair while jointly providing a perfect silent answer. Here is a threshold that includes weak replies and rejection. Write
 
 ```math

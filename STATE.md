@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:49 UTC · Coherent advice near the silent threshold
+
+[The sharp order](branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md) of summed receiver information is $`\delta p\beta^2h^2`$ at fractional information deficit $`\delta`$ with $`\log(1/(\delta p\beta))=o(h)`$ and bias bounded away from one. Arbitrary noncommuting initial memory obeys this lower bound on the product marginal. A classical record and a coherent return attain the order.
+
 ## December 15, 08:48 UTC · Passing arbitrary pins across three-edge cuts
 
 [Capping nested pieces](branches/capping-mixed-three-edge-cuts-by-pinned-triple-decisions.md) reduces finding a triple cover to ordinary pinned decisions on pieces without nontrivial three-edge cuts. Signed 885 and 1,020 clause tests pass. With 702 auxiliary zeros the irreducible prism still carries the coherent 39-element false request.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:49 UTC · Transport the commutator between the two states
+
+[Use the actual Gibbs root](branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md#moving-the-commutator-to-the-actual-state) and propagate the Golden–Thompson remainder through the logarithmic mean. This pays for a unitary change of output linearly in squared error, independently of the smallest eigenvalue. Include lost norm in a separate rejection space and use the overlap integral before Jensen.
+
 ## December 15, 08:48 UTC · Passing arbitrary pins across three-edge cuts
 
 [Count outgoing colours with bipartition signs](branches/capping-mixed-three-edge-cuts-by-pinned-triple-decisions.md#which-edge-values-cross-a-cut). On three distinct colours copy one common bit. On a single colour retain exactly one outgoing choice. Every subset of either list passes to the next piece by fixing edge values. Keep the cost of deciding each final piece explicit.
