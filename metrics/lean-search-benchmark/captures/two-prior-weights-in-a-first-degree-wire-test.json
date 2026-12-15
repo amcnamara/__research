@@ -1,0 +1,13 @@
+{
+  "id": "two-prior-weights-in-a-first-degree-wire-test",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For finite real arrays a,b,u,v, u,v≥0, bound ∑ i, (u i * a i)^2 + (v i * b i)^2 by ∑ i, (u i * a i - v i * b i)^2 + 2*C, assuming ∑ i, u i * v i * a i ^2 ≤ C and the same for b. Also give the scalar bound on an excitation-lowering test from a small vector difference and a second-moment estimate.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/moving-one-qubit-across-many-independent-correlated-inputs",
+    "captured_at": "2026-12-15T11:27:38+00:00",
+    "head": "f9aa00ced174545020aca0ee855be678ac12605c"
+  }
+}
