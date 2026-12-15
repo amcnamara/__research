@@ -1,0 +1,13 @@
+{
+  "id": "crossed-swap-price-for-a-rotated-trace",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Two-question bias. A pair of gap g²−r>0 can redirect fraction p=(g²−r)/4 of the moving row, and g²p of the fixed row. The gain over the geometric mean objective is at least (g²−r)²/16 using 1−sqrt(1−p)≤(p+p²)/2, multiplied by two to charge both orientations. Check this and the real trace inversion Lipschitz bound for the new rational rotation.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-four-extra-qubits-for-a-normalized-trace-from-either-price",
+    "captured_at": "2026-12-15T12:08:03+00:00",
+    "head": "1abba396d6136004ce8647c38619aed22e6cc614"
+  }
+}
