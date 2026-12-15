@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:27 UTC · Beyond the exact count comparison
+
+[Arbitrary large sparse counts](branches/hiding-a-large-prescribed-number-of-satisfying-words.md) now admit a common comparison using the same density. Test the cost of the lists on each output bit and whether the low-count law persists for smaller advantages. The tester lists every regional witness, so extending to exponentially many solutions needs another test. Prioritize a reply computable from the public formula without the list.
+
 ## December 15, 13:27 UTC · Beyond rectangular matched directions
 
 [Every residual rectangular pair shrinks or gives a common bit](branches/which-matched-directions-survive-another-quantum-wire-test.md#a-product-vector-and-a-schmidt-block). For a general matrix space can both square cones stall away from scalars without a common orthogonal projection, even after dominated components are used? Preserve arbitrary distinct priors.

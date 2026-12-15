@@ -17996,3 +17996,8 @@ experiments/iterating_two_local_squares_on_a_repeated_root.py	885
 lean/AllSitesInAMatchedSubspace.lean	885
 decision/iterating-matched-directions-on-a-noncentral-quantum-input	885
 passage/40cbc1c2d2f7443d	885
+branches/hiding-a-large-prescribed-number-of-satisfying-words.md	947
+experiments/hiding_a_prescribed_number_of_words.py	947
+lean/HiddenInputFibres.lean	947
+decision/hiding-an-exact-large-witness-count-in-a-public-circuit	947
+passage/fe6e178e438f4652	947

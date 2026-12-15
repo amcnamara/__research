@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:27 UTC · Hide which column is an input
+
+[Shear the graph](branches/hiding-a-large-prescribed-number-of-satisfying-words.md#layout) before prescribing one point for each input. Membership in dyadic groups fits every count without a separate table for each one. With every gate fixed, count collisions on the arbitrary retained set. Interpolate the score from low binomial moments and test a smaller set above logarithmic mean. This also controls capped count distributions.
+
 ## December 15, 13:27 UTC · Count every surviving position
 
 [Sum singleton estimates over every possible surviving position](branches/which-matched-directions-survive-another-quantum-wire-test.md#counting-all-positions-at-once) on each tensor support. A unique survivor still charges that support only once per live set. The count cutoff multiplies only the original word errors. The previous loss enters through a discarded norm with both original Schmidt lists unchanged.

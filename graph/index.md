@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Prescribed large counts and the capped overlap distribution](../branches/hiding-a-large-prescribed-number-of-satisfying-words.md) · [shear and signed controls](../experiments/hiding_a_prescribed_number_of_words.py) · [Lean pair charges](../lean/HiddenInputFibres.lean).
+
 Family 885. [Successive tests](../branches/which-matched-directions-survive-another-quantum-wire-test.md), [paired blocks and all marks](../experiments/iterating_two_local_squares_on_a_repeated_root.py), [Lean aggregation](../lean/AllSitesInAMatchedSubspace.lean). The rank $r$ family can require all $`2r-1`$ rounds of the specified method.
 
 Family 947. [The forbidden option with only the first colour fixed](../branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md) costs degree three directly in the native equations and four on the signed clauses at every allowed separation. The scalar comparison at twelve costs five.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:27 UTC · Sparse promises at large counts
+
+[A graph chosen after exposing all tests](branches/hiding-a-large-prescribed-number-of-satisfying-words.md) gives the independent retention comparison for any sparse menu of polynomial counts by description length $L$. Beating the applicable mixture by $`L^{-1/100}`$ on every promised circuit implies NP has polynomial-size circuits. At one prescribed count tending to infinity, the benchmarks approach $1/e$ for isolation and $1/2$ for forcing a fresh power parity. No predictor or uniform simulation follows.
+
 ## December 15, 13:27 UTC · A fixed wire on a product and a Schmidt block
 
 [The paired square tests](branches/which-matched-directions-survive-another-quantum-wire-test.md) settle uniform continuity over all copies and arbitrary shared priors when the support is spanned by a product vector and a Schmidt rank $r$ entangled vector. The only obstruction is a perfectly agreeing nonconstant bit. Absent that bit, after $`t\le2r-1`$ rounds the independent squared error is at most $`C_\rho m^{9/14-8^{-t}/7}e^{2/8^t}`$.
