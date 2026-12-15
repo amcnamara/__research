@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:36 UTC · Fixed delivery limits keep the tagged prices apart
+
+[At the twelve-site exchange](branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md) with mask $`641`$, every exact protocol using at most $t$ transmissions at each edge costs at least $`12+[2(320t+100)5^t]^{-2}`$ bits. The bound is uniform in message lengths, workspace and prior entanglement. A long controlled test distinguishes the two complementary supports at vanishing cost on the true one.
+
 ## December 15, 10:34 UTC · Public parity search without a selector count
 
 [One hidden deletion](branches/one-hidden-deletion-along-a-long-parity-path.md) per endpoint component suffices for a witness or exclusion in $`(4d+6)^k`$ times polynomial work, with total budget $k$, monomial block order at most $d$ and zero affine part. A request conflict on a long forced path needs only the two end blocks and a single representative. The test includes both verdicts on the original quadratics.

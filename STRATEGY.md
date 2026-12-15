@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:36 UTC · Carry the recovery environment through the comparison
+
+[The two purification alignments](branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md#local-approximation-at-a-nearly-free-end) first control the output of a recovery on the real input, with the travelling register and the recovery environment on opposite sides of the comparison. Transferring this estimate to independent memories allows a second alignment on the sender's normalized Choi state. Charge changes to information on the $`19`$-qubit reference.
+
 ## December 15, 10:34 UTC · Pin a representative of a forced path
 
 [The overwrite argument](branches/one-hidden-deletion-along-a-long-parity-path.md#a-bounded-list-of-proposed-pins) uses a solution for one block outside a path and the hidden orientation inside. Either value at one representative determines the deleted site when it lies on the path. Unit propagation then completes the remaining paid components without recovering that site’s identity.

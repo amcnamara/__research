@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:36 UTC · What survives with arbitrarily many messages?
+
+[The cap gap](branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md) decreases exponentially in the per-edge delivery limit. A controlled test of the complementary support rules out a uniform global approximation by the same argument. Can a vanishing total price at one end force a local description on the original support alone, even over long schedules?
+
 ## December 15, 10:34 UTC · Which affine residues matter to a local transfer?
 
 [The monomial block proof](branches/one-hidden-deletion-along-a-long-parity-path.md) uses independent cancellation of quadratic terms to move from a hidden list to all measured products. Can a bounded affine rank pay for this step even when pinning the affine support creates further affine relations? Two deletions in a single endpoint component already defeat the present payment rule at zero rank.

@@ -17345,3 +17345,8 @@ lean/DisablingAlongAnActivatedParityPath.lean	947
 experiments/check_monomial_components_at_the_hidden_horn_budget.py	947
 decision/recovering-a-bounded-deletion-search-from-small-monomial-components	947
 passage/2849b1cb1863ef2e	947
+branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md	885
+lean/TaggedExchangeGap.lean	885
+experiments/the_two_wires_in_a_recovered_tagged_exchange.py	885
+decision/separating-bounded-schedules-from-the-sum-of-the-tagged-cut-prices	885
+passage/4e6e7079a8dee459	885

@@ -1,5 +1,7 @@
 # The two free ends prevent a cheaper cubic exchange in the middle
 
+[A positive gap for bounded schedules](a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md) is uniform in all ancillary dimensions. A long, cheap support test shows why a schedule-independent extension to the entire input space requires a different argument.
+
 The [individual cut minima for the tagged exchange](what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md) need not be simultaneously attainable. There is a twelve-site example with minima summing to $`12`$ bits. Making **both outer cuts free** forces at least $`12.5`$ bits, attained by forwarding the classical actions. This rules out an exact total of $`12`$ with any finite schedule and any finite prior entanglement. A sequence with positive outer costs tending to zero is a separate question.
 
 ## Input and prices
