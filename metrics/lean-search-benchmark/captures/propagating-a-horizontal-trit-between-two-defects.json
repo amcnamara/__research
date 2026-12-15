@@ -1,0 +1,13 @@
+{
+  "id": "propagating-a-horizontal-trit-between-two-defects",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over Fin 3, each vertex has equal input or equal output readings with their sums conserved. On a column of two vertices show that one exceptional pair forces the horizontal sum to 0, a distant pair forces it to 2, and changing one earlier trit transmits the required difference between the two. Find finite relation powers for the intervening ordinary columns.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/retaining-a-dense-list-of-disjoint-ternary-requests",
+    "captured_at": "2026-12-15T13:20:57+00:00",
+    "head": "59687ecaa4cd95136f82bcff17c9dcaf2cc0e289"
+  }
+}
