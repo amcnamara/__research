@@ -1,0 +1,13 @@
+{
+  "id": "constant-differences-on-a-cyclic-cover-of-ternary-squares",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For X : Nat → Fin 3 let D X j = X (j+1) - X j. Prove (D^[3^k] X) j = X (j+3^k) - X j by triple iteration, and deduce D X is zero for a shift-closed solution space on period 3^k with no nonzero constant first difference.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-prescribed-arc-without-a-transitive-diamond",
+    "captured_at": "2026-12-15T10:39:26+00:00",
+    "head": "e16c803fa4e59cb324e96e5872730e6673932f33"
+  }
+}
