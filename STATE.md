@@ -1,5 +1,11 @@
 # Research state
 
+## December 15, 22:00 UTC · Checking what the extraction algorithm receives
+
+**Main proof unchanged.** [The first protected review](metrics/2026-12-15-protected-investigations.md#first-hourly-review) covers `eaa69f922` through [913e150323d203bb99f0a98c4b511e8efd840a9d](https://github.com/amcnamara/__research/commit/913e150323d203bb99f0a98c4b511e8efd840a9d). Under the bias premise, [safe_stream and yes_stream](lean/ExtractTape.lean) reach a verified original witness from one fair tape. The supervisor reproduced both at trust zero, then tested whether the clock represents executable work. [free_oracle](lean/ExtractMachine.lean) admits any immediate reply under stability alone. Check the full uniform implementation and preserve the missing per-source reader. Deterministic removal of randomness remains a further obligation on the unconditional route.
+
+[PublicChoiceTrees.exact_budget](lean/PublicChoiceTrees.lean) prices consistent rejection trees. [InteractiveEquality.noThirteen](lean/InteractiveEquality.lean) checks the rank obstruction under its linear hypotheses. Neither settles unrestricted public access. Both independent reviews remain open. The [register](OBLIGATIONS.md) retains every class-level burden. All eight investigations continue without a change of owner. See the [dated search and retention checkpoint](metrics/search-checkpoints/rebuilds/2026-12-15T220000Z.json).
+
 ## December 15, 21:21 UTC · Protected sprint opening
 
 **Main proof unchanged.** The [opening receipt](metrics/2026-12-15-protected-investigations.md#opening-receipt--212305-utc) confirms r1851–r1858, with first checkpoints from all eight owners. The [seven paths](OBLIGATIONS.md) at frozen revision `df536a6d2` match live opening revision `d73cfe762`. The preselected direct-access challenge is `MISS`. The two independent review subjects are the classical extraction chain and the interactive equality ceiling. This staffing record leaves the scientific review cutoff at `eaa69f922`.

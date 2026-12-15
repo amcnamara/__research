@@ -1,5 +1,11 @@
 # Research frontier
 
+## December 15, 22:00 UTC · Keep the eight protected tests
+
+The [first review](metrics/2026-12-15-protected-investigations.md#first-hourly-review) keeps the opening allocation. On the classical route, demand a charged realization of the search and a reason that a signed public statistic works on every satisfiable source. Failure of the selector coverage test would retire that sufficient condition. Preserve the independent test of reversible access. A failed accuracy target alone does not exclude a useful difference of scores.
+
+On the separation routes, distinguish a gate true at the positive input from an arbitrary gate, a fixed ordinary verifier from oracle-dependent certificates, and a failure on fully visible inputs from expensive rejection trees. For deterministic search require one coherent choice across all exposed constraints, with a bound on dead branches. The equality review must separate the earlier bound at equality, the strict converse and any computational transfer.
+
 ## December 15 · The next unrestricted tests
 
 Use the [standing investigation table](#parallel-investigations-under-the-conditional-objective) and [current roles](SUPERVISOR.md#allocating-researchers-across-proof-routes). The [claim register](OBLIGATIONS.md) states the exact burden on each path. The [opening receipt](metrics/2026-12-15-protected-investigations.md#opening-receipt--212305-utc) confirms all eight live assignments. Earlier rotations are closed.
