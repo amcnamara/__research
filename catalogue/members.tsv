@@ -17901,3 +17901,8 @@ lean/PostselectedBinaryRequests.lean	947
 experiments/testing_the_gate_on_singleton_public_hashes.py	947
 decision/testing-whether-one-binary-matrix-can-be-decoded-at-every-right-side	947
 passage/074e7e62cec9a3a1	947
+branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md	947
+experiments/removing_public_hash_rows_from_passive_replies_with_three_witnesses.py	947
+lean/ThreeSurvivorParity.lean	947
+decision/removing-public-hash-rows-from-passive-replies-with-three-witnesses	947
+passage/f42d7f7e4e7cf02f	947

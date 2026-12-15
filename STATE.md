@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:59 UTC · A joint term from three passive witnesses
+
+[Three unknown satisfying words](branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md) still admit a passive conversion to independent noisy-parity promises on the same signed input. One observed history and one answer produce one example. Of twenty specified directions at least one has positive coefficient at least $`4c/(35q)`$ for forced sign bias $c$ and $q$ possible widths. The first block decodes an original witness. An efficient noisy-parity learner is external.
+
 ## December 15, 12:56 UTC · A singleton request selected after the binary matrix
 
 [The corank screen](branches/one-right-side-missed-by-small-matrix-changes.md) leaves planted success within negligible loss, yet on typical critical-width matrices it prevents direct inverse listing at some singleton requests after every logarithmic rank change. The fraction of high-corank words alone in their bucket is $`e^{-\lambda}+o(1)`$ among such words. Both signs failed under the screen on 19,197 public names at rank one. This refutes the simultaneous extension of the specific procedure.

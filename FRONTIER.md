@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:59 UTC · One extra linear row may leave every answer fair
+
+[The hostile width-two control](branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md#why-two-extra-blocks-can-matter) leaves each tested one-row view fair. Two selectors give a coefficient of $`1/64`$ on the same examples. This distinguishes the supplied transformations only. Extending the reduction to growing support would require an affordable way to retain dependent selectors and still recover a true word. General witness selection remains open.
+
 ## December 15, 12:56 UTC · Beyond direct inversion on a fixed matrix
 
 [The missing singleton](branches/one-right-side-missed-by-small-matrix-changes.md) is found with constant probability by $`2^{O(\log^2 k)}`$ sampling work, with uniqueness certification extra. To answer every right side one needs either a new way of using responses or changes that escape the rank bound. The example supplies no general decoder lower bound.

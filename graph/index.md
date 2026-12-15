@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Passive extraction with three witnesses](../branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md). [Signed census, reverse injection and silent one-row views](../experiments/removing_public_hash_rows_from_passive_replies_with_three_witnesses.py) and [the selector identities](../lean/ThreeSurvivorParity.lean).
+
 Family 947. [A missing right side](../branches/one-right-side-missed-by-small-matrix-changes.md) rules out extending direct low-rank inverse listing to all singleton requests at once. The two rare symmetric rank events and the collision calculation concern a typical critical binary matrix.
 
 Family 947. [The exact degree cost of the measured triple names](../branches/how-much-degree-the-measured-triple-names-save.md) gives a public closure test for each ordinary cap from three onward. Height six costs three dynamically and at least five statically.

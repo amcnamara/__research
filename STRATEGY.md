@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:59 UTC · Keep the dependent selector diagonal
+
+[Split the two auxiliary row selectors](branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md#why-the-diagonal-selector-is-different) into their axes, equal nonzero values and independent pairs. Coincidence reads the difference of two raw words with no right-side sign. The triple tag preserves the third-order contribution without knowing any of the three words. The earlier independent-noise projection then applies to uniform masks.
+
 ## December 15, 12:56 UTC · Keep rare rank events when counting collisions
 
 [The two-form calculation](branches/one-right-side-missed-by-small-matrix-changes.md) conditions a kernel on containing a fixed number of possible collisions, then exposes the cross products before the uniform symmetric blocks. It controls errors relative to two small rank tails. Repeating guesses against the same matrix cannot overcome rejection of the intended word throughout the permitted rank neighborhood.
