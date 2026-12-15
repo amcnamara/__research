@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Separate the cost of the success event from the projected word](../branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md). [The signed experiment](../experiments/separating_initial_acceptance_and_report_overlap_in_verifier_training.py) replays every rotation length on two positive angles and a zero and checks correlated phase scratch. [Lean](../lean/SeparateVerificationAngles.lean) checks each principal rotation, its fresh verification and the total probability charge.
+
 Family 947. [Both ternary readings at every cut](../branches/choosing-ternary-square-readings-across-two-edge-cuts.md) drops the minimum-cut condition for unpinned square words and solves prescribed colours on logarithmic pieces. Two different global lifts can have identical one-terminal projections.
 
 Family 885. [Central traces on two flags](../branches/removing-entanglement-from-a-near-perfect-common-list.md) remove entanglement at near-perfect common-list bias. [Skew matrices](../experiments/covering_both_flags_with_singular_sign_sums.py) need more than a single invertible linear combination. [Lean](../lean/TracialFlagComparison.lean) checks the cyclic equality, scalar limits, clipping and rational contraction. The quantitative threshold search terminates without a rate claim.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:54 UTC · Reuse the very same phase
+
+[Round a padded regularized Gram factor](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md#round-one-phase-for-all-words) from initial overlaps. After obtaining the verified state once, reflect around the entire accepting space and the actual rounded word tensored with arbitrary work. Charge the extra squared overlap from the fresh verification on every principal angle. On a group of $r$ indices independently redrawing the final Fourier phase can lose a factor of $r$.
+
 ## December 15, 09:53 UTC · Save the two actual arc readings
 
 [Transported square tables](branches/choosing-ternary-square-readings-across-two-edge-cuts.md) have nine joint entries per incidence with a separating cycle. A single open reading always permits completion. Preserve dependence across cuts and test a required pair before lifting. For a large piece with one requested edge, analyse admissible deviations from a common ternary solution. Account for the series contraction before claiming a growing gain.

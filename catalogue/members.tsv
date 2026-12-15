@@ -17175,3 +17175,8 @@ experiments/a_prescribed_colour_requiring_many_changes_of_square_line.py	947
 lean/TernaryTerminalPermission.lean	947
 decision/joining-ternary-square-completions-across-two-edge-cuts	947
 passage/e17643eccf835fed	947
+branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md	885
+experiments/separating_initial_acceptance_and_report_overlap_in_verifier_training.py	885
+lean/SeparateVerificationAngles.lean	885
+decision/separating-initial-acceptance-and-report-overlap-in-verifier-training	885
+passage/a468e63643f5895f	885

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:54 UTC · Which inverse calls are essential?
+
+[The additive training bound](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md#two-independent-limits-on-the-number-of-rotations) still uses an inverse mixer in every reflection on the accepting space. A unitary on the outgoing work can preserve every accepting probability while changing access to this reflection. The next test compares controlled forward access with reading the mixer circuit.
+
 ## December 15, 09:53 UTC · Find a nonzero deviation at the requested site
 
 [The eleven-cell control](branches/choosing-ternary-square-readings-across-two-edge-cuts.md) has verified lifts at both missed readings. All independent choices and all selections with fewer than three exceptions fail there. A visible series of length $k$ forces at least $`3k`$ of each line. Look for a public dependent choice on a growing connected core beyond that series, or an obstruction after contracting the visible repetitions. Grant the exact terminal algorithm on logarithmic pieces.

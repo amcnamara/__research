@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:54 UTC · The two training costs add
+
+[Two separate rotations](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md) retain raw verification probability at least $`\kappa/1024`$ with $`O(1/\sqrt p+1/\sqrt\kappa)`$ early mixer calls including inverses. Here $p$ lower bounds initial success and $`\kappa`$ lower bounds the squared Frobenius norm of the verified transition. All failed training and phase scratch count. The procedure assumes a successful first operation.
+
 ## December 15, 09:53 UTC · Square choices across all two-edge cuts
 
 [Signed biadjacency rank](branches/choosing-ternary-square-readings-across-two-edge-cuts.md) removes the minimum-cut assumption for a public word with no requested colour on a connected partition of three-cycle squares. Either end of a cut-open link can be prescribed. A joint table is needed when both matter. Logarithmic pieces give exact polynomial search for a single signed request. Both previously missed 1,440-clause words now verify, but a centred 990-clause test needs dependent selections far from either uniform line after expansion.
