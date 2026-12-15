@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:51 UTC · A charge for the final two free sites
+
+[Complete the local spans for the proof](branches/one-remote-payment-for-each-missing-parity-product.md#completing-the-proof-basis) by adding one absent corner per missing dimension. Jointly pinning the free sites of a quadratic monomial leaves at most one site free. At a remote binary implication it suffices to pin either remaining site. This bounds the search without learning the missing equations.
+
 ## December 15, 11:50 UTC · Simulate the mean over fixed tables
 
 [Cancel the dependence on the response bit in the mean amplitude](branches/simulating-clean-mask-records-from-independent-public-replies.md#a-table-distribution-with-a-common-amplitude). The remaining dependence is a diagonal covariance generated from one ordinary measured example. On a unique source, a fair guess in that arm costs a second moment only when the arm is used. This comparison applies to a receiver promised to work across all good tables.

@@ -17642,3 +17642,9 @@ experiments/simulating_clean_mask_records_from_independent_public_replies.py	947
 lean/PublicMaskSimulation.lean	947
 decision/simulating-clean-mask-records-from-independent-public-replies	947
 passage/1c989c0774a66f26	947
+branches/one-remote-payment-for-each-missing-parity-product.md	947
+experiments/charging_one_hidden_corner_per_missing_product.py	947
+experiments/check_one_internal_affine_loss_on_a_parity_chain.py	947
+lean/OneChargeForAnExtraParityCorner.lean	947
+decision/testing-one-double-payment-when-a-local-parity-equation-is-missing	947
+passage/46854199764c0fcb	947

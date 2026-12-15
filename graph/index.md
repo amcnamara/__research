@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One remote payment for each missing parity product](../branches/one-remote-payment-for-each-missing-parity-product.md) uses [joint local pins](../experiments/charging_one_hidden_corner_per_missing_product.py) or one forced chain site. [The measured tests](../experiments/check_one_internal_affine_loss_on_a_parity_chain.py) lose the sole forward arc in the original hidden subgraph and recover a verified word on $66677$ rows where two earlier searches abstain. [Lean](../lean/OneChargeForAnExtraParityCorner.lean) checks the strict decrease.
+
 Family 947. [Simulating pure records with one ordinary example each](../branches/simulating-clean-mask-records-from-independent-public-replies.md). [Secret table and signed checks](../experiments/simulating_clean_mask_records_from_independent_public_replies.py) and [the public likelihood price](../lean/PublicMaskSimulation.lean).
 
 Family 947. [Keeping a hash until the mask arrives](../branches/retaining-the-public-hash-until-the-answer-mask-arrives.md) determines classical, one-way unassisted and interactive entangled costs to additive constants for every bias. A projected word outside the source still satisfies the hash. The signed example reaches $308$ buckets. This prices a division of inputs and leaves joint computation free.

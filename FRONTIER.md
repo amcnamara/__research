@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:51 UTC · Which product partition can be inferred cheaply?
+
+[The parity charge](branches/one-remote-payment-for-each-missing-parity-product.md#where-to-spend-one-unit) works on a given partition even when monomials overlap. Can a small total rank loss and bounded local supports be recovered on the measured products when both the monomial partition and the direct sums of the full functions have large parts?
+
 ## December 15, 11:50 UTC · Repeated seeds or a specified supplier
 
 [The blind simulation](branches/simulating-clean-mask-records-from-independent-public-replies.md#a-blind-simulation-on-the-same-public-input) uses independent seeds. Deliberate repeats change the joint density. Two copies at one seed have SWAP expectation one, while two independent simulations can give about $0.50$. Extractors tied to a particular preparation retain a separate task of building it on the public activation.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:51 UTC · Positive parity deficit and repeated deletions
+
+[The mixed parity reader](branches/one-remote-payment-for-each-missing-parity-product.md) gives a checked witness or exclusion with any distribution of hidden deletions and arbitrary affine rank. With $k$ deletions, monomial block order $d$ and public rank deficit $t$, the bound is $`(8d+2+2\lfloor\log_2(2n)\rfloor)^{k+t}`$ times polynomial work on $n$ old sites.
+
 ## December 15, 11:50 UTC · Simulating a universal clean-mask receiver
 
 [On the same public signed SAT input](branches/simulating-clean-mask-records-from-independent-public-replies.md), universal coherent-mask extraction for inverse-polynomial correlations reduces to independent measured replies with a constant-factor loss in the promised correlation. Up to the clean amplitude threshold, a universal receiver with $`Q\delta^2=O(\log n)`$ would imply SAT in $`\mathrm{BQP}`$. Here $Q$ counts fresh seeds and $`\delta`$ is the forced signed correlation. The receiver is hypothetical.
