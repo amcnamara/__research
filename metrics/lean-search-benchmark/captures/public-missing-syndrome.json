@@ -1,0 +1,13 @@
+{
+  "id": "public-missing-syndrome",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Model a signed cross via regular addresses, spare filler ranks and programmed candidates. Prove that the zero affine label at program a has exactly the valid selected witnesses with both trial orientations. At any nonzero label give a regular preimage and prove every real answer forced with at most one additional preimage. Derive extensional equality of all nonzero marked answers across programs.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-public-access-transfer-against-exact-forced-decisions",
+    "captured_at": "2026-12-15T22:38:40+00:00",
+    "head": "3cd5e0230c090d719184265728bc7c15205a7c55"
+  }
+}
