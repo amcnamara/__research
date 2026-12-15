@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A single mixed width](../branches/one-total-width-for-mixed-signed-witnesses.md) gives inverse-linear force and singleton probability on every source without count advice. The signed reader covers recognized affine products.
+
 Family 947. [Uniform posterior from a two-word pruner](../branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) · [first-miss training and deployment checks](../experiments/training_on_the_first_failed_hash.py) · [Lean probability estimates](../lean/FirstMissedHash.lean).
 
 Family 885. [One active parity](../branches/what-one-action-parity-can-save-on-the-returned-tag.md), [returned programs](../experiments/whitening_the_other_parity_after_a_tag_return.py), [Lean angle threshold](../lean/WhiteningTheOtherParity.lean). At most $`1/5`$ of each preserved pair can lie in its common blocks.

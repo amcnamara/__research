@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:48 UTC · One width for mixed signed choices
+
+[A sum of two prefix lengths](branches/one-total-width-for-mixed-signed-witnesses.md) restores $`\Theta(1/n)`$ singleton and force probability for **every** satisfiable proper source. One nested row list in each field suffices. [The product algorithm](branches/one-total-width-for-mixed-signed-witnesses.md#signed-cost-answer-and-recovery) reads every width pair in the union by elimination, including the empty cases. A general reader is still missing.
+
 ## December 15, 13:43 UTC · A uniform consequence of beating half on two witnesses
 
 [Training on the first failed hash](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) turns a uniform inverse-polynomial advantage above half into a uniform sampler of generating seeds for every given Boolean circuit, with arbitrary inverse-polynomial joint accuracy over its own outputs. Thus the hypothesis implies SZK equals BPP. The same conclusion follows under the stated uniform affine-list or logarithmic pruning guarantees. No such pruner is supplied. Rare prescribed outputs still escape the average.

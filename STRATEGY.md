@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:48 UTC · Use the final surviving trit level
+
+[Weight a binary value](branches/one-total-width-for-mixed-signed-witnesses.md#the-last-surviving-trit-level) by the inverse survival rate of its longest nonempty trit prefix. A second-moment tail pays all ties on that last prefix. Requiring the exact binary run then blocks every earlier tied level without paying a second guessed width.
+
 ## December 15, 13:43 UTC · Detect training errors without knowing the count
 
 [At each training attempt](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md#how-to-supply-those-examples-uniformly), take the highest width with an ordinary verified hit as a lower endpoint. Scan down to it with the planted seed and stop at the first failure. A successful planted retrieval at the unknown safe width is unlikely to coexist with no ordinary hit there. Appending a new fixed parity rule increases the sum of retrieval probabilities across widths. Reuse the endpoint test at deployment to sample the conditional seed.
