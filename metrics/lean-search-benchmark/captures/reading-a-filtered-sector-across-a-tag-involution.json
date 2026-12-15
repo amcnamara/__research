@@ -1,0 +1,13 @@
+{
+  "id": "reading-a-filtered-sector-across-a-tag-involution",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a finite Abelian group of receiver translations, assume states f(g) and b(g) are permuted by translations, and f(g) is disjoint from b(0) and from f(h) for every h≠g. If a receiver operation converts every b(g) to distinguishable f'(g), prove all pairs in the sum are distinguishable and hence that a 32+32 uniform guessing test with equal marginals requires forward dimension at least 8. Also prove sharpness of half-information cost from nonnegative forward Holevo loss and equality.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-the-returned-tag-at-the-six-dimensional-cubic-readout",
+    "captured_at": "2026-12-15T12:59:07+00:00",
+    "head": "7bac453b1d4df44b8eeb4e93e9373c88aad10069"
+  }
+}
