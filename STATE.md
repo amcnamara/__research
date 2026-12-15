@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:50 UTC · Simulating a universal clean-mask receiver
+
+[On the same public signed SAT input](branches/simulating-clean-mask-records-from-independent-public-replies.md), universal coherent-mask extraction for inverse-polynomial correlations reduces to independent measured replies with a constant-factor loss in the promised correlation. Up to the clean amplitude threshold, a universal receiver with $`Q\delta^2=O(\log n)`$ would imply SAT in $`\mathrm{BQP}`$. Here $Q$ counts fresh seeds and $`\delta`$ is the forced signed correlation. The receiver is hypothetical.
+
 ## December 15, 11:49 UTC · How many bits the hash must leave behind
 
 [The later public mask](branches/retaining-the-public-hash-until-the-answer-mask-arrives.md) over $M$ solutions costs $`\max(0,\log_2 M-2\log_2(1/\delta))+O(1)`$ classical bits for correlation $`\delta`$. Interactive qubits with prior entanglement cost half to the same precision. Perfect answers have exact rounded costs. All $308$ reached buckets and $614$ reassembled marked words passed on the signed affine test.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Simulating pure records with one ordinary example each](../branches/simulating-clean-mask-records-from-independent-public-replies.md). [Secret table and signed checks](../experiments/simulating_clean_mask_records_from_independent_public_replies.py) and [the public likelihood price](../lean/PublicMaskSimulation.lean).
+
 Family 947. [Keeping a hash until the mask arrives](../branches/retaining-the-public-hash-until-the-answer-mask-arrives.md) determines classical, one-way unassisted and interactive entangled costs to additive constants for every bias. A projected word outside the source still satisfies the hash. The signed example reaches $308$ buckets. This prices a division of inputs and leaves joint computation free.
 
 Family 885. [Trace estimation and power cutoffs](../branches/which-traces-determine-the-bias-of-two-quantum-questions.md) on two opposite quantum questions. [Full circuit and integer moment checks](../experiments/reading_a_normalized_trace_from_two_entangled_questions.py) · [Six Lean comparisons](../lean/TraceOnTwoQuestions.lean).

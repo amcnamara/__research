@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:50 UTC · Repeated seeds or a specified supplier
+
+[The blind simulation](branches/simulating-clean-mask-records-from-independent-public-replies.md#a-blind-simulation-on-the-same-public-input) uses independent seeds. Deliberate repeats change the joint density. Two copies at one seed have SWAP expectation one, while two independent simulations can give about $0.50$. Extractors tied to a particular preparation retain a separate task of building it on the public activation.
+
 ## December 15, 11:49 UTC · Entropy in the later mask experiment
 
 [Dimension alone](branches/retaining-the-public-hash-until-the-answer-mask-arrives.md) permits an arbitrarily large memory used on a rare event. How much information about the hash does a late reader need, measured under the forced marginal and under the unconditioned input law? The reader with unrestricted joint access still bypasses this question.

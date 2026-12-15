@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:50 UTC · Simulate the mean over fixed tables
+
+[Cancel the dependence on the response bit in the mean amplitude](branches/simulating-clean-mask-records-from-independent-public-replies.md#a-table-distribution-with-a-common-amplitude). The remaining dependence is a diagonal covariance generated from one ordinary measured example. On a unique source, a fair guess in that arm costs a second moment only when the arm is used. This comparison applies to a receiver promised to work across all good tables.
+
 ## December 15, 11:49 UTC · Project the entire affine hull into the hash
 
 [Every coded label](branches/retaining-the-public-hash-until-the-answer-mask-arrives.md) in a surviving hull passes the same affine rows on its first projection. Pair sums and a weighted Cauchy–Schwarz estimate sum over the widths without discarding large hulls. On affine triples a surviving index and public signs attain the cost with polynomial work for inverse polynomial correlation. General acquisition remains an independent cost.
