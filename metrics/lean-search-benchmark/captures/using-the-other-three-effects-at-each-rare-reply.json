@@ -1,0 +1,13 @@
+{
+  "id": "using-the-other-three-effects-at-each-rare-reply",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given four Alice effects F_i with ∑ i, F_i=I and Bob projections Q_j commuting with each F_i, prove ∑ j, ⟪w,(F_j−31/40) Q_j w⟫ ≤ 3 * ∑ i, ⟪w,(3/40−F_i)_+ w⟫ by summing over all i≠j. For t=2/25, 0≤f≤1, g≥0 and q the indicator of g≤t/36, prove 4tfg−fg(f+g) ≤ t²(f+g)(401/360−4f/3−3 max(0,3/40−f)+(f−31/40)q) to sharpen the thirteen-label test.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-whether-earlier-interactive-equality-bounds-exclude-thirteen",
+    "captured_at": "2026-12-15T22:49:47+00:00",
+    "head": "599e40e4b1233a7ecdfae96b946d1d2f85557aa4"
+  }
+}
