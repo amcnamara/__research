@@ -17791,7 +17791,6 @@ lean/HashingThreeWayChoices.lean	947
 decision/hashing-a-public-choice-without-solving-a-new-regular-decoding-problem	947
 passage/6f9d407118a46146	947
 lean/MeasuredBinaryConflict.lean	947
-metrics/lean-search-benchmark/captures/propagating-a-measured-binary-conflict.json	947
 experiments/proving_the_midpoint_rejections_on_the_measured_rows.py	947
 branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md	947
 decision/converting-a-parity-midpoint-exclusion-into-a-measured-refutation	947
@@ -17816,7 +17815,6 @@ experiments/three_separate_ternary_requests_with_no_common_pairing.py	947
 decision/testing-four-reversed-ternary-links-without-a-two-edge-cut	947
 passage/07e48f8e53dd4beb	947
 lean/DeletingTheParallelColourConflict.lean	947
-metrics/lean-search-benchmark/captures/removing-the-parallel-colour-conflict.json	947
 experiments/removing_a_parallel_edge_before_the_internal_colour_request.py	947
 branches/two-parallel-edges-explain-the-missing-interior-colours.md	947
 decision/refuting-an-internal-colour-when-every-exterior-value-lifts	947
@@ -17890,7 +17888,6 @@ experiments/checking_all_projections_of_two_separate_ternary_pins.py	947
 decision/testing-two-exterior-pins-against-every-single-ternary-projection	947
 passage/298afd51b218469c	947
 lean/SwappingTwoProductSlotsInPolynomialCalculus.lean	947
-metrics/lean-search-benchmark/captures/swapping-two-entries-in-a-triple-product-proof.json	947
 experiments/repacking_monomials_on_the_measured_activation_rows.py	947
 branches/how-much-degree-the-measured-triple-names-save.md	947
 decision/calibrating-every-dynamic-degree-step-through-the-measured-triples	947
@@ -17940,3 +17937,22 @@ experiments/check_signed_controls_on_rank_one_parity_paths.py	947
 lean/OneSignedPairInsteadOfATriple.lean	947
 decision/finding-a-physical-word-across-rank-one-parity-cuts	947
 passage/c8509c7c72af071a	947
+branches/how-well-can-an-arbitrary-filter-separate-two-witnesses.md	947
+branches/testing-an-arbitrary-isolator-on-one-shared-register-per-table.md	947
+experiments/a_retained_plane_before_the_affine_endpoint.py	947
+experiments/checking_one_three_and_five_ternary_patterns_on_the_same_links.py	947
+experiments/checking_the_two_middle_words_at_every_relative_placement.py	947
+experiments/checking_two_colours_with_eight_distinct_ternary_endpoints.py	947
+experiments/choosing_a_uniform_pair_after_pruning.py	947
+experiments/choosing_two_colours_on_permuted_short_ternary_links.py	947
+experiments/counting_power_losses_on_sparse_and_dense_affine_cuts.py	947
+experiments/extending_two_nearby_colours_on_a_ternary_circulant.py	947
+experiments/keeping_eight_endpoints_distinct_after_three_ternary_head_changes.py	947
+experiments/lookup_on_one_shared_register_per_block.py	947
+experiments/resampling_hits_on_one_exposed_witness.py	947
+lean/SharedSelectorRegisters.lean	947
+lean/ThreePermutedTernaryStretches.lean	947
+lean/TwoBoundaryResponses.lean	947
+lean/RetainedAffinePlanes.lean	947
+experiments/two_local_squares_on_an_entangled_matrix_pencil.py	885
+lean/AddingDifferentMarkedDirections.lean	885
