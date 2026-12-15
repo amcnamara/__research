@@ -17728,3 +17728,7 @@ experiments/checking_four_extra_qubits_on_a_rotated_trace_input.py	885
 lean/MovingOneRowAcrossTheTraceAnchors.lean	885
 decision/the-angle-limit-for-reading-a-trace-from-either-bell-score	885
 passage/f0419fbf80bf4c7a	885
+experiments/isolating_all_ternary_readings_that_miss_a_value_on_short_and_long_links.py	947
+branches/which-affine-readings-on-a-ternary-cycle-can-miss-a-colour.md	947
+decision/refuting-a-missing-colour-inside-the-full-ternary-affine-hull	947
+passage/89d85f03e92bc0c1	947

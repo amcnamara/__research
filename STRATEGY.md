@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:13 UTC · A missing affine colour on the short and long cycle
+
+Use [A missing affine colour on the short and long cycle](branches/which-affine-readings-on-a-ternary-cycle-can-miss-a-colour.md) before trying to extract a proof obstruction from a full affine hull on the two-step cycle. Two nonadjacent repeated types allow a sum-preserving pair of free jumps. Two disjoint repetitions force every missed functional to depend only on the flux.
+
 ## December 15, 12:00 UTC · Get the prediction from the signed input
 
 **Keep the public reader first.** The [aggregate reduction](branches/one-witness-from-the-average-over-forced-histories.md) tolerates bad answers on every singleton. It needs a uniform reader on all satisfiable inputs. A quantum reader with the required polynomial cost and bias would put SAT in BQP and give $P=NP$ under the external premise $P=BQP$. The reader is unproved. Conversely a decision algorithm could answer by testing the two extensions. The reduction locates the remaining difficulty.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:13 UTC · A missing affine colour on the short and long cycle
+
+[A missing affine colour on the short and long cycle](branches/which-affine-readings-on-a-ternary-cycle-can-miss-a-colour.md) is settled at native degree three even when the actual affine hull is full. At 720 clauses the same literal 84 or 318 misses with a shift at long link three or the reversed short link, and hits with a shift at long link two. The arbitrary affine projection theorem starts at seven cells. The public table already decides all these single requests.
+
 ## December 15, 12:00 UTC · A witness from average prediction
 
 **Main proof unchanged.** At 11:00 we could choose one extendible reading on several classes of signed squares. We still lack a polynomial witness algorithm on the complete reduction, an unrestricted separation and an implication from the external premise $P=BQP$ in either direction. The new [reduction to weak prediction](branches/one-witness-from-the-average-over-forced-histories.md) changes what a reader would have to deliver on **every satisfiable input**. Nobody has constructed that reader.

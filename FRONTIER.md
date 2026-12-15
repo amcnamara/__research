@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:13 UTC · A missing affine colour on the short and long cycle
+
+[A missing affine colour on the short and long cycle](branches/which-affine-readings-on-a-ternary-cycle-can-miss-a-colour.md) covers exterior requests on the ordered short and long cycle. Six cells give exceptional affine directions, all resolved by the cubic test. A separate test is needed for interior colour requests or several simultaneous readings.
+
 ## December 15, 12:13 UTC · How far the trace rotation can go
 
 [Four additional qubits](branches/the-angle-limit-for-reading-a-trace-from-either-bell-score.md) lose each single-score inverse above the threshold. Whether the two scores together retain the trace there is a different problem. The boundary only constrains this particular circuit family.
