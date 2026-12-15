@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:47 UTC · Locating the parity that changes
+
+[A third pinned selector](branches/charging-a-parity-split-with-a-third-pinned-selector.md) can hide the useful rank gain from every proposed form. With four selectors another unpinned bit can enter the charge. A possible test is to project the public dependencies between two components onto their unpinned selector coefficients. A usable test must still work when some measured corners are absent from the hidden generating list. [Connected controls](branches/charging-a-parity-split-with-a-third-pinned-selector.md#connected-controls-for-component-depth) prevent the earlier private parts from simply splitting after two common pins.
+
 ## December 15, 07:45 UTC · What a shared failure pattern can hide
 
 [Identical signed reports](branches/preparing-a-signed-witness-from-the-failure-pattern-alone.md#connected-clauses-that-separate-the-two-models) at distances zero and one preclude Hogg’s distance phase here. Two overlap examples admit other exact phases. In the guarded family a sharp trace of $361/768$ when controls are hidden gives minus probability $509/1024$ overall. Unrestricted quantum SAT search lies outside the comparison.

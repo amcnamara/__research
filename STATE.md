@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:47 UTC · Three selectors at the hidden Horn deletion cost
+
+[The public parity search](branches/charging-a-parity-split-with-a-third-pinned-selector.md) now returns an original word or rules out all words when each endpoint component has at most three selectors and some hidden generating list has Horn deletion cost at most $k$. Two local affine probes suffice to justify the rank progress in the presence of a third pin. The search uses at most $3k$ binary splits along a path, with four proposals per node. This is a restricted witness algorithm. Both project objectives remain open.
+
 ## December 15, 07:45 UTC · A verified word from the failures alone
 
 [One report without the raw controls](branches/preparing-a-signed-witness-from-the-failure-pattern-alone.md) still attains certainty on the four-cycle and a shared pair of targets. In connected groups of nine fresh sites the raw controls allow certainty, while even joint quantum work using only the reported failures loses an exponential factor. The direct classical reader already finds the answer in every case.

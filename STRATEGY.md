@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:47 UTC · A rank gain that the search need not identify
+
+[Probe both signs of the first conflicting selector](branches/charging-a-parity-split-with-a-third-pinned-selector.md#how-the-pin-pays-for-both-children). When both affine children survive, take the coordinatewise minimum of their translated assignments in the clean component. Failure of this edit reveals a parity of selectors elsewhere that must have opposite values on the two children. The search itself uses only the original rows and budget. [Lean](lean/PayingForAThirdPinnedSelector.lean) verifies the sum and strict rank implications.
+
 ## December 15, 07:45 UTC · Price the simultaneous report table
 
 [Take the local Walsh quadratic forms](branches/preparing-a-signed-witness-from-the-failure-pattern-alone.md#the-hidden-branch) on the distinct reports, including the empty report shared by both target values. A positive diagonal upper bound tensors through unrestricted shared work. The hidden five-report optimum needs complex phases to beat fourth roots. A local inverse in each sector attains the verified probability.
