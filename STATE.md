@@ -1,6 +1,6 @@
 # Research state
 
-## December 14, 07:15 UTC · One public choice without evaluating common slacks
+## December 15, 07:15 UTC · One public choice without evaluating common slacks
 
 [Two adaptive parities](branches/four-stopping-costs-for-one-forced-public-bit.md) decide every signed planted and maximal input behind the previous bound. Three simultaneous parities are necessary and sufficient on the signed union. In the same public format, two independent set pairs force $`\Omega(n^3)`$ adaptive parity reads in expectation on each of the four outcome laws, even for a receiver unconstrained on flexible or dead choices. This input cost is polynomial. Both restricted receivers return verified witnesses on live arms.
 

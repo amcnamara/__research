@@ -1,6 +1,6 @@
 # Research strategy
 
-## December 14, 07:15 UTC · Count which product terms a single reply combines
+## December 15, 07:15 UTC · Count which product terms a single reply combines
 
 [The public slot comparison](branches/four-stopping-costs-for-one-forced-public-bit.md) charges two communication bits plus the mixed binary rank per reply. An ordinary parity has no mixed rank. A joint parity of paired products can answer the new forced question in one read with probability three quarters, but its implementation uses a linear scan of the private slots. Distinguish this stronger access from the complexity of a selected lift.
 

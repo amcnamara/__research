@@ -1,6 +1,6 @@
 # Research frontier
 
-## December 14, 07:15 UTC · What survives unrestricted products between the two banks
+## December 15, 07:15 UTC · What survives unrestricted products between the two banks
 
 [The four stopping laws](branches/four-stopping-costs-for-one-forced-public-bit.md) leave arbitrary quadratic replies open on the general public input. Try a third independent bank, charging each quadratic term to a player who sees its two inputs. A transfer from multiparty disjointness must work with the actual hard distribution and a single-bit output. A cheap query that uses all three owners would delimit the result.
 
