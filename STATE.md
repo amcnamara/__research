@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:35 UTC · Time a callable parity reader on its forced histories
+
+[Callable parity checks](branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) preserve verified extraction when every singleton reply is wrong and favorable answers take the longest. The delayed three-word table uses 99.38 percent of the signed loss allowance. Its unconditional verified probability exceeds 0.20474, even with zero among the labels.
+
 ## December 15, 11:31 UTC · Reordering the paired heads of a ternary tour
 
 [Permuting distant heads](branches/generating-the-ternary-circulation-space-after-permuting-distant-heads.md) on a cycle of short and long arcs restores the entire conserved span for every nonidentity permutation at gaps of three or more with no two-edge cut. Two compatible generators also answer actual three-reversal requests missed by a table of width ten.

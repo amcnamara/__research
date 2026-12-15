@@ -17566,3 +17566,9 @@ experiments/checking_the_permuted_ternary_heads_on_the_original_requests.py	947
 lean/PermutingTernaryHeads.lean	947
 decision/testing-what-a-single-ternary-request-misses-beyond-circulants	947
 passage/2aac1520ad7a8086	947
+branches/what-a-delayed-reply-costs-on-a-forced-public-history.md	947
+experiments/undoing_a_slow_reader_on_the_forced_history_distribution.py	947
+lean/StoppingAForcedParityReader.lean	947
+experiments/a_tight_delay_on_every_live_singleton.py	947
+decision/what-a-delayed-reply-costs-on-a-forced-public-history	947
+passage/3c397840ab19382b	947

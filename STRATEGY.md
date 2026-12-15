@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:35 UTC · Time a callable parity reader on its forced histories
+
+[Callable parity checks](branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) must keep the history, polarity, timeout flag and every other work register in the inverse. A fair fallback kills a delayed history in the clean amplitude. Taking a direct projection against the forced masks prices their probability once.
+
 ## December 15, 11:31 UTC · Reordering the paired heads of a ternary tour
 
 [Lift a circuit after identifying the permutation orbits](branches/generating-the-ternary-circulation-space-after-permuting-distant-heads.md#choosing-the-quotient-circuits). A circuit using all joins would close the endpoint constraints. Exchange it against another circuit meeting it in a path. A failure exposes a two-edge cut in the original graph.

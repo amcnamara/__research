@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Callable parity checks](../branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) test [the timed circuit](../experiments/undoing_a_slow_reader_on_the_forced_history_distribution.py) and [a single viable word](../experiments/a_tight_delay_on_every_live_singleton.py). [Lean clock inequalities](../lean/StoppingAForcedParityReader.lean). Family 947.
+
 Family 947. [Generate the conserved space of a ternary tour](../branches/generating-the-ternary-circulation-space-after-permuting-distant-heads.md) after a nontrivial permutation of widely separated heads.
 
 Family 885. [A large return through an earlier image](../branches/pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md) in the forward search without padding. [Signed replay](../experiments/pricing_a_return_to_the_blank_after_a_hidden_permutation_hit.py) and [Lean identities](../lean/SwapsWithAStoredImage.lean).

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:35 UTC · Time a callable parity reader on its forced histories
+
+[Callable parity checks](branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) still require a callable predictor. With a mandatory first tick, the deterministic cap $T$ can cost signed correlation $`(B-1)/T`$ for conditional budget $B$. This bound is sharp in the clean table test. It does not cover passive access.
+
 ## December 15, 11:31 UTC · Reordering the paired heads of a ternary tour
 
 [Compatibility of two words](branches/generating-the-ternary-circulation-space-after-permuting-distant-heads.md#an-actual-request-with-three-reversals) answers the joint request on growing grids with one tail at zero. Tests requiring three equal nonzero tails and affine offsets remain distinct. A full affine hull can still conceal a missing value.
