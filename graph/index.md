@@ -2,6 +2,8 @@
 
 Family 885. [One active parity](../branches/what-one-action-parity-can-save-on-the-returned-tag.md), [returned programs](../experiments/whitening_the_other_parity_after_a_tag_return.py), [Lean angle threshold](../lean/WhiteningTheOtherParity.lean). At most $`1/5`$ of each preserved pair can lie in its common blocks.
 
+[Pooled parity tests on dependent rows](../branches/one-batch-of-replies-for-all-pooled-parity-tests.md) preserve the rank weight with dependent witnesses, using $`O(H)`$ original observations. Family 947.
+
 Family 947. [Acquiring a count message](../branches/acquiring-count-advice-before-the-public-history.md), [two budgets and signed controls](../experiments/acquiring_count_advice_before_the_public_history.py) and [the stopping-time square sum](../lean/CountSignalScales.lean).
 
 Family 947. [Necessary requests in a cubic ternary refutation](../branches/how-many-pins-a-cubic-ternary-refutation-must-use.md) gives exact degrees three and four in the native and printed presentations. Both 105-request and 225-request minimum lists need every pin, including all four clauses of each padded unit.

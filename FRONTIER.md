@@ -4,6 +4,10 @@
 
 [The six-dimensional feedback comparison](branches/what-one-action-parity-can-save-on-the-returned-tag.md) leaves a reverse interval $`[0.4,0.5]`$ for arbitrary spectra. Can overlapping sufficient blocks of the two different pairs hide a shared component from the other parity's decoder? Keep all physical work and the actual receiver reference.
 
+## December 15, 13:43 UTC · One passive batch for all projections
+
+[Pooled parity tests on dependent rows](branches/one-batch-of-replies-for-all-pooled-parity-tests.md) still require the supplied replies and the external learner. The four-word plane admits a smaller weight $`25`$ by cancelling a fourth-order term against the triples. No general saving at large caps follows.
+
 ## December 15, 13:41 UTC · When count advice also carries addresses
 
 [A rare list of found locations](branches/acquiring-count-advice-before-the-public-history.md#what-changes-when-locations-can-be-sent) bypasses the two-level count-only price on bounded populations. The original count-free bound still holds after charging the sender to both clocks. It leaves a gap on unrestricted messages for all counts. Public signed clause inspection remains a distinct shortcut.

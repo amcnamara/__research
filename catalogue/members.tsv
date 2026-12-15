@@ -18059,6 +18059,12 @@ experiments/acquiring_count_advice_before_the_public_history.py	947
 lean/CountSignalScales.lean	947
 decision/acquiring-count-advice-before-the-public-history	947
 passage/8f37257475d3655c	947
+branches/one-batch-of-replies-for-all-pooled-parity-tests.md	947
+experiments/testing_the_pooled_coefficients_on_visible_rows.py	947
+experiments/reusing_a_passive_batch_at_both_signs_of_the_hash.py	947
+lean/OneBatchForPassiveParity.lean	947
+decision/one-batch-of-replies-for-all-pooled-parity-tests	947
+passage/4faebee598f0fd81	947
 branches/what-one-action-parity-can-save-on-the-returned-tag.md	885
 experiments/whitening_the_other_parity_after_a_tag_return.py	885
 lean/WhiteningTheOtherParity.lean	885

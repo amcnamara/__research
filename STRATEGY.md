@@ -4,6 +4,10 @@
 
 [Select on one preserved pair only](branches/what-one-action-parity-can-save-on-the-returned-tag.md#how-much-room-remains-for-the-other-parity). The other parity's states may lose orthogonality on projection. Their original supports are orthogonal, and whitening the physical marginal forces overlap with the remaining dimensions. The angular threshold is tight as a subspace inequality.
 
+## December 15, 13:43 UTC · One passive batch for all projections
+
+[Pooled parity tests on dependent rows](branches/one-batch-of-replies-for-all-pooled-parity-tests.md) work by choosing all matrices before the observations. The first good projection in a useful stream depends only on the matrices and the population law. The squared residual includes the factor $`1-a^2`$ at sign mean $a$.
+
 ## December 15, 13:41 UTC · Charge sparse sender tests together
 
 [The stopped sender proof](branches/acquiring-count-advice-before-the-public-history.md#one-stopped-sender-pays-across-the-scales) extracts a rare test from the receiver's early expenses. Two nearby count levels must separate at that probability scale. Summing squared norm changes using a common empty run charges each level without repeatedly billing the same calls. Short global searches before a final detection suppress misleading letters.
