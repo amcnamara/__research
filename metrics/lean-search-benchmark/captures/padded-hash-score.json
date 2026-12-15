@@ -1,0 +1,13 @@
+{
+  "id": "padded-hash-score",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Show on finite request sets that matching a planted old word after random padding guesses costs exactly as much as hitting its full planted extension, by a factor for the number of surviving completion choices.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-a-fixed-binary-hash-after-eliminating-the-free-source-bits",
+    "captured_at": "2026-12-15T12:27:38+00:00",
+    "head": "908e0c6d868459d1847fa1f206a487f791ac0bf5"
+  }
+}
