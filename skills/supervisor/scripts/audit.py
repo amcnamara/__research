@@ -97,6 +97,10 @@ def build_prompt(schedule, slot, status):
               "Use this existing research chat. Follow SUPERVISOR.md and AGENTS.md. "
               "Protect active investigations through routine checks. Use the current roster "
               "and reserve rules in SUPERVISOR.md if earlier prompts differ. ")
+    if schedule.get("ends_at"):
+        header += (f"The sprint ends at {schedule['ends_at']}. Skip prompts delivered after that time. "
+                   "Finish the signed evaluation within the window. Preserve unresolved obligations "
+                   "and report any demonstrated need for more staff or coordinators. ")
     if minute == 0:
         header += ("Compare OBLIGATIONS.md with the previous register revision. Separate changes "
                    "in the proof, novelty verdicts and full reduction coverage from ticket counts. "
@@ -125,6 +129,8 @@ def build_prompt(schedule, slot, status):
 
 
 def queue_run(schedule, slot, status):
+    if schedule.get("ends_at") and time.time() >= seconds(schedule["ends_at"]):
+        raise RuntimeError("dispatch deadline reached")
     result = subprocess.run(
         [schedule["codex"], "queue", "--thread", schedule["thread_id"], "--cd",
          schedule["working_directory"], "--resume", "--message", build_prompt(schedule, slot, status)],
@@ -182,6 +188,12 @@ def tick(schedule, window, state, now, queue, receipt_for):
     """Advance once under the runner lock. Only the caller reads the real board or queues."""
     run_id = schedule["run_id"]
     opens, closes = validate_window(run_id, window)
+    if schedule.get("ends_at"):
+        end = seconds(schedule["ends_at"])
+        if end <= closes:
+            raise ValueError("sprint must reserve time after the admission cutoff")
+        if now >= end:
+            return True
     if schedule["interval_seconds"] != INTERVAL:
         raise ValueError("expected the existing 900-second cadence")
     if now < opens:
@@ -195,6 +207,8 @@ def tick(schedule, window, state, now, queue, receipt_for):
         state.clear()  # The old run's cursor is never a basis for catch-up.
         state.update(run_id=run_id, opens_at=window["opens_at"], closes_at=window["closes_at"],
                      next_run_at=utc_stamp(max(first, latest)))
+        if schedule.get("ends_at"):
+            state["ends_at"] = schedule["ends_at"]
         save_state(state)
     previous_close = seconds(state["closes_at"])
     if seconds(state["opens_at"]) != opens or closes < previous_close:
@@ -245,7 +259,10 @@ def tick(schedule, window, state, now, queue, receipt_for):
 
 def bound_schedule():
     schedule = read_json(ROOT / "schedule.json")
-    schedule["run_id"] = read_json(BINDING)["run_id"]
+    binding = read_json(BINDING)
+    schedule["run_id"] = binding["run_id"]
+    if "ends_at" in binding:
+        schedule["ends_at"] = binding["ends_at"]
     return schedule
 
 
@@ -267,6 +284,11 @@ def supervise():
             if read_json(BINDING)["run_id"] != schedule["run_id"]:
                 return
             if state.get("run_id") == schedule["run_id"] and state.get("completed"):
+                return
+            if schedule.get("ends_at") and time.time() >= seconds(schedule["ends_at"]):
+                if state.get("run_id") == schedule["run_id"]:
+                    state["dispatch_stopped_at"] = utc_stamp(int(time.time()))
+                    save_state(state)
                 return
             try:
                 window = board_window(schedule)
