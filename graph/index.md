@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Compare prior exact girth and recover signed replacements](../branches/which-prescribed-girth-covers-survive-in-the-signed-print.md) using pairs of cycle columns and the local extension table.
+
 Family 947. [Exact incidence girth](../branches/preserving-every-cover-at-each-prescribed-even-girth.md) preserves every cover. [Planted alternatives](../lean/PlantedMatchingFirstMoment.lean) and [girth eight and ten](../experiments/testing_unique_matching_extensions_at_girth_eight_and_ten.py) test a substitution carrying supported probes, pair weights and ordinary polynomial calculus degree in both directions. The earlier November 28 proof already establishes the complexity classification.
 
 Family 885. [Receiver cost with local abort](../branches/charging-the-attempt-when-a-cubic-answer-can-abort.md), [two sign masses in Lean](../lean/TwoAcceptedSigns.lean) and [purified attempts](../experiments/counting_the_receiver_price_of_every_cubic_attempt.py). At rate $`1/64`$ the announced and private cases cost $`0.00936`$ and $`0.01532`$ bits at the same bias.

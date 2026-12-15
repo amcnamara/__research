@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:31 UTC · Recovering the high-girth copies on signed inputs
+
+[The prior proof and signed comparison](branches/which-prescribed-girth-covers-survive-in-the-signed-print.md) cover the November tables and the local controls. Arbitrary nested cuts still need incoming boundary choices tested and an irreducible graph can have no visible attachment.
+
 ## December 15, 08:28 UTC · Remove the visible three-edge separation
 
 Grant [exact girth and a bijection on covers](branches/preserving-every-cover-at-each-prescribed-even-girth.md). The 119 surviving probes on the impossible colour still lift and a pair table still excludes that colour. Seek a forced public choice on a graph with no nontrivial three-edge cut where both tests survive together. Require a verified word, then measure the degree needed to discard its rival. A larger copy with the same boundary cannot distinguish those hypotheses.

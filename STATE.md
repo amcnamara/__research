@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:31 UTC · Recovering the high-girth copies on signed inputs
+
+[Two-edge cuts on the rare rows](branches/which-prescribed-girth-covers-survive-in-the-signed-print.md) suffice on both finite prescribed-girth constructions. At 30,870 and 70,560 clauses the 126 pieces are recovered without labels and the smaller cubic calculation gives all 35 underlying covers. Each cover has independently five signed lifts per third-shore group.
+
 ## December 15, 08:28 UTC · What survives an exact girth requirement
 
 [The matching substitution](branches/preserving-every-cover-at-each-prescribed-even-girth.md) gives one extension per cover at each fixed even incidence girth at least eight. The [November 28 proof](https://github.com/kolinhuang0427/open-math-results/blob/4b2f97a9d9ae2fe971a91fdbc8f9bf414ed4acff/targets/docker-2611.31145-cubic-3con-3dm-girth/PROOF.md) already gives the parsimonious classification. Our separate planting preserves supported singletons, nonnegative pair feasibility and ordinary polynomial calculus on old queries at every degree cap of at least two. The 42-element controls lift to 6,174 and 14,112 triples with the same 13, zero and 22 extensions. The input may still expose the parts by three-edge cuts.

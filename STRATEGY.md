@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:31 UTC · Recovering the high-girth copies on signed inputs
+
+[Look for repeated columns](branches/which-prescribed-girth-covers-survive-in-the-signed-print.md#a-public-test-using-two-of-the-three-shores) in the binary cycle space on the rare rows. At a fixed local size cap, check each candidate layer for one extension at each equal boundary value. The 42-element examples drop from 280 or 154 parity coordinates to 28.
+
 ## December 15, 08:28 UTC · Check both directions of a substitution
 
 For an exact-one reduction, try subtracting the internal sums of two colours to equate the ports before solving for any private variable. A return substitution by constants and signed literals then [transports proofs and relaxations](branches/preserving-every-cover-at-each-prescribed-even-girth.md#what-a-choice-of-port-costs) at their original degree. Check auxiliary word counts separately. Also follow tracker flags through to the linked commit. The November 28 precursor to this control already covers the decision and counting claim.
