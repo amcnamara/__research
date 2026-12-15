@@ -17595,3 +17595,10 @@ lean/ConditioningAPassiveParity.lean	947
 experiments/check_passive_masks_and_the_public_noise_test.py	947
 decision/testing-independent-samples-of-forced-replies-with-the-activated-verifier-visible	947
 passage/5d3c5ce292b53970	947
+branches/which-three-reversed-ternary-values-must-stay-nonzero.md	947
+experiments/reading_three_unavoidable_reversals_on_a_ternary_chart.py	947
+experiments/checking_all_minimum_triples_on_the_original_signs.py	947
+experiments/routing_an_unavoidable_equal_triple_through_switches.py	947
+lean/ThreeOppositeTernaryReadings.lean	947
+decision/choosing-an-original-ternary-arc-with-three-unavoidable-reversals	947
+passage/6294074c20ea0160	947

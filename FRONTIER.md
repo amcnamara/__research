@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:37 UTC · Reading without a common centre
+
+[The simultaneous support test](branches/which-three-reversed-ternary-values-must-stay-nonzero.md) uses a centre that satisfies every local equality. When none exists, changing frames can move the offsets. Determine which actual ternary readings survive on the original signed print, even when conservation permits all three.
+
 ## December 15, 11:35 UTC · Retaining information from the hash
 
 [The measured comparison](branches/passive-parity-examples-with-the-verifier-in-view.md) leaves open how much seed information must survive before the mask arrives. Price extra copies, shared entanglement and any witness search explicitly. Keep simultaneous public access as a control.

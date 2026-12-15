@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:37 UTC · Three compulsory equal deviations
+
+[All minimum triples](branches/which-three-reversed-ternary-values-must-stay-nonzero.md) can be tested together. On a 720-clause request the sole exterior word makes all three reversals nonzero, even after any minimum switching. This remains true when two links are routed through a growing switch torus. Both output orders work and require different minimum supports.
+
 ## December 15, 11:35 UTC · Which parity is measured
 
 [Independent examples](branches/passive-parity-examples-with-the-verifier-in-view.md) for a nominated word encode its whole nonlinear tag with the verifier public. On the training source an affine rule can miss a forced sign even when the label noise is fixed. At four source bits the best mean affine correlation is $`2135/4096`$. Three Lean inequalities and the signed controls passed. No general learner follows.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Three reversed readings](../branches/which-three-reversed-ternary-values-must-stay-nonzero.md) include an unavoidable nonzero triple, a movable one, and a signed witness through an inserted switch torus.
+
 Family 947. [A public verifier with passive examples](../branches/passive-parity-examples-with-the-verifier-in-view.md) separates ordinary affine label simulation from the coded source, checking all $65536$ small mask tables. The fresh hash matters even on easily solved sources with many witnesses. No general noisy parity reduction is supplied.
 
 Family 885. [Short circuits for two maximally entangled questions](../branches/playing-two-maximally-entangled-questions-from-short-gates.md) use the position itself as a small game. [Placement, phase and occurrence tests](../experiments/playing_two_unitaries_at_a_coherent_random_position.py) · [Five scalar bounds](../lean/CoherentPositionScore.lean).

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The first triple](which-three-reversed-ternary-values-must-stay-nonzero.md) can have equal nonzero readings while another minimum switching exposes a zero on the same physical word. A separate 720-clause trial forces the equal case in every switching of minimum size.
+
 [A shared quantum position](playing-two-maximally-entangled-questions-from-short-gates.md) suffices to implement both limiting bias values to inverse-polynomial loss from unitary gate lists acting on one side. Both parties keep every failed phase comparison in the score.
 
 [A saved image](pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md) lets the blank and marked histories agree on one output after $k$ signed calls. The next overlap loss can reach order $`\sqrt{k}/d`$ even with averaged marked input mass below $1/d$. The total loss on these calls remains small for $`k=o(d)`$.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:37 UTC · Test every minimum switching
+
+[Collect the union of the minimum triples](branches/which-three-reversed-ternary-values-must-stay-nonzero.md) before deciding that an equal nonzero triple is unavoidable. A single bit in the boundary table tracks that union. For a recovered two-colour region, route after checking its unordered pair on the core. The two assignments along the longer and shorter routes can both pass the requested literal.
+
 ## December 15, 11:35 UTC · Charge the hash on a fresh question
 
 [The passive comparison](branches/passive-parity-examples-with-the-verifier-in-view.md) bounds each small-hull coefficient weight by $`2/M`$ with $M$ solutions. Parseval excludes even arbitrary mask rules ignoring the new hash on wide sources. Joint binary elimination succeeds on the disjoint parity triples. The layout order alone imposes no separation of information.
