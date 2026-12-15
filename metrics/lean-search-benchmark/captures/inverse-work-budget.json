@@ -1,0 +1,13 @@
+{
+  "id": "inverse-work-budget",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a trajectory whose positive and negative exponent masses start at zero, every change of sign region on a forward step increases positive minus negative. On an inverse step the change is reversed. Assuming the total nonzero weight is at most twice the maximum overlap deficit, show total crossings at most (2+8R) times the deficit, charge the deficit by the empty traffic using Cauchy, and prove a uniform lower guarantee for the repeated batch recursion.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-scarce-inverse-calls-in-a-signed-work-search",
+    "captured_at": "2026-12-15T10:16:21+00:00",
+    "head": "10833a32fdef64cfeec207f6a24bef81d5c4ff60"
+  }
+}
