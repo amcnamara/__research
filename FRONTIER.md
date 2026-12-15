@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:59 UTC · Separate exposure from computation
+
+[Direct inspection](branches/which-word-survives-the-mixed-public-hash.md#the-signed-input-and-the-reader) bypasses the small exposure on a signed cross. Check whether a candidate preservation statement requires an answer on every input, a typical old witness or a specified survivor in a supplied bucket. The mixed-hash aggregate conclusion alone covers only recovery of some witness.
+
 ## December 15, 13:58 UTC · Proof degree on ordered ternary strips
 
 [Proof degree on ordered ternary strips](branches/when-one-colour-indicator-reduces-the-degree-on-ordered-strips.md) gives an upper bound of $`1+\max(5+2b,3b)`$ for rejection after at most $b$ omissions per boundary once the reversed pair is fixed, including the cost of discharging that choice. Any further comparison needs a genuine cost beyond this bound or a loss of information when boundary data are compressed. Fixed length seven keeps bounded transverse width.

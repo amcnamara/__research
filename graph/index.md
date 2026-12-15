@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A center of a translated cross](../branches/which-word-survives-the-mixed-public-hash.md) can be exponentially less likely than a uniformly chosen witness to survive a forced mixed history. The signed source reveals the same center in polynomial time.
+
 Family 947. [Proof degree on ordered ternary strips](../branches/when-one-colour-indicator-reduces-the-degree-on-ordered-strips.md) is exactly three for the native options and four on signed clauses. At length seven, the scalar cubic calculus rejects either wrong trial yet misses the direct answer. The complement of one horizontal zero indicator recovers it.
 
 Family 885. [A stopping rule and two pencils](../branches/where-the-two-square-tests-stop-on-entangled-pencils.md), [exact checks and physical qubit](../experiments/where_two_local_squares_stop_on_entangled_pencils.py), [Lean square tests](../lean/KernelOfAMatchedSquare.lean). Opposition of the two diagonal contributions leaves an obstruction even with arbitrary fixed blocking.

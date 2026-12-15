@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:59 UTC · A rare center in a frequently forced question
+
+[Translated signed crosses](branches/which-word-survives-the-mixed-public-hash.md) have $M$ solutions. On balanced grids, given forcing the chance to retain the particular center is $`\Theta(1/M^2)`$ under the nested mixed law and $`\Theta(1/M)`$ on the older joint binary hash. On $31126122$ solutions the first probability is over six million times below the uniform share. Direct clause inspection still finds the old center.
+
 ## December 15, 13:58 UTC · Proof degree on ordered ternary strips
 
 [Proof degree on ordered ternary strips](branches/when-one-colour-indicator-reduces-the-degree-on-ordered-strips.md) separates rejecting two proposed colours from deriving the third. Scalar cubic closure stops at 1,246 of 1,540 dimensions on the seven-column base, with the answer outside. An affine assignment on each extra ordinary strip preserves that obstruction. Reusing one existing option gives degree three directly. Both 45,900-clause layouts select only colour two after 220 requests. The main proof is unchanged.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:59 UTC · Price the specified witness and the denominator separately
+
+[Distinct singleton and triple sums](branches/which-word-survives-the-mixed-public-hash.md#a-hull-bound-for-growing-buckets) survive true power-tag dependencies. The cubic affine-hull lower bound lets both width sums converge. For any blind union of $r$ rectangles on an $`X\times Y`$ grid, averaged joint center and force probability is at most $`r/(XY)`$. Translated matchings attain it when they fit.
+
 ## December 15, 13:58 UTC · Proof degree on ordered ternary strips
 
 [Proof degree on ordered ternary strips](branches/when-one-colour-indicator-reduces-the-degree-on-ordered-strips.md) shows how to retain just the polynomials needed through a repeated segment. The projected two-column spaces survive every even repetition. Keep the square of the incoming upper horizontal on the first ordinary strip when the scalar calculation loses the answer. It is already the complement of an original option.
