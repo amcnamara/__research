@@ -28,6 +28,12 @@
 
 [Using a noisy Gram matrix](branches/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank.md#estimate-the-subspace-in-coordinates-of-sampled-states) charges the relative phases and needs no separation of successive eigenvalues. A positive shift in the phase argument controls reports orthogonal to the fit. Preparing the chosen direction again and undoing it are charged at each use. Even without a fit, averaging a product of randomly chosen reflections gives a weaker conversion with the same original verifier.
 
+## December 15, 09:00 UTC · Demand one joint extension
+
+Use the [one-path parity result](branches/finding-one-cover-when-colour-choices-grow-exponentially.md) when full matching parity forces each residual circle to balance. When two path errors can cancel, require one partition meeting every prescription and check its word against the original clauses. A feasible matching for each prescribed edge separately leaves this step open. Give the [literal proof test](branches/before-counting-a-signed-colour-once.md) exactly the rows used by the solver and identify where they came from. A restriction on a proof of one intermediate row has no force against a solver that skips it.
+
+For [one interactive simulation](branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md), track the overlap on the entire purification, use the same contraction in both orientations and charge each reflection. Keep a separate account of dimension and local preparation before invoking a computational class. No communication estimate alone supplies that bound.
+
 ## December 15, 08:59 UTC · Separate only wrong answers
 
 [Pinch wrong outcomes](branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md#pinching-and-retaining-the-correct-and-rejected-directions-together) before moving the bounded commutator. The left polar decomposition compares correct and rejected directions together. At zero actual error the entire fitted wrong mass comes from the squared vector change. Even a small positive error changes the accounting.
