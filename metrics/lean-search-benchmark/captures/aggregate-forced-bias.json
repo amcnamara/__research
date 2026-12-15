@@ -1,0 +1,13 @@
+{
+  "id": "aggregate-forced-bias",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For each bucket let f be its fraction of forced masks, a the unconditioned signed score on these masks and b the probability of verified Fourier extraction. If a² ≤ f b, aggregate across all histories by a fixed tangent, costing the total forced fraction once. Include signed contamination from discarded buckets.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/extracting-a-witness-from-average-bias-over-all-forced-public-histories",
+    "captured_at": "2026-12-15T11:14:10+00:00",
+    "head": "76dc8be219024c43ef96f66eb1db2443dc3dbaa5"
+  }
+}
