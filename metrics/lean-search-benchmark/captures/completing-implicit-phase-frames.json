@@ -1,0 +1,13 @@
+{
+  "id": "completing-implicit-phase-frames",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For block-diagonal filtered transformations on matched spectral groups, charge drops in normalized residual by average curvature of log det(I+T*T). Use a bound on directional curvature from the product of opposite left and right residual masses, removing their rank imbalance. Prove that polynomially many moves suffice, controlling the polar implementation by a clipped Hermitian spectrum.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/playing-two-succinct-bell-questions-without-prior-entanglement",
+    "captured_at": "2026-12-15T11:53:11+00:00",
+    "head": "9e475f3f50a58849efda51a2ba3e0e1304bc9db8"
+  }
+}
