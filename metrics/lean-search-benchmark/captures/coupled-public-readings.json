@@ -1,0 +1,13 @@
+{
+  "id": "coupled-public-readings",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Commuting square-zero homogeneous maps of degree one and a larger degree, both exact below b. Modulo the higher operator the letter remains exact below b, and modulo the letter the higher operator is exact below b minus one. Use to commute a linear equation through any regular sequence without paying once per term.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/obtaining-a-signed-advantage-from-public-gates-on-the-joint-law",
+    "captured_at": "2026-12-15T22:55:29+00:00",
+    "head": "54d68b21ed5c433d71c746e5c68d888166f0d01c"
+  }
+}
