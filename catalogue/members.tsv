@@ -16933,3 +16933,9 @@ experiments/check_conflict_first_splits_with_one_hole_per_parity_component.py	94
 experiments/check_connected_parity_arms_before_component_decomposition.py	947
 decision/seeking-a-width-free-split-with-one-deleted-endpoint-per-component	947
 passage/937badddb4e7f34f	947
+branches/the-information-price-of-a-weak-late-answer-at-expected-cost.md	947
+experiments/charging_active_queries_in_a_tilted_late_response.py	947
+lean/WeakLateQueryClock.lean	947
+experiments/check_late_queries_with_an_abrupt_measured_stop.py	947
+decision/pricing-a-weak-late-answer-under-the-actual-expected-query-clock	947
+passage/16201fc6414340f9	947

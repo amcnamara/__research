@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:48 UTC · Include measured duration in the information test
+
+[Charge both live prefix vectors](branches/the-information-price-of-a-weak-late-answer-at-expected-cost.md#control-of-both-live-vectors) at each query. Permanent stop records exclude cross terms with the inactive subspace. The real part of the transformed count then absorbs the charge while a decreasing similarity gives the binary entropy rate. Test the capped duration itself before comparing actual answers on any pair of types.
+
 ## December 15, 08:47 UTC · Try replacing a component before branching on any site
 
 [Keep a crossing obligation unless the exterior factor vanishes on the affine space](branches/removing-components-before-guessing-hidden-parity-sites.md#safe-replacements). Every component disjoint from the hidden deletions admits this local replacement by unit propagation. In the others, try removing one entire selector arm at a time from the measured product span. If each removal at a site costs rank, the site is deleted in every promised list. [Lean](lean/JoiningParityProbesOnSharedBits.lean) checks why separate affine probes on the shared bits can still miss an exponential tree under the earlier policy.

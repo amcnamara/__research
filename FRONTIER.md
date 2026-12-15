@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:48 UTC · Interference with a skipped query
+
+[On the signed controls](branches/the-information-price-of-a-weak-late-answer-at-expected-cost.md#abrupt-and-interfering-controls) two paid positions with squared active amplitudes totaling $`1/128`$ yield correlation above $`0.062`$ by interference. This invalidates the measured estimate for that weighted charge. Price the off-diagonal terms when the reader also has retained quantum information and can choose the active amplitudes from it.
+
 ## December 15, 08:47 UTC · Which selector choices can be inferred jointly?
 
 [Individual rank tests](branches/removing-components-before-guessing-hidden-parity-sites.md#a-rank-still-unpaid) can leave $`3m+2`$ independent selector guesses even at budget three on $m$ repeated parts. Greedy already solves that example. A deletion-only bound needs either a way to choose among jointly dispensable signs or a completion proof that avoids naming them. Test a closed list where greedy fails before using a growing rank as evidence of a search barrier.

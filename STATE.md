@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:48 UTC · The cost of weak answers when the reader can stop early
+
+[At measured mean](branches/the-information-price-of-a-weak-late-answer-at-expected-cost.md) $`o(\beta A)`$ an independent uniform request of correlation $`\beta`$ needs $`(1-o(1))r[1-H_2((1+\beta)/2)]`$ retained bits of information about $r$ independent inputs, even as $`\beta`$ vanishes. Here $A$ is the adversary scale of the two prescribed laws. On the four public history types each mean must separately be $`\Omega(\beta A)`$ at $`o(r\beta^2)`$ information. The solver pays for every physical invocation.
+
 ## December 15, 08:47 UTC · One hidden Horn deletion per parity component
 
 [Safe component replacements and two separate rank tests](branches/removing-components-before-guessing-hidden-parity-sites.md) reduce a connected family at width $25$ from $1024$ and $1025$ earlier search nodes to six and eight cases. On this promise, if every pending component has one selector with both signs separately necessary, at most $`2^k`$ cases suffice at deletion budget $k$. A measured residual rank enters the time bound in general. The result concerns a witness algorithm on the paired readings. Neither project objective changes.
