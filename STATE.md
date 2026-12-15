@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:59 UTC · A missing terminal pair at degree three
+
+[A missing terminal pair at degree three](branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md) costs four on the printed clauses and three on the exact incidences and slopes after a request. Before pinning, the absent joint indicator needs degree four on slopes. Ten signed trials through 6,930 clauses give two real words and one exclusion apiece.
+
 ## December 15, 09:58 UTC · A finite bound for local signs near unit quantum XOR bias
 
 [Alternating matrix words](branches/alternating-matrix-words-give-local-signs-near-unit-bias.md) give an explicit dimension-independent estimate for the remaining near-unit quantum XOR comparison. With common-list bias at least $`1-\delta`$, unentangled local signs lose at most $`\exp(-\Omega(\sqrt{\ln(1/\delta)}))`$ as the gap tends to zero. This independently checks the tracial argument.

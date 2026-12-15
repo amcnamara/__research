@@ -17204,3 +17204,9 @@ experiments/returning_along_alternating_matrix_words_in_a_quantum_xor_game.py	88
 lean/AlternatingCornerGain.lean	885
 decision/alternating-matrix-words-give-local-signs-near-unit-bias	885
 passage/24c1d35eb1a9cf36	885
+lean/MissingTerminalPair.lean	947
+experiments/a_missing_pair_in_the_cubic_ternary_space.py	947
+experiments/reading_the_joint_colour_proof_on_signed_chains.py	947
+branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md	947
+decision/detecting-a-missing-terminal-pair-by-ternary-polynomial-calculus	947
+passage/cab2cad8d89fdf44	947

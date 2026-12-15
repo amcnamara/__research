@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:59 UTC · A missing terminal pair at degree three
+
+[A missing terminal pair at degree three](branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md) follows from the signed incidence algebra before gluing. Both cubic spaces have nullity 44, but restriction to quadratic monomials preserves it only on incidences. Use that injectivity check before recursive extraction. Joining through an exact middle sum costs degree three.
+
 ## December 15, 09:58 UTC · A finite bound for local signs near unit quantum XOR bias
 
 [Alternating matrix words](branches/alternating-matrix-words-give-local-signs-near-unit-bias.md) can be combined in a single signed sum. Keep both adjoint discrepancies on the same purification. Sum the squares over all indices before applying a singular-value cutoff. The number of words affects enumeration time but does not multiply the error.

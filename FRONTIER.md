@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:59 UTC · A missing terminal pair at degree three
+
+[A missing terminal pair at degree three](branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md) gives a benchmark for the eleven-square example. Test whether new ternary probes can select a verified witness there without enumerating all independent line choices. A growing piece may lose injectivity on the lower monomials.
+
 ## December 15, 09:58 UTC · A finite bound for local signs near unit quantum XOR bias
 
 [Alternating matrix words](branches/alternating-matrix-words-give-local-signs-near-unit-bias.md) still require a path length that grows when the missing mass shrinks. A single shift hits only at length 65 with initial deficit $`1/65`$. A power bound would require controlling the accumulation of discrepancy across successive improvements or bypassing those steps.

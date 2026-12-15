@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A missing terminal pair at degree three](../branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md) composes across arbitrarily many balanced pieces. Read all 44 completions by splitting the cubic incidence space, charge degree four on the original signed SAT file.
+
 [Alternating matrix words](../branches/alternating-matrix-words-give-local-signs-near-unit-bias.md) replace the qualitative discrepancy threshold by a dimension-free finite estimate on the original local spaces. The proof uses both row and column bounds on each list. Family 885.
 
 Family 947. [Construct five ternary terminal pairs](../branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md) and pass the exact zero indicator across a growing circulant.
