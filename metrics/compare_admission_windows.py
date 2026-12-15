@@ -1,9 +1,9 @@
 """Elapsed times for whole admission cohorts. Uses the local board read-only."""
+import sqlite3
+import subprocess
 from argparse import ArgumentParser
 from pathlib import Path
-import sqlite3
 from statistics import median
-import subprocess
 from time import time
 
 
@@ -36,15 +36,19 @@ def cohort(db, name, seconds, now):
     }
 
 
+def board_path():
+    root = Path(subprocess.check_output(
+        ['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+        cwd=Path(__file__).resolve().parent, text=True).strip()).parent
+    return root / '.tasks/research/tickets.sqlite3'
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("windows", nargs="+")
     parser.add_argument("--minutes", type=int, default=120)
     args = parser.parse_args()
-    root = Path(subprocess.check_output(
-        ['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'],
-        cwd=Path(__file__).resolve().parent, text=True).strip()).parent
-    board = root / '.tasks/research/tickets.sqlite3'
+    board = board_path()
     with sqlite3.connect(board.as_uri() + '?mode=ro', uri=True) as db:
         db.execute('BEGIN')
         now = int(time())
