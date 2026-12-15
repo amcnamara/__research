@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A fixed mixer on signed clauses](using-a-fixed-verifier-mixer-after-erasing-the-report-work.md) gives exact success one with the original work. Replacing that work by a phase of the reported failures and a fixed state at the mixer loses a sharp factor asymptotic to $`\pi/(4D)`$ in work dimension $D$. Reports equal at a hidden control eliminate every spare accepted work label. A redesigned mixer already restores certainty on the same examples.
+
 [Simulating a quantum interaction on its full purification](implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md) charges every coherent reflection. The hard input activated by two identical rare tags forces exponential communication in the information divided by squared error. The simulation bound allows arbitrarily costly local computation and does not prepare a signed witness.
 
 [The middle colour at 39 edges](a-false-colour-with-signed-and-nonnegative-pair-weights.md) has no cover. A common nonnegative pair matrix admits signed integer support on every positive row and even admits a symmetric integer mate. At 48 edges only the separate probes are certified on the indicated support. In both cases the binary cubic reader lists all covers.
