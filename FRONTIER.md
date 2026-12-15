@@ -4,6 +4,10 @@
 
 [Removing the wire](branches/a-fixed-quantum-wire-over-many-separable-memories.md) allows the geometric estimate even on entangled physical inputs. At unit complex correlation without a perfect common bit, extending the fixed-qubit conclusion to an entangled physical density still needs a replacement for the single-edge restrictions.
 
+## December 15, 11:35 UTC · A missing equation inside an implication chain
+
+[Halving the chain](branches/bisecting-the-remaining-implications-on-a-hidden-parity-presentation.md) relies on a local spanning property. If a block is deficient, can the previously bounded union of its sites pay for every retained arc from that block, even when the two issuing blocks are full?
+
 ## December 15, 11:35 UTC · Time a callable parity reader on its forced histories
 
 [Callable parity checks](branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) still require a callable predictor. With a mandatory first tick, the deterministic cap $T$ can cost signed correlation $`(B-1)/T`$ for conditional budget $B$. This bound is sharp in the clean table test. It does not cover passive access.

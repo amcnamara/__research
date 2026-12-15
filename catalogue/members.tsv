@@ -17572,6 +17572,12 @@ lean/StoppingAForcedParityReader.lean	947
 experiments/a_tight_delay_on_every_live_singleton.py	947
 decision/what-a-delayed-reply-costs-on-a-forced-public-history	947
 passage/3c397840ab19382b	947
+branches/bisecting-the-remaining-implications-on-a-hidden-parity-presentation.md	947
+experiments/bisecting_the_residual_implications_of_hidden_parity_gates.py	947
+lean/HiddenArcsAfterDisablingFreeParityProducts.lean	947
+experiments/check_many_unlocated_deletions_on_two_linked_parity_paths.py	947
+decision/paying-for-many-pairs-of-hidden-deletions-without-enumerating-their-locations	947
+passage/a6fd92876db6e342	947
 branches/a-fixed-quantum-wire-over-many-separable-memories.md	885
 experiments/a_qubit_across_nonorthogonal_product_memories.py	885
 lean/TwoPriorsAtOneWire.lean	885

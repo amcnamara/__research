@@ -4,6 +4,10 @@
 
 [A fixed wire](branches/a-fixed-quantum-wire-over-many-separable-memories.md) on any number of copies of a finite separable input without a perfect common bit converts true vector error $e$ to independent squared error $`O_{\rho,m}(e^{1/4}(1+\log(1/e))^{5/4})`$. The two prior entangled states may have arbitrary finite sizes. This rules out a qubit compression retaining constant separation in the earlier binary experiment.
 
+## December 15, 11:35 UTC · No cap on deletions inside one component
+
+[The parity witness search](branches/bisecting-the-remaining-implications-on-a-hidden-parity-presentation.md) allows any distribution of $k$ hidden deletions on paired readings with zero affine part and bounded monomial order $d$. Its fixed-parameter cost is $`(4d+6+2\lfloor\log_2(2n)\rfloor)^k`$ times polynomial work for $n$ old sites. A $127$-site conflict with one deletion takes five midpoint tests on the positive pin and one on the negative control.
+
 ## December 15, 11:35 UTC · Time a callable parity reader on its forced histories
 
 [Callable parity checks](branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) preserve verified extraction when every singleton reply is wrong and favorable answers take the longest. The delayed three-word table uses 99.38 percent of the signed loss allowance. Its unconditional verified probability exceeds 0.20474, even with zero among the labels.

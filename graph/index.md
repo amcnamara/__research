@@ -2,6 +2,8 @@
 
 Family 885. [Separable inputs with a fixed wire](../branches/a-fixed-quantum-wire-over-many-separable-memories.md), [two priors](../experiments/a_qubit_across_nonorthogonal_product_memories.py), [alternating overlap path](../experiments/conditioning_on_one_overlap_edge_of_two_separable_memories.py), [Lean weights](../lean/TwoPriorsAtOneWire.lean). The transfer is uniform in the number of copies.
 
+Family 947. [Bisecting the remaining implications](../branches/bisecting-the-remaining-implications-on-a-hidden-parity-presentation.md) gives [a search](../experiments/bisecting_the_residual_implications_of_hidden_parity_gates.py) with no bound on deletions per endpoint component. [Lean](../lean/HiddenArcsAfterDisablingFreeParityProducts.lean) checks the hidden reachability step. [The controls](../experiments/check_many_unlocated_deletions_on_two_linked_parity_paths.py) exhibit an extra measured arc before removing forced vertices and an earlier refusal on $79071$ physical equations.
+
 [Callable parity checks](../branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) test [the timed circuit](../experiments/undoing_a_slow_reader_on_the_forced_history_distribution.py) and [a single viable word](../experiments/a_tight_delay_on_every_live_singleton.py). [Lean clock inequalities](../lean/StoppingAForcedParityReader.lean). Family 947.
 
 Family 947. [Generate the conserved space of a ternary tour](../branches/generating-the-ternary-circulation-space-after-permuting-distant-heads.md) after a nontrivial permutation of widely separated heads.
