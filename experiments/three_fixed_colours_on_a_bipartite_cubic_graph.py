@@ -71,6 +71,7 @@ def rainbow(E,ids,log=None,*,rounds=None):
     """
     if log is None:
         log = []
+    supports = []
     for k,e in enumerate(ids):
         no = set(ids)-{e}
         turn = 0
@@ -107,4 +108,42 @@ def rainbow(E,ids,log=None,*,rounds=None):
                 break
             no.update(delete)
             log.append(("delete",k,turn,tuple(delete)))
-    return None
+        supports.append(U)
+    return merge(E,ids,supports,log)
+
+
+def merge(E,ids,supports,log):
+    """All singleton and binary choices must admit one common assignment."""
+    from implication_pair_selection import solve_binary
+    from itertools import combinations
+    domains = [[c for c,S in enumerate(supports) if e in S] for e in range(len(E))]
+    unseen = [i for i,t in enumerate(domains) if len(t)==0]
+    if unseen:
+        log.append(("missing-edge",tuple(unseen)))
+        return False
+    G = [[] for _ in range(len(E)*2//3)]
+    for i,(u,v) in enumerate(E):
+        G[u].append(i)
+        G[v].append(i)
+    # A one-element list uses position zero. Clauses forbid a shared
+    # endpoint from choosing the same colour on both occurrences.
+    binary = [len(S)<=2 for S in domains]
+    pairs = []
+    for row in G:
+        for e,f in combinations(row,2):
+            if binary[e] and binary[f]:
+                for i,x in enumerate(domains[e]):
+                    for j,y in enumerate(domains[f]):
+                        if x==y:
+                            pairs.append(((e+1)*(1-2*i),(f+1)*(1-2*j)))
+    X = solve_binary(len(E),pairs,[-(e+1) for e,D in enumerate(domains) if len(D)==1])
+    if X is None:
+        log.append(("binary-conflict",sum(binary),len(pairs)))
+        return False
+    if not all(binary):
+        log.append(("outside",binary.count(False)))
+        return None
+    ans = [D[int(e+1 in X)] for e,D in enumerate(domains)]
+    assert [ans[x] for x in ids]==[0,1,2] and all(len({ans[x] for x in R})==3 for R in G)
+    log.append(("binary",len(E)))
+    return ans
