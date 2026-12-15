@@ -40,6 +40,12 @@
 
 [Compress with the actual file label](branches/when-the-erased-activation-sector-has-vanishing-weight.md#common-leakage-for-two-states) on both states. Equality of mean leakages preserves the difference of their coherences. Averaging active projections across parity requests before compressing restores the leading coefficient at small gap without a spectral floor.
 
+## December 15, 10:00 UTC · Preserve the requested reading
+
+The [cut solver](branches/choosing-ternary-square-readings-across-two-edge-cuts.md) can carry a joint pair through a chain and still reject when both individual ends look feasible. Its exponential cost is in the size of a remaining piece. Spend the next constructive test on a genuine pin inside one large piece. At 990 clauses a [direct count](STATE.md#december-15-1000-utc--which-requested-choices-survive-the-cuts) rules out all independent line choices for either of two feasible requests. Require a public word checked on every original clause or an exclusion valid for every completion. Grant the later two-junction and affine-piece readers before claiming another obstruction.
+
+Keep the genuine deletion parameter in the parity route. Keep the finite local-sign comparison as an independent result. For any transfer to SAT, charge acquisition, preparation, all queries and the final verification on the same input. The six-block Hall and distance-eight stops remain in force. The conditional and unconditional objectives are unchanged.
+
 ## December 15, 10:00 UTC · Test whether a parity failure fixes both sites
 
 [At two sites](branches/two-parity-selectors-and-one-shared-passive-site.md#two-sites-give-binary-implications), a wrong parity prescribes the two disabling values in the other pair. Use binary implications for its parity and exclude simultaneous requests for different words. A passive site can instead transmit equality conditional on a third bit.
