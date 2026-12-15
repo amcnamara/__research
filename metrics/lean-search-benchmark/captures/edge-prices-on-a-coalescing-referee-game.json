@@ -1,0 +1,13 @@
+{
+  "id": "edge-prices-on-a-coalescing-referee-game",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For label pairs with nonnegative vector amplitudes x,y and overlap 1−rho, n positive, certify the lower charge n²(x²+y²−2(1−rho)xy) ≥ n(a*x²−b*y²) whenever |a|,|b|≤n*rho, using full mismatch cost. On agreeing labels certify 2*n*x*u*(x−y) ≤ n²*(x−y)^2+x²*u². Prove the reduction from unrelated local isometry entry moduli to their doubly stochastic average, and sum the two edge inequalities to bound signed test discrepancy by price.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-rank-one-error-when-two-referee-labels-merge",
+    "captured_at": "2026-12-15T10:51:51+00:00",
+    "head": "1ea9423bc5740cffda420bc86c2483e92bf8392f"
+  }
+}
