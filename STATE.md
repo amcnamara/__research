@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:38 UTC · The double edge behind two missing colours
+
+[The double edge behind two missing colours](branches/two-parallel-edges-explain-the-missing-interior-colours.md) gives exactly two forced absences on both 3,420-clause prints with full exterior coverage. The local proof costs degree two even in the free positive coordinates. Moving the reversals restores a witness for the same request on each signing.
+
 ## December 15, 12:36 UTC · A common frame for separate ternary requests
 
 [Through ten simple four-edge-connected cells](branches/one-pairing-for-many-separate-ternary-requests.md), each chart with four unavoidable reversals has one minimum switching that covers every feasible individual exterior request. At ten cells 44 presentations need more than one pairing. This is a finite comparison.

@@ -17815,3 +17815,9 @@ experiments/a_single_pairing_for_all_small_ternary_arc_requests.cpp	947
 experiments/three_separate_ternary_requests_with_no_common_pairing.py	947
 decision/testing-four-reversed-ternary-links-without-a-two-edge-cut	947
 passage/07e48f8e53dd4beb	947
+lean/DeletingTheParallelColourConflict.lean	947
+metrics/lean-search-benchmark/captures/removing-the-parallel-colour-conflict.json	947
+experiments/removing_a_parallel_edge_before_the_internal_colour_request.py	947
+branches/two-parallel-edges-explain-the-missing-interior-colours.md	947
+decision/refuting-an-internal-colour-when-every-exterior-value-lifts	947
+passage/ba2c557a76978a83	947

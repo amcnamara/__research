@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:38 UTC · The double edge behind two missing colours
+
+[The double edge behind two missing colours](branches/two-parallel-edges-explain-the-missing-interior-colours.md) settles the single-option proof cost under that coverage theorem. A degree gap beyond the constant-wire example needs a different obstruction. Separate allowed colours do not guarantee a common witness.
+
 ## December 15, 12:36 UTC · A common frame for separate ternary requests
 
 [Three separate 900-clause requests](branches/one-pairing-for-many-separate-ternary-requests.md#exhaustive-finite-comparison) can reuse a pairing two at a time only. Whether one feasible request can defeat all pairings without any two-edge cut remains open.

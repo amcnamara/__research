@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:38 UTC · The double edge behind two missing colours
+
+[The double edge behind two missing colours](branches/two-parallel-edges-explain-the-missing-interior-colours.md) can be found before recovering squares or an order. A single coincidence of two parallel permutations forbids one colour on each external incidence, leaving a rectangle with unique local lifts. The known coverage theorem makes this scan complete on the long consecutive-step promise.
+
 ## December 15, 12:36 UTC · A common frame for separate ternary requests
 
 [Delete the negatives before choosing a tree](branches/one-pairing-for-many-separate-ternary-requests.md#an-unbounded-family-with-a-fixed-pairing). Minimality and four-edge connectivity leave at least two positive edges on every cut. When the five-cell wheels realize all conserved quadruples, this suffices for every single request under one pairing.
