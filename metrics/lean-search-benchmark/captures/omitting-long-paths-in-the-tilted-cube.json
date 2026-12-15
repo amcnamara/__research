@@ -1,0 +1,13 @@
+{
+  "id": "omitting-long-paths-in-the-tilted-cube",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a nonnegative sum of lengths on a finite family of paths from a center, compare two retained path sums whose indicators agree whenever length ≤ L. Majorize each term by r^length times a larger nonnegative product at 0 ≤ r ≤ 1. Give an l2 bound on the omitted signed vector by r^(L+1) times the l2 norm of the unrestricted nonnegative endpoint weight sums. Also give the zero family comparison if all terms have length > L.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T23:27:44+00:00",
+    "head": "a662a44ec9241bbae7a25025faf48528a7bf3d2f"
+  }
+}
