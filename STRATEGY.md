@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 15, 14:00 UTC · What the witness sampler must deliver
+
+**Keep the public reader first.** The [mixed filter](branches/one-total-width-for-mixed-signed-witnesses.md) isolates some witness often enough on every satisfiable proper ternary input. A useful next result would compute the answer on the original signed histories with inverse-polynomial correlation under the forced law and pay for every attempt. Check the reduction on that same law, including failed and invalid draws. The [existing callable reduction](branches/one-witness-from-the-average-over-forced-histories.md) applies under its own distribution and clock. An efficient quantum solution on the complete SAT reduction would make $`P=BQP`$ sufficient for $P=NP$. That external premise supplies no algorithm here.
+
+**Separate three tests.** A nonempty singleton bucket suffices for isolation. For sampling a specific word, [crosses](branches/which-word-survives-the-mixed-public-hash.md) disprove a uniform inverse-count guarantee for the nested mixed filter. For recovering an input to a sampler, [training from misses](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) measures error jointly with the generated output. Its two-witness advantage remains a hypothesis. Any use on an externally chosen output must bound the probability of that output or give a separate reduction. In particular, applying it just to the acceptance bit of a SAT verifier leaves the rare accepting case unresolved.
+
+**Retire two proposed shortcuts.** Changing only the blind width schedule needs a bound for the requested word before it can replace a reader. On the [sheared entangled input](branches/where-the-two-square-tests-stop-on-entangled-pencils.md), applying the two local square tests separately fails even after grouping copies. The open test there couples the estimates at the same position with the actual prior weights. A bound for a fixed wire under unrestricted priors would change that route. Both conclusions preserve the full input and resource requirements. Admissions have closed.
+
 ## December 15, 14:08 UTC · Check the actual return before composing choices
 
 [Open the last returning wire](branches/crossing-two-independent-readings-on-one-ternary-strip.md#the-three-visits) and compute its two endpoints independently. The end groups narrow the vertical pair to equal nonzero trits, forcing both ordered horizontal readings. For constructing a word, first split at forced pairs and then propagate both trits on each remaining horizontal bridge.

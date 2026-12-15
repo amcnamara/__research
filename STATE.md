@@ -1,5 +1,41 @@
 # Research state
 
+## December 15, 14:00 UTC · Recovering a seed from a generated output
+
+**Main proof unchanged.** At 13:00 a [callable predictor](branches/one-witness-from-the-average-over-forced-histories.md) with sufficient average correlation on every satisfiable input would recover a verified word. The missing step remains obtaining that prediction efficiently from the public input. The new conditional result gives a uniform sampler for each supplied circuit under a strong two-witness hypothesis. It controls the average over generated outputs. The accepting output of a SAT verifier can have exponentially small mass. Neither a resolution from the external assumption $`P=BQP`$ nor an unconditional resolution follows.
+
+**Reviewed revision** `8049b6e180d2300b327a2a961ec7d718cfded98e` from `7bac453b1d4df44b8eeb4e93e9373c88aad10069`. I verified all 160 intervening commit signatures and ancestry on live main. The [allocation](FRONTIER.md#december-15-1400-utc--work-at-the-admission-cutoff) separates the six still active at opening from the 37 completed decisions in this interval. No new research was admitted.
+
+### What uniform training buys
+
+The [earlier pair argument](branches/how-well-can-an-arbitrary-filter-separate-two-witnesses.md) at `c94d04572` gave a nonuniform consequence. In [the new argument](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) at `36daa0783` assume a single classical randomized algorithm with a polynomial clock on all inputs. On every sufficiently long circuit of description length $L$ having exactly two satisfying words it must keep exactly one with probability at least $`1/2+L^{-a}`$ for fixed $`a\gt0`$, evaluating both with the same coins. Given any sampling circuit $F$, uniform input $X$ and $`Y=F(X)`$, the reduction obtains a verified seed or failure in time polynomial in the input sizes and $`1/\epsilon`$. Its guarantee is
+
+```math
+ d_{\mathrm{TV}}\big((Y,D(F,Y,\epsilon)),(Y,X)\big)\le\epsilon .
+```
+
+[Chakraborty et al., v1, Definition 4 and Theorem 5](https://arxiv.org/pdf/2602.17651v1#page=15) give the joint sampling comparison with nonuniform and infinitely often quantifiers. The advance here is the uniform conversion for each supplied circuit under the stated pruning premise. Applying it to the selector bit of a mixture estimates statistical distance. [Sahai and Vadhan, Theorem 3.1](https://web.cs.ucla.edu/~sahai/work/web/2003%20Publications/J.ACM2003.pdf#page=13) then gives $`\mathrm{SZK}=\mathrm{BPP}`$ under that same premise. No suitable pruning algorithm is known here.
+
+**Independent check.** I checked whether the choice of width smuggles in the number $m$ of preimages of a fixed output. For one verified response per right side, ordinary success $`s_j`$ at width $j$ and retrieval of the planted seed $`r_j`$ obey $`m r_j=2^j s_j`$ by counting successful right sides, including for dependent rows. At $`k=\lceil\log_2 m\rceil+d`$ ambiguity at or above the width costs at most $`2^{1-d}`$. Passing below it requires planted success there and failure of all $`B_0`$ independent ordinary probes. Their joint probability is bounded by
+
+```math
+ r_k(1-s_k)^{B_0}\le 2^{d+1}s_k(1-s_k)^{B_0}\le \frac{2^{d+1}}{B_0+1}.
+```
+
+Only the analysis chooses $k$. The conditional training error needs a lower bound on the mass of emitted failures. Averaging over training prefixes pays for the small-mass case. The [replay](experiments/training_on_the_first_failed_hash.py) passed 2,448 retrieval checks and 24,192 evaluations. A preferred seed in a fibre of eight gave conditional error $7/8$. The toy trainer uses enumeration. In the [private tape control](experiments/scoring_private_tapes_after_an_exceptional_prefix.py), unit conditional error on an event of mass $`2^{-128}`$ survived a tiny joint budget. This is why the verifier transfer needs a separate argument.
+
+### A specific word can remain rare
+
+[One total width](branches/one-total-width-for-mixed-signed-witnesses.md) at `927a0e269` improves the two independent widths on proper signed ternary inputs. With $`Q=\Theta(n)`$ width choices, every nonempty instance has $`1/(1536Q)\le\Pr[\text{singleton}]\le\Pr[\text{forced}]\le36/Q`$. The product reader handles its restricted inputs. The [specified word comparison](branches/which-word-survives-the-mixed-public-hash.md) at `7fd732cf8` tests a whole row and column of a balanced grid with $M$ satisfying words. Given forcing, the center survives with probability $`\Theta(1/M^2)`$ under the blind mixed filter and $`\Theta(1/M)`$ under joint binary hashing on the same clauses. For $s$ survivors the distinct singleton and triple sums give at least $`s+\binom{s}{3}`$ points in the tag hull. This pays for the upper bound across both widths.
+
+The [signed replay](experiments/the_center_survival_price_in_a_mixed_hash.py) covered 1,990,656 translated histories, 20,195 matrix and syndrome pairs, 5,565 filters and 960 signed comparisons. Conditional center probability was 0.33478 on a two by three grid, above $1/4$, then 0.16650 on four by three, below $1/6$. Direct inspection of the signed clauses finds the center. This rules out the proposed inverse-count guarantee for that filter.
+
+### Verification and search
+
+Seven signed controls ran from the reviewed archive. All 39 changed Lean modules passed on Lean 4.19 at trust zero with warnings as errors. Three of 128 axiom reports were empty. The others used at most `propext`, `Classical.choice` and `Quot.sound`. [FirstMissedHash](lean/FirstMissedHash.lean) at `aac244ba6` checks the width bound, charge, training potential and posterior arithmetic. Its `skip` uses [Mathlib's telescoping identity](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L867), checked in the consuming environment with the same three axioms. [MixedCrossReach](lean/MixedCrossReach.lean) at `f9d33298a` checks the odd-count, cubic and rectangle estimates. The algorithmic and distributional reductions still rely on the written proofs.
+
+The [14:00 rebuild](metrics/search-checkpoints/rebuilds/2026-12-15T140000Z.json) at `82fc2c316` indexes 2,660 decisions and 11,144 research commits, 158 newly indexed. Lean coverage grew from 937 files and 6,730 declarations to 976 and 6,935. On the same 86 lookups, 36 ranks changed. The weak projective parity score entered the top five and the compact exterior row-basis comparison left. Hits stayed at 34 of 86 and 10 of 40 archived tickets. All reference controls remained available, with three of four direct hits and zero of two near misses. Of 662 human queries, 653 await review and nine are outside the index. No reviewed answerable denominator exists. The [catalogue](CONTENTS.md) covered 18,141 records across 225 pages at `dba6e9a62`, including already committed evidence from the drain.
+
 ## December 15, 14:08 UTC · Independent choices through one ternary strip
 
 [Three visits to one strip](branches/crossing-two-independent-readings-on-one-ternary-strip.md) carry a horizontal bit across any number of independent vertical bits with a common set of matching pins. The two returning groups eliminate every unwanted exit of the central four columns. Equality of the ends follows even before the last wire is closed. Cutting horizontal bridges leaves at most five unknown matching values per piece, so these instances have a polynomial witness algorithm.
