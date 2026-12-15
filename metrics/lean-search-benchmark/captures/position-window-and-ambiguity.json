@@ -1,0 +1,13 @@
+{
+  "id": "position-window-and-ambiguity",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Wires receive two local cosine estimates. From the lower recurrence bound on the discrete first harmonic and the wrap coefficient a²(1+t), t ≥ -1, prove the root mean squared angular and union budget. For a grid of ambiguous bins use the Bernoulli inequality (1-x)^m(1+mx) ≤1 on x in [0,1], then derive a width lower bound from the probability of any ambiguous position.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-position-coherence-and-mismatched-phase-reports-on-two-short-bell-questions",
+    "captured_at": "2026-12-15T11:49:45+00:00",
+    "head": "b8609bf6e9e0dde129ba836b20f264a929d35968"
+  }
+}
