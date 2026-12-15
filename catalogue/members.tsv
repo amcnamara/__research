@@ -17180,3 +17180,9 @@ experiments/separating_initial_acceptance_and_report_overlap_in_verifier_trainin
 lean/SeparateVerificationAngles.lean	885
 decision/separating-initial-acceptance-and-report-overlap-in-verifier-training	885
 passage/a468e63643f5895f	885
+branches/a-late-parity-of-one-hidden-activation-word.md	947
+experiments/the_price_of_hidden_word_parities.py	947
+lean/WholeParityWord.lean	947
+experiments/check_a_late_parity_on_signed_positions.py	947
+decision/charging-all-parity-activations-of-one-hidden-public-word	947
+passage/ee3ba134837a96f4	947

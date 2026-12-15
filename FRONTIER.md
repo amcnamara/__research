@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:53 UTC · Interference with a rare enabled input
+
+[The erasure test](branches/a-late-parity-of-one-hidden-activation-word.md#erasing-the-word-on-just-one-branch) supplies a charged comparison with zero weight on one sign. For $`\log(1/\beta)`$ large compared with $k$, the entropy of the small component can dominate. A sharper lower bound would have to price the coherence that reaches the unrestricted branch.
+
 ## December 15, 09:54 UTC · Which inverse calls are essential?
 
 [The additive training bound](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md#two-independent-limits-on-the-number-of-rotations) still uses an inverse mixer in every reflection on the accepting space. A unitary on the outgoing work can preserve every accepting probability while changing access to this reflection. The next test compares controlled forward access with reading the mixer circuit.

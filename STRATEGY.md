@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:53 UTC · Keep a signed sum of response observables
+
+[Walsh orthogonality](branches/a-late-parity-of-one-hidden-activation-word.md#a-frame-for-the-individual-signed-scores) controls the second reference moment with the whole physical oracle present. Use Hoeffding's extremal two-point law for the entropy test. At unequal weights, relabel every new file with an independent invertible affine map. Translations alone can miss a parity column.
+
 ## December 15, 09:54 UTC · Reuse the very same phase
 
 [Round a padded regularized Gram factor](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md#round-one-phase-for-all-words) from initial overlaps. After obtaining the verified state once, reflect around the entire accepting space and the actual rounded word tensored with arbitrary work. Charge the extra squared overlap from the fresh verification on every principal angle. On a group of $r$ indices independently redrawing the final Fourier phase can lose a factor of $r$.

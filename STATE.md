@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:53 UTC · Reading one parity of a hidden activation word
+
+[The minimum retained information](branches/a-late-parity-of-one-hidden-activation-word.md) for all nonzero parity questions with no probes is an explicit binary relative entropy. At weak gap $`\beta`$ with $`\log(1/\beta)=o(k)`$, the leading price on a hidden $k$-bit word falls from $`\beta k`$ to $`\beta^2 k`$ when one sign may query freely and the other has zero active weight. Twenty calls on $442$ names verify a strict improvement.
+
 ## December 15, 09:54 UTC · The two training costs add
 
 [Two separate rotations](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md) retain raw verification probability at least $`\kappa/1024`$ with $`O(1/\sqrt p+1/\sqrt\kappa)`$ early mixer calls including inverses. Here $p$ lower bounds initial success and $`\kappa`$ lower bounds the squared Frobenius norm of the verified transition. All failed training and phase scratch count. The procedure assumes a successful first operation.
