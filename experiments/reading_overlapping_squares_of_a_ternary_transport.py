@@ -71,22 +71,30 @@ def frames(E, cells):
 
 def strip_order(E, cells):
     owner = {v: j for j, t in enumerate(cells) for v in t}
-    adj = [set() for _ in cells]
+    adj = [defaultdict(int) for _ in cells]
     for u, v, _ in E:
         i, j = owner[u], owner[v]
         if i != j:
-            adj[i].add(j)
-            adj[j].add(i)
+            adj[i][j] += 1
+            adj[j][i] += 1
     if any(len(L) > 2 for L in adj):
         return
     u = min(range(len(adj)), key=lambda i: len(adj[i]))
+    # Leave a lightest link for closing the cycle. A heavy closing
+    # link in a 3,1,3,1 ring can give a six-edge prefix cut.
+    closing = None
+    if len(adj[u]) == 2:
+        _, u, closing = min((d,i,j) for i,L in enumerate(adj) for j,d in L.items())
     seen, seq = set(), []
     while u not in seen:
         seen.add(u)
         seq.append(u)
-        if not adj[u] - seen:
+        more = set(adj[u]) - seen
+        if len(seq) == 1:
+            more.discard(closing)
+        if not more:
             break
-        u = min(adj[u] - seen)
+        u = min(more)
     if len(seq) == len(adj):
         return seq
 
