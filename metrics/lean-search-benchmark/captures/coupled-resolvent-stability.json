@@ -1,0 +1,13 @@
+{
+  "id": "coupled-resolvent-stability",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For real t>0,e≥0 and 0≤x≤y, x(t+y)≥1−e and y(t+x)≤1+e, show |x−m|,|y−m|≤3e/t where m≥0 and m(t+m)=1. Then show pair denominator t+m−n≥t/2 whenever n≤1. Use for simultaneous GUE transforms on a quantum XOR game.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-polar-rounding-limit-for-quantum-xor-questions",
+    "captured_at": "2026-12-15T09:26:36+00:00",
+    "head": "76ea165cac97dfb324e089eeb5aedfb2d8a7d667"
+  }
+}
