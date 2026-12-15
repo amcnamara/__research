@@ -16638,3 +16638,8 @@ lean/RestrictingTheCleanParityComponent.lean	947
 decision/retaining-unsplit-affine-consequences-in-the-hidden-parity-witness	947
 passage/cc64f730cbcde23f	947
 archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md	045
+branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md	947
+experiments/audit_cubic_matching_substitution_on_formal_literals.py	947
+lean/AffineSubstitutionInPolynomialCalculus.lean	947
+decision/auditing-the-full-cubic-matching-refutation-transfer	947
+passage/cddd130b4a370a69	947

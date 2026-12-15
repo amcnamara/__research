@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:13 UTC · Measure degree after each cancellation
+
+[Preserve the degree of the current polynomial](branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md#why-degree-transfers-before-size) in a formal simulation. Complement the input variables if the source encoding takes zero to mean selected. Apply the size theorem on the original target with its negation axioms present. Expanding all negated names before charging size can lose an exponential factor.
+
 ## December 14, 17:45 UTC · Distinguish the cost of a choice from the cost of a certificate
 
 The [closeout comparison](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md) gives two ways to test a candidate witness method. Keep the same signed reader on both arms when changing proof rules. Keep the same source state when changing who can observe an answer. Charge every new name, supplied decomposition, communication resource and success filter in its own model.

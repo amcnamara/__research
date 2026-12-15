@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:13 UTC · The cubic lower bound survives formal complements
+
+[An independent reconstruction](branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md) establishes the transfer from bounded-degree functional pigeonholes to exact matching indicators with both Boolean names per edge. The signed proofs verify the degree simulation in Lean and every edge label on seven graphs in Python. Using $`2M=3N`$ formal variables for the size theorem still gives exponential monomial cost at order $N$. This is a proof-system result. The central guarantee remains open.
+
 ## December 15, 07:00 UTC · Can a public count preserve a witness?
 
 **Main proof unchanged.** The [previous review](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md) and this cutoff both leave open a polynomial procedure on the original clauses that preserves an extension whenever one exists and stops even on dead prefixes. Neither an unconditional resolution nor a rigorous implication from the external premise $P=BQP$ has been established. A sampling or information bound still needs uniform preparation, verification and a decision guarantee.

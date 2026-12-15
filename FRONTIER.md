@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:13 UTC · Distinguish a barrier from a general extending choice
+
+[The independent cubic matching audit](branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md#a-matching-and-a-barrier-in-the-same-coordinates) gives an explicit set leaving exactly two surplus odd components. Its proof cost is exponential in ordinary polynomial calculus even with complement names. This audit settles the proof transfer. The separate comparison with dense rectangles and the search for a general public choice remain distinct.
+
 ## December 14, 17:40 UTC · Where local replacement needs two selectors
 
 [The hidden deletion budget suffices](branches/affine-projections-pay-for-two-hidden-parity-selectors.md#a-conflicting-pair-of-defaults) for the paired activation problem with at most two selectors per endpoint component. In a clean component with a conflict both selectors would then use free defaults if both were at their hidden signs. Additional selectors could activate further outgoing equations on replacement. The argument also charges every dirty selector. A general bound would have to control both costs, or use another way to find a word.
