@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:19 UTC · Sparse proof size on even matching rectangles
+
+[Riis’s rectangle obstruction](branches/which-even-matching-bounds-follow-from-the-rectangle-obstruction.md) gives a prior degree lower bound for some complete bipartite graphs of even order. A random partial matching now gives exponential nonzero term counts in vertex order for the unbarred sum and collision equations. With independent literal complements and vertex indicators the resulting exponent scales as the square root of vertex order. The separate cubic audit retains the linear exponent with literals.
+
 ## December 15, 07:18 UTC · Price joint quantum memory on the retained flag law
 
 [The joint advice test](branches/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md) extends the selective receiver bound to noncommuting joint advice, with total cost at least $`(1/64-o(1))\beta^2 h^2`$ under $`\log_2(\Gamma/\beta)=o(h)`$. The collision factor $`\Gamma`$ includes filtering. The reference purifies the full input. All 525 binary filters passed direct charges. The proof of the class objective is unchanged.

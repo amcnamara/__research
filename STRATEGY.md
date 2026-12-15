@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:19 UTC · Sparse proof size on even matching rectangles
+
+[Compare the rules before importing a matching bound](branches/which-even-matching-bounds-follow-from-the-rectangle-obstruction.md#projecting-a-proof-onto-partial-matchings). Sum and collision equations allow a short pair count at surplus two. The same argument on the shared slots fails when a neutral spare can leave a vacancy. Fixed Extended Frege rules can be simulated by fresh cubic gates with linear size overhead. Their dependency depth still needs a separate bound.
+
 ## December 15, 07:18 UTC · Price joint quantum memory on the retained flag law
 
 [The joint advice test](branches/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md) averages over fresh questions before pairing the reply operators. Keep the flags on unused copies together. Replacing their joint law by two independent marginals can change a coefficient from $`1/9`$ to $`-1/27`$. Apply the communication simulator to the actual retained input before comparing any substitute states.

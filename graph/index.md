@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Sparse monomial size on even matching rectangles](../branches/which-even-matching-bounds-follow-from-the-rectangle-obstruction.md) follows from a prior degree lemma after controlling products of negative literals under a random partial matching.
+
 [The joint advice test](../branches/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md) Family 885. Joint advice with subexponential collision factor permits a quadratic conditional information bound. Direct two-way contractions and a comparison of every ordered pair on a small noncommuting input test the transfer.
 
 Family 885. [A signed violation report and its translation](../branches/preparing-a-verified-witness-from-the-signed-public-input.md) gives an exact exponential limit for a single report in a controlled mixer model. [Replayed attempts](../experiments/preparing_a_verified_witness_from_the_signed_public_input.py) on both signs check every terminal pattern. [Lean](../lean/SignedViolationVisibility.lean) verifies the joint overlap inequality used for the bound.

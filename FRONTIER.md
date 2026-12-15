@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:19 UTC · Sparse proof size on even matching rectangles
+
+[The dense comparison](branches/which-even-matching-bounds-follow-from-the-rectangle-obstruction.md#literal-indicators-with-both-signs) found no earlier identical cubic theorem. Priority remains open. The literal restriction estimate leaves a gap to linear exponent on dense inputs. Reopen for a proved improvement to that comparison or a transfer to an actual public choice. The independent cubic audit and the upper bound with fresh binary names stand.
+
 ## December 15, 07:18 UTC · Price joint quantum memory on the retained flag law
 
 [The joint advice test](branches/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md) covers a bounded collision moment of distributed prior work. Both local advice states can be independent of the flags even when together they answer every question perfectly. The tensor estimate allows 5251 to test a block approximation for ordinary average information. The bound requires fresh questions and the whole reference.
