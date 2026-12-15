@@ -20,7 +20,7 @@ On the common-list relaxation, a maximally entangled state of Schmidt rank $`2\l
 
 Thus if $`\omega^{nc}\ge1-a`$ one obtains bias $`1-O(a\ln(e/a))`$ at this rank. If $`\omega^{os}\ge1-a`$ the same bias is possible using **arbitrary** shared entanglement of Schmidt rank $`(n/a)^{O(1/\sqrt a)}`$. All resources are independent of the question, and no messages are sent. Dimension here measures the shared state, without an assertion of efficient rounding time. The averaged compressed operator is the object estimated in norm. Existence of a single draw concerns the score of the given game.
 
-The source [rounding theorem on nonlocal games, Theorem 1.3(3)](https://arxiv.org/pdf/2203.02525#page=4) starts with an actual near-optimal XOR strategy. Here one starts with a matrix relaxation for quantum questions. The single-matrix calculations below use [Haagerup and Thorbjørnsen, Theorem 3.6 and Corollary 4.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p03.pdf#page=20). The joint resolvent and the dimensions are the comparisons under test.
+[Paddock, Corollary 1.3(3)](https://arxiv.org/pdf/2203.02525v5#page=4) starts with an actual near-optimal XOR strategy. Here one starts with a matrix relaxation for quantum questions. The single-matrix calculations below use [Haagerup and Thorbjørnsen, Theorem 3.6 and Corollary 4.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p03.pdf#page=20). The joint resolvent and the dimensions are the comparisons under test.
 
 ## Unweighted finite construction
 
