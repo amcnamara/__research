@@ -1,0 +1,13 @@
+{
+  "id": "one-possible-odd-path-among-the-signed-residual-edges",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In a two-terminal branch of signed edge colouring, transport a bit along a list of regular edges. Each edge of sign s contributes XOR s and stepping through a vertex flips the bit. Given the two endpoint constraints and agreement of the total parity, and assuming the other even circles have stable alternating matching parities, prove the computed final endpoint agrees. Use Boolean folds or lists in Lean.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-one-colouring-when-the-signed-triples-have-exponentially-many-covers",
+    "captured_at": "2026-12-15T08:51:02+00:00",
+    "head": "2d33360eba7e7db46b7b7d33f46d866ac4a2e0ab"
+  }
+}
