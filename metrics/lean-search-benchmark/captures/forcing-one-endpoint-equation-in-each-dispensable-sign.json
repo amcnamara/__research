@@ -1,0 +1,13 @@
+{
+  "id": "forcing-one-endpoint-equation-in-each-dispensable-sign",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem rankOne (s : Bool) {x y : I → Bool} (hx : W s x) (hy : W s y)\n    (nx : x ≠ zero) (ny : y ≠ zero) : x = y := by\n  ...\ntheorem privateProjection (i j y a p q l m e : Bool) :\n    (∃ z, send i y a z p l e ∧ send j y a z q m e) ↔\n    ((i ^^ j ^^ l ^^ m) && (y ^^ a ^^ e)) = (p ^^ q) := by\n  ...",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/contracting-passive-endpoints-local-to-one-external-component",
+    "captured_at": "2026-12-15T10:06:17+00:00",
+    "head": "d8881581aaf0602016781732817c411a1a4c9161"
+  }
+}
