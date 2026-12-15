@@ -1,0 +1,13 @@
+{
+  "id": "perfect-trace-tests",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For two bipartite pure transfers with a fixed reference, show that perfect play implies both data processing losses vanish. If traces u and v of a fixed word and marginal power sums x and y satisfy u*a = v*b and x*a = y*b with a>0, obtain u*y=v*x over complex numbers. Formalize the positive scalar cancellation, the extremality of the rational trace norm signs, and the weighted modular-word equality after adding an arbitrary local density factor.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/deciding-perfect-rank-one-games-with-and-without-finite-attainment",
+    "captured_at": "2026-12-15T09:59:46+00:00",
+    "head": "0e73d505f141149cc822b2589e286bf7bec74588"
+  }
+}
