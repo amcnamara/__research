@@ -1,0 +1,13 @@
+{
+  "id": "lifting-adjoints-from-a-recurrent-corner",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a projection P in the ambient star algebra and a finite trace-preserving Kraus family A_i in a unital subalgebra M such that P A_i=A_i, suppose every restricted adjoint P A_i* P lifts to C_i in M with C_i P=P A_i* P. Show the orthogonal projection P is in M. Separately show that sampling live coordinates at rate 1−ν, the weight of any fixed singleton event on a nonempty support pays (1−ν)ν^(card S−1), and recover d≤e²+O(m^(5/8)e^(1/4)) from the weighted two-stack inequality.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-one-sided-square-witness-for-a-fixed-wire-on-entangled-inputs",
+    "captured_at": "2026-12-15T12:35:23+00:00",
+    "head": "11ea2eed58e5997ffe59f1c5f72f070db4835818"
+  }
+}
