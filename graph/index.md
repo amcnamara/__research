@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A balanced population of forced signs](../branches/a-late-answer-from-a-fixed-population-of-forced-signs.md) retains at least half the cutoff rate and the full rate up to the type deficit. Ordering the matching preserves both clocks.
+
 [The finite entanglement bound](../branches/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists.md) verifies both quantum XOR bounds with smoothed Gaussian matrices, an explicit rank and a uniform shared-label charge. Family 885.
 
 Family 947. [A ternary equation per square](../branches/one-ternary-equation-per-square-in-a-signed-cover.md) solves unrestricted readings on four-edge-connected contractions with one three-cycle per cell. A true pin can need a dependent selection. Both signed 1,440-clause controls retain one such missed request.

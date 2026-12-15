@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:37 UTC · The sign count is insufficient
+
+[One publicly known pattern and its complement](branches/a-late-answer-from-a-fixed-population-of-forced-signs.md#actual-signs-and-the-failure-of-a-repeated-pattern) have all the same one-position marginals and yet a single coin solves every late question. The next distinction concerns the source of sign randomness. Any comparison with dependent inputs must pay for access to every other position.
+
 ## December 15, 09:34 UTC · Finite entanglement for the two quantum XOR relaxations
 
 [The finite entanglement bound](branches/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists.md) isolates the remaining input to the vanishing-information comparison. One Hermitian tensor must have near-unit overlap on all the required input and output pairs. The finite rounding then preserves the overlaps with a common strategy. Check the normalization of each separate orientation.

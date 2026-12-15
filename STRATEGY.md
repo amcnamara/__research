@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:37 UTC · Use the first physical endpoint
+
+[Order the random matching](branches/a-late-answer-from-a-fixed-population-of-forced-signs.md#keep-the-requested-physical-sign) before conditioning. A uniform first endpoint is uniform even given the file. The two conditional active weights average separately and conditioning can only lower mean information. In the coded alternative, charge the classical event of all line counts by relative entropy once.
+
 ## December 15, 09:34 UTC · Finite entanglement for the two quantum XOR relaxations
 
 [The finite entanglement bound](branches/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists.md) supplies a simultaneous comparison for fixed lists by adding a uniformly shared label. Large overlap against the specified return controls the full reference and all auxiliary registers. Operator approximation of a compression by itself does not ensure a return.

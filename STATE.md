@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:37 UTC · A uniform population of opposite answers
+
+[The fixed population](branches/a-late-answer-from-a-fixed-population-of-forced-signs.md) forces retained information of order $`r\beta^2`$ at geometric weight $`o(\beta^2 A)`$, even for vanishing bias. The full cutoff rate holds up to a loss of $`\log_2(2^r/\binom r{r/2})`$ bits per file. The test includes coherent probes of other signed activations.
+
 ## December 15, 09:34 UTC · Finite entanglement for the two quantum XOR relaxations
 
 [The finite entanglement bound](branches/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists.md) checks the two quantum XOR comparisons independently. At ratio 0.63 each uses polynomial Schmidt rank in the question dimension. One needs a nonuniform shared state in the weighted proof. The reversed upper comparison was corrected at `4fc467249`. No class implication follows.
