@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:04 UTC · A single missing equation on a long parity cycle
+
+[The search](branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md) can use the sum of the measured block ranks minus the joint rank in place of affine rank. In a $31$-column example, $29$ different locations of the missing equation explain the same public input. With the extra operation enabled the search finishes exclusion or witness in $27$ or $7$ nodes on the two measured inputs with over a million bits each.
+
 ## December 15, 11:03 UTC · One link option or two interior readings
 
 [One link option or two interior readings](branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md) separates two ways of reaching cubic degree after a fixed prefix. The growing one-circuit examples keep only thirteen successful interior pairs and three successful links. Both signs gave verified words through 10,890 clauses. The printed refutation takes degree four.

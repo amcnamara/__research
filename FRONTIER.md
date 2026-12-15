@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:04 UTC · Two deletions in a single endpoint component
+
+[The rank deficit](branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md) vanishes on the repeated pair where the two endpoints are both deleted. A selector can then trigger at low. Can offering the targeted pair give progress on both values even when many selectors compete to set that parity?
+
 ## December 15, 11:03 UTC · One link option or two interior readings
 
 [One link option or two interior readings](branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md) keeps four fixed readings in the growing case. A false trial on an unconditioned link would need an additional argument. In the two-reversal comparison, check whether a moving centre still permits affine transport of the option bits.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A missing equation on a measured parity cycle](../branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md) replaces the original affine support charge by a difference of local and joint ranks. The [reader](../experiments/counting_nonlocal_blocks_in_public_parity_search.py) can spend an extra pin without marking the component. [Lean](../lean/PinningTheEndpointsOfAnUnknownParityLink.lean) checks the counting and [the tests](../experiments/check_a_missing_gate_on_the_measured_square_cycle.py) include $29$ locations of a single omission on identical physical equations.
+
 Family 947. [One link option or two interior readings](../branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md) on a single alternating circuit. With four prefix readings fixed, a cubic refutation needs two cell colours but just one option at any of three exterior links. Both alternative words lift.
 
 Family 947. [Sweep the first chord visits](../branches/when-a-chord-minor-loses-the-requested-ternary-reading.md) with a sharp pair obstruction at twelve cells.

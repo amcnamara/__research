@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:04 UTC · Charge a forced neighbor on either branch
+
+[One bit anywhere on the active path](branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md#charging-a-pin-with-no-guessed-component) can determine a site of an unknown deficient block. This pays for each such choice without branching over block names. With monomial order $d$, public rank deficit $t$ and at most one deletion per component, the search takes $`(8d+12)^{k+(d+1)t}`$ times polynomial work at deletion budget $k$.
+
 ## December 15, 11:03 UTC · One link option or two interior readings
 
 [One link option or two interior readings](branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md) suggests testing a squared link reading before restoring an entire square. The original exact-one rows already give that square from one retained option. A proof using this operation should include its cost when the centre varies with the word.

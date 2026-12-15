@@ -17460,3 +17460,9 @@ lean/OneColourAtATernaryLink.lean	947
 branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md	947
 decision/testing-one-extra-product-on-a-single-ternary-circuit	947
 passage/b0adc5ff39d11666	947
+branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md	947
+experiments/counting_nonlocal_blocks_in_public_parity_search.py	947
+lean/PinningTheEndpointsOfAnUnknownParityLink.lean	947
+experiments/check_a_missing_gate_on_the_measured_square_cycle.py	947
+decision/charging-only-missing-quadratic-dimensions-in-parity-search	947
+passage/707eb531512e7f9b	947
