@@ -1,0 +1,13 @@
+{
+  "id": "alternating-two-affine-coefficients-on-a-signed-cycle",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "At degree three in formal polynomial calculus over a field of characteristic three, let A, B, T, x and y be affine forms. Given derivations of A(x+T)=0, (x-T)(y+T)=0 and B=TA, derive B(y+T)=0. Given T²=1, derive A=TB at the same cap so the coefficients can alternate indefinitely.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-whether-a-single-reversed-arc-request-needs-a-split-on-three-tails",
+    "captured_at": "2026-12-15T11:27:45+00:00",
+    "head": "f9aa00ced174545020aca0ee855be678ac12605c"
+  }
+}
