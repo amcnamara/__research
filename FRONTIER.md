@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:39 UTC · Approaching the silent threshold
+
+[With a fractional deficit](branches/when-a-uniform-cubic-question-is-correlated-with-the-private-input.md#a-silent-source-at-the-threshold) of $`\delta`$, the receiver lower bound loses $`\delta^2`$ while classical mixing pays just $`\delta`$. Determine whether noncommuting advice can improve on mixing when the deficit shrinks. Compare stability of the entropy tilt on the full output state, keeping perfect replies separate.
+
 ## December 15, 08:37 UTC · One spare placement for several signed parities
 
 [One spare placement for several signed parities](branches/one-spare-placement-for-several-signed-parities.md). The general search for $k$ prescribed parities has a polynomial exponent linear in $k$. With every product printed, Marx’s partitioned embedding lower bound rules out an exponent little-oh of $`k/\log k`$ under ETH. No barrier to finding an unconstrained word follows.

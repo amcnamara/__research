@@ -1,5 +1,7 @@
 # Charging the attempt when a cubic answer can abort
 
+[Joint question dependence](when-a-uniform-cubic-question-is-correlated-with-the-private-input.md) permits a uniform mask coupled to both private registers. Its price uses the same three outcomes before any normalization.
+
 **Question.** Suppose the protocol can decide after seeing the question which answers to keep. Is the information cost of bias $`\beta`$ on a fraction $p$ of the attempts comparable to the price of an unconditional answer of bias $`p\beta`$?
 
 For the ordinary cubic parity task, with no prior leakage and $`\log_2(1/(p\beta))=o(h)`$, the summed half-normalized receiver information with local abort is at least

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:39 UTC · Hold the fitted operation fixed
+
+[Fit on the true conditional input](branches/when-a-uniform-cubic-question-is-correlated-with-the-private-input.md#the-same-operation-on-two-different-inputs), then apply that operation to a reference separating the question from the joint private input. The three-outcome relative entropy comparison uses the same signed effects on both sources. On eight masks refitting would move the independent signed mass from $`0.004988`$ to $`0.004892`$.
+
 ## December 15, 08:37 UTC · One spare placement for several signed parities
 
 [One spare placement for several signed parities](branches/one-spare-placement-for-several-signed-parities.md). On placements where every spare can move to every blank, use disjoint swaps and color coding to enforce all primary signatures. Test each additional product column against the affine space and its product with one common printed primary. On a failed scan, retain the general permutation search.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:39 UTC · A uniform question can carry the answer
+
+[Dependence on both private registers](branches/when-a-uniform-cubic-question-is-correlated-with-the-private-input.md) of $`p[1-H_2((1+\beta)/2)]`$ bits supplies a silent answer even under pairwise independence. At any fixed fraction below this cost, with product flags and independent prior memory after averaging out the mask, summed receiver information remains $`\Omega(p\beta^2h^2)`$ for $`\log(1/(p\beta))=o(h)`$. The estimate includes failed attempts.
+
 ## December 15, 08:37 UTC · One spare placement for several signed parities
 
 [One spare placement for several signed parities](branches/one-spare-placement-for-several-signed-parities.md) gives deterministic time exponential only in the number of requests on compact cyclic files, including helper bits. Even primary requests alone need that dependence under the Exponential Time Hypothesis. Counting the answers of a truth-row encoding gives the original assignment count times an explicit factorial factor.

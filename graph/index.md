@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [A uniform but dependent cubic question](../branches/when-a-uniform-cubic-question-is-correlated-with-the-private-input.md), [joint input test](../experiments/a_uniform_cubic_mask_correlated_with_two_private_inputs.py) and [two-moment inequality](../lean/JointCubicQuestion.lean). At acceptance $`3/256`$ the full joint information was $`0.0006251`$ bits versus the silent threshold $`0.003259`$.
+
 Family 947. [One spare placement for several signed parities](../branches/one-spare-placement-for-several-signed-parities.md). With 14,595 clauses, a scan selects physical name 10 for all 24 tuples on either sign. At 84,684 clauses two requests with 144 witnesses each have none together.
 
 Family 947. [A surviving false choice](../branches/a-false-colour-with-signed-and-nonnegative-pair-weights.md) has coherent nonnegative pair entries, a supported signed table and 111 conditional witnesses. The cubic test instead lists all 12 real covers. A second example has 64 covers and a positive identity obstructing one conditional row.
