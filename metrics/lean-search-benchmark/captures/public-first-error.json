@@ -1,0 +1,13 @@
+{
+  "id": "public-first-error",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For fixed positive frontier size t, a sound erasure of one nonlast witness bucket on a signed all-zero search, available on empty buckets, gives a nondeterministic refutation with exactly n*t erasures. Prove equivalence to emptiness of the n-bit witness tree by shrinking 2*t prefixes to t at each depth. No evidence of an empty branch is available except the abstract erasure verifier.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-public-access-transfer-against-exact-forced-decisions",
+    "captured_at": "2026-12-15T22:11:44+00:00",
+    "head": "761c638c9d3ae375514c003a76c7d13b66eb90f9"
+  }
+}
