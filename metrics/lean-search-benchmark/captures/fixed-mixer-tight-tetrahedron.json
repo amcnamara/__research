@@ -1,0 +1,13 @@
+{
+  "id": "fixed-mixer-tight-tetrahedron",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On four nonnegative overlaps t_i at most one with sum of squares two and sum of fourth powers 4/3, verify the exact upper sum 1+sqrt 3 by a quadratic majorant in t_i². Derive a finite sphere first moment lower bound from a recurrence. Bound the Haar discrete-grid and failed-threshold perturbations of the whole vector before the unchanged final verifier. For random seed directions and unconditioned acceptances check the inequality from average state versus mean raw mass.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/using-a-fixed-verifier-mixer-after-erasing-the-report-work",
+    "captured_at": "2026-12-15T08:44:24+00:00",
+    "head": "18fdfdbb77ffddeb361f32f40996e1b57e737be3"
+  }
+}
