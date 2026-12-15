@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:57 UTC · Five terminal pairs after opening a square network
+
+[Compute the second line](branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md#two-guaranteed-lines) by closing the link with the slope of the first and varying the shift. On the two-step circulant recover the public order and carry at most six readings to compute the full table.
+
 ## December 15, 09:56 UTC · Keep both arguments nonzero in an inner product reduction
 
 [Use two extra coordinates](branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md#a-whole-inner-product-inside-one-cut) to force an orbit of nonzero orthogonal pairs. The original law dominates the averaged three-corner simulation. Split references in opposite orders. Copying a retained product sign uses an extra delivery at zero information when both parties already agree on the charged law.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:57 UTC · Five terminal pairs after opening a square network
+
+[The five guaranteed pairs](branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md) can omit a compatible request with 821 lifts at 1,440 clauses. The earlier cut method repairs that example. Large unbalanced pieces beyond a bounded interface may still require singular line choices.
+
 ## December 15, 09:56 UTC · Can an occasional error avoid the message bound?
 
 [Exact conversion](branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md#from-two-output-signs-to-one-answer) uses perfect replies on a rare fourth corner. Under a small mean error on the true law, test both parity orbits, charge the extra copied sign and compare an error equal to $q$ from a silent guess.

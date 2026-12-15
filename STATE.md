@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:57 UTC · Five terminal pairs after opening a square network
+
+[Two transverse lines of ternary readings](branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md) give five guaranteed terminal pairs when the remaining graph is unbalanced. The bound is sharp on arbitrarily large simple four-edge-connected contractions. One prescribed end can force a single opposite reading. Both 8,910-clause signs have two covers at the viable choice and none at either other choice.
+
 ## December 15, 09:56 UTC · Message limits change the cost of a rare cubic error
 
 [Counting both directions](branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md) with at most $t$ messages per cut on the fully supported classical tag gives optimal exact cost $`\Theta(h^2\max\{1/t,\sqrt q\})`$ for $`\log\min(t,1/\sqrt q)=O(h)`$, assuming [Yao and Zhou v2, Theorem 1.1](https://arxiv.org/pdf/2609.39328v2#page=4). The earlier logarithmic bound suffices to separate $`t=h`$ from the unlimited price at $`q=2^{-h}`$.

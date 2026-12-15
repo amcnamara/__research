@@ -17191,3 +17191,11 @@ lean/CappedCubicAND.lean	885
 experiments/an_and_query_inside_the_noisy_cubic_return.py	885
 decision/charging-a-capped-number-of-messages-on-a-noisy-cubic-sign	885
 passage/5a96e5ae1cbbd4ba	885
+branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md	947
+experiments/both_readings_of_an_open_square_circulant.py	947
+experiments/counting_the_zero_indicator_on_an_opened_ternary_arc.py	947
+experiments/checking_both_terminals_by_gauges_and_literal_row_transfer.py	947
+experiments/two_transverse_lines_after_an_unbalanced_opening.py	947
+lean/TernaryDifferenceThroughAnOpenCirculant.lean	947
+decision/testing-the-opposite-reading-on-one-opened-unbalanced-square-block	947
+passage/607344fb00b82498	947

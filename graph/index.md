@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Construct five ternary terminal pairs](../branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md) and pass the exact zero indicator across a growing circulant.
+
 Family 885. [Capped cubic exchange](../branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md), [four-wire charges and the two-copy experiment](../experiments/an_and_query_inside_the_noisy_cubic_return.py), [orbit mass and information ledger](../lean/CappedCubicAND.lean). The paid mixture has weight at least $`21/128`$ at every used cut.
 
 Family 947. [A late parity of one hidden word](../branches/a-late-parity-of-one-hidden-activation-word.md) has an exact no-query price. Erasing the word on only one sign can save a growing factor.
