@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:53 UTC · Separate the motion from consistency
+
+[Move one adjacent pair](branches/three-prescribed-ternary-values-without-a-common-centre.md) to see the request. Use the opposite pattern at another pair to identify the only obstruction to consistency. A sliding recurrence and its reflection must differ in every double window. This constructs the solutions directly after a single additive offset.
+
 ## December 15, 11:53 UTC · Copy the one bit left out of the cancellation
 
 [Give the opposite purifying system](branches/copying-the-omitted-parity-at-every-middle-prefix.md#one-additional-reference-bit) a copy of the missing parity. The gains $`5,3`$ change to $`4,4`$, keeping the same initial mean. Measure this and the original split along the same trajectory. Data processing after a controlled phase and conditional Shearer compare the two readings. Every prefix with separate signals and a copied transcript as specified loses at least one tenth of its full information from the mean progress.

@@ -17653,3 +17653,10 @@ experiments/symmetric_prefixes_and_the_omitted_cubic_parity.py	885
 lean/TwoDirectionsAtEveryPrefix.lean	885
 decision/charging-symmetric-progress-on-the-same-cubic-exchange-at-every-turn	885
 passage/44043fb1f5bebecd	885
+branches/three-prescribed-ternary-values-without-a-common-centre.md	947
+experiments/reading_a_ternary_arc_without_a_common_centre.py	947
+experiments/checking_two_adjacent_pairs_at_a_missing_centre.py	947
+experiments/choosing_two_adjacent_pairs_on_an_affine_ternary_cycle.py	947
+lean/UnequalTernaryResponses.lean	947
+decision/choosing-one-ternary-reading-without-a-common-centre	947
+passage/bbba6be8ca3f7416	947

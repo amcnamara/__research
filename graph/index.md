@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two adjacent pairs for a prescribed ternary reading](../branches/three-prescribed-ternary-values-without-a-common-centre.md) after affine rejoining, including an unbounded grid family.
+
 Family 885. [Copying the omitted parity](../branches/copying-the-omitted-parity-at-every-middle-prefix.md), [all reference splits](../experiments/symmetric_prefixes_and_the_omitted_cubic_parity.py), [Lean balance](../lean/TwoDirectionsAtEveryPrefix.lean). At every prefix the two middle charges must balance as the total approaches $`12`$.
 
 Family 947. [One remote payment for each missing parity product](../branches/one-remote-payment-for-each-missing-parity-product.md) uses [joint local pins](../experiments/charging_one_hidden_corner_per_missing_product.py) or one forced chain site. [The measured tests](../experiments/check_one_internal_affine_loss_on_a_parity_chain.py) lose the sole forward arc in the original hidden subgraph and recover a verified word on $66677$ rows where two earlier searches abstain. [Lean](../lean/OneChargeForAnExtraParityCorner.lean) checks the strict decrease.

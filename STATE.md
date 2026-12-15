@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:53 UTC · Three readings without a common centre
+
+[Two adjacent pairs](branches/three-prescribed-ternary-values-without-a-common-centre.md) give a common pattern of line choices that realizes every colour of a prescribed exterior link after rejoining two reversals on sufficiently long circulants of consecutive steps starting at two or higher. This works with one shifted ordinary link even at unbounded graph width. The actual values can collapse to two on steps one and two.
+
 ## December 15, 11:53 UTC · Hidden progress at the middle of the exchange
 
 On [the twelve-site signed input](branches/copying-the-omitted-parity-at-every-middle-prefix.md) at mask $`641`$, let $E$ be the excess over the sum $`12`$ of individual minima. At every physical prefix the middle directional charges differ by $`O(\sqrt E+E)`$, and the opposite physical party has at most $`124E`$ bits about the other five-bit action. With the local reference included on the independent replacement, that information must instead approach $`5/4`$ times the cumulative middle price. The unrestricted gap remains open.

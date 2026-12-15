@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:53 UTC · No clear window between shifts
+
+[The opposite pair](branches/three-prescribed-ternary-values-without-a-common-centre.md) needs a placement where its homogeneous flow has zero dot product with the actual offsets. Dense shifts can obstruct this test. Determine their true image under a single reading, including whether another choice of the two local equalities can restore the missing value.
+
 ## December 15, 11:53 UTC · Can the opposite reference expose a whole action?
 
 [A controlled exchange](branches/copying-the-omitted-parity-at-every-middle-prefix.md#symmetrization-reversal-and-a-bypass) saturates all optimal middle tests while paying $`22`$ on the line. The prefix estimates at small excess force nearly equal Holevo information on every one-bit parity against the system including its own word reference. Test whether there is then a measurement with a success flag that recovers the full action, as in the coherent lottery. Price separately any use of the inaccessible reference.
