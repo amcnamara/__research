@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:39 UTC · Isolation with a hard regional test
+
+[The random prefix bound](branches/random-prefixes-remove-the-list-price-in-affine-witness-isolation.md) works for an arbitrary retained subset. Testing a filter on a known affine slice costs too much for general pruning at inverse powers of the arity. Seek a sharper comparison on natural computational models. Check the exact forced mass for the active odd-power tag and the gap between testing an affine slice and having the original input alone.
+
 ## December 15, 12:39 UTC · A single extra row at unbounded order
 
 [Exact recognition](branches/exact-parity-parts-after-several-rank-losses.md#decision) is fixed-parameter in order and loss together. Can one extra binary row suffice as the only parameter when order is supplied in the input? Check how shared names with different signs affect the two-part case.

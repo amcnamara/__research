@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:39 UTC · Hidden affine graphs under unrestricted explicit lists
+
+[An improvement over inverse-linear isolation](branches/random-prefixes-remove-the-list-price-in-affine-witness-isolation.md) by any fixed exponent on affine solution sets of circuits implies NP has polynomial-size circuits even with a polynomial-length union of affine systems. The implication includes forcing a fresh parity of injective tags. Arbitrary polynomial pruning at any positive inverse-logarithmic constant also suffices. No faster isolator or uniform conclusion follows.
+
 ## December 15, 12:39 UTC · Keeping the original order through every rank loss
 
 [Exact recovery](branches/exact-parity-parts-after-several-rank-losses.md) takes time $`(2+dt)^{O(dt)}`$ times a polynomial at order $d$ and total loss $t$. Two measured siblings of $92913$ equations each require loss three at order four. Allowing order seven already pays zero loss. Both readers return the same verdicts.

@@ -17832,3 +17832,8 @@ experiments/check_repeated_lifts_on_scrambled_parity_products.py	947
 lean/OneExtraDimensionThroughAnOverlappingPart.lean	947
 decision/recognizing-the-exact-order-of-parity-parts-at-several-missing-dimensions	947
 passage/1e321704c26c44bd	947
+branches/random-prefixes-remove-the-list-price-in-affine-witness-isolation.md	947
+experiments/random_prefixes_in_hidden_affine_witness_graphs.py	947
+lean/SingletonPrefixCharge.lean	947
+decision/charging-isolation-on-hidden-affine-witnesses-with-an-unrestricted-list-of-filters	947
+passage/e33b6473cbe83e3d	947

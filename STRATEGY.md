@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:39 UTC · Test all prefixes from one circuit
+
+[Place two unique satisfiability sources at each tag bit](branches/random-prefixes-remove-the-list-price-in-affine-witness-isolation.md#one-graph-for-all-prefixes). Replace the excluded slots of a random prefix together. Witnesses describing the test region come only from untouched slots. For every pair of source distributions a single replacement gives a distinguishing gap. Minimax supplies advice independent of the particular pair. This avoids the list-size cost in the fixed flag argument.
+
 ## December 15, 12:39 UTC · Use the full span when closing a part
 
 [Adding a row](branches/exact-parity-parts-after-several-rank-losses.md#closing-a-small-basis) selected on a flat raises the full rank by one and preserves the intended ranks after moving all columns of that flat into one part. Two signed eight-cycles show why closing by the list of quadratic names alone can lose an additional dimension.
