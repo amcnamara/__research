@@ -1,0 +1,13 @@
+{
+  "id": "active-law-and-sparse-bin-selection",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Prove the finite normalization step for active Fusion laws and sparse hash selection. With nonnegative normalized weights on a finite set of witnesses, suppose a finite family of masks reaches each witness on ≥1/512 of masks and the mass of active losses under each mask is ≤1/1024. Extract one mask and one of its two test signals with a complement conflict of mass ≥1/2048. For a separate finite distribution, let G be a marked-bin event of mass ≥u/2, let M count the good bins and assume E[1_G·M]≤4uRp. Show that sampling d good bins or all if fewer catches the marked point with probability ≥u d/(64Rp) whenever 0<d≤Rp.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-full-circuit-reuse-beyond-the-affine-negation-bound",
+    "captured_at": "2026-12-15T22:17:14+00:00",
+    "head": "cb39ac8115bb6cdb2c7f6dba8fe381a044ab1c52"
+  }
+}
