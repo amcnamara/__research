@@ -1,0 +1,13 @@
+{
+  "id": "active-gate-one-sided-projection",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For exact Fusion literal consistency at x, if every pair of literals true at x has a common negative extension, prove that the maximal semi-filter F_x accepts a trace A exactly when every coordinate of x is seen in A. For any AND output g construct one selector independent of x, vanishing on every negative and accepting every positive x with an active loss at g. Conversely implement any one-sided Boolean test by a single active loss under F_x using a split of negatives with both halves projecting onto both signs at every coordinate.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-full-circuit-reuse-beyond-the-affine-negation-bound",
+    "captured_at": "2026-12-15T21:59:33+00:00",
+    "head": "54d41ca92af570f4c9d4364fb9fa0d6a761d7487"
+  }
+}
