@@ -1,0 +1,13 @@
+{
+  "id": "public-bit-subspaces",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a homogeneous square-zero linear map of degree a at least two in an exterior algebra, quotient by one exterior generator lowers its first homology degree by at most one. For a filtered idempotent with this symbol and zero low homology, the image filtration is strict. Bound the sum of dimensions of the two joint kernels of a multiplication map and its difference with an injection.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/obtaining-a-signed-advantage-from-public-gates-on-the-joint-law",
+    "captured_at": "2026-12-15T21:55:14+00:00",
+    "head": "1dcd6dff3eb61d376bb2eaa890149e8db1966387"
+  }
+}
