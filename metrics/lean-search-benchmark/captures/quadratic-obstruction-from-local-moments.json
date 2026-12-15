@@ -1,0 +1,13 @@
+{
+  "id": "quadratic-obstruction-from-local-moments",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "S : Set (MvPolynomial σ K)\nV : Submodule K (MvPolynomial σ K)\nrows : ∀ f ∈ S, f ∈ V\nnoAffine : ∀ f ∈ V, f.totalDegree ≤ 1 → f = 0\n⊢ ¬ FormalAffinePC.Der S 2 1",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-a-long-list-of-necessary-pins-in-ternary-proof-degree",
+    "captured_at": "2026-12-15T13:35:17+00:00",
+    "head": "b2c57a0bde299d82224b40506ee917d462998d2e"
+  }
+}
