@@ -1,0 +1,13 @@
+{
+  "id": "five-odd-scopes-on-one-row-of-a-symmetric-table",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If each of five integer exact-one scopes has two live variables and the third variable is zero, and the live pairs form an odd cycle, then no signed integer vector survives. The five zero entries are forced by a positive sum of nonnegative pair values.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-an-extendible-signed-triple-after-nonnegative-pair-tests",
+    "captured_at": "2026-12-15T08:32:46+00:00",
+    "head": "9bfb05ee030a9e16fb46e731b00a3db1b6704bc1"
+  }
+}
