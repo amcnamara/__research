@@ -1,5 +1,7 @@
 # One-sided agreement tests for a fixed quantum wire
 
+[Two different local tests at the same site](two-different-projection-tests-on-a-moving-quantum-wire.md) also work when each adjoint-closed part is central and the two sites have no common bit.
+
 Consider [two placements](how-many-independent-copies-change-a-moving-wire.md) of a register of dimension $m$ on $n$ copies of a fixed bipartite density $`\rho`$. The left produces the register in $W$, the right in $Y$. Each placement uses local isometries and its own arbitrary finite shared pure resource independent of the input. Include all work in their common output. On the supports of the marginals $`a,b`$, put
 ```math
  \tau=a\otimes b,\qquad

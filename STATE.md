@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:15 UTC · A joint projection gap for a fixed wire
+
+[When each matched algebra has its adjoint-closed part in its center](branches/two-different-projection-tests-on-a-moving-quantum-wire.md), absence of a perfect shared bit gives $`d\le C_\rho m^{5/8}e^{1/4}`$ over all tensor powers and priors. This covers the commutative case and a noncommuting pencil in dimension five on each side. Both individual projection tests decline that pencil and every proper nonzero component has a Schmidt bit.
+
 ## December 15, 13:14 UTC · Moving three destinations on a ternary cycle
 
 [Seven pairs become nine when two destinations move](branches/one-three-or-five-patterns-for-two-readings-after-moving-three-heads.md). The same two literals require five fixed local patterns to cover all possible values there. Moving the last destination gives all nine with one shared pattern.

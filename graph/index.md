@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [A joint projection gap](../branches/two-different-projection-tests-on-a-moving-quantum-wire.md), [two matrix bases](../experiments/two_local_squares_on_an_entangled_matrix_pencil.py), [Lean gap and cost](../lean/AddingDifferentMarkedDirections.lean). The two kernels are different, with gap $`0.96953545`$ on a rank-two entangled input.
+
 Family 947. [Three, five and one patterns for two exterior readings](../branches/one-three-or-five-patterns-for-two-readings-after-moving-three-heads.md) after moving three destinations. Eight separate endpoints also admit a missing pair.
 
 Family 947. [Arbitrary pruning on shared registers](../branches/testing-an-arbitrary-isolator-on-one-shared-register-per-table.md) and [the two-witness threshold and finite game](../branches/how-well-can-an-arbitrary-filter-separate-two-witnesses.md). [Two-block code](../experiments/lookup_on_one_shared_register_per_block.py) · [finite comparisons](../experiments/choosing_a_uniform_pair_after_pruning.py) · [Lean charges](../lean/SharedSelectorRegisters.lean).

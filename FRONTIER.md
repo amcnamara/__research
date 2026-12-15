@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:15 UTC · When a noncentral projection survives
+
+[The two marked overlaps](branches/two-different-projection-tests-on-a-moving-quantum-wire.md) suffice when the two kernels meet only in scalars. Can an iterative test restrict to words in the joint residual plane, then eliminate its last oblique direction without a bound on either resource rank?
+
 ## December 15, 13:14 UTC · Moving three destinations on a ternary cycle
 
 [Eight distinct endpoints can still miss a pair](branches/one-three-or-five-patterns-for-two-readings-after-moving-three-heads.md#eight-different-endpoints) at every length in a family with three changes to the short-step arrival order. Of 588,540 disjoint placements per smallest graph, exactly two do. A reversal can be close to an observation.

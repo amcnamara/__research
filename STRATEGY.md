@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:15 UTC · Keep the chosen position and vary the projection
+
+[Pay once from each side](branches/two-different-projection-tests-on-a-moving-quantum-wire.md#one-position-and-two-payments) at the same designated tensor coordinate. The matched bases can change because this position is fixed. Adding two projected squared distances then pays all centered directions. Opening one projector on the other prior can have squared residual $`0.21`$ even at exact agreement.
+
 ## December 15, 13:14 UTC · Moving three destinations on a ternary cycle
 
 [Keep both endpoint tests and the two partial sums](branches/one-three-or-five-patterns-for-two-readings-after-moving-three-heads.md#decision-and-replay) on each of three stretches. The ordered computation is linear in the length. A single affine direction for each scalar reading can leave a pair impossible.
