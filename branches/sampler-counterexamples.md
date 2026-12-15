@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The unentangled near-one implication](removing-entanglement-from-a-near-perfect-common-list.md) uses the trace norm of the game and a single list for all four square bounds. Vanishing loss for arbitrary shared entanglement alone does not imply this conclusion. The phase angles used at the end are fixed locally and can share a single deterministic choice.
+
 [The no-message simulation](when-small-receiver-information-lets-both-parties-stay-silent.md) bounds a true small-information advantage over all entangled products. The signed output must be priced on the specified input and the right reference. A single pure input or a test allowing communication as a free verification step cannot supply this gap.
 
 [An opaque accepted work value](counting-early-verifier-queries-for-a-single-report-phase.md) makes constant success on a connected signed family cost order $`\sqrt d`$ early calls to the mixer or its inverse for a fixed work state and one report phase. Here $d$ counts possible work values. The proof gives the exact optimum at each budget and tests both signs through $d=64$. Reading the explicit equality gate recovers the value without queries. The public signed instance itself has a direct linear reader.

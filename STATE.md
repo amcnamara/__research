@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:52 UTC · Near-perfect common lists give unentangled signs
+
+[A comparison using a trace](branches/removing-entanglement-from-a-near-perfect-common-list.md) covers the unentangled question left by the matrix rounding. If quantum XOR bias in the common-list relaxation tends to one, then unentangled bias tends to one uniformly in question dimension. At one there is an actual perfect product strategy. A terminating gap search uses truncated polynomial moments. The argument requires both square bounds on the same lists. The weighted relaxation for arbitrary entanglement has a known counterexample to this conclusion.
+
 ## December 15, 09:47 UTC · One wrong request through many simultaneous trials
 
 [One physical bit](branches/a-physical-request-through-many-pins-and-mixed-parity-proofs.md) on the three-site components survives a growing budget of signed, real, moment and dynamic field tests. Granting Pang v2, separate polynomial-resolution calls of sufficiently small exponential size still cannot delete supported local tuples. Arbitrary affine mixtures are covered for binary proofs. The other fields use the local representation. The actual deletion budget grows. No class consequence.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:52 UTC · Can short products find the missing subspace?
+
+[The comparison by central traces](branches/removing-entanglement-from-a-near-perfect-common-list.md) supplies a computable threshold without a useful rate. Distinguish a loss in choosing long products from the final square-root loss of classical phase signs. A concrete finite replacement should cover a singular odd-dimensional block and preserve both flag sectors in the original normalization. A finite rank bound on the shared entanglement alone would still leave this step open.
+
 ## December 15, 09:47 UTC · Distinguish the site bound from the sign budget
 
 [The three-site comparison](branches/a-physical-request-through-many-pins-and-mixed-parity-proofs.md#original-inputs-and-a-structural-bypass) tests both signs on two complete masked prints and avoids the wrong majority request on both finite matching caps from shuffled measured corners. It leaves arbitrary solution algorithms and the fixed Horn deletion budget open. A second active selector with many shared passive endpoints needs its own word test.

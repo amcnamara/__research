@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:52 UTC · Use the common-list hypothesis where it matters
+
+[Three bias measures](branches/removing-entanglement-from-a-near-perfect-common-list.md) tend to one together. To seek an explicit rate, work on the physical purification, where an almost consistent family of local matrices covers the identity on both sides. Retain adjoints, reverse the words on the other side and return individual local contractions. One linear combination can be singular for every choice of coefficients. Test any quantitative iteration on a residual reached only by long products.
+
 ## December 15, 09:47 UTC · Count signed variables when transporting a mixed proof
 
 [Each measured bit](branches/a-physical-request-through-many-pins-and-mixed-parity-proofs.md#a-larger-binary-proof-can-reuse-earlier-lines) has a binary section of degree at most six. Translate the proof itself, charge the projected input products after each supported pin, and apply the degree–size theorem before the cubic increase in the number of names. [The structural reader](experiments/unpacking_the_false_matching_pin_from_three_site_components.py) obtains the original clauses from path middles and a guard even where the proof comparison alone leaves a pin open.
