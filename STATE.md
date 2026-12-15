@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:30 UTC · When two trits force a third
+
+[Two retained readings can force a third](branches/when-two-recorded-ternary-colours-force-a-third.md) despite full image under every rank-two affine projection. Ten different endpoints suffice.
+
 ## December 15, 13:29 UTC · The independent price at a known affine size
 
 [Two labels per axis](branches/two-labels-per-axis-on-a-hidden-affine-graph.md) give matching singleton and odd-power forcing guarantees up to negligible error at any known $`m=2^r\le L^\alpha`$ on affine verifier inputs. An inverse-polynomial gain on all such inputs gives $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. A fresh signed answer is forced with probability at least $`1/2-o(1)`$ on the optimized law. The actual sign remains unknown.

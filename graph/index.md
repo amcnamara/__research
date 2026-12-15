@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A forced third colour despite every complete affine pair](../branches/when-two-recorded-ternary-colours-force-a-third.md) on disjoint short-step links.
+
 Family 947. [Two labels per axis](../branches/two-labels-per-axis-on-a-hidden-affine-graph.md) match the independent optimum at known polynomial affine size under a nonuniform complexity condition. The signed law has frequent forced answers. A callable predictor would still need to compute their signs.
 
 Family 947. [Which noisy parity examples suffice](../branches/turning-a-noisy-parity-direction-into-one-passive-answer.md). [Signed injections and raw spectral orbits](../experiments/turning_a_noisy_parity_direction_into_one_passive_answer.py) and [the odd term and discarded mass](../lean/NoisyDirectionOverlap.lean).

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:30 UTC · When two trits force a third
+
+[Moving one reversal frees the third reading](branches/when-two-recorded-ternary-colours-force-a-third.md#one-changed-reversal) at the same physical literals. Moving one mark on three permuted stretches restores a sole absent triple. The tuple calculation is limited to bounded lists.
+
 ## December 15, 13:29 UTC · Try a reader with mixed factors
 
 [The optimal independent law](branches/two-labels-per-axis-on-a-hidden-affine-graph.md#what-a-predictor-on-the-optimal-law-would-buy) still requires a callable predictor at the actual signed gates. Test a single public law on binary and ternary factors with both counts unknown, and charge the predictor separately from the frequency of forced questions. Check unequal fibres before generalizing.

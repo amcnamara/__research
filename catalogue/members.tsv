@@ -18012,3 +18012,8 @@ lean/ForcedBoxCorners.lean	947
 experiments/the_independent_price_on_boxes_and_signed_circuits.py	947
 decision/testing-forced-odd-power-masks-at-one-known-affine-size	947
 passage/ef3e61fd982a92db	947
+branches/when-two-recorded-ternary-colours-force-a-third.md	947
+lean/ThirdReadingOnOneTernaryStretch.lean	947
+experiments/checking_a_forced_third_colour_on_disjoint_short_links.py	947
+decision/testing-a-third-ternary-reading-on-one-short-stretch	947
+passage/383612aa28d4ad31	947

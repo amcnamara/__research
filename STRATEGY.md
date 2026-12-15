@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:30 UTC · When two trits force a third
+
+[Track all three measurements and the conserved sum](branches/when-two-recorded-ternary-colours-force-a-third.md#exact-image-by-the-conserved-sum). At one position both zero and one are possible sums but the last reading is forced.
+
 ## December 15, 13:29 UTC · Precommit pairs instead of all flat directions
 
 [Coordinate and pair constraints](branches/two-labels-per-axis-on-a-hidden-affine-graph.md#one-public-list-of-tests-at-growing-dimension) need only $`rD(D+1)/2`$ forms at $`D=\lceil\log_2(\ell+2)\rceil^2`$. Use the root of the all-omitted box moment in the mixed terms. Its value can depend on the number of axes. The ordinary density works simultaneously for one, two and four words with a different affine-plane test.
