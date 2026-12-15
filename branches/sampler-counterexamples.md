@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Resampling after training](separating-initial-acceptance-and-report-overlap-in-verifier-training.md#signed-examples-and-failures) loses a factor $r$ on a connected signed partition into groups of size $r$. Fourier phases agree with the retained work only at their own frequency. Reusing the phase gives $1/d$ conditional success on $d$ indices and independent redrawing gives $1/(rd)$. The proof covers growing groups. Two separately charged rotations recover order $1/d$ before conditioning. A public reader still solves these clauses directly.
+
 [The unentangled near-one implication](removing-entanglement-from-a-near-perfect-common-list.md) uses the trace norm of the game and a single list for all four square bounds. Vanishing loss for arbitrary shared entanglement alone does not imply this conclusion. The phase angles used at the end are fixed locally and can share a single deterministic choice.
 
 [The no-message simulation](when-small-receiver-information-lets-both-parties-stay-silent.md) bounds a true small-information advantage over all entangled products. The signed output must be priced on the specified input and the right reference. A single pure input or a test allowing communication as a free verification step cannot supply this gap.
