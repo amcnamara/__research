@@ -1,0 +1,13 @@
+{
+  "id": "successive-fibre-hash",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A common inner random trit test isolates at least a fixed fraction of each selected nonempty fibre. Sum the conditional bound over a binary test selecting exactly one index, then transfer through a positive common probability of a valid seed.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-a-mixed-binary-and-ternary-witness-under-one-public-law",
+    "captured_at": "2026-12-15T13:31:32+00:00",
+    "head": "2ee2631121347f0c43fff733fcf58e6888285180"
+  }
+}
