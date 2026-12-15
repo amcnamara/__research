@@ -1,0 +1,13 @@
+{
+  "id": "charging-three-copies-of-an-amplitude",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a game with matched coordinates, upper bound an entry by the arithmetic mean of the prices at each end. Show how three copies of each previous Schmidt amplitude give a squared deficit, with a separate bound for a nontarget assignment. What is the cost of matching two neighboring entries out of order and how do partial sums of squared differences telescope?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/computing-the-entangled-bias-of-two-maximally-entangled-questions",
+    "captured_at": "2026-12-15T11:18:55+00:00",
+    "head": "9bc76a865aab93c6c016c3db2fab3afa05d24318"
+  }
+}
