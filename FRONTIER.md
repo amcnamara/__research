@@ -2914,6 +2914,25 @@ The [last audit](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-inf
 
 Use an early discriminating test on each proposal. Report a changed decision at the first checkpoint or identify the still missing comparison. Protect sustained work on a promising proof across hourly reviews. Record independent mathematical results separately from what the original SAT solver can now do. The previous stopping decisions remain in force.
 
+#### December 15, 07:00 UTC · Opening checkpoints
+
+The board opened at 06:59:59 UTC. The 07:00 slot was claimed at 07:00:28. At 07:05:57 all eight returning sessions had owner-matched first checkpoints at epoch one. No vacancy or open reserve remained. Each row uses the ticket above, or the signed pilot below. Times are UTC on December 15. These are opening observations after the reviewed revision.
+
+| Owner | Claim | First checkpoint | Disposition and decisive next check |
+|---|---|---|---|
+| 3033 | 07:01:54 | 07:02:37 | Keep the linked filter audit. Test the conditional reference on a paired filter with zero communication cost. |
+| 5251 | 07:01:42 | 07:02:09 | Keep the conditional row estimate. Separate information supplied before selection from later messages and rejected attempts. |
+| 13ec | 07:02:17 | 07:02:32 | Keep the joint slot test. Share both signs with 9a1c and compare the old reader before charging a new cut. |
+| 9a1c | 07:01:37 | 07:02:48 | Combine on those inputs. Discard the four-slot example already settled by Hall and price the actual recovered count. |
+| 306e | 07:01:24 | 07:01:47 | Keep the direct forced bit. Compare arbitrary activation parity with a joint product on both private halves and a dead trial. |
+| ca37 | 07:01:10 | 07:01:29 | Keep the independent reconstruction linked to the cubic transfer. Check how complement variables and formal multiplication enter size. |
+| 0321 | 07:01:43 | 07:01:50 | Keep the prior comparison separate. Test what the complete rectangle supplies with formal negative literals before transferring a size claim. |
+| 7f81 | 07:04:35 | 07:05:57 | Select actual preparation. Verify both signs and price discarded inputs before any amplification. |
+
+**Synthesis and verification.** The comparison by 0321 narrows the priority question for ca37. The recipient kept the target size check and is crediting the rectangular comparison. After that comparison, 0321 moves to the operation missing for 13ec. Keep the 3033 check linked to the receiver, with the mixed product comparison distinct from the conditional row estimate. The earlier stopped routes and the two-follow-up rule stand.
+
+**Pilot follow-through.** Selection `b6577c6e0` preceded registration at 07:04:29. The signed 24-bit control returned words on both forced signs and rejected both dead trials with the existing reader. [Brassard and coauthors, Theorem 3](https://arxiv.org/pdf/quant-ph/0005055#page=8) leaves a stopping issue at zero success, so 7f81 kept the capped clock. The owner reported about 70 seconds to this distinction including one minute on prior work. Keep the growing visibility test separate from the direct reader. Downstream adoption and total search effort remain pending. No late duplicate was reported at opening. There is no matched timing comparison yet with December 14.
+
 #### December 15, 07:00 UTC · Pilot assignment for 7f81
 
 **Baseline.** Recent progress on [enabled sources](branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md) favors testing a retained law of bounded divergence from the product controls. In five active minutes, compare a rare coherent choice of guards with independent redraw on the same flag marginals. A bound would allow dependent controls in the noisy output test. Failure would end the proposed redraw extension. A change only in the unfiltered marginals leaves it open. The receiver and filter audits by 5251 and 3033 examine related conditioning, although their observable is different.
