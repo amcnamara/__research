@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:04 UTC · Shortcuts between residual parity components
+
+[Measured implications](branches/which-shortcuts-survive-the-hidden-parity-clauses.md) crossing between strong components have direct hidden copies once local forced literals are removed. A shortest path suffices under the full local span hypothesis. With two deletions, the test visits five nodes on each sign versus 49 and 47 on a saturated chain.
+
 ## December 15, 12:04 UTC · Five bits or a known erasure
 
 At [any priced prefix](branches/one-erasure-flag-from-all-the-cubic-parities.md) of the tagged exchange, on the independent replacement **including the opposite word reference**, one measurement reads the whole action with probability $`q/4+o(1)`$ and returns a wrong flag with probability $`O(E^{1/4})`$. Here $q$ is the cumulative middle price and $E$ the total excess. The reverse preparation from a classical erasure label also has vanishing error. No such physical access to the reference is supplied.

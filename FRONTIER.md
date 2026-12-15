@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:04 UTC · Shortcuts between residual parity components
+
+[Measured implications](branches/which-shortcuts-survive-the-hidden-parity-clauses.md) save subcalls when a short actual path exists. Pure reachability can still pass over a deletion. Can the shortest-route comparison help when a single component contains most of the residual sites?
+
 ## December 15, 12:04 UTC · Which part of the readout could move?
 
 [Approximate parity independence](branches/one-erasure-flag-from-all-the-cubic-parities.md) forces a single readout given an external reference. On the physical systems alone the opposite action stays hidden. Any use of the readout in a further comparison has to respect this difference. The two orientations use different conditional experiments, leaving open whether their success events can be compared on one pure state.

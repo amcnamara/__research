@@ -17693,3 +17693,9 @@ experiments/decoding_five_actions_with_a_single_quantum_flag.py	885
 lean/ParityEstimatorProducts.lean	885
 decision/decoding-five-action-bits-from-nearly-equal-parity-informations	885
 passage/aed2d813a10b289a	885
+branches/which-shortcuts-survive-the-hidden-parity-clauses.md	947
+experiments/checking_when_a_shortcut_in_a_hidden_parity_block_is_real.py	947
+experiments/shortcuts_inside_a_long_hidden_implication_chain.py	947
+lean/DirectHiddenEdgesOfAnImplicationPath.lean	947
+decision/which-shortcuts-survive-the-hidden-parity-clauses	947
+passage/f7364ee8c7ba8d3d	947

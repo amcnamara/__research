@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:04 UTC · Shortcuts between residual parity components
+
+[Measured implications](branches/which-shortcuts-survive-the-hidden-parity-clauses.md) can be checked on a square of the two free bits. A nonzero mixed coefficient requires a hidden summand depending on both. The two unforced settings and absence of a reverse edge force the same forbidden corner.
+
 ## December 15, 12:04 UTC · Compare the estimates after supplying a third parity
 
 Use [the recovery theorem only to bound squared loss](branches/one-erasure-flag-from-all-the-cubic-parities.md#supplying-a-true-parity) for two sign estimates. Summing cyclic trace identities forces the three ordered products to agree with their parity sums on the mean density. A single spectral threshold supplies the success space for the entire Fourier measurement.
