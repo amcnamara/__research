@@ -18136,3 +18136,8 @@ experiments/checking_unassisted_four_column_crossings.cpp	947
 lean/TwoIndependentStripReadings.lean	947
 decision/crossing-two-independent-choices-on-one-ternary-strip	947
 passage/ad9383906896420a	947
+experiments/charging_a_conflict_through_hidden_high_products.py	947
+experiments/realizing_a_truth_table_on_one_measured_parity_cycle.py	947
+experiments/teleporting_the_two_witness_comparison.py	947
+lean/ComparingTwoNames.lean	947
+lean/FollowingAHighProductInAPinnedClass.lean	947
