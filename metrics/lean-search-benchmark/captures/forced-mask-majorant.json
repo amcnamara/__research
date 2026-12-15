@@ -1,0 +1,13 @@
+{
+  "id": "forced-mask-majorant",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A piecewise-linear majorant for the weighted forced charge is concave across powers of two. From concavity and the endpoint equalities deduce that every possible split of the current tag count is bounded by the interpolating value.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-regional-union-hybrid-with-actual-odd-power-tags",
+    "captured_at": "2026-12-15T12:38:22+00:00",
+    "head": "5d07a438fef1eed3c6029f4d83d45bd96ccc50d6"
+  }
+}
