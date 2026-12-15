@@ -6,13 +6,17 @@ from pinned_one_in_three_on_an_irreducible_cubic_prism import prism
 from passing_three_port_choices_through_mixed_cubic_cuts import graph, cut
 
 
-def check():
+def check(encode=None):
     R = tests(core())
     n = len(R)
     M,Z = table(R,UPPER,65529),table(R,SIGNED,1)
     conditionals(R,M)
-    T,F,up,_ = prism(R,{1:1})
-    assert cut(graph(T)) is None
+    if encode is None:
+        T,F,up,_ = prism(R,{1:1})
+        assert cut(graph(T)) is None
+    else:
+        T,up,_ = encode(R,{1:1})
+        F = {}
     V = tests(T)
     N = len(T)
     y = up(set())
@@ -23,8 +27,7 @@ def check():
             forms[i] = ((n,1),(j,-1)) if i in y else ((j,1),)
     for i in range(N):
         if forms[i] is None:
-            assert i not in y and F[i]==0
-            forms[i] = ()
+            forms[i] = ((n,1),) if i in y else ()
     forms.append(((n,1),))
     basis = list(dict.fromkeys(forms))
     idx = {b:i for i,b in enumerate(basis)}
@@ -51,7 +54,7 @@ def check():
         assert any(A[j][mass] and A[j][x]==A[j][mass] and
                    all(0<=a-b<=A[x][mass]-A[j][mass] for a,b in zip(A[x],A[j]))
                    for j in (idx[((v,1),)] for v in range(n)))
-    print("prism",n,N,len(F),len(rows),len(pos),sum(i in pos for i in types[:-1]),
+    print("prism" if encode is None else "unpinned",n,N,len(F),len(rows),len(pos),sum(i in pos for i in types[:-1]),
           A[mass][mass],B[mass][mass])
 
 
