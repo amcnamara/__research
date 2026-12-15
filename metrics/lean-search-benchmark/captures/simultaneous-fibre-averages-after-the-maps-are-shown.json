@@ -1,0 +1,13 @@
+{
+  "id": "simultaneous-fibre-averages-after-the-maps-are-shown",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On a finite probability law, let conditional means g_i of a centered function f have E(g_i*g_j)=0 for distinct i,j and E(f*g_i)=E(g_i²). Bound Σ E(g_i²) ≤ E(f²). Separately average a quadratic Taylor upper estimate using control of signed first moment and second moment, without absolute first moment.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-exact-large-counts-against-exposed-fibres",
+    "captured_at": "2026-12-15T13:22:56+00:00",
+    "head": "f27d17567cf3803b14bdfac202e7f93e1bbcb306"
+  }
+}
