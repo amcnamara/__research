@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:26 UTC · Retain the joint survivor term
+
+[Two independent random sums of the received rows](branches/removing-the-seed-from-passive-replies-on-two-satisfying-words.md#two-ways-to-process-one-observation) recover the missing coefficient when both words survive. Move the zero selector payment to the single-tag stream to keep the pair mask uniform. Then use the established passive Fourier projection to isolate one direction with ordinary independent noise. In reverse a width-one active row drawn from the second mask keeps the true seed law.
+
 ## December 15, 12:26 UTC · Test the odd incidences first
 
 [Contract fixed parities](branches/charging-the-selectors-of-a-large-parity-summand.md#one-proposal-per-signed-arm) inside each direct summand. Toggling a passive class without a deletion preserves every hidden product at low. A measured trigger with odd incidence on that class is therefore off. With no odd incidence an internal pair can still require a split.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:26 UTC · Two passive parity promises on the same verifier
+
+[On exactly two satisfying words](branches/removing-the-seed-from-passive-replies-on-two-satisfying-words.md), extracting a witness from ordinary independent examples biased on forced histories is equivalent up to polynomial losses to handling two noisy parity channels with independent classification errors. One uses a genuine tag. The other appends the raw partner to the tag. The receiver still gets the original verifier and may return either verified solution. Neither learner is supplied.
+
 ## December 15, 12:26 UTC · A large parity summand at four selectors
 
 [One target per signed arm](branches/charging-the-selectors-of-a-large-parity-summand.md) bounds the witness search by hidden deletions and distinct selectors per direct summand. The mixed fan has $562468$ bits and $627291$ equations on each sign. Two recovered positions already exclude the negative example by binary propagation and inconsistency. A single positive pin suffices for greedy extension on the other.

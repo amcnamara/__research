@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:26 UTC · A fair first mask can still carry a partner signal
+
+[The sharp cancellation example](branches/removing-the-seed-from-passive-replies-on-two-satisfying-words.md#why-retaining-the-partner-can-matter) has forced correlation tending to $`1/24`$ while the first shifted label is fair at every mask and width. The partner channel retains exactly the two ordered characters on this example. Extending the argument would require charging the joint survivors beyond a pair. This is separate from producing an ordinary biased observation.
+
 ## December 15, 12:26 UTC · Width two with many selectors
 
 [Overlapping circuits](branches/charging-the-selectors-of-a-large-parity-summand.md#a-rank-two-cut-and-unbounded-total-loss) can have bounded cut intersections and growing total rank loss at each fixed order. A bounded selector count per direct summand suffices on one family. Parallel paths with many selectors leave the general cut question open.

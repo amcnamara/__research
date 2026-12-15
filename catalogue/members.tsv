@@ -17774,3 +17774,8 @@ experiments/check_overlapping_parity_triangles_with_one_fixed_crossing.py	947
 lean/OneOfferPerParityArm.lean	947
 decision/searching-a-large-parity-block-with-small-rank-across-each-cut	947
 passage/396aade1b7a6e1fe	947
+branches/removing-the-seed-from-passive-replies-on-two-satisfying-words.md	947
+experiments/removing_the_seed_from_passive_replies_on_two_satisfying_words.py	947
+lean/TwoSurvivorParity.lean	947
+decision/removing-the-seed-from-passive-replies-on-two-satisfying-words	947
+passage/4214eb0619f91f6c	947

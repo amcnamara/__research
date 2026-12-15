@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two unknown words on the passive signed test](../branches/removing-the-seed-from-passive-replies-on-two-satisfying-words.md). [All four survivor classes and the converse](../experiments/removing_the_seed_from_passive_replies_on_two_satisfying_words.py) and [the two-tag arithmetic](../lean/TwoSurvivorParity.lean).
+
 Family 947. [Charging the selectors of a large parity summand](../branches/charging-the-selectors-of-a-large-parity-summand.md) combines [the public search](../experiments/charging_selector_arms_in_large_parity_summands.py) and [the local deduction](../lean/OneOfferPerParityArm.lean). [Mixed fan tests](../experiments/check_overlapping_parity_triangles_with_one_fixed_crossing.py) retain [the two-control bypass](../experiments/checking_two_controls_on_the_mixed_parity_fan.py).
 
 Family 947. [Listing one requested binary bucket](../branches/all-the-survivors-of-one-requested-binary-hash.md) amplifies one weak planted decoder through signed rotations and low-rank changes. The finite checks reject $3072$ stale answers and distinguish ordinary list failure from loss of the planted word.
