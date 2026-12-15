@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:15 UTC · Where three-edge contraction stops
+
+[The growing colour example](branches/every-supported-singleton-on-a-false-colour-choice.md) survives probes that require fractional and compatible signed integer solutions for every local choice. [Public contraction and cubic equations](branches/which-colour-survives-the-cubic-equations-on-a-signed-choice.md) return signed witnesses, while a separate nonnegative pair table already certifies the wrong branch. What happens on an irreducible graph with no nontrivial three-edge boundary and compatible pair marginals at a wrong choice? No general cubic dimension bound follows.
+
 ## December 15, 08:15 UTC · Which flags can select an answer
 
 [One-sided disclosure](branches/what-one-site-knows-about-the-partner-in-a-signed-exchange.md) is priced for the signed exchange. On the ordinary [late cubic question](branches/pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md), a shared random pad and its sum with the cube hide everything locally and answer every parity without messages. Keep the joint prior there. If a protocol itself declares success, charge all attempts and check the actual states on which the receiver and verifier act.

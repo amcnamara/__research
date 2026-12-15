@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:15 UTC · Keep the lower-degree coordinates of a witness
+
+[Recover the coloured choice](branches/which-colour-survives-the-cubic-equations-on-a-signed-choice.md) by reducing the three shores to their binary parity space, closing the collision rows at degree three and testing whether restriction to lower moments is injective. Split the surviving evaluations by actual parameter values and verify every chosen triple. A joint nonnegative table already rejects this wrong pin. Measure the remaining cost on cores for which the three-edge contractions and that rejection are unavailable.
+
 ## December 15, 08:00 UTC · Test the choice on the surviving triples
 
 Grant recovery of all edge pieces on the [paired family](branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md). Spend the next test on unbounded interacting colours. Keep a signed input only when the simpler public tests fail on that very choice. [Ciardo and Živný, Remark 19](https://arxiv.org/pdf/2107.05018#page=14) applies the supported integer test inside every singleton step. On the later 42-element control this still misses a false pin. Test nonnegative pair weights before paying for degree three. Invest further if an original word survives at growing size without a supplied skeleton. Move on if the new family only repeats a bounded quotient.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[All 119 surviving probes](every-supported-singleton-on-a-false-colour-choice.md) on a false distortion-colour choice separately have a rational solution and a support-compatible signed integer solution. The same witnesses copy to connected expansions. [Reading the actual offers](which-colour-survives-the-cubic-equations-on-a-signed-choice.md) gives zero covers there and 13 and 22 at the other two colours before expansion.
+
 [Just counting the failures](retaining-work-on-the-actual-count-of-failed-signed-clauses.md) makes one retained qubit strictly better than any scalar phase of the same count. A connected 24-clause example attains both minimum requirements of seven counts and three target occurrences. The raw gap exceeds $1/44000$. Full named failures on the same prints still permit optimal scalar phases, and the known classical answer is cheaper.
 
 [Eliminated right parities](restoring-the-paired-slots-after-eliminating-all-label-equations.md) share two directions per pair. An action on the polar relations recovers six pairs from 120 mixed quadratics and 104 inputs. Both shifted primaries lose 37 clauses on the impossible count.

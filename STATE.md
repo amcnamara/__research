@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:15 UTC · Which of three offers extends
+
+[The signed cubic test](branches/which-colour-survives-the-cubic-equations-on-a-signed-choice.md) gives 13, zero and 22 covers at the first edge of a 42-colour exact cover. Even [119 supported singleton probes](branches/every-supported-singleton-on-a-false-colour-choice.md) persist on the impossible choice. The binary cubic calculation instead recovers all 35 base covers. Public three-edge tables contract the connected expansions and lift one actual word per cover on both signs through 15,750 clauses. The statement depends on successful contraction and the checked dimension test. Both class objectives stay open.
+
 ## December 15, 08:00 UTC · Which choices survive the loss of all the labels?
 
 **Main proof unchanged.** At the [previous review](#december-15-0700-utc--can-a-public-count-preserve-a-witness) we needed a polynomial procedure on the original equations that keeps at least one extension on every live prefix and stops on dead ones. We still do. Neither a resolution of $P$ versus $NP$ nor an implication from the external premise $P=BQP$ follows. There is a new public reconstruction theorem on a restricted input family.
