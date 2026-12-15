@@ -1,0 +1,13 @@
+{
+  "id": "private-tape-log-score",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For Bernoulli probabilities s and smoothed q=lambda+(1-2lambda)h prove logarithmic divergence at most (s-q)^2/[q(1-q)] including zero masses, and the resulting bound in terms of absolute error.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-private-verifier-views-under-uniform-posterior-sampling",
+    "captured_at": "2026-12-15T13:51:41+00:00",
+    "head": "e3c14d926e1cddfef82b31a9111a2c12ad40725a"
+  }
+}
