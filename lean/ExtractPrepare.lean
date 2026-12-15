@@ -6,15 +6,15 @@ address. There is no implicit input containing prepared answers. -/
 namespace PublicExtraction
 namespace Loop.Prepared
 open Schedule Source Machine
-noncomputable section
+
 
 variable {X : Type} {r : X → Env}
 
 def addressed (a : Bus) (d : Fin 15) (i j k : ℕ) : Bus := fun c u v w =>
-  if c.val = 4 then mark (u < d.val)
-  else if c.val = 5 then mark (u < i)
-  else if c.val = 6 then mark (u < j)
-  else if c.val = 7 then mark (u < k)
+  if c.val = 4 then (if u < d.val then 1 else 0)
+  else if c.val = 5 then (if u < i then 1 else 0)
+  else if c.val = 6 then (if u < j then 1 else 0)
+  else if c.val = 7 then (if u < k then 1 else 0)
   else a c u v w
 
 def panel (P : Code) (a : Bus) (t : ℕ) : Fetch.Panel := fun d i j k =>
@@ -24,7 +24,7 @@ theorem improves (P : Code) (a : Bus) {t u : ℕ} (h : t ≤ u) :
     Fetch.refines (panel P a t) (panel P a u) :=
   fun _ _ _ _ _ hb => P.sticky _ _ h hb
 
-def reader (P C : Code) : Reader Query where
+noncomputable def reader (P C : Code) : Reader Query where
   run p t w := Fetch.result C (panel P (Print.serial p) t) (Layout.extend w) t
   stable := by
     intro p t u h w b done
@@ -70,10 +70,10 @@ theorem printCells (hK : Has r K) (hl : Has r l) (ho : Has r o)
   have b := Has.column r
   have g := Has.page r
   unfold addressed
-  apply Reads.choose (z.eq (Has.const 4)) (a.lt hd.port).bit
-  apply Reads.choose (z.eq (Has.const 5)) (a.lt hi.port).bit
-  apply Reads.choose (z.eq (Has.const 6)) (a.lt hj.port).bit
-  apply Reads.choose (z.eq (Has.const 7)) (a.lt hk.port).bit
+  apply Reads.choose (z.eq (Has.const 4)) (Reads.choose (a.lt hd.port) (Reads.const 1) (Reads.const 0))
+  apply Reads.choose (z.eq (Has.const 5)) (Reads.choose (a.lt hi.port) (Reads.const 1) (Reads.const 0))
+  apply Reads.choose (z.eq (Has.const 6)) (Reads.choose (a.lt hj.port) (Reads.const 1) (Reads.const 0))
+  apply Reads.choose (z.eq (Has.const 7)) (Reads.choose (a.lt hk.port) (Reads.const 1) (Reads.const 0))
   have n := ((Has.size r).count hK).printWidth.port
   unfold Print.serial Machine.restrict
   apply Reads.choose ((a.lt n).and ((b.lt n).and (g.lt n))) _ (Reads.const 0)
@@ -137,12 +137,11 @@ theorem timed (P C : Code) (hK : Has r K) (hl : Has r l) (ho : Has r o)
 /-- Both the generator and the reader run within the ordinary loop
 accounting. In particular, the calls to the generator are nested inside
 the expressions which supply the cells to the physical reader. -/
-def caller (P C : Code) : Capped where
+noncomputable def caller (P C : Code) : Capped where
   reader := reader P C
   answer hK hl ho hc hw ht hp := timed P C hK hl ho hc hw ht hp
 
 #print axioms caller
 
-end
 end Loop.Prepared
 end PublicExtraction

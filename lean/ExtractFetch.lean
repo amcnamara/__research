@@ -1,5 +1,4 @@
 import ExtractChecked
-import Mathlib.Tactic.DeriveFintype
 
 /-! Physical preprocessing with a partial bit printer. A consumer can only
 emit an answer after the addresses on its actual path have responded.
@@ -7,7 +6,6 @@ All fifteen ports, including the last, may carry ordinary data. -/
 namespace PublicExtraction
 namespace Machine.Fetch
 open Loop
-noncomputable section
 
 abbrev Panel := Fin 15 → ℕ → ℕ → ℕ → Option Bit
 
@@ -37,19 +35,38 @@ inductive Phase (n : ℕ) where
   | walk (u : Fin (n+1)) (a : Fin 3)
   | finish (u : Fin (n+1)) (a : Fin 3)
   | stuck
-  deriving Fintype
 
 open Phase
-def size := Fintype.card (Phase C.n) - 1
 
-def index : Phase C.n ≃ Fin (size C + 1) :=
-  letI : Nonempty (Phase C.n) := ⟨stuck⟩
-  let e := Fintype.equivFinOfCardEq
-    (show Fintype.card (Phase C.n) = size C + 1 from
-      (Nat.sub_add_cancel (Fintype.card_pos (α := Phase C.n))).symm)
-  e.trans (Equiv.swap (e (ready 0)) 0)
+/-- Eight phases per original state, plus one waiting state. The concrete
+coding keeps the original start state at zero. -/
+def size := 8*(C.n+1)
 
-@[simp] theorem initial : index C (ready 0) = 0 := by simp [index]
+def index : Phase C.n → Fin (size C + 1)
+  | ready u => ⟨8*u.val,by unfold size; omega⟩
+  | Phase.data u => ⟨8*u.val+1,by unfold size; omega⟩
+  | walk u k => ⟨8*u.val+2+k.val,by unfold size; omega⟩
+  | finish u k => ⟨8*u.val+5+k.val,by unfold size; omega⟩
+  | stuck => ⟨size C,by omega⟩
+
+def decode (i : Fin (size C + 1)) : Phase C.n :=
+  if h : i.val / 8 < C.n+1 then
+    let u : Fin (C.n+1) := ⟨i.val/8,h⟩
+    if i.val % 8 = 0 then ready u
+    else if i.val % 8 = 1 then Phase.data u
+    else if ha : i.val % 8 < 5 then walk u ⟨i.val%8-2, by omega⟩
+    else finish u ⟨i.val%8-5,by omega⟩
+  else stuck
+
+@[simp] theorem decoded (x : Phase C.n) : decode C (index C x) = x := by
+  cases x <;> simp only [decode,index,size]
+  all_goals split_ifs <;> first
+    | omega
+    | rfl
+    | simp only [ready.injEq,Phase.data.injEq,walk.injEq,finish.injEq,Fin.ext_iff]
+      omega
+
+@[simp] theorem initial : index C (ready 0) = 0 := rfl
 
 def halt : Phase C.n → Option Bit
   | ready u => C.halt u
@@ -71,9 +88,9 @@ def step (p : Phase C.n) (l r : Option Bit) (b w : Bit) : Step (size C) :=
 
 def double : Code where
   n := size C
-  halt x := halt C ((index C).symm x)
-  port x := port C ((index C).symm x)
-  step x := step C ((index C).symm x)
+  halt x := halt C (decode C x)
+  port x := port C (decode C x)
+  step x := step C (decode C x)
 
 def track (p : Panel) : Bus := fun d i j k =>
   let z := p d i j (k/2)
@@ -105,7 +122,7 @@ def four (p : Panel) (y : Config (double C).n) (w : Bit) :=
 theorem stopped (p : Panel) (y : Config (double C).n)
     (h : y.state = index C stuck) (w : Bit) :
     ((double C).advance (track p) y w).state = index C stuck := by
-  simp only [Code.advance,h,double,Equiv.symm_apply_apply,halt,step]
+  simp only [Code.advance,h,double,decoded,halt,step]
 
 theorem stay (i : ℕ) : shift 0 i = i := rfl
 theorem inc (i : ℕ) : shift 1 i = i+1 := rfl
@@ -116,7 +133,7 @@ theorem one (p : Panel) (x : Config C.n) (w : Bit) :
     linked C (next C p x w) (four C p (expand C x) w) := by
   cases hy : C.halt x.state with
   | some b =>
-    simp only [four,double,Code.advance,next,expand,Equiv.symm_apply_apply,halt,hy,linked]
+    simp only [four,double,Code.advance,next,expand,decoded,halt,hy,linked]
   | none =>
     cases hz : p (C.port x.state) x.i x.j x.k with
     | none =>
@@ -125,7 +142,7 @@ theorem one (p : Panel) (x : Config C.n) (w : Bit) :
       simp only [next,hy,hz,linked]
       exact stopped C p _ (stopped C p _ (stopped C p _ h w) w) w
     | some bit =>
-      simp only [next,hy,hz,linked,four,expand,double,Code.advance,Equiv.symm_apply_apply,
+      simp only [next,hy,hz,linked,four,expand,double,Code.advance,decoded,
         halt,port,step,screen,Option.isSome_some,ite_true,still,stay,inc,back,payload,
         Option.getD_some,motion]
 
@@ -174,6 +191,5 @@ theorem simulate (p : Panel) (s : Stream) (t : ℕ) :
 
 #print axioms simulate
 
-end
 end Machine.Fetch
 end PublicExtraction
