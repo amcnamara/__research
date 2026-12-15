@@ -1,0 +1,13 @@
+{
+  "id": "derivative-after-a-trajectory-contracts-no-further",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A contraction need only preserve norm on the distinguished input vector, not on the derivative vector. Prove real inner-product equality for the output and derivative using the norm of perturbations. Along a sequence of such maps, prove that the derivative of the output overlap is the sum of the local derivative charges.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-two-strip-charge-on-a-singular-interactive-receiver",
+    "captured_at": "2026-12-15T08:01:01+00:00",
+    "head": "f4ad7d009760ff98626db98e66ac8a4e82271f5e"
+  }
+}
