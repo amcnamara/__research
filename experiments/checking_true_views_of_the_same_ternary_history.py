@@ -53,6 +53,10 @@ def all_directions():
             count += 1
     assert A.complete({}, [({1: 1}, 1), ({1: 2}, 0)]) is False
     assert A.complete({}, close_at({0: 0, 1: 0})) is None
+    assert A.complete({}, close_at({0: 0, 1: 0}), full=True) is False
+    at = Scopes(Model(1, [(1,), (-2,)]))
+    assert at.complete({}, close_at({0: 0, 1: 0}), full=True)
+    assert at.complete({}, close_at({0: 0, 1: 0, 2: 0}), full=True) is False
     # The first XOR reads a real graph digit. Its requested value
     # invalidates the first tree, so the ordered solver must run.
     st = []

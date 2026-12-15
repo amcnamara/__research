@@ -179,7 +179,7 @@ class Scopes:
         T = S | {abs(x) - 1 for j in S for x in M.rows[j]}
         return G, S, E, T
 
-    def complete(self, pins, equations=(), stats=None):
+    def complete(self, pins, equations=(), stats=None, *, full=False):
         M, h = self.M, self.M.h
         if pins.get(M.one, 1) != 1:
             return False
@@ -194,7 +194,11 @@ class Scopes:
             )
         )
         if free_rank >= len(G):
-            return
+            if not full:
+                return
+            # Here H is bounded by the release rank plus a constant times
+            # the number of selected inputs. Charge every vertex.
+            G, S, E, T = set(), set(range(h)), set(range(len(M.edges))), set(range(h))
         # Every consistent affine slice leaves some nonzero X on G.
         exposed = sorted(S | {h + i for i in T})
         indices = {j for i in exposed for j in M.digits[i]}
@@ -211,7 +215,11 @@ class Scopes:
                 for v, x in enumerate(M.trits[i])
             ):
                 continue
-            answer = affine(h, equations, want, G)
+            answer = (
+                affine(h, equations, want, G)
+                if G
+                else solve3(2 * h, equations + close_at(want))
+            )
             if answer is False:
                 continue
             assert answer is not None
@@ -219,12 +227,19 @@ class Scopes:
             pay = [w.get(j, 1) for j in M.pay]
             # The digit circuit has a bounded number of live names per
             # vertex. A direct tree completion suffices in many tests.
-            root = next(i for i in sorted(G) if x[i])
+            root = next((i for i in sorted(G or S) if x[i]), None)
+            if root is None and any(pay):
+                # By the total window bound, every divergence is zero.
+                continue
             digits = {j: w[j] for j in indices}
             if any(not x[i] and not w.get(M.test[i], 1) for i in S):
                 continue
             need = [p + 9 * (not w.get(M.test[i], 1)) for i, p in enumerate(pay)]
-            flow = fill(h, M.edges, M.mod, root, need)
+            flow = (
+                fill(h, M.edges, M.mod, root, need)
+                if root is not None
+                else [0] * len(M.edges)
+            )
             z = M.evaluate(x, t, pay, flow, digits)
             if not pins.items() <= z.items():
                 result = ordered(windows, w, self.stage, stats, z)
@@ -234,14 +249,18 @@ class Scopes:
                     e: sum(result.get(v, 0) << i for i, v in enumerate(M.bits[e]))
                     for e in E
                 }
-                flow = fill(h, M.edges, M.mod, root, pay, held, component=G)
+                flow = (
+                    fill(h, M.edges, M.mod, root, pay, held, component=G)
+                    if G
+                    else [held[j] for j in range(len(M.edges))]
+                )
                 z = M.evaluate(x, t, pay, flow, digits)
             assert pins.items() <= z.items() and valid(z, M.cnf)
             return z
         return False
 
 
-def read(D, raw_bits, linear=()):
+def read(D, raw_bits, linear=(), *, full=False):
     """Solve on preactivation prints, without exposing the construction labels."""
     R = recover(D)
     if R is None:
@@ -261,7 +280,7 @@ def read(D, raw_bits, linear=()):
             b = z ^ int(i >= M.B)
             if bits.setdefault(v, b) != b:
                 return False
-        w = L.complete(bits, ell)
+        w = L.complete(bits, ell, full=full)
         if not w:
             return w
         u = [w[i] for i in range(1, M.B + 1)]
