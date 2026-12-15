@@ -108,7 +108,7 @@ def solve(U, k, d, g, h, S, fixed, log, cap=1):
     return False
 
 
-def read(C, J, log=None, cap=1):
+def read(C, J, log=None, cap=1, *, backend=solve):
     if not J:
         return
     if log is None:
@@ -146,7 +146,7 @@ def read(C, J, log=None, cap=1):
             fixed = dict(links[rare[l]] for l in J)
             if len(fixed) != len(J):
                 continue
-            Y = solve(U, k - 1, d, g, h, S, fixed, log, cap)
+            Y = backend(U, k - 1, d, g, h, S, fixed, log, cap)
             if Y is None:
                 continue
             if Y is False:

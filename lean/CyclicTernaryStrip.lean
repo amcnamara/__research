@@ -46,9 +46,30 @@ theorem two : outcome Z =
 
 theorem period : outcome [M,M,M,M] = outcome [M,M] := by decide
 
+-- Free upper departures next to the second pair. The incoming lower
+-- boundary and the last upper departure stay zero.
+def trial (q : F) (o : Column) (r : State) : List State :=
+  let (u,v,d) := o
+  let (x,y) := r
+  trits.filterMap fun X =>
+    let b := x+u-X
+    let Y := y+v+(b+d)-q
+    if cell (x+u) 0 X b && cell (y+v) (b+d) Y q then some (X,Y) else none
+
+def three (x y : F) (a b : Column) : List State :=
+  ((states.flatMap (trial x M)).flatMap (trial y a)).flatMap (trial 0 b)
+
+theorem first : (three 0 0 (0,0,0) (0,0,0)).all
+  (fun s => s.1+s.2 == 0) = true := by decide
+
+theorem second : ∀ x y : F, (x=0 ∨ y=0) →
+    (three x y (0,0,2) (0,0,1)).all (fun s => s.1+s.2 != 0) = true := by decide
+
 #print axioms eliminate
 #print axioms flux
 #print axioms zero
 #print axioms two
 #print axioms period
+#print axioms first
+#print axioms second
 end CyclicTernaryStrip
