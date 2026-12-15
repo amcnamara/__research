@@ -1,0 +1,13 @@
+{
+  "id": "mixed-cross-odd-hull",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A signed cross with s retained tags of binary independence through six has distinct singletons and triple sums in its affine hull. Price the reciprocal count from the cubic lower bound and charge a rectangle containing a center.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/retaining-a-designated-word-in-a-mixed-public-hash",
+    "captured_at": "2026-12-15T13:49:58+00:00",
+    "head": "7259d47c1d09fa5c4801881708125c2898e3d755"
+  }
+}
