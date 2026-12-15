@@ -1,0 +1,13 @@
+{
+  "id": "two-target-shared-three-labels",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For four unit scalar phases of the first two-target table, prove orthogonality identities among their four normalized Walsh coefficients. Show their three nonconstant plane vectors cannot all have squared length above 1/6 if the constant coefficient is at most 1/12. Certify the verified scalar cap under either all-plus mass ≥541/1152 or all-plus mass ≥15/32 and one arm ≤181/1152, and the strict 1/3000 loss from the vector value.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-retained-work-on-the-full-failure-report-for-two-targets",
+    "captured_at": "2026-12-15T08:17:32+00:00",
+    "head": "30a89c9ac56c2c379aa4010e6410e2cc07443594"
+  }
+}
