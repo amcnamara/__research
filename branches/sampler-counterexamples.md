@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A single count qubit](sending-one-quantum-state-about-the-count-before-a-public-hash.md#controls) has three noncommuting tests that each accept the intended fresh state with certainty. In sequence the last accepts only 0.1296 of its intended inputs. Separating the count levels bounds the earlier tests’ total disturbance in the verified hash search.
+
 [With three one-hot witnesses](removing-public-hash-rows-from-passive-replies-with-three-witnesses.md#why-two-extra-blocks-can-matter), a passive reply can be exactly fair at every shifted mask with one auxiliary linear row combination, even with all row constants disclosed. At width two a second combination gives a coefficient of $`1/64`$ from that one reply, accounting for signed numerator $`1/256`$.
 
 [Three successive rounds](the-harmonic-cost-of-thinning-a-small-witness-set.md#checks-and-scope) on one exact-one triple have forced fractions $1/4,1/2,1,0$ starting from the original set. For a single initial word the normalized occupation before extinction is exactly one, short of the $2\ln 2$ target. Extra weight at the initial depth restores the guarantee.
