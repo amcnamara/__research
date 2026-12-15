@@ -1,0 +1,13 @@
+{
+  "id": "cyclic-column-phases",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given two independent uniform swaps of output zero from one shared permutation, prove nonnegativity of the marked image arrival sum for arbitrary vectors. Telescope nonzero cyclic residues at m>1 for marked departure mass, solve projected-deficit inequality including order one, and bound one step of the replenished rotation.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-forward-calls-with-cyclic-column-phases",
+    "captured_at": "2026-12-15T11:03:36+00:00",
+    "head": "bfc97cf68528b16e59060ea26e36baf90b40d55b"
+  }
+}
