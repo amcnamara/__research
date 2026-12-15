@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Asymmetric calls for two successive report projections](../branches/paying-asymmetric-mixer-costs-for-two-successful-report-projections.md). [The signed reader](../experiments/paying_asymmetric_mixer_costs_for_two_successful_report_projections.py) checks both signs, unknown initial probability and removal of one phase bank. [Lean](../lean/TwoHiddenWorkBanks.lean) checks the negative-frequency budget and the probability charge.
+
 Family 885. [The spread of entanglement changes](../branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md) prices arbitrary finite priors in a fixed limit-one game. [Rotations and exact cumulant cancellations](../experiments/mixing_invisible_labels_with_a_common_discarded_pair.py) test the interference and [four Lean lemmas](../lean/DiscardingEntanglement.lean) check scalar leakage and the centered functional.
 
 Family 885. [The fixed delivery gap](../branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md), [Lean scalar comparison](../lean/TaggedExchangeGap.lean), [recovery and controlled support tests](../experiments/the_two_wires_in_a_recovered_tagged_exchange.py). The minimum under a fixed cap exceeds $`12`$ by a uniform positive amount at mask $`641`$.

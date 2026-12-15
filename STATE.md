@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:39 UTC · Two verification stages with different costs
+
+For [the original report problem](branches/paying-asymmetric-mixer-costs-for-two-successful-report-projections.md), powers of two $`q\ge r\ge1`$ with $`qr\ge1/p`$ suffice with $`O(q+1/\sqrt\kappa)`$ forward and $`O(r+1/\sqrt\kappa)`$ inverse training calls. A constant fraction of the transition threshold $`\kappa`$ survives. Even at initial success $1/4$ two hidden sets of phases can force order $`1/\sqrt\kappa`$ inverse calls despite any polynomial forward budget. Reading the marked gate directly bypasses this oracle bound.
+
 ## December 15, 10:38 UTC · A common final state changes the entanglement price
 
 [Rank-one games approaching perfect play](branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md) now have a sharp asymptotic loss at prior rank $D$. At the first order $r$ where changes of log cumulants vary over the minimal summands, the loss is asymptotic to $`C_r^2\sigma^2/(4(r!)^2(\ln D)^{2r})`$, with variance $`\sigma^2`$ of those changes. If no order varies then a finite pair suffices. A signed version prices bias. This is for each fixed game. No uniform bound for converging input families or complexity class change.

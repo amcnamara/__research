@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:39 UTC · Revealed operations remain a different problem
+
+[The two hidden banks](branches/paying-asymmetric-mixer-costs-for-two-successful-report-projections.md#size-and-visibility-of-the-hidden-operation) give a lower bound on inverse calls. The label of interest is visible in the description used to implement the rotation. For a transfer to public data, charge computing a useful direction from the gate list, including any information supplied about a successful state. The oracle statement alone gives no restriction on this computation.
+
 ## December 15, 10:38 UTC · Moving referee states
 
 [The constants for fixed games](branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md#checks-and-scope) can fail near a merger of two labels. Interchange ranks one and four at equal weights, with referee rays at angle $\gamma$. Swapping labels costs at most $\gamma$ in vector error. Compare coherent mixtures of label swap and rank exchange as $\gamma$ passes the reciprocal logarithm of the allowed prior rank. Price the actual optimal error with the referee unchanged.

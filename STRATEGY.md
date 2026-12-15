@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:39 UTC · Track a second set of hidden phases
+
+[Budget the first preparation by batches](branches/paying-asymmetric-mixer-costs-for-two-successful-report-projections.md#a-schedule-without-knowledge-of-the-first-probability) with a unit blank amplitude and geometric trials. The second operation still uses the full projection onto accepting inputs. On the hard family the two sets of phases prevent a marked label from coherently accumulating a weak signal from one inverse. Every reading with nonpositive frequency after a forward shift consumes negative frequency that had to be created earlier.
+
 ## December 15, 10:38 UTC · Recover the labels before comparing their error
 
 [Imaginary powers with strictly positive referee effects](branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md#recovering-the-central-projections) recover the central labels even for nonorthogonal referee states. Weight the difference by the square root of the actual density. In the projected trace the error from moving a label is then quadratic. Complete each label separately with all the missing target factors to cancel an arbitrary discarded state.
