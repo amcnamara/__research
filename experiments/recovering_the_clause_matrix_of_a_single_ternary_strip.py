@@ -147,7 +147,14 @@ def translate(B, charges, d, g, h):
                 yield shift
 
 
-def interpret(H, Q, gates, signs):
+def probe(shape, i, v):
+    """Middle short link of the ninth column of test v in row i."""
+    k, U, V, _, _, _ = shape
+    return U[V[(3 * i + 1) * k + 5 + 18 * v + 8]][0]
+
+
+def interpret(H, shape, signs):
+    _, _, _, Q, _, gates = shape
     rows = []
     for row, s in zip(gates, signs, strict=True):
         rows.append(
@@ -158,15 +165,26 @@ def interpret(H, Q, gates, signs):
         return
     more = {group[-1]: j for j, group in enumerate(gates[-1])}
     fixed = {}
-    for e in H.keys() - base.keys():
+    observed = []
+    probes = {}
+    negative = {frozenset(row) for row, s in zip(rows, signs, strict=True) if s == -1}
+    for i, row in enumerate(rows):
+        if signs[i] == 1 and len(row) == 2 and frozenset(row) in negative:
+            u, w = sorted(row)
+            for v in range(u + 1, w):
+                probes[probe(shape, i, v)] = (u, v)
+    for e in sorted(H.keys() - base.keys()):
+        if e in probes:
+            observed.append((*probes[e], (1 - H[e]) % 3))
+            continue
         if e not in more or H[e] == 0:
             return
         fixed[more[e]] = 2 - H[e]
-    return rows, fixed
+    return rows, fixed, observed
 
 
 class Program:
-    def __init__(self, C, J, M, shape, signs, rows, fixed, options):
+    def __init__(self, C, J, M, shape, signs, rows, fixed, observed, options):
         self.C, self.J, self.M, self.shape = C, J, M, shape
         self.signs, self.rows, self.fixed, self.options = signs, rows, fixed, options
         self.B = len(shape[-1][0])
@@ -175,6 +193,11 @@ class Program:
             for s, row in zip(signs, rows, strict=True)
         ]
         self.cnf += [((2 * v - 1) * (j + 1),) for j, v in sorted(fixed.items())]
+        self.observed = observed
+        for i, j, z in observed:
+            for u, v in product(range(2), repeat=2):
+                if u + v != z:
+                    self.cnf.append(((1 - 2 * u) * (i + 1), (1 - 2 * v) * (j + 1)))
 
     def lift(self, bits):
         if len(bits) != self.B or set(bits) - {0, 1}:
@@ -182,6 +205,8 @@ class Program:
         if not evaluate(bits, self.signs, self.rows):
             return
         if any(bits[j] != b for j, b in self.fixed.items()):
+            return
+        if any(bits[i] + bits[j] != z for i, j, z in self.observed):
             return
         k, U, V, Q, d, gates = self.shape
         X = prescribe(gates, Q, self.signs, self.rows) | values(gates, bits)
@@ -258,7 +283,7 @@ def decode(C, J):
             shape = design(b, signs)
             if shape[0] != k:
                 continue
-            _, _, _, Q, d, gates = shape
+            _, _, _, Q, d, _ = shape
             for shift in translate(B, charges, d, Q[0], Q[2]):
                 options = []
                 H = {}
@@ -272,10 +297,10 @@ def decode(C, J):
                         if name in asked:
                             H[j] = (z - 2 * (j % 2)) % 3
                     options.append(out)
-                match = interpret(H, Q, gates, signs)
+                match = interpret(H, shape, signs)
                 if match is not None:
-                    rows, pins = match
-                    return Program(C, J, M, shape, signs, rows, pins, options)
+                    rows, pins, observed = match
+                    return Program(C, J, M, shape, signs, rows, pins, observed, options)
 
 
 class Print:
