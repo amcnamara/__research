@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One deleted endpoint per component](../branches/removing-components-before-guessing-hidden-parity-sites.md) gives a local replacement rule and an [explicit solver](../experiments/safe_substitutions_before_guessing_hidden_parity_sites.py). The [original rows](../experiments/check_conflict_first_splits_with_one_hole_per_parity_component.py) and [connected tests](../experiments/check_connected_parity_arms_before_component_decomposition.py) separate the earlier rule from compulsory-site selection. The exponential tree is specific to that rule.
+
 Family 885. [One-shot simulation of an interactive quantum protocol](../branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md) follows by a coherent shared-state test and [amplification on the entire singular interval](../lean/AmplifyingTheCompressedInteraction.lean). [Two-message controls](../experiments/amplifying_one_compressed_interaction_on_its_original_input.py) retain both reference qubits. A rare hard input witnesses the exponential scale for a specified purification.
 
 [The pair calculation on the two finite pieces](../branches/when-two-moments-force-every-choice-in-a-girth-replacement.md) compares prescribed-girth matchings by their truncated moment arrays. The finite pair maps are injective with support. Mixed signed moments alone have a free top order. Family 947.

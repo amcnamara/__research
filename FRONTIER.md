@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:47 UTC · Which selector choices can be inferred jointly?
+
+[Individual rank tests](branches/removing-components-before-guessing-hidden-parity-sites.md#a-rank-still-unpaid) can leave $`3m+2`$ independent selector guesses even at budget three on $m$ repeated parts. Greedy already solves that example. A deletion-only bound needs either a way to choose among jointly dispensable signs or a completion proof that avoids naming them. Test a closed list where greedy fails before using a growing rank as evidence of a search barrier.
+
 ## December 15, 08:43 UTC · Which simulation resources can actually be obtained?
 
 [One execution](branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md) can be simulated at communication cost exponential in its receiver information for fixed accuracy. Check the coherent shared-state reflection and common simulator independently. Any transfer to a uniform algorithm needs to supply the shared state and local matrices at charged cost. A version allowing only a prescribed set of shared states must account for [Harrow and Leung's resource separation](https://arxiv.org/pdf/0803.3066#page=3). Keep the conditional class objective open.

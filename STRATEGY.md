@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:47 UTC · Try replacing a component before branching on any site
+
+[Keep a crossing obligation unless the exterior factor vanishes on the affine space](branches/removing-components-before-guessing-hidden-parity-sites.md#safe-replacements). Every component disjoint from the hidden deletions admits this local replacement by unit propagation. In the others, try removing one entire selector arm at a time from the measured product span. If each removal at a site costs rank, the site is deleted in every promised list. [Lean](lean/JoiningParityProbesOnSharedBits.lean) checks why separate affine probes on the shared bits can still miss an exponential tree under the earlier policy.
+
 ## December 15, 08:43 UTC · Amplify a block and retain the whole output
 
 Use [the two factorizations](branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md) on one Hermitian matrix with the interaction in its off-diagonal block. The matrix Grothendieck inequality then supplies [a common shared vector around local contractions](branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md#turning-two-factorizations-into-one-physical-block). Keep the overlap bound until after amplification. It controls the error outside the desired block as well as inside it. A bound on the communicated qubits alone does not bound the time needed to implement either local operation.

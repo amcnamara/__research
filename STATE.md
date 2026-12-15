@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:47 UTC · One hidden Horn deletion per parity component
+
+[Safe component replacements and two separate rank tests](branches/removing-components-before-guessing-hidden-parity-sites.md) reduce a connected family at width $25$ from $1024$ and $1025$ earlier search nodes to six and eight cases. On this promise, if every pending component has one selector with both signs separately necessary, at most $`2^k`$ cases suffice at deletion budget $k$. A measured residual rank enters the time bound in general. The result concerns a witness algorithm on the paired readings. Neither project objective changes.
+
 ## December 15, 08:43 UTC · Simulating one complete quantum interaction
 
 [The two directional bounds give an implementation](branches/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information.md) using arbitrary finite shared entanglement. For a fixed schedule, half receiver information $C$ on the whole purification and vector error $\varepsilon$, communication is at most $`2^{O(C/\varepsilon^2)}(1+\log(1/\varepsilon))`$ qubits. This includes all output registers. One simulator works on a convex set with a common information bound. A rare instance of [the Anshu–Touchette–Yao–Yu task](https://arxiv.org/pdf/1611.08946#page=6) requires exponential dependence on that ratio for a specified density in purified distance. The resource dimension, local computation and time to find the simulator remain unbounded. No class conclusion follows.

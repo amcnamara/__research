@@ -16926,3 +16926,10 @@ lean/AmplifyingTheCompressedInteraction.lean	885
 experiments/amplifying_one_compressed_interaction_on_its_original_input.py	885
 decision/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information	885
 passage/3ed109a9eaa816a2	885
+branches/removing-components-before-guessing-hidden-parity-sites.md	947
+experiments/safe_substitutions_before_guessing_hidden_parity_sites.py	947
+lean/JoiningParityProbesOnSharedBits.lean	947
+experiments/check_conflict_first_splits_with_one_hole_per_parity_component.py	947
+experiments/check_connected_parity_arms_before_component_decomposition.py	947
+decision/seeking-a-width-free-split-with-one-deleted-endpoint-per-component	947
+passage/937badddb4e7f34f	947
