@@ -1,0 +1,13 @@
+{
+  "id": "cost-in-both-directions-at-a-saturated-physical-prefix",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given nonnegative qX, qY, s and reals pX, pY, m, w, suppose 2qX ≥ pX−m/2−s and 2qY ≥ pY−m/2−s, 2qX ≥ 4pX/5−s and 2qY ≥ 4pY/5−s, m ≤ (pX+pY)/5, 2(qX+qY) ≤ w+s, 2w ≤ 9(pX+pY)/5−m. Prove |qX−qY| ≤ C s and |pX−5(qX+qY)/4| ≤ C s for an explicit absolute C. Use linear combinations over ℝ with no hidden control on the number of transfers.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-symmetric-progress-on-the-same-cubic-exchange-at-every-turn",
+    "captured_at": "2026-12-15T11:45:32+00:00",
+    "head": "204cb5597c04286c0cf4e94bd8474a4971c66d0d"
+  }
+}
