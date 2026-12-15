@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One binary hash row of weight two](choosing-a-hash-that-preserves-three-way-affine-choices.md) can couple two disjoint triples in a nonaffine table of five ordered pairs. At the critical number of independent rows, a union of paths can encode all the circuit gates. The new ternary law preserves the original three-way affine family and keeps the binary answer mask.
+
 [One minimum frame can fail](when-four-reversed-ternary-links-cannot-be-paired.md) on every answer when all eleven can still use another frame. The nine-cell example defeats every frame and every pairing, including after balanced two-edge replacements.
 
 [Two satisfying words](removing-the-seed-from-passive-replies-on-two-satisfying-words.md) can leave the first shifted label fair on every mask and width while retaining forced correlation approaching one in twenty-four. A second mask on the partner preserves the missing two-survivor contribution.

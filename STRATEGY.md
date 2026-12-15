@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:27 UTC · Preserve easy coordinates while hashing
+
+[Encode eight corners in a ternary plane](branches/choosing-a-hash-that-preserves-three-way-affine-choices.md#a-ternary-restriction-with-binary-public-pins) so the three legal choices fill a line. Check invalid binary seed digits even on unused rows. The tag and verification remain on the original Boolean word. Compare solved component families with the same public formula under binary restrictions before attributing a difficulty to the source.
+
 ## December 15, 12:27 UTC · Keep the parity of each active set
 
 For [four reversed links](branches/when-four-reversed-ternary-links-cannot-be-paired.md), test whether a minimum signature meets the support of an actual word evenly. Binary bases of signatures and augmented supports suffice. Balanced regions with two boundary links preserve the universal failure and the ability to lift an exterior request.

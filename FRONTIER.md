@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:27 UTC · Where a single field stops helping
+
+[Changing from binary rows to ternary rows](branches/choosing-a-hash-that-preserves-three-way-affine-choices.md) removes every hard supplied restriction on affine three-way choices. A pair of Boolean indicators already cuts out a five-point table, outside that closure. Test mixed tractable inputs, overlapping choices and restrictions that preserve a solution even if no common field describes the components. Require the same aggregate guarantee on arbitrary inputs.
+
 ## December 15, 12:27 UTC · With and without a short cut
 
 [The pairing obstruction](branches/when-four-reversed-ternary-links-cannot-be-paired.md) survives in simple graphs with large grids, but visible two-edge cuts remain. The 0321 comparison asks whether this persists without such cuts. A different issue is imposing two simultaneous exterior readings when two exchanged heads have arbitrary shifts.

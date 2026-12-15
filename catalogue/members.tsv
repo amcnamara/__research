@@ -17785,3 +17785,8 @@ experiments/checking_every_minimum_ternary_pairing_on_the_signed_request.py	947
 lean/FourNegativeTails.lean	947
 decision/pairing-four-unavoidable-reversals-for-one-requested-ternary-value	947
 passage/6ec8d18b30233212	947
+branches/choosing-a-hash-that-preserves-three-way-affine-choices.md	947
+experiments/choosing_a_hash_for_signed_three_way_choices.py	947
+lean/HashingThreeWayChoices.lean	947
+decision/hashing-a-public-choice-without-solving-a-new-regular-decoding-problem	947
+passage/6f9d407118a46146	947

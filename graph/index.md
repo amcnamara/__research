@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Binary path restrictions and a ternary alternative](../branches/choosing-a-hash-that-preserves-three-way-affine-choices.md) at exactly the critical width. [Both signed bodies](../experiments/choosing_a_hash_for_signed_three_way_choices.py) · [NOR, parity, padding and probability](../lean/HashingThreeWayChoices.lean).
+
 Family 947. [Testing a pairing under every minimum switching](../branches/when-four-reversed-ternary-links-cannot-be-paired.md) by binary bases. A single signed request forces odd intersection on nine cells.
 
 Family 947. [Two unknown words on the passive signed test](../branches/removing-the-seed-from-passive-replies-on-two-satisfying-words.md). [All four survivor classes and the converse](../experiments/removing_the_seed_from_passive_replies_on_two_satisfying_words.py) and [the two-tag arithmetic](../lean/TwoSurvivorParity.lean).

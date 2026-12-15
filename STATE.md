@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:27 UTC · Public restrictions can add the entire search problem
+
+[At the critical binary width](branches/choosing-a-hash-that-preserves-three-way-affine-choices.md), paths of equalities between copies in disjoint exactly-one triples encode a circuit with one extension per accepting input. This concerns individual histories. A ternary hash from fair public bits keeps the aggregate extraction guarantee on all inputs and admits a deterministic reader on the signed affine family at every width. No general reader or hardness on random histories follows.
+
 ## December 15, 12:27 UTC · A single requested trit can rule out all pairings
 
 [Four unavoidable reversals](branches/when-four-reversed-ternary-links-cannot-be-paired.md) can carry three equal nonzero values and a zero on every solution, under every minimum switching. At nine cells the zero can move between two places. Both simple 42,300-clause prints reduce to those same nine cells and give verified words despite the failure of every pairing.
