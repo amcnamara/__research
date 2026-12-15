@@ -1,0 +1,13 @@
+{
+  "id": "forced-bucket-prices",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "If p and q are the respective probabilities of a full monochromatic class hit in classes of sizes a ≤ b and p*b ≤ q*a, show (p/a + q/b)*(a+b) ≤ 4*(p+q). Also prove the conditioned density tail step P*k ≤ 1 ∧ 0 < t ≤ k → P*t^2 ≤ k, and a weighted expected-time cutoff inequality for the verified branch.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-a-forced-mask-by-searching-the-public-hash-bucket",
+    "captured_at": "2026-12-15T11:58:06+00:00",
+    "head": "b4edcf6c6720289ba40afebce11a9250b95c9b4f"
+  }
+}
