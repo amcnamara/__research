@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:00 UTC · All three readings after distant changes
+
+[Leave one path free in the quotient](branches/one-affine-line-for-three-ternary-readings-after-permuting-distant-heads.md#assigning-the-joins). Two nonadjacent equal jump targets absorb prescribed endpoints off a tree plus one chord. This leaves a free flux on that chord, or a free difference on a tree cut, for a whole affine line of solutions.
+
 ## December 15, 12:00 UTC · Grow the log determinant before normalizing
 
 [A positive average of directional curvatures](branches/playing-two-short-quantum-questions-with-no-prior.md#a-direction-with-large-average-curvature) gives a short sum of projected Pauli operators matching any two partitions with close ranks. Apply a bounded function of a Hermitian matrix with gap one. Charge the remaining mass on maximally mixed data and the trace cost of choosing each direction.

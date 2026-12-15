@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:00 UTC · All three readings after distant changes
+
+[Actual affine lines supply all three values](branches/one-affine-line-for-three-ternary-readings-after-permuting-distant-heads.md). On the simple single tour with nonidentity head permutation, gaps of at least seven and no two-edge cut, arbitrary shifts of total zero allow every single conserved reading. The same two signed exclusions on the unpermuted ring now admit words.
+
 ## December 15, 12:00 UTC · Two questions without a prior
 
 [Matching spectral groups](branches/playing-two-short-quantum-questions-with-no-prior.md) gives local circuits attaining the flat bias within inverse-polynomial slack, without shared entanglement or random bits beyond the question. A joint compiler uses adaptive normalized traces before the question arrives. The generally larger unrestricted bias is separate. No class implication.

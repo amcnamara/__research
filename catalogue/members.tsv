@@ -17676,3 +17676,9 @@ experiments/playing_two_questions_by_greedy_phase_matching.py	885
 lean/GreedySpectralFrame.lean	885
 decision/playing-two-succinct-bell-questions-without-prior-entanglement	885
 passage/dd6eded451652d8d	885
+branches/one-affine-line-for-three-ternary-readings-after-permuting-distant-heads.md	947
+experiments/varying_one_affine_reading_after_permuting_distant_heads.py	947
+lean/AffineLinesOnPermutedHeads.lean	947
+experiments/checking_dense_shifts_on_permuted_ternary_stretches.py	947
+decision/testing-two-affine-values-after-permuting-widely-spaced-heads	947
+passage/670bb04a67eb2154	947

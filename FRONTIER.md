@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:00 UTC · All three readings after distant changes
+
+[The six-position test can fail](branches/one-affine-line-for-three-ternary-readings-after-permuting-distant-heads.md#signed-comparison-and-limits) even with an immediate zero solution. A named interior colour still needs its actual local decoding, since the exterior linear observation gives no general simultaneous guarantee.
+
 ## December 15, 12:00 UTC · Cost of the shared state beyond flat bias
 
 [Short circuits on the question alone](branches/playing-two-short-quantum-questions-with-no-prior.md) reach flat bias with trace estimates in preparation. Can they reach the unrestricted optimum on all pairs with shared-state size depending only on the additive error? Track every label when moving between unequal ranks and compare with examples requiring unbounded rank.
