@@ -7,27 +7,29 @@ from varying_one_affine_reading_after_permuting_distant_heads import acquire, le
 
 
 def path(H, data, j, f, x, y, names):
-    """Keep the latest long reading, both boundary tests and both partial sums."""
+    """Keep the latest long reading, both boundary tests and every partial sum."""
     S, _, m, U = H[:4]
     C, A, D, _ = data[j]
     L = m[j]
-    Z = {(x, None, (0, 0), None): None}
+    Z = {(x, None, (0,) * len(next(iter(names.values()))), None): None}
     for i in range(1, L + 1):
         a, b = U[(S[j - 1] + 1 + i) % len(U)]
         Y = {}
-        for (p, left, (u, v), ok), hist in Z.items():
+        for (p, left, acc, ok), hist in Z.items():
             for r in range(3) if i < L else (y,):
                 on = (p - r - f - D[i - 1]) % 3 == 0
                 if i > 1 and not (ok or on):
                     continue
                 z = (f + C[i] - p - r) % 3
-                dx, dy = names[a]
-                ex, ey = names[b]
+
                 sign = (r - p - f - A[i]) % 3 == 0
                 Y[
                     r,
                     on if i == 1 else left,
-                    ((u + dx * z + ex * r) % 3, (v + dy * z + ey * r) % 3),
+                    tuple(
+                        (u + dx * z + ex * r) % 3
+                        for u, dx, ex in zip(acc, names[a], names[b])
+                    ),
                     sign,
                 ] = (hist, (a, z), (b, r))
         Z = Y
@@ -46,8 +48,7 @@ def combine(H, data, query, g, h):
     _, Q, _, U = H[:4]
     if Q != [1, 2, 0]:
         return
-    e, r = query
-    names = {a: ((e, g, h).count(a), (r, g, h).count(a)) for R in U for a in R}
+    names = {a: tuple((e, g, h).count(a) for e in query) for R in U for a in R}
 
     @lru_cache(None)
     def piece(j, f, x, y):
@@ -61,10 +62,10 @@ def combine(H, data, query, g, h):
         for q in product(*(piece(j, t[j], u[j - 1], u[j]) for j in range(3))):
             if any(not (q[i][1] or q[i - 1][0]) for i in range(3)):
                 continue
-            w = tuple(sum(v[2][k] for v in q) % 3 for k in range(2))
+            w = tuple(sum(v[2][k] for v in q) % 3 for k in range(len(query)))
             if w not in ans:
                 ans[w] = dict(a for v in q for a in v[3])
-            if len(ans) == 9:
+            if len(ans) == 3 ** len(query):
                 return ans
     return ans
 
@@ -77,7 +78,7 @@ def method(P, delta, query, g, h, log, *, require_pattern=False):
     _, d, H, data, rev = got
     if H[1] != [1, 2, 0] or min(H[2]) < 7:
         return
-    ans = recognize(H, d, query, g, h, log)
+    ans = recognize(H, d, query, g, h, log) if len(query) == 2 else None
     if ans is None:
         if require_pattern:
             return

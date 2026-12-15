@@ -78,35 +78,33 @@ def plane(U, delta, queries, g, h):
 
 
 def joint(U, delta, queries, g, h):
-    (A, p), (B, q) = [coeff(U, Counter((e, g, h))) for e in queries]
+    names = [coeff(U, Counter((e, g, h))) for e in queries]
     out = {}
     for t in range(3):
         T, L, R = chart(U, delta, t)
-        u = sum(a * b for a, b in zip(A, T))
-        v = sum(a * b for a, b in zip(B, T))
-        # Preserve the first jump, latest jump, total and both measurements.
-        hist = [{(x, x, x, u % 3, v % 3): None for x in range(3)}]
+        initial = tuple(sum(a * b for a, b in zip(A, T)) % 3 for A, _ in names)
+        # Preserve the first jump, latest jump, total and all measurements.
+        hist = [{(x, x, x, initial): None for x in range(3)}]
         for i in range(1, len(U)):
             nxt = {}
             for key in hist[-1]:
-                x, y, s, a, b = key
+                x, y, s, a = key
                 for z in range(3):
                     if y == L[i - 1] or z == R[i - 1]:
-                        nxt[
-                            x, z, (s + z) % 3, (a + p[i] * z) % 3, (b + q[i] * z) % 3
-                        ] = key
+                        b = tuple((u + p[i] * z) % 3 for u, (_, p) in zip(a, names))
+                        nxt[x, z, (s + z) % 3, b] = key
             hist.append(nxt)
         for key in hist[-1]:
-            x, y, s, a, b = key
-            if s or (y != L[-1] and x != R[-1]) or (a, b) in out:
+            x, y, s, a = key
+            if s or (y != L[-1] and x != R[-1]) or a in out:
                 continue
             d = []
             for step in reversed(hist):
                 d.append(key[1])
                 key = step[key]
             X = word(U, delta, T, d[::-1])
-            assert tuple((X[e] + X[g] + X[h]) % 3 for e in queries) == (a, b)
-            out[a, b] = X
+            assert tuple((X[e] + X[g] + X[h]) % 3 for e in queries) == a
+            out[a] = X
     return out
 
 
@@ -162,7 +160,11 @@ def read(C, literals, log=None, *, try_plane=False, backend=None):
         s.sites[b.bit_length() - 1] * (-1 if m & b else 1): i
         for i, (s, (b, m)) in enumerate(zip(M.source.cores, M.local))
     }
-    if len(literals) != 2 or any(j not in rare for j in literals):
+    if (
+        len(literals) < 2
+        or (try_plane and len(literals) != 2)
+        or any(j not in rare for j in literals)
+    ):
         return None
     graph = f.identify(M.triples, parallel=True)
     if not graph:
@@ -176,37 +178,32 @@ def read(C, literals, log=None, *, try_plane=False, backend=None):
             U = cycle(P) if backend is None else None
             if backend is None and U is None:
                 continue
-            hit = next(
-                (
-                    (j, x)
-                    for j in form
-                    for (x, y), idx in E[j][2].items()
-                    if idx == rare[literals[1]]
-                ),
-                None,
-            )
-            if hit is None:
+            labelled = {
+                idx: (j, (form[j][0] * x + form[j][1]) % 3)
+                for j in form
+                for (x, _), idx in E[j][2].items()
+            }
+            if not all(rare[x] in labelled for x in literals):
                 continue
-            r, x = hit
-            w = (form[r][0] * x + form[r][1]) % 3
+            query, values = zip(*(labelled[rare[x]] for x in literals))
+            assert (query[0], values[0]) == (e, v)
             if backend is None:
-                data = plane(U, delta, (e, r), g, h) if try_plane else None
+                data = plane(U, delta, query, g, h) if try_plane else None
                 if try_plane:
                     log.append(("affine", bool(data)))
                 if not data:
-                    data = joint(U, delta, (e, r), g, h)
+                    data = joint(U, delta, query, g, h)
             else:
-                # A backend either declines or returns the entire joint image.
-                data = backend(P, delta, (e, r), g, h, log)
+                data = backend(P, delta, query, g, h, log)
                 if data is None:
                     continue
-            log.append((len(P), len(data), e, r, g, h))
-            X = data.get(((v - S) % 3, (w - S) % 3))
+            log.append((len(P), len(data), *query, g, h))
+            X = data.get(tuple((w - S) % 3 for w in values))
             if X is None:
                 return False
             k = (S + X[g] + X[h]) % 3
             Z = {j: (u + k) % 3 for j, u in X.items()}
-            assert Z[e] == v and Z[r] == w and legal(P, delta, Z)
+            assert tuple(Z[j] for j in query) == values and legal(P, delta, Z)
             answer = f.total(
                 f.L(0), *(f.L(j + 1, a * (Z[j] - b)) for j, (a, b) in form.items())
             )
