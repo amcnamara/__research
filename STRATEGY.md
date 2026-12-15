@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:29 UTC · One public clock for private correction lengths
+
+[Choose the input purifications](branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md#a-reference-split-that-keeps-the-purifier-outside-the-protocol) for the lower bound without handing out the reference. In the protocol use a fidelity preserving measurement and cap all privately chosen pass counts at $`2\lceil1/(2F)\rceil`$. Price the entropy of each mixed message even when a branch has stopped.
+
 ## December 15, 09:26 UTC · Three prescribed colours
 
 [Check each forbidden alternating route](branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md#a-forced-path-and-its-conditional-version) against the union of perfect matchings even after requiring one more edge. Combine the surviving colours by binary clauses. Keep print recovery and exact small enumeration as separate checks.

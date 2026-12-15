@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Private lengths on one public clock](../branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md), [occupancy inequalities](../lean/PrivateCubicLength.lean) and [full density and wire checks](../experiments/two_local_quantum_states_for_a_late_cubic_answer.py). At $`z=1/1024`$, two six-dimensional pairs with common information $`0.99902343748`$ bits gave root fidelities $`0.00097821,0.03677194`$.
+
 Family 947. [Probe the paths that separate three prescribed edge colours](../branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md) and combine all three palettes.
 
 Family 885. [Learning the work direction](../branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md) uses the paid two-preparation swap on the input and its flagged pullback. [The signed experiment](../experiments/paying_for_verifier_calls_to_learn_the_successful_report_directions.py) charges rare and impossible flags, noisy overlap training and every accepted output. [Lean](../lean/PaidTransitionFlags.lean) checks the retry inequality and raw probability calculation.

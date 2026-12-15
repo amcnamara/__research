@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:29 UTC · What a split quantum sign reveals
+
+[Exact correction from one record](branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md) is silent at orthogonal support. Put a separate portion of that record at each end. With both local densities fixed, compare a pair readable by the product of local signs with a pair requiring joint access. Test whether independent prior entanglement suffices on the true mask and flag input.
+
 ## December 15, 09:26 UTC · Three prescribed colours
 
 [Two disjoint cells](branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md#exact-checks-on-the-same-input) on 30 vertices have only trivial three-edge cuts. Every single chain attempt stays unresolved. Four small cores exclude jointly. Unrestricted simultaneous pairing with three prescribed edges remains open here.

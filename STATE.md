@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:29 UTC · A local quantum record of a cubic sign
+
+For [two arbitrary states at the first site](branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md) with root fidelity $`F\gt0`$, exact nonaborting correction costs $`\Theta(Fh^2)`$ receiver information when $`\log(1/F)=O(h)`$. Even with identical averaged inputs and advance information, two full rank pairs in dimension six give growing cost ratios. The protocol allows arbitrary exact local operations.
+
 ## December 15, 09:26 UTC · Three prescribed colours
 
 [Conditional matching supports](branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md) rule out the 225, 360, 450 and 495 requests, including examples with joint fractional decompositions. One probe constructs both 270-clause words. Two possible end pairings suffice along any single unmarked square chain.

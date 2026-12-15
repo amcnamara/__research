@@ -1,5 +1,7 @@
 # Correcting a fully supported noisy cubic answer
 
+[Two arbitrary states at the first site](correcting-a-padded-cubic-sign-from-a-local-quantum-state.md) give a matching root fidelity law for exact correction, using one shared clock with private activity lengths.
+
 A silent answer flipped with probability $q$ can be substantially more expensive to correct than a different record that uses exactly the same amount of advance information. For the noisy record specified below the optimal summed receiver information for **exact** correction is
 
 ```math
