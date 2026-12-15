@@ -1,0 +1,13 @@
+{
+  "id": "a-ternary-terminal-permission-through-a-cut",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Prove that a two-terminal relation containing affine completions in either direction admits a permutation or a cross, and product of actual relations without loss. Check the crossing arithmetic in the rank estimate via balanced-component contraction and removal of a degree-two leaf.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/joining-ternary-square-completions-across-two-edge-cuts",
+    "captured_at": "2026-12-15T09:45:07+00:00",
+    "head": "078eab0d2a7cf8c97f76e0e1abc60d10b24de6d5"
+  }
+}
