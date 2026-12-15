@@ -1,0 +1,13 @@
+{
+  "id": "propagating-a-local-disabling-orientation-on-an-activated-path",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem localTransfer {X : I → Prop} [DecidablePred X] (H : Demand I → Prop)\n    (z w : I → Bool) (localWord : ∀ r, H r → r.holds w)\n    (aligned : ∀ r, H r → r.inside X → r.holds z)\n    (separated : ∀ i j b, H (.edge i j b) → (X i ↔ X j))\n    (r : Demand I) (hr : r.inside X)\n    (entails : ∀ v, (∀ s, H s → s.holds v) → r.holds v) : r.holds z := by\n  ...",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-bounded-deletion-search-from-small-monomial-components",
+    "captured_at": "2026-12-15T10:25:56+00:00",
+    "head": "5b2063e4f0ecd1d7eb40f5f4212ad3ea9d019ae1"
+  }
+}
