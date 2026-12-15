@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Keeping a hash until the mask arrives](../branches/retaining-the-public-hash-until-the-answer-mask-arrives.md) determines classical, one-way unassisted and interactive entangled costs to additive constants for every bias. A projected word outside the source still satisfies the hash. The signed example reaches $308$ buckets. This prices a division of inputs and leaves joint computation free.
+
 Family 885. [Trace estimation and power cutoffs](../branches/which-traces-determine-the-bias-of-two-quantum-questions.md) on two opposite quantum questions. [Full circuit and integer moment checks](../experiments/reading_a_normalized_trace_from_two_entangled_questions.py) · [Six Lean comparisons](../lean/TraceOnTwoQuestions.lean).
 
 [Physical sign measurements](../branches/when-the-three-copy-bound-is-attained-on-eight-names.md) on the two triangles and a transposition. [Integer duals](../experiments/joint_dual_prices_for_two_triangles_and_a_transposition.py) · [Original question matrices](../experiments/when_the_directed_assignment_needs_an_extra_schmidt_bit.py) · [Lean trace obstruction](../lean/OddBlockInTheThreeCopyAssignment.lean). Family 885.

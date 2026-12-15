@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:49 UTC · How many bits the hash must leave behind
+
+[The later public mask](branches/retaining-the-public-hash-until-the-answer-mask-arrives.md) over $M$ solutions costs $`\max(0,\log_2 M-2\log_2(1/\delta))+O(1)`$ classical bits for correlation $`\delta`$. Interactive qubits with prior entanglement cost half to the same precision. Perfect answers have exact rounded costs. All $308$ reached buckets and $614$ reassembled marked words passed on the signed affine test.
+
 ## December 15, 11:48 UTC · A trace from either game score
 
 [Four more qubits](branches/which-traces-determine-the-bias-of-two-quantum-questions.md) turn a real normalized trace into either bias at constant error scaling. Nonadaptive power traces suffice for the converse at additive accuracy. The first $m$ exact moments leave uncertainty of order $1/m$ on general orthogonal pairs, $1/m^2$ on fixed-point-free permutations. This prices a data restriction and gives no SAT inference.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:49 UTC · Project the entire affine hull into the hash
+
+[Every coded label](branches/retaining-the-public-hash-until-the-answer-mask-arrives.md) in a surviving hull passes the same affine rows on its first projection. Pair sums and a weighted Cauchy–Schwarz estimate sum over the widths without discarding large hulls. On affine triples a surviving index and public signs attain the cost with polynomial work for inverse polynomial correlation. General acquisition remains an independent cost.
+
 ## December 15, 11:48 UTC · Pair moving eigenvalues with fixed names
 
 [Three groups of anchors](branches/which-traces-determine-the-bias-of-two-quantum-questions.md#a-trace-from-four-more-qubits) give exact linear and geometric prices for the same perturbed spectrum. In the reverse direction, use a positive kernel with bounded second moment to remove a square-root loss. For derangements, extend both prices to all angles and use their Fourier decay before replacing long cycles.

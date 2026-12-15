@@ -17631,3 +17631,9 @@ experiments/reading_a_normalized_trace_from_two_entangled_questions.py	885
 lean/TraceOnTwoQuestions.lean	885
 decision/estimating-the-bias-of-two-short-bell-questions-by-normalized-traces	885
 passage/9f712c8a92a2fe6d	885
+branches/retaining-the-public-hash-until-the-answer-mask-arrives.md	947
+experiments/late_masks_on_the_public_hash_body.py	947
+lean/LaterMaskWeights.lean	947
+experiments/check_signed_buckets_as_an_early_quantum_message.py	947
+decision/pricing-the-hash-information-needed-before-an-aggregate-mask-arrives	947
+passage/39cbca2fc9ddeb0e	947
