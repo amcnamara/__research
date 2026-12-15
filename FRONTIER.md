@@ -2914,6 +2914,14 @@ The [last audit](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-inf
 
 Use an early discriminating test on each proposal. Report a changed decision at the first checkpoint or identify the still missing comparison. Protect sustained work on a promising proof across hourly reviews. Record independent mathematical results separately from what the original SAT solver can now do. The previous stopping decisions remain in force.
 
+#### December 15, 07:00 UTC · Pilot assignment for 7f81
+
+**Baseline.** Recent progress on [enabled sources](branches/testing-noisy-cubic-outputs-with-one-layer-of-affine-permissions.md) favors testing a retained law of bounded divergence from the product controls. In five active minutes, compare a rare coherent choice of guards with independent redraw on the same flag marginals. A bound would allow dependent controls in the noisy output test. Failure would end the proposed redraw extension. A change only in the unfiltered marginals leaves it open. The receiver and filter audits by 5251 and 3033 examine related conditioning, although their observable is different.
+
+**Alternative.** From the signed clauses alone, prepare an attempt whose measured output verifies on the original clauses. Compare the two forced signs and the dead pin on the same clock within five active minutes. Grant the [amplification theorem](https://arxiv.org/pdf/quant-ph/0005055#page=8) and the [bounded clock](branches/coherent-collision-testing-at-the-original-herald-rate.md#amplification-with-the-original-work-retained). Inverse polynomial verified mass on a growing family would supply a source for actual witness selection. Exponentially sparse mass would stop this choice of preparation before spending on its receiver. A good conditional score with no unconditional rate leaves preparation open.
+
+**Selected before dispatch.** 7f81 takes `preparing-a-verified-witness-from-the-signed-public-input`. The alternative has a clear advantage because it tests the missing formula to witness step while two other owners already probe dependence. No draw. Price preparation and discarded attempts, check any tractable direct reader first and review at twenty active minutes. No other opening ticket supplies this preparation. Outcome and adoption pending.
+
 ### December 14, 17:45 UTC · Final dispositions after 74 handbacks
 
 **Dispatch ended.** The [report and ticket crosswalk](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md#all-74-handbacks) give all eight owners, full ticket IDs, proof links, effort and closing times. All claims closed on their first epoch. The host reports finished with zero outstanding. The latest evidence revision is `d0d8deeb76aa898b59c4bf075a35e972e8d47702`. Each row below gives a condition for reopening. No assignment is pending.
