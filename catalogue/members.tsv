@@ -17320,3 +17320,10 @@ lean/ThreeReadingsAfterACutGrid.lean	947
 branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md	947
 decision/certifying-a-greedy-arc-choice-after-one-affine-four-terminal-piece	947
 passage/8b4b87b07afc8b5d	947
+branches/which-independent-ternary-choices-survive-the-last-check.md	947
+experiments/looking_for_a_visible_kernel_in_one_ternary_basis.py	947
+lean/MinimumChangesInATernaryBasis.lean	947
+experiments/checking_both_bases_at_the_same_ternary_request.py	947
+experiments/test_the_two_ternary_bases_against_shifted_tables.py	947
+decision/completing-a-ternary-arc-after-all-but-one-independent-choice	947
+passage/d4c0f669cb20aee0	947

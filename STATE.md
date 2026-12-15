@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:31 UTC · One last line after an independent choice
+
+[Minimum changes force a unique linear completion](branches/which-independent-ternary-choices-survive-the-last-check.md) for a viable external arc on an unbalanced connected ternary square chart. All ten greedy omissions still fail on the 900-clause input. Search by connected changes finds both signed words there and through 54,000 clauses. Both 720 signs give exact exclusions.
+
 ## December 15, 10:31 UTC · Safe later choices on the attached grid
 
 [Safe later choices on the attached grid](branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md) gives actual words on both 2,790, 3,600 and 7,110 clause controls, including thirty simultaneous old link readings. The reflected forward request is fixed. The original affine piece argument already gives that first hit. Cubic closure certifies later choices in every order after a public initial selection. No general four-terminal theorem or class change follows.

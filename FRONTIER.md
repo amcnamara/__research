@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:31 UTC · One last line after an independent choice
+
+[A one-change neighbour of some basis](branches/which-independent-ternary-choices-survive-the-last-check.md) need not be found by the public exchange order. The successful and full choices both fail symmetric exchange at 900 clauses. The half-size complete search can still be exponential. Check what a small cut in the response representation implies for the physical drawing.
+
 ## December 15, 10:31 UTC · Safe later choices on the attached grid
 
 Grant [Safe later choices on the attached grid](branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md) for any list of old link pins on the forward trial, or just one additional grid link. Arbitrary simultaneous interior pins could constrain the discarded grid products. Keep later requests distinct from the one-arc rank theorem.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:31 UTC · One last line after an independent choice
+
+[Use both bases](branches/which-independent-ternary-choices-survive-the-last-check.md#how-many-changes-must-be-searched). On the relevant response components change at most half the coordinates in one direction. Test principal corank one and a rank increase on adding the requested row in centred charts. With shifts, allow two separate connected contributions.
+
 ## December 15, 10:31 UTC · Safe later choices on the attached grid
 
 Use [Safe later choices on the attached grid](branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md) when a prescribed reading is followed by several more in the attached ring. Test the complete polynomial space after degree falls. Five states let the intact piece propagate unary constraints at cap three. Only the conserved sum crosses the torus in a refutation for old link readings.
