@@ -1,0 +1,13 @@
+{
+  "id": "fourth-moment-and-clipped-site-influences",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a real normed scalar calculation, prove E(A + ξ B)^4 ≤ (A²+5 B²)² for centered ξ taking values 2 and −1/2 with probabilities 1/5 and 4/5, and tensorize the bound on finite weighted sums by Cauchy. Bound ∑ I_j² when ∑ I_j ≤ K and ∑ I_j² ≤ A e ‖I‖₂ + B e² ∑ I_j. Combine the loss terms e²/t and R t by choosing t=e/√R. Prove that ∑ min(η_r,e²) is the minimum of the discarded weight plus e² times the size of a retained subset of Schmidt weights.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-both-sides-at-one-position-of-the-entangled-pencil",
+    "captured_at": "2026-12-15T14:05:10+00:00",
+    "head": "a2bc07926c12e5df79f0f481ebcd6e2d0221f8da"
+  }
+}
