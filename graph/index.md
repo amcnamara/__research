@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The finite entanglement bound](../branches/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists.md) verifies both quantum XOR bounds with smoothed Gaussian matrices, an explicit rank and a uniform shared-label charge. Family 885.
+
 Family 947. [A ternary equation per square](../branches/one-ternary-equation-per-square-in-a-signed-cover.md) solves unrestricted readings on four-edge-connected contractions with one three-cycle per cell. A true pin can need a dependent selection. Both signed 1,440-clause controls retain one such missed request.
 
 Family 947. [A supplied optimum of one](../branches/after-every-singleton-and-selector-test-the-word-can-still-encode-sat.md) leaves a complete 3-SAT decision after every affine singleton intersection vanishes. [Lean](../lean/DependentParitySquares.lean) checks the section and projection. [Two physical orders](../experiments/check_dependent_parity_squares_on_mixed_quadratic_rows.py) test a known sparse transformation and a smaller dense input with its hidden coordinates withheld. At budget zero the spanning list gives a word immediately.

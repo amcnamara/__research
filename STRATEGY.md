@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:34 UTC · Finite entanglement for the two quantum XOR relaxations
+
+[The finite entanglement bound](branches/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists.md) supplies a simultaneous comparison for fixed lists by adding a uniformly shared label. Large overlap against the specified return controls the full reference and all auxiliary registers. Operator approximation of a compression by itself does not ensure a return.
+
 ## December 15, 09:34 UTC · Force one line per cell
 
 Take [independent square equations](branches/one-ternary-equation-per-square-in-a-signed-cover.md) before listing covers or removing transports. Simultaneous input and output equalities on homogeneous increments leave one propagated value. Four-edge cuts buy the rank for selecting a line at every cell. Keep both dependent choices and the original arc identities for prescribed endpoints. A compatible pin still needs an actual extension.

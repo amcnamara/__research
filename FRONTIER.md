@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:34 UTC · Finite entanglement for the two quantum XOR relaxations
+
+[The finite entanglement bound](branches/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists.md) isolates the remaining input to the vanishing-information comparison. One Hermitian tensor must have near-unit overlap on all the required input and output pairs. The finite rounding then preserves the overlaps with a common strategy. Check the normalization of each separate orientation.
+
 ## December 15, 09:34 UTC · Keep each crossing assignment
 
 [Width four](branches/one-ternary-equation-per-square-in-a-signed-cover.md) admits the requests at −418 and 258 on the two 1,440-clause signs. The unique partition, full independent choice, forced-neighbour checks and circuit rule still decline. Compare terminal permissions after exchanging indexed arcs at two-edge cuts. Grant the four-edge-connected unpinned result and the overlapping acquisition at `67e2308ad`.

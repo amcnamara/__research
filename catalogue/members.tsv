@@ -17107,3 +17107,9 @@ experiments/testing_a_forced_neighbour_before_the_square_choice.py	947
 lean/OneShiftedSquare.lean	947
 decision/choosing-a-signed-witness-by-ternary-slope-equations	947
 passage/1281b7f7b662dd53	947
+branches/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists.md	885
+experiments/two_correlated_resolvents_on_a_quantum_xor_question.py	885
+experiments/smoothing_all_the_schmidt_scales_of_a_quantum_xor_question.py	885
+lean/CoupledResolventStability.lean	885
+decision/a-finite-entanglement-bound-for-rounding-two-quantum-xor-lists	885
+passage/e9614e688603ff29	885
