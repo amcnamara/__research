@@ -1,0 +1,13 @@
+{
+  "id": "three-readings-after-a-cut-grid",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For F = Fin 3, show that two subsets each containing at least two elements have all of F as their sumset. For p,q : F, h=−p−q, show that the alternating row of links p,q around the cut torus admits constant return h for all off-row pairs. At inputs 1,a and b,y then c,d and the cut outputs p,q with last exit 0, verify every single pin on p,q or h is attainable after completing the three cells.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/certifying-a-greedy-arc-choice-after-one-affine-four-terminal-piece",
+    "captured_at": "2026-12-15T10:27:16+00:00",
+    "head": "b3dcf028d2b02300f477256f5d9d9235b0eb2db1"
+  }
+}
