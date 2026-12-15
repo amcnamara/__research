@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:25 UTC · Read the quantified bit with product probes at inverse-square loss
+
+[Product probes](branches/reading-a-reversible-cycle-with-product-frequency-probes.md) require the same response on every input. Test any proposed gate implementation on the uncut padded family before inferring efficient play from a spectral price. The tolerance remains exponentially small in the width.
+
 ## December 15, 11:24 UTC · Implement a spectral strategy without decoding eigenvectors
 
 [The exact price](branches/the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md) assumes access to millions of coordinates even for modest clocks. Try placing the unknown question coherently among shared maximally entangled pairs. Read coarse phase labels locally while retaining the shared position. Check the cost of turning a near-optimal finite assignment of phases into actual Hermitian signs with short circuits, including failed label agreement.

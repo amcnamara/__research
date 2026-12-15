@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Product probes](../branches/reading-a-reversible-cycle-with-product-frequency-probes.md) recover the forced bit on [84 clocks](../experiments/clock_parities_and_local_interference_on_a_succinct_cycle.py) and [a sampled band](../experiments/averaging_local_frequency_probes_on_a_padded_cycle.py). [Three Lean estimates](../lean/BandOfAntipodalResponses.lean). Family 885.
+
 Family 885. [Matched coordinates](../branches/the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md) turn the entangled bias into an exact price minimization. [Two actual questions and three-copy strategies](../experiments/two_triangles_and_a_transposition_in_a_quantum_xor_game.py) · [Five Lean estimates](../lean/ThreeCopiesOfAnAmplitude.lean).
 
 Family 947. [Proof degree after crossing two reversed links](../branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md) for signed ternary requests. One selector limits the cost to one extra degree. On the step-two cycle every false query has native degree three and raw degree four.

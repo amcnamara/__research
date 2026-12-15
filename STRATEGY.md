@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:25 UTC · Read the quantified bit with product probes at inverse-square loss
+
+[Product probes](branches/reading-a-reversible-cycle-with-product-frequency-probes.md) use the aggregate mass over all antipodal entries. Separate row bounds fail at $6/5$ on a biased shared pair. The total still bounds the average vector error on a band of public approximate modes.
+
 ## December 15, 11:24 UTC · Match prior labels before charging the score
 
 [Geometric prices and active edges](branches/the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md#why-both-relaxations-are-exact-here) give a direct approach for any known matched basis. Allocate the slots of one harmonic prior by the optimal edge weights and pair corresponding occurrences. At finite rank keep each amplitude and count how many copies of a target label the game actually supplies.

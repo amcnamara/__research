@@ -17549,3 +17549,9 @@ experiments/two_triangles_and_a_transposition_in_a_quantum_xor_game.py	885
 lean/ThreeCopiesOfAnAmplitude.lean	885
 decision/computing-the-entangled-bias-of-two-maximally-entangled-questions	885
 passage/86216e93e3916403	885
+branches/reading-a-reversible-cycle-with-product-frequency-probes.md	885
+experiments/clock_parities_and_local_interference_on_a_succinct_cycle.py	885
+experiments/averaging_local_frequency_probes_on_a_padded_cycle.py	885
+lean/BandOfAntipodalResponses.lean	885
+decision/reading-a-reversible-cycle-with-product-frequency-probes	885
+passage/9d27d3420e6e6d02	885

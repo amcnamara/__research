@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:25 UTC · Read the quantified bit with product probes at inverse-square loss
+
+[Product probes](branches/reading-a-reversible-cycle-with-product-frequency-probes.md) recover the quantified answer from a fixed strategy at bias loss $`1/(65536N^2)`$ on a padded single cycle. Moving each tested output by two frequencies hides either answer at loss $`\Theta(N^{-2})`$. The game questions remain maximally entangled. No efficient strategy is obtained.
+
 ## December 15, 11:24 UTC · A sharp finite cost below perfect bias
 
 [Matched quantum XOR coordinates](branches/the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md) make both matrix bounds exact. For two maximally entangled questions from a permutation of cycle lengths 3, 3, 2, the bias supremum $25\sqrt3/48$ has no finite realization. The loss at prior rank $D$ has order $`D^{-\log_3(9/4)}`$, with an exact singular-value formula at powers of three. No class implication.
