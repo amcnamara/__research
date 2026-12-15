@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Proof degree after crossing two reversed links](../branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md) for signed ternary requests. One selector limits the cost to one extra degree. On the step-two cycle every false query has native degree three and raw degree four.
+
 Family 947. [Extracting one witness from aggregate forced bias](../branches/one-witness-from-the-average-over-forced-histories.md) charges an arbitrary predictor on a single uniform activation body per source. The conditional clock need only hold on the forced histories. Extraction requires chosen calls or a reversible computation.
 
 Family 947. [Two negative links and one moving translation](../branches/when-two-ternary-reversals-must-both-move.md) gives a signed witness and an exact linear measurement test for consecutive steps. Three changed choices can be necessary and sufficient.

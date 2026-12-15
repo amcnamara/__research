@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:22 UTC · Proof degree after crossing two reversed links
+
+[Proof degree after crossing two reversed links](branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md) leaves the need for the extra degree open. A strict example must distinguish two normalizations on an actual false trial. The step-two family has equal degrees throughout.
+
 ## December 15, 11:20 UTC · Can the reader choose its histories?
 
 [The aggregate extraction](branches/one-witness-from-the-average-over-forced-histories.md) uses either a circuit and its inverse or fresh calls sharing one bucket and queried at chosen masks. A source supplying independent random histories and their answers offers neither operation. Compare passive noisy parity at both linear and coded tags, accounting for the entire public verifier. The central construction still needs a predictor of positive aggregate correlation.

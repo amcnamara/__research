@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:22 UTC · Proof degree after crossing two reversed links
+
+[Proof degree after crossing two reversed links](branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md) can be preserved above a floor of two by fixing the sum of the affected readings to zero. When a moving translation is essential, carry one option bit through each proof line. A joint affine readout may cost more.
+
 ## December 15, 11:20 UTC · Decode even a spurious point of the witness hull
 
 [Hash and mask in the public pins](branches/one-witness-from-the-average-over-forced-histories.md). Only the aggregate signed average on forced histories is needed. Off those histories the predictor can answer arbitrarily. On a small affine hull every point is the sum of a short odd list of witness tags. Odd power sums recover that list. An ordinary unencoded character at a false word agreed on every forced mask in the three-witness check.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:22 UTC · Proof degree after crossing two reversed links
+
+[Proof degree after crossing two reversed links](branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md) rises by at most one with one existing selector, even where simultaneous affine conversion of the options requires linearly many names. All false step-two requests have native degree three and signed degree four.
+
 ## December 15, 11:20 UTC · Average accuracy on a forced bit would suffice
 
 [One fixed public body per SAT input](branches/one-witness-from-the-average-over-forced-histories.md) gives a forced next bit on a fraction $`p=\Theta(1/n)`$ of uniform histories on every satisfiable source. A callable predictor with inverse-polynomial correlation $`\delta`$ averaged over those histories would yield verified search. The coherent attempt succeeds with probability at least $`p\delta^2/4`$ for large $n$. Fresh measured responses at chosen histories also suffice. No predictor has been obtained.

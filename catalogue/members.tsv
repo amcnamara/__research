@@ -17538,3 +17538,9 @@ lean/AggregateForcedBias.lean	947
 experiments/check_search_from_aggregate_forced_bias.py	947
 decision/extracting-a-witness-from-average-bias-over-all-forced-public-histories	947
 passage/97e8eff52c8a4837	947
+lean/SelectingAnAffineProofTranslation.lean	947
+experiments/transporting_every_ternary_option_after_crossing_two_links.py	947
+experiments/quadratic_survival_by_five_blocks_of_ternary_moments.py	947
+branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md	947
+decision/charging-the-change-of-variables-at-two-reversed-square-links	947
+passage/6a58055b8ee10208	947
