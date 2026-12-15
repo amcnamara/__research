@@ -1,0 +1,13 @@
+{
+  "id": "compare-a-flag-transfer-using-complex-maximal-correlation",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given 0 ≤ p ≤ 1, 0 ≤ q ≤ 1, 0 ≤ μ ≤ 1, a ≤ √p √q and |b-a| ≤ μ √(1-p) √(1-q), show (1-μ) * (1-a) ≤ 1-b. For μ=14/15 and nonnegative s, d with 1 ≤ d, if 4/25 ≤ s^2 + 4600*d*s then 1 ≤ (57500*d)^2*s^2.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-the-transfer-between-two-quantum-memories-by-their-maximal-correlation",
+    "captured_at": "2026-12-15T10:51:32+00:00",
+    "head": "91a2e8baa205cb79632693a6cc087c9b89394ab9"
+  }
+}
