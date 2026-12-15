@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:52 UTC · Charge a drop in occupancy
+
+[Put one unique satisfiability source behind each possible bucket of each map](branches/the-harmonic-cost-of-thinning-a-small-witness-set.md#excluding-a-bucket-after-the-circuit-has-been-seen). Choose one right side per round after the filter sees the whole positive graph. Each live word is deleted with the same probability. Charging the harmonic sum of the score gives an upper bound even with arbitrary dependencies. Use pairwise independence only on the entire tag domain or in the direct sampler. Adjust depth zero for small starting sets.
+
 ## December 15, 12:52 UTC · Repair every zero coefficient together
 
 In [simultaneous ternary extension](branches/keeping-an-exterior-colour-while-choosing-a-second-one.md), repair a cyclic system from one zero backward through every affected row. When translation leaves the flux fixed, require every closed block to admit nonzero flux. This is equivalent to forcing equal constants across the opposite equations. It leaves a single scalar test even with a growing list.

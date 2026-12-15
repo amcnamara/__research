@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:52 UTC · A sharp conditional threshold with few witnesses
+
+[Deleting rare buckets](branches/the-harmonic-cost-of-thinning-a-small-witness-set.md) gives leading probabilities $1/\ln M$ for isolating a word and $2/\log_2 M$ for forcing a fresh odd-power parity when the nonzero count is at most $M$, a fixed positive power of the description length. A polynomial-size circuit-dependent improvement by any constant factor above one across all these inputs implies $\mathrm{NP}\subseteq\mathrm{P/poly}$. There is no affine promise here. No forced-bit reader or uniform implication follows.
+
 ## December 15, 12:52 UTC · Keeping an earlier signed choice
 
 [Dense ternary offsets](branches/keeping-an-exterior-colour-while-choosing-a-second-one.md) now allow growing lists with independent adjacent responses separated by $`12k+8`$ at steps $`k,k+1`$ for $`k\ge2`$. Two departure sites at distance at least $`26k+20`$ have all nine pairs unless both requested links are the reversals. Those have exactly three. Both signs through 44,820 clauses give the specified words.

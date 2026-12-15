@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:52 UTC · From harmonic thinning to answering the mask
+
+[Slow deletion](branches/the-harmonic-cost-of-thinning-a-small-witness-set.md) prices forcing and isolation separately. Any argument about finding the forced sign must also account for cases with several surviving words and the sampling distribution on dead ones. Seek a transfer to a public reader or a new regime where the regional statistic can be tested efficiently. Test the affine promise independently because the bucket graph can be nonlinear.
+
 ## December 15, 12:52 UTC · The near pair test
 
 [Far exterior requests](branches/keeping-an-exterior-colour-while-choosing-a-second-one.md) are settled on consecutive steps starting at two. The short-step comparison at `52ed658ce` misses one pair despite four full projections. Move the higher-step requests together, excluding common endpoints and the sum of the reversed pair. Determine whether failures of one pattern still leave some verifiable word.

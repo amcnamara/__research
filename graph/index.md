@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Sharp leading thresholds under a polynomial bound on the number of witnesses](../branches/the-harmonic-cost-of-thinning-a-small-witness-set.md). [Signed activation and exact occupation](../experiments/harmonic_witness_deletion.py) · [Potential, finite average and skipping](../lean/HarmonicWitnessDeletion.lean).
+
 Family 947. [Growing lists on one ternary pattern](../branches/keeping-an-exterior-colour-while-choosing-a-second-one.md) with a uniform spacing bound, an exact far pair test and direct verification on signed prints.
 
 Family 947. [Advice sent before a hash](../branches/pricing-a-count-message-before-the-verified-public-hash.md). [Original rows and early stopping](../experiments/pricing_a_count_message_before_the_verified_public_hash.py) and [arithmetic for packing and trigger costs](../lean/CountMessagePrice.lean).

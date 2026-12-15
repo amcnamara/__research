@@ -17866,3 +17866,8 @@ experiments/testing_two_prescribed_readings_on_the_original_dense_clauses.py	947
 lean/TwoTernaryReadings.lean	947
 decision/keeping-one-exterior-trit-while-choosing-a-second-on-a-dense-ternary-chart	947
 passage/17933f288b318c2a	947
+branches/the-harmonic-cost-of-thinning-a-small-witness-set.md	947
+experiments/harmonic_witness_deletion.py	947
+lean/HarmonicWitnessDeletion.lean	947
+decision/matching-the-harmonic-price-of-isolation-on-small-witness-sets	947
+passage/e9b59d2e0b722de7	947
