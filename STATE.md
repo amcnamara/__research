@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:27 UTC · A single requested trit can rule out all pairings
+
+[Four unavoidable reversals](branches/when-four-reversed-ternary-links-cannot-be-paired.md) can carry three equal nonzero values and a zero on every solution, under every minimum switching. At nine cells the zero can move between two places. Both simple 42,300-clause prints reduce to those same nine cells and give verified words despite the failure of every pairing.
+
 ## December 15, 12:26 UTC · Two passive parity promises on the same verifier
 
 [On exactly two satisfying words](branches/removing-the-seed-from-passive-replies-on-two-satisfying-words.md), extracting a witness from ordinary independent examples biased on forced histories is equivalent up to polynomial losses to handling two noisy parity channels with independent classification errors. One uses a genuine tag. The other appends the raw partner to the tag. The receiver still gets the original verifier and may return either verified solution. Neither learner is supplied.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:27 UTC · Keep the parity of each active set
+
+For [four reversed links](branches/when-four-reversed-ternary-links-cannot-be-paired.md), test whether a minimum signature meets the support of an actual word evenly. Binary bases of signatures and augmented supports suffice. Balanced regions with two boundary links preserve the universal failure and the ability to lift an exterior request.
+
 ## December 15, 12:26 UTC · Retain the joint survivor term
 
 [Two independent random sums of the received rows](branches/removing-the-seed-from-passive-replies-on-two-satisfying-words.md#two-ways-to-process-one-observation) recover the missing coefficient when both words survive. Move the zero selector payment to the single-tag stream to keep the pair mask uniform. Then use the established passive Fourier projection to isolate one direction with ordinary independent noise. In reverse a width-one active row drawn from the second mask keeps the true seed law.

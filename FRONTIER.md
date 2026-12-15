@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:27 UTC · With and without a short cut
+
+[The pairing obstruction](branches/when-four-reversed-ternary-links-cannot-be-paired.md) survives in simple graphs with large grids, but visible two-edge cuts remain. The 0321 comparison asks whether this persists without such cuts. A different issue is imposing two simultaneous exterior readings when two exchanged heads have arbitrary shifts.
+
 ## December 15, 12:26 UTC · A fair first mask can still carry a partner signal
 
 [The sharp cancellation example](branches/removing-the-seed-from-passive-replies-on-two-satisfying-words.md#why-retaining-the-partner-can-matter) has forced correlation tending to $`1/24`$ while the first shifted label is fair at every mask and width. The partner channel retains exactly the two ordered characters on this example. Extending the argument would require charging the joint survivors beyond a pair. This is separate from producing an ordinary biased observation.

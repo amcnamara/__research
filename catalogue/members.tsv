@@ -17779,3 +17779,9 @@ experiments/removing_the_seed_from_passive_replies_on_two_satisfying_words.py	94
 lean/TwoSurvivorParity.lean	947
 decision/removing-the-seed-from-passive-replies-on-two-satisfying-words	947
 passage/4214eb0619f91f6c	947
+branches/when-four-reversed-ternary-links-cannot-be-paired.md	947
+experiments/pairing_the_four_reversed_tails_on_actual_ternary_words.py	947
+experiments/checking_every_minimum_ternary_pairing_on_the_signed_request.py	947
+lean/FourNegativeTails.lean	947
+decision/pairing-four-unavoidable-reversals-for-one-requested-ternary-value	947
+passage/6ec8d18b30233212	947

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One minimum frame can fail](when-four-reversed-ternary-links-cannot-be-paired.md) on every answer when all eleven can still use another frame. The nine-cell example defeats every frame and every pairing, including after balanced two-edge replacements.
+
 [Two satisfying words](removing-the-seed-from-passive-replies-on-two-satisfying-words.md) can leave the first shifted label fair on every mask and width while retaining forced correlation approaching one in twenty-four. A second mask on the partner preserves the missing two-survivor contribution.
 
 [Repeating a pure record at one hash](simulating-repeated-coherent-records-at-one-public-hash.md) changes the joint state. Coherent placement simulates the averaged state from measured samples at the same seed. Fresh samples need not reproduce that state, even though on a unique input a random sum of the received equations gives a new source for a universal receiver.
