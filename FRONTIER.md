@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:05 UTC · Charge fresh shared copies and test the active reference at trace accuracy
+
+[The independent simulation check](branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md) shows why common approximation on a convex promise is needed. The new comparison controls trace distance including the reference and all target environments. It supplies no efficient construction of the local matrices or restriction to maximally entangled pairs.
+
 ## December 15, 09:05 UTC · How many colour totals must a proof use?
 
 [How many colour totals must a proof use?](branches/how-many-colour-totals-must-a-proof-use.md) A row support bound $b$ gives a tight order $`\lceil h/b\rceil`$ for the number of extra sums on two blocks of size $h$. Support alone leaves the cost of a specific dense family of aggregates undecided.

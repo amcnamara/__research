@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:05 UTC · Charge fresh shared copies and test the active reference at trace accuracy
+
+[The independent simulation check](branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md) retains the exponential communication lower bound for trace accuracy on the full output including the coherent reference. Fresh copies reduce the 173-step check from 8,944 to 6,536 transmitted qubits. This assumes arbitrary finite shared entanglement and unrestricted local work.
+
 ## December 15, 09:05 UTC · How many colour totals must a proof use?
 
 [How many colour totals must a proof use?](branches/how-many-colour-totals-must-a-proof-use.md) After giving both pure shores and all pair exclusions, fixed-degree polynomial calculus on two growing signed blocks needs linearly many individual colour totals. One dense sum gives a short proof. The true signed word still comes from the old public matching procedure.

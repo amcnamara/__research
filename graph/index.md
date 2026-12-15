@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The independent simulation check](../branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md) checks the odd amplification on fresh shared copies and extends the tagged lower bound to full-reference trace distance. Family 885.
+
 Family 947. [How many colour totals must a proof use?](../branches/how-many-colour-totals-must-a-proof-use.md) On two large switched blocks, a bounded-degree proof spends linear total support. One public aggregate suffices. The original three-element block already had three sufficient rows.
 
 Family 947. [Compile unpinned irreducible triples and read the hidden source](../branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md) by the overlap of a finite forced table.

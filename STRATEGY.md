@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:05 UTC · Charge fresh shared copies and test the active reference at trace accuracy
+
+[The independent simulation check](branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md) compresses the entire repeated test between clean spare states, retaining every error sector in the vector comparison. At the lower bound, use the coherence with the passive reference for small active probability. A dephased tag discards this information.
+
 ## December 15, 09:05 UTC · How many colour totals must a proof use?
 
 [How many colour totals must a proof use?](branches/how-many-colour-totals-must-a-proof-use.md) Retire the closure of the requested holes with actual matching edges. Taking preimages in the first fixed permutation can isolate a pigeon. In the 15-site test closure and augmentation work on all 470 low-cardinality subsets.

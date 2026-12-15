@@ -17007,3 +17007,9 @@ lean/PayingForImportedHoleRows.lean	947
 branches/how-many-colour-totals-must-a-proof-use.md	947
 decision/count-the-colour-totalities-used-throughout-a-signed-refutation	947
 passage/a6637359f1d9e118	947
+branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md	885
+experiments/retaining_all_shared_copies_after_the_cyclic_reflections.py	885
+experiments/test_the_active_reference_and_the_one_common_simulator.py	885
+lean/ActiveTagInTraceDistance.lean	885
+decision/keeping-the-unused-copies-and-the-active-reference-in-a-simulation	885
+passage/0d30cd2faceb2081	885
