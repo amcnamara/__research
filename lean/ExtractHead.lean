@@ -23,18 +23,25 @@ theorem lap_le (u : ℕ) : lap u ≤ sweep u := by
   unfold lap
   exact le_trans (by nlinarith) (quadratic u)
 
-def seek {A : Type} : List A → ℕ → ℕ
-  | [],_ => 1
-  | _::_,0 => 1
-  | _::xs,i+1 => seek xs i + 1
+def walk {A : Type} : List A → ℕ → ℕ → ℕ
+  | [],_,r => r+1
+  | _::_,0,r => r+1
+  | _::xs,i+1,r => walk xs i (r+1)
+
+def seek {A : Type} (l : List A) (i : ℕ) := walk l i 0
+
+theorem seek_eq {A : Type} (l : List A) (i r : ℕ) :
+    walk l i r = r + min l.length i + 1 := by
+  induction l generalizing i r with
+  | nil => simp [walk]
+  | cons x l ih =>
+    cases i with
+    | zero => simp [walk]
+    | succ i => rw [walk,ih,List.length_cons]; omega
 
 theorem seek_le {A : Type} (l : List A) (i : ℕ) : seek l i ≤ i+1 := by
-  induction l generalizing i with
-  | nil => simp [seek]
-  | cons a l ih =>
-    cases i with
-    | zero => rfl
-    | succ i => rw [seek]; exact Nat.succ_le_succ (ih _)
+  rw [seek,seek_eq]
+  omega
 
 def boxes (p : Box) (d : Fin 15) (i j k : ℕ) : ℕ :=
   let z := p.getD d.val []
@@ -89,13 +96,39 @@ theorem call_bound (C : Code) (a t : ℕ) (p : Box) (s : Stream) (f : ℕ) :
 
 #print axioms call_bound
 
+/-- The metered rolling counter charges a saturation check and two
+scans of the input and output bounds at every live iteration. -/
+def pulse (b : ℕ) : ℕ → ℕ → ℕ → ℕ
+  | 0,_,r => r
+  | k+1,z,r =>
+    if z = b then r+2*b+2 else pulse b k (min (z+z) b) (r+4*z+2*b+10)
+
+theorem pulse_bound (k b z r : ℕ) (hz : z ≤ b) :
+    pulse b k z r ≤ r+k*(6*b+10) := by
+  induction k generalizing z r with
+  | zero => simp [pulse]
+  | succ k ih =>
+    rw [pulse,Nat.succ_mul k (6*b+10)]
+    split
+    · omega
+    · exact (ih _ _ (min_le_right _ _)).trans (by omega)
+
+theorem pulse_fee (k b : ℕ) : pulse b k (min 1 b) (b+4) ≤ sweep (max k b) := by
+  apply le_trans (pulse_bound _ _ _ _ (min_le_right _ _))
+  let u := max k b
+  have ht := Nat.mul_le_mul (le_max_left k b) (show 6*b+10 ≤ 6*u+10 by unfold u; omega)
+  have hb : b ≤ u := le_max_right _ _
+  apply le_trans _ (quadratic u)
+  change k * (6*b+10) ≤ u * (6*u+10) at ht
+  nlinarith
+
 def arithmeticFee (o : Op) (k b : ℕ) : ℕ :=
   match o with
-  | .limited => (cappedScan b k).2
+  | .limited => pulse b k (min 1 b) (b+4)
   | _ => lap (max k b)
 
 theorem arithmetic_bound (o : Op) (k b : ℕ) : arithmeticFee o k b ≤ sweep (max k b) := by
-  cases o <;> first | exact lap_le _ | exact capped_fee (le_max_right _ _) (le_max_left _ _)
+  cases o <;> first | exact lap_le _ | exact pulse_fee _ _
 
 def coinFee (tape : List Bit) (i : ℕ) := 4 + 2*seek tape i
 

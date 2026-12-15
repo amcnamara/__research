@@ -66,20 +66,45 @@ theorem atCell_eq (v : Frame) (i j b : ℕ) :
 
 end Frame
 
-def subtotal (x : ℕ → ℕ) : ℕ → ℕ
-  | 0 => 0
-  | n+1 => subtotal x n + x n
+/-- Iterate in descending index order. Every partial sum lies between
+zero and the total, including at the end of a long list. -/
+def gather (x : ℕ → ℕ) : ℕ → ℕ → ℕ
+  | 0,z => z
+  | n+1,z => gather x n (z+x n)
+
+theorem gather_eq (x : ℕ → ℕ) (n z : ℕ) :
+    gather x n z = z + ∑ i ∈ range n, x i := by
+  induction n generalizing z with
+  | zero => simp [gather]
+  | succ n ih => rw [gather,ih,sum_range_succ]; omega
+
+def subtotal (x : ℕ → ℕ) (n : ℕ) := gather x n 0
 
 theorem subtotal_eq (x : ℕ → ℕ) (n : ℕ) : subtotal x n = ∑ i : Fin n, x i.val := by
-  rw [Fin.sum_univ_eq_sum_range]
-  induction n with
-  | zero => simp [subtotal]
-  | succ n h => rw [subtotal,h,sum_range_succ]
+  rw [Fin.sum_univ_eq_sum_range,subtotal,gather_eq,zero_add]
+
+/-- Keep only a bounded running value. Return immediately on saturation,
+even when the requested exponent exceeds the interpreter stack limit. -/
+def rolling (b : ℕ) : ℕ → ℕ → ℕ
+  | 0,z => z
+  | k+1,z => if z = b then b else rolling b k (min (z+z) b)
+
+theorem rolling_eq (b k z : ℕ) : rolling b k (min z b) = min (2^k*z) b := by
+  induction k generalizing z with
+  | zero => simp [rolling]
+  | succ k ih =>
+    by_cases hz : b ≤ z
+    · have hb : b ≤ 2^(k+1)*z :=
+        hz.trans (Nat.le_mul_of_pos_left _ (by positivity))
+      rw [rolling,min_eq_right hz,if_pos rfl,min_eq_right hb]
+    · have he := lt_of_not_ge hz
+      rw [rolling,min_eq_left he.le,if_neg he.ne,ih,pow_succ]
+      ring_nf
 
 def arithmetic (o : Op) (x y : ℕ) : ℕ :=
   match o with
   | .smaller => if x < y then 1 else 0
-  | .limited => (Serial.cappedScan y x).1
+  | .limited => rolling y x (min 1 y)
   | _ => 0
 
 def execute : Expr → Frame → ℕ
@@ -106,7 +131,7 @@ theorem execute_eq (a : Expr) (h : Unary.basic a) (v : Frame) :
     rw [execute,ha h.2.1,hb h.2.2,Expr.eval]
     rcases h.1 with rfl|rfl
     · simp [arithmetic,Op.doOp,flag]
-    · exact Serial.capped_value _ _
+    · simp [arithmetic,Op.doOp,rolling_eq]
   | cond p a b hp ha hb =>
     rw [execute,hp h.1,ha h.2.1,hb h.2.2,Expr.eval]
   | input i j b hi hj hb =>
@@ -118,6 +143,8 @@ theorem execute_eq (a : Expr) (h : Unary.basic a) (v : Frame) :
     simp only [execute,hw h.1,ht h.2.1,hp h.2.2.1,hs h.2.2.2.1,hf h.2.2.2.2,
       Frame.growing,Frame.cell_eq,send_eq,Expr.eval]
 
+#print axioms gather_eq
+#print axioms rolling_eq
 #print axioms execute_eq
 
 variable {n t : ℕ}
