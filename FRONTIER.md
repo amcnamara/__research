@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:32 UTC · How much feedback buys the smaller readout
+
+[At forward dimension six](branches/the-price-of-reading-an-external-cubic-reference.md#one-feedback-qubit), a return of the rephased tag gives the physical half erasure at reverse half-information $`1/2`$. A uniform lower bound follows from silent simulation, but the minimum is open. This is a comparison with specified external access and does not supply an erasure flag to either party in the original line.
+
 ## December 15, 12:30 UTC · Measured proofs of midpoint exclusions
 
 [Measured proofs of midpoint exclusions](branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md) use two public controls on both lock sizes, a shortcut also used on the mixed fan. The measured degree argument handles dense mixing, but expanding the products can still cost a power of the dimension growing with the search budget. Witness choice outside the covered search remains open.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:32 UTC · A helper outside the exchange
+
+[Reading the physical half erasure](branches/the-price-of-reading-an-external-cubic-reference.md) on the completed exchange with an external helper takes forward dimension eight one way or six with feedback. Both attain the minimum $`1.75`$ incoming half-information bits. A reverse qubit costs $`0.5`$ in the smaller construction. The decoded independent comparison needs dimension six and $`1.25`$ bits. The line itself supplies no such reference.
+
 ## December 15, 12:30 UTC · Measured proofs of midpoint exclusions
 
 [Measured proofs of midpoint exclusions](branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md) derive the surviving sign from the opposite branch. Two earlier midpoint choices cost no further degree on 483,541 equations. Changing just the second supplied equation admits a checked word. Unpinned degree two has no affine fall even after arbitrary affine mixing.

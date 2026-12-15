@@ -17796,3 +17796,8 @@ experiments/proving_the_midpoint_rejections_on_the_measured_rows.py	947
 branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md	947
 decision/converting-a-parity-midpoint-exclusion-into-a-measured-refutation	947
 passage/9bc37a709c89d0db	947
+branches/the-price-of-reading-an-external-cubic-reference.md	885
+experiments/transferring_the_word_reference_of_a_completed_exchange.py	885
+lean/HalfErasureReferencePrice.lean	885
+decision/pricing-the-external-reference-for-one-flagged-cubic-readout	885
+passage/da4c46758120e61d	885

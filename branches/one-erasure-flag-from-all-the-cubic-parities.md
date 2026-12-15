@@ -1,5 +1,7 @@
 # One erasure flag from all the cubic parities
 
+[Pricing the external helper](the-price-of-reading-an-external-cubic-reference.md) separates one-way and interactive reference access on the physical exchange. The opposite side's word reference stays outside the line.
+
 Use the [middle prefix at mask 641](copying-the-omitted-parity-at-every-middle-prefix.md). At either orientation the system $Q$ here is the opposite side of the **decoded independent state, including its word reference**. If $E$ is the excess of the whole line price over $`12`$ and $q$ the current cumulative middle half-information, there is a single measurement on $Q$ with $`32`$ labelled answers and a recognizable erasure outcome. As $`E\downarrow0`$, uniformly in work dimension and prefix,
 ```math
  \Pr[\mathrm{correct}]=q/4+o(1),\qquad

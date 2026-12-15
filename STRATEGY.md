@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:32 UTC · Translate the blank before counting labels
+
+[For a one-way encoder](branches/the-price-of-reading-an-external-cubic-reference.md#why-the-one-way-encoder-needs-eight-dimensions), the physical word characters commute with the helper's channel. Replacing a mixed payload by the pure payload at factor sixteen lets the $`33`$ required conditional states test all $`64`$ translates. With feedback, price silent simulation on each reverse-only segment, using the forward dimension limit to bound their number.
+
 ## December 15, 12:30 UTC · Measured proofs of midpoint exclusions
 
 [Measured proofs of midpoint exclusions](branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md) keep a path of implications at fixed degree by using the named triple products. Each paid group of at most three sites adds one to the bound. On 96,804 bits two public sites reduce the degree from four in the longer proof to the optimal three.
