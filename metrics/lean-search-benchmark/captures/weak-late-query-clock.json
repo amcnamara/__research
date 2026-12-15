@@ -1,0 +1,13 @@
+{
+  "id": "weak-late-query-clock",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In a measured quantum query lower bound prove the two-state variational inequality 2 K sqrt(d (1-d)) - a d ≤ b for b (b+a) ≥ K² and 0 ≤ d ≤ 1, a,b ≥ 0. Also formalize absorption of a term proportional to the sum of two expected durations.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-a-weak-late-answer-under-the-actual-expected-query-clock",
+    "captured_at": "2026-12-15T08:41:43+00:00",
+    "head": "1f2262fb552520641c6e5b633a22fcc2fb60f5b2"
+  }
+}
