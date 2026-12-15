@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:52 UTC · Two distant requests on short ternary links
+
+[Test three free jumps interleaved with three zero weights](branches/one-missing-pair-despite-every-affine-ternary-reading.md#a-common-plane). This decides whether one affine plane suffices. A second calculation keeps both accumulated measurements to recover the exact table in linear time on the ordered chart.
+
 ## December 15, 12:55 UTC · Fixed wires on hidden components
 
 [Agreement on a fixed wire](branches/changing-hidden-components-of-a-fixed-quantum-wire.md) charges each touched group once and keeps both prior resources. A continuous substate permits adding the rectangle of its two marginal supports. Iterate the enlargement before checking for a correlation gap.

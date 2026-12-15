@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:52 UTC · Two distant requests on short ternary links
+
+[Exactly one pair is missing on two growing arcs](branches/one-missing-pair-despite-every-affine-ternary-reading.md). In a cycle with steps one and two, all scalar projections can be full and two widely separated homogeneous responses independent while a first exterior reading excludes one value of the second.
+
 ## December 15, 12:55 UTC · Fixed wires on hidden components
 
 [Agreement on a fixed wire](branches/changing-hidden-components-of-a-fixed-quantum-wire.md) passes to finite products and to finite mixtures with no perfect common bit. It also passes to larger supports when both marginal supports agree. Two coherent entangled controls have nontrivial orthogonal projections on each side but no matched pair of them.

@@ -17883,3 +17883,9 @@ experiments/keeping_both_prior_resources_on_hidden_mixture_components.py	885
 lean/ChangingGroupsOfPhysicalMemories.lean	885
 decision/changing-hidden-components-of-a-fixed-quantum-wire	885
 passage/b23a5558bc5bed70	885
+branches/one-missing-pair-despite-every-affine-ternary-reading.md	947
+experiments/keeping_a_second_exterior_reading_on_a_short_ternary_cycle.py	947
+lean/TernaryJumpsOnTwoLongArcs.lean	947
+experiments/checking_all_projections_of_two_separate_ternary_pins.py	947
+decision/testing-two-exterior-pins-against-every-single-ternary-projection	947
+passage/298afd51b218469c	947

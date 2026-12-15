@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:52 UTC · Two distant requests on short ternary links
+
+[Separation of all four departures suffices](branches/one-missing-pair-despite-every-affine-ternary-reading.md#a-sufficient-spacing) at cyclic distances of at least eight. The two measured links alone can be arbitrarily far apart with one pair absent. A second example with eight different endpoints alternates between eight and nine outcomes without a common plane.
+
 ## December 15, 12:55 UTC · Fixed wires on hidden components
 
 [Agreement on a fixed wire](branches/changing-hidden-components-of-a-fixed-quantum-wire.md) covers a pair of entangled states beyond both one-sided projection tests. Does every support without a perfect common bit admit a useful enlargement? Restricting to an invertible pencil preserves each existing local orthogonal projection.
