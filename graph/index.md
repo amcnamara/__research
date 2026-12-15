@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Prior entropy for one-bit parity activation](../branches/the-prior-entropy-behind-a-one-bit-flag.md) shows that full-order improvement over a free reading of the same memory needs linear entanglement entropy. The argument permits arbitrary finite rank, with one sign at zero active weight.
+
 Family 947. [Compare ternary response and physical cuts](../branches/which-ternary-response-cuts-compress-the-drawing.md) while retaining one prescribed colour.
 
 Family 947. [Affine support before a hidden parity split](../branches/localizing-the-original-affine-residue-before-a-parity-split.md) gives a [reader](../experiments/one_initial_affine_support_before_public_parity_search.py) whose charge ignores every later rank. [Lean](../lean/FreeEndpointInALocalAffineTransfer.lean) checks the endpoint toggle. [The controls](../experiments/check_affine_cycles_on_the_hidden_monomial_blocks.py) include two received inputs where the explicit deletion test still abstains after fixing the entire original affine support.

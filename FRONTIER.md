@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:49 UTC · The cost of a positive weight on the cheap sign
+
+[The one-bit entropy bound](branches/the-prior-entropy-behind-a-one-bit-flag.md) uses a projection that vanishes exactly on every cheap input. For a bounded number of slots, test the effects pulled back through the circuit that skips every call. Quantify the error in the signed average when the cheap weight is positive. Compare with applying the same phase to a small amplitude on both signs.
+
 ## December 15, 10:49 UTC · Ternary response and graph cuts
 
 [Rank compression](branches/which-ternary-response-cuts-compress-the-drawing.md) can erase all messages on a single large cut. Logarithmic response width still implies logarithmic physical width. Test whether a single alternating tour admits an independent decision through chord prefixes.

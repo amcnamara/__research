@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:49 UTC · Treat the measured spectrum and the prior together
+
+[The entropy comparison](branches/the-prior-entropy-behind-a-one-bit-flag.md) projects the leading prior directions separately inside bands of the actual mean receiving state. A parallel sum handles arbitrarily many very small eigenvalues. Rare words are removed only from a signed average, leaving the original zero query constraints intact. At $24$ bits one unbanded projection would increase the estimated tail contribution by a factor exceeding four million.
+
 ## December 15, 10:49 UTC · Ternary response and graph cuts
 
 [Pair both response images with the requested contribution](branches/which-ternary-response-cuts-compress-the-drawing.md#what-crosses-for-one-requested-colour). With logarithmic width acquire a tree via the Oum–Seymour approximation and use the filtered ternary sums. Across a four-edge cut keep a common visit of the two runs while suppressing the rest by local equations.

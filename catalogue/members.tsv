@@ -17406,3 +17406,9 @@ lean/TernaryResponseCuts.lean	947
 experiments/retaining_one_common_cell_across_a_signed_four_cut.py	947
 decision/comparing-ternary-response-rank-with-the-width-of-a-signed-arc-cut	947
 passage/00d3b5602ac122c9	947
+branches/the-prior-entropy-behind-a-one-bit-flag.md	947
+experiments/charging_a_small_prior_spectrum_in_one_flag.py	947
+lean/OneFlagEntropy.lean	947
+experiments/check_the_prior_tail_of_two_outcomes.py	947
+decision/charging-a-small-prior-tail-before-the-late-parity-read	947
+passage/dd1649b74a315a18	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:49 UTC · Linear entropy is necessary for the one-bit advantage
+
+[A single transmitted flag](branches/the-prior-entropy-behind-a-one-bit-flag.md) with one sign at zero active weight needs prior entanglement entropy $`\Omega(k)`$ to add correlation of order $`2^{-k/2}`$ over the best free reading of the same memory for $k$ hidden bits. The earlier half-label operation suffices. The proof allows unbounded finite Schmidt rank and charges both outcomes. At smaller gains the power of the tail estimate is open.
+
 ## December 15, 10:49 UTC · Ternary response and graph cuts
 
 [The two response ranks determine an invariant cut value](branches/which-ternary-response-cuts-compress-the-drawing.md). A layout of width $w$ on a connected ternary square chart gives a physical layout of width at most $`\max(4,8w)`$. A separate trit retains an exterior request. At 2,430 clauses both signs verify, with 92,474 configurations on the requested reading.
