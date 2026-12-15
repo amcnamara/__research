@@ -1,0 +1,13 @@
+{
+  "id": "lookup-on-shared-witness-blocks",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On a tree of blocks, a node has N children, o occupied and s with exactly one selected leaf. A harmonic random subset of size at least two has unnormalized singleton score s/o minus s/N. Show this is dominated by the probability a uniform child is empty at a live node. Prove a telescoping charge over all finite levels. For forcing, if fewer than i successes occur among the first K-1 children, at least K-i misses occur. Relate the charge for i up to J to the empty-child probability.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-an-arbitrary-pruner-on-one-shared-witness-register",
+    "captured_at": "2026-12-15T13:00:41+00:00",
+    "head": "7bac453b1d4df44b8eeb4e93e9373c88aad10069"
+  }
+}
