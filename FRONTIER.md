@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:48 UTC · Ordinary quantum addresses versus a whole parity register
+
+[The nearly cubic bound](branches/nearly-cubic-read-cost-from-one-indexed-monotone-term.md) charges one classical answer per probe. A coherent parity oracle with one address bit per slot reveals all activations at once. What lower survives on both signs and both free clocks with ordinary short row addresses, allowing intermediate measurements and charging all variable input operations?
+
 ## December 15, 07:47 UTC · Rotating the two directions separately
 
 [Actual wire entropy](branches/charging-wire-entropy-with-rare-joint-quantum-advice.md) admits a single contraction with a dimension-independent error. For the smaller receiver charge, check whether one modular parameter per direction gives both factorizations of that same contraction on arbitrary prior quantum advice. Test noncommuting sends, singular spectra and the true full-reference derivative.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:48 UTC · Reading one true term on the public matrices
+
+[The indexed monotone family](branches/nearly-cubic-read-cost-from-one-indexed-monotone-term.md) costs $`\Omega((n-h)^{3-\eta})`$ expected adaptive classical replies at every fixed binary degree, for any fixed positive $`\eta`$ and constant bias. Each forced, dead and flexible law pays separately. The public row numbering and bottom-up scan give a verified full word on each live arm. The cost is polynomial.
+
 ## December 15, 07:47 UTC · Entropy of the actual transmissions
 
 [Wire entropy](branches/charging-wire-entropy-with-rare-joint-quantum-advice.md) on the retained public parity task sums to at least $`(1/64-o(1))\beta^2 h^2`$ bits if the joint advance Holevo information is $`o(\beta h)`$ and $`\log_2(1/(p\beta))=o(h)`$. This allows more prior information than the earlier block simulation for the smaller receiver charge. At width $`4097`$ the wire bound exceeds $`0.04545`$ bits on an input where that simulation gives no positive price.

@@ -16752,3 +16752,9 @@ experiments/signed_wire_cutoffs_on_retained_quantum_advice.py	885
 lean/WeightedWireOrientations.lean	885
 decision/charging-wire-entropy-in-the-presence-of-rare-joint-quantum-advice	885
 passage/922f41e123aa29f7	885
+branches/nearly-cubic-read-cost-from-one-indexed-monotone-term.md	947
+experiments/naming_a_multiparty_dnf_term_in_public_clause_activations.py	947
+lean/IndexedDemandTerm.lean	947
+experiments/check_the_modular_colors_and_both_private_lookups.py	947
+decision/indexing-a-hard-monotone-term-on-the-fixed-public-activation-pair	947
+passage/f2068e2bd0d47119	947

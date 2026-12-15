@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:48 UTC · Preserve the input size through one positive derivation
+
+[Check a single proof path](branches/nearly-cubic-read-cost-from-one-indexed-monotone-term.md#the-exact-positive-certificate) with bounded branching through the modular color map. The table decoder carries a guessed bit on one address coordinate. The largest list takes a vanishing fraction of the private input size. The number of expanded terms alone would not imply this.
+
 ## December 15, 07:47 UTC · Weight both incoming directions
 
 [Fit the common triangular cutoff](branches/charging-wire-entropy-with-rare-joint-quantum-advice.md#using-both-transmission-directions) on the actual retained input, including its prior work. Use those same operators on the independent memory. For each ordered score product, bound the row and column sums of the absolute correlations after flag averaging. Weight the two sums with the incoming eigenvalue products to avoid counting paths four times independently.
