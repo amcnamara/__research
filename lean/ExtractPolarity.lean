@@ -56,15 +56,20 @@ theorem no_initial_oracle (w : Bits 0) :
   have e := (H 0).symm.trans ((initial_blind C _ (question F s h 1) w w).trans (H 1))
   exact zero_ne_one (Option.some.inj (show some (0:Bit) = some 1 from e))
 
-theorem zero_bias {t : ℕ} (ht : t ≤ lastPin n) :
-    (reader C).mean (question F s h) t = 0 := by
+def BlindAt (R : Reader Query) (i : ℕ) :=
+  ∀ s h z (w : Bits i), R.run (question F s h z) i w = R.run (question F s h 0) i w
+
+variable (R : Reader Query)
+
+theorem blind_mean {t : ℕ} (ht : BlindAt F R t) :
+    R.mean (question F s h) t = 0 := by
   unfold Reader.mean
   rw [expect_comm]
   have row (w : Bits t) :
-      (𝔼 z, Reader.raw z ((reader C).run (question F s h z) t w)) = 0 := by
-    have eq (z : Bit) := early F s h z 0 C ht w
+      (𝔼 z, Reader.raw z (R.run (question F s h z) t w)) = 0 := by
+    have eq (z : Bit) := ht s h z w
     simp_rw [eq]
-    cases (reader C).run (question F s h 0) t w with
+    cases R.run (question F s h 0) t w with
     | none => simp [Reader.raw]
     | some x =>
       simp only [Reader.raw,add_comm x]
@@ -72,6 +77,10 @@ theorem zero_bias {t : ℕ} (ht : t ≤ lastPin n) :
   simp only [row,Fintype.expect_const]
 
 #print axioms no_initial_oracle
+theorem zero_bias {t : ℕ} (ht : t ≤ lastPin n) :
+    (reader C).mean (question F s h) t = 0 :=
+  blind_mean F s h _ (fun p q z => early F p q z 0 C ht)
+
 #print axioms zero_bias
 
 theorem tick_missed {P : Type} (R : Reader P) (p : P) {t u : ℕ} (ht : t ≤ u)
@@ -89,9 +98,9 @@ theorem tick_missed {P : Type} (R : Reader P) (p : P) {t u : ℕ} (ht : t ≤ u)
 
 variable (E : Tag)
 
-theorem reached {t u : ℕ} (hu : t ≤ u) (ht : t ≤ lastPin n) :
-    (reader C).correlation (question F) (E.label n) (bucket (solutions F)) u ≤
-      (reader C).unfinished (question F) (E.label n) (bucket (solutions F)) t := by
+theorem reached {t u : ℕ} (hu : t ≤ u) (ht : BlindAt F R t) :
+    R.correlation (question F) (E.label n) (bucket (solutions F)) u ≤
+      R.unfinished (question F) (E.label n) (bucket (solutions F)) t := by
   unfold Reader.correlation Reader.unfinished score
   apply expect_le_expect
   intro r _
@@ -100,24 +109,24 @@ theorem reached {t u : ℕ} (hu : t ≤ u) (ht : t ≤ lastPin n) :
   apply mul_le_mul_of_nonneg_left _ (ind_nn _)
   let V := vote (E.label n) (bucket (solutions F) r) a
   suffices h :
-      (reader C).mean (question F r a) u * sign V -
-      (reader C).mean (question F r a) t * sign V ≤
-      𝔼 z, 𝔼 w, ind ((reader C).run (question F r a z) t w = none) by
-    rw [zero_bias F r a C ht,zero_mul,sub_zero] at h
+      R.mean (question F r a) u * sign V -
+      R.mean (question F r a) t * sign V ≤
+      𝔼 z, 𝔼 w, ind (R.run (question F r a z) t w = none) by
+    rw [blind_mean F r a R ht,zero_mul,sub_zero] at h
     exact h
   unfold Reader.mean
   rw [expect_mul,expect_mul,← expect_sub_distrib]
   apply expect_le_expect
   intro b _
   let p := question F r a b
-  rw [← cut_uniform hu (fun w => Reader.raw b ((reader C).run p t w)),
-    ← cut_uniform hu (fun w => ind ((reader C).run p t w = none))]
+  rw [← cut_uniform hu (fun w => Reader.raw b (R.run p t w)),
+    ← cut_uniform hu (fun w => ind (R.run p t w = none))]
   rw [expect_mul,expect_mul,← expect_sub_distrib]
   exact expect_le_expect fun w _ => tick_missed _ _ hu _ _ _
 
-theorem running_anti : Antitone (running F E C) := by
+theorem running_anti : Antitone (R.unfinished (question F) (E.label n) (bucket (solutions F))) := by
   intro t u ht
-  rw [running_eq,running_eq]
+  unfold Reader.unfinished
   apply expect_le_expect
   intro r _
   apply expect_le_expect
@@ -126,15 +135,15 @@ theorem running_anti : Antitone (running F E C) := by
   apply expect_le_expect
   intro b _
   let p := question F r a b
-  rw [← cut_uniform ht (fun w => ind ((reader C).run p t w = none))]
+  rw [← cut_uniform ht (fun w => ind (R.run p t w = none))]
   apply expect_le_expect
   intro w _
   apply ind_mono
   intro hl
-  cases he : (reader C).run p t (cut ht w) with
+  cases he : R.run p t (cut ht w) with
   | none => rfl
   | some b =>
-    have hc := (reader C).stable p ht w b he
+    have hc := R.stable p ht w b he
     rw [hc] at hl
     contradiction
 
@@ -144,25 +153,30 @@ theorem running_anti : Antitone (running F E C) := by
 /-- This control is specific to unary input heads. A nonzero forced
 correlation requires a corresponding fraction of calls to last through
 the read of the polarity. It is not a general query lower bound. -/
-theorem polarity_clock {δ B : ℝ} (hp : 0 < weight F E)
-    (good : (reader C).Performance (question F) (E.label n) (bucket (solutions F)) δ B) :
+theorem delay {δ B : ℝ} (blind : BlindAt F R (lastPin n)) (hp : 0 < weight F E)
+    (good : R.Performance (question F) (E.label n) (bucket (solutions F)) δ B) :
     (answer n:ℝ) * δ ≤ B := by
-  have h : δ * weight F E ≤ running F E C (lastPin n) := by
-    rw [weight_eq,running_eq]
+  let unpaid := R.unfinished (question F) (E.label n) (bucket (solutions F))
+  have h : δ * weight F E ≤ unpaid (lastPin n) := by
+    rw [weight_eq]
     apply le_of_forall_pos_le_add
     intro ε he
     obtain ⟨u,hu,hs⟩ := good.bias (lastPin n) ε he
-    exact hs.trans (add_le_add_right (reached F C E hu le_rfl) ε)
+    exact hs.trans (add_le_add_right (reached F R E hu blind) ε)
   have hw := good.clock (answer n)
   rw [Reader.cost_sum,← weight_eq] at hw
-  simp_rw [← running_eq] at hw
   apply le_of_mul_le_mul_right _ hp
   rw [mul_assoc]
   refine le_trans (mul_le_mul_of_nonneg_left h (Nat.cast_nonneg _)) (le_trans ?_ hw)
-  have hsum := sum_le_sum (s := range (answer n)) (f := fun _ => running F E C (lastPin n))
-    (g := running F E C) (fun i hi => running_anti F C E
+  have hsum := sum_le_sum (s := range (answer n)) (f := fun _ => unpaid (lastPin n))
+    (g := unpaid) (fun i hi => running_anti F R E
       (Nat.le_of_lt_succ (mem_range.mp hi)))
   simpa only [sum_const,nsmul_eq_mul,card_range] using hsum
+
+theorem polarity_clock {δ B : ℝ} (hp : 0 < weight F E)
+    (good : (reader C).Performance (question F) (E.label n) (bucket (solutions F)) δ B) :
+    (answer n:ℝ) * δ ≤ B :=
+  delay F _ E (fun p q z => early F p q z 0 C le_rfl) hp good
 
 #print axioms polarity_clock
 

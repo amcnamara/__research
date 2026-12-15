@@ -18,7 +18,7 @@ MATHLIB = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 KERNEL = "6caaee842e94"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 ROOT = Path(__file__).resolve().parents[1]
-ENTRIES = ["ExtractFormula", "ExtractPolarity", "ExtractSlowdown", "ExtractMisleading"]
+ENTRIES = ["ExtractFormula", "ExtractAccessLimit", "ExtractSlowdown", "ExtractMisleading"]
 PROOFS = [
     "Loop.Binary.extraction",
     "Machine.Fetch.simulate",
@@ -34,6 +34,8 @@ PROOFS = [
     "Loop.Formula.search",
     "Loop.Print.exact_law",
     "Loop.Print.public_clock",
+    "Loop.Prepared.unavoidable",
+    "Loop.Prepared.shared_clock",
     "Loop.Print.after_translation",
     "Loop.Circuit.never_false",
     "Reader.conditional_iff",
