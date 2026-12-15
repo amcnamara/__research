@@ -1,0 +1,13 @@
+{
+  "id": "signed-clock-characters",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On two hidden words, the difference between conditional singleton and double elapsed-time means is a sum of seven nonconstant Walsh coefficients, even though the forced answer may have either sign. Prove the identity and the quantitative maximum lower bound on one Fourier coefficient. Under a uniform orthogonal sign test, convert a covariance of categorical outputs to a single signed test.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/obtaining-a-signed-advantage-from-public-gates-on-the-joint-law",
+    "captured_at": "2026-12-15T22:22:07+00:00",
+    "head": "63bbc69d3860f382e35d5552a7938b8330f9fb43"
+  }
+}
