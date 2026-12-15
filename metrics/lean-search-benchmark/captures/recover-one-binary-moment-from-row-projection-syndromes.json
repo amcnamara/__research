@@ -1,0 +1,13 @@
+{
+  "id": "recover-one-binary-moment-from-row-projection-syndromes",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a symmetric Boolean matrix M, suppose an unevaluated map H separates its allowed rows and zero. If each row projects to H(0) or one fixed syndrome according to its diagonal bit, does M equal the outer product of its diagonal? Show the sum of two nonzero distinct such products cannot be another such product.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-the-exterior-kernel-between-pairs-after-all-parities",
+    "captured_at": "2026-12-15T07:52:43+00:00",
+    "head": "951c922283128736f6a9dcd910e2484f321ab902"
+  }
+}
