@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:39 UTC · Paired vacancies make a forced fact costly even with a witness
+
+[Paired vacancies make a forced fact costly even with a witness](branches/the-price-of-a-vacant-slot-on-both-signed-pins.md). The occupied slots test separates proof degree on a family with a public solution algorithm. To bound proof size separately, track the images of products and private XORs after restriction and price any changes to the public masking.
+
 ## December 15, 07:39 UTC · Two disjoint spare pools
 
 [Two chains of complete slots](branches/aligning-two-private-spare-pools-through-paths-in-the-real-choices.md#two-long-paths) can require a growing number of columns to express the true line. Separate incidence drawings still recover a usable line. Flexible graphs outside the path guarantee and public menus after eliminating all affine rows remain open here.

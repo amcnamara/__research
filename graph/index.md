@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Paired vacancies make a forced fact costly even with a witness](../branches/the-price-of-a-vacant-slot-on-both-signed-pins.md). Paid binary counts need logarithmic AND depth at bounded degree. On the same signed clauses ordinary degree grows linearly in the number of slots for both rejection and one true affine conclusion.
+
 Family 947. [Two private spare pools](../branches/aligning-two-private-spare-pools-through-paths-in-the-real-choices.md) admit verified incidence alignment through odd paths even without any shared real entry. Exact matching remains a separate cost.
 
 [Two overlapping spare pools](../branches/two-overlapping-spare-pools-and-general-exact-matching.md) Family 947. Pair slots by repeated real entries, recover graph endpoints without labels and test exact red counts. A public matching graph gives the converse with three edge colours. The shared spare alignment is a real input condition.

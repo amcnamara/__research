@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:39 UTC · Paired vacancies make a forced fact costly even with a witness
+
+[Paired vacancies make a forced fact costly even with a witness](branches/the-price-of-a-vacant-slot-on-both-signed-pins.md). Retain two paired vacancies in the restriction. Fixed column totals would admit a count modulo four. In a tight count derive zero fills down every adder from its last carry. This pays for the positive forced fact in the same system as rejection.
+
 ## December 15, 07:39 UTC · Two disjoint spare pools
 
 [Retain both idle counts](branches/aligning-two-private-spare-pools-through-paths-in-the-real-choices.md#the-remaining-matching-cost) before a graphic projection. Use two colors for internal edges and a third for the rest. Deza et al. Theorem 3.4 gives randomized search after recovery. Under the external equality of polynomial classical and bounded-error quantum time, edge conditioning suffices on the certified class.

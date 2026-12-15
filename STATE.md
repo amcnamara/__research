@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:39 UTC · Paired vacancies make a forced fact costly even with a witness
+
+[Paired vacancies make a forced fact costly even with a witness](branches/the-price-of-a-vacant-slot-on-both-signed-pins.md). Growing neutral menus transfer graph pigeonhole degree through every signed name. At 363,785 clauses both signs admit verified cubic traces of depth twelve. The positive traces force all nine old neutral exclusions and admit a checked word. Ordinary monomial size under arbitrary input mixing remains separate.
+
 ## December 15, 07:39 UTC · Two disjoint spare pools
 
 [Private spare pools](branches/aligning-two-private-spare-pools-through-paths-in-the-real-choices.md) can be aligned by labelled incidence paths when each real graph is three-connected. A shared real corner or a cut coloring also suffices. Knowing the active parity in each pool repairs the lost direction. Different incidence pairings can encode exactly the same 49 tuples.
