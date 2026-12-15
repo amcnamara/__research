@@ -1,0 +1,13 @@
+{
+  "id": "pricing-every-surviving-letter-in-a-chain-of-matched-subspaces",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let S run over finitely many nonempty supports of cardinality at most k. Each marked site j pays a nonnegative overlap A(S,j), and the low-degree mass loss satisfies g*l(S) ≤ sum over j in S of (2*cost(S)+2*unmatched(S)+2*A(S,j)). Show that independent thinning, where j is the unique survivor with probability (1−v)*v^(|S|−1), cancels the geometric denominator for ALL marks simultaneously. Combine with total word costs and tail to price the next layer independently of copy count.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/iterating-matched-directions-on-a-noncentral-quantum-input",
+    "captured_at": "2026-12-15T13:19:23+00:00",
+    "head": "c8673f1df8e45b2a81247adc559c0b7df3df2d04"
+  }
+}
