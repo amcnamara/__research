@@ -17889,3 +17889,9 @@ lean/TernaryJumpsOnTwoLongArcs.lean	947
 experiments/checking_all_projections_of_two_separate_ternary_pins.py	947
 decision/testing-two-exterior-pins-against-every-single-ternary-projection	947
 passage/298afd51b218469c	947
+lean/SwappingTwoProductSlotsInPolynomialCalculus.lean	947
+metrics/lean-search-benchmark/captures/swapping-two-entries-in-a-triple-product-proof.json	947
+experiments/repacking_monomials_on_the_measured_activation_rows.py	947
+branches/how-much-degree-the-measured-triple-names-save.md	947
+decision/calibrating-every-dynamic-degree-step-through-the-measured-triples	947
+passage/73d4928beed35436	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:55 UTC · The exact degree cost of the measured triple names
+
+[The exact degree cost of the measured triple names](branches/how-much-degree-the-measured-triple-names-save.md) permits a cap test directly on the recovered cubic span, including affine trial pins. Take the complete low-degree intersection again after each growth. The sparse printer also preserves exponential proof size in the number of old variables by a monomial section.
+
 ## December 15, 12:52 UTC · Two distant requests on short ternary links
 
 [Test three free jumps interleaved with three zero weights](branches/one-missing-pair-despite-every-affine-ternary-reading.md#a-common-plane). This decides whether one affine plane suffices. A second calculation keeps both accumulated measurements to recover the exact table in linear time on the ordered chart.

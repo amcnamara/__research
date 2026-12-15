@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:55 UTC · The exact degree cost of the measured triple names
+
+[The exact degree cost of the measured triple names](branches/how-much-degree-the-measured-triple-names-save.md) narrows the dynamic degree to at most two consecutive possibilities and gives an exact test at either one. To convert that test into a word algorithm, bound the degree of every false trial along a feasible path. The old expanding source rules out such a uniform bound over unrestricted activations.
+
 ## December 15, 12:52 UTC · Two distant requests on short ternary links
 
 [Separation of all four departures suffices](branches/one-missing-pair-despite-every-affine-ternary-reading.md#a-sufficient-spacing) at cyclic distances of at least eight. The two measured links alone can be arbitrarily far apart with one pair absent. A second example with eight different endpoints alternates between eight and nine outcomes without a common plane.

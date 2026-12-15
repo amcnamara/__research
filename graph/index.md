@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The exact degree cost of the measured triple names](../branches/how-much-degree-the-measured-triple-names-save.md) gives a public closure test for each ordinary cap from three onward. Height six costs three dynamically and at least five statically.
+
 Family 947. [One missing pair despite every scalar projection](../branches/one-missing-pair-despite-every-affine-ternary-reading.md) gives the two-link decision and the common-plane criterion on the short-step cycle.
 
 [Agreement on a fixed wire](../branches/changing-hidden-components-of-a-fixed-quantum-wire.md) with [exact local equations](../experiments/solving_both_matched_algebras_on_singular_entangled_inputs.py), [two prior resources](../experiments/keeping_both_prior_resources_on_hidden_mixture_components.py) and [the finite covering inequality](../lean/ChangingGroupsOfPhysicalMemories.lean). Family 885.

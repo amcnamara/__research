@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:55 UTC · The exact degree cost of the measured triple names
+
+[The exact degree cost of the measured triple names](branches/how-much-degree-the-measured-triple-names-save.md) identifies the entire binary proof space after arbitrary affine mixing. Each multiplication pays up to three old bits with room for all three on the parent. All 256 three-bit activation sets match the predicted dimensions. On 37,008 physical bits the dynamic refutation uses degree three, while the static proof needs at least five.
+
 ## December 15, 12:52 UTC · Two distant requests on short ternary links
 
 [Exactly one pair is missing on two growing arcs](branches/one-missing-pair-despite-every-affine-ternary-reading.md). In a cycle with steps one and two, all scalar projections can be full and two widely separated homogeneous responses independent while a first exterior reading excludes one value of the second.
