@@ -106,6 +106,35 @@ def lift(digits):
         print("entropy deficit", r, charge, "repeated", 1/r)
 
 
+def masks():
+    # Repetition code on a 2 by 2 array. A mask relates each sign to
+    # its message. Only half the masks occur, and a mask leaves just
+    # one global sign choice for the four messages.
+    hits = Counter()
+    messages = {}
+    view = [Counter(), Counter()]
+    for m in range(16):
+        for lines in product((0, 1), repeat=4):
+            signs = [(lines[j] ^ i, lines[2+i] ^ j)
+                     for i, j in product((0, 1), repeat=2)]
+            d = tuple(y ^ (m >> h & 1) for h, row in enumerate(signs) for y in row)
+            hits[d] += 1
+            messages.setdefault(d, set()).add(m)
+            for h, row in enumerate(signs):
+                view[m >> h & 1][h, *row] += 1
+    assert set(hits.values()) == {2} and len(hits) == 128
+    assert all(a ^ b == 15 for a, b in messages.values())
+    assert view[0] == view[1] and set(view[0].values()) == {32}
+    assert len(view[0]) == 16
+    # Relative entropy of the complete classical data vs uniformly
+    # independent masks and messages equals four bits.
+    assert sum(hits.values()) == 256
+    divergence = log2((256*16)/sum(hits.values()))
+    assert divergence == 1+log2(16/2) == 4
+    print("masked", len(hits), "reference masks", 256, "deficit", divergence)
+
+
 if __name__ == "__main__":
     pairing()
     lift(prints())
+    masks()
