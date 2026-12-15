@@ -43,6 +43,7 @@ def timeout(m):
             for y in (0, 1):
                 a, b, c, d = [event(y, p) for p in pos]
                 assert a + 2*d <= 4*min(b, c)
+                assert a <= 2*min(b, c) and 2*d <= 3*min(b, c)
             e = event(0, pos[1]) + event(1, pos[2])
             a, d = [1-event('-', p) for p in (pos[0], pos[3])]
             best_single = max(best_single, max(a, d)-e)

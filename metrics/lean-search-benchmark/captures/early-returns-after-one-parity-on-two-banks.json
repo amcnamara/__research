@@ -1,0 +1,13 @@
+{
+  "id": "early-returns-after-one-parity-on-two-banks",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For two selectable laws dead and flexible under a forced error sum e, which pairs of early acceptance targets can be simultaneously reached by continuing on one of the two outputs of a random parity? Eliminate the two continuation probabilities to give an exact feasible region, including every intermediate error tolerance and the sharp common target.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-two-read-public-shortcut-and-its-four-stopping-laws",
+    "captured_at": "2026-12-15T07:30:27+00:00",
+    "head": "d9fd7bdadf3bc1691dff0557b094f57fb0c9bf6a"
+  }
+}
