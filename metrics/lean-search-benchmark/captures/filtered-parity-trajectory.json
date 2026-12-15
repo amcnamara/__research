@@ -1,0 +1,13 @@
+{
+  "id": "filtered-parity-trajectory",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For filtering the skipped trajectory at penalty a, control the cross term by 2e ≤ (1+a)p + L/(1+a) from e² ≤ Lp and positive multiplier. Deduce the difference from filtered overlap, then balance the two sign costs without a bound on the number of queries.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-both-actual-parity-weights-without-a-clock-bound",
+    "captured_at": "2026-12-15T11:00:42+00:00",
+    "head": "0f57c95d6bebeb80a621ee8f4f9bad3e652fbdb3"
+  }
+}
