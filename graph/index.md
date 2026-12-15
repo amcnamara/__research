@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One parity for all signed slot products](../branches/how-affine-cells-price-the-signed-neutral-slot-proofs.md) gives a conditional exponential size bound on refutation and one true neutral exclusion using ECCC TR26-316, Corollary 6.13. Both signs still have checked polynomial counting proofs with new gates.
+
 Family 885. [Scalar report phases](../branches/testing-when-scalar-phases-suffice-for-independent-signed-reports.md) attain the joint optimum on independent signed one-target groups. [Lean](../lean/SignedPhaseProjection.lean) checks the common-axis inequality. The [physical comparison](../experiments/testing_when_scalar_phases_suffice_for_independent_signed_reports.py) recovers four unequal groups and checks both signs and dead pins on 119 clauses.
 
 Family 947. [Recover paired slots at two occurrences](../branches/recovering-paired-slots-even-when-two-endpoint-parities-overlap.md) by removing two kinds of cross relations between stars of simple polar forms.

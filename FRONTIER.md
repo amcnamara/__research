@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:59 UTC · One parity for all signed slot products
+
+[One parity for all signed slot products](branches/how-affine-cells-price-the-signed-neutral-slot-proofs.md) leaves arbitrary primary mixing open. The conditional product bound lets XOR prefixes vary freely. A direct method for covering mixed witness queries must supply real words. A hard proof of a neutral exclusion alone cannot rule it out.
+
 ## December 15, 07:59 UTC · Full failures and arbitrary labels have different optima
 
 [Independent single-target groups](branches/testing-when-scalar-phases-suffice-for-independent-signed-reports.md#joint-retained-work) exclude a gain from a quantum register in the first operation. The six-label wheel from [Bhardwaj and Narayanan, Theorem 4.1](https://arxiv.org/pdf/2610.34324v1#page=6), diluted by idle addresses, gives a strict gain on an arbitrary oracle. Such a wheel cannot be a signed single-target failure graph. The theorem assumes access to all individual failures.

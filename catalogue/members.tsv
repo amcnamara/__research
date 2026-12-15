@@ -16786,3 +16786,10 @@ experiments/testing_when_scalar_phases_suffice_for_independent_signed_reports.py
 lean/SignedPhaseProjection.lean	885
 decision/testing-when-scalar-phases-suffice-for-independent-signed-reports	885
 passage/1ba6158ec3d7c176	885
+experiments/mixing_the_slot_primaries_through_a_frozen_hub.py	947
+experiments/affine_cells_of_signed_slot_products_after_collisions.py	947
+lean/TransportingAffineProductsByCells.lean	947
+experiments/counting_and_replaying_the_affine_cell_slot_files.py	947
+branches/how-affine-cells-price-the-signed-neutral-slot-proofs.md	947
+decision/transfer-the-affine-product-bound-through-the-signed-neutral-slot-gates	947
+passage/5fb8ee48370f834d	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:59 UTC · One parity for all signed slot products
+
+[One parity for all signed slot products](branches/how-affine-cells-price-the-signed-neutral-slot-proofs.md). Price products after the inverse chart and use one common affine partition across every gate. Theorem 6.18 of ECCC TR26-316 permits short proofs for quadratic factors on the source itself. Apply its Corollary 6.13 only after deriving all weighted gate clauses with affine factors.
+
 ## December 15, 07:59 UTC · Check which reports can occur with either sign
 
 [At a fixed background](branches/testing-when-scalar-phases-suffice-for-independent-signed-reports.md#reduction-to-a-plane) only a pattern with no failed target rows can be common. Preserve its real projection and place the remaining vectors on opposite sides of that axis. A positive weighted sum of the two label probabilities then gives the joint bound by the semidefinite product theorem. A missing label costs half the success for its target.
