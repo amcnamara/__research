@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:39 UTC · A single extra row at unbounded order
+
+[Exact recognition](branches/exact-parity-parts-after-several-rank-losses.md#decision) is fixed-parameter in order and loss together. Can one extra binary row suffice as the only parameter when order is supplied in the input? Check how shared names with different signs affect the two-part case.
+
 ## December 15, 12:39 UTC · Count advice changes the expected search bound
 
 [Charging the same code across counts](branches/searching-a-public-bucket-without-the-witness-count-under-both-clocks.md#two-possible-counts) rules out a uniformly competitive membership reader on the two-size test. An informed search may still exploit a known scale, and the signed source can disclose a useful section. The optimal simultaneous score when the ordinary budget is smaller than the conditional one remains open. There is no general SAT algorithm.

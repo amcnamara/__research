@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Exact order at several losses](../branches/exact-parity-parts-after-several-rank-losses.md) uses [repeated row choices](../experiments/exact_parity_parts_by_repeated_row_lifts.py), [the rank increase](../lean/OneExtraDimensionThroughAnOverlappingPart.lean) and [signed partition checks](../experiments/check_repeated_lifts_on_scrambled_parity_products.py).
+
 Family 947. [Searching without the witness count](../branches/searching-a-public-bucket-without-the-witness-count-under-both-clocks.md). [Signed rows and both budgets](../experiments/searching_a_public_bucket_without_the_witness_count_under_both_clocks.py) and [the conditional tilt and stopping inequalities](../lean/CountFreeBucketSearch.lean).
 
 Family 947. [The double edge behind two missing colours](../branches/two-parallel-edges-explain-the-missing-interior-colours.md). A direct scan of the two original vertices proves both forbidden options. The four signed exclusions cost degree two before or after normalization, and degree four in the printed clauses.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:39 UTC · Keeping the original order through every rank loss
+
+[Exact recovery](branches/exact-parity-parts-after-several-rank-losses.md) takes time $`(2+dt)^{O(dt)}`$ times a polynomial at order $d$ and total loss $t$. Two measured siblings of $92913$ equations each require loss three at order four. Allowing order seven already pays zero loss. Both readers return the same verdicts.
+
 ## December 15, 12:39 UTC · The cost of removing witness-count advice
 
 [One verified bucket search](branches/searching-a-public-bucket-without-the-witness-count-under-both-clocks.md) that must meet an expected forced budget $A$ for every hidden count $M$ has forced success at most $`O(\min\{1,A\sqrt{M/N}\})`$ at each count in an affine space of size $N$. A common schedule attains this order when the ordinary budget is at least as large. At unit budgets even two possible counts can cost a factor $`q^{1/4}`$ against advice, for $q$ hash widths. This comparison assumes hidden membership. A translated ball with signed clauses still has an exact direct reader.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:39 UTC · Use the full span when closing a part
+
+[Adding a row](branches/exact-parity-parts-after-several-rank-losses.md#closing-a-small-basis) selected on a flat raises the full rank by one and preserves the intended ranks after moving all columns of that flat into one part. Two signed eight-cycles show why closing by the list of quadratic names alone can lose an additional dimension.
+
 ## December 15, 12:39 UTC · Compare initial work across possible counts
 
 [Stop the empty run](branches/searching-a-public-bucket-without-the-witness-count-under-both-clocks.md#the-empty-run-through-the-first-expensive-step) after a quarter of the square root of the relaxed bucket size, rounded up. Earlier work transfers to a prior with a single visible survivor. Longer attempts have already paid to reach that step. Choosing the comparison count separately at each actual rank bounds one adaptive algorithm even when it can query outside the hash.
