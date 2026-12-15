@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The same search at width six](searching-a-public-bucket-without-the-witness-count-under-both-clocks.md#public-implementation-and-checks) spends 0.9375 cap units on ordinary histories with either one or eight hidden witnesses in 62 names. On forced histories the mean rises from 0.159574 to 3.623204. Even optimizing a single adaptive verified search for two separated possible sizes leaves a growing loss against size advice. This bound requires hidden membership access.
+
 [One binary hash row of weight two](choosing-a-hash-that-preserves-three-way-affine-choices.md) can couple two disjoint triples in a nonaffine table of five ordered pairs. At the critical number of independent rows, a union of paths can encode all the circuit gates. The new ternary law preserves the original three-way affine family and keeps the binary answer mask.
 
 [One minimum frame can fail](when-four-reversed-ternary-links-cannot-be-paired.md) on every answer when all eleven can still use another frame. The nine-cell example defeats every frame and every pairing, including after balanced two-edge replacements.
