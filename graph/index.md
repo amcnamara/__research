@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Extend one prescribed arc after a four-terminal replacement](../branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md) despite linear costs for both line changes and branching.
+
 Family 947. [Choosing ternary lines in any order](../branches/choosing-ternary-lines-without-listing-the-square-covers.md) gives a signed word on every eleven-square series by degree-four probing. The quartic test is sharp for arbitrary boundary probe order. Twelve minimal cubic failures disappear when internal variables remain.
 
 Family 947. [Hard memory for late parities](../branches/the-dimension-of-a-late-parity-memory.md) charges all physical qubits or a prior-entangled message. Preserved root fidelity and the initial pretty-good decoder bound the gain by six stored qubits. Four sibling calls raise the one-qubit optimum on the actual two-bit source.

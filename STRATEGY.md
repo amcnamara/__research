@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:15 UTC · One affine piece after prescribing a ternary arc
+
+[Project a bounded piece before choosing lines](branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md#using-one-replacement). Try its full terminal table and store one lift per tuple. In the four-cell ring one prescription forces linearly many trivalent deviations and both kinds of line, yet replacing a single piece removes the rank obstruction.
+
 ## December 15, 10:15 UTC · Choosing ternary lines in any order
 
 [Choosing ternary lines in any order](branches/choosing-ternary-lines-without-listing-the-square-covers.md) uses the image ranks of commuting matrices satisfying the ternary field identity. Mere equality of successive quotient dimensions misses a false six-line prefix. Test every retained line instead of relying on a complete list of possible answers.

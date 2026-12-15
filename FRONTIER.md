@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:15 UTC · One affine piece after prescribing a ternary arc
+
+[The simultaneous pressure test](branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md#forcing-all-three-costs-on-one-pin) leaves the whole set of lines deficient by one on an unbalanced graph with a nonforced reading. The three-sheet inputs can have no proper piece to replace. Determine whether any successful request there admits an independent choice off just one cell followed by a successful last check.
+
 ## December 15, 10:15 UTC · Choosing ternary lines in any order
 
 [Choosing ternary lines in any order](branches/choosing-ternary-lines-without-listing-the-square-covers.md) succeeds on two tested signings through 7,920 clauses and also on the six reflected ring requests through 2,160. Does one four-terminal affine piece permit later local choices on a growing exterior, after the first feasible reading has already been found?

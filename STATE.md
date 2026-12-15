@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:15 UTC · One affine piece after prescribing a ternary arc
+
+[One exact four-terminal affine relation](branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md) suffices to construct a prescribed external reading in a four-edge-connected square chart whenever the linear constraints allow it. Every proper set of square choices still passes the rank test after pinning. Both signed 71,910-clause instances gave checked words.
+
 ## December 15, 10:15 UTC · Choosing ternary lines in any order
 
 [Choosing ternary lines in any order](branches/choosing-ternary-lines-without-listing-the-square-covers.md) requires degree four on the boundary equations of the eleven-square family. Internal variables reduce the worst base order to three. The same word can be selected from a 64-dimensional compressed space without listing any of the other words, despite a growing obstruction to reducing the entire fourth layer.

@@ -17272,3 +17272,9 @@ experiments/testing_successive_square_probes_on_signed_words.py	947
 branches/choosing-ternary-lines-without-listing-the-square-covers.md	947
 decision/choosing-a-prescribed-square-witness-by-successive-ternary-probes	947
 passage/b26905609aac98d2	947
+branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md	947
+lean/OneAffineFourTerminalPiece.lean	947
+experiments/assessing_every_proper_rank_after_pinning_one_ternary_arc.py	947
+experiments/checking_the_four_terminal_bypass_on_the_original_signs.py	947
+decision/forcing-many-branching-cells-and-both-ternary-lines-on-one-pin	947
+passage/1279a61ec7c6d093	947
