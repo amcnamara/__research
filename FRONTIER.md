@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:03 UTC · Rotation and the two chord prefixes
+
+[A full span is sufficient](branches/when-a-chord-minor-loses-the-requested-ternary-reading.md#sweeping-one-change). A deficient span can still distinguish every pair. Check whether three equal coefficients detect the missing direction after reversing a pair of links.
+
 ## December 15, 11:03 UTC · A hard extension can be avoided
 
 [The two exceptional links](branches/one-late-colour-on-a-satisfiable-switch-prefix.md#one-more-colour) without the prescribed matching have a direct completion. Determine what forces a solver to address the hard history on the original signed clauses, or give an efficient escape on a larger class of that input. Check that transported signs and any supplied earlier readings are really present. Keep a prefix-free choice separate from an arbitrary extension.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:03 UTC · Rotation and the two chord prefixes
+
+[Carry the triangular prefix transformation](branches/when-a-chord-minor-loses-the-requested-ternary-reading.md#which-matrix-applies). Only the difference of the two tests is pure interlacement. On the 1,170 clauses even the singleton chord matrix with both restricted request rows fails. Trying all impulse columns after rotation gives verified words on both signs.
+
 ## December 15, 11:03 UTC · Count every colour before attempting a linkage
 
 [Delete the prescribed switch links](branches/one-late-colour-on-a-satisfiable-switch-prefix.md#the-effect-of-the-whole-prescription) and count positive imbalance separately by colour and vertex. The corresponding reversed demands restore Euler balance. [Cavallaro, Kawarabayashi and Kreutzer, preprint Theorem 1.2](https://arxiv.org/pdf/2402.13716v1#page=4) would give fixed-parameter search at this total. Ignoring the zero colour would omit a growing matching in the hard examples.

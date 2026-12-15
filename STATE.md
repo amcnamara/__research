@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:03 UTC · Rotation and the two chord prefixes
+
+[Sweeping the first equality at each chord](branches/when-a-chord-minor-loses-the-requested-ternary-reading.md) separates every viable pair on simple single tours up to eleven cells. The first miss at twelve leaves a pair equal on the sweep despite 108 completions for each nonzero difference. Two changes recover all four viable misses through that order.
+
 ## December 15, 11:03 UTC · One more prescribed colour can encode disjoint paths
 
 [A five-square switch](branches/one-late-colour-on-a-satisfiable-switch-prefix.md) is the smallest of its type among five possible positive four-terminal relations. Recovered networks with at most two prescribed colours reduce to circulation. Adding one request of the third colour is NP-complete even with full words supplied for all two-colour sublists and a simple four-edge-connected effective graph. A solver free to choose the initial history still has an easy word. No class implication.

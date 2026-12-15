@@ -17447,3 +17447,11 @@ lean/FiveSquaresForASwitch.lean	947
 experiments/balancing_every_prescribed_colour_before_routing.py	947
 decision/propagating-a-single-request-through-an-arbitrary-four-terminal-ternary-network	947
 passage/3d633b24c954ad3d	947
+branches/when-a-chord-minor-loses-the-requested-ternary-reading.md	947
+experiments/sweeping_the_first_chord_visits_for_a_prescribed_arc.py	947
+experiments/enumerating_single_tours_before_and_after_a_chord_impulse.cpp	947
+experiments/testing_two_first_visits_on_a_single_tour.py	947
+experiments/checking_the_actual_prefixes_on_a_single_alternating_tour.py	947
+lean/AlternatingChordPrefixes.lean	947
+decision/testing-signed-chord-minors-against-two-actual-arc-prefixes	947
+passage/58ee7957c55e0559	947
