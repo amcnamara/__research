@@ -1,0 +1,13 @@
+{
+  "id": "scalar-action-on-a-shared-alternating-edge-plane",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over the binary field, suppose the alternating matrix B has only the two off-diagonal entries in rows i and j. Show that TB alternating forces columns i and j of T to carry a common scalar and no other entries. Propagate the scalar along a path of such constraints.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/restoring-the-paired-matching-slots-after-all-affine-rows-are-eliminated",
+    "captured_at": "2026-12-15T07:49:22+00:00",
+    "head": "4763275166f0db9ce415735d170fa2dbe1be51e0"
+  }
+}
