@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:13 UTC · The sharp rate for highly unequal query weights
+
+[The two-sign comparison](branches/the-geometric-mean-of-two-late-query-weights-with-advice.md) recovers order $`\beta^2`$ of information per history when the geometric mean is small. Test a code of many messages at one grid point. Compare only coordinates on which a pair differs. Check the cost of simultaneously correcting all cross overlaps against the binary entropy target.
+
 ## December 15, 09:12 UTC · Test the witness after omitting the rank demand
 
 [The selector obstruction](branches/when-every-selector-arm-can-be-removed-separately.md#three-hidden-deletions-on-either-outcome) survives cancellation of every affine consequence in the product span, but the signs recovered on one-sided selectors solve it. The remaining test is a word search using the measured implications, including both branches of a pin, on inputs without this shortcut. Hardness at the optimum does not answer whether a choice within the hidden allowance suffices.

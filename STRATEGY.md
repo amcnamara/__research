@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:13 UTC · Amplify on independent axes through one point
+
+[Use separate payloads of one hidden sign](branches/the-geometric-mean-of-two-late-query-weights-with-advice.md#independent-trials-from-intersecting-lines) at each grid point and prepare one original state per line. Conditional on the requested sign, the line views are independent even if the original performance was only an average. A sign-tagged inverse query cancels the Gram changes within each type. A small auxiliary terminal vector corrects the cross terms. Neither vector is supplied to the actual comparison reader.
+
 ## December 15, 09:12 UTC · Keep the price of a rank certificate separate
 
 [Project dependencies onto the omitted arm indices](branches/when-every-selector-arm-can-be-removed-separately.md#a-polynomial-boundary-and-the-pin-test). A singleton consumes one dual column, leaving a second column for a selector marker in linear matroid parity. A two-row alternative can consume both slots. [The signed construction](experiments/both_selector_signs_separately_dispensable_on_every_mixed_site.py) realizes the resulting choice obstruction with no affine part. [The solver](experiments/compatible_selector_arms_on_hidden_cubic_maps.py) checks actual charged bits before giving a verdict.

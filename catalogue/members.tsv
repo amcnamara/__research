@@ -17039,3 +17039,6 @@ lean/TwoLateSignCosts.lean	947
 lean/VerifiedTransitionBudget.lean	885
 decision/choosing-compatible-selector-arms-in-a-hidden-parity-basis	947
 passage/f7f3b68ab02d1d38	947
+branches/the-geometric-mean-of-two-late-query-weights-with-advice.md	947
+decision/bounding-both-signs-of-a-coherent-late-query-with-retained-memory	947
+passage/8f54b4a2670e38d5	947
