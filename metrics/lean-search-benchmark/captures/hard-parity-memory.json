@@ -1,0 +1,13 @@
+{
+  "id": "hard-parity-memory",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Bound the power of a two-level memory when two negative words occupy the same ray. Maximize the sum of the active and two passive parity biases under the unit circle constraint.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/retaining-all-parity-answers-under-a-hard-qubit-limit",
+    "captured_at": "2026-12-15T10:05:10+00:00",
+    "head": "7cd1d2384bad1aedb75a6c9f375b82aa6026dbaa"
+  }
+}
