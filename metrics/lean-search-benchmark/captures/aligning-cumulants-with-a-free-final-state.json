@@ -1,0 +1,13 @@
+{
+  "id": "aligning-cumulants-with-a-free-final-state",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For label weights p_i summing to one, shifts a_i of the first nonconstant cumulant, prove the centered square identity, nulling of arbitrary common cost, and sharp weighted Cauchy bound for the resulting signed functional. For inverse-temperature log eigenvalue tests prefixed by a commuting sector projector, quantify the error from rounding a spectral projector q_j to another projector p by squared leakage on the old eigenbasis. Prove the scalar weighted bound that permits imaginary powers at zero through a Hilbert-Schmidt estimate.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/the-leading-cost-of-discarding-entanglement-in-a-rank-one-game",
+    "captured_at": "2026-12-15T10:31:07+00:00",
+    "head": "b19dcd24c0e426c378c56cd8ccbbb43f29e86992"
+  }
+}
