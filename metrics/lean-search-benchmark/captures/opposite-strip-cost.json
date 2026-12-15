@@ -1,0 +1,13 @@
+{
+  "id": "opposite-strip-cost",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Prove that a real Fourier multiplier exp (−x^2/8) times cosh (x/2) is at most 1 and the real multiplier alone is at least 1−x^2/8. Bound the probability mass lost when integrating against the squared transform of an envelope. Derive a finite loss bound for the corresponding quantum XOR game at fixed purified information and estimate the final vector distance without postselection.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/removing-all-communication-when-receiver-information-tends-to-zero",
+    "captured_at": "2026-12-15T09:32:53+00:00",
+    "head": "67e2308ad6c68813a2be9b076b492b5842157192"
+  }
+}
