@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:10 UTC · Charge the active ends of a prescribed change
+
+[Opposite pairs](branches/following-opposite-pairs-to-a-prescribed-ternary-witness.md) give a polynomial search for each fixed bound on three- or four-end junctions from the computed centre. Count that cost on the actual requested component after the affine substitutions. Simple reflected circulants already reverse the preference between junctions and line choices.
+
 ## December 15, 10:10 UTC · Keep the leftover state in the finite question
 
 [Trace tests on the same referee](branches/deciding-perfect-quantum-play-and-finite-attainment.md#the-finite-test) distinguish an auxiliary pair one may consume, a pair one must return, and an unrestricted sequence of approximations. For finite strategies the two unknown moment factors cancel against marginal moments. For the limit compare all weighted words after simultaneously conjugating by the two densities. Even equality for every unrotated word can miss a failed transfer.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:10 UTC · Branching on signed ternary deviations
+
+[Opposite pairs](branches/following-opposite-pairs-to-a-prescribed-ternary-witness.md) give both noncentral 990-clause requests in both signs at exactly two junctions. A single forced cycle succeeds through 54,000 clauses in a growing family with grid minors and only trivial four-edge cuts. The orthogonal response excludes all changes of two lines from either uniform choice there.
+
 ## December 15, 10:10 UTC · Finite play and value one admit different exact tests
 
 [Two rational algorithms](branches/deciding-perfect-quantum-play-and-finite-attainment.md) decide finite perfection and limiting perfection in polynomial time on explicitly listed rank-one games and Hermitian quantum XOR games. Two separate perfect one-way transfers suffice for the limiting case. A perfect finite rank-one strategy can use one copy of the target marginal as its prior purification. For XOR, finite perfection implies a perfect product strategy. The decision uses the full input table and gives no approximation at interior values.

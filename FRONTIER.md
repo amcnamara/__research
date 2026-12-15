@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:10 UTC · Two arc readings without a four-edge replacement
+
+[The cycle test](branches/following-opposite-pairs-to-a-prescribed-ternary-witness.md) misses a reflected joint that an affine four-terminal piece repairs. With a single negative link, conservation forces its centred value to zero. Test separation from a second named link on the positive network when every four-edge cut is trivial. Compare direct witnesses with successive ternary probes.
+
 ## December 15, 10:10 UTC · How much entanglement buys a specified error?
 
 [Perfect play on explicit input](branches/deciding-perfect-quantum-play-and-finite-attainment.md) separates finite and limiting strategies exactly. On the limiting side seek a single resource by question size that works on all coherent labels, with matching lower bounds when the entire auxiliary state must return. Test hostile Schmidt tails and the original signed exchange where no finite pair attains equality. Count the number of entangled qubits separately from the cost of selecting the local operations.

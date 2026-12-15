@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Orthogonal responses on ternary squares](following-opposite-pairs-to-a-prescribed-ternary-witness.md) have no suitable singular principal minor of order one or two near a prescribed colour, even when a single forced opposite-pair cycle gives a full word. Conversely the reflected circulant defeats two junctions.
+
 [The exact game decision](deciding-perfect-quantum-play-and-finite-attainment.md) requires the explicit reference blocks or the entire rational Hermitian signed question. A limit of perfect approximations may require growing resources. Even the exact polynomial decision in the table size supplies no such running time for generating a word from a succinct description.
 
 [Centred series with a prescribed colour](choosing-ternary-square-readings-across-two-edge-cuts.md) have a common unexpanded solution. On a visible series of length $k$ the two target readings require at least $`3k`$ choices of each line. Every independent-basis proposal and every bounded change from either uniform line has zero hit probability for large $k$. A supplied dependent choice verifies, and the series can be contracted.
