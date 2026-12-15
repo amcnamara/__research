@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:40 UTC · One shared qubit preserves all product sector weights
+
+[Multiplying local quaternions](branches/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs.md) preserves even the norms at every individual transformed address. Three coins then select a phase and mixer with at least a quarter of the product preparation’s raw verified success on average. This includes products of the nine-row cells where separate scalar phases lose an exponential fraction. The construction uses the known word.
+
 ## December 15, 08:39 UTC · A uniform question can carry the answer
 
 [Dependence on both private registers](branches/when-a-uniform-cubic-question-is-correlated-with-the-private-input.md) of $`p[1-H_2((1+\beta)/2)]`$ bits supplies a silent answer even under pairwise independence. At any fixed fraction below this cost, with product flags and independent prior memory after averaging out the mask, summed receiver information remains $`\Omega(p\beta^2h^2)`$ for $`\log(1/(p\beta))=o(h)`$. The estimate includes failed attempts.

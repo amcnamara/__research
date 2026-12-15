@@ -16909,3 +16909,8 @@ lean/JointCubicQuestion.lean	885
 experiments/a_uniform_cubic_mask_correlated_with_two_private_inputs.py	885
 decision/measuring-dependence-of-the-cubic-question-on-the-joint-input	885
 passage/7ab8e3c3eab72e58	885
+branches/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs.md	885
+experiments/rounding_joint_report_work_to_one_phase_on_growing_signed_inputs.py	885
+lean/RoundingSharedReports.lean	885
+decision/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs	885
+passage/8bed19c2ac47e7d7	885

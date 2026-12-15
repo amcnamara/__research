@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:40 UTC · Limits of the full report work separation
+
+[The rounded preparations](branches/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs.md) handle growing products of explicit qubit cells and simultaneous tensor trains supplied on both sides. The table-only guarantee uses real Grothendieck. On 645 and 650 sites the actual phase menus had mean success above $0.77$. Direct solving was cheaper. Acquiring suitable rows from a general mixer and avoiding the known answer remain distinct tasks.
+
 ## December 15, 08:39 UTC · Approaching the silent threshold
 
 [With a fractional deficit](branches/when-a-uniform-cubic-question-is-correlated-with-the-private-input.md#a-silent-source-at-the-threshold) of $`\delta`$, the receiver lower bound loses $`\delta^2`$ while classical mixing pays just $`\delta`$. Determine whether noncommuting advice can improve on mixing when the deficit shrinks. Compare stability of the entropy tilt on the full output state, keeping perfect replies separate.

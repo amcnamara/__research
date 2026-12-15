@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:40 UTC · Charge the normalized control columns and the random projection
+
+[The shared projection](branches/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs.md#arbitrary-work-dimension-with-supplied-tensor-trains) keeps inverse-polynomial raw success on supplied tensor trains for both sides of a signed verification amplitude. Write the mixing weights as a unit vector and compare before and after clipping by Walsh orthogonality. This avoids a sum of absolute entry errors over exponentially many labels. Efficient synthesis still requires the conditional row and a verified output.
+
 ## December 15, 08:39 UTC · Hold the fitted operation fixed
 
 [Fit on the true conditional input](branches/when-a-uniform-cubic-question-is-correlated-with-the-private-input.md#the-same-operation-on-two-different-inputs), then apply that operation to a reference separating the question from the joint private input. The three-outcome relative entropy comparison uses the same signed effects on both sources. On eight masks refitting would move the independent signed mass from $`0.004988`$ to $`0.004892`$.
