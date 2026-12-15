@@ -1,0 +1,13 @@
+{
+  "id": "two-marked-clause-reports",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On a signed 3-CNF with two marked triples, flipping the common switch bijects the accepted words of each pin with words failing only that marked triple. Prove the Boolean reduction, the finite cardinality identity under involution and the exact fair-seed half threshold at the marked counts.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-work-bit-from-the-same-ordered-clause-report",
+    "captured_at": "2026-12-15T10:54:03+00:00",
+    "head": "bf89b62ebe005ab6f37d6a972a4cc3dc80499c95"
+  }
+}
