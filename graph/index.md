@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Scalar report phases](../branches/testing-when-scalar-phases-suffice-for-independent-signed-reports.md) attain the joint optimum on independent signed one-target groups. [Lean](../lean/SignedPhaseProjection.lean) checks the common-axis inequality. The [physical comparison](../experiments/testing_when_scalar_phases_suffice_for_independent_signed_reports.py) recovers four unequal groups and checks both signs and dead pins on 119 clauses.
+
 Family 947. [Recover paired slots at two occurrences](../branches/recovering-paired-slots-even-when-two-endpoint-parities-overlap.md) by removing two kinds of cross relations between stars of simple polar forms.
 
 [Matching after eliminating the label rows](../branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md) Family 947. Split the kernel of exterior multiplication into edge pieces. The local tables recover mixed squares and spare differences. Counting repeated differences then exposes one matching problem and an exact lift.

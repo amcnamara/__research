@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:59 UTC · Check which reports can occur with either sign
+
+[At a fixed background](branches/testing-when-scalar-phases-suffice-for-independent-signed-reports.md#reduction-to-a-plane) only a pattern with no failed target rows can be common. Preserve its real projection and place the remaining vectors on opposite sides of that axis. A positive weighted sum of the two label probabilities then gives the joint bound by the semidefinite product theorem. A missing label costs half the success for its target.
+
 ## December 15, 07:58 UTC · Paired slots with two occurrences
 
 [Project symmetric selector matrices](branches/recovering-paired-slots-even-when-two-endpoint-parities-overlap.md#a-sparse-symmetric-matrix-calculation) when one hidden basis gives every row a fixed support of logarithmic size. A field evaluation separates all possible row values. The diagonal then determines the entire matrix in each trial. In the paired case the support bound is seven.

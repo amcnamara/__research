@@ -16781,3 +16781,8 @@ experiments/checking_two_position_shortcuts_on_signed_matching_slots.py	947
 lean/HiddenSparseMomentRows.lean	947
 decision/separating-the-exterior-kernel-between-pairs-after-all-parities	947
 passage/eceb5e262c38b3e2	947
+branches/testing-when-scalar-phases-suffice-for-independent-signed-reports.md	885
+experiments/testing_when_scalar_phases_suffice_for_independent_signed_reports.py	885
+lean/SignedPhaseProjection.lean	885
+decision/testing-when-scalar-phases-suffice-for-independent-signed-reports	885
+passage/1ba6158ec3d7c176	885

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:59 UTC · Full failures and arbitrary labels have different optima
+
+[Independent single-target groups](branches/testing-when-scalar-phases-suffice-for-independent-signed-reports.md#joint-retained-work) exclude a gain from a quantum register in the first operation. The six-label wheel from [Bhardwaj and Narayanan, Theorem 4.1](https://arxiv.org/pdf/2610.34324v1#page=6), diluted by idle addresses, gives a strict gain on an arbitrary oracle. Such a wheel cannot be a signed single-target failure graph. The theorem assumes access to all individual failures.
+
 ## December 15, 07:58 UTC · Paired slots with two occurrences
 
 [The five-edge input](branches/recovering-paired-slots-even-when-two-endpoint-parities-overlap.md#checks) now feeds the same menu and word calculation as the regular case. Original signs of the reduced input pass through 189,111 clauses. There is no need to separate the same crossings again. Reopen for a new acquisition failure on growing color demands or a different missing operation.

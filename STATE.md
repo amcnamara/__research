@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:59 UTC · Independent one-target reports need only phases
+
+[The best verified probability](branches/testing-when-scalar-phases-suffice-for-independent-signed-reports.md) factors across independent single-target groups of signed clauses. A scalar phase per report attains it even against a shared quantum work register. After finding the word and grouping, a multiplicative approximation costs polynomial time in the explicit address tables and inverse error. The tables can be large. The direct signed solver remains cheaper.
+
 ## December 15, 07:58 UTC · Paired slots with two occurrences
 
 [Two-position overlaps](branches/recovering-paired-slots-even-when-two-endpoint-parities-overlap.md) still permit deterministic recovery of paired edge equations after all affine parities are substituted. Minimum degree two and at least two edges per color suffice in the specified slot order. The five-edge input has three extra relations. Removing their links after listing the simple polars recovers all five blocks.
