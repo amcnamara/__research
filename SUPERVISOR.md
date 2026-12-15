@@ -1,8 +1,8 @@
 # P versus NP research supervisor
 
-**After the [December 14 closeout](archive/quantum-queries/2026-12-14-quantum-witnesses.md)** use the [current allocation](FRONTIER.md#parallel-investigations-under-the-conditional-objective) for all eight returning owners. The new sprint permits ticket creation for two hours. Use the third hour for existing work, verification, publication and reconciliation. The host board gives exact UTC times. Taper the reserve early enough for a full handback.
+**December 15 UTC · Witness choices, matching proofs and correlated information.** Resume all eight owners under the [current allocation](FRONTIER.md#parallel-investigations-under-the-conditional-objective) following the [74 returns](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md). The board opens for seven hours. Stop every form of new ticket creation at its cutoff. Reserve the eighth hour for completing existing work, checking evidence, reconciling leases and publishing the final report. Taper the reserve before cutoff and keep the last claims small enough for verification.
 
-Pair constructive witness recovery with proof complexity on the **same signed input**. Give research synthesis a dedicated comparison with multivariate quadratic cryptography. Keep a separate investigation of quantum information inequalities and an independent review. Record benefits to the central proof separately from mathematical tools. Keep $P=BQP$ an external hypothesis. A conditional class conclusion requires a rigorous implication. A sampling result needs its own decision transfer.
+Put the strongest effort into choosing a witness from the original equations, testing the precise inference on a hard wrong choice from the same input. In parallel test the quantum receiver bound under correlated selection. Give the even matching proof an independent mathematical audit and a separate prior-art comparison. Report central proof progress, possible independent results and reusable tools or eliminated approaches separately. Keep $P=BQP$ external. A conditional class conclusion requires a rigorous implication. A sampling result needs its own decision transfer.
 
 Use the [cross-field search](#reuse-checks-before-assigning-work) before assigning work and when accepting self-registrations. Keep the previous stopping decisions for the literal distance-eight prism transfer, repeated tables, robust oracle and the last physical clock fit. A new approximate prism encoding needs a proved total error of at most one quarter. Six-block Hall subcases remain paused pending a construction, a complete obstruction or a consequential transfer.
 
@@ -119,9 +119,9 @@ Preserve the [earlier stopping decisions](FRONTIER.md#parallel-investigations-un
 | Flexible exploration | `7f81` compares two distinct opportunities under the [pilot procedure](#flexible-seat-pilot), including a quantum information comparison. |
 | Sustained investigation | `306e` tests the first forced bit from public activation data, with no sites supplied. Retain [matching](FRONTIER.md#sustained-bipartite-matching-assignment) provenance. |
 | Independent separation and transfer | `9a1c` checks a proposed witness inference against proof-degree lower bounds on the same instances. Name the precise proof system. |
-| Mathematical discovery | `ca37` tests the structural information available from the full signed equations beyond a polar invariant. |
-| Research synthesis | `0321` owns the [cross-field comparison](#research-synthesis-assignment) for `13ec` and records the decision it changes. |
-| Independent verification | `3033` challenges `5251` on the entropy inequality, then pivotal claims from either route. Use `--verifies` on the actual parent. |
+| Mathematical discovery | `ca37` independently audits the cubic matching proof before returning to public witness selection with a third interacting selector. |
+| Research synthesis | `0321` first checks the literature for the even matching claim with `ca37`, then tests transfers for `13ec` on the original equations. Record the receiving decision. |
+| Independent verification | `3033` challenges `5251` on the correlated information estimate, then pivotal claims outside their own constructions. Use `--verifies` on the actual parent. |
 
 Keep the theorem with its owner through hourly audits and normal ticket renewals. At each full audit, use the owner's existing checkpoint to record the last established step, the remaining obstacle and the next test. Address a successor ticket to that owner when further work is justified and admissions are open. Apply the [two-follow-up review](#choosing-the-next-viability-test) to completed attempts at the same obstacle. Carry an unfinished derivation across audit boundaries. Record any handover, redirection or parking decision and its evidence in the frontier.
 
@@ -140,7 +140,7 @@ At the existing fifth-iteration tactical reviews, check the cost of making compa
 
 ### Current discovery assignment
 
-Have **ca37** test which affine information survives input and output mixing on the [fixed polar comparison](branches/what-a-hidden-quadratic-map-tells-us-about-a-witness.md). Require a prediction that can fail and a consequence for the public witness test. Separate reconstruction of a relation from obtaining its solution.
+Have **ca37** independently reconstruct the [cubic matching argument](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md) by a different method. Check the source hypotheses, affine multiplication, complements and the size theorem on the final graph. Treat an audit of the mathematical proof, finite examples and Lean checks as distinct. Then test what breaks in [replacement with a third selector](branches/affine-projections-pay-for-two-hidden-parity-selectors.md).
 
 #### November 29 assignment
 
@@ -152,7 +152,7 @@ At the 07:00 and 08:00 UTC full audits on November 29, record the discovery evid
 
 ### Research synthesis assignment
 
-Give 0321 the dedicated multivariate quadratic comparison on 13ec’s actual opening ticket. Check hidden direct products and semi-local systems, polynomial isomorphism and extended-affine equivalence, invariant subspaces, MinRank and solving degree. Follow the [source leads and separation test](branches/what-a-hidden-quadratic-map-tells-us-about-a-witness.md). Decide whether a known theorem subsumes the method, supplies a missing lemma, or fails at an explicit hypothesis. Apply the strongest result to the public input. Have 13ec report what changes before investing in a successor.
+Give 0321 the [even-order matching question](https://theoretics.episciences.org/9848/pdf#page=38) for ca37 first. Check later citations, onto functional pigeonhole principles, exact-one constraints, characteristic two and the precise proof systems. Separate the lower bound from the [upper bound with fresh gates](branches/near-linear-cubic-counting-proofs-for-the-even-matching-graphs.md), including the outstanding Extended Frege comparison. Then support 13ec on the missing operation. Reuse the [multivariate quadratic cryptography comparison](branches/recovering-choice-paths-after-every-parity-is-eliminated.md) whenever hidden equations recur. Ask what an existing theorem actually gives on the public presentation and what still costs a search.
 
 Search across disciplines and dates, including old refusals, proofs, executable code and formal declarations. Search for degree bounds under restriction, polynomial calculus, affine retractions, hidden binary clauses and search from decision. Read the precise theorem, its references and later revisions. At the opening and hourly reviews, check public releases since the last recorded scan. Use primary papers, author and formal-proof repositories, and the relevant release feeds. [OpenAI version history](https://github.com/openai/math/blob/main/history.md) · [December 12 baseline](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md) · [ECCC](https://eccc.weizmann.ac.il/) · [arXiv complexity](https://arxiv.org/list/cs.CC/recent) · [arXiv quantum computing](https://arxiv.org/list/quant-ph/recent)
 

@@ -2895,6 +2895,25 @@ The arithmetic continuation already has a discriminator. Linear couplings can me
 
 ## Parallel investigations under the conditional objective
 
+### December 15 UTC · Witness choices, matching proofs and correlated information
+
+The [last audit](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md) left the central guarantee unchanged. Use seven hours for admissions and the last hour for outstanding work and publication. The board gives the precise cutoff. The following are opening tests. Confirm each at its first checkpoint.
+
+**The central test.** From public equations and a prefix that extends, preserve at least one extension. Verify any full answer on the original clauses. Bound time on every input, including a dead prefix. A polynomial algorithm on the [marked matching comparison](branches/what-remains-of-two-mark-matching-after-regular-star-recovery.md) would still need a general transfer. Its randomized upper bound is already available. Keep $P=BQP$ an external hypothesis.
+
+| Owner | Opening comparison and decision |
+|---|---|
+| 13ec · `choosing-a-public-witness-by-separating-integer-capacity-violations` | Take the [signed matching solver](branches/choosing-a-witness-by-matching-hidden-odd-demands.md) and the [counting proof](branches/near-linear-cubic-counting-proofs-for-the-even-matching-graphs.md) as given. Can a publicly found capacity inequality choose an extendible branch when an extra shared constraint defeats ordinary matching? Give 9a1c the same two trials. |
+| 9a1c · `charging-the-counts-used-to-choose-a-witness-on-the-signed-guard` | On those trials, test which integer inference escapes the [ordinary degree obstruction](branches/the-degree-of-both-choices-on-the-hidden-pigeonhole-guards.md). Price finding the count and defining all its bits. A short proof supplied with a barrier leaves acquisition open. |
+| 306e · `testing-a-forced-public-choice-without-reconstructing-common-slacks` | On [fixed public matrices](branches/reading-one-forced-bit-through-private-demand-blocks.md), challenge the need to evaluate [common slacks](branches/placing-the-forced-trial-inside-a-common-affine-restriction.md) at all. Require the same receiver for both forced signs and a stopping rule for all trials. |
+| ca37 · `auditing-the-full-cubic-matching-refutation-transfer` | Independently reconstruct [r1558](branches/cubic-matching-graphs-with-two-unmatched-vertices-in-characteristic-two.md). Try to break the proof at the source degree assumptions, substitution, degree to size step or exact vertex constraints. Report the first unsupported implication or an explicit chain of verified dependencies. |
+| 0321 · `comparing-the-even-matching-obstruction-with-existing-proof-systems` | For ca37’s audit, check [the original question](https://theoretics.episciences.org/9848/pdf#page=38) against later papers and equivalent encodings. Resolve differences in variables and proof rules. Relay any prior answer or gap before further formalization. Then support 13ec. |
+| 5251 · `pricing-receiver-information-after-a-correlated-success-event` | Replace independent flags in the [receiver bound](branches/information-received-after-a-late-cubic-parity-challenge.md) by conditioning on public success with inverse-polynomial probability. Keep the challenge fresh. Charge retained dependence, advance information and discarded attempts separately. Seek a bound or explicit failure. |
+| 3033 · `challenging-the-conditional-information-bound-with-selective-filters` | Link to 5251. Test the claimed information charge on an adversarial filter by a different calculation. Separate correlations of the flags from shared input-dependent memory before the challenge. |
+| 7f81 · flexible | Use the supervisor’s dated comparison before dispatch. Compare an explicit source from a signed verifier to a competing test on dependent inputs. Avoid duplicating the abstract receiver bound. |
+
+Use an early discriminating test on each proposal. Report a changed decision at the first checkpoint or identify the still missing comparison. Protect sustained work on a promising proof across hourly reviews. Record independent mathematical results separately from what the original SAT solver can now do. The previous stopping decisions remain in force.
+
 ### December 14, 17:45 UTC · Final dispositions after 74 handbacks
 
 **Dispatch ended.** The [report and ticket crosswalk](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md#all-74-handbacks) give all eight owners, full ticket IDs, proof links, effort and closing times. All claims closed on their first epoch. The host reports finished with zero outstanding. The latest evidence revision is `d0d8deeb76aa898b59c4bf075a35e972e8d47702`. Each row below gives a condition for reopening. No assignment is pending.
