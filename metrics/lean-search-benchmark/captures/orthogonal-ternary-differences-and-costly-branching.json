@@ -1,0 +1,13 @@
+{
+  "id": "orthogonal-ternary-differences-and-costly-branching",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For two ternary input and output readings with the same pair sum, the change in squared norms is twice the difference of squared half-differences. If one pair is equal and one incoming reading is nonzero with at most two active positions, the opposite reading is uniquely its additive inverse. For revealed coordinates in two layers of an orthogonal transfer, paired equal indices have nonvanishing principal minors on each singleton and pair.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/extending-a-prescribed-colour-by-dependent-ternary-lines",
+    "captured_at": "2026-12-15T10:01:28+00:00",
+    "head": "88d525262671eb63fb93b397f90fa38936072001"
+  }
+}
