@@ -17743,3 +17743,8 @@ experiments/simulating_repeated_coherent_records_at_one_public_hash.py	947
 lean/RepeatedMaskWeights.lean	947
 decision/simulating-repeated-coherent-records-at-one-public-hash	947
 passage/2ef9c9961dab4c49	947
+branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md	885
+experiments/one_live_lowering_over_vacuum_and_bell_inputs.py	885
+lean/OneLiveCoordinateOnEntangledInputs.lean	885
+decision/moving-a-qubit-over-a-mixture-of-vacuum-and-one-entangled-excitation	885
+passage/2ce1bf156a6a77e7	885

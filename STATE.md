@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:17 UTC · One qubit on a repeated entangled input
+
+[The equal mixture of vacuum and one Bell excitation](branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md) has unit complex correlation. For arbitrary different priors and any copy count $n$, squared error on independent marginals satisfies $`d\le150m^{3/4}\sqrt e`$ with wire dimension $m$ and true vector error $e$. A growing wire with $`n+1`$ outputs gives $`d\ge1/4`$ and $`e^2\le1/(16n)`$.
+
 ## December 15, 12:17 UTC · Repeating the same hash on a clean mask record
 
 [Coherent placement](branches/simulating-repeated-coherent-records-at-one-public-hash.md) simulates a hard ensemble of repeated pure records from grouped ordinary observations. Universal extraction retains the blind comparison with total copies counting multiplicity. On a unique source, one fresh measured observation per slot suffices to build a replacement law even with arbitrary replies on dead hashes. A supply of biased observations is still required.

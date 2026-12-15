@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:17 UTC · Retain the spectator matrix entries
+
+[On the entangled mixture](branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md#retain-the-spectators), open the untouched input and output coordinates together with the two resource indices in each marginal norm test. The geometric weight of a matched spectator is $`\sqrt3`$, enough to pay for leaving it untouched with probability $`2/3`$. A second moment in the number of live lowering sites controls the error from all excitation counts.
+
 ## December 15, 12:17 UTC · Cancel dead replies with one random sum of equations
 
 [Shift the mask and the reply together](branches/simulating-repeated-coherent-records-at-one-public-hash.md#a-replacement-source-from-single-observations) using a random combination of the received affine rows. In the unique case the mask remains uniform and dead histories cancel pointwise in expectation. The new correlation is the original multiplied by the forced fraction. Truncating the widths first gives a logarithmic loss with a bounded ordinary sample budget.

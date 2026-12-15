@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:17 UTC · Beyond a single lowering operator
+
+[The fixed-wire estimate on an entangled input](branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md) uses the explicit compression of one operator on a marginal purification. Can a separating quadratic form on the matched algebra play the same role on more general entangled inputs with no perfect shared bit?
+
 ## December 15, 12:17 UTC · A replacement source can suffice without matching the supplied one
 
 [A product of signed agreements](branches/simulating-repeated-coherent-records-at-one-public-hash.md#why-fresh-samples-can-fail-to-reproduce-the-same-joint-law) separates two repeated-record densities whose fresh ordinary observations agree except for a negligible collision chance. The unique-input transfer instead builds a different admissible source. With several solutions, live hashes can require different parities or admit both answers. The single-word calculation leaves these inputs open.

@@ -1,5 +1,7 @@
 # A fixed quantum wire over many separable memories
 
+[Keeping spectators as open indices](a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md) also gives uniformity on an entangled mixture of vacuum and a single excitation.
+
 Keep the [two placements](how-many-independent-copies-change-a-moving-wire.md) of a register of dimension $m$ on $n$ copies of a fixed finite state $`\rho`$. Let $e$ be their true vector error, $d$ the squared vector error after replacing the two inputs by independent marginals. Different independent pure entangled resources are allowed for the two placements, with no bound on their dimensions. All output registers count in both errors.
 
 **Fixed wire.** Suppose the physical input is separable and has no nonconstant bit readable with certainty and perfect agreement on both sides. For every fixed $m$, uniformly over $n$ and the resources, as $`e\downarrow0`$,
