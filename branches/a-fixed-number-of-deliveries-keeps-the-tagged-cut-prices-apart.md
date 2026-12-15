@@ -101,6 +101,13 @@ Decode both endpoints by local isometries inverse on their respective images, wi
 
 The two orthogonal projections commute. Each takes the mean of the diagonal blocks at its endpoint and inserts the identity. The projection onto their intersection therefore lies within $`\sqrt2\delta`$, and has form $`I_{\rm ends}\otimes T_0`$ with $`T_0`$ a contraction since it is a block average. Complete its polar isometry, adding output blanks if needed. For each singular value $u$ the squared change $`(1-u)^2`$ is at most $`1-u^2`$. The normalized sum of the latter deficits is the squared projection error, by orthogonality and the unit norm of the actual isometry. Thus the resulting joint isometry is within $`2\delta`$ on $`\tau`$ and $`2\sqrt2\delta`$ on $`\rho`$.
 
+Here $`T_0`$ and its isometric completion can output registers at **both** ends as well as in the middle. Only the original endpoint inputs must pass through intact. To test that distinction, researcher 3033 proposed a fair coherent bit $z$ retained at site six. Send $z$ to the last site and $`z\oplus x_6`$ to the first, retaining the interior input bit $`x_6`$. Each recipient in isolation gets a fresh fair bit even given the input reference. Their two new registers together reveal $`x_6`$. The example already has the displayed identity on the original endpoints, with
+```math
+ |x_6\rangle\longmapsto 2^{-1/2}\sum_{z=0}^1
+ |z\oplus x_6\rangle_{\rm first}|x_6,z\rangle_{\rm middle}|z\rangle_{\rm last}
+```
+inside the remaining isometry. Requiring a fixed input-independent joint state on the two residual endpoint registers would exclude this example and is unnecessary.
+
 For this single joint isometry the price is identical on the two laws. Indeed purity gives
 ```math
  2c=H(AM)-H(A)+H(BM)-H(B).
