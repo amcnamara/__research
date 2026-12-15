@@ -1,0 +1,13 @@
+{
+  "id": "proper-parallelograms",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a finite subset of an additive commutative group of exponent two, derive from the Mathlib ordered additive energy bound a lower bound on ordered quadruples with all four coordinates distinct. Charge each of three possible equalities among the first three coordinates by the square of the set size.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-the-last-affine-slice-by-isolated-planes",
+    "captured_at": "2026-12-15T13:07:58+00:00",
+    "head": "23704eb67ab29ecb7515e955653fd68716f86b73"
+  }
+}
