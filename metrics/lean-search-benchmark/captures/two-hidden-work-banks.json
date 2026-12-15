@@ -1,0 +1,13 @@
+{
+  "id": "two-hidden-work-banks",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a signed-frequency reservoir with negative mass consumed by a forward read and total negative increments at most R, derive the projected forward energy by positive-count support plus negative charge. Aggregate the two-bank overlap inequality to extract the inverse threshold forcing order 1/sqrt(κ) inverse calls.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-asymmetric-mixer-costs-for-two-successful-report-projections",
+    "captured_at": "2026-12-15T10:31:06+00:00",
+    "head": "b19dcd24c0e426c378c56cd8ccbbb43f29e86992"
+  }
+}
