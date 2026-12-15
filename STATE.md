@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:04 UTC · Removing auxiliary zero pins from cubic matching
+
+[One frozen table for six zeros](branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md) makes each used ternary row cost 51 triples, with exactly one extension per solution. No nontrivial three-edge cut survives. Even with an embedded false trial the 6,120-option example passes the nonnegative and signed pair tests, fails at native degree three and resists printed degree three.
+
 ## December 15, 09:04 UTC · A sampled work space can replace the full one
 
 [The signed work conversion](branches/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank.md) needs no supplied basis. When a rank $r$ subspace misses at most $p/16$ mass on the original work register, a phase of the report and one fixed state per trial preserve at least $`3p/(32r)`$ raw verification probability. Here $p$ is a promised lower bound for the existing circuit. The cost is polynomial in rank, inverse success and circuit size under coherent preparation and inverse access. The ambient dimension may be exponential.

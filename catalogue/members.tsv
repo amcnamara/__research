@@ -16991,3 +16991,13 @@ experiments/keeping_the_verifier_mixer_when_the_work_has_small_effective_rank.py
 lean/SampledWorkProjection.lean	885
 decision/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank	885
 passage/5bda271142249aab	885
+branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md	947
+experiments/freezing_six_prism_zeros_by_one_regular_socket_table.py	947
+experiments/reading_the_frozen_tiles_without_the_original_triple_order.py	947
+experiments/testing_local_overlaps_at_a_fixed_socket.py	947
+experiments/asking_an_unpinned_triple_decision_on_the_same_equations.py	947
+experiments/reading_a_single_request_already_inside_the_unpinned_rows.py	947
+experiments/solving_the_three_hidden_trials_on_the_unpinned_prism.py	947
+lean/RoundingAnAuxiliaryPrismCut.lean	947
+decision/removing-the-auxiliary-zero-pins-from-the-cubic-prism	947
+passage/ab952f680dc33f68	947

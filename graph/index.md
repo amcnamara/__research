@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Compile unpinned irreducible triples and read the hidden source](../branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md) by the overlap of a finite forced table.
+
 Family 885. [Fitting the hidden work directions](../branches/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank.md) retains the verifier mixer and charges the fit and its inverse. [Signed checks](../experiments/keeping_the_verifier_mixer_when_the_work_has_small_effective_rank.py) include destructive cancellation and loss of all the accepted mass when success lies only in the omitted tail. [Lean](../lean/SampledWorkProjection.lean) verifies seven scalar estimates.
 
 Family 885. [Perfect answers with local rejection](../branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md), [pinched moment charge](../lean/PinchTheWrongReply.lean) and [exact heralded return](../experiments/pinching_wrong_answers_after_a_cubic_reply.py). The true filter accepted $`1/4`$ with no wrong answers. The fitted filter at $`L=4`$ had wrong mass $`0.001207`$.

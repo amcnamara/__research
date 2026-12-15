@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:04 UTC · Removing auxiliary zero pins from cubic matching
+
+[Try one anchor per table](branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md#reading-the-old-coordinates-after-mixing). All 7,776 initial placements against a planted copy leave only the full identity. Read fixed values, collapse binary links and recover the old colours by positions modulo three. The one-cover reader then works on both 82,620-clause torus signs.
+
 ## December 15, 09:04 UTC · Estimate only overlaps of sampled report states
 
 [Using a noisy Gram matrix](branches/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank.md#estimate-the-subspace-in-coordinates-of-sampled-states) charges the relative phases and needs no separation of successive eigenvalues. A positive shift in the phase argument controls reports orthogonal to the fit. Preparing the chosen direction again and undoing it are charged at each use. Even without a fit, averaging a product of randomly chosen reflections gives a weaker conversion with the same original verifier.

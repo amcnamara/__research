@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:04 UTC · Removing auxiliary zero pins from cubic matching
+
+[The unpinned reduction](branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md#no-external-pins-in-the-decision-call) still has recognizable finite tables. It removes the need for a separate pinned decision primitive on nested cuts. Arbitrary irreducible positive ternary choices remain, including an unknown original order when repetitions obscure the colour tags.
+
 ## December 15, 09:04 UTC · Can the verified contribution be small when both work spaces are broad?
 
 [The unknown basis comparison](branches/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank.md) estimates the original work state. If only a small part helps verification, compare a low rank for the cross matrix between this preparation and its normalized successful projection pulled back through the mixer. Include a signed case with wide tails in both reduced states. Access to the verified projection for free would change the question.
