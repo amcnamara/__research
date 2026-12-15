@@ -1,0 +1,13 @@
+{
+  "id": "a-common-cap-for-a-private-cubic-sign",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "F u s k A : ℝ, u≥0, k>0, u≤s, 1 ≤ k*(u+F), k*u≤3, A ≤ 2/k + k*u^2 ⊢ A≤5*s + 2*F. Also prove the lower A ≥ r/2 from 1/(4*k)+k*r^2/4 ≤ A when one common k is forced.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/correcting-a-cubic-sign-stored-in-one-of-two-local-quantum-states",
+    "captured_at": "2026-12-15T09:20:05+00:00",
+    "head": "29436a1217e5827930575f926e798f94efcde2c2"
+  }
+}
