@@ -1,0 +1,13 @@
+{
+  "id": "passive-two-survivor-split",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given four coefficients ax,ay,bxy,byx and a signed forced numerator p. Show that the weighted row projection identity recovers p from the four coefficients and forces one to be ≥p/3. Prove the sharp maximum min(s/2,d) when both first projections vanish and the true signed singly and doubly forced masses U,V satisfy U≤s and −V≤d. Also prove the upper comparison and cancellation equality for a fixed width t.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/removing-the-seed-from-passive-replies-on-two-satisfying-words",
+    "captured_at": "2026-12-15T12:20:00+00:00",
+    "head": "d987fed17d56a1663588989dcc2c09560c937dd5"
+  }
+}
