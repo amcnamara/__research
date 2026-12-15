@@ -1,0 +1,13 @@
+{
+  "id": "simultaneous-variation-at-all-the-turns",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Two true-law phase potentials a b : ℕ → ℝ on the same trajectory start at four and end at zero. Each drops by at most twice the actual common cost increments, total ≤ 2+E. Bound ∑ i in range n, |(a(i+1)−b(i+1))−(a(i)−b(i))| by 4*E, the pointwise difference by 2*E, and the observed difference after perturbing each endpoint once by 2*E+2*δ independent of n.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-a-change-of-direction-between-two-decoded-cubic-intervals",
+    "captured_at": "2026-12-15T11:08:10+00:00",
+    "head": "679d539447ab9503e4364a77b7f3d0ae9c470f77"
+  }
+}
