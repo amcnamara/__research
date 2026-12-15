@@ -51,8 +51,8 @@ def regimes():
     w = ((INSIDE, G, H), 1 - 2)
     for name, R in [
         ("free", []),
-        ("long", [((G,), 0)]),
-        ("short", [((H,), 0)]),
+        ("short", [((G,), 0)]),
+        ("long", [((H,), 0)]),
         ("both", [((G, H), 0)]),
     ]:
         yield name, T, matrix(T, [w] + R)
