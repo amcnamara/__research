@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A hidden pure response table](simulating-clean-mask-records-from-independent-public-replies.md) with fresh classical hashes can average to a public coherent state and a single classical example. Reusing a seed on purpose breaks that simulation. Extracting a word universally from even one clean record at the critical correlation would already imply SAT has a bounded-error quantum algorithm.
+
 [Two scores and the real trace](which-traces-determine-the-bias-of-two-quantum-questions.md) admit reductions at inverse-polynomial accuracy. Even moments through power 512 can agree exactly with both scores different. The consecutive-power count applies only to that information.
 
 [One mask record per fresh hash](extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md#a-growing-family-misses-every-decodable-tag) gives two ways to encode identical measured answers. A mixture of deterministic tables produces valid tags. Pure square-root probabilities can give no decodable tag under the same Hadamard read even at forced correlation approaching $0.1078127$.
