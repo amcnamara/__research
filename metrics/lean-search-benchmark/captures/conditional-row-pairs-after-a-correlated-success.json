@@ -1,0 +1,13 @@
+{
+  "id": "conditional-row-pairs-after-a-correlated-success",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For finite U,V,A with weights w : A → ℝ nonnegative of sum one, let σ : A → U → V → ℝ, ν : V → ℝ and c : U → V → ℝ be nonnegative conditional masses with ∑ u, c u v ≤ 1 and ν v*c u v ≤ L. For off : U → U → Prop assume ∑ t, |∑ a, w a * (σ a u v * σ a u' v) * (σ a u t * σ a u' t)| ≤ B for every off u u' and v. Prove (∑ a, w a * ∑ u, ∑ u', if off u u' then |∑ v, ν v * c u v * c u' v * (σ a u v * σ a u' v)| else 0)^2 ≤ (Fintype.card U : ℝ)^2 * B * Fintype.card V * L^2. No lower bound on a retained column is allowed.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-receiver-information-after-a-correlated-success-event",
+    "captured_at": "2026-12-15T07:05:24+00:00",
+    "head": "c5e995a381e356835c76ce291505444bb037ff3f"
+  }
+}
