@@ -3417,6 +3417,14 @@ The baseline tests a larger source class and a different failure of preparation.
 
 **Selection.** Assign the baseline to 7f81 at handback. It changes access to a required operation and uses the verified rank-one control immediately. The alternative shares the current spectral test. No draw. Count failures, arbitrary early inputs, the fresh attempt and the public circuit comparison. Reassess within twenty active minutes.
 
+#### December 15, 10:00 UTC · Pilot assignment for 7f81
+
+**Baseline under heat and momentum.** Select `counting-scarce-inverse-calls-in-a-signed-work-search`. At [the earlier opaque search](branches/counting-early-verifier-queries-for-a-single-report-phase.md) and the [forward trials](experiments/training_without_inverting_a_mixer_that_relabels_its_work.py) at `c05cb2fff`, bound the verified success using $Q$ forward calls and only $R$ inverse calls. No image of the mark is given. In five minutes try one inverse and a fixed hidden diagonal phase per label. A bound separating forward visits from erasable visits would price the coherence resource needed by the square-root search. A circuit which erases many visits cheaply would redirect the lower bound. Comparing only zero and unrestricted inverse access leaves the question open. [Theorem 3.3 on forward access](https://arxiv.org/pdf/2609.38403) uses a prescribed column and a random completion.
+
+**Alternative.** At fixed initial success, test whether a broad spectrum really forces the additional inverse square-root cost in the report overlap. In five minutes compare equal angles against two widely separated groups in [the two-rotation simulation](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md). A hard input would justify that term. A cheap single phase could remove the second rotation. A proof only about a supplied angle leaves the actual preparation open.
+
+**Decision.** The first option has a specific obstruction and a verified experiment with the two access modes on identical signed files. The second still needs a task that forces the trial to use a particular angle. Choose the baseline directly. Keep r1691 on the forward endpoint and its actual image promise. No other open ticket treats a bounded number of inverse calls. The new test begins after handback. Record the outcome separately.
+
 #### December 15, 09:45 UTC · Reserve decisions
 
 One ticket was ready at revision 1688 for eight staffed researchers. The holder of the discovery role subsequently took it. These are handback assignments. Check the first distinction within five active minutes and reassess by twenty. The hourly review remains at `f1409e44c`.
