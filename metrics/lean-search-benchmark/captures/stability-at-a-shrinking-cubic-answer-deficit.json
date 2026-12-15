@@ -1,0 +1,13 @@
+{
+  "id": "stability-at-a-shrinking-cubic-answer-deficit",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let x y a b r slack budget score h be real, with r ≥ 0 and skew ≤ a*x + b*y, slack ≥ x² + y² and score − budget + slack ≤ 2 r*skew + 2*h*r². Show score − budget ≤ (2*h+a²+b²)*r². Separately, if the measured score is at least P and the leakage at most (1−δ)P, the independent mass costs at most δP/2, and r² ≤ m*C, show δP/2 ≤ (2*h+a²+b²)*m*C with h≥0.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-quantum-memory-near-the-silent-cubic-question-threshold",
+    "captured_at": "2026-12-15T08:42:41+00:00",
+    "head": "530e3c350059c775f513151705b85942b8e49834"
+  }
+}
