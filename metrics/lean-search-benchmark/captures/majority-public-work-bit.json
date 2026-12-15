@@ -1,0 +1,13 @@
+{
+  "id": "majority-public-work-bit",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Bound the total raw verification probability x - x*(1-x)^2*(1-2*x)^2 at and above a half after one phase correction, fallback included. Relate canonical squared thresholds and an odd gap perturbation to strict majority.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-one-public-work-bit-for-a-winning-signed-report",
+    "captured_at": "2026-12-15T10:46:53+00:00",
+    "head": "fc37c072364cc06fd9ba460ac99d0c20f917dcfa"
+  }
+}
