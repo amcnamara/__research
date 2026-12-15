@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two single-row failures](choosing-a-work-bit-from-the-same-ordered-clause-report.md) compare the two pinned counts on the same connected signed clauses used in verification. A difference of one word changes the selected work bit at exact half success. With any inverse-polynomial relaxation deterministic branching on short clauses suffices.
+
 [Selecting one public work bit](reading-one-public-work-bit-for-a-winning-signed-report.md) at exact half success can encode strict majority even though an explicit circuit verifies with certainty. The circuit under examination is additional public input. The eight signed clauses by themselves give away the only passing word.
 
 [Same projected arc, different sheets](why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) gives two 269,730-clause hits. Both uniform choices give only constants on every cyclic cover in this family. The independent transversal is applied after circuit removal. One visible change also suffices on the tested smaller covers.
