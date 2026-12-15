@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Dependent ternary choice](one-ternary-equation-per-square-in-a-signed-cover.md) gives a connected signed control with 155 covers. A proposal supported on the 270 independent selections gives a single cover, missing all 31 hits of triple 0. This is a finite support separation. The recovered circuit phases choose an actual hit on both signs.
+
 [Near-perfect quantum XOR rounding](near-perfect-quantum-xor-games-from-two-matrix-bounds.md) uses synchronized involutions, then a common state supplying all weights in the second relaxation. It gives a comparison for signed payoffs of trace norm at most one. No ability to find a satisfying assignment follows from a relaxation for two cooperating parties.
 
 [A matching linkage on a negative trial](choosing-a-cover-when-two-open-paths-cancel.md) can leave two vertices with the same unique available neighbour. Repeated-colour matching supplies a verified word on toroidal corrections despite two inconsistent open paths under another matching.

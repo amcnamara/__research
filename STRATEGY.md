@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:34 UTC · Force one line per cell
+
+Take [independent square equations](branches/one-ternary-equation-per-square-in-a-signed-cover.md) before listing covers or removing transports. Simultaneous input and output equalities on homogeneous increments leave one propagated value. Four-edge cuts buy the rank for selecting a line at every cell. Keep both dependent choices and the original arc identities for prescribed endpoints. A compatible pin still needs an actual extension.
+
 ## December 15, 09:30 UTC · Charge witness search separately from a supplied basis
 
 [Four dependent products](branches/after-every-singleton-and-selector-test-the-word-can-still-encode-sat.md#a-square-for-each-occurrence) project a triangle to a proper clause. One helper per sign and a degree-two section preserve every original assignment, while opposite singleton trials share no affine row. [A single guard](experiments/one_paid_selector_still_requires_an_original_witness.py) pays the entire sign cost. Use the genuine deletion bound for the three-selector algorithm.

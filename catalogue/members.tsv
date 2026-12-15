@@ -17098,3 +17098,12 @@ experiments/check_dependent_parity_squares_on_mixed_quadratic_rows.py	947
 experiments/one_paid_selector_still_requires_an_original_witness.py	947
 decision/testing-the-original-zero-after-all-affine-and-mandatory-selector-trials	947
 passage/c937150bffad5034	947
+branches/one-ternary-equation-per-square-in-a-signed-cover.md	947
+experiments/transporting_ternary_colours_across_a_square_grid.py	947
+experiments/finding_a_cover_by_one_ternary_equation_per_square.py	947
+experiments/a_singular_choice_that_no_independent_square_basis_can_see.py	947
+experiments/checking_the_signed_ternary_square_witness.py	947
+experiments/testing_a_forced_neighbour_before_the_square_choice.py	947
+lean/OneShiftedSquare.lean	947
+decision/choosing-a-signed-witness-by-ternary-slope-equations	947
+passage/1281b7f7b662dd53	947

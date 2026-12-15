@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:34 UTC · A ternary choice in every square
+
+[Transported squares](branches/one-ternary-equation-per-square-in-a-signed-cover.md) with a four-edge-connected contraction give a signed word deterministically whenever the ternary conservation equations are consistent. This holds on disjoint public cells with a three-cycle around each. Balance or a forced reading also handles a pin. Width 16 reaches 256 independent rows from 255 greedy choices on both prints. A separate circuit rule hits one of 31 covers missed by every independent choice at width three. No general unbalanced pin guarantee.
+
 ## December 15, 09:30 UTC · One paid sign can still leave the original SAT decision
 
 [Finding an original zero](branches/after-every-singleton-and-selector-test-the-word-can-still-encode-sat.md) is NP-hard on paired maps even given an optimal spanning list with only one selector retaining both signs. There are three sites per endpoint component, no affine row and no failed singleton under the measured elimination test. At zero cost immediate deactivation still gives a word. The hidden Horn deletion budget grows and both project goals remain open.

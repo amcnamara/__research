@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:34 UTC · Keep each crossing assignment
+
+[Width four](branches/one-ternary-equation-per-square-in-a-signed-cover.md) admits the requests at −418 and 258 on the two 1,440-clause signs. The unique partition, full independent choice, forced-neighbour checks and circuit rule still decline. Compare terminal permissions after exchanging indexed arcs at two-edge cuts. Grant the four-edge-connected unpinned result and the overlapping acquisition at `67e2308ad`.
+
 ## December 15, 09:30 UTC · Keep the measured and physical probes separate
 
 [The one-guard family](branches/after-every-singleton-and-selector-test-the-word-can-still-encode-sat.md#exact-cost-one) survives every single recovered-site test and still encodes an arbitrary proper formula. Its [large comparison](experiments/check_dependent_parity_squares_on_mixed_quadratic_rows.py) knows the mixing rule. The next question is how many simultaneous trials survive when only public coordinates, possibly long source parities, are available.
