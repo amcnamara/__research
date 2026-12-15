@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:58 UTC · Paired slots with two occurrences
+
+[Project symmetric selector matrices](branches/recovering-paired-slots-even-when-two-endpoint-parities-overlap.md#a-sparse-symmetric-matrix-calculation) when one hidden basis gives every row a fixed support of logarithmic size. A field evaluation separates all possible row values. The diagonal then determines the entire matrix in each trial. In the paired case the support bound is seven.
+
 ## December 15, 07:56 UTC · Separate acquisition from growing quotas
 
 [The paired solver](branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md) uses a linear action on exterior relations among the polar equations, then a local multiplication table to recover choices. One required edge in every colour now makes the remaining extension question a triple cover. Test a pin that survives every pair projection and the previous kernel and rank checks.

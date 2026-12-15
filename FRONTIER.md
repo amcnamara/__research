@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:58 UTC · Paired slots with two occurrences
+
+[The five-edge input](branches/recovering-paired-slots-even-when-two-endpoint-parities-overlap.md#checks) now feeds the same menu and word calculation as the regular case. Original signs of the reduced input pass through 189,111 clauses. There is no need to separate the same crossings again. Reopen for a new acquisition failure on growing color demands or a different missing operation.
+
 ## December 15, 07:56 UTC · When two slots become one group
 
 [Exterior relations](branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md) can split six pieces after the label parities have been substituted into every equation. Twenty-two test directions merged two pieces in one sign. Twenty-five recovered all six. The default solver retains the full fallback. At degree two the companion `30a07bb91` handles extra crossings outside that argument.

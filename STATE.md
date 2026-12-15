@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:58 UTC · Paired slots with two occurrences
+
+[Two-position overlaps](branches/recovering-paired-slots-even-when-two-endpoint-parities-overlap.md) still permit deterministic recovery of paired edge equations after all affine parities are substituted. Minimum degree two and at least two edges per color suffice in the specified slot order. The five-edge input has three extra relations. Removing their links after listing the simple polars recovers all five blocks.
+
 ## December 15, 07:56 UTC · Recovery after every affine link is gone
 
 [The exterior kernel](branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md) restores the edge pieces of the paired Exact Matching construction after all affine equations have been eliminated. Each vertex and colour needs at least three incident edges for this proof. Two balanced dummy graphs enforce that condition before compression. The recovered matching operation has a known randomized algorithm. The conclusion is confined to the prescribed family.

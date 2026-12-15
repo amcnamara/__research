@@ -16774,3 +16774,10 @@ experiments/checking_the_receiver_after_every_slot_link_is_gone.py	947
 lean/OneSidedAlternatingAction.lean	947
 decision/restoring-the-paired-matching-slots-after-all-affine-rows-are-eliminated	947
 passage/7f3209eed99166b7	947
+branches/recovering-paired-slots-even-when-two-endpoint-parities-overlap.md	947
+experiments/testing_each_wedge_after_all_paired_matching_parities.py	947
+experiments/recovering_paired_slots_by_testing_short_lists_of_selector_values.py	947
+experiments/checking_two_position_shortcuts_on_signed_matching_slots.py	947
+lean/HiddenSparseMomentRows.lean	947
+decision/separating-the-exterior-kernel-between-pairs-after-all-parities	947
+passage/eceb5e262c38b3e2	947
