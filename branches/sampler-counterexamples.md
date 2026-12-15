@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two triangles and a transposition](the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md) give an eight-name, two-question game with a nonattained score and a sharp rank loss. A common maximally entangled prior alone never attains the best limiting bias.
+
 [Two moving tails](when-two-ternary-reversals-must-both-move.md) gives eighteen signed solutions where forcing either reversed link to zero would give none. The same requested literal fails after changing the second reversal.
 
 [One permutation on the candidate labels alone](searching-one-permutation-with-no-spare-labels-or-marked-image.md) admits a forward-only search in $`O(d^{3/4})`$ calls without the receiving image. A retained hit address permits coherent erasure of the unknown output once per batch. The linear cost for extra private positions therefore cannot be used on this smaller domain.

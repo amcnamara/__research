@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:24 UTC · Implement a spectral strategy without decoding eigenvectors
+
+[The exact price](branches/the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md) assumes access to millions of coordinates even for modest clocks. Try placing the unknown question coherently among shared maximally entangled pairs. Read coarse phase labels locally while retaining the shared position. Check the cost of turning a near-optimal finite assignment of phases into actual Hermitian signs with short circuits, including failed label agreement.
+
 ## December 15, 11:22 UTC · Proof degree after crossing two reversed links
 
 [Proof degree after crossing two reversed links](branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md) leaves the need for the extra degree open. A strict example must distinguish two normalizations on an actual false trial. The step-two family has equal degrees throughout.

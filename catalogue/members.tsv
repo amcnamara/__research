@@ -17544,3 +17544,8 @@ experiments/quadratic_survival_by_five_blocks_of_ternary_moments.py	947
 branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md	947
 decision/charging-the-change-of-variables-at-two-reversed-square-links	947
 passage/6a58055b8ee10208	947
+branches/the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md	885
+experiments/two_triangles_and_a_transposition_in_a_quantum_xor_game.py	885
+lean/ThreeCopiesOfAnAmplitude.lean	885
+decision/computing-the-entangled-bias-of-two-maximally-entangled-questions	885
+passage/86216e93e3916403	885

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:24 UTC · A sharp finite cost below perfect bias
+
+[Matched quantum XOR coordinates](branches/the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md) make both matrix bounds exact. For two maximally entangled questions from a permutation of cycle lengths 3, 3, 2, the bias supremum $25\sqrt3/48$ has no finite realization. The loss at prior rank $D$ has order $`D^{-\log_3(9/4)}`$, with an exact singular-value formula at powers of three. No class implication.
+
 ## December 15, 11:22 UTC · Proof degree after crossing two reversed links
 
 [Proof degree after crossing two reversed links](branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md) rises by at most one with one existing selector, even where simultaneous affine conversion of the options requires linearly many names. All false step-two requests have native degree three and signed degree four.

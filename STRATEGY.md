@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:24 UTC · Match prior labels before charging the score
+
+[Geometric prices and active edges](branches/the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md#why-both-relaxations-are-exact-here) give a direct approach for any known matched basis. Allocate the slots of one harmonic prior by the optimal edge weights and pair corresponding occurrences. At finite rank keep each amplitude and count how many copies of a target label the game actually supplies.
+
 ## December 15, 11:22 UTC · Proof degree after crossing two reversed links
 
 [Proof degree after crossing two reversed links](branches/what-crossing-two-reversed-ternary-links-costs-in-proof-degree.md) can be preserved above a floor of two by fixing the sum of the affected readings to zero. When a moving translation is essential, carry one option bit through each proof line. A joint affine readout may cost more.
