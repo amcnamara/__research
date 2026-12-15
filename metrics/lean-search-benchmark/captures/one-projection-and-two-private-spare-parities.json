@@ -1,0 +1,13 @@
+{
+  "id": "one-projection-and-two-private-spare-parities",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a linear map from mixed real choices to graph edges, prove a checking condition for the one lost direction and the two independently read active-slot parities. If the candidate difference has kernel zero or a line nonzero under a parity, prove exact recovery for every sum and uniqueness of each private spare contribution. Also certify nonuniqueness of alignment when a square is retranslated in just one color.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-public-exchange-certificate-for-two-colour-matching",
+    "captured_at": "2026-12-15T07:32:36+00:00",
+    "head": "2ee099971c37ae3de84277a59ddcb6ff011dcfa3"
+  }
+}
