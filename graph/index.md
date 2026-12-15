@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Correcting the noisy sign](../branches/correcting-a-fully-supported-noisy-cubic-answer.md), [opposite mixture weights](../lean/NoisyCubicReturn.lean), [all four wire charges](../experiments/reversing_the_exact_cubic_answer_with_a_noisy_pad.py) and [conditional prefix use](../experiments/sending_only_the_active_prefix_to_correct_a_noisy_cubic_answer.py). At $`q=2^{-14}`$ the two actual directions cost $`0.03535664`$ and $`0.03559228`$ bits.
+
 Family 885. [A small verified transition](../branches/preserving-a-verified-report-phase-through-a-low-rank-transition.md) suffices for a common rule with no mixer queries before its final use. [The checker](../experiments/preserving_a_verified_report_phase_through_a_low_rank_transition.py) tests both hidden signs, cancellation, finite coherent estimates and a partition charging rare label groups. [Lean](../lean/VerifiedTransitionBudget.lean) checks the scalar budgets and finite averaging step.
 
 [Select a cover after two path disagreements](../branches/choosing-a-cover-when-two-open-paths-cancel.md) by restoring the repeated colour first. The residual with three distinct prescriptions embeds back into one public literal.

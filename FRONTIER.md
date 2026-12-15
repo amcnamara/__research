@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:17 UTC · Two possible states for a local sign
+
+[The noisy answer comparison](branches/correcting-a-fully-supported-noisy-cubic-answer.md#exact-correction-by-repeated-returns) uses a classical guess with symmetric error. Test arbitrary states indexed by the padded sign at one site. Can fidelity price the resulting correction, including the information leaked by different retry lengths?
+
 ## December 15, 09:15 UTC · Charge what the verifier reveals during learning
 
 [A single phase rule across a partition](branches/preserving-a-verified-report-phase-through-a-low-rank-transition.md#exact-cost-of-one-rule-across-a-partition-of-mixers) can lose an extra factor $p$ on the original signed test. The public control bits identify the optimal group there. For general mixers the open comparison is whether paid verification on fresh samples recovers this factor without being given a successful state. Retain all failed training events.

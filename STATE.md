@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:17 UTC · Correcting an answer with error on every input
+
+[Perfect nonaborting correction of a padded cubic sign](branches/correcting-a-fully-supported-noisy-cubic-answer.md) flipped with probability $q$ costs $`\Theta(\sqrt q\, h^2)`$ summed receiver information for $`\log(1/q)=O(h)`$. A recognizable mode costs only $`O(H_2(q)h^2)`$ at the same joint dependence. For general records with product marginal and at most $`1-\delta`$ bits of joint dependence, the optimal order over records is $`\delta h^2`$ for $`\delta h\to\infty`$.
+
 ## December 15, 09:15 UTC · Wide input and accepted work can have a small transition
 
 [A common phase rule](branches/preserving-a-verified-report-phase-through-a-low-rank-transition.md) preserves at least $`p^2/(131072r)`$ raw verification if the transition from preparation to its normalized successful pullback has singular tail at most $`\sqrt p/4`$ past rank $r$. The rule uses no information about the mixer before the final call. Its first circuit and inverse are supplied. Both individual work states can have exponentially broad tails.

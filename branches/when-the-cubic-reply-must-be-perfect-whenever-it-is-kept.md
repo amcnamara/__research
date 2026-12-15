@@ -1,5 +1,7 @@
 # When the cubic reply must be perfect whenever it is kept
 
+[Perfect correction with no rejection](correcting-a-fully-supported-noisy-cubic-answer.md) costs the square root of the crossover probability times the quadratic cut scale in the noisy example. The perfect phase allows a true reverse charge.
+
 Require zero wrong replies and allow rejection after interaction. In the [uniform mask model](when-a-uniform-cubic-question-is-correlated-with-the-private-input.md), let the joint information between the question and the entire private input be at most $`(1-\delta)p\ln2`$ nats. Here $p$ is the actual probability of a reply, $`0\lt\delta\le1`$ and $`\log(1/(\delta p))=o(h)`$. Use the fair product marginal on the flags independent of the joint memory. Then the total receiver information on one attempt satisfies
 
 ```math

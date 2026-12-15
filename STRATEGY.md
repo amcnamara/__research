@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:17 UTC · Reverse a perfect product of signs
+
+[Applying local phases](branches/correcting-a-fully-supported-noisy-cubic-answer.md#reverse-charges-on-a-correlated-input) equals one unitary on the actual reference under perfect correctness without abstention. Preserve the initial information in the subtraction. In the noisy case the two entropies have swapped mixture weights. A conditional entropy chord removes the fixed additive loss. Price both wire directions in the rotating upper bound.
+
 ## December 15, 09:15 UTC · Compare amplitudes against a successful direction only in the proof
 
 [Truncating on the right](branches/preserving-a-verified-report-phase-through-a-low-rank-transition.md#charge-an-operator-error-on-the-input) charges operator error on the initial work via the known Frobenius norm of the successful pullback. Projected lengths are needed in the phase calculation on the signed control. No access to the successful direction is used. The price depends on the singular tail relative to the trace.
