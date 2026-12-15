@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:26 UTC · Simulate before changing the input
+
+[Apply one approximation](branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md#simulate-first-and-smooth-once) after choosing the protocol simulator on the true retained density. Its whole bounded score pays one trace error even when the individual conditional states have no positive piece in common. Keep unscored flag pairs together in the comparison memory and charge the selection penalty only at positions used by the coefficient.
+
 ## December 15, 07:24 UTC · The first spare-slot cut has ordinary degree three
 
 [The first spare-slot cut has ordinary degree three](branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md). First test failed events in individual slots. Cyclic two-position demands eliminate the first two banks. Three remaining spares on two slots admit the same argument. Grant the flow solver separately. Count gates alone give no hardness diagnosis.

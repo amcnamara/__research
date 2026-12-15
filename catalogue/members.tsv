@@ -16687,3 +16687,8 @@ lean/RepeatedOddProbeCapacity.lean	947
 branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md	947
 decision/price-the-public-odd-probes-on-the-three-spare-pins	947
 passage/9dd0f436d9e3a2f5	947
+branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md	885
+experiments/one_quantum_advice_block_for_every_late_question.py	885
+lean/HolevoAdviceBlocks.lean	885
+decision/charging-joint-quantum-advice-by-its-average-information-before-the-question	885
+passage/45f333eae306579a	885

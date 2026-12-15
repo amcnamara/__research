@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:26 UTC · Average quantum memory before a fresh question
+
+[The joint Holevo charge](branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md) can replace a bound on individual leakage probabilities. For retained rate $p$, fresh cubic parity bias $`\beta`$ and affine rank $h$, summed late receiver information is at least $`(1/64-o(1))\beta^2 h^2`$ bits if $`\log_2(1/(p\beta))=o(h)`$ and prior joint Holevo information is $`o(\beta^2 h)`$. This uses the full retained purification. An advice-only observer with the mask is a different, weaker reader.
+
 ## December 15, 07:24 UTC · The first spare-slot cut has ordinary degree three
 
 [The first spare-slot cut has ordinary degree three](branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md). On 104,573 signed clauses a formal affine trace takes 232,982 operations. The paid count takes 445,958. Both proofs fail correctly after the four-clause repair, where all extended bits have legal values. Both signs and the 113,577-clause layout agree.

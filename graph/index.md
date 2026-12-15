@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Joint Holevo information before a fresh question](../branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md), [one approximation on all subsets](../experiments/one_quantum_advice_block_for_every_late_question.py) and [trace bound](../lean/HolevoAdviceBlocks.lean). At rank $`4097`$ an optimized collision charge exceeds $`4058`$ bits while the average advice costs less than $`6\cdot10^{-8}`$ bits.
+
 Family 947. [The first spare-slot cut has ordinary degree three](../branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md). Sparse parity tests suffice without graphic realization. Both signed layouts also admit a counted proof with depth ten at eight slots.
 
 [Choosing the same slots for two demand families](../branches/choosing-the-same-slots-for-two-sets-of-odd-demands.md) Family 947. Align the spare points by local square tests, realize the real columns as incidence vectors and minimize the active count by weighted matching. This handles unsaturated realizations and recovers an actual word. Allowing arbitrary private pools retains three-dimensional matching.

@@ -1,5 +1,7 @@
 # Pricing the joint quantum memory of a selective cubic filter
 
+[The average advice extension](what-average-quantum-information-buys-before-a-late-cubic-parity.md) uses the ordered question estimate on an approximation shared by all scored subsets. Rare pure labels can have vanishing Holevo information and still have exponential collision factor.
+
 **Decision.** The [conditional receiver test](what-a-correlated-success-flag-costs-at-the-late-cubic-question.md) passes. Its inactive copies must keep their joint law. A three-point example below changes the sign of a Fourier coefficient if one samples the two marginals independently. The original argument keeps the joint law.
 
 There is also a sufficient price for **joint quantum advice**. It is a collision quantity. It allows noncommuting states with no supplied classical decomposition. A pair of masks suffices for this step. The argument does not assume that one can generate advice or sample the filtered law efficiently. All logarithms in information quantities are binary.

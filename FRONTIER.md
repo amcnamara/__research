@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:26 UTC · A hard cap on transmitted qubits
+
+[The average quantum advice bound](branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md) gives a sufficient leakage scale $`o(\beta^2 h)`$ for an amortized receiver charge. Revealing the label on a $`\beta`$ fraction costs order $`\beta h`$ and permits silence. For the actual worst-case traffic test, can a measurement of the averaged signed reply operator force the larger leakage scale at weak bias?
+
 ## December 15, 07:24 UTC · The first spare-slot cut has ordinary degree three
 
 [The first spare-slot cut has ordinary degree three](branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md). The test leaves open the case of a growing spare pool. Retain the exact original gate parser, paid count and honest witness as simultaneous controls on the larger trial.
