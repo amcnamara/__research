@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:26 UTC · Weight an amplitude before normalizing the work
+
+[Charge every trial](branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md#paying-for-every-failed-direction) with the same random direction held through all failures. Matching the unnormalized trained direction to the phase gives a positive squared norm in the mean amplitude. A second-moment bound charges even the zero flags. The initial projection uses only the report circuit. The seed uses a call to the unchanged mixer and an inverse per attempt.
+
 ## December 15, 09:25 UTC · Charge one whole encoded label
 
 [An average of the tensor cross witnesses](branches/the-cutoff-rate-for-two-unequal-quantum-query-weights.md#a-late-label-with-many-possible-values) fixes the input amplitudes, has small filtered norm and has every diagonal label block equal to the identity divided by the alphabet size. This gives the information estimate directly and avoids charging extra payloads once for every bit. Use one orthogonal pair comparison per rival and work only on differing digits.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:26 UTC · Which early verification calls are necessary?
+
+[Independent attempts](branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md#verified-probability-and-cost) cost at most $`\lceil16/(p\kappa^2)\rceil`$ mixer calls and as many inverses. Test a fixed bounded number of coherent queries on the same seed in place of retrying. Separate a hidden accepting work value from an explicit public description.
+
 ## December 15, 09:25 UTC · A phase that blocks the pairwise proof
 
 [One fair top bit](branches/the-cutoff-rate-for-two-unequal-quantum-query-weights.md#a-limitation-of-using-only-the-differing-directions) in the signed table can make different rivals use orthogonal Walsh vectors without altering answer probabilities. Under the fixed residual rule even sharing the terminal workspace cannot improve the cutoff. A stronger information bound needs a step that changes these cross entries.

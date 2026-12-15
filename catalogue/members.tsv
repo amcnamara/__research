@@ -17068,3 +17068,8 @@ lean/CodedLateAnswer.lean	947
 experiments/check_coded_late_answers_on_both_signed_inputs.py	947
 decision/charging-a-coded-set-of-answers-against-geometric-query-weight	947
 passage/bd022a7e4aa05532	947
+branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md	885
+experiments/paying_for_verifier_calls_to_learn_the_successful_report_directions.py	885
+lean/PaidTransitionFlags.lean	885
+decision/paying-for-verifier-calls-to-learn-the-successful-report-directions	885
+passage/03bff349e2d691e0	885

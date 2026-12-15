@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:26 UTC · Early verification can recover the group factor
+
+[Training with the actual mixer](branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md) preserves at least $`\kappa/2048`$ verified mass given first success at least $p$ and verified transition of squared Frobenius norm at least $`\kappa`$. This yields $`p/(4096r)`$ under the earlier rank-tail promise. Both inverse circuits are required. One initial fit suffices. The algorithm does not receive a successful state.
+
 ## December 15, 09:25 UTC · The cutoff rate under an arbitrary ratio of query weights
 
 [With geometric mean](branches/the-cutoff-rate-for-two-unequal-quantum-query-weights.md) $`o(\beta^2 A)`$, one late answer needs at least $`(1-o(1))\log_2(2/(1+\sqrt{1-\beta^2}))`$ bits of retained information per position. This improves the weak-bias coefficient to $`1/(4\ln2)`$. The physical signed oracle still permits an ordinary scan.
