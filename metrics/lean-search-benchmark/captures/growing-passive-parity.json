@@ -1,0 +1,13 @@
+{
+  "id": "growing-passive-parity",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "How can Lean express the alternating cancellation between the two surviving products of a finite character family over arbitrary support, and bound the total coefficient weight after rank pooling by the sum of sizes of all subsets?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-passive-parity-as-the-number-of-witnesses-grows",
+    "captured_at": "2026-12-15T13:09:58+00:00",
+    "head": "930464cc1fd3a32bb7fbdcf37edbaf87910848f9"
+  }
+}
