@@ -5,6 +5,9 @@ from itertools import product
 from random import Random
 
 from check_bucket_occupancy_for_regular_triples import make
+from choosing_a_hash_for_signed_three_way_choices import (
+    binary_rank, compile_nor, cube, lift_nor, onehot, verify,
+)
 from eliminating_free_bits_on_the_binary_activation_source import (
     cheap, extend_hash, fill, public_answer, split, works,
 )
@@ -197,7 +200,32 @@ def physical(k,p,W):
     print("public", p.n,p.prefix,len(p.base),2*len(experiments),dict(counts))
 
 
+def path_control():
+    # This is a supplied matrix, deliberately not drawn from the mean law.
+    blocks, old, _ = compile_nor(2, [(0,1)])
+    k,n = len(blocks), 3*len(blocks)
+    assert (k,len(old)) == (6,9)
+    rows = extend_hash([r << 1 for r in old], n, 2, [1,2]+[0]*9, [0,0])
+    assert len(rows) == (4*3**k).bit_length()-1
+    assert binary_rank([r >> 1 for r in rows]+[7 << (3*i) for i in range(k)]) == 17
+    live = [x | (u << n) for x in onehot(k) for u in range(4)
+            if works(rows,x | (u << n))]
+    assert len(live) == 1 and lift_nor(2,[(0,1)],0,blocks) == (1,live[0])
+    p = HashBody(n+2,cube(k,0))
+    assert cheap(p,rows,1) == ("decline",None)
+    assert cheap(p,rows,3) == ("few directions",live[0])
+    for z in (0,1):
+        history = p.history(len(rows),4,list(rows)+[0]*(p.q-1-len(rows)),2,z)
+        b = z ^ parity(p.field.tag(live[0],p.t) & 2)
+        arms = public_rows(p,None,history)
+        assert verify(p,history,b,arms[b],p.complete(history,b,live))
+        assert not verify(p,history,1-b,arms[1-b],p.complete(history,1-b,live))
+        del arms
+    print("independent path, unique word, two signs",p.n,p.prefix,len(p.base),live[0])
+
+
 if __name__=="__main__":
+    path_control()
     exhaust()
     for size in (2,3):
         old, words = make(size)
