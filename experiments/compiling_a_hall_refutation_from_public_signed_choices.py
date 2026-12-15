@@ -49,7 +49,7 @@ class Logged(Trace):
         return dict(gates=self.gates,pad=self.pad,steps=steps)
 
 
-def prepare(proof, printed):
+def prepare(proof, printed, span=Span):
     """Recover unsigned primary positions in the public parser order."""
     fixed = pins(printed)
     pools={}
@@ -76,7 +76,7 @@ def prepare(proof, printed):
         a,b = [-x for x in row if x!=c]
         defs.append((a,b,c))
     keys = sorted({abs(i) for a,b,c in defs for i in (a,b)})
-    S=Span(proof,keys)
+    S=span(proof,keys)
     for a,b,c,d in sorted(groups['xor']):
         S.reduce(proof.xor_line(a,b,-c if d else c))
     for a,b,c in defs:
