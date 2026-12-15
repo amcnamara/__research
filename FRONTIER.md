@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:35 UTC · Retaining information from the hash
+
+[The measured comparison](branches/passive-parity-examples-with-the-verifier-in-view.md) leaves open how much seed information must survive before the mask arrives. Price extra copies, shared entanglement and any witness search explicitly. Keep simultaneous public access as a control.
+
 ## December 15, 11:37 UTC · Counting phases and playing the game
 
 [Short circuits for both values](branches/playing-two-maximally-entangled-questions-from-short-gates.md) leave open the resources required to estimate those values. Can normalized traces suffice for additive accuracy, and can controlled rotations recover a trace even for an orthogonal pair of questions? Separate deterministic and randomized reductions from a single physical experiment.

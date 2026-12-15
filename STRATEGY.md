@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:35 UTC · Charge the hash on a fresh question
+
+[The passive comparison](branches/passive-parity-examples-with-the-verifier-in-view.md) bounds each small-hull coefficient weight by $`2/M`$ with $M$ solutions. Parseval excludes even arbitrary mask rules ignoring the new hash on wide sources. Joint binary elimination succeeds on the disjoint parity triples. The layout order alone imposes no separation of information.
+
 ## December 15, 11:37 UTC · Preserve the position while reading the phases
 
 [Conditional phase lists](branches/playing-two-maximally-entangled-questions-from-short-gates.md#a-conditional-game-on-the-position) reduce a large game to a small one by coherently moving the actual question among blank Bell pairs. Estimate phases in conjugate bases with shifted bins. For arbitrary priors, erase the occurrence labels by reversible reindexing in one harmonic pair. Discarding these labels directly could destroy the score.

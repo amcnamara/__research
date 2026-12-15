@@ -17589,3 +17589,9 @@ experiments/playing_two_unitaries_at_a_coherent_random_position.py	885
 lean/CoherentPositionScore.lean	885
 decision/playing-two-succinct-bell-questions-by-coherent-random-placement	885
 passage/7a2e03ccb9bffc18	885
+branches/passive-parity-examples-with-the-verifier-in-view.md	947
+experiments/passive_histories_on_a_public_noise_verifier.py	947
+lean/ConditioningAPassiveParity.lean	947
+experiments/check_passive_masks_and_the_public_noise_test.py	947
+decision/testing-independent-samples-of-forced-replies-with-the-activated-verifier-visible	947
+passage/5d3c5ce292b53970	947

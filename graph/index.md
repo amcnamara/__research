@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A public verifier with passive examples](../branches/passive-parity-examples-with-the-verifier-in-view.md) separates ordinary affine label simulation from the coded source, checking all $65536$ small mask tables. The fresh hash matters even on easily solved sources with many witnesses. No general noisy parity reduction is supplied.
+
 Family 885. [Short circuits for two maximally entangled questions](../branches/playing-two-maximally-entangled-questions-from-short-gates.md) use the position itself as a small game. [Placement, phase and occurrence tests](../experiments/playing_two_unitaries_at_a_coherent_random_position.py) · [Five scalar bounds](../lean/CoherentPositionScore.lean).
 
 Family 885. [Separable inputs with a fixed wire](../branches/a-fixed-quantum-wire-over-many-separable-memories.md), [two priors](../experiments/a_qubit_across_nonorthogonal_product_memories.py), [alternating overlap path](../experiments/conditioning_on_one_overlap_edge_of_two_separable_memories.py), [Lean weights](../lean/TwoPriorsAtOneWire.lean). The transfer is uniform in the number of copies.

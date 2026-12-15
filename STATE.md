@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:35 UTC · Which parity is measured
+
+[Independent examples](branches/passive-parity-examples-with-the-verifier-in-view.md) for a nominated word encode its whole nonlinear tag with the verifier public. On the training source an affine rule can miss a forced sign even when the label noise is fixed. At four source bits the best mean affine correlation is $`2135/4096`$. Three Lean inequalities and the signed controls passed. No general learner follows.
+
 ## December 15, 11:37 UTC · Implementing two short quantum questions
 
 [Coherent placement](branches/playing-two-maximally-entangled-questions-from-short-gates.md) implements both bias optima within inverse-polynomial error when the two maximally entangled questions are given by gate lists acting on one side. The uniform circuits prepare the prior, include every failure and need no list of eigenvectors. Orthogonal questions need $O(1/\epsilon^2)$ positions. Exponentially precise play remains separate. No class implication.
