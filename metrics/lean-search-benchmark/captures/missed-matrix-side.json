@@ -1,0 +1,13 @@
+{
+  "id": "missed-matrix-side",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Prove the probability calculation converting matched first and second moments of the fraction of singular, single-witness requests into concentration relative to a vanishing baseline, retaining an explicit Chebyshev constant.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-whether-one-binary-matrix-can-be-decoded-at-every-right-side",
+    "captured_at": "2026-12-15T12:49:48+00:00",
+    "head": "ccfe9201e669e174505fbdd20cf1be6c790e1836"
+  }
+}
