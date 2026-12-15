@@ -1,0 +1,13 @@
+{
+  "id": "controlled-loss-from-repeated-perturbations-of-clause-checks",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For operators A_t, B_t on a real normed space, assume exact suffix products have norm ≤ C and ∑_{s≤t<T} ‖(A_t−B_t)B_{t−1}⋯B_s v‖≤r‖v‖ on each suffix. Prove by finite telescoping that after truncating at j perturbations the vector error is ≤C r^j‖v‖ independently of repetitions. Prove the commuting first-violation bound on one ideal sweep that ∑‖Q_i B_{i−1}⋯B_0 v‖≤√k ‖v‖ where k counts distinct commuting projections Q_i.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T21:55:13+00:00",
+    "head": "1dcd6dff3eb61d376bb2eaa890149e8db1966387"
+  }
+}
