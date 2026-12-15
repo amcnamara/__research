@@ -1,0 +1,13 @@
+{
+  "id": "sampled-work-projection",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For effective rank r missed mass h in a positive work operator, bound the empirical propagated leakage by h+2νr+rτ+2√rΔ when a truncation of an imperfect sample Gram is re-embedded. For a phase shifted by δ, lower bound its target correlation pointwise by the old modulus minus 2δ, turn this into the seed average error bound allowing zero projections, and verify the final paid success for h≤p/16.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank",
+    "captured_at": "2026-12-15T08:55:06+00:00",
+    "head": "74c3fd71b8b03263c86a21f170988f71e1e9c313"
+  }
+}
