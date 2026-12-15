@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:44 UTC · Charging both kinds of totals on the ternary cover
+
+[Charging both kinds of totals on the ternary cover](branches/what-it-costs-to-read-a-ternary-slope-on-a-signed-cover.md) explains the local exception to the growing entrance obstruction. On transported cubic choices the same three edges supply every label at a vertex. Derive pure pair exclusions at cap four. Price any conversion of one bit to a fixed colour separately.
+
 ## December 15, 09:43 UTC · Choose the split of the purifying registers
 
 [Relabel both orientations locally](branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md#the-reference-that-charges-the-cheaper-choice) in the entropy calculation on the actual source. Orthogonal local Bell labels let the entropy gains add. For normalized symmetric and antisymmetric questions, charge either a tilt in pad weights or a random crossed pair partition by conditional entropy concavity. No orientation or reference is supplied to a protocol.

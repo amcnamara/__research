@@ -17142,3 +17142,9 @@ experiments/reading_an_orthogonal_sign_across_a_cubic_cut.py	885
 experiments/forwarding_a_shortened_cubic_action_at_every_cut.py	885
 decision/correcting-a-cubic-sign-stored-only-in-the-joint-quantum-record	885
 passage/09430749400abbfa	885
+experiments/ternary_cubic_closure_after_the_signed_choice_totals.py	947
+experiments/which_colour_sums_leave_the_pure_ternaries_independent.py	947
+lean/TwoFilledColoursOnOnePureRow.lean	947
+branches/what-it-costs-to-read-a-ternary-slope-on-a-signed-cover.md	947
+decision/distinguish-the-ternary-slope-proof-from-the-colour-total-grants	947
+passage/77744378382eea1b	947

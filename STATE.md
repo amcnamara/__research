@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:44 UTC · Charging both kinds of totals on the ternary cover
+
+[Charging both kinds of totals on the ternary cover](branches/what-it-costs-to-read-a-ternary-slope-on-a-signed-cover.md) gives ternary degrees 3, 2 and 2 after saturation. The slope chart has the same costs on these pins. Conservation plus one nonzero slope rejects the previously missed 810 request. The distinct 1,440-clause request is feasible.
+
 ## December 15, 09:43 UTC · A split answer with fixed local marginals
 
 [An orthogonal sign on two sites](branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md) can cost zero or $`\Theta(h\min(h,n))`$ summed receiver bits, at identical local densities and averaged private input. The tagged exchange with $`n\ge2`$ payload qubits per end costs exactly $`\min(r/2,n)`$ bits on a mask of cross rank $r$ at one cut, allowing free prior entanglement. Forwarding a linear function achieves every minimum simultaneously if all ranks are at most $`2n`$.

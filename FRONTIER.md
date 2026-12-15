@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:44 UTC · Charging both kinds of totals on the ternary cover
+
+[Charging both kinds of totals on the ternary cover](branches/what-it-costs-to-read-a-ternary-slope-on-a-signed-cover.md) leaves the task of finding an actual completion when low-degree exclusion fails. Test the joint reading on two-edge cuts with both individual projections full. The 1,440-clause feasible request already has a verified completion.
+
 ## December 15, 09:43 UTC · Physical message limits after a late cubic question
 
 [The split exchange](branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md#the-whole-line) prices every cut. Whether one protocol realizes intermediate cut minima together remains open. A different issue arises on a [fully supported noisy record](branches/correcting-a-fully-supported-noisy-cubic-answer.md). Its unlimited information upper can require exponentially many messages. Test a fixed cap by embedding a two-input AND question while charging only the actual prior.
