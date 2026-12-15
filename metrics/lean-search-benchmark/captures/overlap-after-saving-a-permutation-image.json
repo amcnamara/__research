@@ -1,0 +1,13 @@
+{
+  "id": "overlap-after-saving-a-permutation-image",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For positive q,g, a square-root hit length u and averaged pair count p, show the contribution of a controlled phase and bypass by expansion, and a scaled overlap drop at least u/16 when q−g≤2p, u≥4 and g^(k−1)≥1/4. Prove the telescoping deficit after k retained slots.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-a-return-to-the-blank-after-a-hidden-permutation-hit",
+    "captured_at": "2026-12-15T11:24:01+00:00",
+    "head": "254ce6bc9268e4cc66d22c63e0547c2da8f104df"
+  }
+}
