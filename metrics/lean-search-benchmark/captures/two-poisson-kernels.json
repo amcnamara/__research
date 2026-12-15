@@ -1,0 +1,13 @@
+{
+  "id": "two-poisson-kernels",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For symmetric real shifts of the disk Poisson kernel the averaged density at fixed angle with cosine c satisfies 1/2 [(1-r²)/(1+r²-2rc)+(1-r²)/(1+r²+2rc)] ≤ (1+r²)/(1-r²) for -1<r<1 and |c|≤1. This improves exponential Harnack integration by exactly two.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-opposed-shifts-and-common-silent-simulator",
+    "captured_at": "2026-12-15T10:04:31+00:00",
+    "head": "c05cb2fff9cb4002814f74c25824fde07397041e"
+  }
+}
