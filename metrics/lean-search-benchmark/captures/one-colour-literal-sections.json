@@ -1,0 +1,13 @@
+{
+  "id": "one-colour-literal-sections",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For an arbitrary Bool-valued function of a selected position on Fin 3, show it is constant, the indicator of one position, or the complement of that indicator. For width-four projective supports of raw SAT clauses, deduce that the two consecutive rare bits cannot simultaneously be one from a four-site table and the two adjacent-site exclusions.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-false-branch-on-the-original-signed-expander-clauses",
+    "captured_at": "2026-12-15T09:11:17+00:00",
+    "head": "899082059d81b9466c59634c76aee59ca07dc70c"
+  }
+}
