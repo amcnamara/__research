@@ -17210,3 +17210,9 @@ experiments/reading_the_joint_colour_proof_on_signed_chains.py	947
 branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md	947
 decision/detecting-a-missing-terminal-pair-by-ternary-polynomial-calculus	947
 passage/cab2cad8d89fdf44	947
+branches/two-parity-selectors-and-one-shared-passive-site.md	947
+experiments/six_trigger_contacts_with_one_shared_passive_site.py	947
+lean/SixTriggersWithOnePassive.lean	947
+experiments/check_binary_phases_and_shared_passive_inputs.py	947
+decision/finding-a-word-with-two-selectors-and-unboundedly-many-passive-endpoints	947
+passage/4acc8f65c8f09f4b	947

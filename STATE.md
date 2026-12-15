@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:00 UTC · One passive site can transmit a clause
+
+[The two-selector test](branches/two-parity-selectors-and-one-shared-passive-site.md) gives a polynomial original-word decision with two sites per component, zero affine part and every arm separately removable. Adding one shared passive site per component permits an exact 3-SAT reduction under those same algebraic tests. Each component needs only one deletion. The total budget grows.
+
 ## December 15, 09:59 UTC · A missing terminal pair at degree three
 
 [A missing terminal pair at degree three](branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md) costs four on the printed clauses and three on the exact incidences and slopes after a request. Before pinning, the absent joint indicator needs degree four on slopes. Ten signed trials through 6,930 clauses give two real words and one exclusion apiece.

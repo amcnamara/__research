@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two selectors and a shared site](../branches/two-parity-selectors-and-one-shared-passive-site.md) gives a [binary phase solver](../experiments/six_trigger_contacts_with_one_shared_passive_site.py) and an exact 3-SAT construction for original words under one deletion per component. [Lean](../lean/SixTriggersWithOnePassive.lean) checks the local signal. [Receiver tests](../experiments/check_binary_phases_and_shared_passive_inputs.py) read both verdicts on each side of the comparison.
+
 Family 947. [A missing terminal pair at degree three](../branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md) composes across arbitrarily many balanced pieces. Read all 44 completions by splitting the cubic incidence space, charge degree four on the original signed SAT file.
 
 [Alternating matrix words](../branches/alternating-matrix-words-give-local-signs-near-unit-bias.md) replace the qualitative discrepancy threshold by a dimension-free finite estimate on the original local spaces. The proof uses both row and column bounds on each list. Family 885.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:00 UTC · Which passive sites have to be shared?
+
+[The shared-site construction](branches/two-parity-selectors-and-one-shared-passive-site.md#six-products-with-one-passive-site) uses one passive value read from two different components. Check whether limiting each passive site to a single external component permits elimination at arbitrary deletion budget. Keep the measured closure and the actual mixed equations.
+
 ## December 15, 09:59 UTC · A missing terminal pair at degree three
 
 [A missing terminal pair at degree three](branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md) gives a benchmark for the eleven-square example. Test whether new ternary probes can select a verified witness there without enumerating all independent line choices. A growing piece may lose injectivity on the lower monomials.

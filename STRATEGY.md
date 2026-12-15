@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:00 UTC · Test whether a parity failure fixes both sites
+
+[At two sites](branches/two-parity-selectors-and-one-shared-passive-site.md#two-sites-give-binary-implications), a wrong parity prescribes the two disabling values in the other pair. Use binary implications for its parity and exclude simultaneous requests for different words. A passive site can instead transmit equality conditional on a third bit.
+
 ## December 15, 09:59 UTC · A missing terminal pair at degree three
 
 [A missing terminal pair at degree three](branches/how-far-a-cubic-pair-exclusion-travels-on-ternary-covers.md) follows from the signed incidence algebra before gluing. Both cubic spaces have nullity 44, but restriction to quadratic monomials preserves it only on incidences. Use that injectivity check before recursive extraction. Joining through an exact middle sum costs degree three.
