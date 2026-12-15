@@ -1,0 +1,13 @@
+{
+  "id": "a-low-parity-trigger-across-two-components",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem lowPair {I : Type} [DecidableEq I] (z : I → Bool)\n    (inC deleted : I → Prop) (H : List (Gate I)) (f : Gate I)\n    (covered : ∀ g ∈ H, (inC g.i ∧ (z g.i = g.b → deleted g.u ∧ deleted g.v)) ∨\n        (inC g.u ∧ inC g.v ∧ (z g.u ^^ z g.v) = g.e))\n    (link : ∀ x, f.eval x = total H x)\n    (here : inC f.i) (hu : ¬ inC f.u) (hv : ¬ inC f.v)\n    (ne : f.u ≠ f.v) (low : z f.i = f.b) : deleted f.u ∧ deleted f.v",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-second-hidden-deletion-in-one-endpoint-component",
+    "captured_at": "2026-12-15T11:16:14+00:00",
+    "head": "9b682a6061f484f1a7f57a12a7bf38475af76829"
+  }
+}
