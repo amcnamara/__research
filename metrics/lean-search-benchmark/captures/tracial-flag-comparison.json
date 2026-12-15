@@ -1,0 +1,13 @@
+{
+  "id": "tracial-flag-comparison",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Prove the scalar fourth moment estimate using two equal diagonal terms and one crossing bounded by Cauchy. Deduce the tracial central-weight equality for two projections if all bounded odd samples send the central weight equally and the square averages approach the unit. Check a bounded odd rational transform 2t/(1+t²) at each singular value before extracting unentangled signs.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/removing-maximal-entanglement-near-perfect-quantum-xor-bias",
+    "captured_at": "2026-12-15T09:46:04+00:00",
+    "head": "cc8f5a3b66b4088f0fbc3032e2b328bef8a0b57f"
+  }
+}
