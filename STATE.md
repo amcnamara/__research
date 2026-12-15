@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 23:42 UTC · Exact public choice and hidden equality probes
+
+**MISS remains open.** A [single cycle on the same names](branches/one-cycle-on-the-same-public-names-at-the-missing-answer.md) moves the SAT choice into old labels whose individual lists are easy to compute. The affine intersection loses $d$ directions for $d$ witness bits, with the minimum $`2d+3`$ changed pins under the stated matching conditions. A [polynomial reader on reordered public rows](branches/one-public-reader-that-exposes-the-complete-forced-input.md) can already force $`(1/2-o(1))N`$ hidden equality probes to reproduce its output without solving the public problem. [Lean](lean/PublicWeightedChoice.lean) checks the sharper finite criterion using a common weighted test. Its polynomial-time consequence is handwritten. No unrestricted algorithm has been forced to err.
+
 ## December 15, 23:42 UTC · Counting only the gates needed to accept one input
 
 **SIZE unchanged.** The [accepting proof test](branches/which-shared-gates-meet-every-accepting-proof.md#the-remaining-sat-test-and-a-clean-replay) gives an equivalent formulation on the full proper SAT permission array. For every fixed polynomial budget at arbitrarily large lengths, consider any circuit accepting all satisfiable inputs. We need one satisfiable input and a proof of its output, following both children of an AND and one true child of an OR, such that each visited gate accepts some unsatisfiable input. Those negative examples can differ. If this fails for a circuit with $s$ binary gates, removing the gates with empty negative trace gives a second circuit. Conjoining the first output with the negation of the second decides SAT in at most $`2s+1`$ gates. Shared elimination already decides the affine promise.

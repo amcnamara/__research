@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 23:42 UTC · What the simulation would have to preserve
+
+Do not require a hidden singleton to [simulate every public bit reader](branches/one-public-reader-that-exposes-the-complete-forced-input.md#one-algorithm-for-many-harmless-presentations) cheaply. Legal changes of row order let one fixed algorithm expose the entire ordered core of the input. For the [matching transfer](branches/one-cycle-on-the-same-public-names-at-the-missing-answer.md) keep the visible partner relation, the signed comparison gates and all direct inspection. A viable lower bound must exploit correctness on every forced input or otherwise produce a concrete forced mistake. The [weighted criterion](branches/one-public-reader-that-exposes-the-complete-forced-input.md#when-the-simulator-has-to-pay-the-last-unit) tests that missing quantifier. It gives no procedure for finding the adverse inputs.
+
 ## December 15, 23:42 UTC · Preserve the circuit and price the final decision
 
 For [SIZE](OBLIGATIONS.md) allow a shared circuit to accept extra inputs. Test whether deleting every name with empty negative trace still leaves some genuine positive. [The pruning identity](branches/which-shared-gates-meet-every-accepting-proof.md#a-direct-decision-circuit) charges at most two copies of the original binary computation. Require a proof that the surviving positives exist independently of the desired hardness. A bound with unrestricted final [pairs of computed signals](branches/choosing-a-distribution-after-seeing-every-gate.md#what-the-fully-adaptive-rule-prices) can lose an almost quadratic factor at a fixed budget. Charge that layer before comparing to circuit size. Exclude [artificial changes to maximal negatives](branches/why-the-active-count-needs-the-right-sat-labels.md) even when every affirmative example and every affine test is correct.

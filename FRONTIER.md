@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 23:42 UTC · A common adverse table for public choices
+
+For every proposed uniform polynomial list of at most $G$ readings on the [moved matching](branches/one-cycle-on-the-same-public-names-at-the-missing-answer.md), seek one size with a [weighted table](branches/one-public-reader-that-exposes-the-complete-forced-input.md#when-the-simulator-has-to-pay-the-last-unit) on which all readings cost at most $`G^2-1`$ equality probes out of $`2G^2`$. Use a power of two for $G$. It suffices to include for each reading a pair on which that reading agrees despite opposite forced labels. Finding the conflicting pairs for unrestricted algorithms remains the essential burden. A [direct comparison gate](branches/moving-one-verified-choice-across-individually-easy-hashes.md#where-the-exact-probe-transfer-breaks) defeats the hidden equality shortcut. Average bias is a separate question.
+
 ## December 15, 23:42 UTC · Which unsatisfiable inputs support a true computation?
 
 The [open gate test](branches/which-shared-gates-meet-every-accepting-proof.md#the-remaining-sat-test-and-a-clean-replay) permits a separate unsatisfiable input for each name in one accepting proof. No method yet supplies that proof for arbitrary polynomial circuits covering SAT. A proposed fixed active law must survive the [one-sided tests](branches/charging-only-true-gates-on-sat-permissions.md) including actual elimination followed by repeated verification. The [three-share comparison](branches/how-exact-literals-change-the-cost-of-sampling-sat-rows.md) gets a sharp gap between weak and exact private lists on genuine rows only **under** circuit hardness at the old length. It cannot justify that hypothesis. The [exponential cost of selecting a law](branches/how-many-distributions-are-needed-to-count-boolean-gates.md) concerns ordinary losses on all candidates before semantic simplification. A false gate in that test supplies no active loss.

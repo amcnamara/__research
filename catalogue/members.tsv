@@ -18396,3 +18396,12 @@ lean/ActiveLossOnFewNegativeMatches.lean	040
 lean/ChoosingOneAcceptingCertificate.lean	040
 decision/dec15-shared-accepting-proofs	040
 passage/50e3ef3e6f37a1e7	040
+experiments/permuting_the_same_raw_pairs_at_the_missing_public_label.py	947
+lean/PublicPairCycle.lean	947
+branches/one-cycle-on-the-same-public-names-at-the-missing-answer.md	947
+experiments/exposing_a_complete_signed_input_by_reordering_its_public_rows.py	947
+lean/PublicOrderExposure.lean	947
+branches/one-public-reader-that-exposes-the-complete-forced-input.md	947
+lean/PublicWeightedChoice.lean	947
+decision/testing-the-public-access-transfer-against-exact-forced-decisions	947
+passage/1624f584d0b2fea7	947
