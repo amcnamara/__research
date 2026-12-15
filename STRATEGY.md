@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:07 UTC · Pack independent coefficient rows
+
+[Short fundamental supports](branches/finding-small-parity-parts-with-little-total-rank-loss.md#recovering-the-parts) can mix only a bounded number of promised parts. Every independent pack of $`t+1`$ rows on long columns must touch a different exceptional basis position. Merging the touched components with the long columns restores total excess rank at most $t$.
+
 ## December 15, 12:06 UTC · Charge both query clocks on the same history
 
 [Compare a hidden set conditioned on force with an independent unconditional set](branches/reading-a-forced-mask-by-searching-the-public-hash-bucket.md#two-priors-at-the-same-public-input) using the same public mask, hash and algorithm. The overlap loss pays the geometric mean of the two active query probabilities. A single randomized width attains the tradeoff when the witness count scale is known. The fixed-cap algorithm uses no count.

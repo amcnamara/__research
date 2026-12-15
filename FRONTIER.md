@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:07 UTC · Small overlap at each cut of a product tree
+
+[The recovered partition](branches/finding-small-parity-parts-with-little-total-rank-loss.md#width-connectivity-and-deletion-comparisons) bounds total loss. Can a search pay only for the dimensions crossing each separate cut of a tree when the number of short circuits in one connected component grows?
+
 ## December 15, 12:06 UTC · Public structure beyond a hashed affine hull
 
 [The two-budget comparison](branches/reading-a-forced-mask-by-searching-the-public-hash-bucket.md#a-public-formula-with-exponential-dilution) limits search that requires finding an actual survivor with membership queries. Reading signed majority tables instead detects a translated radius-one ball and finds a live section in polynomial time even when its full affine hull is exponentially diluted. No bound on prediction alone or arbitrary inspection of the clauses follows. The uniform and forced costs were sent to 306e for the separate one-hot comparison.

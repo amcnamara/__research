@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:07 UTC · Recovering the partition from the measured products
+
+[Elimination](branches/finding-small-parity-parts-with-little-total-rank-loss.md) takes the order and total rank-loss bounds $d,t$ without a supplied partition. On one mixed pair the largest part shrinks from $105$ monomials to five with loss one. Both signs are decided and the physical witness passes all $925701$ rows.
+
 ## December 15, 12:06 UTC · Pricing a verified survivor on two histories
 
 [Searching an affine relaxation after the public hash](branches/reading-a-forced-mask-by-searching-the-public-hash-bucket.md) at fixed query cost gains at most a logarithmic factor in the forced score compared with unfiltered witness search. For a uniformly hidden set of density $`\alpha`$ with verification required, equal expected budgets $T$ on forced and ordinary histories give optimal forced score of order $`\min(1,(T^2\alpha)^{1/3},T\sqrt{q\alpha})`$, where $q$ counts width choices. A public signed family of exponentially bad affine density admits exact section search.
