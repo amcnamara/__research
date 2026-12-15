@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:29 UTC · Precommit pairs instead of all flat directions
+
+[Coordinate and pair constraints](branches/two-labels-per-axis-on-a-hidden-affine-graph.md#one-public-list-of-tests-at-growing-dimension) need only $`rD(D+1)/2`$ forms at $`D=\lceil\log_2(\ell+2)\rceil^2`$. Use the root of the all-omitted box moment in the mixed terms. Its value can depend on the number of axes. The ordinary density works simultaneously for one, two and four words with a different affine-plane test.
+
 ## December 15, 13:29 UTC · Discard small true overlaps before averaging the replies
 
 [Use the spectrum of the actual forced sign](branches/turning-a-noisy-parity-direction-into-one-passive-answer.md#remove-small-overlaps-before-asking-for-a-learner) in the proof only. Its first absolute moment controls the discarded scalar product. The remaining true coefficients are constant under row operations and shifts by the augmented tag. Sampling both operations uniformly gives a usable average even when the replies themselves break that symmetry.

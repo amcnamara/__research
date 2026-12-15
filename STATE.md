@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:29 UTC · The independent price at a known affine size
+
+[Two labels per axis](branches/two-labels-per-axis-on-a-hidden-affine-graph.md) give matching singleton and odd-power forcing guarantees up to negligible error at any known $`m=2^r\le L^\alpha`$ on affine verifier inputs. An inverse-polynomial gain on all such inputs gives $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. A fresh signed answer is forced with probability at least $`1/2-o(1)`$ on the optimized law. The actual sign remains unknown.
+
 ## December 15, 13:29 UTC · A passive parity task with a necessary verifier signal
 
 [The logarithmic witness cap](branches/turning-a-noisy-parity-direction-into-one-passive-answer.md) admits a two-way comparison to independent parity noise with the same public formula. Only tag sums and independent raw differences with inverse-polynomial true verifier overlap are needed. At most $`O(\sqrt{\log n})`$ extra mask blocks occur. A parity learner for that family remains missing.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:29 UTC · Try a reader with mixed factors
+
+[The optimal independent law](branches/two-labels-per-axis-on-a-hidden-affine-graph.md#what-a-predictor-on-the-optimal-law-would-buy) still requires a callable predictor at the actual signed gates. Test a single public law on binary and ternary factors with both counts unknown, and charge the predictor separately from the frequency of forced questions. Check unequal fibres before generalizing.
+
 ## December 15, 13:29 UTC · Every mixed direction survives but some are too small
 
 [After multiplying by a common power of two](branches/turning-a-noisy-parity-direction-into-one-passive-answer.md#nonzero-at-every-compatible-width), the full witness set supplies the unique odd term. Compatibility therefore excludes exact cancellation. Yet full rank on zero and $r$ unit words pays $`2^{-r(r+2)}`$ even at the best fitting width. A learner must exploit the restricted public input or another structure beyond nonvanishing.
