@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Interior options on two reversed ternary links](../branches/which-interior-colours-survive-two-crossed-ternary-links.md) isolate a physical loop exception with every exterior colour still present.
+
 Family 885. [Many vacuum and Bell mixtures](../branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md), [every live subset](../experiments/one_live_lowering_over_vacuum_and_bell_inputs.py), [Lean singleton and scalar estimates](../lean/OneLiveCoordinateOnEntangledInputs.lean). Uniformity survives arbitrary different priors on this entangled physical input.
 
 Family 947. [Repeated pure records at one public hash](../branches/simulating-repeated-coherent-records-at-one-public-hash.md). [Projected density, signed checks and row shifts](../experiments/simulating_repeated_coherent_records_at_one_public_hash.py) and [the placement and cancellation weights](../lean/RepeatedMaskWeights.lean).

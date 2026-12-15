@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:18 UTC · Internal colours after rejoining
+
+[Use a compact motion at each end of the propagation](branches/which-interior-colours-survive-two-crossed-ternary-links.md#attaching-a-second-block). One moves the target mean while keeping both local differences stationary. The other supplies an uncharged dependency. At most two changes in a shared gap connect them. With both anchors at the target, take opposite local lines.
+
 ## December 15, 12:17 UTC · Retain the spectator matrix entries
 
 [On the entangled mixture](branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md#retain-the-spectators), open the untouched input and output coordinates together with the two resource indices in each marginal norm test. The geometric weight of a matched spectator is $`\sqrt3`$, enough to pay for leaving it untouched with probability $`2/3`$. A second moment in the number of live lowering sites controls the error from all excitation counts.

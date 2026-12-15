@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:18 UTC · Internal colours after rejoining
+
+[Two opposite lines recover the internal table](branches/which-interior-colours-survive-two-crossed-ternary-links.md#the-local-calculation) when both crossed wires meet the target. Full separate coverage gives no simultaneous extension theorem.
+
 ## December 15, 12:17 UTC · Beyond a single lowering operator
 
 [The fixed-wire estimate on an entangled input](branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md) uses the explicit compression of one operator on a marginal purification. Can a separating quadratic form on the matched algebra play the same role on more general entangled inputs with no perfect shared bit?

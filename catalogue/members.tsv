@@ -17748,3 +17748,9 @@ experiments/one_live_lowering_over_vacuum_and_bell_inputs.py	885
 lean/OneLiveCoordinateOnEntangledInputs.lean	885
 decision/moving-a-qubit-over-a-mixture-of-vacuum-and-one-entangled-excitation	885
 passage/2ce1bf156a6a77e7	885
+branches/which-interior-colours-survive-two-crossed-ternary-links.md	947
+experiments/choosing_a_colour_inside_one_affine_ternary_square.py	947
+lean/OneInternalTernaryColour.lean	947
+experiments/checking_one_interior_option_against_every_exterior_projection.py	947
+decision/lifting-an-exterior-ternary-choice-to-one-internal-option	947
+passage/d0abb2782296a3e2	947

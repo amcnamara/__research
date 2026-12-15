@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:18 UTC · Internal colours after rejoining
+
+[Every exterior reading can coexist with a missing internal option](branches/which-interior-colours-survive-two-crossed-ternary-links.md). On sufficiently long rejoined consecutive steps beginning at two or higher, each target cell with a negative loop loses one trit on exactly two interior edges. All other single interior requests have deterministic lifts, even with dense shifts.
+
 ## December 15, 12:17 UTC · One qubit on a repeated entangled input
 
 [The equal mixture of vacuum and one Bell excitation](branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md) has unit complex correlation. For arbitrary different priors and any copy count $n$, squared error on independent marginals satisfies $`d\le150m^{3/4}\sqrt e`$ with wire dimension $m$ and true vector error $e$. A growing wire with $`n+1`$ outputs gives $`d\ge1/4`$ and $`e^2\le1/(16n)`$.
