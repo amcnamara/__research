@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:16 UTC · A forced bit even under guaranteed perfect play
+
+[Two maximally entangled questions](branches/two-maximally-entangled-questions-on-a-reversible-clock.md) given by the identity and a short permutation circuit have perfect bias exactly on all-even cycles. Deciding this is PSPACE-complete. On a guaranteed single cycle, implementing a strategy within $`1/(64N^3)`$ of bias one uniformly in quantum polynomial time is equivalent to BQP = PSPACE. Here $N$ is the exponentially large number of names. This does not establish the conditional goal from $P=BQP$.
+
 ## December 15, 11:00 UTC · Which readings extend inside a large piece?
 
 **Main proof unchanged.** The 10:00 construction gave an unpinned word on every connected faithful square chart and polynomial search for a prescribed rare occurrence when the pieces between two-edge cuts have logarithmic order. A single large piece now admits deterministic polynomial search in several identifiable cases, even at unbounded width. There is still no general procedure for keeping an extension on the complete reduction, no unrestricted lower bound and no implication from the external premise $P=BQP$. Neither success condition has been met.

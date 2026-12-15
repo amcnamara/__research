@@ -17497,3 +17497,8 @@ lean/OneTrajectoryManyPhaseTests.lean	885
 branches/one-physical-turn-with-many-reference-splits.md	885
 decision/one-physical-turn-with-many-reference-splits	885
 passage/fa4c20f40e148759	885
+branches/two-maximally-entangled-questions-on-a-reversible-clock.md	885
+experiments/reading_a_quantified_bit_from_two_permutation_questions.py	885
+lean/TwoPermutationQuestions.lean	885
+decision/reading-perfect-quantum-play-from-a-succinct-permutation	885
+passage/afd84cbbf53bd6f5	885

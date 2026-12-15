@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:16 UTC · The accuracy needed for a forced answer
+
+[The four-mode change](branches/two-maximally-entangled-questions-on-a-reversible-clock.md#how-a-small-loss-can-erase-the-signal) erases the quantified answer at the same order as the readout bound. Determine the cost of a strategy at polynomial slack with access to the public circuit and its inverse. For general spectra compare the weighted price with actual shared states, including finite attainability away from perfect bias. Independent review tests local probes separately from the two joint superposition inputs.
+
 ## December 15, 11:13 UTC · One trajectory for all the reference splits
 
 [The reference split test](branches/one-physical-turn-with-many-reference-splits.md) leaves arbitrary alternating schedules open. A coherent choice between idle and full transmission can have zero spread. At active weight $p$ its absolute shifted potential still increases by $p$. A single exchange in two copies carries only its own sign, restricting attempts to combine reference choices.

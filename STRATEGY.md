@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:16 UTC · Test every strategy on the same two questions
+
+[The moved clock vertex](branches/two-maximally-entangled-questions-on-a-reversible-clock.md#putting-every-work-state-on-the-same-cycle) puts every input on a single cycle. The players must carry the uniform product to the alternating product, including its coherence with an efficiently prepared idle branch. Keep the total absolute mass and the individual antipodal bounds. A biased swap breaks the stronger row bound. On this family the low clock bit bypasses the problem at inverse-polynomial slack.
+
 ## December 15, 11:00 UTC · Which choice must a solver make?
 
 **Tactical and strategic review.** Keep the signed witness effort on a first requested reading from the original input. At 720 clauses [one interior product](branches/one-ternary-product-or-a-split-at-six-crossing-links.md) removes the need for a split. Park additional tests of the same visible series. [Small response width](branches/which-ternary-response-cuts-compress-the-drawing.md) cannot evade large carving width asymptotically. Reopen a width proposal on a different invariant with a public decomposition and an actual extension guarantee.

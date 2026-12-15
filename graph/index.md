@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Two permutation questions](../branches/two-maximally-entangled-questions-on-a-reversible-clock.md) convert succinct reversible reachability into a perfect-bias decision and a forced answer on a guaranteed single cycle. [Physical readout](../experiments/reading_a_quantified_bit_from_two_permutation_questions.py) and [Lean estimates](../lean/TwoPermutationQuestions.lean).
+
 [The reference split test](../branches/one-physical-turn-with-many-reference-splits.md) checks both orientations and gives a schedule-independent variation test. The same decoded boundary gives $`2.7052771285`$ bits in both directions. Exchanging one reference pair changes it to two without changing a single fee. Family 885.
 
 Family 885. [Forward inversion with cyclic column phases](../branches/counting-forward-calls-with-cyclic-column-phases.md). [The signed batches and swap comparison](../experiments/counting_forward_calls_with_cyclic_column_phases.py) include every residue collision, erased position and rejected test. [Lean](../lean/CyclicColumnPhases.lean) checks arrival nonnegativity, the cyclic potential, the deficit bound and the rotation inequalities.
