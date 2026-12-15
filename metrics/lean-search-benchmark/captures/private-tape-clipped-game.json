@@ -1,0 +1,13 @@
+{
+  "id": "private-tape-clipped-game",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A pathwise clipped gradient update for private tape tests with payoff g. Show 2η (u−w)g ≤ (u−w)^2−(u−clip(w+ηg))^2+η²C² for 0≤u≤1 and |g|≤C, plus the scalar certificate for a capped score min(D/T,C) on accepting paths, including T=0.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-private-verifier-views-under-uniform-posterior-sampling",
+    "captured_at": "2026-12-15T13:57:03+00:00",
+    "head": "f9d33298aea60a8666c0101d03152cdd2bf926cc"
+  }
+}
