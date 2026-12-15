@@ -1,0 +1,13 @@
+{
+  "id": "whole-parity-word",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Price the mean signed score of all nonzero parities under a bounded variance reference, and simplify the blank-start error after independent affine relabelings.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-all-parity-activations-of-one-hidden-public-word",
+    "captured_at": "2026-12-15T09:43:21+00:00",
+    "head": "c0632f895c5236317133f53fa177de51215a6ab0"
+  }
+}
