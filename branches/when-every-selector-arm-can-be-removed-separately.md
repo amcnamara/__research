@@ -95,6 +95,14 @@ For any fixed allowance $p$, use $`p+1`$ disjoint copies away from the unused pl
 
 The [rank controls](../experiments/both_selector_signs_separately_dispensable_on_every_mixed_site.py) include the two formulas $`(x)\land(x)`$ and $`(x)\land(\neg x)`$. The $33$-site systems have $156$ and $157$ generating corners, both with $172$ measured corners and product rank $70$. Exhaustion found two compatible complete sign choices and zero, respectively. The two choices differ at $D$. In both cases the certificate charging just $D$ passed. The checker also recomputed closure on $24,37,49$ sites. At $134$ and $151$ sites it used the constructed lists and tested both choices of $D$ on every consistent cycle assignment with $t=0$, giving one source solution and none. Only the smaller systems used explicit cubic closure.
 
+### A public word without the rank certificate
+
+The [direct test](../experiments/blocking_the_one_sided_arms_of_a_mixed_selector_map.py) needs neither the designated guard nor the signs, group names or source solution. In each paired reading take every selector occurring at just one sign and set it to the opposite value. Accept this partial assignment if every measured corner already disagrees with at least one fixed bit. Fill all other bits arbitrarily and lift. On any legal map this polynomial test either returns a verified word or declines.
+
+On the reduction every ordinary position occurs with both signs in its implication cycle, as does $D$ through its two actual products. Thus the one-sided selectors are exactly the private and shared layer sites. Their forced choices in this test become zero in the source convention. This kills each link and sets both endpoints of every occurrence and every reference to zero. The property survives translations and the ambiguity of the unused initial plane. The reader therefore **always** finds a physical word on the rank-hard image, using only the received rows and dimension.
+
+The test fixed every shifted private and shared site on $256$ shuffled lists of up to $719$ sites and $4540$ corners. It also found old word $17$ on the $804$-bit mixed control below with zero feasible one-sign choices, passing all $923$ original rows. Run `PYTHONPATH=experiments python3 -B experiments/blocking_the_one_sided_arms_of_a_mixed_selector_map.py`.
+
 ### No individually compulsory site
 
 The [physical comparisons](../experiments/check_compatible_arms_before_lifting_the_old_word.py) use `EIGHT` from the [earlier rank check](../experiments/check_conflict_first_splits_with_one_hole_per_parity_component.py). Each integer mask denotes a single position and a row $`(i,b,u,v,e)`$ says that sign $b$ at $i$ enforces parity $e$ on $u,v$. Append
