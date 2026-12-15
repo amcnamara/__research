@@ -69,7 +69,7 @@ def combine(H, data, query, g, h):
     return ans
 
 
-def method(P, delta, query, g, h, log):
+def method(P, delta, query, g, h, log, *, require_pattern=False):
     """Exact backend for the two-literal reader on the three marked stretches."""
     got = acquire(P, delta)
     if got is None:
@@ -77,10 +77,12 @@ def method(P, delta, query, g, h, log):
     _, d, H, data, rev = got
     if H[1] != [1, 2, 0] or min(H[2]) < 7:
         return
-    log.append(("three", H[:3], rev))
     ans = recognize(H, d, query, g, h, log)
     if ans is None:
+        if require_pattern:
+            return
         ans = combine(H, data, query, g, h)
+    log.append(("three", H[:3], rev))
     out = {}
     for Y in ans.values():
         X = {i: (v - delta[i]) % 3 for i, v in Y.items()} if rev else Y
@@ -88,6 +90,26 @@ def method(P, delta, query, g, h, log):
         out[tuple((X[j] + X[g] + X[h]) % 3 for j in query)] = X
     assert len(out) == len(ans)
     return out
+
+
+def shared(P, delta, query, g, h, log):
+    """Prefer the explicit common patterns. The recovered bipartition can flip."""
+    for rev in (False, True):
+        B = [(c, d, a, b) for a, b, c, d in P] if rev else P
+        D = {i: -v % 3 for i, v in delta.items()} if rev else delta
+        ans = method(B, D, query, g, h, log, require_pattern=True)
+        if ans is None:
+            continue
+        log.append(("transpose", rev))
+        if not rev:
+            return ans
+        out = {}
+        for Y in ans.values():
+            X = {i: (v - delta[i]) % 3 for i, v in Y.items()}
+            assert legal(P, delta, X)
+            out[tuple((X[j] + X[g] + X[h]) % 3 for j in query)] = X
+        assert len(ans) == len(out)
+        return out
 
 
 def marks(k, s):
