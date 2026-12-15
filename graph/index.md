@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Maximal correlation for a moving register](../branches/the-sharp-cost-of-moving-a-register-between-correlated-memories.md), [flag and prior tests](../experiments/one_flag_at_the_maximal_correlation_of_two_memories.py), [Lean implications](../lean/TravellingFlagCorrelation.lean). This gives the six-site triangle a positive excess at bounded middle alternation.
+
 [The rank exchange calculation](../branches/rank-exchange-as-two-referee-rays-merge.md) verifies both fixed-game estimates, then obtains the sharp shrinking-angle rate for the rank exchange. At prior rank one and orthogonal referee vectors the optimal win is $`7/16`$ versus $`1/4`$ with product final work for ranks one and four. Family 885.
 
 Family 885. [One classical work bit at a public verification threshold](../branches/reading-one-public-work-bit-for-a-winning-signed-report.md). [Both signed readers](../experiments/reading_one_public_work_bit_for_a_winning_signed_report.py) check the clean choices, phase correction, pullback and opposite pin. [Lean](../lean/MajorityPublicWorkBit.lean) checks the raw threshold and count perturbation.

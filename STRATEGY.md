@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:59 UTC · Match the two auxiliary states before centering
+
+[Contract the opposite local isometries](branches/the-sharp-cost-of-moving-a-register-between-correlated-memories.md#different-resources-one-set-of-coefficients). Both resulting columns use the left half of the second resource and the right half of the first. This permits arbitrary prior entanglement on either description. A non-Hermitian column in the flag construction can invalidate a linear estimate even in the absence of a common classical bit.
+
 ## December 15, 10:58 UTC · How the two referee labels merge
 
 [The rank exchange calculation](branches/rank-exchange-as-two-referee-rays-merge.md) matches all interior Schmidt levels without changing labels. At the two ends pay the actual referee overlap. Shift one signed scalar test to cancel every discarded probability, avoiding inversion of the nearly coincident referee labels.

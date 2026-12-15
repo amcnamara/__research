@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:59 UTC · What a moving register costs on a correlated pair
+
+[The maximal correlation test](branches/the-sharp-cost-of-moving-a-register-between-correlated-memories.md) transfers squared vector error to independent marginals at sharp factor $`1/(1-\mu)`$. At mask $`72`$ the triangle has $`\mu=14/15`$. Its excess over the unknown sum of five separate infima is at least $`(57500r)^{-2}`$ for $r$ runs at the middle. Traffic elsewhere is unrestricted.
+
 ## December 15, 10:58 UTC · How the two referee labels merge
 
 [The rank exchange calculation](branches/rank-exchange-as-two-referee-rays-merge.md) gives vector error $`(1+O(n^{-1/4}))z/n`$, where $`n=\log_m D`$ and $`z\tan(z/2)=n(1-\cos\gamma)`$, for equally weighted labels exchanging ranks one and $m$ as the referee angle $`\gamma`$ changes. At $`m=4`$ and $`\gamma=1/\ln D`$ the leading win loss is $`\ln(4)/(\ln D)^3`$ with arbitrary final work.
