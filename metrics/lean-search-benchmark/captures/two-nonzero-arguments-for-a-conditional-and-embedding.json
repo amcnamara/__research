@@ -1,0 +1,13 @@
+{
+  "id": "two-nonzero-arguments-for-a-conditional-and-embedding",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For natural d=2^k ≥8, prove 21*d^2 ≤ 64*(d−1)*(d/2−1), the nonzero orthogonal pair mass; in real arithmetic combine affine tile domination, exact output and product cost to derive 256*C ≥ 21*m*L at q≤1/2. Also telescope I(M:R_i|BR_<) from an additive difference chain on a finite interval and check the coherent ordered reference fee contraction.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-a-capped-number-of-messages-on-a-noisy-cubic-sign",
+    "captured_at": "2026-12-15T09:49:39+00:00",
+    "head": "05b7a6eb3d22b7733bc0dc5da003231b5db0ab9f"
+  }
+}
