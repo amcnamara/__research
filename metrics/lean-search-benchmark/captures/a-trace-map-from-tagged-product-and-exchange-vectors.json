@@ -1,0 +1,13 @@
+{
+  "id": "a-trace-map-from-tagged-product-and-exchange-vectors",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "α ι : Type, entries : α → ι → α → ι → V. Off-label entries vanish, opposite sum and difference payload tests give equal diagonal differences within a label, and tagged exchange vectors on i ≠ j give matching summed diagonals across labels. Prove ∃ v, ∀ a i b j, entries a i b j = if a=b ∧ i=j then v else 0, hence a linear map on the sender factors through the trace.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/attaining-different-optimal-cubic-costs-along-one-line",
+    "captured_at": "2026-12-15T10:14:39+00:00",
+    "head": "bf9cfb4c43067976c904959ce76d1bef38ac219c"
+  }
+}
