@@ -1,0 +1,13 @@
+{
+  "id": "box-single-reflection",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given two corner products on rows of one axis of a box, prove the Cauchy reflection inequality at any one coordinate. Apply it recursively by multiplying the bounds on the two reflected mixtures, controlling the score at four distinct corner labels.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-forced-odd-power-masks-at-one-known-affine-size",
+    "captured_at": "2026-12-15T13:19:40+00:00",
+    "head": "6451359b61dda75c2133daf961a4d3ab821a411f"
+  }
+}
