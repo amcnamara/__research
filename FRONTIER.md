@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:04 UTC · Can the verified contribution be small when both work spaces are broad?
+
+[The unknown basis comparison](branches/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank.md) estimates the original work state. If only a small part helps verification, compare a low rank for the cross matrix between this preparation and its normalized successful projection pulled back through the mixer. Include a signed case with wide tails in both reduced states. Access to the verified projection for free would change the question.
+
 ## December 15, 08:59 UTC · Charge the true protocol on a noisy advance record
 
 [The binary loss test](branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md#a-comparison-with-a-vacant-answer-direction) does not implement the global correction it prices. Test a fully supported noisy answer with perfect nonaborting correction on the actual question law. Apply the answer as a phase and reverse the communication on the same purification. Price both directions and separate exogenous shared triggers from a late success decision.

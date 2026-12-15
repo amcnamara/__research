@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:04 UTC · Estimate only overlaps of sampled report states
+
+[Using a noisy Gram matrix](branches/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank.md#estimate-the-subspace-in-coordinates-of-sampled-states) charges the relative phases and needs no separation of successive eigenvalues. A positive shift in the phase argument controls reports orthogonal to the fit. Preparing the chosen direction again and undoing it are charged at each use. Even without a fit, averaging a product of randomly chosen reflections gives a weaker conversion with the same original verifier.
+
 ## December 15, 08:59 UTC · Separate only wrong answers
 
 [Pinch wrong outcomes](branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md#pinching-and-retaining-the-correct-and-rejected-directions-together) before moving the bounded commutator. The left polar decomposition compares correct and rejected directions together. At zero actual error the entire fitted wrong mass comes from the squared vector change. Even a small positive error changes the accounting.

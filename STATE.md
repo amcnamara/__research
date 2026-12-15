@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:04 UTC · A sampled work space can replace the full one
+
+[The signed work conversion](branches/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank.md) needs no supplied basis. When a rank $r$ subspace misses at most $p/16$ mass on the original work register, a phase of the report and one fixed state per trial preserve at least $`3p/(32r)`$ raw verification probability. Here $p$ is a promised lower bound for the existing circuit. The cost is polynomial in rank, inverse success and circuit size under coherent preparation and inverse access. The ambient dimension may be exponential.
+
 ## December 15, 08:59 UTC · Perfect reported signs
 
 [When every reported answer is correct](branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md), the attempted receiver cost is at least order $`\delta p h^2/(1+\ln(1/\delta))`$ for joint dependence $`(1-\delta)p\ln2`$ and $`\log(1/(\delta p))=o(h)`$. The logarithm is necessary for the comparison using squared change of a fitted output. No tested protocol attained this saving.
