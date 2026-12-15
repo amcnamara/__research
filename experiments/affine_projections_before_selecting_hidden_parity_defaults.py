@@ -94,44 +94,81 @@ def obstruction(E, pending, blocks):
             continue
         pins = [(i << 1) | unique[i] for i in sites]
         if include(E, pins) is None:
-            assert len(sites) == 2
-            return tuple([i << 1 for i in sites]+[pending[i][1-unique[i]] for i in sites]), None
+            assert 2 <= len(sites) <= 3
+            # With three conflicting sites there is no pinned selector.
+            # One bit covers a dirty component. Retain every failing arm.
+            first = sites if len(sites) == 2 else sites[:1]
+            return tuple([i << 1 for i in first]+[pending[i][1-unique[i]] for i in sites]), None
         defaults.extend(pins)
     chosen = include(E, defaults)
     assert chosen is not None  # local choices combine into a genuine word
     return (), chosen
 
 
-def decide(n, rows, k, trace=None, *, cap=None):
+def stabilize(system, labels, blocks, E, trace):
+    """Probe one conflicting site before spending a level.
+
+    A forced pin and its ordinary consequences go into E for free.
+    A surviving pair of opposite signs gives the two affine trials
+    needed to charge an indirect split, even on a NO input.
+    """
+    while True:
+        E, prices = propagate(system, labels, E)
+        if E is None:
+            return None, (), None
+        candidates, solution = obstruction(E, prices, blocks)
+        if len(candidates) != 4:
+            return E, candidates, solution
+        bit = candidates[0]
+        trace["probes"] += 2
+        children = [propagate(system, labels, include(E, [bit | s]))[0]
+                    for s in range(2)]
+        if all(c is not None for c in children):
+            return E, candidates, None
+        if all(c is None for c in children):
+            return None, (), None
+        trace["forced"] += 1
+        E = next(c for c in children if c is not None)
+
+
+def decide(n, rows, k, trace=None, *, cap=None, max_selectors=2):
     """Use k for the promise, cap for separate tests of smaller budgets."""
     if k < 0:
         raise ValueError("negative hidden budget")
+    if max_selectors not in (2, 3):
+        raise ValueError("expected a two- or three-selector component bound")
     H = list(rows)
     system = links(n, H)
     if system is None:
         return "OPEN", None
     blocks = parts(system)
-    if any((c & sum(system)).bit_count() > 2 for c in blocks):
+    if any((c & sum(system)).bit_count() > max_selectors for c in blocks):
         return "OPEN", None
     E = unsplit(n, system)
     if not E.residue(1):
         return "NO", None
     labels = {i: c for c in blocks for i in system if i & c}
     if cap is None:
-        cap = 2*k
+        cap = max_selectors*k
     if trace is None:
         trace = {}
     trace.update(affine=len(E.basis), nodes=0, depth=0, incompatible=0, two_prices=0)
+    if max_selectors == 3:
+        trace.update(probes=0, forced=0)
     if cap < 0:
         raise ValueError("negative branch depth")
 
     def visit(subspace, level):
         trace["nodes"] += 1
         trace["depth"] = max(level, trace["depth"])
-        L, prices = propagate(system, labels, subspace)
+        if max_selectors == 3:
+            L, candidates, solution = stabilize(system, labels, blocks, subspace, trace)
+        else:
+            L, prices = propagate(system, labels, subspace)
+            if L is not None:
+                candidates, solution = obstruction(L, prices, blocks)
         if L is None:
             return "NO", None
-        candidates, solution = obstruction(L, prices, blocks)
         if solution is not None:
             w = solve(n, solution.basis)
             assert w is not None and all(w & m != v for m, v in H)
@@ -166,10 +203,11 @@ def decide(n, rows, k, trace=None, *, cap=None):
     return result
 
 
-def words(readings, k, log=None, *, cap=None):
+def words(readings, k, log=None, *, cap=None, max_selectors=2):
     for reading in readings:
         trace = {}
-        ans, word = decide(reading.chart.n, corner_list(reading), k, trace, cap=cap)
+        ans, word = decide(reading.chart.n, corner_list(reading), k, trace,
+                           cap=cap, max_selectors=max_selectors)
         if log is not None:
             log.append((ans, trace))
         if ans == "YES":
@@ -179,9 +217,9 @@ def words(readings, k, log=None, *, cap=None):
     return "OPEN", None
 
 
-def public_word(N, rows, k, log=None, *, cap=None):
+def public_word(N, rows, k, log=None, *, cap=None, max_selectors=2):
     readings = presentations(recover(N, rows))
-    ans, word = words(readings, k, log, cap=cap)
+    ans, word = words(readings, k, log, cap=cap, max_selectors=max_selectors)
     if word is not None:
         assert not values(rows, point(N, word))
     return ans, word
