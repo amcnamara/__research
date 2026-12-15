@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:17 UTC · Charge the file behind a late response
+
+[Keep the order](branches/what-quantum-memory-saves-before-a-public-history-is-chosen.md#one-public-body-for-all-histories) of the response operators. A monomial needs the full degree in every clean odd coordinate. Charge the possible corrections separately per coordinate. Measure the response sum against the mean state to bound retained information even with entanglement. A stored answer XOR a readable pad has zero information about the answer alone.
+
 ## December 15, 08:15 UTC · Keep the lower-degree coordinates of a witness
 
 [Recover the coloured choice](branches/which-colour-survives-the-cubic-equations-on-a-signed-choice.md) by reducing the three shores to their binary parity space, closing the collision rows at degree three and testing whether restriction to lower moments is injective. Split the surviving evaluations by actual parameter values and verify every chosen triple. A joint nonnegative table already rejects this wrong pin. Measure the remaining cost on cores for which the three-edge contractions and that rejection are unavailable.

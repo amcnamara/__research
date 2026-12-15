@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:17 UTC · Memory before a signed history arrives
+
+[One late request](branches/what-quantum-memory-saves-before-a-public-history-is-chosen.md) among $r$ independent forced choices requires $`(1-H_2(p)-o(1))r`$ bits of retained file information for mean accuracy $p$ with $`o(D)`$ later coherent probes, where $D$ can exceed $`B^{1-\epsilon}`$ for outer length $B$. A classical code attains the rate. On an independent mixture of four types, $`o(r)`$ information leaves $`\Omega(D)`$ expected reads on every type separately. The input permits polynomial preprocessing.
+
 ## December 15, 08:15 UTC · Which of three offers extends
 
 [The signed cubic test](branches/which-colour-survives-the-cubic-equations-on-a-signed-choice.md) gives 13, zero and 22 covers at the first edge of a 42-colour exact cover. Even [119 supported singleton probes](branches/every-supported-singleton-on-a-false-colour-choice.md) persist on the impossible choice. The binary cubic calculation instead recovers all 35 base covers. Public three-edge tables contract the connected expansions and lift one actual word per cover on both signs through 15,750 clauses. The statement depends on successful contraction and the checked dimension test. Both class objectives stay open.

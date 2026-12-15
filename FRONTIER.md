@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:17 UTC · Can a late history take the full one-instance query cost?
+
+[The sharp memory cost](branches/what-quantum-memory-saves-before-a-public-history-is-chosen.md) allows a late budget small compared with approximate degree. Can the same entropy rate persist up to the actual bounded-error quantum query scale? Test one product law for every ordered response word and a public activation example where approximation degree misses the cost.
+
 ## December 15, 08:15 UTC · Where three-edge contraction stops
 
 [The growing colour example](branches/every-supported-singleton-on-a-false-colour-choice.md) survives probes that require fractional and compatible signed integer solutions for every local choice. [Public contraction and cubic equations](branches/which-colour-survives-the-cubic-equations-on-a-signed-choice.md) return signed witnesses, while a separate nonnegative pair table already certifies the wrong branch. What happens on an irreducible graph with no nontrivial three-edge boundary and compatible pair marginals at a wrong choice? No general cubic dimension bound follows.
