@@ -1,0 +1,13 @@
+{
+  "id": "hidden-word-differences",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For two distinct hidden Boolean vectors a,b, every Boolean string whose individual coordinates and pairwise XORs each agree with a or b is a or b. For a biased random choice of a parity separating a and b, a nonzero choice has a large negative signed coefficient. Compare the cost of deterministic collision repair.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/obtaining-a-signed-advantage-from-public-gates-on-the-joint-law",
+    "captured_at": "2026-12-15T22:41:32+00:00",
+    "head": "207adc82310e15c47ae81524322200fe0ad4c9ea"
+  }
+}
