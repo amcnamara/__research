@@ -4,6 +4,10 @@
 
 [Keep every top singular vector](branches/how-many-independent-copies-change-a-moving-wire.md#retaining-the-entire-matched-subspace) when maximal correlation equals one. Contractivity of the original columns bounds fluctuations with product-state variance. The projected columns then pay the one-site witness on each coordinate, weighted by the first-failure law. No inverse of an exponentially small input probability is needed.
 
+## December 15, 11:17 UTC · Three arcs after rejoining
+
+[Use a single nonzero measurement on actual generators](branches/which-three-arc-sums-are-invisible-after-the-heads-are-rejoined.md#why-three-entries-matter). A sum of three readings detects a missing direction even on the eight cells where one impulse separates every pair. Two impulses attain the full solution span on simple single tours through thirteen cells by exhaustive comparison.
+
 ## December 15, 11:16 UTC · Test every strategy on the same two questions
 
 [The moved clock vertex](branches/two-maximally-entangled-questions-on-a-reversible-clock.md#putting-every-work-state-on-the-same-cycle) puts every input on a single cycle. The players must carry the uniform product to the alternating product, including its coherence with an efficiently prepared idle branch. Keep the total absolute mass and the individual antipodal bounds. A biased swap breaks the stronger row bound. On this family the low clock bit bypasses the problem at inverse-polynomial slack.

@@ -4,6 +4,10 @@
 
 For $n$ repetitions of one fixed density without a perfect common bit, [the independent squared error](branches/how-many-independent-copies-change-a-moving-wire.md) is bounded by $`K_\rho\sqrt N`$ times true vector error. The effective count $`N\le n`$ is the inverse collision probability for the first failed local purification test. The worst growth $`\sqrt n`$ is attained at unit complex correlation with a wire of dimension $`n+1`$.
 
+## December 15, 11:17 UTC · Three arcs after rejoining
+
+[A linear-time test on short and long links](branches/which-three-arc-sums-are-invisible-after-the-heads-are-rejoined.md) excludes exactly the triples formed by one short arc and the long arcs starting there and one step earlier, and only when the cycle length is indivisible by three. A second changed first visit restores 24 attainable triple sums across the two signed controls at 720 and 1,080 clauses.
+
 ## December 15, 11:16 UTC · A forced bit even under guaranteed perfect play
 
 [Two maximally entangled questions](branches/two-maximally-entangled-questions-on-a-reversible-clock.md) given by the identity and a short permutation circuit have perfect bias exactly on all-even cycles. Deciding this is PSPACE-complete. On a guaranteed single cycle, implementing a strategy within $`1/(64N^3)`$ of bias one uniformly in quantum polynomial time is equivalent to BQP = PSPACE. Here $N$ is the exponentially large number of names. This does not establish the conditional goal from $P=BQP$.

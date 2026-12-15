@@ -17502,6 +17502,13 @@ experiments/reading_a_quantified_bit_from_two_permutation_questions.py	885
 lean/TwoPermutationQuestions.lean	885
 decision/reading-perfect-quantum-play-from-a-succinct-permutation	885
 passage/afd84cbbf53bd6f5	885
+branches/which-three-arc-sums-are-invisible-after-the-heads-are-rejoined.md	947
+experiments/counting_unseen_arc_sums_on_simple_alternating_tours.cpp	947
+experiments/reading_a_ternary_sum_along_a_cycle_of_short_and_long_links.py	947
+lean/TwoStepsOnATernaryCycle.lean	947
+experiments/comparing_three_arc_sums_to_actual_crossed_choices.py	947
+decision/testing-a-three-arc-sum-on-the-span-of-rotated-sweeps	947
+passage/e850a694cefb1679	947
 branches/how-many-independent-copies-change-a-moving-wire.md	885
 experiments/where_the_first_purified_memory_copy_changes.py	885
 lean/FirstFailedMemoryCopy.lean	885
