@@ -1,0 +1,13 @@
+{
+  "id": "harmonic-overrun-after-simultaneous-deletion",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For k≤m and nonnegative weights w_i, g_i monotone on i<m, prove (∑i<k w_i*g_i)(∑i<m w_i) ≤ (∑i<k w_i)(∑i<m w_i*g_i). Use w_i=i and g_i=1/(m-i) to bound the harmonic overshoot at k simultaneous deaths.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-harmonic-isolation-bound-on-fixed-witness-sets",
+    "captured_at": "2026-12-15T13:01:36+00:00",
+    "head": "659bac6de2507fafac7fc0a1dd0c8322b123b735"
+  }
+}
