@@ -1,0 +1,13 @@
+{
+  "id": "separate-verification-angles",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a finite distribution over squared principal overlaps q in [0,1], the rotation from the original successful subspace returns to a given trial subspace with probability F(q), with q ≤ 16(q+L⁻²)F(q). Prove that replaying the trial on a fresh word gives weighted raw verification at least (mean q − L⁻²)/16 (or sharper) and that the full cost including fit and initial flag remains Ω(κ). Use the principal angle recurrence to price the second verification rather than bounding only a conditional state.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-initial-acceptance-and-report-overlap-in-verifier-training",
+    "captured_at": "2026-12-15T09:44:53+00:00",
+    "head": "078eab0d2a7cf8c97f76e0e1abc60d10b24de6d5"
+  }
+}
