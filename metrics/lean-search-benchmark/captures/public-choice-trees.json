@@ -1,0 +1,13 @@
+{
+  "id": "public-choice-trees",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a finite adaptive public choice reduction with no repeated query along a path, show a tree-shaped rejection certificate is sound against a solver correct only on the forced promise. For every robust NO input, equate the least proof leaf budget with the least fair-dead-bit moment E[2^D] over live choices and certify the guarding calculation.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-public-access-transfer-against-exact-forced-decisions",
+    "captured_at": "2026-12-15T21:50:42+00:00",
+    "head": "2d42a34de8bfba8111606360a9955b2c0514395f"
+  }
+}
