@@ -1,5 +1,7 @@
 # Information received after a late cubic parity challenge
 
+[Conditioning on an earlier success](what-a-correlated-success-flag-costs-at-the-late-cubic-question.md) retains the order of this bound even though the two input halves can become dependent. It uses a conditional Gram matrix in place of unmodified rank and charges any classical record separately.
+
 On independent fair input flags, the [coherent return](the-entropy-of-the-messages-after-a-cubic-challenge.md#a-coherent-return-attains-the-order) has the right order even when charged only the conditional information in each message. At bias $`\beta`$ and input rank $h$, the lower bound is
 
 ```math

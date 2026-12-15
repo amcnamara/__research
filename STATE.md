@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:14 UTC · Information on selected inputs
+
+[An earlier success flag](branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md) can correlate the input halves. For a fresh cubic parity with bias $`\beta`$, success rate $p$ and affine rank $h$, the summed receiver information still costs at least $`(5/192-o(1))\beta^2h^2`$ bits on the retained law if $`\log(1/(p\beta))=o(h)`$. A classical record with $`o(\beta h)`$ bits of advance mutual information preserves this order. A rare full answer at order $`\beta h`$ can remove all later traffic.
+
 ## December 15, 07:13 UTC · The cubic lower bound survives formal complements
 
 [An independent reconstruction](branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md) establishes the transfer from bounded-degree functional pigeonholes to exact matching indicators with both Boolean names per edge. The signed proofs verify the degree simulation in Lean and every edge label on seven graphs in Python. Using $`2M=3N`$ formal variables for the size theorem still gives exponential monomial cost at order $N$. This is a proof-system result. The central guarantee remains open.

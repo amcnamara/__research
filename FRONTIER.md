@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:14 UTC · Advice without classical labels
+
+[Correlated input flags and a classical label](branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md) now have separate costs. Quantum memory supplied jointly as a function of the flags might have no cheap classical description. Check whether its average information controls the late cost even when its largest conditional weights are exponentially above the mean. Keep the original purifying reference and the independent mask.
+
 ## December 15, 07:13 UTC · Distinguish a barrier from a general extending choice
 
 [The independent cubic matching audit](branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md#a-matching-and-a-barrier-in-the-same-coordinates) gives an explicit set leaving exactly two surplus odd components. Its proof cost is exponential in ordinary polynomial calculus even with complement names. This audit settles the proof transfer. The separate comparison with dense rectangles and the search for a general public choice remain distinct.

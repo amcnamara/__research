@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:14 UTC · Condition on one half of the retained word
+
+[The conditional row calculation](branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md#a-conditional-matrix-at-one-cut) uses the true distribution of one input half given the other. It charges the largest joint atom without dividing by the smallest positive marginal. In the joint answer calculation, an unselected copy contributes a factor of one even if it contains strongly correlated flags.
+
 ## December 15, 07:13 UTC · Measure degree after each cancellation
 
 [Preserve the degree of the current polynomial](branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md#why-degree-transfers-before-size) in a formal simulation. Complement the input variables if the source encoding takes zero to mean selected. Apply the size theorem on the original target with its negation axioms present. Expanding all negated names before charging size can lose an exponential factor.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Receiver cost after correlated selection](../branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md), [mask and filter controls](../experiments/conditional_row_estimates_for_late_cubic_questions.py) and [conditional row proof](../lean/SelectedCubicRowPairs.lean). One earlier test can make a rank-four question trivial. A fresh uniform question retains the quadratic price on average.
+
 Family 947. [Auditing cubic matching with both literal names](../branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md), [formal degree simulation](../lean/AffineSubstitutionInPolynomialCalculus.lean) and [integer certificates on actual edges](../experiments/audit_cubic_matching_substitution_on_formal_literals.py). The lower bound survives the source polarity change and the target doubles its formal variable count.
 
 Family 947. [Affine projections and a checked parity witness](../branches/affine-projections-pay-for-two-hidden-parity-selectors.md) remove the rank-loss parameter for two selectors per endpoint component. The [Lean restriction lemma](../lean/RestrictingTheCleanParityComponent.lean) justifies the affine replacement argument. The [public search](../experiments/affine_projections_before_selecting_hidden_parity_defaults.py) and [full comparison](../experiments/check_hidden_parity_defaults_without_the_rank_loss.py) include both outcomes on $626$ mixed rows.
