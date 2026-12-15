@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:47 UTC · Rotating the two directions separately
+
+[Actual wire entropy](branches/charging-wire-entropy-with-rare-joint-quantum-advice.md) admits a single contraction with a dimension-independent error. For the smaller receiver charge, check whether one modular parameter per direction gives both factorizations of that same contraction on arbitrary prior quantum advice. Test noncommuting sends, singular spectra and the true full-reference derivative.
+
 ## December 15, 07:47 UTC · Locating the parity that changes
 
 [A third pinned selector](branches/charging-a-parity-split-with-a-third-pinned-selector.md) can hide the useful rank gain from every proposed form. With four selectors another unpinned bit can enter the charge. A possible test is to project the public dependencies between two components onto their unpinned selector coefficients. A usable test must still work when some measured corners are absent from the hidden generating list. [Connected controls](branches/charging-a-parity-split-with-a-third-pinned-selector.md#connected-controls-for-component-depth) prevent the earlier private parts from simply splitting after two common pins.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:47 UTC · Weight both incoming directions
+
+[Fit the common triangular cutoff](branches/charging-wire-entropy-with-rare-joint-quantum-advice.md#using-both-transmission-directions) on the actual retained input, including its prior work. Use those same operators on the independent memory. For each ordered score product, bound the row and column sums of the absolute correlations after flag averaging. Weight the two sums with the incoming eigenvalue products to avoid counting paths four times independently.
+
 ## December 15, 07:47 UTC · A rank gain that the search need not identify
 
 [Probe both signs of the first conflicting selector](branches/charging-a-parity-split-with-a-third-pinned-selector.md#how-the-pin-pays-for-both-children). When both affine children survive, take the coordinatewise minimum of their translated assignments in the clean component. Failure of this edit reveals a parity of selectors elsewhere that must have opposite values on the two children. The search itself uses only the original rows and budget. [Lean](lean/PayingForAThirdPinnedSelector.lean) verifies the sum and strict rank implications.

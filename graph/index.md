@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Wire entropy with joint advice](../branches/charging-wire-entropy-with-rare-joint-quantum-advice.md), [true and comparison densities](../experiments/signed_wire_cutoffs_on_retained_quantum_advice.py) and [weighted orientations](../lean/WeightedWireOrientations.lean). Fitting on the independent comparison density can predict squared error below $`4.6\cdot10^{-7}`$ against actual loss $`0.01`$.
+
 Family 947. [Both sides of a parity split](../branches/charging-a-parity-split-with-a-third-pinned-selector.md) gain rank through a pinned third selector. The [public procedure](../experiments/affine_projections_before_selecting_hidden_parity_defaults.py) and [literal controls](../experiments/check_a_third_pinned_selector_on_public_quadratic_rows.py) include both verdicts on $543$ and $804$ physical bits. [Connected blocks](../experiments/check_connected_parity_blocks_against_component_backdoor_depth.py) distinguish component depth from the hidden budget. [Lean](../lean/PayingForAThirdPinnedSelector.lean) checks the trigger sum and rank implications.
 
 Family 885. [Signed failure patterns](../branches/preparing-a-signed-witness-from-the-failure-pattern-alone.md) suffice for certainty on two overlapping examples. The [original clauses](../experiments/preparing_a_signed_witness_from_the_failure_pattern_alone.py) with extra guards give a strict separation from the raw-control preparation. [Lean](../lean/SignedFailureGram.lean) checks the hidden quadratic bound and its attaining values.

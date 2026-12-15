@@ -1,5 +1,7 @@
 # The entropy of the messages after a cubic challenge
 
+[Rare joint quantum memory](charging-wire-entropy-with-rare-joint-quantum-advice.md) can be charged by combining the true-state triangular cutoff with two orientations of an ordered product. This extension uses a separate comparison law only for those products.
+
 [Conditional information with a reference](information-received-after-a-late-cubic-parity-challenge.md) has the same order on independent uniform flags of full rank. The two directions of the coherent return have equal marginal entropy and can differ in conditional information.
 
 For the [late parity test](one-late-parity-of-the-cube-with-only-local-answers.md), allow any finite number of quantum messages **after** the challenge. Charge the marginal von Neumann entropy of each actual wire at each cut crossed. With spread $h$, bias $`\beta`$ and small input tails, this costs $`\Omega(\beta^2 h^2)`$ bits on retained runs. On independent uniform input flags a coherent return attains this order even for inverse-polynomial bias. The square is necessary. With messages allowed only **before** retention, the corresponding order on attempted runs is $`p\beta h^2`$ in the same polynomial regime.

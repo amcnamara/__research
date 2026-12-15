@@ -16747,3 +16747,8 @@ experiments/check_a_third_pinned_selector_on_public_quadratic_rows.py	947
 experiments/check_connected_parity_blocks_against_component_backdoor_depth.py	947
 decision/repairing-a-conflicting-pair-with-a-third-pinned-parity-selector	947
 passage/66125ef50e973447	947
+branches/charging-wire-entropy-with-rare-joint-quantum-advice.md	885
+experiments/signed_wire_cutoffs_on_retained_quantum_advice.py	885
+lean/WeightedWireOrientations.lean	885
+decision/charging-wire-entropy-in-the-presence-of-rare-joint-quantum-advice	885
+passage/922f41e123aa29f7	885

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:47 UTC · Entropy of the actual transmissions
+
+[Wire entropy](branches/charging-wire-entropy-with-rare-joint-quantum-advice.md) on the retained public parity task sums to at least $`(1/64-o(1))\beta^2 h^2`$ bits if the joint advance Holevo information is $`o(\beta h)`$ and $`\log_2(1/(p\beta))=o(h)`$. This allows more prior information than the earlier block simulation for the smaller receiver charge. At width $`4097`$ the wire bound exceeds $`0.04545`$ bits on an input where that simulation gives no positive price.
+
 ## December 15, 07:47 UTC · Three selectors at the hidden Horn deletion cost
 
 [The public parity search](branches/charging-a-parity-split-with-a-third-pinned-selector.md) now returns an original word or rules out all words when each endpoint component has at most three selectors and some hidden generating list has Horn deletion cost at most $k$. Two local affine probes suffice to justify the rank progress in the presence of a third pin. The search uses at most $3k$ binary splits along a path, with four proposals per node. This is a restricted witness algorithm. Both project objectives remain open.
