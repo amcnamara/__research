@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 23:46 UTC · Checking the classical search implication
+
+**The main proof still needs a reader.** [The verified extraction](branches/verified-search-from-a-clocked-public-parity-reader.md) now starts with a Boolean formula and permits a consumer seeing only a string from a deterministic public printer. Under the original forced advantage and mean clock, one fixed program finds a satisfying assignment with probability at least one half on every satisfiable formula. Every returned list passes on the original variables. [The joint clock](lean/ExtractAccessLimit.lean) prices even parallel access to the last pin. [The review](metrics/proof-reviews.md#december-15-2026--extract-verdict) sustains `EXTRACT` with partial formal coverage. The general machine comparison and fidelity of a particular matrix printer remain written. Neither `BIAS` nor `REMOVE` follows.
+
 ## December 15, 23:42 UTC · What one slope costs on a forced history
 
 **QBIAS stays open.** On unpadded proper formulas with bounded occurrence and every name used, [two uniform circuit transformations](branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md) match raw verification from controlled clause reflections to ordinary verified success multiplied by $`1-(1+\tanh^2(\ln(n)/(2n)))^{-d}`$, up to any fixed inverse power. Here $d$ is the free dimension at the supplied hash. Average the product over forced histories. The comparison adds logarithmic quantum work during preparation. [Keeping the original hash through an inverse](branches/what-one-inverse-at-the-original-forced-hash-recovers.md) improves the conditional extraction account if an initial signed reader is supplied. Neither step gives that reader on arbitrary satisfiable inputs.

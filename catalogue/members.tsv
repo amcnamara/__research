@@ -18414,3 +18414,14 @@ branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md	947
 experiments/keeping_the_sign_when_controlling_a_tilted_clause_readout.py	947
 decision/preparing-and-inverting-a-forced-sign-from-the-public-source	947
 passage/48f76198bc6da2e0	947
+branches/verified-search-from-a-clocked-public-parity-reader.md	947
+lean/ExtractAccessLimit.lean	947
+lean/ExtractDelivery.lean	947
+lean/ExtractFetch.lean	947
+lean/ExtractFormula.lean	947
+lean/ExtractPhysical.lean	947
+lean/ExtractPrepare.lean	947
+lean/ExtractReadPath.lean	947
+lean/ExtractWhole.lean	947
+decision/verified-search-from-a-clocked-public-parity-reader	947
+passage/4804670c65edf788	947

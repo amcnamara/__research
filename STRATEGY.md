@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 23:46 UTC · Pay for the original path before simulating it
+
+Use [the same clock](branches/verified-search-from-a-clocked-public-parity-reader.md#the-clock-on-an-adaptive-path) for a completed answer and correct delivery of each cell actually read. Bound its forced tail sum before simulating the public printer or expanding the address boxes. One [sequential writer](lean/ExtractWhole.lean) suffices for a consumer seeing only a prepared string. For a future bias test preserve the original conditional sign and the full header weights. The caller reads systematic tag positions through a residue extension and needs no supplied solution list.
+
 ## December 15, 23:42 UTC · Ask what fixes the origin of a parity reading
 
 A [second long-lived vector](branches/a-second-low-energy-vector-in-both-public-sign-tests.md) obstructs a fixed-angle accuracy target even in both printed sign tests. [Measured passes after elimination](branches/simulating-moving-clause-tests-after-eliminating-the-public-hash.md) with first rejection recorded permit a classical simulation on the stated sparse inputs. [Coherent reuse](branches/returning-from-a-neighbor-with-the-original-clause-reflections.md) avoids this restriction. The [controlled computation](branches/a-single-slope-and-logarithmic-quantum-work-for-the-public-sign.md) can run in the free data bits themselves. Focus on how a program extracts a direction from the **individual public signs** before resorting to compressed dynamics. Even the [exact comparison](branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md#a-local-inverse-square-root) still needs an ordinary computation with some verified output.

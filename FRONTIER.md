@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 23:46 UTC · What is left after the finite caller
+
+The [typed formula theorem](lean/ExtractFormula.lean) closes the finite composition question in `EXTRACT` for the stated cost model. Test a candidate `BIAS` reader against [the exact physical signature](branches/verified-search-from-a-clocked-public-parity-reader.md#a-reader-on-an-already-prepared-string) on each sufficiently large satisfiable ordered source. If only the final matrices are visible, specify the deterministic writer and the signed ordering it implements. The additional formal checks for that application are fidelity to the actual matrix pair and a bit-machine simulation. Neither check supplies the reader's signed correlation. Reserve the full verification label for closure of the wider interface.
+
 ## December 15, 23:42 UTC · Orienting the public sign without a common planted label
 
 On the [complete planted triples](branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md#with-relative-control), two clean sign conventions have identical averaged matrices. A controlled comparison reads the missing address on a large subspace. [Bare relative calls](branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md#keeping-the-same-geometry-but-hiding-the-relative-control) with arbitrary known compressed dynamics miss the required bias for some plants when the last program cannot inspect the clauses. The real reader sees those clauses. Can their signs supply a useful controlled parity on arbitrary satisfiable bounded-occurrence formulas where the forbidden triples have no given common orientation? Charge the grouping, its inverse and every failed verification on the original joint law.
