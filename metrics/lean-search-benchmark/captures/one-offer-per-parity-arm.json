@@ -1,0 +1,13 @@
+{
+  "id": "one-offer-per-parity-arm",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem armCharge {G C S : Type} (hidden live three : G → Prop)\n    (arm : G → S) (paid : C → Prop)\n    (u v : G → Option C) (val : G → Bool) (flip : C → G → Bool)\n    (spanValue : (∀ h, hidden h → val h = false) → ∀ g, val g = false)\n    (spanFlip : ∀ c, (∀ h, hidden h → flip c h = false) → ∀ g, flip c g = false)\n    (fixed : ∀ h, hidden h → ¬live h → val h = false ∧ ∀ c, flip c h = false)\n    (paired : ∀ h, hidden h → live h →\n      (∀ c, u h = some c ∨ v h = some c → paid c) ∧\n      (u h = v h → val h = false))\n    (oddFlip : ∀ g c, live g → (flip c g = true ↔ OddAt (u g) (v g) c))\n    (corner : ∀ g, live g → three g → val g = false →\n      ∃ c, paid c ∧ (u g = some c ∨ v g = some c))\n    (common : ∀ g h, arm g = arm h → live g → live h)\n    (outer : ∀ g, u g ≠ v g → ∃ h c, arm g = arm h ∧\n      OddAt (u h) (v h) c ∧ ¬paid c)\n    (inner : ∀ g c, u g = some c → v g = some c →\n      (∀ h, arm g = arm h → u h = v h) →\n      ∃ h d, arm g = arm h ∧ u h = some d ∧ v h = some d ∧ three h ∧ ¬paid d) :\n    (∀ g, val g = false) ∧ (∀ g, three g → ¬live g)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/searching-a-large-parity-block-with-small-rank-across-each-cut",
+    "captured_at": "2026-12-15T12:20:52+00:00",
+    "head": "fb366eb9c195d5e228b9fbcda096c3f8ecdc2e82"
+  }
+}
