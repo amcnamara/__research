@@ -1,0 +1,13 @@
+{
+  "id": "public-guard-distance",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For programmed right sides, nonzero perturbation e of weight w sends the systematic parity block to at least d-w nonzero guards, where d is the binary code distance. Prove that sparse invertibility corrections and foreign guard rows can spoil at most 2*w guards, and classify all surviving words exactly according to the even or odd total displacement when 3*w < d. Also verify the forbidden anchor signature.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-public-access-transfer-against-exact-forced-decisions",
+    "captured_at": "2026-12-15T22:26:53+00:00",
+    "head": "ef100da30c3b5207408df508f162fd6d935c2d39"
+  }
+}
