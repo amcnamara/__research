@@ -1,5 +1,7 @@
 # When returning the cubic tag costs half a bit
 
+[Allowing one parity after the return](what-one-action-parity-can-save-on-the-returned-tag.md) still costs half a bit at six when the nonzero physical spectral ratio is below five, with a two-fifths bound on unrestricted spectra.
+
 Use the [restored exchange at mask 641](the-price-of-reading-an-external-cubic-reference.md#the-true-reference-of-the-restored-swap), in either direction. The readout has an **external helper** holding the designated receiver references. This access is absent on the original line. Keep all work and allow arbitrary independent shared pure entanglement. Write $`C_f,C_r`$ for the incoming and reverse sums of $`I(E_0:M\mid Z)/2`$ in bits. Here $Z$ is the destination before that send and $`E_0`$ purifies the full two-party state.
 
 **Claim.** Send all feedback first and all forward messages second, with forward dimension product $`d\le7`$. Suppose the feedback leaves the helper no information about the active five-bit action at each fixed value of the exterior flags specified below. Require zero wrong answers and correct mass $`1/2`$. Then

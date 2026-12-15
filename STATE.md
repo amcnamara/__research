@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:43 UTC · Feedback with one possible parity
+
+[The external readout at mask 641](branches/what-one-action-parity-can-save-on-the-returned-tag.md) costs at least $`2/5`$ reverse bits when the helper can learn one active parity at fixed flags, all returns precede a six-dimensional delivery, and both the answer and forward charge are exact. Half a bit is optimal below physical spectral ratio five. An overlapping return at $`0.461017887`$ above the threshold still fails by block selection.
+
 ## December 15, 13:41 UTC · Producing count advice from membership
 
 [Without the count supplied](branches/acquiring-count-advice-before-the-public-history.md), a message carrying only count information has sharp expected preparation price $`\Theta(\min(\sqrt N,Tq^{3/2})(1+\max(0,H-3d)))`$ at growing $`H=\log_2(N/T^2)`$, with $`q=2^d`$ widths. The receiver retains both means at $T$ and a constant fraction of the informed verified score. This lower bound permits quantum messages but excludes location information.
