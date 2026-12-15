@@ -17124,3 +17124,8 @@ experiments/counting_early_verifier_queries_for_a_single_report_phase.py	885
 lean/CappedTrainingAngles.lean	885
 decision/counting-early-verifier-queries-for-a-single-report-phase	885
 passage/58f721bc0ebc88f9	885
+branches/when-small-receiver-information-lets-both-parties-stay-silent.md	885
+lean/OppositeStripCost.lean	885
+experiments/omitting_every_message_by_opposite_strip_shifts.py	885
+decision/removing-all-communication-when-receiver-information-tends-to-zero	885
+passage/0a38bce14f36140e	885

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:41 UTC · What controls the silent error?
+
+[An actual rare qubit](branches/when-small-receiver-information-lets-both-parties-stay-silent.md#a-positive-cost-that-forces-some-error) needs vector error of at least the square root of its information cost in any silent simulation. The sufficient estimate only decreases inversely with the logarithm up to another logarithmic factor. Can a quantitative comparison between the two local marginal channels on the reference narrow this gap? Test catalysts at zero cost separately. At fixed error one must already pay for coherent changes of Schmidt rank.
+
 ## December 15, 09:40 UTC · Separate rare verification from a small transition
 
 [One calculation with a hard cap](branches/counting-early-verifier-queries-for-a-single-report-phase.md#include-arbitrarily-small-flags) settles the cost in the success parameter at fixed positive squared transition size. It leaves their joint dependence open. A possible comparison is to prepare the flagged state first, then rotate between the verified subspace and a fitted word tensored with arbitrary work. Different angles can require different lengths. The final test still needs a report phase on fresh words.

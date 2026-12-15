@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:41 UTC · Zero messages at vanishing receiver information
+
+[Opposite shifts on one strip](branches/when-small-receiver-information-lets-both-parties-stay-silent.md) give a local simulation of the entire isometric output on its purification. If summed half receiver information tends to zero, vector error tends to zero independently of the number of sends. One simulator works for a convex family with the same upper bound. It approximately returns its extra entanglement. A zero-cost example rules out exact finite return and vanishing error with a flat catalyst. Local running time is unrestricted.
+
 ## December 15, 09:40 UTC · Charge each early query to the unchanged mixer
 
 [Training with coherent calls](branches/counting-early-verifier-queries-for-a-single-report-phase.md) gives at least $`\kappa/32768`$ raw verification probability with $`O(1/\sqrt{p\kappa})`$ early calls, counting inverses. Here $p$ lower bounds the original success and $`\kappa`$ the squared Frobenius norm of the verified transition. A connected signed example forces order $`1/\sqrt p`$ calls for constant success at $`\kappa=1`$ when only the oracle is given. Its public equality gate displays the required label.

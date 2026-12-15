@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:41 UTC · Carry the receiver comparison through local output
+
+Use [the no-message estimate](branches/when-small-receiver-information-lets-both-parties-stay-silent.md) to test a genuine advantage over all entangled strategies with no messages. Keep both players’ work and the entire purifying system until the overlap has been measured. The two matrix comparisons require a single operator in both orientations. One bound per pure input will not certify a common silent procedure. For possible dimension savings, test a coherent change of entanglement on a tag held by both players.
+
 ## December 15, 09:40 UTC · Prepare the normalized word before querying
 
 [Normalize the word from the first preparation](branches/counting-early-verifier-queries-for-a-single-report-phase.md#normalize-the-word-before-spending-a-query) without using the mixer. Amplify only the remaining flag, mixing a direct trial with a bounded random number of iterations. Keep the original norm inside the amplitude inequality. Its mean square costs at most the reciprocal of the fitted dimension, even though an individual flag can vanish.
