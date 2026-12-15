@@ -1,0 +1,13 @@
+{
+  "id": "from-a-true-half-erasure-to-sixty-four-labels",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "At a five-bit input of the masked swap, the receiver answers a label or abstains. Prove a finite 64-label converse for one-way helper traffic. If p_i is the conditional activation error at orientation i, q_i the idle false activation, then overall wrong-label probability w bounds the mean q_i, and required correct mass 1/2−s bounds the mean p_i. Charge replacing one full-rank payload by a Bell point at factor 16. Each pairwise root fidelity gets bounded by twice a square root, and the success on 64 equiprobable labels is at most d²/64. Deduce d≥8 for concrete sufficiently small errors. Keep the weighted false positives and denominators.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-the-external-reference-for-one-flagged-cubic-readout",
+    "captured_at": "2026-12-15T12:23:59+00:00",
+    "head": "abc333b8047d65220b10e96d088e1de14acb399a"
+  }
+}
