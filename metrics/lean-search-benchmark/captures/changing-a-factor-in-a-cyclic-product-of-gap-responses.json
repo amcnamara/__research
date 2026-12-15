@@ -1,0 +1,13 @@
+{
+  "id": "changing-a-factor-in-a-cyclic-product-of-gap-responses",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over three residues a nonzero gap determinant gives two independent local coefficient pairs. When two such choices occur in a cycle, find simultaneous choices avoiding equality of the two products. Check the short words and alignment of zero-sum intervals.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-one-exterior-trit-while-choosing-a-second-on-a-dense-ternary-chart",
+    "captured_at": "2026-12-15T12:39:05+00:00",
+    "head": "5e16e9c9e40dffc9176bb1ef13d0c0780f6e8f06"
+  }
+}
