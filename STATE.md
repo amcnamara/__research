@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:57 UTC · Weak answers with coherent skips
+
+[When the queried and skipped components can interfere](branches/a-weak-late-answer-after-skipped-queries-recombine.md), total mean active weight $`o(\beta^2 A)`$ still requires $`(1-o(1))r[1-H_2((1+\beta)/2)]`$ retained bits of information for one late answer. With no information this weight scale is sharp. Separate conditional lower bounds fail even on the signed controls. Two perfect answers there have conditional weights about $`0.00482`$ and $`2050`$ on the same $`4096`$ slots.
+
 ## December 15, 08:54 UTC · Charge one involution per primitive in an ordered quantum word
 
 [The fixed-cost involution bound](branches/charging-an-ordered-quantum-word-by-one-involution-per-call.md) requires more than one bit per 50,000 histories on average about the file for 99 percent success with one late invocation on the signed 64-pair control. A new test on 20,736 files confirmed the ordered argument with complex weights. The charge uses a hard cap.

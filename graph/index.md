@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Active query weight](../branches/a-weak-late-answer-after-skipped-queries-recombine.md) after coherent recombination has a sharp squared-bias scale for average cost. Opposite conditional costs can differ without bound. The conversion control starts with a blank auxiliary register and charges every active component.
+
 [The fixed-cost involution bound](../branches/charging-an-ordered-quantum-word-by-one-involution-per-call.md) conjugates a query involution to sharpen fixed-budget XOR and retained-memory prices on opposite arms. Family 947.
 
 Family 947. [Before counting a signed colour once](../branches/before-counting-a-signed-colour-once.md). Six signed trials isolate every untouched exterior clause by varying its three majority names. Growing examples need linear proof degree for a rejection which costs degree two on the exact-one rows.

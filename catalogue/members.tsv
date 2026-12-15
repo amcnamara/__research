@@ -16968,3 +16968,9 @@ experiments/contracting_a_signed_query_word_before_averaging_any_slots.py	947
 lean/CostOfAnInvolutiveQuery.lean	947
 decision/charging-an-ordered-quantum-word-by-one-involution-per-call	947
 passage/0074067580bb4cbb	947
+branches/a-weak-late-answer-after-skipped-queries-recombine.md	947
+experiments/prefix_energy_of_a_recombined_late_query.py	947
+lean/RecombinedQueryEnergy.lean	947
+experiments/check_active_query_weights_on_late_signed_histories.py	947
+decision/charging-recombined-query-amplitudes-after-preparing-a-late-answer	947
+passage/7444f4bae73780bf	947

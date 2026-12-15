@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:57 UTC · Asymmetric costs with prior information
+
+[Without input-dependent memory](branches/a-weak-late-answer-after-skipped-queries-recombine.md#what-two-different-costs-can-hide) the geometric mean of the two forced query weights is at least $`\beta^2 A/4`$. Repeated controlled phases trade one conditional weight against the other. Decide whether the geometric lower bound survives $`o(r\beta^2)`$ information even when one side has no useful upper limit.
+
 ## December 15, 08:54 UTC · Charge one involution per primitive in an ordered quantum word
 
 [The fixed-cost involution bound](branches/charging-an-ordered-quantum-word-by-one-involution-per-call.md) preserves the common-law calculation on opposite signed arms. A single query returning a parity of two histories defeats exact vanishing. The improvement still needs each primitive address to read one history and leaves unrestricted witness access open.
