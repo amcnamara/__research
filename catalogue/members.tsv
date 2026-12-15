@@ -18388,3 +18388,11 @@ experiments/keeping_one_solution_by_deleting_a_single_pair_pattern.py	947
 experiments/when_a_binary_test_picks_the_last_ternary_release.py	947
 lean/DeletingOneMeasuredPair.lean	947
 lean/ParityOfPairedReleases.lean	947
+branches/how-exact-literals-change-the-cost-of-sampling-sat-rows.md	040
+branches/which-shared-gates-meet-every-accepting-proof.md	040
+experiments/cutting_every_accepting_certificate_in_shared_elimination.py	040
+experiments/matching_random_shares_on_genuine_sat_permissions.py	040
+lean/ActiveLossOnFewNegativeMatches.lean	040
+lean/ChoosingOneAcceptingCertificate.lean	040
+decision/dec15-shared-accepting-proofs	040
+passage/50e3ef3e6f37a1e7	040

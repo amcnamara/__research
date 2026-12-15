@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 23:42 UTC · Preserve the circuit and price the final decision
+
+For [SIZE](OBLIGATIONS.md) allow a shared circuit to accept extra inputs. Test whether deleting every name with empty negative trace still leaves some genuine positive. [The pruning identity](branches/which-shared-gates-meet-every-accepting-proof.md#a-direct-decision-circuit) charges at most two copies of the original binary computation. Require a proof that the surviving positives exist independently of the desired hardness. A bound with unrestricted final [pairs of computed signals](branches/choosing-a-distribution-after-seeing-every-gate.md#what-the-fully-adaptive-rule-prices) can lose an almost quadratic factor at a fixed budget. Charge that layer before comparing to circuit size. Exclude [artificial changes to maximal negatives](branches/why-the-active-count-needs-the-right-sat-labels.md) even when every affirmative example and every affine test is correct.
+
 ## December 15, 23:42 UTC · Test a deletion against the entire current formula
 
 Keep the [binary history of prohibitions](branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md) separate from the original source constraints. Use binary satisfiability to list scarce extensions and peel the graph on pairs exhibiting all four patterns. If each removed vertex has at most $d$ later neighbours, at most $`1+H2^d`$ targets remain on $H$ bits. This gives a polynomial stopping test for $`d=O(\log H)`$. When peeling stalls, expose earlier words at each full pair. A decision must account for the source clauses and the history together. [Importing previous rejections](branches/which-earlier-polynomial-answers-survive-the-last-request.md) within the proved degree limits still permits false targets.

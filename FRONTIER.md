@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 23:42 UTC · Which unsatisfiable inputs support a true computation?
+
+The [open gate test](branches/which-shared-gates-meet-every-accepting-proof.md#the-remaining-sat-test-and-a-clean-replay) permits a separate unsatisfiable input for each name in one accepting proof. No method yet supplies that proof for arbitrary polynomial circuits covering SAT. A proposed fixed active law must survive the [one-sided tests](branches/charging-only-true-gates-on-sat-permissions.md) including actual elimination followed by repeated verification. The [three-share comparison](branches/how-exact-literals-change-the-cost-of-sampling-sat-rows.md) gets a sharp gap between weak and exact private lists on genuine rows only **under** circuit hardness at the old length. It cannot justify that hypothesis. The [exponential cost of selecting a law](branches/how-many-distributions-are-needed-to-count-boolean-gates.md) concerns ordinary losses on all candidates before semantic simplification. A false gate in that test supplies no active loss.
+
 ## December 15, 23:42 UTC · Can the clauses identify one safe prohibition?
 
 In the [pair test](branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md), the eligible graph has minimum degree greater than a chosen logarithmic cutoff. At each full pair, every pattern has many actual lifts after any one release is removed. Can a deterministic polynomial procedure select one eligible pair and one pattern it can discard while preserving at least one true extension? Count all preprocessing and repeated calls, including timeouts on dead histories. Opposite forced values can have identical relaxed target sets. [Local support](branches/when-every-small-view-of-a-false-trial-still-extends.md) and [binary tests on the earlier words](branches/when-one-binary-question-picks-out-a-ternary-release.md) have distinct limits. Neither result excludes a procedure that uses the public source directly.
