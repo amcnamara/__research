@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:43 UTC · Which outputs can we reach uniformly?
+
+[The uniform posterior implication](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) covers a supplied circuit's own output law. Resolve whether a given public choice can be made typical, keeping quantitative track of the output probability. Distinguish an approximate sample from a guaranteed answer on an arbitrary satisfiable circuit. Test computational zero knowledge separately when only the simulator has a known sampler.
+
 ## December 15, 13:43 UTC · Which return spectra really help?
 
 [The six-dimensional feedback comparison](branches/what-one-action-parity-can-save-on-the-returned-tag.md) leaves a reverse interval $`[0.4,0.5]`$ for arbitrary spectra. Can overlapping sufficient blocks of the two different pairs hide a shared component from the other parity's decoder? Keep all physical work and the actual receiver reference.

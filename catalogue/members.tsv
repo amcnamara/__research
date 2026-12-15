@@ -18070,3 +18070,8 @@ experiments/whitening_the_other_parity_after_a_tag_return.py	885
 lean/WhiteningTheOtherParity.lean	885
 decision/allowing-one-action-parity-in-the-restored-tag-feedback	885
 passage/8ba372f3ed028267	885
+branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md	947
+experiments/training_on_the_first_failed_hash.py	947
+lean/FirstMissedHash.lean	947
+decision/training-a-uniform-witness-search-from-a-pair-pruner	947
+passage/65f45991478c4c85	947

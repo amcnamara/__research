@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One fixed preimage from each nonempty cell](training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md#checks) can change the distance on two small circuits from three quarters to one. The planted retrieval identity charges this bias against the probability that the decoder misses the particular seed.
+
 [A rare list of actual positions](acquiring-count-advice-before-the-public-history.md#what-changes-when-locations-can-be-sent) serves all counts through any fixed constant with sender cost of order at most $`T\sqrt q`$ in the sparse regime. A message conveying the count alone can require order $`Tq^{3/2}`$ even on two such levels.
 
 [The two forbidden matching subsets](when-every-shorter-list-of-ternary-readings-extends.md) have size $`n/2-O(\sqrt n)`$ with all pairs attainable. Different successful lists force independent pattern bits in disjoint groups of eight columns, so polynomially many predetermined patterns with sublinear changes cannot cover all successful lists.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:43 UTC · A uniform consequence of beating half on two witnesses
+
+[Training on the first failed hash](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) turns a uniform inverse-polynomial advantage above half into a uniform sampler of generating seeds for every given Boolean circuit, with arbitrary inverse-polynomial joint accuracy over its own outputs. Thus the hypothesis implies SZK equals BPP. The same conclusion follows under the stated uniform affine-list or logarithmic pruning guarantees. No such pruner is supplied. Rare prescribed outputs still escape the average.
+
 ## December 15, 13:43 UTC · Feedback with one possible parity
 
 [The external readout at mask 641](branches/what-one-action-parity-can-save-on-the-returned-tag.md) costs at least $`2/5`$ reverse bits when the helper can learn one active parity at fixed flags, all returns precede a six-dimensional delivery, and both the answer and forward charge are exact. Half a bit is optimal below physical spectral ratio five. An overlapping return at $`0.461017887`$ above the threshold still fails by block selection.

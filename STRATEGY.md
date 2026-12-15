@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:43 UTC · Detect training errors without knowing the count
+
+[At each training attempt](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md#how-to-supply-those-examples-uniformly), take the highest width with an ordinary verified hit as a lower endpoint. Scan down to it with the planted seed and stop at the first failure. A successful planted retrieval at the unknown safe width is unlikely to coexist with no ordinary hit there. Appending a new fixed parity rule increases the sum of retrieval probabilities across widths. Reuse the endpoint test at deployment to sample the conditional seed.
+
 ## December 15, 13:43 UTC · Reserve space for the opposite parity
 
 [Select on one preserved pair only](branches/what-one-action-parity-can-save-on-the-returned-tag.md#how-much-room-remains-for-the-other-parity). The other parity's states may lose orthogonality on projection. Their original supports are orthogonal, and whitening the physical marginal forces overlap with the remaining dimensions. The angular threshold is tight as a subspace inequality.
