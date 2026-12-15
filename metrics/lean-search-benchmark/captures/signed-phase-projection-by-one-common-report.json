@@ -1,0 +1,13 @@
+{
+  "id": "signed-phase-projection-by-one-common-report",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given two unit vectors x and y in a real inner product space and a common unit vector a, prove that replacing x and y by complex phases with real parts ⟪a,x⟫ and ⟪a,y⟫ and opposite signs of the imaginary part never increases their real inner product. Prove both phases have unit length. Use the precise inequality needed on every edge of the failure-report graph.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-when-scalar-phases-suffice-for-independent-signed-reports",
+    "captured_at": "2026-12-15T07:50:46+00:00",
+    "head": "a024750d7e20300e708fa2f3ccd0ee64066ab334"
+  }
+}
