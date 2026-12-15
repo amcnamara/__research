@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:43 UTC · Test when the core is determined by its second moments
+
+[The pair calculation on the two finite pieces](branches/when-two-moments-force-every-choice-in-a-girth-replacement.md) forces the internal assignment at girths eight and ten by degree-two equations over every field. In both cases the impossible middle choice of the 39-edge example still has a nonnegative pair table and supported signed integer witnesses on all its conditional rows. Products on different pieces distinguish signed arrays without support.
+
 ## December 15, 08:40 UTC · One shared qubit preserves all product sector weights
 
 [Multiplying local quaternions](branches/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs.md) preserves even the norms at every individual transformed address. Three coins then select a phase and mixer with at least a quarter of the product preparation’s raw verified success on average. This includes products of the nine-row cells where separate scalar phases lose an exponential fraction. The construction uses the known word.

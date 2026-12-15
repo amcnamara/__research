@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:43 UTC · Test when the core is determined by its second moments
+
+[The pair calculation on the two finite pieces](branches/when-two-moments-force-every-choice-in-a-girth-replacement.md) uses a six-dimensional kernel and 21 symmetric coefficients. Their integer restrictions have maximal minors of gcd one for both finite socket lists. At any fixed girth use port restriction and expand complemented choices against an incident row to transfer nonnegative and supported signed moments. The unrestricted source problem remains open.
+
 ## December 15, 08:40 UTC · Charge the normalized control columns and the random projection
 
 [The shared projection](branches/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs.md#arbitrary-work-dimension-with-supplied-tensor-trains) keeps inverse-polynomial raw success on supplied tensor trains for both sides of a signed verification amplitude. Write the mixing weights as a unit vector and compare before and after clipping by Walsh orthogonality. This avoids a sum of absolute entry errors over exponentially many labels. Efficient synthesis still requires the conditional row and a verified output.

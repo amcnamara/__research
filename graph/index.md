@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The pair calculation on the two finite pieces](../branches/when-two-moments-force-every-choice-in-a-girth-replacement.md) compares prescribed-girth matchings by their truncated moment arrays. The finite pair maps are injective with support. Mixed signed moments alone have a free top order. Family 947.
+
 Family 885. [Joint phase rounding](../branches/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs.md) uses four real coordinates across arbitrary products of one-qubit cells. [Signed transfers](../experiments/rounding_joint_report_work_to_one_phase_on_growing_signed_inputs.py) include 1,686 clauses on 650 sites. [Lean](../lean/RoundingSharedReports.lean) checks the product norm and the clipping budget. The output rule currently uses a known successful word.
 
 Family 885. [A uniform but dependent cubic question](../branches/when-a-uniform-cubic-question-is-correlated-with-the-private-input.md), [joint input test](../experiments/a_uniform_cubic_mask_correlated_with_two_private_inputs.py) and [two-moment inequality](../lean/JointCubicQuestion.lean). At acceptance $`3/256`$ the full joint information was $`0.0006251`$ bits versus the silent threshold $`0.003259`$.

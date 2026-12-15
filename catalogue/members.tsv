@@ -16914,3 +16914,10 @@ experiments/rounding_joint_report_work_to_one_phase_on_growing_signed_inputs.py	
 lean/RoundingSharedReports.lean	885
 decision/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs	885
 passage/8bed19c2ac47e7d7	885
+branches/when-two-moments-force-every-choice-in-a-girth-replacement.md	947
+experiments/condition_on_each_colour_of_the_frozen_matching_core.py	947
+experiments/check_when_two_moments_force_every_internal_entry.py	947
+experiments/lifting_a_false_pin_with_signed_pairs_through_both_girth_caps.py	947
+lean/FreezingSymmetricPairTables.lean	947
+decision/when-two-moments-force-every-choice-in-a-girth-replacement	947
+passage/ae0278b32cc0a905	947

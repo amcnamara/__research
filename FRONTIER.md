@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:43 UTC · Test when the core is determined by its second moments
+
+[The pair calculation on the two finite pieces](branches/when-two-moments-force-every-choice-in-a-girth-replacement.md) carries the pinned separation through every fixed even incidence girth from eight up, including the stronger test on every conditional row and the degree-three rejection. The visible boundary cuts remain. The finite rank test leaves rigidity at larger girths undecided.
+
 ## December 15, 08:40 UTC · Limits of the full report work separation
 
 [The rounded preparations](branches/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs.md) handle growing products of explicit qubit cells and simultaneous tensor trains supplied on both sides. The table-only guarantee uses real Grothendieck. On 645 and 650 sites the actual phase menus had mean success above $0.77$. Direct solving was cheaper. Acquiring suitable rows from a general mixer and avoiding the known answer remain distinct tasks.
