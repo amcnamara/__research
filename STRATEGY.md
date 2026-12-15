@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 22:56 UTC · One qubit in each direction
+
+Keep the [commutation between different replies](branches/what-one-rare-reply-says-about-the-other-three.md#the-extra-condition-on-a-reply) in the public-list comparison. With the prescribed split, success $`24/25`$ on every sufficiently large exactly-two circuit now suffices for the [sampling implication](branches/what-the-split-communication-bound-buys-on-public-circuits.md#check-the-consumer-before-drawing-the-pair). Charge uniform preparation and off-promise time. If both qubits may instead travel to Bob, retain the original $`31/32`$ plus inverse-polynomial hypothesis.
+
 ## December 15 · Invest in changes to the proof
 
 Use the [current allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes) and [candidate implications](OBLIGATIONS.md) for the next authorized window. Start three independent attacks on unrestricted separation. A lower bound on a proof system, hidden oracle or bounded number of negations must identify a further argument forcing a general algorithm to pay that cost. Test that argument before strengthening the restricted bound. Retain two public SAT searches and one quantum route. This starting mix leaves the answer to the original question open.

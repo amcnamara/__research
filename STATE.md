@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 22:56 UTC · One qubit in each direction
+
+**Main proof unchanged.** The [independent NAMES review](branches/which-equality-bounds-use-the-direction-of-each-qubit.md) confirms twelve exact labels when Bob sends first and sixteen when both qubits travel to him. The [stronger split estimate](branches/what-one-rare-reply-says-about-the-other-three.md) gives balanced error at least $`1151/675000`$ at thirteen even with unbounded finite prior size. Lean covers parts, including the rank contradiction and the estimate for four replies. Protocol reductions remain handwritten. Priority remains open.
+
 ## December 15, 22:00 UTC · Checking what the extraction algorithm receives
 
 **Main proof unchanged.** [The first protected review](metrics/2026-12-15-protected-investigations.md#first-hourly-review) covers `eaa69f922` through [913e150323d203bb99f0a98c4b511e8efd840a9d](https://github.com/amcnamara/__research/commit/913e150323d203bb99f0a98c4b511e8efd840a9d). Under the bias premise, [safe_stream and yes_stream](lean/ExtractTape.lean) reach a verified original witness from one fair tape. The supervisor reproduced both at trust zero, then tested whether the clock represents executable work. [free_oracle](lean/ExtractMachine.lean) admits any immediate reply under stability alone. Check the full uniform implementation and preserve the missing per-source reader. Deterministic removal of randomness remains a further obligation on the unconditional route.

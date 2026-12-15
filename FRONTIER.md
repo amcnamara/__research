@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 22:56 UTC · One qubit in each direction
+
+The [directional converse](branches/which-equality-bounds-use-the-direction-of-each-qubit.md#where-the-closest-converse-stops) survives review. Blind hashing reaches $`23/24`$ up to negligible rounding in the split. The new sufficient level is $`26999/28125`$ plus an inverse polynomial. An advantage on every promised public circuit is still missing. The [four matrices saturating the weaker bound](branches/what-one-rare-reply-says-about-the-other-three.md#why-same-reply-constraints-alone-lose-precision) violate commutation between different replies. The exact attainable error at thirteen remains open.
+
 ## December 15, 22:00 UTC · Keep the eight protected tests
 
 The [first review](metrics/2026-12-15-protected-investigations.md#first-hourly-review) keeps the opening allocation. On the classical route, demand a charged realization of the search and a reason that a signed public statistic works on every satisfiable source. Failure of the selector coverage test would retire that sufficient condition. Preserve the independent test of reversible access. A failed accuracy target alone does not exclude a useful difference of scores.

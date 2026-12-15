@@ -18268,3 +18268,11 @@ branches/why-fixing-the-payload-growth-in-advance-can-fail.md	2245
 experiments/check_adaptive_padded_column_bounds.py	2245
 decision/one-fixed-verifier-that-waits-for-an-actual-error	2245
 passage/6596f394127f2577	2245
+branches/a-cubic-bound-for-the-four-replies-to-an-equality-test.md	947
+lean/ReplyCubic.lean	947
+branches/what-the-split-communication-bound-buys-on-public-circuits.md	947
+branches/which-equality-bounds-use-the-direction-of-each-qubit.md	947
+branches/what-one-rare-reply-says-about-the-other-three.md	947
+lean/CrossReplyEstimate.lean	947
+decision/checking-whether-earlier-interactive-equality-bounds-exclude-thirteen	947
+passage/15e4c926c5c28b8d	947
