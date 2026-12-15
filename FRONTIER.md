@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:15 UTC · Which flags can select an answer
+
+[One-sided disclosure](branches/what-one-site-knows-about-the-partner-in-a-signed-exchange.md) is priced for the signed exchange. On the ordinary [late cubic question](branches/pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md), a shared random pad and its sum with the cube hide everything locally and answer every parity without messages. Keep the joint prior there. If a protocol itself declares success, charge all attempts and check the actual states on which the receiver and verifier act.
+
 ## December 15, 08:13 UTC · Keeping the entire signed pattern can remove a work gain
 
 [The 24-clause and 27-clause inputs](branches/retaining-work-on-the-actual-count-of-failed-signed-clauses.md#the-signed-inputs) have strict one-qubit advantages when only the unweighted total is available. Scalar phases are optimal on their full failure vectors. Both comparisons use a single tested site and the same unrestricted final unitary within each target sector. The optional growing control adds padding and leaves the gap constant.

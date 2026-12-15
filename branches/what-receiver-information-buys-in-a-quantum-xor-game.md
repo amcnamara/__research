@@ -1,5 +1,7 @@
 # What receiver information buys in a quantum XOR game
 
+[The signed exchange with partner memory](what-one-site-knows-about-the-partner-in-a-signed-exchange.md) gives a local prior charge that still applies when entangled bias alone leaves the cost open.
+
 December 15, 2026. Corollary of [the two rotations](approximating-an-interactive-protocol-by-rotating-the-two-directions.md), `2309efa08`, for `charging-receiver-information-by-two-modular-rotations-of-the-sent-registers`. Family 885.
 
 ## One execution with quantum questions

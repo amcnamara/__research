@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:15 UTC · A measurement on the local prior
+
+[Bound a single exchange block](branches/what-one-site-knows-about-the-partner-in-a-signed-exchange.md#the-block-on-one-side) by the row of one factorization. Apply a bounded increasing matrix function to the row squares. Compare the resulting operator on the true marginal and on the average at the same local index. Clipping eigenvalues at one need not preserve the needed matrix order.
+
 ## December 15, 08:13 UTC · Count edges from actual flips of a target
 
 [Three weighted triangles](branches/retaining-work-on-the-actual-count-of-failed-signed-clauses.md#sharp-vector-value-and-a-certified-scalar-deficit) force three independent directions at the optimum. Each edge weight counts actual control addresses giving that pair of failure totals. A single qubit stores three real coordinates. One complex phase has only two. The solver verifies both sign orientations and undoes both erasures.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:15 UTC · The partner information at one site
+
+[Signed quantum exchange](branches/what-one-site-knows-about-the-partner-in-a-signed-exchange.md) at dimension $`2^n`$ needs order $`\beta^2 n`$ receiver bits if $`\log_2(1/\beta)=o(n)`$ and one site's prior information about its partner given the local index is below a fixed fraction of $`\beta n`$. This allows the two memories jointly to determine the whole pair. At the threshold, revealing the difference to both sites on a fraction $`\beta`$ of trials suffices without messages.
+
 ## December 15, 08:13 UTC · A strict work advantage from one unweighted count
 
 [On seven original sites](branches/retaining-work-on-the-actual-count-of-failed-signed-clauses.md) a phase chosen from the number of failed clauses gives at most $0.977433915279$ raw success. One retained qubit gives $0.977458174706$. Three occurrences of one target sign and seven distinct counts are necessary, and the 24-clause case attains both minima. The same signed inputs are easier with full reports. Direct enumeration of the seven sites already finds the solution.
