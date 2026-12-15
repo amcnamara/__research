@@ -1,0 +1,13 @@
+{
+  "id": "counting-a-red-perfect-matching-through-the-two-spare-pools",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For t chosen red edges, two active slots per chosen edge, r and b available slots, and a, c, s private red, private blue and shared idle obligations with exact total, prove existence of a split of s meeting both capacities iff r - a - s ≤ 2t ≤ r - a. Separately show that paired disjoint even right counts on two slots force the same usage on both.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-signed-witness-with-two-shared-spare-pools",
+    "captured_at": "2026-12-15T07:31:25+00:00",
+    "head": "30eeba3ee864456af566b309ab14c024633f419e"
+  }
+}
