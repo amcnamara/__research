@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two options on a cycle with three negative links](../branches/two-restored-options-on-a-cycle-with-three-reversed-links.md) remove the split in degree three. Every scalar slope together still requires degree four on a growing subfamily.
+
 Family 947. [Three reversed readings](../branches/which-three-reversed-ternary-values-must-stay-nonzero.md) include an unavoidable nonzero triple, a movable one, and a signed witness through an inserted switch torus.
 
 Family 947. [A public verifier with passive examples](../branches/passive-parity-examples-with-the-verifier-in-view.md) separates ordinary affine label simulation from the coded source, checking all $65536$ small mask tables. The fresh hash matters even on easily solved sources with many witnesses. No general noisy parity reduction is supplied.

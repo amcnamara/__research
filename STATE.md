@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:39 UTC · Two options on a cycle with three negative links
+
+[Two options on a cycle with three negative links](branches/two-restored-options-on-a-cycle-with-three-reversed-links.md) give exact native degree three versus four on signed clauses. Even when every internal scalar is supplied a cubic probe can miss. The successful pair comes from the two minimum triples containing the actual request.
+
 ## December 15, 11:37 UTC · Three compulsory equal deviations
 
 [All minimum triples](branches/which-three-reversed-ternary-values-must-stay-nonzero.md) can be tested together. On a 720-clause request the sole exterior word makes all three reversals nonzero, even after any minimum switching. This remains true when two links are routed through a growing switch torus. Both output orders work and require different minimum supports.

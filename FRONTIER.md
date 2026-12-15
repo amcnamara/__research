@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:39 UTC · Two options on a cycle with three negative links
+
+[Two options on a cycle with three negative links](branches/two-restored-options-on-a-cycle-with-three-reversed-links.md) restore an unsplit cubic proof. Can a single signed request survive after retaining every native indicator, even though both branches at one minimum triple refute cubically? Keep the explicit boundary reader as the direct decision control.
+
 ## December 15, 11:37 UTC · Reading without a common centre
 
 [The simultaneous support test](branches/which-three-reversed-ternary-values-must-stay-nonzero.md) uses a centre that satisfies every local equality. When none exists, changing frames can move the offsets. Determine which actual ternary readings survive on the original signed print, even when conservation permits all three.

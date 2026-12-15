@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:39 UTC · Two options on a cycle with three negative links
+
+[Two options on a cycle with three negative links](branches/two-restored-options-on-a-cycle-with-three-reversed-links.md) let a proof alternate two affine coefficients. The three negative readings sum to zero, making the bit for distinct values affine in original options. One such bit alone can leave both cubic branch refutations invisible at the root.
+
 ## December 15, 11:37 UTC · Test every minimum switching
 
 [Collect the union of the minimum triples](branches/which-three-reversed-ternary-values-must-stay-nonzero.md) before deciding that an equal nonzero triple is unavoidable. A single bit in the boundary table tracks that union. For a recovered two-colour region, route after checking its unordered pair on the core. The two assignments along the longer and shorter routes can both pass the requested literal.
