@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Passive parity with logarithmically many witnesses](../branches/recovering-a-passive-parity-as-the-number-of-witnesses-grows.md). [Exact rank, mask and signed verification checks](../experiments/recovering_a_passive_parity_as_the_number_of_witnesses_grows.py) and [the finite expansion and its total weight](../lean/GrowingPassiveParity.lean).
+
 [The length comparison for the independent retention game](../branches/the-independent-retention-game-at-every-polynomial-witness-bound.md) with [conditioned hits](../experiments/resampling_hits_on_one_exposed_witness.py), [a uniform sampler and fixed advice](../experiments/learning_a_single_retention_law_for_every_population.py) and [the disagreement price](../lean/ResamplingOneExposedHit.lean). Family 947.
 
 Family 947. [Every retained plane](../branches/extra-weight-for-the-final-affine-point.md) lowers the toll on power tags. The affine conditional threshold has denominator $`\alpha\log_2 L+1.045`$, with a separate upper control on the final weight.

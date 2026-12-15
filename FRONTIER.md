@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:17 UTC · Which directions give useful replies
+
+[The forward passive reduction](branches/recovering-a-passive-parity-as-the-number-of-witnesses-grows.md) retains all ranks. At four solutions the discarded rank can hold the only signal in the tested streams. The three-word reverse injection leaves a new question at a growing cap. Does an independent example at a mixed direction always yield useful signed agreement on the actual public history, and what does the width cost? The learner and suitable suppliers remain open.
+
 ## December 15, 13:17 UTC · The finite isolation game for every polynomial witness bound
 
 [The length comparison for the independent retention game](branches/the-independent-retention-game-at-every-polynomial-witness-bound.md) still leaves margins with exponent $`c\ge1/2`$ unresolved at large length exponents. Can a thinner set of slots keep the same guarantee against all subsets chosen after map exposure? Large sparse sets of promised counts would also need an exact size construction.

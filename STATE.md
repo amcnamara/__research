@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:17 UTC · Passive parity through logarithmic witness counts
+
+[One passive reply](branches/recovering-a-passive-parity-as-the-number-of-witnesses-grows.md) suffices per uniform example with a logarithmic cap $K$ on the true solution count. Among $`K^2`$ streams there is a direction decoding an original witness with coefficient at least $`3c/(32qK2^{K-1})`$ for forced sign agreement $c$ and $q$ possible widths. The learner for parity with independent classification errors remains an external premise.
+
 ## December 15, 13:17 UTC · The finite isolation game for every polynomial witness bound
 
 [The length comparison for the independent retention game](branches/the-independent-retention-game-at-every-polynomial-witness-bound.md) on counts $1$ through $`\lfloor L^\alpha\rfloor`$ has a uniform polynomial-time sampler to every inverse-polynomial precision. At fixed $`\alpha\ge1`$, beating its value by $`L^{-c}`$ with $`0\lt c\lt1/2`$ on every sufficiently large circuit length $L$ implies $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. This covers singleton selection and forcing a fresh odd-power parity.

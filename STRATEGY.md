@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:17 UTC · Average row spaces of each rank
+
+[Normalize the row basis](branches/recovering-a-passive-parity-as-the-number-of-witnesses-grows.md#pool-row-spaces-at-fixed-rank) to give either zero right-side sign or one designated column. Conditional on rank the random frame has the same law for every space. Taking every frame of that rank avoids paying for individual subspaces. This extends the signed three-word procedure to affine dependencies on growing inputs.
+
 ## December 15, 13:17 UTC · The finite isolation game for every polynomial witness bound
 
 [The length comparison for the independent retention game](branches/the-independent-retention-game-at-every-polynomial-witness-bound.md) keeps both population ranges on the same public graph. After exposing all source slots and maps, redraw only the hits at one prescribed tag. For a high retained mean it suffices to test a subcollection with logarithmic mean. The full population tail uses fresh maps before exposure.
