@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [An imperfect product sign](../branches/two-forward-runs-charge-an-imperfect-cubic-reply.md), [two forward and one reversed wire comparison](../experiments/paying_for_one_more_sign_when_a_cubic_reply_can_err.py), [charge algebra](../lean/NoisyCubicForward.lean). On mask $`45`$, translation gives the same $`16/15`$ density factor for either parity inside its true noise class.
+
 Family 947. [The entropy of a rare activation sector](../branches/when-the-erased-activation-sector-has-vanishing-weight.md) controls the very weak parity regime. The same compression preserves both actual and reference leakage.
 
 Family 947. [Two selectors and a shared site](../branches/two-parity-selectors-and-one-shared-passive-site.md) gives a [binary phase solver](../experiments/six_trigger_contacts_with_one_shared_passive_site.py) and an exact 3-SAT construction for original words under one deletion per component. [Lean](../lean/SixTriggersWithOnePassive.lean) checks the local signal. [Receiver tests](../experiments/check_binary_phases_and_shared_passive_inputs.py) read both verdicts on each side of the comparison.

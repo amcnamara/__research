@@ -17222,3 +17222,8 @@ lean/RareActivationSector.lean	947
 experiments/check_erasing_one_sign_at_vanishing_parity_bias.py	947
 decision/pricing-one-sided-erasure-at-exponentially-small-parity-bias	947
 passage/2c741113fd57bbac	947
+branches/two-forward-runs-charge-an-imperfect-cubic-reply.md	885
+lean/NoisyCubicForward.lean	885
+experiments/paying_for_one_more_sign_when_a_cubic_reply_can_err.py	885
+decision/charging-limited-rounds-when-a-noisy-cubic-reply-may-err	885
+passage/909217563eecdd55	885

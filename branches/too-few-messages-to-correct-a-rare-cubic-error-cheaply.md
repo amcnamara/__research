@@ -1,5 +1,7 @@
 # Too few messages to correct a rare cubic error cheaply
 
+[The same order holds at mean error below the silent rate by any fixed fraction](two-forward-runs-charge-an-imperfect-cubic-reply.md). The output comparison uses two forward runs because an imperfect correction can change the cost of the reversed wires.
+
 The [fully supported classical record](correcting-a-fully-supported-noisy-cubic-answer.md#registers-and-protocol) permits a cheap exact reply when its noise is very small. How many actual deliveries does that require? The answer changes even if each message register can be arbitrarily large.
 
 Fix $h$ independent fair bits, in order on a line, and use them as the variable coordinates of $w$ with leading coordinate one in $`\mathbb F_{2^{h+1}}`$. A public uniform binary functional $a$ asks for $`S=(-1)^{a(w^3)}`$. The first site has both a fair pad $U$ and $`T=USZ`$, with independent noise $`\Pr[Z=-1]=q`$, $`0\lt q\le1/2`$. The private sites emit signs whose product must equal $S$ exactly. There is no rejection. Each public mask has a fixed schedule, arbitrary finite work, local isometries with environments retained, and arbitrary prior entanglement independent of the private data. Grant exact local gates. Count at most $`t\ge1`$ actual messages per cut in total, counting both directions and every crossing.

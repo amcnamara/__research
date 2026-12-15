@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:06 UTC · Different optimal deliveries along one line
+
+[The parity-orbit comparison](branches/two-forward-runs-charge-an-imperfect-cubic-reply.md#randomizing-the-rare-input) covers mean error bounded away from the silent rate by a fixed fraction. For a different record, the [tagged exchange](branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md#the-whole-line), compare a single physical schedule with the sum of the individual cut optima when the preferred direction changes inside the line.
+
 ## December 15, 10:02 UTC · Distinguish entropy from physical storage
 
 [The positive reference](branches/when-the-erased-activation-sector-has-vanishing-weight.md#received-signs-and-numerical-controls) retains a sixteenth of the actual coherence on five hidden bits. The signed reader needs $20$ slots and a large state space even when its information is tiny. Compare a hard memory limit separately.

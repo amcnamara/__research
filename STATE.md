@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:06 UTC · An occasional error preserves the cubic message cost
+
+[The same noisy record](branches/two-forward-runs-charge-an-imperfect-cubic-reply.md) still costs $`\Omega_c(h^2\sqrt q)`$ with unrestricted interaction at mean error $`\epsilon\le c q`$ for any fixed $`0\le c\lt1`$. The [preprint AND bound](https://arxiv.org/pdf/2609.39328v2#page=4) additionally forces $`\Omega_c(h^2/t)`$ at $t$ messages per cut. The original exact protocol matches the combined order when $`\log\min(t,1/\sqrt q)=O(h)`$. Error $q$ is free.
+
 ## December 15, 10:02 UTC · The cost of erasure at exponentially small gaps
 
 [When one sign has zero query weight](branches/when-the-erased-activation-sector-has-vanishing-weight.md), the information for a late parity is of order $`\beta^2\min(2^k,k+\log(1/\beta))`$ bits throughout. The rare component sets the leading cost when $`k\ll\log_2(1/\beta)\ll 2^k`$ with both ratios diverging. For even smaller gaps the free noisy word reaches the leading bound.

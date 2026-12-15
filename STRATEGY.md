@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:06 UTC · Compare forward information on two purifications
+
+[Keep each site's input copy](branches/two-forward-runs-charge-an-imperfect-cubic-reply.md#why-the-imperfect-return-can-be-avoided) and use the smaller side as the classical reference in conditional entropy. The reference sign preserves the price of each forward wire. Combine angular and trace estimates at the output to avoid any dimension loss from private work. A random suffix translation also preserves the rare input mass needed for the AND test.
+
 ## December 15, 10:02 UTC · Use the same qubit map twice
 
 [Compress with the actual file label](branches/when-the-erased-activation-sector-has-vanishing-weight.md#common-leakage-for-two-states) on both states. Equality of mean leakages preserves the difference of their coherences. Averaging active projections across parity requests before compressing restores the leading coefficient at small gap without a spectral floor.
