@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:26 UTC · Test the odd incidences first
+
+[Contract fixed parities](branches/charging-the-selectors-of-a-large-parity-summand.md#one-proposal-per-signed-arm) inside each direct summand. Toggling a passive class without a deletion preserves every hidden product at low. A measured trigger with odd incidence on that class is therefore off. With no odd incidence an internal pair can still require a split.
+
 ## December 15, 12:25 UTC · Amplify success without changing the width
 
 [Preserving the plant under a matrix change](branches/all-the-survivors-of-one-requested-binary-hash.md) requires trying every guessed right side for the extra rows. The matrix walk controls the mass of inputs where repetition would stall. At two and three triples, the original gate fails on the requested matrix while changing the rows restores all three surviving words on both polarities.

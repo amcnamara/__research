@@ -17767,3 +17767,10 @@ lean/PlantedListTransfer.lean	947
 experiments/listed_words_on_signed_regular_decoding_rows.py	947
 decision/listing-survivors-after-low-rank-changes-to-one-public-hash	947
 passage/08e1e2436168dff3	947
+branches/charging-the-selectors-of-a-large-parity-summand.md	947
+experiments/checking_two_controls_on_the_mixed_parity_fan.py	947
+experiments/charging_selector_arms_in_large_parity_summands.py	947
+experiments/check_overlapping_parity_triangles_with_one_fixed_crossing.py	947
+lean/OneOfferPerParityArm.lean	947
+decision/searching-a-large-parity-block-with-small-rank-across-each-cut	947
+passage/396aade1b7a6e1fe	947

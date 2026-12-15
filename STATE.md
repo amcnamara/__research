@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:26 UTC · A large parity summand at four selectors
+
+[One target per signed arm](branches/charging-the-selectors-of-a-large-parity-summand.md) bounds the witness search by hidden deletions and distinct selectors per direct summand. The mixed fan has $562468$ bits and $627291$ equations on each sign. Two recovered positions already exclude the negative example by binary propagation and inconsistency. A single positive pin suffices for greedy extension on the other.
+
 ## December 15, 12:25 UTC · A list on one requested binary activation
 
 [Low-rank changes to the binary equations](branches/all-the-survivors-of-one-requested-binary-hash.md) turn a weak callable planted decoder into a high-probability list of all survivors of one requested hash under either law. Every answer is checked on the original signed input. This covers typical requests, including empty buckets, and leaves open how to construct the assumed decoder.
