@@ -16974,3 +16974,10 @@ lean/RecombinedQueryEnergy.lean	947
 experiments/check_active_query_weights_on_late_signed_histories.py	947
 decision/charging-recombined-query-amplitudes-after-preparing-a-late-answer	947
 passage/7444f4bae73780bf	947
+branches/finding-one-cover-when-colour-choices-grow-exponentially.md	947
+experiments/choosing_one_signed_cover_by_two_matching_parities.py	947
+experiments/choosing_a_prescribed_triple_on_two_toroidal_grids.py	947
+experiments/when_two_wrong_colour_paths_cancel.py	947
+lean/ParityOfTheOpenPath.lean	947
+decision/choosing-one-colouring-when-the-signed-triples-have-exponentially-many-covers	947
+passage/c6754bbc6270b33f	947

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Choose one colour by two matching parities](../branches/finding-one-cover-when-colour-choices-grow-exponentially.md) through a residual path, despite an exponential cover cube. A second inconsistent path can cancel the first.
+
 Family 947. [Active query weight](../branches/a-weak-late-answer-after-skipped-queries-recombine.md) after coherent recombination has a sharp squared-bias scale for average cost. Opposite conditional costs can differ without bound. The conversion control starts with a blank auxiliary register and charges every active component.
 
 [The fixed-cost involution bound](../branches/charging-an-ordered-quantum-word-by-one-involution-per-call.md) conjugates a query involution to sharpen fixed-budget XOR and retained-memory prices on opposite arms. Family 947.

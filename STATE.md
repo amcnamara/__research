@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:57 UTC · Finding one signed cover by leaving a single path open
+
+[Two matching parity tests](branches/finding-one-cover-when-colour-choices-grow-exponentially.md) solve the three choices on paired toroidal grids of unbounded width, even with all nontrivial three-edge cuts excluded. Width four has over a billion covers. Ordinary fractional and supported integer feasibility survive the wrong pin, which singleton testing can reject. The public solver extends either true choice through the original clauses.
+
 ## December 15, 08:57 UTC · Weak answers with coherent skips
 
 [When the queried and skipped components can interfere](branches/a-weak-late-answer-after-skipped-queries-recombine.md), total mean active weight $`o(\beta^2 A)`$ still requires $`(1-o(1))r[1-H_2((1+\beta)/2)]`$ retained bits of information for one late answer. With no information this weight scale is sharp. Separate conditional lower bounds fail even on the signed controls. Two perfect answers there have conditional weights about $`0.00482`$ and $`2050`$ on the same $`4096`$ slots.

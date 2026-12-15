@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:57 UTC · Can two prescribed paths be met simultaneously?
+
+[One open path](branches/finding-one-cover-when-colour-choices-grow-exponentially.md) gives a word without a complete list. Two inconsistent paths cancel at lengths four and 22 on the circulating test. Compare matching linkage with selectable matchings, retaining both endpoint requirements and all other edges of the same complementary factor.
+
 ## December 15, 08:57 UTC · Asymmetric costs with prior information
 
 [Without input-dependent memory](branches/a-weak-late-answer-after-skipped-queries-recombine.md#what-two-different-costs-can-hide) the geometric mean of the two forced query weights is at least $`\beta^2 A/4`$. Repeated controlled phases trade one conditional weight against the other. Decide whether the geometric lower bound survives $`o(r\beta^2)`$ information even when one side has no useful upper limit.

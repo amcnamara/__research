@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:57 UTC · Check the full matching parity before removing two ends
+
+[An alternating class on each circle and the odd path](branches/finding-one-cover-when-colour-choices-grow-exponentially.md) forms a perfect matching on the larger graph. If all such matchings have the same parity, the circles balance one by one. A parity calculation after deleting occupied ends now controls the path. This avoids forming a low-degree basis of all solutions.
+
 ## December 15, 08:57 UTC · Account for the unknown auxiliary input
 
 [Shorten the reader](branches/a-weak-late-answer-after-skipped-queries-recombine.md#shortening-a-reader-without-its-auxiliary-input) with the query-history transformation of Belovs and Yolcu. Starting its auxiliary component at zero charges score error at most $`2\sqrt{L/K}`$ and preserves weight up to a factor of four over $K$ positions. After interference only one side of the response error has an active projection. The other side pays for the shortened slot count.
