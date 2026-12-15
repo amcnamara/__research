@@ -1,0 +1,13 @@
+{
+  "id": "rounded-shared-sector-contraction",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a proposed verification amplitude a with a²≥2^-l, prove 24(l+12)/4^(l+12) ≤a²/1024, and derive the clipped scalar lower bound after two errors and synthesis. Show changing one centered variance-one sign to a Gaussian costs only its higher even moments. Verify four-square identity for the exact product compression and averaging the four possible relative phases.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/rounding-joint-report-work-to-one-phase-on-growing-signed-inputs",
+    "captured_at": "2026-12-15T08:31:36+00:00",
+    "head": "5c82bb92bfcc8635c1f184448d87ab87c4d8a8be"
+  }
+}
