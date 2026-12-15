@@ -1,0 +1,13 @@
+{
+  "id": "returning-schmidt-moments",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For paired sorted nonnegative unit vectors u,v, prove linearization of the probability-weighted log test a^2 φ(−2 log a/H) with quadratic Taylor remainder after summing. Also prove the exact scalar quotient identity on inversion of a continuous cumulative count measure x=N_s(t), the lower bound via testing the r-th derivative, and the identity of squared amplitude distance with twice the fidelity loss.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/the-sharp-entropic-cost-of-a-universal-returned-pair",
+    "captured_at": "2026-12-15T10:16:58+00:00",
+    "head": "6c5662873975e3c4d73b75b586fc450cbc2e7b9b"
+  }
+}
