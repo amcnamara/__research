@@ -1,0 +1,13 @@
+{
+  "id": "public-weighted-choice",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "If for every table of opposite forced entries some reading has full weighted singleton cost, one reading must separate all opposite forced pairs. PublicOrderExposure.balanced, Finset.card_filter, Fintype.card, Finset.filter_eq_self and dependent choice",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-public-access-transfer-against-exact-forced-decisions",
+    "captured_at": "2026-12-15T23:37:08+00:00",
+    "head": "f86f476e2600f56da78ef47186bcf1fa9fb4301c"
+  }
+}
