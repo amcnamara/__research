@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:32 UTC · A square estimate for exact witness counts
+
+[Exact witness counts after public maps](branches/testing-an-exact-population-after-all-fibre-maps-are-public.md) still require a separate source pair for each map and output function. Can their combined cost fall while preserving the same chosen count? The interval result for $`c\lt1/2`$ can vary the final count.
+
 ## December 15, 13:30 UTC · When two trits force a third
 
 [Moving one reversal frees the third reading](branches/when-two-recorded-ternary-colours-force-a-third.md#one-changed-reversal) at the same physical literals. Moving one mark on three permuted stretches restores a sole absent triple. The tuple calculation is limited to bounded lists.

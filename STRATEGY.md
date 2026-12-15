@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:32 UTC · A square estimate for exact witness counts
+
+[Exact witness counts after public maps](branches/testing-an-exact-population-after-all-fibre-maps-are-public.md) use a balanced pair of probabilities at a time. Average the signed linear error over shifts before estimating the residual. Independent list choices for each output bit preserve rare histogram tests.
+
 ## December 15, 13:30 UTC · When two trits force a third
 
 [Track all three measurements and the conserved sum](branches/when-two-recorded-ternary-colours-force-a-third.md#exact-image-by-the-conserved-sum). At one position both zero and one are possible sums but the last reading is forced.

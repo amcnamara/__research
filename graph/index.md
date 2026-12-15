@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Exact witness counts after public maps](../branches/testing-an-exact-population-after-all-fibre-maps-are-public.md) match the independent comparison at any fixed exponent below one third. Family 947.
+
 Family 947. [A forced third colour despite every complete affine pair](../branches/when-two-recorded-ternary-colours-force-a-third.md) on disjoint short-step links.
 
 Family 947. [Two labels per axis](../branches/two-labels-per-axis-on-a-hidden-affine-graph.md) match the independent optimum at known polynomial affine size under a nonuniform complexity condition. The signed law has frequent forced answers. A callable predictor would still need to compute their signs.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:32 UTC · A square estimate for exact witness counts
+
+[Exact witness counts after public maps](branches/testing-an-exact-population-after-all-fibre-maps-are-public.md) give the independent retention benchmark on any menu up to $`L^\alpha`$ solutions. Improving isolation or fresh coded forcing by $`L^{-c}`$ for fixed $`0\lt c\lt1/3`$ implies $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. The count may exceed description length $L$.
+
 ## December 15, 13:30 UTC · When two trits force a third
 
 [Two retained readings can force a third](branches/when-two-recorded-ternary-colours-force-a-third.md) despite full image under every rank-two affine projection. Ten different endpoints suffice.
