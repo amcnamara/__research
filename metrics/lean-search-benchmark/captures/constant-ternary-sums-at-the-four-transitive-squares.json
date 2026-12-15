@@ -1,0 +1,13 @@
+{
+  "id": "constant-ternary-sums-at-the-four-transitive-squares",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Four transitive squares with inputs x,y,z and outputs w,u,v. Every sum-zero boundary has a linear completion with values z,z,−z−w,w,w. A second state separates the equal pairs with all boundary values zero. On a simple four-regular graph with no small cut, every nonsingleton demand and complement jointly give two units of rank above the number of cells.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-two-ternary-arc-readings-without-a-four-edge-piece",
+    "captured_at": "2026-12-15T10:22:29+00:00",
+    "head": "68ba465f86b5e31ba6ba35ead49f07ded2858c70"
+  }
+}
