@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:37 UTC · One spare placement for several signed parities
+
+[One spare placement for several signed parities](branches/one-spare-placement-for-several-signed-parities.md). On placements where every spare can move to every blank, use disjoint swaps and color coding to enforce all primary signatures. Test each additional product column against the affine space and its product with one common printed primary. On a failed scan, retain the general permutation search.
+
 ## December 15, 08:36 UTC · Check what the pair probabilities actually support
 
 [One false colour](branches/a-false-colour-with-signed-and-nonnegative-pair-weights.md) survives even a signed integer witness on each normalized row of a single rational pair table. Use that control for stronger public choices. In the companion input a dual identity forces a missing conditional vector at index 80 even while independent local certificates pass. Keep the explicit dependence on the chosen table.

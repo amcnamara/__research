@@ -16898,3 +16898,9 @@ experiments/the_eightieth_index_on_every_symmetric_pair_table.py	947
 lean/FiveConditionalRows.lean	947
 decision/finding-an-extendible-signed-triple-after-nonnegative-pair-tests	947
 passage/1ef6e1ef2b58db24	947
+experiments/serving_all_requested_parities_after_one_public_slot_bit.py	947
+experiments/check_joint_mixed_requests_on_physical_signed_words.py	947
+experiments/selecting_one_truth_row_per_group_by_signed_primary_parities.py	947
+branches/one-spare-placement-for-several-signed-parities.md	947
+decision/serve-joint-affine-readings-on-one-signed-spare-placement	947
+passage/96c246a7a09d17e3	947

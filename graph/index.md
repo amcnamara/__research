@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One spare placement for several signed parities](../branches/one-spare-placement-for-several-signed-parities.md). With 14,595 clauses, a scan selects physical name 10 for all 24 tuples on either sign. At 84,684 clauses two requests with 144 witnesses each have none together.
+
 Family 947. [A surviving false choice](../branches/a-false-colour-with-signed-and-nonnegative-pair-weights.md) has coherent nonnegative pair entries, a supported signed table and 111 conditional witnesses. The cubic test instead lists all 12 real covers. A second example has 64 covers and a positive identity obstructing one conditional row.
 
 Family 947. [The full adversary scale](../branches/the-quantum-adversary-cost-of-a-late-public-choice.md) replaces degree for one late forced choice. An average over signs filters bijections at distinct query slots. Two opposite signed arms realize the separation on the public body. The price is for one bounded-access decision with a retained state.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:37 UTC · One spare placement for several signed parities
+
+[One spare placement for several signed parities](branches/one-spare-placement-for-several-signed-parities.md) gives deterministic time exponential only in the number of requests on compact cyclic files, including helper bits. Even primary requests alone need that dependence under the Exponential Time Hypothesis. Counting the answers of a truth-row encoding gives the original assignment count times an explicit factorial factor.
+
 ## December 15, 08:36 UTC · A false colour survives both pair tests
 
 [The 39-edge control](branches/a-false-colour-with-signed-and-nonnegative-pair-weights.md) has a wrong colour with coherent nonnegative pair weights, a signed integer pair table on their support and signed vectors on each of the same 111 conditional rows. Binary cubic closure finds all twelve covers, split six, zero and six. The 48-edge comparison yields 38, zero and 26 with a separate conditional support obstruction. Both signed prints pass the original word checks. No small three-edge contraction is available on any of the six graphs. The class objectives remain open.

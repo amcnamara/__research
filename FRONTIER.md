@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:37 UTC · One spare placement for several signed parities
+
+[One spare placement for several signed parities](branches/one-spare-placement-for-several-signed-parities.md). The general search for $k$ prescribed parities has a polynomial exponent linear in $k$. With every product printed, Marx’s partitioned embedding lower bound rules out an exponent little-oh of $`k/\log k`$ under ETH. No barrier to finding an unconstrained word follows.
+
 ## December 15, 08:36 UTC · The cubic decision still uses a small space of evaluations
 
 [The two colour cores](branches/a-false-colour-with-signed-and-nonnegative-pair-weights.md) defeat the separate integer and pair tests without any nontrivial three-edge boundary. Even the stronger conditional agreement fails to detect the 39-edge pin. The binary quotient lists all covers on these cores. Does a deterministic selection still work on growing inputs with exponentially many covers when the lower moments no longer determine all cubic entries?
