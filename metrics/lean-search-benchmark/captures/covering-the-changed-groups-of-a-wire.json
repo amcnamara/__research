@@ -1,0 +1,13 @@
+{
+  "id": "covering-the-changed-groups-of-a-wire",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Finite strata J, weights w_i≥0, a_s,b_s≥0, sets s∈J with total covering weights ≥1, u≥0. Prove u+∑_s a_s ≤ ∑_i w_i (u+∑_s if i∈s then a_s else b_s) for unit global weight minimum.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-orthogonal-projection-test-for-moving-one-wire",
+    "captured_at": "2026-12-15T12:51:17+00:00",
+    "head": "26b405a3a4a4e9499c3e92b1225982613b2a2904"
+  }
+}
