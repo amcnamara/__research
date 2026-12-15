@@ -1,0 +1,13 @@
+{
+  "id": "the-two-messages-cross-in-opposite-comparisons",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "p q a b k : ℝ, 4 ≤ k, 0≤p≤1, 0≤q≤1, a≤√p√q, k*|b-a|≤√(1-p)√(1-q) ⊢ 3*(1-a)≤4*(1-b). Given nonnegative δ and outer root price L, δ₀=0, δₛ₊₁≤5δₛ+2L and central price c≥5/2−(320t+100)δₜ, derive explicit total gap.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/separating-bounded-schedules-from-the-sum-of-the-tagged-cut-prices",
+    "captured_at": "2026-12-15T10:25:13+00:00",
+    "head": "ecb0c58702c5cd0af31b2ddf4434b16ebb83ff2f"
+  }
+}
