@@ -1,0 +1,13 @@
+{
+  "id": "active-reference-test-after-postselection",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For ε>0, p=64 ε² ≤ 1, 7/8 ≤ q and 0 ≤ q', prove q' ≥ 5/8 from p(q-q') ≤ ε and √(p(1-p))(√q−√q') ≤ ε. Separately, if a t-step fresh comparison has inner product deficit ≤ 2t/N, prove the advertised dimension guard N ≥16t/ε² suffices for full vector error ≤ ε/2.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-coherent-reflections-in-the-receiver-information-simulation",
+    "captured_at": "2026-12-15T09:01:41+00:00",
+    "head": "749771ce3133ade263a8909f4b954da91850762f"
+  }
+}
