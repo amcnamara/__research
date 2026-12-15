@@ -1,0 +1,13 @@
+{
+  "id": "reading-the-antipodal-column",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "If the two quantum XOR questions are the vectorized identity and a permutation, bound the sum of the norms of compressed column entries by the two column square sums via AM-GM. How much loss does a nonideal antipodal entry cause when all other chords are at most cos (pi/N)? Transfer its real overlap to Euclidean error and a binary readout.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/reading-perfect-quantum-play-from-a-succinct-permutation",
+    "captured_at": "2026-12-15T11:08:30+00:00",
+    "head": "ea30751685f1ed014ab7870a70686adffaed7164"
+  }
+}
