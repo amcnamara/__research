@@ -1,0 +1,13 @@
+{
+  "id": "semicircle-quantum-xor",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For sign on the semicircle measure, prove bounds for the odd Chebyshev coefficients and the error at x in [-1,1]. Each summand of degree j contributes at most min(2,j(1-x)) times its squared coefficient. Give a finite inequality after splitting the sum at a chosen cutoff, including the half-diagram recursion for powers and the weighted trace test.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/rounding-near-perfect-quantum-xor-games-by-weighted-random-blocks",
+    "captured_at": "2026-12-15T09:13:36+00:00",
+    "head": "3337b97d74368e7a982c4c2c090e02e9faa8edd9"
+  }
+}
