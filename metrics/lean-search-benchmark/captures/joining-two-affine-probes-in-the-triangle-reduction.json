@@ -1,0 +1,13 @@
+{
+  "id": "joining-two-affine-probes-in-the-triangle-reduction",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem both (h : Low r g) (branches : ∀ b, PC (plusPin A g b) d p) :\n    PC A (d+r) p := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-growing-set-of-pins-on-the-recovered-three-site-components",
+    "captured_at": "2026-12-15T09:41:31+00:00",
+    "head": "fd03a7a2876167e5a645740de50f0a77ac8e925a"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "survival-on-mixed-triangle-pins",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem jointPinBudget (P t H d w a k : ℕ)\n    (pos : 2 ≤ P) (test : 4096*P*t ≤ H)\n    (tau : 1 ≤ t) (dmax : d ≤ t)\n    (wmax : w ≤ t) (amax : a ≤ t) (kmax : k ≤ t) :\n    18*(a+w) + 3*(256*P*t+1) ≤ H ∧\n    18*(a+w + max k (d+1)) ≤ H ∧\n    8*(P-1)*6*t ≤ 256*P*t := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-growing-set-of-pins-on-the-recovered-three-site-components",
+    "captured_at": "2026-12-15T09:41:14+00:00",
+    "head": "fd03a7a2876167e5a645740de50f0a77ac8e925a"
+  }
+}
