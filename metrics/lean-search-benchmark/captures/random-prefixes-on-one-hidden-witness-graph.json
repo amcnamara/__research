@@ -1,0 +1,13 @@
+{
+  "id": "random-prefixes-on-one-hidden-witness-graph",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Prove a bound independent of depth for the expected sum of singleton hits along a fair path in an arbitrary binary tree of accepted leaves. Also bound weighted reciprocal occupancy by three minus inverse cardinality, hence the mass of forced parity masks on any such tree. A hybrid of one replacement at a time must retain a positive distinguishing advantage.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-isolation-on-hidden-affine-witnesses-with-an-unrestricted-list-of-filters",
+    "captured_at": "2026-12-15T12:33:38+00:00",
+    "head": "2f2ecbbd162b02d7340849123a598f0524bb7ab8"
+  }
+}
