@@ -1,0 +1,13 @@
+{
+  "id": "mass-of-later-mask-weights",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Sum square roots of the small bucket weights over a geometric sequence of affine hash widths, using the different bounds on either side of unit occupancy.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-the-hash-information-needed-before-an-aggregate-mask-arrives",
+    "captured_at": "2026-12-15T11:38:55+00:00",
+    "head": "61c8e54b90d07181372030b4785e1568bfc4abb9"
+  }
+}
