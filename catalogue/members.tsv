@@ -16692,3 +16692,8 @@ experiments/one_quantum_advice_block_for_every_late_question.py	885
 lean/HolevoAdviceBlocks.lean	885
 decision/charging-joint-quantum-advice-by-its-average-information-before-the-question	885
 passage/45f333eae306579a	885
+branches/coupling-dependent-reveal-sets-to-a-verified-signed-output.md	885
+experiments/coupling_dependent_reveal_sets_to_a_verified_signed_output.py	885
+lean/SignedTriggerSplit.lean	885
+decision/coupling-dependent-reveal-sets-to-a-verified-signed-output	885
+passage/222433a5adfa04c4	885

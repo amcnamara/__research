@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:30 UTC · Equal visibility need not allow the same preparation
+
+[At three quarters visibility](branches/coupling-dependent-reveal-sets-to-a-verified-signed-output.md#equal-marginals-unequal-costs), a cycle gives probability one while four targets sharing one pair of controls cost a factor below $0.929$ per independent group. Even the right total absence probability can miss a deficient proper subset. The signed flow uses the controls to tell a passing active clause from a disabled one. It does not supply that distinction from the failures alone.
+
 ## December 15, 07:26 UTC · A hard cap on transmitted qubits
 
 [The average quantum advice bound](branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md) gives a sufficient leakage scale $`o(\beta^2 h)`$ for an amortized receiver charge. Revealing the label on a $`\beta`$ fraction costs order $`\beta h`$ and permits silence. For the actual worst-case traffic test, can a measurement of the averaged signed reply operator force the larger leakage scale at weak bias?

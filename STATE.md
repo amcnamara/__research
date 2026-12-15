@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:30 UTC · Which shared signed controls can produce a word with certainty
+
+[The activation flow](branches/coupling-dependent-reveal-sets-to-a-verified-signed-output.md) gives a polynomial criterion for exact one-report preparation from signed clauses with disjoint underlying control groups, even when many targets share a trigger. Five quarter triggers serve two targets by splitting one probability. The 988-site ring returned all 128 target columns and a verified word. The procedure reads the raw controls. Direct propagation already solves both signed trials.
+
 ## December 15, 07:26 UTC · Average quantum memory before a fresh question
 
 [The joint Holevo charge](branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md) can replace a bound on individual leakage probabilities. For retained rate $p$, fresh cubic parity bias $`\beta`$ and affine rank $h$, summed late receiver information is at least $`(1/64-o(1))\beta^2 h^2`$ bits if $`\log_2(1/(p\beta))=o(h)`$ and prior joint Holevo information is $`o(\beta^2 h)`$. This uses the full retained purification. An advice-only observer with the mask is a different, weaker reader.

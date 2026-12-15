@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:30 UTC · Reverse the column operations after preparing the rows
+
+[Split each control](branches/coupling-dependent-reveal-sets-to-a-verified-signed-output.md#implementing-and-erasing-the-coupling) into independent flags whose absence probabilities multiply to its own. The same product law factors by targets. Conditional preparation on rows and inverse preparation on columns clear the work without rejection. Retain the need to read firing clauses from the remaining control bits.
+
 ## December 15, 07:26 UTC · Simulate before changing the input
 
 [Apply one approximation](branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md#simulate-first-and-smooth-once) after choosing the protocol simulator on the true retained density. Its whole bounded score pays one trace error even when the individual conditional states have no positive piece in common. Keep unscored flag pairs together in the comparison memory and charge the selection penalty only at positions used by the coefficient.
