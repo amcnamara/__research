@@ -1,0 +1,13 @@
+{
+  "id": "noisy-cubic-symmetric-slope",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "At the aligned rank n projector the entropy derivative is k log₂(n/t−(n−1)). Need the product inequality at t and 1−t to have no small-rank cutoff. Real n≥1 and 0<t<1 imply (n/t−(n−1))(n/(1−t)−(n−1)) ≥ (n+1)^2. May first clear denominators and expand.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/auditing-the-reversed-cubic-return-with-the-whole-correlated-reference",
+    "captured_at": "2026-12-15T09:40:23+00:00",
+    "head": "65e3c0299a250b5141a95d19fb9bc59fdd76b2c2"
+  }
+}
