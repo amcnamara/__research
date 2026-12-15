@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:42 UTC · Three pairs for the orthogonal rank constant
+
+[The rank audit](branches/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions.md) leaves the exact maximizing configuration open. Test the two-pair lower example against genuinely distinct third pairs. This is a resource bound for restricted questions.
+
 ## December 15, 12:39 UTC · Isolation with a hard regional test
 
 [The random prefix bound](branches/random-prefixes-remove-the-list-price-in-affine-witness-isolation.md) works for an arbitrary retained subset. Testing a filter on a known affine slice costs too much for general pruning at inverse powers of the arity. Seek a sharper comparison on natural computational models. Check the exact forced mass for the active odd-power tag and the gap between testing an affine slice and having the original input alone.

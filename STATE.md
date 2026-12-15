@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:42 UTC · Three pairs for the orthogonal rank constant
+
+[The rank audit](branches/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions.md) reduces the worst orthogonal coefficient to a compact maximum over three weighted planar frames. It lies between 1.3102 and 2.4191. The unrestricted coefficient 21.01128546 with two equiprobable maximally entangled questions survives.
+
 ## December 15, 12:39 UTC · Hidden affine graphs under unrestricted explicit lists
 
 [An improvement over inverse-linear isolation](branches/random-prefixes-remove-the-list-price-in-affine-witness-isolation.md) by any fixed exponent on affine solution sets of circuits implies NP has polynomial-size circuits even with a polynomial-length union of affine systems. The implication includes forcing a fresh parity of injective tags. Arbitrary polynomial pruning at any positive inverse-logarithmic constant also suffices. No faster isolator or uniform conclusion follows.

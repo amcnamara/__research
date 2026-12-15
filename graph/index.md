@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The rank audit](../branches/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions.md) checks both internal and unused labels and reduces the orthogonal cost to at most three pairs. Family 885.
+
 Family 947. [Conditional isolation and forced probabilities](../branches/random-prefixes-remove-the-list-price-in-affine-witness-isolation.md) from a random prefix and minimax, independent of the number of stated components. [Exact intersections](../experiments/random_prefixes_in_hidden_affine_witness_graphs.py) · [Lean tree induction](../lean/SingletonPrefixCharge.lean).
 
 Family 947. [Exact order at several losses](../branches/exact-parity-parts-after-several-rank-losses.md) uses [repeated row choices](../experiments/exact_parity_parts_by_repeated_row_lifts.py), [the rank increase](../lean/OneExtraDimensionThroughAnOverlappingPart.lean) and [signed partition checks](../experiments/check_repeated_lifts_on_scrambled_parity_products.py).

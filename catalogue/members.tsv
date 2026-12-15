@@ -17837,3 +17837,10 @@ experiments/random_prefixes_in_hidden_affine_witness_graphs.py	947
 lean/SingletonPrefixCharge.lean	947
 decision/charging-isolation-on-hidden-affine-witnesses-with-an-unrestricted-list-of-filters	947
 passage/e33b6473cbe83e3d	947
+branches/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions.md	885
+experiments/counting_all_matches_in_the_two_question_rank_bound.py	885
+lean/TwoActiveFramesOfHalfChords.lean	885
+experiments/restoring_the_zero_phase_mean_on_three_active_pairs.py	885
+lean/StrictnessBetweenActivePhasePairs.lean	885
+decision/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions	885
+passage/0a99e1bd489255a5	885

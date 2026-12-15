@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:42 UTC · Three pairs for the orthogonal rank constant
+
+[The rank audit](branches/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions.md) preserves the weighted identity when reducing to three pairs. For the converse, first remove tied cross matches by a common perturbation and then adjust two angles after rounding the counts. Take the rank limit on each fixed game.
+
 ## December 15, 12:39 UTC · Test all prefixes from one circuit
 
 [Place two unique satisfiability sources at each tag bit](branches/random-prefixes-remove-the-list-price-in-affine-witness-isolation.md#one-graph-for-all-prefixes). Replace the excluded slots of a random prefix together. Witnesses describing the test region come only from untouched slots. For every pair of source distributions a single replacement gives a distinguishing gap. Minimax supplies advice independent of the particular pair. This avoids the list-size cost in the fixed flag argument.
