@@ -1,0 +1,13 @@
+{
+  "id": "amplitude-at-the-orthogonal-word-after-reversing-clause-phases",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For nearby families of involutions R,S with diagonal signs at zero, compute the first-order coefficient of R S R S when derivative data change just across the cut. Show it is supported precisely on exchanged failures and moving a control basis leaves this first derivative unchanged. In a failed-flag branch orthogonal to the common word w=e₀+τv, use closeness to a one-bit neighbor to bound the actual coefficient at e₀ despite larger norm error.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T22:12:56+00:00",
+    "head": "d5a05b55239952b77026e8c949ef41e2b92a7748"
+  }
+}
