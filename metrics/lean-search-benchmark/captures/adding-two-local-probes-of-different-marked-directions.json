@@ -1,0 +1,13 @@
+{
+  "id": "adding-two-local-probes-of-different-marked-directions",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For two orthogonal projections P,Q on a real inner product space with ||Pu||²+||Qu||²≥γ||u||², show γ(||x||²+||y||²)≤2||x−y||²+2⟪Px,Py⟫+2⟪Qx,Qy⟫. Use only norm contraction. Combine the estimate with bounds on the summed paired overlaps and the unmatched column mass to price the squared error on independent marginals across two different local projections.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-joint-agreement-when-both-local-quantum-algebras-split",
+    "captured_at": "2026-12-15T13:11:12+00:00",
+    "head": "0cdd53c2868d2cf351b63979b72f6196c64286fb"
+  }
+}
