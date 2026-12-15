@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:27 UTC · Beyond rectangular matched directions
+
+[Every residual rectangular pair shrinks or gives a common bit](branches/which-matched-directions-survive-another-quantum-wire-test.md#a-product-vector-and-a-schmidt-block). For a general matrix space can both square cones stall away from scalars without a common orthogonal projection, even after dominated components are used? Preserve arbitrary distinct priors.
+
 ## December 15, 13:27 UTC · The forbidden option with only the first colour fixed
 
 [The forbidden option with only the first colour fixed](branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md) closes direct propagation on the two-colour family. In the dense matching test, distinguish how many inputs any exclusion needs from the maximum degree of a derivation through the ordered cells.

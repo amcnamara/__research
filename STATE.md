@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:27 UTC · A fixed wire on a product and a Schmidt block
+
+[The paired square tests](branches/which-matched-directions-survive-another-quantum-wire-test.md) settle uniform continuity over all copies and arbitrary shared priors when the support is spanned by a product vector and a Schmidt rank $r$ entangled vector. The only obstruction is a perfectly agreeing nonconstant bit. Absent that bit, after $`t\le2r-1`$ rounds the independent squared error is at most $`C_\rho m^{9/14-8^{-t}/7}e^{2/8^t}`$.
+
 ## December 15, 13:27 UTC · The forbidden option with only the first colour fixed
 
 [The forbidden option with only the first colour fixed](branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md) settles the direct comparison on the separated cycle. Both 1,080-clause signs retain two verified alternatives. Repeated cubic elimination at two cuts propagates the other unit at exact degree three on options and four on the printed clauses.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Successive tests](../branches/which-matched-directions-survive-another-quantum-wire-test.md), [paired blocks and all marks](../experiments/iterating_two_local_squares_on_a_repeated_root.py), [Lean aggregation](../lean/AllSitesInAMatchedSubspace.lean). The rank $r$ family can require all $`2r-1`$ rounds of the specified method.
+
 Family 947. [The forbidden option with only the first colour fixed](../branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md) costs degree three directly in the native equations and four on the signed clauses at every allowed separation. The scalar comparison at twelve costs five.
 
 Family 947. [One affine direction and two names](../branches/one-affine-direction-at-the-parity-order-boundary.md) with [the forest assignment](../experiments/one_affine_direction_in_the_physical_order_test.py), [signed tests](../experiments/check_single_affine_parity_order_on_measured_lists.py) and [arithmetic bounds](../lean/TwoSharedNamesAfterAParityLift.lean).

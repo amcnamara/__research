@@ -1,5 +1,7 @@
 # Two different projection tests on a moving quantum wire
 
+[Repeated tests on noncentral directions](which-matched-directions-survive-another-quantum-wire-test.md) can remove a surviving oblique idempotent, and settle supports spanned by a product vector and one entangled vector.
+
 Let $`W,Y`$ be the [two placements](one-sided-agreement-tests-for-a-fixed-quantum-wire.md) of an $m$-dimensional register on $n$ independent copies of a fixed finite bipartite state $`\rho`$. The producer changes sides. Allow two different finite shared pure resources independent of the physical input, of arbitrary ranks and spectra. All work is in the common output. On the supports of the physical marginals $`a,b`$ put
 ```math
  L=(W-Y)^\dagger(W-Y),\qquad

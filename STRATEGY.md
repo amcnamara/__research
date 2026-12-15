@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:27 UTC · Count every surviving position
+
+[Sum singleton estimates over every possible surviving position](branches/which-matched-directions-survive-another-quantum-wire-test.md#counting-all-positions-at-once) on each tensor support. A unique survivor still charges that support only once per live set. The count cutoff multiplies only the original word errors. The previous loss enters through a discarded norm with both original Schmidt lists unchanged.
+
 ## December 15, 13:27 UTC · The forbidden option with only the first colour fixed
 
 [The forbidden option with only the first colour fixed](branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md) uses actual indicator rows on five trits at each cut. Compare the forward and reverse spaces by joint rank before extending a local calculation across identical cells. Retain the scalar degree-five example when a representation discards these options.

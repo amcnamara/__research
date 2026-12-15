@@ -17991,3 +17991,8 @@ experiments/carrying_a_forbidden_ternary_option_through_a_cycle.py	947
 branches/deriving-the-forbidden-option-with-only-the-first-colour-fixed.md	947
 decision/deriving-a-forbidden-ternary-option-before-it-is-pinned	947
 passage/241efbfe706a9368	947
+branches/which-matched-directions-survive-another-quantum-wire-test.md	885
+experiments/iterating_two_local_squares_on_a_repeated_root.py	885
+lean/AllSitesInAMatchedSubspace.lean	885
+decision/iterating-matched-directions-on-a-noncentral-quantum-input	885
+passage/40cbc1c2d2f7443d	885
