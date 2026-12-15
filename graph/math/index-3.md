@@ -2,7 +2,7 @@
 
 [All notes](README.md) · [Full source](../index.md) · [Part 1](index-1.md) · [Part 2](index-2.md) · **Part 3**
 
-[Source line 3484](../index.md#L3484)
+[Source line 3490](../index.md#L3490)
 
 | IDs | Inputs and proof | Result |
 |---|---|---|
