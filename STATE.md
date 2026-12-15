@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:15 UTC · Nearby requests with distinct endpoints
+
+[One ternary pattern](branches/when-two-nearby-ternary-readings-have-eight-distinct-endpoints.md) gives all nine pairs at any distance on steps $`k,k+1`$ with $`k\ge2`$ and $`n\ge52k+40`$, provided the requests and reversals have eight distinct endpoints. At eight sites one pair can fail despite every linear projection taking all three values. Changing the offsets into one site restores it on both signed layouts.
+
 ## December 15, 13:15 UTC · A joint projection gap for a fixed wire
 
 [When each matched algebra has its adjoint-closed part in its center](branches/two-different-projection-tests-on-a-moving-quantum-wire.md), absence of a perfect shared bit gives $`d\le C_\rho m^{5/8}e^{1/4}`$ over all tensor powers and priors. This covers the commutative case and a noncommuting pencil in dimension five on each side. Both individual projection tests decline that pencil and every proper nonzero component has a Schmidt bit.

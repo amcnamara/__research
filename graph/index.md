@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two nearby ternary choices](../branches/when-two-nearby-ternary-readings-have-eight-distinct-endpoints.md) realized on a common pattern beyond a linear size bound. Smaller layouts can miss one pair despite full projections.
+
 Family 885. [A joint projection gap](../branches/two-different-projection-tests-on-a-moving-quantum-wire.md), [two matrix bases](../experiments/two_local_squares_on_an_entangled_matrix_pencil.py), [Lean gap and cost](../lean/AddingDifferentMarkedDirections.lean). The two kernels are different, with gap $`0.96953545`$ on a rank-two entangled input.
 
 Family 947. [Three, five and one patterns for two exterior readings](../branches/one-three-or-five-patterns-for-two-readings-after-moving-three-heads.md) after moving three destinations. Eight separate endpoints also admit a missing pair.

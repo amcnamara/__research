@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:15 UTC · More than two nearby ternary colours
+
+[Every pair extends](branches/when-two-nearby-ternary-readings-have-eight-distinct-endpoints.md) under the long-cycle and eight-endpoint hypotheses. With many disjoint requests, a successful pattern can differ across pairs. Test whether independent conserved readings and all pairwise extensions still allow an impossible last value at positive density and growing width.
+
 ## December 15, 13:15 UTC · When a noncentral projection survives
 
 [The two marked overlaps](branches/two-different-projection-tests-on-a-moving-quantum-wire.md) suffice when the two kernels meet only in scalars. Can an iterative test restrict to words in the joint residual plane, then eliminate its last oblique direction without a bound on either resource rank?

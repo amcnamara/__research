@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:15 UTC · Carry two compatibility equations across one interval
+
+[Move both colours](branches/when-two-nearby-ternary-readings-have-eight-distinct-endpoints.md) on a two-dimensional kernel. Choose a left response independent of an available right column and then a right response independent of the chosen left one. To find a successful translate at larger steps, delete two consecutive residues avoiding four tails. Parity of interior prefixes preserves the two responses.
+
 ## December 15, 13:15 UTC · Keep the chosen position and vary the projection
 
 [Pay once from each side](branches/two-different-projection-tests-on-a-moving-quantum-wire.md#one-position-and-two-payments) at the same designated tensor coordinate. The matched bases can change because this position is fixed. Adding two projected squared distances then pays all centered directions. Opening one projector on the other prior can have squared residual $`0.21`$ even at exact agreement.
