@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:25 UTC · A list on one requested binary activation
+
+[Low-rank changes to the binary equations](branches/all-the-survivors-of-one-requested-binary-hash.md) turn a weak callable planted decoder into a high-probability list of all survivors of one requested hash under either law. Every answer is checked on the original signed input. This covers typical requests, including empty buckets, and leaves open how to construct the assumed decoder.
+
 ## December 15, 12:25 UTC · Exact parity order at total loss one
 
 [The parity partition test](branches/keeping-the-exact-parity-order-at-one-lost-dimension.md) decides whether the original group size is possible at total loss at most one in time exponential only in that order and polynomial in the input. Both public signs passed at 33,324 and 147,066 bits. The smaller parts left the number of search calls unchanged.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:25 UTC · Amplify success without changing the width
+
+[Preserving the plant under a matrix change](branches/all-the-survivors-of-one-requested-binary-hash.md) requires trying every guessed right side for the extra rows. The matrix walk controls the mass of inputs where repetition would stall. At two and three triples, the original gate fails on the requested matrix while changing the rows restores all three surviving words on both polarities.
+
 ## December 15, 12:25 UTC · Exact parity order at total loss one
 
 [The parity partition test](branches/keeping-the-exact-parity-order-at-one-lost-dimension.md) adds one row from two coordinates in separate full parts. A solution into at least three parts then becomes a direct sum. For two parts, quotient by each possible shared line and track the union of labels assigned to either side.

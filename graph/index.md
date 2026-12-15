@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Listing one requested binary bucket](../branches/all-the-survivors-of-one-requested-binary-hash.md) amplifies one weak planted decoder through signed rotations and low-rank changes. The finite checks reject $3072$ stale answers and distinguish ordinary list failure from loss of the planted word.
+
 [The parity partition test](../branches/keeping-the-exact-parity-order-at-one-lost-dimension.md) uses two basis rows or a common quotient to keep the requested size. Both signs and every small basis passed. Family 947.
 
 Family 947. [Interior options on two reversed ternary links](../branches/which-interior-colours-survive-two-crossed-ternary-links.md) isolate a physical loop exception with every exterior colour still present.

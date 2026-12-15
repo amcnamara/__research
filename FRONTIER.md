@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:25 UTC · Construction after the conditional listing transfer
+
+[Full listing on typical binary hashes](branches/all-the-survivors-of-one-requested-binary-hash.md) would follow from one weak planted decoder. Test the actual equations after eliminating the free source bits. A uniform right side is a different target from every possible right side of one random matrix. The latter needs its own exceptional-set analysis.
+
 ## December 15, 12:25 UTC · Exact parity order at total loss one
 
 [The parity partition test](branches/keeping-the-exact-parity-order-at-one-lost-dimension.md) accepts four triangles on a common edge at order four and rejects five. For several dimensions a new test must still recognize exceptional columns without seeing the partition. This step alone decides no unrestricted SAT instance.
