@@ -1,0 +1,13 @@
+{
+  "id": "active-slot-fibers-by-character-inversion",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given finitely many legal choices with binary additive endpoint labels and integer weights, show the unnormalized character sum of the products of local signed sums, twisted by a target, equals the number of characters times the total weight of the fiber with exactly this XOR. Keep the support of a character test and all labelled multiplicities.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-public-common-pool-reader-across-incompatible-graphic-displays",
+    "captured_at": "2026-12-15T07:44:18+00:00",
+    "head": "51063cfb51d08c8cd32f5c2b9841a07586f29149"
+  }
+}
