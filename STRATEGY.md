@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:18 UTC · Price joint quantum memory on the retained flag law
+
+[The joint advice test](branches/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md) averages over fresh questions before pairing the reply operators. Keep the flags on unused copies together. Replacing their joint law by two independent marginals can change a coefficient from $`1/9`$ to $`-1/27`$. Apply the communication simulator to the actual retained input before comparing any substitute states.
+
 ## December 15, 07:16 UTC · Count simultaneous visibility
 
 [Fix the controls](branches/preparing-a-verified-witness-from-the-signed-public-input.md#what-a-single-report-can-change) at a signed score and count the names the whole vector of violated clauses can distinguish. The set of minus labels in an $X$ measurement must fit inside that set. An exponential moment of its size bounds overlap after arbitrary controlled erasure. Charge the unconditional probability before choosing an amplification clock.

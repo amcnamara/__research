@@ -16660,3 +16660,9 @@ experiments/preparing_a_verified_witness_from_the_signed_public_input.py	885
 lean/SignedViolationVisibility.lean	885
 decision/preparing-a-verified-witness-from-the-signed-public-input	885
 passage/b6cf6ca4b51629f9	885
+branches/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md	885
+experiments/check_retained_flags_before_pricing_the_two_receivers.py	885
+experiments/checking_joint_advice_against_a_fresh_pair_of_masks.py	885
+lean/JointAdviceMaskPairs.lean	885
+decision/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter	885
+passage/5420b273fcd30d7b	885

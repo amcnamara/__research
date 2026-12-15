@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:18 UTC · Price joint quantum memory on the retained flag law
+
+[The joint advice test](branches/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md) extends the selective receiver bound to noncommuting joint advice, with total cost at least $`(1/64-o(1))\beta^2 h^2`$ under $`\log_2(\Gamma/\beta)=o(h)`$. The collision factor $`\Gamma`$ includes filtering. The reference purifies the full input. All 525 binary filters passed direct charges. The proof of the class objective is unchanged.
+
 ## December 15, 07:16 UTC · The cost of one public score before amplification
 
 [One simultaneous violation report](branches/preparing-a-verified-witness-from-the-signed-public-input.md) from a uniform input loses exponentially on a connected signed switch, even if the circuit reads all but the tested sites and then mixes coherently while preserving their $X$ labels. One extra translated report attains certainty. On the same inputs the [direct trial reader](branches/reading-one-forced-bit-through-private-demand-blocks.md) already writes a verified word, so this changes no general SAT guarantee.

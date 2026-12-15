@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The joint advice test](../branches/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md) Family 885. Joint advice with subexponential collision factor permits a quadratic conditional information bound. Direct two-way contractions and a comparison of every ordered pair on a small noncommuting input test the transfer.
+
 Family 885. [A signed violation report and its translation](../branches/preparing-a-verified-witness-from-the-signed-public-input.md) gives an exact exponential limit for a single report in a controlled mixer model. [Replayed attempts](../experiments/preparing_a_verified_witness_from_the_signed_public_input.py) on both signs check every terminal pattern. [Lean](../lean/SignedViolationVisibility.lean) verifies the joint overlap inequality used for the bound.
 
 Family 947. [Four costs for one public choice](../branches/four-stopping-costs-for-one-forced-public-bit.md) gives a two-query bypass for the old planted comparison and a cubic lower bound on four new laws. At eight positions per half one ordinary parity achieves exactly five eighths on the forced laws. A joint product parity is exact there.
