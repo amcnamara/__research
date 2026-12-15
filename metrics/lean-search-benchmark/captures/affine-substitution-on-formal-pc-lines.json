@@ -1,0 +1,13 @@
+{
+  "id": "affine-substitution-on-formal-pc-lines",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem translate {σ τ K : Type} [Field K]\n    (S : Set (MvPolynomial σ K)) (T : Set (MvPolynomial τ K)) (d h : ℕ)\n    (φ : MvPolynomial σ K →ₐ[K] MvPolynomial τ K)\n    (affine : ∀ i, φ (X i) ∈ Submodule.span K (insert 1 (Set.range X)))\n    (axioms : ∀ p ∈ S, Der T h (φ p))\n    {p : MvPolynomial σ K} (hp : Der S d p) :\n    Der T (max d h) (φ p)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/auditing-the-full-cubic-matching-refutation-transfer",
+    "captured_at": "2026-12-15T07:02:58+00:00",
+    "head": "923b5506f865a467908196e918a3c645a03a4f50"
+  }
+}
