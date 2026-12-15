@@ -1,0 +1,13 @@
+{
+  "id": "soft-comparison-of-one-signed-input-block-with-a-local-operator",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let R be a square finite complex matrix, G=R R† bounded by I, R†R≤I, and G≤H. For t≥0 show (1+t)H(tI+H)−(tI+H)G(tI+H) is positive semidefinite. For a Hermitian inverse J of tI+H deduce G≤(1+t)JH. Use this in a spectral test on only one advice marginal.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-receiver-information-on-genuinely-quantum-xor-questions",
+    "captured_at": "2026-12-15T08:05:28+00:00",
+    "head": "acf48c5ff1b8121a701dbecabf1721b0d54c1e3b"
+  }
+}
