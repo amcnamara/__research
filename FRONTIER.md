@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:17 UTC · A replacement source can suffice without matching the supplied one
+
+[A product of signed agreements](branches/simulating-repeated-coherent-records-at-one-public-hash.md#why-fresh-samples-can-fail-to-reproduce-the-same-joint-law) separates two repeated-record densities whose fresh ordinary observations agree except for a negligible collision chance. The unique-input transfer instead builds a different admissible source. With several solutions, live hashes can require different parities or admit both answers. The single-word calculation leaves these inputs open.
+
 ## December 15, 12:13 UTC · One survivor versus the entire requested list
 
 [The same-bucket transfer](branches/recovering-in-the-requested-one-hot-bucket.md) gets one verified output on average. Repeating on a right side where every attempt fails is ineffective. Test whether random sums of fresh equations, guessed right sides and within-triple permutations change that guarantee on the same binary source. Count all extra calls and compare uniform and planted failures separately.

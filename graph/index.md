@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Repeated pure records at one public hash](../branches/simulating-repeated-coherent-records-at-one-public-hash.md). [Projected density, signed checks and row shifts](../experiments/simulating_repeated_coherent_records_at_one_public_hash.py) and [the placement and cancellation weights](../lean/RepeatedMaskWeights.lean).
+
 Family 947. [A verified survivor of the original equations](../branches/recovering-in-the-requested-one-hot-bucket.md) follows from aggregate forced bias on signed exact-one triples, even when all useful calls are at a different width. At three triples the target has four equations. Widths two and six restore both polarities on $17799$ public names.
 
 Family 947. [A missing affine colour on the short and long cycle](../branches/which-affine-readings-on-a-ternary-cycle-can-miss-a-colour.md) factors through the flux from seven cells. Every missed exterior reading at five or more cells has exact degree three on the native and scalar systems and four on the printed inputs. The argument allows arbitrary offsets and any two crossed reversals.

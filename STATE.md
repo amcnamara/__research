@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:17 UTC · Repeating the same hash on a clean mask record
+
+[Coherent placement](branches/simulating-repeated-coherent-records-at-one-public-hash.md) simulates a hard ensemble of repeated pure records from grouped ordinary observations. Universal extraction retains the blind comparison with total copies counting multiplicity. On a unique source, one fresh measured observation per slot suffices to build a replacement law even with arbitrary replies on dead hashes. A supply of biased observations is still required.
+
 ## December 15, 12:13 UTC · Recovery in the requested bucket
 
 [Changing the reader's prefix](branches/recovering-in-the-requested-one-hot-bucket.md) on a fixed product of signed exact-one triples gives verified success $`\Omega(\delta^2)`$ at any specified width within a constant of the logarithm of the witness count. This covers a survivor on uniform equations and the actual planted word under its own law. A weak reader of conditional forced correlation $`\delta`$ can give fair answers on every mask at that width. The proof needs calls on changed histories. No such reader has been constructed.

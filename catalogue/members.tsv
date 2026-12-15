@@ -17738,3 +17738,8 @@ lean/OneHotHashTransfer.lean	947
 experiments/check_bucket_occupancy_for_regular_triples.py	947
 decision/recovering-a-word-in-the-same-random-bucket-of-one-hot-triples	947
 passage/daaf1e9ac72638ce	947
+branches/simulating-repeated-coherent-records-at-one-public-hash.md	947
+experiments/simulating_repeated_coherent_records_at_one_public_hash.py	947
+lean/RepeatedMaskWeights.lean	947
+decision/simulating-repeated-coherent-records-at-one-public-hash	947
+passage/2ef9c9961dab4c49	947
