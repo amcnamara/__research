@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 23:00 UTC · Cap the original clock before translation
+
+Use the [reviewed extraction interface](metrics/2026-12-15-protected-investigations.md#independent-extraction-review-at-23-utc) to test candidate readers. Charge preparation inside the reader and cut off its original steps before applying a polynomial simulation. A bound on the first moment alone cannot control that slowdown. Keep the test on the joint law, including the extra width-zero mass. [The two-model control](lean/ExtractMisleading.lean) can pass while failing on every singleton. Prioritize evidence of a usable correlation on all sources. Retire a proposed statistic when its entire observable distribution agrees on the opposed trials. Preserve the direct public lower-bound and shared-circuit tests independently.
+
 ## December 15, 22:56 UTC · One qubit in each direction
 
 Keep the [commutation between different replies](branches/what-one-rare-reply-says-about-the-other-three.md#the-extra-condition-on-a-reply) in the public-list comparison. With the prescribed split, success $`24/25`$ on every sufficiently large exactly-two circuit now suffices for the [sampling implication](branches/what-the-split-communication-bound-buys-on-public-circuits.md#check-the-consumer-before-drawing-the-pair). Charge uniform preparation and off-promise time. If both qubits may instead travel to Bob, retain the original $`31/32`$ plus inverse-polynomial hypothesis.

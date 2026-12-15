@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 23:00 UTC · Recovering a sign from visible clauses
+
+Keep the [source parity test](branches/a-single-parity-separating-two-hidden-public-words.md) focused on the missing uniform advantage. A successful procedure must work on every promised source and pay for its preparation. Exposing mixed product names can change that test. On the lower-bound side, [one unsolved label](branches/one-missing-forced-answer-among-solved-public-hashes.md) survives identical replies elsewhere. Its input still exposes the program through the support choice. A lower bound must survive reading that choice. The [clock test](branches/one-fixed-verifier-that-waits-for-an-actual-error.md) would reopen with a proof about progress of its ordinary index. Leave the [independent capacity review](metrics/proof-reviews.md#december-15-2026--names-verdict) separate from the search for a protocol.
+
 ## December 15, 22:56 UTC · One qubit in each direction
 
 The [directional converse](branches/which-equality-bounds-use-the-direction-of-each-qubit.md#where-the-closest-converse-stops) survives review. Blind hashing reaches $`23/24`$ up to negligible rounding in the split. The new sufficient level is $`26999/28125`$ plus an inverse polynomial. An advantage on every promised public circuit is still missing. The [four matrices saturating the weaker bound](branches/what-one-rare-reply-says-about-the-other-three.md#why-same-reply-constraints-alone-lose-precision) violate commutation between different replies. The exact attainable error at thirteen remains open.

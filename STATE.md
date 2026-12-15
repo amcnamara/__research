@@ -1,5 +1,11 @@
 # Research state
 
+## December 15, 23:00 UTC · What the extraction clock buys
+
+**Main proof unchanged.** The [second hourly review](metrics/2026-12-15-protected-investigations.md#second-hourly-review) covers `913e15032` through [5f2a43ef815ed3f410d3685b49ecc41d9e593538](https://github.com/amcnamara/__research/commit/5f2a43ef815ed3f410d3685b49ecc41d9e593538). At that revision [Binary.extraction](lean/ExtractChecked.lean) gives a uniform, charged search under a public bias hypothesis. I rebuilt its 54 modules at trust zero and checked the input and timeout argument. The translation from the wider physical interface remains written. [EXTRACT and NAMES](OBLIGATIONS.md) passed independent review with partial formal coverage. Priority of the strict capacity bound remains unresolved.
+
+No universal reader or unrestricted lower bound follows. The two completed investigations returned their evidence. The other six retain their original questions. See the [dated search and retention checkpoint](metrics/search-checkpoints/rebuilds/2026-12-15T230000Z.json).
+
 ## December 15, 22:56 UTC · One qubit in each direction
 
 **Main proof unchanged.** The [independent NAMES review](branches/which-equality-bounds-use-the-direction-of-each-qubit.md) confirms twelve exact labels when Bob sends first and sixteen when both qubits travel to him. The [stronger split estimate](branches/what-one-rare-reply-says-about-the-other-three.md) gives balanced error at least $`1151/675000`$ at thirteen even with unbounded finite prior size. Lean covers parts, including the rank contradiction and the estimate for four replies. Protocol reductions remain handwritten. Priority remains open.
