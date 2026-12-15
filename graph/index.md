@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Safe later choices on the attached grid](../branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md). Triangle membership and port cycles suffice for the first choices. Full cubic closure then decides every prefix of old link requests or later lines. A quadratic probe first leaves an impossible prefix at steps 21 and 23 of two signed trials.
+
 Family 885. [The first unequal log moment](../branches/the-sharp-error-of-returning-a-shared-entangled-pair.md) sets the leading cost of returning a pure pair under local isometries. [Dyadic cases and quantile controls](../experiments/returning_a_shared_pair_after_matching_log_moments.py) include the first three signed exchanges. [Lean](../lean/ReturningSchmidtMoments.lean) checks four steps including a bound on the sum of the Taylor remainders.
 
 Family 947. [Which parity questions can start a call?](../branches/which-parity-questions-can-start-a-call.md) A spectral bound on the nonzero entries of a low-rank matrix and four sibling calls determine the maximum gain on a fixed encoding up to constants at every retained dimension. At one qubit, a better free encoder wins from three hidden bits onward.

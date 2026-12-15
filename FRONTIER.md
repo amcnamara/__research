@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:31 UTC · Safe later choices on the attached grid
+
+Grant [Safe later choices on the attached grid](branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md) for any list of old link pins on the forward trial, or just one additional grid link. Arbitrary simultaneous interior pins could constrain the discarded grid products. Keep later requests distinct from the one-arc rank theorem.
+
 ## December 15, 10:29 UTC · When the referee can discard the shared state
 
 [The sharp rate](branches/the-sharp-error-of-returning-a-shared-entangled-pair.md#signed-exchanges-exhibiting-every-order) is exact for signed exchanges where the shared state returns. In the [rank-one game](branches/deciding-perfect-quantum-play-and-finite-attainment.md) compare several orthogonal labels demanding different amounts of entanglement and allow one common final pair of arbitrary rank. Does a shift of the average entanglement leave a cost governed by the spread of the individual changes? Separate labels held by the referee from correlations visible only to the players.

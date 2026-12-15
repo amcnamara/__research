@@ -17313,3 +17313,10 @@ experiments/returning_a_shared_pair_after_matching_log_moments.py	885
 lean/ReturningSchmidtMoments.lean	885
 decision/the-sharp-entropic-cost-of-a-universal-returned-pair	885
 passage/ab93e682b6ccdb47	885
+experiments/choosing_two_ternary_arcs_before_any_greedy_line_order.py	947
+experiments/checking_every_affine_restriction_of_three_ternary_cells.py	947
+experiments/probing_the_grid_attachment_on_both_signed_choices.py	947
+lean/ThreeReadingsAfterACutGrid.lean	947
+branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md	947
+decision/certifying-a-greedy-arc-choice-after-one-affine-four-terminal-piece	947
+passage/8b4b87b07afc8b5d	947

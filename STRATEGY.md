@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:31 UTC · Safe later choices on the attached grid
+
+Use [Safe later choices on the attached grid](branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md) when a prescribed reading is followed by several more in the attached ring. Test the complete polynomial space after degree falls. Five states let the intact piece propagate unary constraints at cap three. Only the conserved sum crosses the torus in a refutation for old link readings.
+
 ## December 15, 10:29 UTC · Match the count of Schmidt amplitudes
 
 [Convolution in log probability](branches/the-sharp-error-of-returning-a-shared-entangled-pair.md#a-universal-construction-in-log-probability) represents tensoring by a question state. Integrate the count of amplitudes before matching. Taking the displacement of each individual Schmidt component first loses the cancellation between distributions of equal entropy. Keep the error of the returned vector separate from the cost of local computation.

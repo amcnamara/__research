@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:31 UTC · Safe later choices on the attached grid
+
+[Safe later choices on the attached grid](branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md) gives actual words on both 2,790, 3,600 and 7,110 clause controls, including thirty simultaneous old link readings. The reflected forward request is fixed. The original affine piece argument already gives that first hit. Cubic closure certifies later choices in every order after a public initial selection. No general four-terminal theorem or class change follows.
+
 ## December 15, 10:29 UTC · The entanglement needed for a clean return
 
 [The leading error for pure exchanges](branches/the-sharp-error-of-returning-a-shared-entangled-pair.md) depends on the first unequal moment of the logarithm of inverse Schmidt probability. For a single shared pair of rank $D$ serving every target of rank at most $m$, optimal worst root fidelity loss is asymptotic to $`(\pi^2/2)(\ln m/\ln D)^2`$ when $`2\le m`$ and $`\ln m=o(\ln D)`$. Local operations have no time bound. The comparison requires the same pair back. [Independent checks](branches/one-algebra-for-three-perfect-play-tests.md) on the earlier exact game decision caught two symbolic equality bugs, corrected and replayed at `f790ebe52`.
