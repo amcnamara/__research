@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:20 UTC · Average accuracy on a forced bit would suffice
+
+[One fixed public body per SAT input](branches/one-witness-from-the-average-over-forced-histories.md) gives a forced next bit on a fraction $`p=\Theta(1/n)`$ of uniform histories on every satisfiable source. A callable predictor with inverse-polynomial correlation $`\delta`$ averaged over those histories would yield verified search. The coherent attempt succeeds with probability at least $`p\delta^2/4`$ for large $n$. Fresh measured responses at chosen histories also suffice. No predictor has been obtained.
+
 ## December 15, 11:20 UTC · Two reversed links may both have to move
 
 [Exchange the two incoming positions](branches/when-two-ternary-reversals-must-both-move.md) and test one sum on the positive chart. All eighteen hits at a requested 720-clause site need opposite nonzero deviations. On consecutive-step circulants with smaller step at least two the legal words span all conserved readings. This gives a linear-time choice for one linear measurement after order recovery.

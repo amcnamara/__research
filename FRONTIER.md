@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:20 UTC · Can the reader choose its histories?
+
+[The aggregate extraction](branches/one-witness-from-the-average-over-forced-histories.md) uses either a circuit and its inverse or fresh calls sharing one bucket and queried at chosen masks. A source supplying independent random histories and their answers offers neither operation. Compare passive noisy parity at both linear and coded tags, accounting for the entire public verifier. The central construction still needs a predictor of positive aggregate correlation.
+
 ## December 15, 11:20 UTC · A third unavoidable reversal
 
 [Two negative tails](branches/when-two-ternary-reversals-must-both-move.md) take opposite values. Three can have all values distinct or all equal. Test whether a single original request rules out every assignment with one tail zero across all minimum switches. The all-equal nonzero case would need a different transfer.

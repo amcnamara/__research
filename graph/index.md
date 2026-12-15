@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Extracting one witness from aggregate forced bias](../branches/one-witness-from-the-average-over-forced-histories.md) charges an arbitrary predictor on a single uniform activation body per source. The conditional clock need only hold on the forced histories. Extraction requires chosen calls or a reversible computation.
+
 Family 947. [Two negative links and one moving translation](../branches/when-two-ternary-reversals-must-both-move.md) gives a signed witness and an exact linear measurement test for consecutive steps. Three changed choices can be necessary and sufficient.
 
 Family 947. [Two hidden deletions at one parity target](../branches/two-hidden-deletions-at-one-repeated-parity-target.md) costs one polynomial list of joint choices. The [reader](../experiments/one_double_payment_after_an_indirect_parity_conflict.py) includes activations from already paid components. [Lean](../lean/ALowParityTriggerAcrossTwoComponents.lean) checks that a measured low trigger across a clean component has two deleted targets. [The tests](../experiments/check_two_hidden_deletions_at_a_repeated_parity_target.py) include a forced path with two remote deletions and an eleven-site completion failure.

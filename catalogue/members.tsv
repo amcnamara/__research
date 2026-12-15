@@ -17532,3 +17532,9 @@ experiments/testing_the_requested_arc_through_two_unavoidable_negative_links.py	
 lean/TwoOppositeLinksOnACirculant.lean	947
 decision/choosing-a-single-arc-with-two-unavoidable-negative-links	947
 passage/af2a14ba13a205f2	947
+branches/one-witness-from-the-average-over-forced-histories.md	947
+experiments/one_activation_body_for_all_hashes_and_parity_masks.py	947
+lean/AggregateForcedBias.lean	947
+experiments/check_search_from_aggregate_forced_bias.py	947
+decision/extracting-a-witness-from-average-bias-over-all-forced-public-histories	947
+passage/97e8eff52c8a4837	947

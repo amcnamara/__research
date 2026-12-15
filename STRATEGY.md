@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:20 UTC · Decode even a spurious point of the witness hull
+
+[Hash and mask in the public pins](branches/one-witness-from-the-average-over-forced-histories.md). Only the aggregate signed average on forced histories is needed. Off those histories the predictor can answer arbitrarily. On a small affine hull every point is the sum of a short odd list of witness tags. Odd power sums recover that list. An ordinary unencoded character at a false word agreed on every forced mask in the three-witness check.
+
 ## December 15, 11:20 UTC · Read the outgoing totals
 
 [One cyclic window](branches/when-two-ternary-reversals-must-both-move.md#a-basis-of-legal-positive-words) expresses conservation by a free sum at every vertex and one constant. Test adjacent pairs, one extra direction at even order and a nonzero constant. Return one scaled legal word. The sharp family needs three changes from either uniform choice.
