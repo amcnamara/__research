@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:11 UTC · Make the dependency compatible
+
+Choose an [opposite word](branches/every-exterior-ternary-value-despite-dense-offsets.md) whose dot product with the shifts is zero. Invertible propagation and up to two changes outside that word leave just one compatible relation. The actual line of witnesses matters because on steps one and two even a full affine hull can miss a reading.
+
 ## December 15, 12:07 UTC · Pack independent coefficient rows
 
 [Short fundamental supports](branches/finding-small-parity-parts-with-little-total-rank-loss.md#recovering-the-parts) can mix only a bounded number of promised parts. Every independent pack of $`t+1`$ rows on long columns must touch a different exceptional basis position. Merging the touched components with the long columns restores total excess rank at most $t$.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Uniform offsets](every-exterior-ternary-value-despite-dense-offsets.md) exclude every old adjacent dual pair despite three realizable readings. A longer relation resolves all three on the same line. Two selected changes can succeed jointly when either alone fails, even though a different position works alone.
+
 [Searching a public hash bucket](reading-a-forced-mask-by-searching-the-public-hash-bucket.md) gains a logarithmic factor in forced score at fixed search cost. Even the full affine hull can dilute an easily recognized translated radius-one ball exponentially. Reading the signed local tables gives a polynomial list of exact sections.
 
 [Pairing spectral groups](playing-two-short-quantum-questions-with-no-prior.md) implements near-flat play with no shared resource at play time. Choosing the two descriptions costs adaptive trace estimates, even though the earlier many-Bell strategy needs no such preparation.

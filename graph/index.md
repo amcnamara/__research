@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [An uncharged relation under arbitrary shifts](../branches/every-exterior-ternary-value-despite-dense-offsets.md) gives a single pattern accepting all three exterior readings on long consecutive-step circulants.
+
 Family 947. [Recovering a partition of parity products](../branches/finding-small-parity-parts-with-little-total-rank-loss.md) uses [independent row packs](../experiments/recovering_a_low_loss_partition_of_parity_products.py) and a [support bound](../lean/IndependentPacksOfLongParityColumns.lean). The [measured controls](../experiments/check_parity_parts_on_a_ring_of_triangles.py) separate an explicit deletion refusal and an order-specific charged search from a direct three-control exclusion.
 
 Family 947. [Verified search on two hash distributions](../branches/reading-a-forced-mask-by-searching-the-public-hash-bucket.md). [Signed rows, exact ranks and rare widths](../experiments/reading_a_forced_mask_by_searching_the_public_hash_bucket.py) and [four query inequalities](../lean/ForcedBucketPrices.lean).

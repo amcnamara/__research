@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:11 UTC · From one measurement to a joint choice
+
+[The exterior construction](branches/every-exterior-ternary-value-despite-dense-offsets.md) gives one line at a time. For four unavoidable reversals check whether every minimum frame can force three equal nonzero tails and a zero on a single request. Internal measurements in a square also require more than a spanning argument.
+
 ## December 15, 12:07 UTC · Small overlap at each cut of a product tree
 
 [The recovered partition](branches/finding-small-parity-parts-with-little-total-rank-loss.md#width-connectivity-and-deletion-comparisons) bounds total loss. Can a search pay only for the dimensions crossing each separate cut of a tree when the number of short circuits in one connected component grows?

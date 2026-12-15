@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:11 UTC · Three exterior readings under arbitrary shifts
+
+[Dense affine shifts](branches/every-exterior-ternary-value-despite-dense-offsets.md) preserve all three values of any one exterior link on a two-reversal chart rejoining to consecutive steps $`k,k+1`$ with $`k\ge2`$ and $`n\ge12k+5`$. A single pattern of local equalities suffices per link. The 0321 counterexample to the earlier [rank test](branches/when-two-ternary-reversals-must-both-move.md#signed-checks-and-scope) is fixed at `ad4164111`. All 1,190 ranks were recomputed from current residuals.
+
 ## December 15, 12:07 UTC · Recovering the partition from the measured products
 
 [Elimination](branches/finding-small-parity-parts-with-little-total-rank-loss.md) takes the order and total rank-loss bounds $d,t$ without a supplied partition. On one mixed pair the largest part shrinks from $105$ monomials to five with loss one. Both signs are decided and the physical witness passes all $925701$ rows.
