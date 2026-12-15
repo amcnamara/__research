@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:36 UTC · Check what the pair probabilities actually support
+
+[One false colour](branches/a-false-colour-with-signed-and-nonnegative-pair-weights.md) survives even a signed integer witness on each normalized row of a single rational pair table. Use that control for stronger public choices. In the companion input a dual identity forces a missing conditional vector at index 80 even while independent local certificates pass. Keep the explicit dependence on the chosen table.
+
 ## December 15, 08:32 UTC · Count distinct query slots before averaging over signs
 
 [Commute the local adversary once](branches/the-quantum-adversary-cost-of-a-late-public-choice.md#a-single-law-for-all-ordered-products) for each sign of odd multiplicity. Each query can be hit only once. At a fixed set of $k$ slots use one shared signing in all slots. Its average retains all bijections while paying a single product of operator norms. This gives $`\binom{2T}{k}A^{-k}`$ XOR correlation at most with $T$ queries and adversary value $A$.

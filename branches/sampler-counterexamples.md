@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The middle colour at 39 edges](a-false-colour-with-signed-and-nonnegative-pair-weights.md) has no cover. A common nonnegative pair matrix admits signed integer support on every positive row and even admits a symmetric integer mate. At 48 edges only the separate probes are certified on the indicated support. In both cases the binary cubic reader lists all covers.
+
 [Prescribing the incidence girth](preserving-every-cover-at-each-prescribed-even-girth.md) keeps the 13, zero and 22 cover counts and the false branch with 119 supported probes. A sum in each colour identifies the three port values even on pair tables. This explains why the [shorter pair certificate](checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md) survives too. The count refers to covers before further choices of signed auxiliary bits.
 
 [A coherent choice between two phases](testing-retained-work-on-the-full-failure-report-for-two-targets.md) beats every scalar phase of the complete named failures by more than $1/3000$ in raw verification probability. Nine signed triples on five sites leave one word. Reading a single extra control restores optimal scalar success. The final unitary preserves the two individual target sectors and uses the known answer.

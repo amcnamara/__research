@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:36 UTC · The cubic decision still uses a small space of evaluations
+
+[The two colour cores](branches/a-false-colour-with-signed-and-nonnegative-pair-weights.md) defeat the separate integer and pair tests without any nontrivial three-edge boundary. Even the stronger conditional agreement fails to detect the 39-edge pin. The binary quotient lists all covers on these cores. Does a deterministic selection still work on growing inputs with exponentially many covers when the lower moments no longer determine all cubic entries?
+
 ## December 15, 08:32 UTC · A weak advantage at a measured stopping time
 
 [The current information bound](branches/the-quantum-adversary-cost-of-a-late-public-choice.md#one-late-question) for correlation $`\beta\to0`$ grants a cap $`o(\beta A)`$. Straight truncation grants expected $`o(\beta^2 A)`$. Can an algorithm use its retained state to recognize a rare occasion for extra reads? Price the active branches under the same product law, including the case with no prior information.

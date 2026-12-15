@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:36 UTC · A false colour survives both pair tests
+
+[The 39-edge control](branches/a-false-colour-with-signed-and-nonnegative-pair-weights.md) has a wrong colour with coherent nonnegative pair weights, a signed integer pair table on their support and signed vectors on each of the same 111 conditional rows. Binary cubic closure finds all twelve covers, split six, zero and six. The 48-edge comparison yields 38, zero and 26 with a separate conditional support obstruction. Both signed prints pass the original word checks. No small three-edge contraction is available on any of the six graphs. The class objectives remain open.
+
 ## December 15, 08:32 UTC · The query cost of a late decision beyond polynomial degree
 
 [One input law](branches/the-quantum-adversary-cost-of-a-late-public-choice.md) for each nonconstant partial Boolean decision $f$ preserves the sharp random access rate when expected fresh queries are $`o(Q(f))`$. On the signed tripartite shifts the memory bound survives $`o(m^{1/3})`$ fresh probes even though the answer has an exact bounded polynomial of degree $`O(\log m)`$ on the promise. Good public targets exist by counting. Linear storage and an efficient classical scan are still available.
