@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Continuity for moving a wire](../branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md), [paired channel checks](../experiments/reversing_the_power_of_two_matched_memory_channels.py), [Lean power estimate](../lean/PowersOfAPerturbedMemoryChannel.lean). This covers the fixed-state boundary where the linear estimate vanishes.
+
 Family 947. [One sign per active interval of a ternary tour](../branches/one-sign-per-active-interval-of-a-ternary-tour.md) tests exact supports and separates every pair on helical grids. On a 1,080-clause trial two intervals repair the failure of one.
 
 Family 947. [A missing equation on a measured parity cycle](../branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md) replaces the original affine support charge by a difference of local and joint ranks. The [reader](../experiments/counting_nonlocal_blocks_in_public_parity_search.py) can spend an extra pin without marking the component. [Lean](../lean/PinningTheEndpointsOfAnUnknownParityLink.lean) checks the counting and [the tests](../experiments/check_a_missing_gate_on_the_measured_square_cycle.py) include $29$ locations of a single omission on identical physical equations.

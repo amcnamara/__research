@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:08 UTC · What happens to agreement over many copies?
+
+[The fixed-state bound](branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md) is uniform in resource dimension. It can deteriorate on a sequence of two-qubit inputs approaching an exactly shared bit. For independent repetitions of one fixed input, compare an exact shared bit with the behaviour of many weak coherent flags.
+
 ## December 15, 11:04 UTC · When two exceptional links move together
 
 [The interval rule](branches/one-sign-per-active-interval-of-a-ternary-tour.md) supplies positive-chart words for several readings. With two negative links, exchange heads before translating. The specified value must then differ from the mean of their two tails. Test when setting both tails to zero separately loses a real word.

@@ -17473,3 +17473,8 @@ experiments/testing_the_run_parities_against_actual_ternary_arcs.py	947
 lean/TernaryRunsOnOneCircuit.lean	947
 decision/choosing-a-prescribed-arc-on-one-alternating-euler-circuit	947
 passage/898a74df29e76c88	947
+branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md	885
+experiments/reversing_the_power_of_two_matched_memory_channels.py	885
+lean/PowersOfAPerturbedMemoryChannel.lean	885
+decision/testing-a-continuous-transfer-at-unit-maximal-correlation	885
+passage/7ee84c2f399acccd	885

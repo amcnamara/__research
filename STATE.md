@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:08 UTC · Agreement at unit correlation
+
+For each fixed finite pair of memories, [agreement after separating the two inputs](branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md) is continuous exactly when local measurements cannot read a nonconstant perfectly common bit. Even at $`\mu=1`$ the independent squared error is at most a state-dependent constant times true vector error, uniformly over both shared resources. That exponent is sharp.
+
 ## December 15, 11:04 UTC · One sign for each interval of a ternary tour
 
 [Induced chord degrees](branches/one-sign-per-active-interval-of-a-ternary-tour.md) give an exact binary test on a proposed support. Translated single intervals separate all requested pairs on helical grids of unbounded width. Two intervals recover both signs on a 1,080-clause instance where one interval and one first-visit impulse both fail. A single change in another basis also works.

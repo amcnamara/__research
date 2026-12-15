@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:08 UTC · Why reverse the operator products
+
+[Match the two channel columns](branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md#a-finite-witness-for-the-estimate) in opposite product order. If the first-order trace defect could cancel, iterating to a constant displacement and compressing the common index would give a nonscalar matched pair of channels with faithful stationary states. This produces a forbidden common projection. Separation gives a finite matrix certificate.
+
 ## December 15, 11:04 UTC · Translate before charging branching
 
 [Translate the arc readings](branches/one-sign-per-active-interval-of-a-ternary-tour.md) and check signs on maximal active intervals. The grid has requests with a direct minimum of four branching vertices and a translated solution using just one interval. Count the intervals after a common translation.

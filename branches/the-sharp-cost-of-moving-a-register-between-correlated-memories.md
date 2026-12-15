@@ -1,5 +1,7 @@
 # The sharp cost of moving a register between correlated memories
 
+[The continuous comparison](when-moving-a-wire-preserves-agreement-on-independent-memories.md) resolves the boundary at unit correlation for a fixed density. Absence of a perfectly common bit is enough for a square-root estimate on the squared errors.
+
 Let $`\rho`$ be a bipartite density on finite-dimensional inputs $`D,E`$ and put $`\tau=\rho_D\otimes\rho_E`$. For an operator $M$ write $`\|M\|_\gamma^2=\mathrm{Tr}(\gamma M^\dagger M)`$. Compare two isometries $`W,Y`$ from the inputs to three output registers. In $W$ a local operation on $D$ produces the first and middle registers, and one on $E$ produces the last. In $Y$ the first operation produces only the first register and the second produces the middle and last. Each pair of local operations may use a fixed shared pure state of its own, independent of the inputs.
 
 **Sharp transfer.** For all such maps
