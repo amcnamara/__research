@@ -8,7 +8,7 @@ import sys
 from charging_the_counter_with_a_neutral_spare import signed,screen,disjoint
 from replay_a_printed_cubic_extension_trace import verify,lift_word
 from checking_every_gate_on_the_exclusive_choice_pin import inverse
-from checking_the_printed_losses_after_matching_graphic_choices import lift,score,undo
+from checking_the_printed_losses_after_matching_graphic_choices import lift,score
 from reading_two_capacity_tests_on_the_same_hidden_slots import read
 from two_families_of_odd_demands_on_the_same_slots import fixture,offered
 
@@ -39,7 +39,8 @@ def physical(pin,sign,create=fixture,s=4,shortcut=True,reader=read):
         image,wanted = targets(keys,L,s)
         assert len(goals)==len(wanted) and set(map(image,goals))==wanted
         assert lift_word(C,W,trace) and not score(C,W)
-        x = undo(n,lift(keys,W))
+        u = lift(keys,W)
+        x = sum((((f>>1 & u).bit_count()^f)&1)<<i for i,f in enumerate(L))
         assert all((u&1)==((u>>1 & x).bit_count()%2) for u in wanted)
         assert all(not sum(not m or W[m[0]] for m in goal)%2 for goal in goals)
         assert len(set(trace['outputs']))==s+5
