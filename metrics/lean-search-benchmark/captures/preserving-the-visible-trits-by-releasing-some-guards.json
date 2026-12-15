@@ -1,0 +1,13 @@
+{
+  "id": "preserving-the-visible-trits-by-releasing-some-guards",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a finite family of ternary polynomials in Boolean guard bits vanishing at zero, prove that if twice their sum of total degrees is smaller than the number of guards, a nonzero Boolean vector preserves every value. Apply after freezing the guards controlling specified raw variables to keep a genuine witness while matching linear and quadratic observations.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preserving-one-extension-when-all-local-views-survive",
+    "captured_at": "2026-12-15T22:25:19+00:00",
+    "head": "e78dddc1c5f7ef5b36c8e6814f3159b9733c8fa9"
+  }
+}
