@@ -1,0 +1,13 @@
+{
+  "id": "counting-losses-on-one-chosen-accepting-proof",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For CompactFusion.DAG define a true certificate retaining both inputs of meets and one input of joins. Check that avoiding active losses just on one such certificate is equivalent, under literal licensing, to keeping a certificate whose visited traces are all accepted. For weak input licenses this prunes all names with empty negative trace. For exact signs it prunes the input box of each name to those positions witnessed on its negative trace. Show agreement on negatives and support the decision cost comparison.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-full-circuit-reuse-beyond-the-affine-negation-bound",
+    "captured_at": "2026-12-15T23:31:40+00:00",
+    "head": "48a705b8d7b325d2a161a461bb09c8f979d798ea"
+  }
+}
