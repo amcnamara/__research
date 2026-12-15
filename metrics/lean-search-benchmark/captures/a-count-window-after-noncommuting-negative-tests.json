@@ -1,0 +1,13 @@
+{
+  "id": "a-count-window-after-noncommuting-negative-tests",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a list of norm-contractive maps on a normed additive group, prove the distance between a vector and successive no outputs is bounded by the sum of one-step distances on the original vector. Convert this bound into a lower bound on a final yes norm and certify the geometric error threshold in the one-message dimension argument.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/sending-one-quantum-state-about-the-count-before-a-public-hash",
+    "captured_at": "2026-12-15T13:01:01+00:00",
+    "head": "6ae5cd842432113159a070d05ae7efca9068faa8"
+  }
+}
