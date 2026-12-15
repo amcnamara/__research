@@ -151,7 +151,7 @@ def positive(E, D, request):
         yield rows, Q, form, delta, e, g, h, S, v
 
 
-def read(C, literals, log=None, *, try_plane=False):
+def read(C, literals, log=None, *, try_plane=False, backend=None):
     if log is None:
         log = []
     try:
@@ -173,8 +173,8 @@ def read(C, literals, log=None, *, try_plane=False):
         if not num:
             continue
         for rows, P, form, delta, e, g, h, S, v in positive(E, D, rare[literals[0]]):
-            U = cycle(P)
-            if U is None:
+            U = cycle(P) if backend is None else None
+            if backend is None and U is None:
                 continue
             hit = next(
                 (
@@ -189,12 +189,18 @@ def read(C, literals, log=None, *, try_plane=False):
                 continue
             r, x = hit
             w = (form[r][0] * x + form[r][1]) % 3
-            data = plane(U, delta, (e, r), g, h) if try_plane else None
-            if try_plane:
-                log.append(("affine", bool(data)))
-            if not data:
-                data = joint(U, delta, (e, r), g, h)
-            log.append((len(U), len(data), e, r, g, h))
+            if backend is None:
+                data = plane(U, delta, (e, r), g, h) if try_plane else None
+                if try_plane:
+                    log.append(("affine", bool(data)))
+                if not data:
+                    data = joint(U, delta, (e, r), g, h)
+            else:
+                # A backend either declines or returns the entire joint image.
+                data = backend(P, delta, (e, r), g, h, log)
+                if data is None:
+                    continue
+            log.append((len(P), len(data), e, r, g, h))
             X = data.get(((v - S) % 3, (w - S) % 3))
             if X is None:
                 return False
