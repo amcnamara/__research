@@ -1,0 +1,13 @@
+{
+  "id": "unpinning-one-option",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "S T : Set (MvPolynomial σ K)\ny : MvPolynomial σ K\naff : y ∈ Submodule.span K (insert 1 (Set.range X))\nbool : Der S (d+1) ((y-1)*y)\nlift : ∀ p ∈ T, p.totalDegree ≤ d → Der S (d+1) p\nrefute : Der (insert (y-1) T) d 1\n⊢ Der S (d+1) y",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/deriving-a-forbidden-ternary-option-before-it-is-pinned",
+    "captured_at": "2026-12-15T13:23:04+00:00",
+    "head": "f27d17567cf3803b14bdfac202e7f93e1bbcb306"
+  }
+}
