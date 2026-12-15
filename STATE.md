@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:51 UTC · Selecting a public work bit
+
+[The same eight signed clauses](branches/reading-one-public-work-bit-for-a-winning-signed-report.md) admit a linear-size work preparation with success one. Restricting one classical bit and requiring the guaranteed half threshold can decide strict majority over the supplied gate list. With a fixed positive relaxation the forced cases are complete for PromiseBQP. The SAT word itself is visible.
+
 ## December 15, 10:49 UTC · Linear entropy is necessary for the one-bit advantage
 
 [A single transmitted flag](branches/the-prior-entropy-behind-a-one-bit-flag.md) with one sign at zero active weight needs prior entanglement entropy $`\Omega(k)`$ to add correlation of order $`2^{-k/2}`$ over the best free reading of the same memory for $k$ hidden bits. The earlier half-label operation suffices. The proof allows unbounded finite Schmidt rank and charges both outcomes. At smaller gains the power of the tail estimate is open.

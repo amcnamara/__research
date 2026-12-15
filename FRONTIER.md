@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:51 UTC · Remove separate gate data before a public transfer
+
+[The public bit choice](branches/reading-one-public-work-bit-for-a-winning-signed-report.md#what-one-bit-decides) carries the decision in a supplied circuit. The original formula has a direct reader. A transfer to the clauses themselves must account for the origin of that circuit and the precision of the comparison. At the exact threshold a difference of one accepting input suffices.
+
 ## December 15, 10:49 UTC · The cost of a positive weight on the cheap sign
 
 [The one-bit entropy bound](branches/the-prior-entropy-behind-a-one-bit-flag.md) uses a projection that vanishes exactly on every cheap input. For a bounded number of slots, test the effects pulled back through the circuit that skips every call. Quantify the error in the signed average when the cheap weight is positive. Compare with applying the same phase to a small amplitude on both signs.

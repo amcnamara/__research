@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [One classical work bit at a public verification threshold](../branches/reading-one-public-work-bit-for-a-winning-signed-report.md). [Both signed readers](../experiments/reading_one_public_work_bit_for_a_winning_signed_report.py) check the clean choices, phase correction, pullback and opposite pin. [Lean](../lean/MajorityPublicWorkBit.lean) checks the raw threshold and count perturbation.
+
 Family 947. [Prior entropy for one-bit parity activation](../branches/the-prior-entropy-behind-a-one-bit-flag.md) shows that full-order improvement over a free reading of the same memory needs linear entanglement entropy. The argument permits arbitrary finite rank, with one sign at zero active weight.
 
 Family 947. [Compare ternary response and physical cuts](../branches/which-ternary-response-cuts-compress-the-drawing.md) while retaining one prescribed colour.

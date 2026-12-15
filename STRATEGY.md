@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:51 UTC · Ask what must be read from a successful state
+
+[Copy an output coherently and reverse its preparation](branches/reading-one-public-work-bit-for-a-winning-signed-report.md#the-signed-test-and-the-work-sector). Its sector norm squared and its clean basis amplitude both equal the corresponding output probability. A quarter turn on the chosen bit followed by a quarter turn on the seed achieves the half threshold when the majority bit is supplied. Include failed bit measurements in the verification probability.
+
 ## December 15, 10:49 UTC · Treat the measured spectrum and the prior together
 
 [The entropy comparison](branches/the-prior-entropy-behind-a-one-bit-flag.md) projects the leading prior directions separately inside bands of the actual mean receiving state. A parallel sum handles arbitrarily many very small eigenvalues. Rare words are removed only from a signed average, leaving the original zero query constraints intact. At $24$ bits one unbanded projection would increase the estimated tail contribution by a factor exceeding four million.

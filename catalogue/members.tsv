@@ -17412,3 +17412,8 @@ lean/OneFlagEntropy.lean	947
 experiments/check_the_prior_tail_of_two_outcomes.py	947
 decision/charging-a-small-prior-tail-before-the-late-parity-read	947
 passage/dd1649b74a315a18	947
+branches/reading-one-public-work-bit-for-a-winning-signed-report.md	885
+experiments/reading_one_public_work_bit_for_a_winning_signed_report.py	885
+lean/MajorityPublicWorkBit.lean	885
+decision/reading-one-public-work-bit-for-a-winning-signed-report	885
+passage/9030cf3b215c26e1	885
