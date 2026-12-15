@@ -1,0 +1,13 @@
+{
+  "id": "charged-boolean-features-and-two-literal-readout",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a shared Boolean DAG and its original input literals, characterize an obstruction to covering exact semi-filters by the computed ANDs. If some positive x has its values on every pair of the features jointly realized on a negative, generate a surviving exact semi-filter by the true feature literals at x. Conversely if the DAG supplies both signs and complementary terminal ANDs for all features, any surviving witness must admit a common negative match for every pair. Relate absence of such x to a free 2-DNF over the features computing the target function.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-full-circuit-reuse-beyond-the-affine-negation-bound",
+    "captured_at": "2026-12-15T22:49:09+00:00",
+    "head": "6b11dc75fcef2c5dd294580bb546ed581c7dbf12"
+  }
+}
