@@ -95,3 +95,51 @@ in the earlier interval $`C_0s\le D\le c_0 s^2`$ after increasing the lower cons
 The same nine extra binary gates reduce both optima to one, charging the root of every proof. Run `python3 -B experiments/cutting_every_accepting_certificate_in_shared_elimination.py`. It also checks every graph on three and four rows with the diagonal fixed, and four six-row graphs. Of 4,096 four-row targets the false positive counts range from 32 through 256 of 4,096 inputs. The unbounded circuit count is written.
 
 [ChoosingOneAcceptingCertificate.lean](../lean/ChoosingOneAcceptingCertificate.lean) checks chosen-proof propagation, the two necessary acceptance predicates, preservation at negative inputs and the difference identity under the blocking hypothesis. Lean 4.19.0 with `--trust=0 -DwarningAsError=true` and mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` reports at most `propext`, `Classical.choice` and `Quot.sound`. The earlier greatest-family proof supplies exact sufficiency. The implementation costs and outer quantifiers are handwritten. No class assumption is used.
+
+## The remaining SAT test and a clean replay
+
+For clarity, the weak version leaves the following exact question on full signed SAT. For every fixed exponent $k$, are there arbitrarily large catalogue lengths $n$ with this property for **every** circuit of size at most $`n^k`$ that accepts every satisfiable input? There must exist a satisfiable input and one accepting proof on it for which **each visited name** is true on *some* unsatisfiable input. Different names may need different unsatisfiable inputs. In particular the output name needs one.
+
+The forward reduction from SIZE uses the $`2s+1`$ bound with the exponent increased by one for large $n$. Conversely a correct circuit has no such proof, so the requested property implies SIZE. On the affine promise, shared elimination already makes it false for large exponents. Requiring one common negative for every name would fail even for an expansion of the constant one computed as the conjunction, over all input bits, of that bit OR its complement. Every accepting proof then fixes all input bits. The individual negative choices are part of the open question.
+
+The following commands replay the eight Lean files and seven finite programs on the [signed research snapshot](https://github.com/amcnamara/__research/commit/f86f476e2600f56da78ef47186bcf1fa9fb4301c). They assume the pinned mathlib checkout and compiled dependencies in the sibling `math` workspace, Lean 4.19.0 on the path and Python with Z3 4.15.4. The 35 printed axiom reports use only the standard axioms listed above. A clean project build of these modules still leaves the surrounding asymptotic arguments to review.
+
+```sh
+python3 -B - <<'PY'
+import os
+import subprocess as sp
+import tempfile
+from pathlib import Path
+
+os.environ["ELAN_TOOLCHAIN"] = "leanprover/lean4:v4.19.0"
+base = Path("../math").resolve()
+rev = "f86f476e2600f56da78ef47186bcf1fa9fb4301c"
+assert sp.check_output(["git", "rev-parse", "HEAD"], text=True,
+                       cwd=base/".lake/packages/mathlib").strip() == \
+       "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+deps = sp.check_output(["lake", "env", "printenv", "LEAN_PATH"],
+                       cwd=base, text=True).strip().split(":")
+with tempfile.TemporaryDirectory() as temp:
+    root = Path(temp)
+    proc = sp.Popen(["git", "archive", rev, "lean", "experiments"],
+                    stdout=sp.PIPE)
+    sp.run(["tar", "-xf", "-"], cwd=root, stdin=proc.stdout, check=True)
+    assert proc.wait() == 0
+    os.environ["LEAN_PATH"] = ":".join([str(root/"lean")] +
+                                      [str(base/p) for p in deps])
+    for name in """CompactFusionMasks ActiveFusionProjection
+            ActiveFusionProbability MaximalPermissionChanges ChargedFeaturePairs
+            OneTableForManyActiveLaws ActiveLossOnFewNegativeMatches
+            ChoosingOneAcceptingCertificate""".split():
+        sp.run(["lean", "--trust=0", "-DwarningAsError=true",
+                "-o", name+".olean", name+".lean"], cwd=root/"lean", check=True)
+    for name in """sharing_boolean_elimination_under_the_affine_permission_guard
+            a_mask_walk_inside_one_fixed_affine_sat_candidate
+            changing_only_maximal_negative_sat_permissions
+            reading_two_literals_of_a_shared_permission_circuit
+            testing_the_same_gate_budget_in_the_fusion_rule
+            matching_random_shares_on_genuine_sat_permissions
+            cutting_every_accepting_certificate_in_shared_elimination""".split():
+        sp.run(["python3", "-B", name+".py"], cwd=root/"experiments", check=True)
+PY
+```
