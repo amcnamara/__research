@@ -1,0 +1,13 @@
+{
+  "id": "shared-slot-capacity-for-two-odd-demand-families",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given a list of slots, each contributing one spare or one pair of binary labels, sum the two required hit counts plus spare hits and bound by the number of slots plus those that could hit both. Separate excess on a tight cut. Prove filling the remaining slots from the minimum number of paired choices when every attainable quantity has a fixed parity.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-public-witness-by-separating-integer-capacity-violations",
+    "captured_at": "2026-12-15T07:10:04+00:00",
+    "head": "ae61f139d6d675061e5b9ecf360667cd0cb622a5"
+  }
+}
