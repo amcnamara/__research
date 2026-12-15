@@ -1,0 +1,13 @@
+{
+  "id": "two-shared-names-after-a-parity-lift",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem twoNames (c a u m t : Nat) (component : 1 ≤ c)\n    (connected : a=0 → c=1)\n    (boundary : u+a=c+2) (touch : m ≤ c)\n    (even : m ≤ t) (active : 1 ≤ t)\n    (outside : 2*t+(c-m) ≤ u) : t=1",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recognizing-parity-order-with-a-single-affine-direction",
+    "captured_at": "2026-12-15T13:19:07+00:00",
+    "head": "c8673f1df8e45b2a81247adc559c0b7df3df2d04"
+  }
+}
