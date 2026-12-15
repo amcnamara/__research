@@ -90,13 +90,13 @@ class Node:
     ends: int = 0
     path: tuple = ()
     reach: dict | None = None
+    origins: tuple = ()
 
 
-class ChainReader(AffineReader):
-    def __init__(self,n,H):
-        super().__init__(n,H)
-        if self.rank:
-            raise ValueError("zero affine rank required")
+class ImplicationSearch:
+    def offers(self,s):
+        for j in raw.bits(s.ends):
+            yield 1<<j
 
     def node(self,fixed=0,value=0,audit=None):
         outcome = up(self.H,fixed,value)
@@ -112,7 +112,7 @@ class ChainReader(AffineReader):
                 return Node("NO",fixed,value)
             f = forced(reach,requests)
             if f is None:
-                return Node("BLOCK",fixed,value,self.blocks[h]&~fixed)
+                return Node("BLOCK",fixed,value,self.blocks[h]&~fixed,origins=(h,))
             units |= f
             for l in raw.bits(f):
                 owners[l] = h
@@ -129,7 +129,8 @@ class ChainReader(AffineReader):
             if targets:
                 t = (targets&-targets).bit_length()-1
                 ends = self.blocks[owners[l]]|self.blocks[owners[t^1]]
-                return Node("CHAIN",fixed,value,ends&~fixed,chain(reach,l,t),reach)
+                return Node("CHAIN",fixed,value,ends&~fixed,chain(reach,l,t),reach,
+                            (owners[l],owners[t^1]))
         # Close the units and greedily complete the remaining binary system.
         selected = forced(reach,units)
         assert selected is not None
@@ -196,14 +197,20 @@ class ChainReader(AffineReader):
                 fixed,value=fixed|i,value|i*bit
                 path=path[:m] if b else path[m+1:]
                 log['halves']+=1
-            for j in raw.bits(s.ends):
-                i=1<<j
+            for i in self.offers(s):
+                assert i and not i&s.fixed
+                if i.bit_count()>1:
+                    log['pairs']=log.get('pairs',0)+1
                 complete=True
-                for b in (0,1):
-                    verdict,w=yield (s.fixed|i,s.value|i*b,left-1)
+                sub=0
+                while True:
+                    verdict,w=yield (s.fixed|i,s.value|sub,left-1)
                     if verdict=='YES':
                         return verdict,w
                     complete &= verdict=='NO'
+                    if sub==i:
+                        break
+                    sub=(sub-i)&i
                 if complete:
                     return 'NO',None
             return 'OPEN',None
@@ -219,6 +226,13 @@ class ChainReader(AffineReader):
                 result=e.value
                 stack.pop()
         return result
+
+
+class ChainReader(ImplicationSearch,AffineReader):
+    def __init__(self,n,H):
+        super().__init__(n,H)
+        if self.rank:
+            raise ValueError("zero affine rank required")
 
 
 def public(N,rows,k,d,logs=None):

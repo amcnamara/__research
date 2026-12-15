@@ -1,0 +1,13 @@
+{
+  "id": "one-charge-for-an-extra-parity-corner",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem strictCredit {I : Type} [DecidableEq I] (bad fixed next : Finset I)\n    (extra : Finset (Finset I)) (grow : fixed ⊆ next)\n    (hit : (∃ i ∈ bad, i ∉ fixed ∧ i ∈ next) ∨\n           (∃ C ∈ extra, 1 < (C \\ fixed).card ∧ (C \\ next).card ≤ 1)) :\n    (bad \\ next).card + (extra.filter (fun C => 1 < (C \\ next).card)).card <\n    (bad \\ fixed).card + (extra.filter (fun C => 1 < (C \\ fixed).card)).card",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-double-payment-when-a-local-parity-equation-is-missing",
+    "captured_at": "2026-12-15T11:44:33+00:00",
+    "head": "9bfc8f2c5bfab34fb24bbe94e8e938a58c2d3705"
+  }
+}
