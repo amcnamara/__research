@@ -1,0 +1,13 @@
+{
+  "id": "joint-dependence-price-for-the-two-accepted-cubic-signs",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Real root masses u,v (actual), c,d (approximate), a∈[0,1], scores w,z with 1+(a/8)*w and 1+(a/8)*z at least 1/2. If u²w+v²z≥(1−a/8)*P, u²w²+v²z²≤2P, c²w+d²z≤(1−a+a/16)*P, prove (u−c)²+(v−d)²≥5 a² P/128. Here P is accepted probability times a binary entropy deficit in nats.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/measuring-dependence-of-the-cubic-question-on-the-joint-input",
+    "captured_at": "2026-12-15T08:30:11+00:00",
+    "head": "fabdb5081ee73819a775fe99beadb3b153ca6cf9"
+  }
+}
