@@ -1,0 +1,13 @@
+{
+  "id": "a-trace-obstruction-at-the-three-copy-bound",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In Lean 4.19, for a finite type ι and a complex matrix A : Matrix ι ι ℂ with A*A = 1 and A i i = 0 for all i, prove Even (Fintype.card ι) by applying trace equals rank to the idempotent (I+A)/2. Deduce contradiction on a closed component of cardinality 8*s-1, s positive.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-eight-name-spectral-price-against-a-nonuniform-prior",
+    "captured_at": "2026-12-15T11:38:31+00:00",
+    "head": "4dc0d9c8bf1777b4a1002f7ddf9f00013b3d802a"
+  }
+}
