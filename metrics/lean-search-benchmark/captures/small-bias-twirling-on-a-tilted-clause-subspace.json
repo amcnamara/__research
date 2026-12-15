@@ -1,0 +1,13 @@
+{
+  "id": "small-bias-twirling-on-a-tilted-clause-subspace",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a Gram kernel G indexed by a subset of cube labels with column and row sums of absolute entries bounded by b, average the sign conjugates after a target character. If all other character biases are ≤δ, prove the difference from the target matching acts in real l2 with squared norm at most (δ b)², simultaneously for diagonal and single-bit targets. Include the deletion cost for a sequence of gates on a random translated set, without assuming independent deletions.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T23:08:58+00:00",
+    "head": "75420f16a9cb6756d7e7ac60d5318aafa5184b08"
+  }
+}
