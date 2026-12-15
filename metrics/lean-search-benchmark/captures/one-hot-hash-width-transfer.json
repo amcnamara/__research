@@ -1,0 +1,13 @@
+{
+  "id": "one-hot-hash-width-transfer",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given signed scores at each prefix width, weighted Cauchy transfers their sum to the probability of a successful output at any specified target width after appending or dropping independent equations.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-word-in-the-same-random-bucket-of-one-hot-triples",
+    "captured_at": "2026-12-15T12:02:23+00:00",
+    "head": "044503a0c07065b0d18594f48a7b49d556dc9ac1"
+  }
+}
