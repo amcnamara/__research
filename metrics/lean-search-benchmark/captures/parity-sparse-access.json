@@ -1,0 +1,13 @@
+{
+  "id": "parity-sparse-access",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over the reals, prove that 8(1+2√3 t)^2(1-t^2) is strictly below 49 on 0≤t≤1, the sharp small case in the paid one-qubit comparison. Also bound a term 2(1−n/s)+√(n−1) at 1≤n≤s/2, s≥16 by √s−1/√s.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/counting-parity-questions-that-can-start-a-late-read",
+    "captured_at": "2026-12-15T10:17:47+00:00",
+    "head": "6c5662873975e3c4d73b75b586fc450cbc2e7b9b"
+  }
+}
