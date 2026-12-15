@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Recover overlapping square partitions](../branches/when-two-square-partitions-give-different-ternary-choices.md) and count the whole ambiguous ring by its four exposed edges.
+
 Family 885. [Local simulation at vanishing receiver information](../branches/when-small-receiver-information-lets-both-parties-stay-silent.md) works uniformly on a convex family with the full purification and an approximately returned catalyst. [Three-send matrix tests and layers](../experiments/omitting_every_message_by_opposite_strip_shifts.py) separate the two contours and a flat resource. [Lean scalar costs](../lean/OppositeStripCost.lean) check the Fourier multipliers. No local efficiency bound.
 
 Family 885. [Counting the calls before a single phase](../branches/counting-early-verifier-queries-for-a-single-report-phase.md) gives the exact cost for a hidden accepted work value and a general upper bound with every failed trial charged. [The signed checks](../experiments/counting_early_verifier_queries_for_a_single_report_phase.py) compare public inspection, hidden training, and extra raw access. [Lean](../lean/CappedTrainingAngles.lean) checks the short rotations and the cap inequality.

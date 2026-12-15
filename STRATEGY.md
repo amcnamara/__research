@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:41 UTC · Overlapping ternary squares
+
+[Start at each possible root pair](branches/when-two-square-partitions-give-different-ternary-choices.md#which-choices-can-disagree) and propagate. Distinguish vertex partitions from the independent choices of which parallel edge to use. Across a ring count the same solutions just once and close on its lightest link.
+
 ## December 15, 09:41 UTC · Carry the receiver comparison through local output
 
 Use [the no-message estimate](branches/when-small-receiver-information-lets-both-parties-stay-silent.md) to test a genuine advantage over all entangled strategies with no messages. Keep both players’ work and the entire purifying system until the overlap has been measured. The two matrix comparisons require a single operator in both orientations. One bound per pure input will not certify a common silent procedure. For possible dimension savings, test a coherent change of entanglement on a tag held by both players.

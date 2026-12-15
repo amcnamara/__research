@@ -17129,3 +17129,10 @@ lean/OppositeStripCost.lean	885
 experiments/omitting_every_message_by_opposite_strip_shifts.py	885
 decision/removing-all-communication-when-receiver-information-tends-to-zero	885
 passage/0a38bce14f36140e	885
+branches/when-two-square-partitions-give-different-ternary-choices.md	947
+experiments/reading_overlapping_squares_of_a_ternary_transport.py	947
+experiments/testing_both_partitions_of_one_ternary_ladder.py	947
+lean/SquaresAtOneCubicVertex.lean	947
+experiments/checking_every_small_cubic_square_partition_by_occurrence.py	947
+decision/recovering-a-square-decomposition-when-ternary-transport-frames-overlap	947
+passage/6543b0b1180c9337	947

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:41 UTC · Overlapping ternary squares
+
+[A pair of neighbours at one vertex](branches/when-two-square-partitions-give-different-ternary-choices.md) fixes the whole square partition of a connected subcubic transport. Two distinct partitions force a ring with an exact four-edge table. Thus overlapping candidates are permitted in the four-edge-connected ternary completion theorem. Both 46,080-clause signs now give words.
+
 ## December 15, 09:41 UTC · Zero messages at vanishing receiver information
 
 [Opposite shifts on one strip](branches/when-small-receiver-information-lets-both-parties-stay-silent.md) give a local simulation of the entire isometric output on its purification. If summed half receiver information tends to zero, vector error tends to zero independently of the number of sends. One simulator works for a convex family with the same upper bound. It approximately returns its extra entanglement. A zero-cost example rules out exact finite return and vanishing error with a flat catalyst. Local running time is unrestricted.

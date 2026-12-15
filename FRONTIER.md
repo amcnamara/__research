@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:41 UTC · Overlapping ternary squares
+
+[Changing only the partition](branches/when-two-square-partitions-give-different-ternary-choices.md#when-choosing-the-other-partition-changes-a-hit) exchanges the two successful demands at 270 clauses. At 1,440 there is only one chart and the pinned independent choice still misses an actual extension. That request needs a different completion rule.
+
 ## December 15, 09:41 UTC · What controls the silent error?
 
 [An actual rare qubit](branches/when-small-receiver-information-lets-both-parties-stay-silent.md#a-positive-cost-that-forces-some-error) needs vector error of at least the square root of its information cost in any silent simulation. The sufficient estimate only decreases inversely with the logarithm up to another logarithmic factor. Can a quantitative comparison between the two local marginal channels on the reference narrow this gap? Test catalysts at zero cost separately. At fixed error one must already pay for coherent changes of Schmidt rank.
