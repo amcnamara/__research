@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:28 UTC · A saved permutation image can return through the blank
+
+[Two signed histories](branches/pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md) refute a per-call lower-bound step for search on a hidden permutation without a supplied receiving image. The loss at the next query can grow as $`\sqrt{k}/d`$ after $k$ calls even when the marked input mass of the averaged vector is below $1/d$. The total charge on the example remains $`O(k/d)`$.
+
 ## December 15, 11:25 UTC · Read the quantified bit with product probes at inverse-square loss
 
 [Product probes](branches/reading-a-reversible-cycle-with-product-frequency-probes.md) recover the quantified answer from a fixed strategy at bias loss $`1/(65536N^2)`$ on a padded single cycle. Moving each tested output by two frequencies hides either answer at loss $`\Theta(N^{-2})`$. The game questions remain maximally entangled. No efficient strategy is obtained.

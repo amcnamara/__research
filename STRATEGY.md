@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:28 UTC · Track the address spent on a return
+
+[Retaining the image next to its input](branches/pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md#a-legal-return) lets one repeated call replace that pair by two copies of the image. The blank reference then sees a uniform diagonal common to all permutations. The return consumes the input address. A stronger adversary estimate could price this consumption over multiple calls.
+
 ## December 15, 11:25 UTC · Read the quantified bit with product probes at inverse-square loss
 
 [Product probes](branches/reading-a-reversible-cycle-with-product-frequency-probes.md) use the aggregate mass over all antipodal entries. Separate row bounds fail at $6/5$ on a biased shared pair. The total still bounds the average vector error on a band of public approximate modes.

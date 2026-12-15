@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:28 UTC · Which comparison survives the first return
+
+[The variable receiving image](branches/pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md#exact-losses-for-the-same-permutation-at-every-call) defeats the proposed independent comparison charge even when all previous losses tend to zero. It remains open whether a sequence of returns can improve the three-quarter-power search cost, or whether a bound on their sum can separate it from inversion at a known receiving label.
+
 ## December 15, 11:25 UTC · Read the quantified bit with product probes at inverse-square loss
 
 [Product probes](branches/reading-a-reversible-cycle-with-product-frequency-probes.md) require the same response on every input. Test any proposed gate implementation on the uncut padded family before inferring efficient play from a spectral price. The tolerance remains exponentially small in the width.
