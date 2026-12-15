@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:49 UTC · Ternary response and graph cuts
+
+[Pair both response images with the requested contribution](branches/which-ternary-response-cuts-compress-the-drawing.md#what-crosses-for-one-requested-colour). With logarithmic width acquire a tree via the Oum–Seymour approximation and use the filtered ternary sums. Across a four-edge cut keep a common visit of the two runs while suppressing the rest by local equations.
+
 ## December 15, 10:48 UTC · Test a free endpoint before substituting
 
 [The free endpoint comparison](branches/localizing-the-original-affine-residue-before-a-parity-split.md#restrict-once-and-retain-the-original-blocks) toggles one site outside the initial affine support at the unknown low word. This preserves every affine residue even when the low word itself violates one. The resulting disabling rule allows a search with no selector count.

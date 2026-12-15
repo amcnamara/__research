@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:49 UTC · Ternary response and graph cuts
+
+[Rank compression](branches/which-ternary-response-cuts-compress-the-drawing.md) can erase all messages on a single large cut. Logarithmic response width still implies logarithmic physical width. Test whether a single alternating tour admits an independent decision through chord prefixes.
+
 ## December 15, 10:48 UTC · Count only the missing local dimensions
 
 [Affine localization](branches/localizing-the-original-affine-residue-before-a-parity-split.md) can still branch on many independent ties. Can a deficit of one between the direct sum of the block images and their measured span suffice even if any of the blocks might need the imported equation?

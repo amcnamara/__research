@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:49 UTC · Ternary response and graph cuts
+
+[The two response ranks determine an invariant cut value](branches/which-ternary-response-cuts-compress-the-drawing.md). A layout of width $w$ on a connected ternary square chart gives a physical layout of width at most $`\max(4,8w)`$. A separate trit retains an exterior request. At 2,430 clauses both signs verify, with 92,474 configurations on the requested reading.
+
 ## December 15, 10:48 UTC · Restrict the affine support just once
 
 [The parity search](branches/localizing-the-original-affine-residue-before-a-parity-split.md) takes $`2^{rd}(4d+6)^k`$ times polynomial work with original affine rank $r$, monomial blocks of order at most $d$ and one deletion per endpoint component within budget $k$. Later affine ranks can grow without increasing the charge. On two inputs with over a million physical bits each it gives exclusion or a checked word in five or four nodes.
