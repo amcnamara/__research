@@ -1,0 +1,13 @@
+{
+  "id": "paid-transition-flags",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For T fixed independent attempts with success q, prove q≤(q+1/T)(1−(1−q)^T). Given actual mean flagged amplitude and finite seed weights, use weighted Cauchy to bound the raw verified probability without assuming nonzero q at any individual seed. Verify that the Frobenius, angular and numerical allowances suffice for the final κ/2048 guarantee.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-verifier-calls-to-learn-the-successful-report-directions",
+    "captured_at": "2026-12-15T09:19:09+00:00",
+    "head": "96ce202d43f1e15b9cfcecf725de87276a6af72f"
+  }
+}
