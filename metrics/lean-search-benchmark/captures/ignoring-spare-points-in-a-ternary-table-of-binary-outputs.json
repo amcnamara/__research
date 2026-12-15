@@ -1,0 +1,13 @@
+{
+  "id": "ignoring-spare-points-in-a-ternary-table-of-binary-outputs",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For an address in a product of three interval types and a bit index of a binary word table, prove that fixing the address flags one-hot and defining U(i,j,b) as the first flag AND a guessed equality forces every bit of the queried word by the negative mismatch triples. Equivalence must still hold when the output is unused on a suffix of the address range and is fixed there to a public default.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/indexing-a-hard-monotone-term-on-the-fixed-public-activation-pair",
+    "captured_at": "2026-12-15T07:35:24+00:00",
+    "head": "15b34cffb43f39c58733612cc6df10aed5093b73"
+  }
+}
