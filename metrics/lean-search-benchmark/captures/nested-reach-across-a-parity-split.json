@@ -1,0 +1,13 @@
+{
+  "id": "nested-reach-across-a-parity-split",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "namespace ParitySeed\n\nvariable {α : Type} (R : α → α → Prop) (S T : α → Prop)\n\n/-- Members of S can reach nested subsets of T. One seed covers all. -/\ntheorem seed (tr : ∀ {a b c}, R a b → R b c → R a c)\n    (cross : ∀ a, S a → ∀ b, T b → R a b ∨ R b a)\n    (l : List α) (hl : ∀ x ∈ l, S x) (ne : l ≠ []) :\n    ∃ m ∈ l, ∀ a ∈ l, ∀ b, T b → R a b → R m b",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-the-intersection-line-at-bounded-affine-rank",
+    "captured_at": "2026-12-15T13:31:21+00:00",
+    "head": "2ee2631121347f0c43fff733fcf58e6888285180"
+  }
+}
