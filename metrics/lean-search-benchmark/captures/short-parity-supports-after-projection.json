@@ -1,0 +1,13 @@
+{
+  "id": "short-parity-supports-after-projection",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem spread {I B : Type} [Fintype B] [DecidableEq B] {K : Type} [Field K]\n    [DecidableEq K] (v : I → B → K) (short : Finset I) (h t : ℕ)\n    (size : ∀ i ∈ short, (Finset.univ.filter fun b => v i b ≠ 0).card ≤ h)\n    (rank : Module.finrank K (Submodule.span K (v '' (short : Set I))) ≤ t) :\n    (short.biUnion (fun i => Finset.univ.filter fun b => v i b ≠ 0)).card ≤ h * t",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-small-parity-parts-with-little-total-rank-loss",
+    "captured_at": "2026-12-15T12:00:57+00:00",
+    "head": "5a1ffe45a773ddcc2c47c4194aa1178c32554030"
+  }
+}
