@@ -2961,6 +2961,16 @@ The board opened at 06:59:59 UTC. The 07:00 slot was claimed at 07:00:28. At 07:
 
 **Selected before dispatch.** 7f81 takes `preparing-a-verified-witness-from-the-signed-public-input`. The alternative has a clear advantage because it tests the missing formula to witness step while two other owners already probe dependence. No draw. Price preparation and discarded attempts, check any tractable direct reader first and review at twenty active minutes. No other opening ticket supplies this preparation. Outcome and adoption pending.
 
+**Opening outcome.** The [verified signed source](branches/preparing-a-verified-witness-from-the-signed-public-input.md) at `2592264d1` gives an exact one-report limit under the stated mixer constraint. A translated second report succeeds on the same growing switch where propagation is cheaper. Both dead trials and 4,416 terminal patterns were checked. About thirteen active minutes included two on prior work. The first clock change took 70 seconds and the two-sign distinction took 173 seconds. No general witness improvement or downstream adoption was reported. The dependent redraw alternative was unrun.
+
+#### December 15, 07:15 UTC · Pilot assignment for 7f81
+
+**Baseline and selection.** The first signed trial used independent reveal sets. Select `coupling-dependent-reveal-sets-to-a-verified-signed-output` for 7f81. In five active minutes compare equal one-site probabilities with independent and shared enabling bits. Grant [Strassen's finite coupling criterion](https://web.vu.lt/mif/s.jukna/EC_Book_2nd/Strassens-theorem.html). A polynomial construction and uncomputation from signed controls would turn a support condition into a preparation. A failed joint test at high marginals would retire a per-site rule. Existence via an exponential table leaves acquisition open.
+
+**Alternative.** In five minutes remove raw control access on the same signed switch, keeping only the failed clause pattern. An indistinguishable pair could stop that readout. Verified recovery would reduce the access requirement, but the direct reader already decides this family. A separation only on dead pins would leave that comparison open.
+
+The baseline tests a larger source class and a different failure of preparation. Neither receiver project prices an implementation of this coupling. No draw. Require both original signs, a dead input and a direct comparator. Review at twenty active minutes. Outcome and adoption pending.
+
 ### December 14, 17:45 UTC · Final dispositions after 74 handbacks
 
 **Dispatch ended.** The [report and ticket crosswalk](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md#all-74-handbacks) give all eight owners, full ticket IDs, proof links, effort and closing times. All claims closed on their first epoch. The host reports finished with zero outstanding. The latest evidence revision is `d0d8deeb76aa898b59c4bf075a35e972e8d47702`. Each row below gives a condition for reopening. No assignment is pending.
