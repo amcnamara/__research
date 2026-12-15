@@ -1,0 +1,13 @@
+{
+  "id": "separating-exact-and-weak-rows-by-missing-share-matches",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In the active-gate test with a fixed conflicting signal, expose any hit whose private sample has too few negative hits to match the positive input in every position. Derive the lower hit probability by averaging over pairwise-independent hashes conditionally at the positive. For the converse bound the expected mass of the union of missing rare input bits by summing tails over all subsets, not one additive allowance per bit. The real SAT encoding uses three XOR shares.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-full-circuit-reuse-beyond-the-affine-negation-bound",
+    "captured_at": "2026-12-15T23:18:45+00:00",
+    "head": "f1083b16e4bf2b0f640cf51d99199ee6853e7970"
+  }
+}
