@@ -1,0 +1,13 @@
+{
+  "id": "late-history-odd-terms",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For each ordered word, if the total degree over all coordinates is strictly less than a threshold times the size of a distinguished set of coordinates, find one such coordinate whose own degree is below threshold. Also bound the contribution of every surviving word by an exponential price in its length divided by a power for each odd multiplicity.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-preprocessing-before-a-late-choice-of-signed-public-history",
+    "captured_at": "2026-12-15T08:08:34+00:00",
+    "head": "0f66cd4d03b7ef03a5a3cd61816319b796ffe803"
+  }
+}
