@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:29 UTC · Discard small true overlaps before averaging the replies
+
+[Use the spectrum of the actual forced sign](branches/turning-a-noisy-parity-direction-into-one-passive-answer.md#remove-small-overlaps-before-asking-for-a-learner) in the proof only. Its first absolute moment controls the discarded scalar product. The remaining true coefficients are constant under row operations and shifts by the augmented tag. Sampling both operations uniformly gives a usable average even when the replies themselves break that symmetry.
+
 ## December 15, 13:27 UTC · Hide which column is an input
 
 [Shear the graph](branches/hiding-a-large-prescribed-number-of-satisfying-words.md#layout) before prescribing one point for each input. Membership in dyadic groups fits every count without a separate table for each one. With every gate fixed, count collisions on the arbitrary retained set. Interpolate the score from low binomial moments and test a smaller set above logarithmic mean. This also controls capped count distributions.

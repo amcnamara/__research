@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:29 UTC · A passive parity task with a necessary verifier signal
+
+[The logarithmic witness cap](branches/turning-a-noisy-parity-direction-into-one-passive-answer.md) admits a two-way comparison to independent parity noise with the same public formula. Only tag sums and independent raw differences with inverse-polynomial true verifier overlap are needed. At most $`O(\sqrt{\log n})`$ extra mask blocks occur. A parity learner for that family remains missing.
+
 ## December 15, 13:27 UTC · Sparse promises at large counts
 
 [A graph chosen after exposing all tests](branches/hiding-a-large-prescribed-number-of-satisfying-words.md) gives the independent retention comparison for any sparse menu of polynomial counts by description length $L$. Beating the applicable mixture by $`L^{-1/100}`$ on every promised circuit implies NP has polynomial-size circuits. At one prescribed count tending to infinity, the benchmarks approach $1/e$ for isolation and $1/2$ for forcing a fresh power parity. No predictor or uniform simulation follows.

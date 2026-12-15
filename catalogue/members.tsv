@@ -18001,3 +18001,8 @@ experiments/hiding_a_prescribed_number_of_words.py	947
 lean/HiddenInputFibres.lean	947
 decision/hiding-an-exact-large-witness-count-in-a-public-circuit	947
 passage/fe6e178e438f4652	947
+branches/turning-a-noisy-parity-direction-into-one-passive-answer.md	947
+experiments/turning_a_noisy_parity_direction_into_one_passive_answer.py	947
+lean/NoisyDirectionOverlap.lean	947
+decision/turning-a-noisy-parity-direction-into-one-passive-answer	947
+passage/1a802f560e861ffc	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:29 UTC · Every mixed direction survives but some are too small
+
+[After multiplying by a common power of two](branches/turning-a-noisy-parity-direction-into-one-passive-answer.md#nonzero-at-every-compatible-width), the full witness set supplies the unique odd term. Compatibility therefore excludes exact cancellation. Yet full rank on zero and $r$ unit words pays $`2^{-r(r+2)}`$ even at the best fitting width. A learner must exploit the restricted public input or another structure beyond nonvanishing.
+
 ## December 15, 13:27 UTC · Beyond the exact count comparison
 
 [Arbitrary large sparse counts](branches/hiding-a-large-prescribed-number-of-satisfying-words.md) now admit a common comparison using the same density. Test the cost of the lists on each output bit and whether the low-count law persists for smaller advantages. The tester lists every regional witness, so extending to exponentially many solutions needs another test. Prioritize a reply computable from the public formula without the list.

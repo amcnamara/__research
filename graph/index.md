@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Which noisy parity examples suffice](../branches/turning-a-noisy-parity-direction-into-one-passive-answer.md). [Signed injections and raw spectral orbits](../experiments/turning_a_noisy_parity_direction_into_one_passive_answer.py) and [the odd term and discarded mass](../lean/NoisyDirectionOverlap.lean).
+
 Family 947. [Prescribed large counts and the capped overlap distribution](../branches/hiding-a-large-prescribed-number-of-satisfying-words.md) · [shear and signed controls](../experiments/hiding_a_prescribed_number_of_words.py) · [Lean pair charges](../lean/HiddenInputFibres.lean).
 
 Family 885. [Successive tests](../branches/which-matched-directions-survive-another-quantum-wire-test.md), [paired blocks and all marks](../experiments/iterating_two_local_squares_on_a_repeated_root.py), [Lean aggregation](../lean/AllSitesInAMatchedSubspace.lean). The rank $r$ family can require all $`2r-1`$ rounds of the specified method.
