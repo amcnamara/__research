@@ -1,0 +1,13 @@
+{
+  "id": "own-column-width-under-delayed-padding",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For one delayed verifier, length N is assigned a header i(N). Strengthen retirement to preserve the actual assigned header at the discrepant word, not just disagreement between two unrestricted languages. Take payload m with m^(i(N)+d+2) ≤ N where d is the verifier exponent of the original hard set. Prove the eventual subpolynomial bound for the payload and the certificate, including for a running maximum envelope, with the same verified error for each header. Permit the stage change test to run only at powers of two.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-one-verifier-exponent-through-padded-diagonal-inputs",
+    "captured_at": "2026-12-15T22:33:26+00:00",
+    "head": "884567caa3ded9ac216410cbe3407d361bbed382"
+  }
+}
