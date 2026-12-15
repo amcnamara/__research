@@ -1,0 +1,13 @@
+{
+  "id": "two-prices-from-an-ordinary-trace",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For an orthogonal pair of maximally entangled questions, a block of unit eigenvalues has just one useful opposite phase per label. Certify simultaneous linear and product prices when these phases move by at most 1/5, and recover the normalized trace by a square or by one affine change. Can two spectra agreeing on their first m moments have biases differing by order 1/m?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/estimating-the-bias-of-two-short-bell-questions-by-normalized-traces",
+    "captured_at": "2026-12-15T11:40:50+00:00",
+    "head": "dd2d67efa602a9e95870a793a1356442b2aa784f"
+  }
+}
