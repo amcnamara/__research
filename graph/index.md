@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Acquiring a count message](../branches/acquiring-count-advice-before-the-public-history.md), [two budgets and signed controls](../experiments/acquiring_count_advice_before_the_public_history.py) and [the stopping-time square sum](../lean/CountSignalScales.lean).
+
 Family 947. [Necessary requests in a cubic ternary refutation](../branches/how-many-pins-a-cubic-ternary-refutation-must-use.md) gives exact degrees three and four in the native and printed presentations. Both 105-request and 225-request minimum lists need every pin, including all four clauses of each padded unit.
 
 Family 947. [A ternary cycle where every local total is compatible](../branches/when-the-total-between-ternary-strips-loses-a-request.md). Ordered pairs resolve it at arbitrary width.

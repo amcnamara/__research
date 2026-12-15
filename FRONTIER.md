@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:41 UTC · When count advice also carries addresses
+
+[A rare list of found locations](branches/acquiring-count-advice-before-the-public-history.md#what-changes-when-locations-can-be-sent) bypasses the two-level count-only price on bounded populations. The original count-free bound still holds after charging the sender to both clocks. It leaves a gap on unrestricted messages for all counts. Public signed clause inspection remains a distinct shortcut.
+
 ## December 15, 13:42 UTC · Necessary requests in a cubic ternary refutation
 
 [Necessary requests in a cubic ternary refutation](branches/how-many-pins-a-cubic-ternary-refutation-must-use.md) settles the dense alternating example by two local sections and one sum. The separate cyclic strip examples can have every scalar total live. A proof on those would have to use additional information about which horizontal states can occur together.

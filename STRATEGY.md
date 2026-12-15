@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:41 UTC · Charge sparse sender tests together
+
+[The stopped sender proof](branches/acquiring-count-advice-before-the-public-history.md#one-stopped-sender-pays-across-the-scales) extracts a rare test from the receiver's early expenses. Two nearby count levels must separate at that probability scale. Summing squared norm changes using a common empty run charges each level without repeatedly billing the same calls. Short global searches before a final detection suppress misleading letters.
+
 ## December 15, 13:42 UTC · Necessary requests in a cubic ternary refutation
 
 [Necessary requests in a cubic ternary refutation](branches/how-many-pins-a-cubic-ternary-refutation-must-use.md) separates the number of premises used from the degree needed to combine them. The loss from conditioning two boundary readings and one exceptional reversal is at most three degrees on the full cyclic table. In the two minimum sublists the reversal sum cancels exactly.

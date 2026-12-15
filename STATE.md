@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:41 UTC · Producing count advice from membership
+
+[Without the count supplied](branches/acquiring-count-advice-before-the-public-history.md), a message carrying only count information has sharp expected preparation price $`\Theta(\min(\sqrt N,Tq^{3/2})(1+\max(0,H-3d)))`$ at growing $`H=\log_2(N/T^2)`$, with $`q=2^d`$ widths. The receiver retains both means at $T$ and a constant fraction of the informed verified score. This lower bound permits quantum messages but excludes location information.
+
 ## December 15, 13:42 UTC · Necessary requests in a cubic ternary refutation
 
 [Necessary requests in a cubic ternary refutation](branches/how-many-pins-a-cubic-ternary-refutation-must-use.md) prices the two minimum forbidden sublists of an alternating matching. Fixing either 104 or 224 earlier requests excludes zero at column ten directly. Both other trits lift. The same proof degrees three and four persist with or without the failed trial added.
