@@ -124,9 +124,9 @@ def slot_names(J,proof,keys,S,pads,n,F,B,lift,offset,menu):
     return labels,raw,C,axis,wire
 
 
-def indicators(rows,n,F,menus,y,probes,proof,stats):
+def indicators(rows,n,F,menus,y,probes,proof,stats,*,expanded=None,span=DirectSpan):
     parts,lift,cols,F = charts(n,F,menus,y)
-    keys,S,pads = prepare(proof,rows,DirectSpan)
+    keys,S,pads = prepare(proof,rows,span)
     assert len(keys)==n and len(pads)>=2
     offset=0
     label = {}
@@ -138,6 +138,13 @@ def indicators(rows,n,F,menus,y,probes,proof,stats):
         names,raw,C,axis,wire = slot_names(j,proof,keys,S,pads,n,F,B,lift,offset,menu)
         stats['pivots'] += len(C.piv)
         label.update(names)
+        if expanded is not None:
+            for k,f in raw.items():
+                use = [i for i,x in enumerate(wire) if (abs(x),) in f]
+                g = f ^ total(bit(wire[i])^axis[i] for i in use)
+                proof.prove(g ^ bit(names[k]),f ^ bit(names[k]),
+                            *(bit(wire[i])^axis[i] for i in use))
+                expanded[k] = g
         for T,(d,shifts,wanted) in dirs.items():
             assert wanted
             hits = [k for k in T if k[0]==j]
@@ -163,7 +170,7 @@ def indicators(rows,n,F,menus,y,probes,proof,stats):
     return label
 
 
-def count(proof,label,T,copies,m,stats,details):
+def count(proof,label,T,copies,m,stats,details,*,combine=finish):
     """Split repeated occurrences into distinct capacity places per slot."""
     P = Adder(proof)
     seen = Counter()
@@ -188,7 +195,7 @@ def count(proof,label,T,copies,m,stats,details):
         Y,V = fill(P,[v for i,v in use],{v:chosen[i] for i,v in use})
         places.append(Y)
         extra.append(V)
-    stats['L'] = finish(P,events,places,extra)
+    stats['L'] = combine(P,events,places,extra)
     if details is not None:
         details.update(events=events,places=places,extra=extra)
 

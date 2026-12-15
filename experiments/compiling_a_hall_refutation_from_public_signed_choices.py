@@ -30,12 +30,15 @@ class Logged(Trace):
                                    for t in pieces]
         return p
 
-    def certificate(self, rows):
-        assert ONE in self.recipe
+    def certificate(self, rows, goals=None):
+        if goals is None:
+            assert ONE in self.recipe
+        else:
+            assert goals and all(p in self.lines for p in goals)
         base = [ZERO] + [corner(r) for r in list(rows)+self.new_rows]
         base += [bit(i)^times(bit(i),bit(i)) for i in sorted(self.depth)]
         pos = {p:i for i,p in enumerate(base)}
-        need = {ONE}
+        need = {ONE} if goals is None else set(goals)
         for p in reversed(self.recipe):
             if p in need and p not in pos:
                 need.update(q for q,t in self.recipe[p] if t)
@@ -45,8 +48,12 @@ class Logged(Trace):
                 continue
             steps.append([(pos[q],sorted(t)) for q,t in terms if t])
             pos[p]=len(base)+len(steps)-1
-        assert pos[ONE]==len(base)+len(steps)-1
-        return dict(gates=self.gates,pad=self.pad,steps=steps)
+        result = dict(gates=self.gates,pad=self.pad,steps=steps)
+        if goals is None:
+            assert pos[ONE]==len(base)+len(steps)-1
+        else:
+            result['outputs'] = [pos[p] for p in goals]
+        return result
 
 
 def prepare(proof, printed, span=Span):

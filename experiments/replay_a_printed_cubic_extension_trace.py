@@ -62,7 +62,7 @@ def excluded(row):
             for flags in product((0,1),repeat=len(may))}
 
 
-def verify(rows,transcript):
+def verify(rows,transcript,*,affine_targets=None):
     """Raise on malformed data. Finitely many operations, no degree reduction."""
     ids,old,new,height=additions(rows,transcript)
     lines=[set()]+[excluded(row) for row in old+new]
@@ -82,6 +82,16 @@ def verify(rows,transcript):
                     value.symmetric_difference_update((tuple(sorted((*t,*m))),))
         lines.append(value)
         work+=count-1
-    check(transcript['steps'] and lines[-1]=={()})
+    if affine_targets is None:
+        check(transcript['steps'] and lines[-1]=={()})
+    else:
+        # The caller supplies each target on old ranked bits. An output
+        # index alone never weakens the default refutation check.
+        check(affine_targets and len(affine_targets)==len(transcript['outputs']))
+        for goal,i in zip(affine_targets,transcript['outputs']):
+            check(type(i) is int and 0<=i<len(lines))
+            check(all(not m or (len(m)==1 and type(m[0]) is int and
+                                0<m[0]<=len(ids)) for m in goal))
+            check(lines[i]==set(map(tuple,goal)))
     return dict(input=len(old),added=len(new),variables=len(height)-1,
                 depth=max(height),lines=len(transcript['steps']),operations=work)
