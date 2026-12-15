@@ -1,0 +1,13 @@
+{
+  "id": "a-sharp-cap-for-the-signed-timeout-test",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For integer-valued elapsed time τ≥1 under a conditional distribution, mean ≤ B and signed binary target score ≥ δ, prove truncating after T ≥1 with fair timeout gives mean signed score ≥ δ−(B−1)/T. For real T,B,δ with B>1, Tδ>B−1, show 27(B−1)(δ−(B−1)/T)^2 ≤ 4δ^3 T, equality exactly Tδ=3(B−1).",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-aggregate-extraction-on-forced-histories-with-an-adversarial-clock",
+    "captured_at": "2026-12-15T11:30:41+00:00",
+    "head": "021b3e57723001e78673ec559b8a24a397df581c"
+  }
+}
