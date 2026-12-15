@@ -1,0 +1,13 @@
+{
+  "id": "joint-kernels-of-two-local-matched-algebras",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let A be a star ring over the reals with a unital subalgebra M and a real-linear functional h on A. Define ker(h) on M by h(Y*X)=0 for every Y in M. Show h(X*Z) vanishes on all Z=Y*K with K in ker(h). Show h(X*Y X) vanishes on M for fixed X in the kernel, and if the kernel is minimal under these conjugations then it is multiplicatively closed. Prove that nonnegative evaluations on a trace-preserving column summing to zero vanish individually.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-moving-quantum-wire-on-two-entangled-pencil-vectors",
+    "captured_at": "2026-12-15T13:49:48+00:00",
+    "head": "7259d47c1d09fa5c4801881708125c2898e3d755"
+  }
+}
