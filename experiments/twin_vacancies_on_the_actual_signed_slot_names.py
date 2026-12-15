@@ -42,7 +42,7 @@ def evaluate(terms,old):
     return reduce(xor,(reduce(prod,(old[j] for j in units(t)),ONE) for t in terms),ZERO)
 
 
-def route(n,pin,edges,extra=False,*,freeze=(5,6)):
+def route(n,pin,edges,extra=False,*,freeze=(5,6),max_degree=3):
     """Return primary images on one graph. Left index first. The first six slots are special."""
     s = 2*(n+1)
     M,y,c = offered(3,extra,s,True)
@@ -76,7 +76,7 @@ def route(n,pin,edges,extra=False,*,freeze=(5,6)):
     wanted = Counter()
     for i in range(n+1):
         E = [e for e,(u,_) in enumerate(edges) if i==u]
-        assert 1<=len(E)<=3
+        assert 1<=len(E)<=max_degree
         wanted[polynomial([0]+[1<<j for j in E])] += 2
     for j in range(n):
         E = sorted((i,e) for e,(i,v) in enumerate(edges) if j==v)
