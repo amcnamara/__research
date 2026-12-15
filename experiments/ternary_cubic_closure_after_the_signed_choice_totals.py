@@ -240,9 +240,24 @@ def compare(T,j,degree,seed):
     print('checked words',len(words),flush=True)
 
 
+def reflected(w,seed):
+    """A colour pin is stronger than a lone incidence unit below degree two."""
+    index = 3+(1-w*w)%3
+    C,K,M,r,S,E,F,Y,N = get(grid(w),index,seed)
+    assert F is None and slope(S,E,r) is False
+    assert N is not None
+    Q, = [Q for Q in buckets(M.triples,range(len(M.triples)),2).values() if r in Q]
+    # Impose both zero competitors along with the selected incidence.
+    assert reduce_affine(N[[j for j in Q if j!=r]]) is None
+    print('reflected, key, linear dimension with only the unit',
+          len(C),K[3*index+1],N.shape[1]-1,flush=True)
+
+
 if __name__=='__main__':
     assert __debug__
     for seed in (37,38):
         compare(core(),1,3,seed)
         compare(instance(),1,2,seed)
         compare(grid(3),12,2,seed)
+        reflected(3,seed)
+        reflected(4,seed)
