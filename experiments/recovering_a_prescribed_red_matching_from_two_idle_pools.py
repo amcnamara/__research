@@ -98,13 +98,25 @@ def extremes(E,lo,hi,log):
         X.append((sum(G[u][v]["weight"] for u,v in J),sorted(G[u][v]["index"] for u,v in J)))
     (l,L),(h,H)=X
     pot={}
+    side={}
+    errors=[]
     for root in G:
         if root in pot:
             continue
         pot[root]=0
+        side[root]=1
+        part=[root]
         for u,v in nx.bfs_edges(G,root):
             pot[v]=G[u][v]["weight"]-pot[u]
-    g=reduce(gcd,(w-pot[u]-pot[v] for u,v,w in E),0)
+            side[v]=-side[u]
+            part.append(v)
+        # The root potential can be shifted by half an integer. Kill one
+        # odd circuit, keeping integral errors on every remaining edge.
+        terms=[(G[u][v]["weight"]-pot[u]-pot[v],(side[u]+side[v])//2)
+               for u,v in G.edges(part)]
+        shift=next((a*b for a,b in terms if b),0)
+        errors.extend(a-shift*b for a,b in terms)
+    g=reduce(gcd,errors,0)
     log.append(("range",l,h,g))
     for z,J in X:
         if lo<=z<=hi:
