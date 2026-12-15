@@ -4,8 +4,9 @@ Every triple forbids the seven patterns different from the planted pattern.
 Once a clean parity on the full punctured cube has been synthesized, forgetting
 its global phase on that cube loses the orientation except on a single ray.
 """
+from fractions import Fraction
 from itertools import combinations, product
-from math import sqrt
+from math import sqrt, tanh, log
 
 import numpy as np
 
@@ -89,6 +90,59 @@ def lifted(source, u, words):
     return body.n, len(body.base), count
 
 
+def clean_one_index(absolute, relative, u, words):
+    # Use one coherent call per convention on the whole Fourier index.
+    # The printed extensions were checked separately by lifted().
+    F = CH/sqrt(N)
+    x = np.zeros((N, N))
+    x[:, 0] = 1/sqrt(N)
+    paired = np.stack([r@a for a, r in zip(absolute, relative)])
+
+    def run(state, back=False):
+        p = paired.transpose(0, 2, 1) if back else paired
+        return np.einsum('pij,jp->ip', p, state@F)@F
+
+    t = run(x)
+    assert np.linalg.norm(run(t, True)-x) < 1.e-8
+    # Fair failure coin. Its inverse Hadamard makes the failed component
+    # orthogonal to the clean one for every polarity.
+    ok = t.copy()
+    ok[:, np.arange(N) != u] = 0
+    yes, no = run(ok, True), run(t-ok, True)
+    assert abs(np.linalg.norm(yes)**2 + np.linalg.norm(no)**2 - 1) < 1.e-8
+    value = np.sum(yes*x)
+    assert abs(value-np.linalg.norm(ok)**2) < 1.e-8
+    # At fixed true word, a sign acts as a scalar on the entire yes slice.
+    assert words.count(words[u]) == 1
+    return value
+
+
+def joint_law(n):
+    # Exact forced mass by dimension. Uniform random affine offset in
+    # the output chart. Width zero has both the u=0 and v<4 chances.
+    q = 1 << (n+1).bit_length()
+    rank = [Fraction(i == n) for i in range(n+1)]
+    forced = [Fraction(0) for _ in rank]
+    for m in range(q):
+        width = Fraction(q-4, q*q) + (Fraction(4, q) if m == 0 else 0)
+        trial = [Fraction(0) for _ in rank]
+        for d, p in enumerate(rank):
+            forced[d] += width*p*Fraction(1, 2**m)
+            trial[d] += p*Fraction(1, 2**d)
+            if d:
+                trial[d-1] += p*(1-Fraction(1, 2**d))
+        rank = trial
+        assert sum(rank) == 1
+    total = sum(forced)
+    assert total == Fraction(4, q) + Fraction(q-4, q*q)*sum(
+        Fraction(1, 2**m) for m in range(q))
+    t = tanh(log(n)/n)
+    mu = sum(float(p/total)*(1-(1-2.**-d)*((1+t)/2)**d)
+             for d, p in enumerate(forced))
+    print("whole law", n, "force", total, "clean sign %.10g" % mu)
+    return mu
+
+
 def main():
     R, b, words = chart(31, False)
     D0 = tilted(D, -BETA)
@@ -115,6 +169,7 @@ def main():
             if sign < 0:
                 assert np.linalg.norm(r+a) > 1.99
         score.append(read(W, relative, absolute, u))
+        assert abs(clean_one_index(absolute, relative, u, words)-score[-1]) < 1.e-8
         # With the phase dropped, each comparison is a global sign on
         # the entire accessible image. Check on the actual start.
         o = np.ones(N)/sqrt(N)
@@ -133,3 +188,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    assert min(joint_law(n) for n in (6, 12, 30, 60)) > .8

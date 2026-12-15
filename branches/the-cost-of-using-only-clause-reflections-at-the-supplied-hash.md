@@ -239,3 +239,18 @@ Telescope against the plant-independent reference evolution. Even with classical
 Finally on a singleton source forcing at width $m$ costs $`2^{-m}`$, independent of the plant. Widths above $`n/2`$ have negligible conditional mass, with $`d\ge n/2`$ elsewhere. The signed score averaged over the plants is negligible, ruling out a positive inverse-polynomial guarantee on every one of them for this subsequent program. This lower bound survives giving the clean comparison gates polynomial accuracy if the cumulative error is chosen below the requested advantage. It cannot discard leakage through a physical implementation which exposes more than that interface. The extra information exists in the actual public problem.
 
 [The control](../experiments/keeping_the_sign_when_controlling_a_tilted_clause_readout.py) uses six names, the same affine row as the previous replay, each of 32 possible plants in that bucket, and 32 parity indices. All 1,024 relative identities agree, including the scalar discrepancy on the omitted ray. The two metric averages agree as well. The observed norm $`\mathcal N(T-I)`$ is $`0.34318046`$, and the ray mass at the uniform state is $`0.11165844`$. The controlled comparisons recover the missing label with probability at least $`0.88834155`$ on every plant, with the full inverse checked. Even the bare product can change this small state, with minimum squared overlap $`0.60323667`$. The two printed examples have 2,087 names and 7,987 base clauses each, with 512 signed candidate lifts in total. These controls isolate the direction available to a controlled reading. For a general formula no simultaneous relative indexing by a single solution has been exhibited.
+
+### Full width and inverse check for the control
+
+One coherently indexed call to each clean family gives the same readout. Hadamards on the index before and after the product give amplitude operator
+```math
+ 2^{-d}\sum_p(-1)^{p\cdot y}B_{u,p} A_{u,p}
+ ={\bf1}_{y=0}J_u+{\bf1}_{y=u}\Pi_u.
+```
+These calls include the cost of computing the individual controlled bit operations for the selected parity. Verify the indexed candidate $`b+Ry`$ on the source and affine rows. If verified, apply its fresh answer sign. Otherwise use a fair coin for the phase, so the failure component has zero clean amplitude after undoing the coin. Undo the indexed comparison and preparation. On a forced input the amplitude at the original clean state, multiplied by the correct sign, is precisely the verified probability. The replay checks the inverse and both projected components on all 32 plants. This version reads the **work index**, outside the raw data restriction in (1).
+
+Write $`q=2^{\lceil\log_2(n+2)\rceil}`$. Width $m$ has probability $`(q-4)/q^2+(4/q){\bf1}_{m=0}`$. For a fixed plant each of its first $m$ row tests passes independently with probability $`1/2`$, leaving uniform independent linear parts on success. Starting at $`d=n`$, each passing row keeps $d$ with probability $`2^{-d}`$ and otherwise reduces it by one. Translate the affine origin uniformly by a free word, making $u$ uniform at every dimension without changing the supplied rows. The uniform input projects onto $`J_u`$ with squared norm $`((1+\tanh\beta)/2)^d`$ by the product formula for $`g_u`$. The zero label also succeeds there. Thus at fixed $d$ the mean clean signed amplitude is
+```math
+ 1-(1-2^{-d})\left(\frac{1+\tanh\beta}{2}\right)^d .
+```
+Averaging with the exact forced dimension masses gives $`0.920633`$ at $`n=6`$, where the forcing probability is $`1279/2048`$, and $`0.996771`$ at $`n=12`$. The larger checks at $`n=30,60`$ evaluate this formula only. All these values use ideal clean comparisons and the special relative indexing above.
