@@ -17360,3 +17360,9 @@ experiments/paying_asymmetric_mixer_costs_for_two_successful_report_projections.
 lean/TwoHiddenWorkBanks.lean	885
 decision/paying-asymmetric-mixer-costs-for-two-successful-report-projections	885
 passage/6418a2a1e7023ecc	885
+branches/the-prior-rank-for-one-classical-flag.md	947
+experiments/limited_prior_rank_for_one_classical_flag.py	947
+lean/TwoSteeredLabels.lean	947
+experiments/check_half_label_steering_on_signed_activations.py	947
+decision/bounding-the-prior-schmidt-rank-for-one-bit-late-parity-activation	947
+passage/a8d75ceaca544817	947

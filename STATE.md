@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:40 UTC · The prior rank threshold for one bit
+
+[With one classical flag](branches/the-prior-rank-for-one-classical-flag.md) the maximum added parity correlation over the best free reading of the same encoding is of order $`\min(R/s,1/\sqrt s)`$ at pure prior Schmidt rank cap $`R\ge2`$ for $s$ possible words. The full order begins at rank $`\sqrt s`$. Both flag values count. At five bits and rank nine the signed test gives $0.010562$ additional correlation, checking $961$ directed pairs for the optional per-request rotation.
+
 ## December 15, 10:39 UTC · Two verification stages with different costs
 
 For [the original report problem](branches/paying-asymmetric-mixer-costs-for-two-successful-report-projections.md), powers of two $`q\ge r\ge1`$ with $`qr\ge1/p`$ suffice with $`O(q+1/\sqrt\kappa)`$ forward and $`O(r+1/\sqrt\kappa)`$ inverse training calls. A constant fraction of the transition threshold $`\kappa`$ survives. Even at initial success $1/4$ two hidden sets of phases can force order $`1/\sqrt\kappa`$ inverse calls despite any polynomial forward budget. Reading the marked gate directly bypasses this oracle bound.

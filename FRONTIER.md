@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:40 UTC · The contribution of a small prior tail
+
+[The minimum-rank order](branches/the-prior-rank-for-one-classical-flag.md) uses a prior whose entropy in bits grows with the length of the hidden word. High rank with almost all mass on a few directions remains possible. Test how much of the collision budget can come from such a tail at fixed added correlation. Truncation by trace distance alone incurs an error larger than the weak signal.
+
 ## December 15, 10:39 UTC · Revealed operations remain a different problem
 
 [The two hidden banks](branches/paying-asymmetric-mixer-costs-for-two-successful-report-projections.md#size-and-visibility-of-the-hidden-operation) give a lower bound on inverse calls. The label of interest is visible in the description used to implement the rotation. For a transfer to public data, charge computing a useful direction from the gate list, including any information supplied about a successful state. The oracle statement alone gives no restriction on this computation.

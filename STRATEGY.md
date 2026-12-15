@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:40 UTC · Use the flag and the prior space for different estimates
+
+[The Schmidt rank comparison](branches/the-prior-rank-for-one-classical-flag.md) combines activation support mass from the dimension with total squared mass from communication. A one-bit steering test on two labels achieves the resulting order. The average construction needs no rotation. A shared uniform scalar, or an explicitly rounded law, spreads the guarantee across requests.
+
 ## December 15, 10:39 UTC · Track a second set of hidden phases
 
 [Budget the first preparation by batches](branches/paying-asymmetric-mixer-costs-for-two-successful-report-projections.md#a-schedule-without-knowledge-of-the-first-probability) with a unit blank amplitude and geometric trials. The second operation still uses the full projection onto accepting inputs. On the hard family the two sets of phases prevent a marked label from coherently accumulating a weak signal from one inverse. Every reading with nonpositive frequency after a forward shift consumes negative frequency that had to be created earlier.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Prior rank for a flag](../branches/the-prior-rank-for-one-classical-flag.md) locates the one-bit gain threshold at the square root of the number of words, with the same received memory and four individual calls. A shared rotation is optional for mean correlation.
+
 Family 885. [Asymmetric calls for two successive report projections](../branches/paying-asymmetric-mixer-costs-for-two-successful-report-projections.md). [The signed reader](../experiments/paying_asymmetric_mixer_costs_for_two_successful_report_projections.py) checks both signs, unknown initial probability and removal of one phase bank. [Lean](../lean/TwoHiddenWorkBanks.lean) checks the negative-frequency budget and the probability charge.
 
 Family 885. [The spread of entanglement changes](../branches/the-leading-error-of-rank-one-play-with-a-discarded-pair.md) prices arbitrary finite priors in a fixed limit-one game. [Rotations and exact cumulant cancellations](../experiments/mixing_invisible_labels_with_a_common_discarded_pair.py) test the interference and [four Lean lemmas](../lean/DiscardingEntanglement.lean) check scalar leakage and the centered functional.
