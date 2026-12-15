@@ -1,0 +1,13 @@
+{
+  "id": "weighing-both-orientations-of-a-signed-wire-history",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let ι,κ be finite tuple sets, u:ι→ℝ, v:κ→ℝ nonnegative with unit sums. Let c(i,j)≥0 with c(i,j)^2≤B²u(i)v(j). Let a complex-phase real contribution f(i,j) for each ordered crossing signature satisfy ∑_j |f(i,j)|≤1 for every i and ∑_i |f(i,j)|≤1 for every j. Prove ∑_{i,j} c(i,j) |f(i,j)|≤B using the arithmetic-geometric inequality without a factor for the two orientations. The absolute values are after pulling the bilinear target norm and summing flags, so each row and column bound is separately applicable. Prefer a lemma deriving the row bound from Hilbert space Cauchy.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-wire-entropy-in-the-presence-of-rare-joint-quantum-advice",
+    "captured_at": "2026-12-15T07:39:37+00:00",
+    "head": "b79004a2de29770e850f09560ed667d70b1eb703"
+  }
+}
