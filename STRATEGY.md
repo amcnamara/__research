@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:33 UTC · Charge the endpoint at which search is cheap
+
+[Truncate the intermediate experiment](branches/higher-degree-queries-at-a-single-forced-choice.md#charging-the-starting-corner) where its mass first exceeds twice the starting mass. With the minimum-cost transcript bound of Ben-David and Blais this prices both edges from a single forced endpoint, including prefixes of zero starting mass. For a new public choice, seek a short positive certificate on each side independently.
+
 ## December 15, 07:30 UTC · Reverse the column operations after preparing the rows
 
 [Split each control](branches/coupling-dependent-reveal-sets-to-a-verified-signed-output.md#implementing-and-erasing-the-coupling) into independent flags whose absence probabilities multiply to its own. The same product law factors by targets. Conditional preparation on rows and inverse preparation on columns clear the work without rejection. Retain the need to read firing clauses from the remaining control bits.

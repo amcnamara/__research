@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:33 UTC · Quadratic access to an extending bit
+
+[Three permission lists](branches/higher-degree-queries-at-a-single-forced-choice.md) force $`\Omega((n-h)^{3/2})`$ expected adaptive quadratic replies on each forced, dead or flexible law, at two-thirds correctness on the forced cases. Here $h$ of the $n$ names are fixed. Even all pairwise pattern counts per block may be known. A cubic reply works on the same laws. Its ordinary evaluation can scan the public input.
+
 ## December 15, 07:30 UTC · Which shared signed controls can produce a word with certainty
 
 [The activation flow](branches/coupling-dependent-reveal-sets-to-a-verified-signed-output.md) gives a polynomial criterion for exact one-report preparation from signed clauses with disjoint underlying control groups, even when many targets share a trigger. Five quarter triggers serve two targets by splitting one probability. The 988-site ring returned all 128 target columns and a verified word. The procedure reads the raw controls. Direct propagation already solves both signed trials.

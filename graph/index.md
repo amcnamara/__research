@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Four stopping costs for higher-degree probes](../branches/higher-degree-queries-at-a-single-forced-choice.md). Proper histograms can agree while both forced outcomes occur. One higher-degree reply escapes the classical query lower bound.
+
 Family 885. [Dependent signed triggers](../branches/coupling-dependent-reveal-sets-to-a-verified-signed-output.md) admit exact controlled preparation precisely under a logarithmic capacity cut condition. The [acquired rational factors](../experiments/coupling_dependent_reveal_sets_to_a_verified_signed_output.py) on a ring split 106 controls between real targets. [Lean](../lean/SignedTriggerSplit.lean) checks the conditional branch weights used in both directions.
 
 Family 885. [Joint Holevo information before a fresh question](../branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md), [one approximation on all subsets](../experiments/one_quantum_advice_block_for_every_late_question.py) and [trace bound](../lean/HolevoAdviceBlocks.lean). At rank $`4097`$ an optimized collision charge exceeds $`4058`$ bits while the average advice costs less than $`6\cdot10^{-8}`$ bits.

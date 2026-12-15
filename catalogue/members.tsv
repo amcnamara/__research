@@ -16697,3 +16697,9 @@ experiments/coupling_dependent_reveal_sets_to_a_verified_signed_output.py	885
 lean/SignedTriggerSplit.lean	885
 decision/coupling-dependent-reveal-sets-to-a-verified-signed-output	885
 passage/222433a5adfa04c4	885
+branches/higher-degree-queries-at-a-single-forced-choice.md	947
+experiments/read_a_forced_mark_from_many_owner_probes.py	947
+lean/PrivateActivationOwners.lean	947
+experiments/compare_unrestricted_quadratics_on_private_activation_slots.py	947
+decision/pricing-higher-degree-activation-reads-on-a-forced-public-choice	947
+passage/92a96b270d21d525	947

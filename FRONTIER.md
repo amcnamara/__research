@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:33 UTC · Can the public names index harder monotone formulas?
+
+[Independent permission tests](branches/higher-degree-queries-at-a-single-forced-choice.md) require only positive witnesses in the two halves. Sherstov’s [Theorem 4.15](https://web.cs.ucla.edu/~sherstov/pdf/adeg-dnf-stoc22.pdf#page=53) supplies harder monotone formulas in the communication model. Can a small public layout verify one term from each family without listing all terms in auxiliary names? Include the signed placement, uniformity and the raw cost of the first successful operation.
+
 ## December 15, 07:30 UTC · Equal visibility need not allow the same preparation
 
 [At three quarters visibility](branches/coupling-dependent-reveal-sets-to-a-verified-signed-output.md#equal-marginals-unequal-costs), a cycle gives probability one while four targets sharing one pair of controls cost a factor below $0.929$ per independent group. Even the right total absence probability can miss a deficient proper subset. The signed flow uses the controls to tell a passing active clause from a disabled one. It does not supply that distinction from the failures alone.
