@@ -1,0 +1,13 @@
+{
+  "id": "simultaneous-affine-probes-at-a-common-selector-sign",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem satisfyEveryArm {I A X B : Type*}\n    (base : I → A → X → Prop) (test : I → B → A → X → Prop)\n    (full : ∀ i a, ∃ x, base i a x)\n    (common : ∀ b, ∃ a, ∀ i, ∃ x, base i a x ∧ test i b a x) :\n    (∀ a, ∃ w : I → X, ∀ i, base i a (w i)) ∧\n    (∀ b, ∃ a, ∃ w : I → X, ∀ i, base i a (w i) ∧ test i b a (w i)) ∧\n    (∀ i a x, base i a x → ∃ w : I → X, w i = x ∧ ∀ j, base j a (w j))",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/seeking-a-width-free-split-with-one-deleted-endpoint-per-component",
+    "captured_at": "2026-12-15T08:35:44+00:00",
+    "head": "436ff4bdf6b420a7f38af40570b6a668d10b54f2"
+  }
+}
