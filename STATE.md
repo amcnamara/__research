@@ -4,6 +4,10 @@
 
 [If all feedback comes first](branches/when-returning-the-cubic-tag-costs-half-a-bit.md) and gives the external helper no active action at each refined exterior flag, exact readout at forward dimension six and incoming fee $`7/4`$ bits requires the full $`1/2`$ bit in reverse. The rephased tag attains it in both orientations. The result includes arbitrary word-coordinate controls retaining that coordinate and arbitrary independent prior entanglement. The original line supplies no such helper.
 
+## December 15, 13:05 UTC · Finite harmonic loss when pruning witnesses
+
+[The finite harmonic check](branches/pruning-at-the-finite-harmonic-price-of-a-witness-set.md) preserves the implication to $`\mathrm{NP}\subseteq\mathrm{P/poly}`$ if isolation succeeds at $`1/(\alpha\ln L+\gamma-\delta)`$ for $`0\lt\delta`$ on all large padded circuit lengths with at most $`L^\alpha`$ words. Here $`\gamma`$ is Euler's constant. The fresh parity version has numerator $`2\ln2`$ for growing odd-power tags under the stated tail bound. A joint sampler works with additive term $`2.10458`$ in the denominator.
+
 ## December 15, 12:59 UTC · A joint term from three passive witnesses
 
 [Three unknown satisfying words](branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md) still admit a passive conversion to independent noisy-parity promises on the same signed input. One observed history and one answer produce one example. Of twenty specified directions at least one has positive coefficient at least $`4c/(35q)`$ for forced sign bias $c$ and $q$ possible widths. The first block decodes an original witness. An efficient noisy-parity learner is external.

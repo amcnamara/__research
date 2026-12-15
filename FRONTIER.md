@@ -4,6 +4,10 @@
 
 [The half-bit lower bound](branches/when-returning-the-cubic-tag-costs-half-a-bit.md) uses invariance under all active character translations. If the helper learns one action parity, or a first forward send precedes the feedback, can the exact readout retain the $`7/4`$-bit incoming price at dimension six with less reverse information?
 
+## December 15, 13:05 UTC · Finite harmonic loss when pruning witnesses
+
+[The finite harmonic check](branches/pruning-at-the-finite-harmonic-price-of-a-witness-set.md) leaves a constant gap in the denominator. Does the optimal mixture of independent retention probabilities also upper-bound what a polynomial circuit observer can guarantee at a given length, unless NP has polynomial-size circuits?
+
 ## December 15, 12:59 UTC · One extra linear row may leave every answer fair
 
 [The hostile width-two control](branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md#why-two-extra-blocks-can-matter) leaves each tested one-row view fair. Two selectors give a coefficient of $`1/64`$ on the same examples. This distinguishes the supplied transformations only. Extending the reduction to growing support would require an affordable way to retain dependent selectors and still recover a true word. General witness selection remains open.

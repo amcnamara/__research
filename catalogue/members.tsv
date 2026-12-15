@@ -17906,6 +17906,12 @@ experiments/removing_public_hash_rows_from_passive_replies_with_three_witnesses.
 lean/ThreeSurvivorParity.lean	947
 decision/removing-public-hash-rows-from-passive-replies-with-three-witnesses	947
 passage/f42d7f7e4e7cf02f	947
+branches/pruning-at-the-finite-harmonic-price-of-a-witness-set.md	947
+experiments/challenging_one_slot_on_a_fixed_pruning_region.py	947
+experiments/charging_every_level_of_an_independent_witness_filter.py	947
+lean/ExcessHarmonicDeletion.lean	947
+decision/pruning-at-the-finite-harmonic-price-of-a-witness-set	947
+passage/925167b397f62f42	947
 branches/when-returning-the-cubic-tag-costs-half-a-bit.md	885
 experiments/translating_one_returned_tag_sector.py	885
 lean/TranslatingOneReturnedTagSector.lean	885
