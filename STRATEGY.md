@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:26 UTC · Use a subspace of a nonlinear boundary table
+
+[One transitive diamond](branches/separating-two-arcs-with-one-transitive-diamond.md) has only 123 of 243 conserved tuples. The 81 with zero incoming sum suffice by a linear section, a second local solution and two units of excess rank away from singletons. A similar test on an eight-cell image gives both 900-clause words.
+
 ## December 15, 10:25 UTC · Reverse one test in an entire batch
 
 A [known start and clean success test](branches/counting-scarce-inverse-calls-in-a-signed-work-search.md#reversing-one-trial-in-a-batch) let a single inverse keep the success amplitude after testing many positions. Both surviving branches leave the same unobserved work. To price the converse, compare marked and empty states only at zero signed frequency and telescope the difference between positive and negative mass.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:26 UTC · Remove the diamond before testing a new choice
+
+[Two signed arc requests](branches/separating-two-arcs-with-one-transitive-diamond.md) motivate a search on growing contractions without a transitive diamond. First grant the six-terminal subspace test, cubic probes and small changes of one independent basis. Find a surviving requested link or certify impossibility on the reduced piece.
+
 ## December 15, 10:25 UTC · Can the second projection share the first batch?
 
 [One reversal per batch](branches/counting-scarce-inverse-calls-in-a-signed-work-search.md#reversing-one-trial-in-a-batch) prepares a normalized successful pullback at known initial probability. The second step of [the two-rotation algorithm](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md) has an entire work subspace and an unknown input in it. Compare two positive principal angles and a kernel before charging the same query price a second time.

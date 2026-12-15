@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:26 UTC · One transitive diamond separates every pair of arcs
+
+[Six-terminal completion](branches/separating-two-arcs-with-one-transitive-diamond.md) gives a prescribed signed word on a centred chart with one negative link, a simple contraction and no nontrivial four-edge cut, when four cells form a transitive diamond. The only forced link is the negative itself. Without the patch the 720-clause comparison has two inseparable arcs. The cubic root survives, either first choice fails.
+
 ## December 15, 10:25 UTC · A product law for two query budgets
 
 On [the signed hidden work input](branches/counting-scarce-inverse-calls-in-a-signed-work-search.md), $Q$ forward and $R$ inverse queries before a fresh verification attain probability of order $`\min(1,(Q+1)(R+1)/d)`$ with no image hint on $d$ labels. This is sharp for fixed hidden phases and for arbitrary unknown outgoing work. One inverse still requires linear forward cost. The public equality gate reveals the label.

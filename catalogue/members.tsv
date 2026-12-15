@@ -17294,3 +17294,11 @@ experiments/counting_scarce_inverse_calls_in_a_signed_work_search.py	885
 lean/InverseWorkBudget.lean	885
 decision/counting-scarce-inverse-calls-in-a-signed-work-search	885
 passage/7c317cdd0e75b25f	885
+branches/separating-two-arcs-with-one-transitive-diamond.md	947
+experiments/choosing_a_signed_arc_with_one_condition_on_six_terminals.py	947
+experiments/separating_two_arcs_by_a_centred_ternary_change.py	947
+experiments/checking_two_distinct_arc_readings_in_a_ternary_diamond.py	947
+lean/TwoArcsAtOneDiamond.lean	947
+experiments/checking_the_two_arc_choices_against_the_printed_loss.py	947
+decision/separating-two-ternary-arc-readings-without-a-four-edge-piece	947
+passage/ff35491047978a19	947

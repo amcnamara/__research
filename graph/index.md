@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One transitive diamond](../branches/separating-two-arcs-with-one-transitive-diamond.md) suffices for two named ternary arc readings on a simple directed contraction with no nontrivial four-edge cuts. The proof uses one equation on six terminals.
+
 Family 885. [Counting scarce inverse calls in the original signed monitor](../branches/counting-scarce-inverse-calls-in-a-signed-work-search.md). [The implementation](../experiments/counting_scarce_inverse_calls_in_a_signed_work_search.py) tests the work left after each controlled batch and sums signed frequency coefficients. [Lean](../lean/InverseWorkBudget.lean) checks crossing mass, the aggregate success bound and the batch recurrence.
 
 [One modular algebra](../branches/one-algebra-for-three-perfect-play-tests.md) separates complete return, arbitrary final remainder and the supremum by tests of marginal powers. Signed complex identities now simplify before comparison. Family 885.

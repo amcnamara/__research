@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The six-terminal exclusion](separating-two-arcs-with-one-transitive-diamond.md) leaves 23 common boundary tuples. None separates the two named arcs at 720 clauses. The two cubic children refute a pin that survives cubic closure at the root.
+
 [The same hidden work with a few inverse calls](counting-scarce-inverse-calls-in-a-signed-work-search.md) permits verified probability of order $`\min(1,(1+Q)(1+R)/d)`$ with $Q$ forward and $R$ inverse training calls on $d$ labels. Replacing most forward calls by classical requests loses this guarantee even at fixed work phases. The fresh trial and its original clauses stay unchanged.
 
 [Relabeling the outgoing work](training-without-inverting-a-mixer-that-relabels-its-work.md) preserves every single-trial verification probability. Independent hidden phases on $d$ inputs raise the cost of forward training for constant success to order $d$ even if the image of the mark is given. Without phases a plain permutation with that image costs order $`\sqrt d`$. Public comparison code still reveals the mark.
