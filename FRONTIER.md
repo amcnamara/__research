@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:47 UTC · Separate projections with no perfectly shared bit
+
+[The one-sided estimate](branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md) leaves the case where each algebra has a nontrivial orthogonal projection and none has a projection as mate. Can the two coupled finite witnesses control a fixed wire even on entangled laws outside the product and mixture tests?
+
 ## December 15, 12:42 UTC · Three pairs for the orthogonal rank constant
 
 [The rank audit](branches/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions.md) leaves the exact maximizing configuration open. Test the two-pair lower example against genuinely distinct third pairs. This is a resource bound for restricted questions.

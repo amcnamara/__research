@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:47 UTC · A projection test on one local algebra
+
+[For any fixed density](branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md) where one local algebra of matched operators has only trivial orthogonal projections, the independent squared error is $`d\le C_\rho m^{5/8}e^{1/4}`$ for true vector error $`e\le1`$ and wire dimension $m$. The estimate is uniform over all tensor powers and both independent prior resources. An entangled eight-dimensional law passes only on the left. At wire dimension $`129`$ it gives $`e^2=0.0002423944`$ and $`d=0.2710586`$.
+
 ## December 15, 12:42 UTC · Three pairs for the orthogonal rank constant
 
 [The rank audit](branches/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions.md) reduces the worst orthogonal coefficient to a compact maximum over three weighted planar frames. It lies between 1.3102 and 2.4191. The unrestricted coefficient 21.01128546 with two equiprobable maximally entangled questions survives.

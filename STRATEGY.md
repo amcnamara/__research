@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:47 UTC · Choose one position before retaining the spectator sites
+
+[One designated member of each support](branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md#one-designated-site-per-support) suffices. Keep only its matched directions and retain every other centered direction. The probability of leaving all other positions as spectators exactly cancels the reciprocal geometric correlation weight. This avoids assuming that projection onto the matched operators contracts the geometric norm.
+
 ## December 15, 12:42 UTC · Three pairs for the orthogonal rank constant
 
 [The rank audit](branches/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions.md) preserves the weighted identity when reducing to three pairs. For the converse, first remove tied cross matches by a common perturbation and then adjust two angles after rounding the counts. Take the rank limit on each fixed game.

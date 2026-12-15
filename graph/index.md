@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [One local projection test](../branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md), [seven noncommuting directions](../experiments/one_sided_lowerings_on_a_noncommuting_entangled_input.py), [Kraus and spectator identities](../lean/RecurrentCornerAndSpectatorWeights.lean). One witness yields $`d\le C_\rho m^{5/8}e^{1/4}`$. Two give $`C_\rho m^{3/4}\sqrt e`$.
+
 [The rank audit](../branches/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions.md) checks both internal and unused labels and reduces the orthogonal cost to at most three pairs. Family 885.
 
 Family 947. [Conditional isolation and forced probabilities](../branches/random-prefixes-remove-the-list-price-in-affine-witness-isolation.md) from a random prefix and minimax, independent of the number of stated components. [Exact intersections](../experiments/random_prefixes_in_hidden_affine_witness_graphs.py) · [Lean tree induction](../lean/SingletonPrefixCharge.lean).

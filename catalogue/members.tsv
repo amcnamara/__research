@@ -17844,3 +17844,8 @@ experiments/restoring_the_zero_phase_mean_on_three_active_pairs.py	885
 lean/StrictnessBetweenActivePhasePairs.lean	885
 decision/three-pairs-for-the-worst-rank-loss-on-orthogonal-quantum-questions	885
 passage/0a99e1bd489255a5	885
+branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md	885
+experiments/one_sided_lowerings_on_a_noncommuting_entangled_input.py	885
+lean/RecurrentCornerAndSpectatorWeights.lean	885
+decision/testing-a-one-sided-square-witness-for-a-fixed-wire-on-entangled-inputs	885
+passage/3129006fbeacf961	885

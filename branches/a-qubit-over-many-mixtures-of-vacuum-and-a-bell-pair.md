@@ -1,5 +1,7 @@
 # A qubit over many mixtures of vacuum and a Bell pair
 
+[A projection test on one side](one-sided-agreement-tests-for-a-fixed-quantum-wire.md) extends the estimate to noncommuting directions on entangled physical inputs.
+
 Use $n$ independent physical pairs with state
 ```math
  \rho=\tfrac12 |00\rangle\langle00|+\tfrac12|\psi\rangle\langle\psi|,
