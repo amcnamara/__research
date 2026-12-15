@@ -1,0 +1,13 @@
+{
+  "id": "one-extra-dimension-through-an-overlapping-part",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem crossing [FiniteDimensional K E] (U V : Submodule K E)\n    (f : E →ₗ[K] K) (x : E) (hu : x ∈ U) (hv : x ∈ V) (nz : f x ≠ 0) :\n    let a := (LinearMap.id (M := E) (R := K)).prod f\n    let b := (LinearMap.id (M := E) (R := K)).prod (0 : E →ₗ[K] K)\n    finrank K (U.map a) = finrank K U ∧\n    finrank K (V.map b) = finrank K V ∧\n    finrank K (U.map a ⊔ V.map b : Submodule K (E × K)) =\n      finrank K (U ⊔ V : Submodule K E) + 1",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recognizing-the-exact-order-of-parity-parts-at-several-missing-dimensions",
+    "captured_at": "2026-12-15T12:31:15+00:00",
+    "head": "3fa1f3783def776e6282292a160d2795cdcf379f"
+  }
+}
