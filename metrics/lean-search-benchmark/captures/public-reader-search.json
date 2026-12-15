@@ -1,0 +1,13 @@
+{
+  "id": "public-reader-search",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given one uniform public-history reader on the r1745 law with per-source positive conditional correlation and polynomial expected clock, construct a uniform worst-case polynomial-time search algorithm returning a verified word with probability at least 1/2 on every YES and none on NO. In Lean derive the real probability from the actual finite history distribution. Recover via finite signed Fourier coefficients despite arbitrary behavior on flexible masks, use a small-hull decoder for odd sums including the public coordinates x ≡ b mod a (lower bound Nat.lcm on initial interval). Include bit clock, dictionary generation and finite tapes.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/formalizing-the-classical-public-reader-to-verified-search-implication",
+    "captured_at": "2026-12-15T21:22:22+00:00",
+    "head": "d73cfe7628c4328c7dcdf9fd3fb9167bf6a126be"
+  }
+}
