@@ -1,0 +1,13 @@
+{
+  "id": "first-missed-hash-in-training",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A verified seed decoder has success s at an ordinary random right side and planted retrieval r=c*s when the seed sets the right side. Show that B probes followed by a planted hit with no ordinary hit cost at most c/(B+1). If at the first failed planted width we append a predictor with probability at least a of retrieving its actual hidden seed given a miss, turn it into additive gain in the sum of unconditional planted retrievals across all widths. Also bound total variation of the first candidate returned at a given width relative to a uniform compatible seed via the total planted miss.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/training-a-uniform-witness-search-from-a-pair-pruner",
+    "captured_at": "2026-12-15T13:34:17+00:00",
+    "head": "fb8654b0730331bde5f6b79b346050913b5425e2"
+  }
+}
