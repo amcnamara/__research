@@ -1,0 +1,13 @@
+{
+  "id": "four-block-operator-rank-for-exact-equality",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let H be a nonzero finite-dimensional vector space, U := Fin 2 → H. For i : Fin 13 let V i : Z →ₗ[K] U have coordinate ranges spanning H and T i : (Fin 2 → Fin 2 → U) →ₗ[K] U act identically on diagonal vectors. For each i and z there is a four-block X with every entry in LinearMap.range (V i), such that T j X = if j=i then V i z else 0 for all j. Prove False by bounding the dimension of the linear map made of T j - T i, including equality in the dimension bound. Need actual finite-dimensional rank argument, not only the integer arithmetic.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-whether-earlier-interactive-equality-bounds-exclude-thirteen",
+    "captured_at": "2026-12-15T21:27:05+00:00",
+    "head": "b0f6ccdd3f93ff805ce8043f686cc801cd8a4687"
+  }
+}
