@@ -1,0 +1,13 @@
+{
+  "id": "harmonic-isolation-on-a-decreasing-set",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For f nonnegative decreasing on the positive integers, charge a deletion step from n to k by the drop of the potential sum of f(i)/i up to the current set size. For any finite probability law whose marginal deletions imply mean loss at least e n, prove expected charge at least e f(n) and telescope. In reverse bound probability of skipping a small count by charging every skipped threshold to a simultaneous pair deletion.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/matching-the-harmonic-price-of-isolation-on-small-witness-sets",
+    "captured_at": "2026-12-15T12:44:39+00:00",
+    "head": "a554accc9ccff33f62255c2562945d36654d055a"
+  }
+}
