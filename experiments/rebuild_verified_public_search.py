@@ -18,9 +18,15 @@ MATHLIB = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 KERNEL = "6caaee842e94"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 ROOT = Path(__file__).resolve().parents[1]
-ENTRIES = ["ExtractChecked", "ExtractPolarity", "ExtractSlowdown", "ExtractMisleading"]
+ENTRIES = ["ExtractPhysical", "ExtractPolarity", "ExtractSlowdown", "ExtractMisleading"]
 PROOFS = [
     "Loop.Binary.extraction",
+    "Machine.Fetch.simulate",
+    "Machine.Fetch.coincides",
+    "Loop.Prepared.caller",
+    "Loop.Prepared.recoverLaw",
+    "Loop.Prepared.extraction",
+    "Loop.Prepared.physicalSearch",
     "Loop.Print.exact_law",
     "Loop.Print.public_clock",
     "Loop.Print.after_translation",
@@ -34,7 +40,11 @@ PROOFS = [
 
 # Exercise the interpreter on a tiny table with a two-bit output header.
 # Here echo tests a single bus cell against one coin, with a separate timeout.
-PROBES = """import ExtractChecked
+# The physical test enumerates a three-bit cell source, three independent
+# coins and six deadlines. The first answer controls the next read. A
+# permanently stuck cell is reachable only when the first answer is one.
+# The last test sends both timeout defaults through the actual list boxes.
+PROBES = """import ExtractPhysical
 open PublicExtraction PublicExtraction.Loop
 open Machine
 
@@ -66,12 +76,65 @@ def answer (time bit fb : ℕ) (b : Bit) :=
 #eval Binary.fee (.op .limited (.const 10000) (.const 13)) ⟨table,[],[]⟩
 #eval Binary.seek (Binary.collect 100000 id) 99999
 #eval Binary.toll (testCode 1 1 0) table [1]
+def printer : Code where
+  n := 7
+  halt s := if s=6 then some 0 else if s=7 then some 1 else none
+  port s := if s=0 then 5 else if s=1 then 1 else if s=2 then 7 else
+    if s=3 then 3 else 2
+  step s _ _ b _ :=
+    let z : Fin 8 := if s=0 then (if b=0 then 1 else 2)
+      else if s=2 then (if b=0 then 4 else 3)
+      else if s=3 then (if b=0 then 4 else 5)
+      else if s=5 then 5 else if b=0 then 6 else 7
+    ⟨z,0,0,0,0,0⟩
+
+def consumer : Code where
+  n := 4
+  halt s := if s=3 then some 0 else if s=4 then some 1 else none
+  port s := if s=1 then 0 else 14
+  step s l r b c :=
+    if s=0 then ⟨1,if c=0 then 2 else 3,0,1,1,if b=0 then 2 else 1⟩
+    else if s=1 then ⟨2,0,if b+c=0 then 2 else 3,2,2,2⟩
+    else ⟨if b+c+l.getD 0+r.getD 0=0 then 3 else 4,0,0,0,0,0⟩
+
+def mock (x y lock : Bit) : Bus := fun d _ _ _ =>
+  if d=1 then x else if d=2 then y else if d=3 then lock else 0
+
+def coinWord (q : ℕ) : ℕ → Bit := fun i => if q.testBit i then 1 else 0
+
+def exercise (i : ℕ) : ℕ × ℕ × ℕ :=
+  let t := i / 64
+  let x := coinWord i 3
+  let y := coinWord i 4
+  let lock := coinWord i 5
+  let s := coinWord (i%8)
+  let p := Prepared.panel printer (mock x y lock) t
+  let wanted : Option Bit :=
+    if t<3 ∨ (x=1 ∧ (lock=1 ∨ t<4)) then none else some (x+y+s 0+s 1+s 2)
+  let u := Fetch.result consumer p s t
+  let v := (Fetch.double consumer).out (Fetch.track p) (Fetch.spread s) (4*t)
+  (if wanted.isSome then 1 else 0,
+   if wanted.isSome && lock=1 then 1 else 0,
+   if u=wanted ∧ v=wanted then 0 else 1)
+
+def sent (x lock : Bit) (t : ℕ) : ℕ × ℕ :=
+  let p := Prepared.panel printer (mock x 1 lock) t
+  let call := Binary.send (Fetch.double consumer) (4*t) (4*t)
+    (fun d i j k => (Fetch.track p (⟨d%15,Nat.mod_lt _ (by decide)⟩) i j k).val)
+    (fun i => (Fetch.spread (coinWord 3) i).val)
+  (call 0, call 1)
+
+#eval ((Fetch.double consumer).n+1, ((List.range 384).map exercise).foldl
+  (fun (x,y,z) (a,b,c) => (x+a,y+b,z+c)) (0,0,0))
+#eval [sent 0 1 3, sent 1 0 3, sent 1 0 4, sent 1 1 4]
 """
 
 OBSERVED = [
     "(2, 1)",
     "[some [0, 0], some [1, 1], some [0, 0], some [1, 1]]",
     "13", "1", "100000", "100000", "0", "320793", "100000", "95510",
+    "(41, 128, 48, 0)",
+    "[(1, 1), (0, 1), (0, 0), (0, 1)]",
 ]
 
 
@@ -136,7 +199,7 @@ def build(math, work):
         compile_module(root)
         print(root, len(modules), "modules so far", flush=True)
     imports = "".join("import " + t + "\n" for t in ENTRIES)
-    query = imports + "open PublicExtraction\n#check Loop.Binary.extraction\n"
+    query = imports + "open PublicExtraction\n#check Loop.Binary.extraction\n#check Loop.Prepared.physicalSearch\n"
     query += "".join("#print axioms " + t + "\n" for t in PROOFS)
     log = run(command + ["--stdin"], query)
     checks = audit(log)
