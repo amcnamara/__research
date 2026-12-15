@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:13 UTC · Keeping the entire signed pattern can remove a work gain
+
+[The 24-clause and 27-clause inputs](branches/retaining-work-on-the-actual-count-of-failed-signed-clauses.md#the-signed-inputs) have strict one-qubit advantages when only the unweighted total is available. Scalar phases are optimal on their full failure vectors. Both comparisons use a single tested site and the same unrestricted final unitary within each target sector. The optional growing control adds padding and leaves the gap constant.
+
 ## December 15, 08:12 UTC · The number of selectors still enters the rank cost
 
 [The external search](branches/finding-the-external-component-in-a-hidden-parity-split.md#the-fourth-selector) works with arbitrarily many selectors per component at an explicit cost in their number. With a single deleted endpoint in a component that count may still be large. Test whether the public split can identify a bounded list of forms that determine a deleted bit or its parity before charging every selector. [Clean attachments](branches/finding-the-external-component-in-a-hidden-parity-split.md#a-false-positive-from-clean-components) already defeat choosing the first nonzero projection.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [A qubit after counting failed clauses](../branches/retaining-work-on-the-actual-count-of-failed-signed-clauses.md) gains strictly over scalar phases at three target occurrences. [The actual signed lists](../experiments/retaining_work_on_the_actual_count_of_failed_signed_clauses.py) generate the weighted trials. [Lean](../lean/SignedCountWorkGap.lean) checks the determinant and numeric losses. The quantum argument uses a unique verified word.
+
 Family 947. [Finding the external component](../branches/finding-the-external-component-in-a-hidden-parity-split.md) supplies a search at arbitrary bounded selector width. The [row solver](../experiments/charged_components_from_public_cross_dependencies.py), [Lean implications](../lean/ProjectingAnExternalParityCharge.lean) and [controls](../experiments/check_public_parity_splits_beyond_a_third_pin.py) include all $512$ sign shifts and both verdicts on the $543$-bit switch after earlier greedy and alias failures.
 
 [The singular receiver check](../branches/checking-two-directions-on-the-support-of-an-interactive-input.md) checks the singular case with the norm-preserving trajectory identity, two separate contour shifts on the same operator and a smaller kernel constant. Family 885.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:13 UTC · A strict work advantage from one unweighted count
+
+[On seven original sites](branches/retaining-work-on-the-actual-count-of-failed-signed-clauses.md) a phase chosen from the number of failed clauses gives at most $0.977433915279$ raw success. One retained qubit gives $0.977458174706$. Three occurrences of one target sign and seven distinct counts are necessary, and the 24-clause case attains both minima. The same signed inputs are easier with full reports. Direct enumeration of the seven sites already finds the solution.
+
 ## December 15, 08:12 UTC · A useful split beyond three selectors
 
 [The measured parity dependencies](branches/finding-the-external-component-in-a-hidden-parity-split.md) now identify a bounded list of possible external components. For selector width $s$ and hidden Horn deletion bound $k$, an original word or a refutation takes $`(2(s+1)^2)^{sk}`$ times a polynomial in the input length. A clean component can give a nonzero signal. Retaining a basis of the original rows ensures that some proposal still drops the hidden rank on both children. The paired reading remains a promise. Neither project objective changes.
