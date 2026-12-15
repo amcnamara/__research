@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:18 UTC · Agreeing on the weight of a pair
+
+[The exclusion on 42 elements](branches/checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md) has a polynomial linear program before cubic extraction. A stricter test needs an impossible pin with a feasible joint table. The receiver still uses the cubic equations to return the actual covers.
+
 ## December 15, 08:17 UTC · Can a late history take the full one-instance query cost?
 
 [The sharp memory cost](branches/what-quantum-memory-saves-before-a-public-history-is-chosen.md) allows a late budget small compared with approximate degree. Can the same entropy rate persist up to the actual bounded-error quantum query scale? Test one product law for every ordered response word and a public activation example where approximation degree misses the cost.

@@ -16845,3 +16845,8 @@ lean/LateHistoryOddTerms.lean	947
 experiments/check_late_history_against_preprocessed_quantum_memory.py	947
 decision/charging-preprocessing-before-a-late-choice-of-signed-public-history	947
 passage/f24fc13b4b49421f	947
+branches/checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md	947
+experiments/excluding_a_forced_triple_by_nonnegative_pair_marginals.py	947
+experiments/which_pinned_triples_are_lost_after_fractional_support.py	947
+decision/filtering-the-integer-triple-test-by-actual-fractional-support	947
+passage/509b40f8701da6f2	947

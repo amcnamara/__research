@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:18 UTC · Agreeing on the weight of a pair
+
+[Check support before integer feasibility](branches/checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md#what-the-support-removes), then require a common nonnegative pair table. The 16-element planted case already yields to two rounds of fractional probes. Signed integer feasibility alone can depend on using a coordinate forced to vanish in every fractional solution.
+
 ## December 15, 08:17 UTC · Charge the file behind a late response
 
 [Keep the order](branches/what-quantum-memory-saves-before-a-public-history-is-chosen.md#one-public-body-for-all-histories) of the response operators. A monomial needs the full degree in every clean odd coordinate. Charge the possible corrections separately per coordinate. Measure the response sum against the mean state to bound retained information even with entanglement. A stored answer XOR a readable pad has zero information about the answer alone.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Reject the middle colour by symmetric pair weights](../branches/checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md) after every supported singleton survives.
+
 Family 947. [A late history](../branches/what-quantum-memory-saves-before-a-public-history-is-chosen.md) costs the sharp random access rate even with a fresh coherent query budget below the degree scale. Each ordered product pays separately for its odd indices. A free single read can defeat a charge based solely on the answer. The underlying activation problem still has an efficient scan.
 
 Family 947. [Extending a triple](../branches/which-colour-survives-the-cubic-equations-on-a-signed-choice.md) recovers three-edge substitutions from mixed signs and uses the degree-three closure to read 35 covers. [Supported singletons](../branches/every-supported-singleton-on-a-false-colour-choice.md) can all accept the wrong offer in one protected set of 119. Joint nonnegative pair weights and binary cubic closure independently reject it.

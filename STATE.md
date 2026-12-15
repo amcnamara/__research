@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:18 UTC · Agreeing on the weight of a pair
+
+[An integer identity](branches/checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md) rejects the impossible middle colour on the 42-element triple instance. All 119 separate supported probes survive. Requiring symmetry of the joint masses makes 214 nonnegative terms sum to a negative number. The contradiction descends through every indicated port expansion.
+
 ## December 15, 08:17 UTC · Memory before a signed history arrives
 
 [One late request](branches/what-quantum-memory-saves-before-a-public-history-is-chosen.md) among $r$ independent forced choices requires $`(1-H_2(p)-o(1))r`$ bits of retained file information for mean accuracy $p$ with $`o(D)`$ later coherent probes, where $D$ can exceed $`B^{1-\epsilon}`$ for outer length $B$. A classical code attains the rate. On an independent mixture of four types, $`o(r)`$ information leaves $`\Omega(D)`$ expected reads on every type separately. The input permits polynomial preprocessing.
