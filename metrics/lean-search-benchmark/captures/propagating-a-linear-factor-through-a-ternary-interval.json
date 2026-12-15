@@ -1,0 +1,13 @@
+{
+  "id": "propagating-a-linear-factor-through-a-ternary-interval",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "import TwoFilledColoursOnOnePureRow\nopen MvPolynomial FormalAffinePC TwoFilledColours\nvariable {σ K : Type} [Field K] {S : Set (MvPolynomial σ K)}\nexample {B t u v : MvPolynomial σ K} {c : K} (hc : c ≠ 0)\n    (hB : Aff B) (ht : Aff (t - c • (1 : MvPolynomial σ K)))\n    (hu : Aff u) (hv : Aff v) (hw : Aff (u+t))\n    (ann : Der S 3 (B * (t - c • 1))) (mark : Der S 3 (B*u))\n    (link : Der S 3 ((u+t)*v)) : Der S 3 (B*v) := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-a-missing-pair-despite-full-ternary-projections",
+    "captured_at": "2026-12-15T12:59:48+00:00",
+    "head": "7bac453b1d4df44b8eeb4e93e9373c88aad10069"
+  }
+}
