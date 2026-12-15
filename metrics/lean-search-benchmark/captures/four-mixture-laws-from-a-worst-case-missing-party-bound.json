@@ -1,0 +1,13 @@
+{
+  "id": "four-mixture-laws-from-a-worst-case-missing-party-bound",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let P,Q,R be probability distributions of full transcripts. Stop at the first prefix with Q mass greater than twice P mass, collapsing all terminal descendants there. The stopped algorithm's Q cost is at most twice the original P cost, and P mass stopped for this reason is bounded by the P-Q total variation. Deduce a two-edge TV bound and a uniform one-endpoint cost lower bound with squared distinguishing bias, including when some P prefixes vanish.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-higher-degree-activation-reads-on-a-forced-public-choice",
+    "captured_at": "2026-12-15T07:19:44+00:00",
+    "head": "c84fca3f0a2f86ad10b3ac082ecdc31e100578ee"
+  }
+}
