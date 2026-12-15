@@ -1,0 +1,13 @@
+{
+  "id": "sum-of-dirty-triggers-after-pinning-a-third-selector",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem triggerCharge {D K : Type*} [Fintype D] [Field K]\n    (u v w base low high : D → K)\n    (even : ∀ i, u i + v i + w i = 0)\n    (pinned : ∀ i, low i * (v i + w i) = 0)\n    (cross : ∑ i, (high i - base i) * u i = 0)\n    (change : ∑ i, base i * ((u i + w i) - w i) ≠ 0) :\n    (∑ i, low i * u i) = 0 ∧\n    (∑ i, high i * u i) = (∑ i, base i * u i) ∧\n    (∑ i, high i * u i) ≠ 0",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/repairing-a-conflicting-pair-with-a-third-pinned-parity-selector",
+    "captured_at": "2026-12-15T07:31:39+00:00",
+    "head": "f3366516d1154e9e724f58ef7ae00c5a31f93d99"
+  }
+}
