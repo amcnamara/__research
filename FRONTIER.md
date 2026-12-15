@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:18 UTC · Does a bounded wire allow uniformity?
+
+[The joint register](branches/how-many-independent-copies-change-a-moving-wire.md#one-joint-register-suffices-for-the-lower-bound) uses $`\lceil\log_2(n+1)\rceil`$ qubits and no shared entanglement. Compare a wire of fixed dimension with completely local operations even when the two shared resources may differ. Keep the geometric and complex maximal correlations distinct.
+
 ## December 15, 11:16 UTC · The accuracy needed for a forced answer
 
 [The four-mode change](branches/two-maximally-entangled-questions-on-a-reversible-clock.md#how-a-small-loss-can-erase-the-signal) erases the quantified answer at the same order as the readout bound. Determine the cost of a strategy at polynomial slack with access to the public circuit and its inverse. For general spectra compare the weighted price with actual shared states, including finite attainability away from perfect bias. Independent review tests local probes separately from the two joint superposition inputs.

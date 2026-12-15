@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [First failed copy](../branches/how-many-independent-copies-change-a-moving-wire.md), [collective register](../experiments/where_the_first_purified_memory_copy_changes.py), [Lean weighted bound](../lean/FirstFailedMemoryCopy.lean). A register of dimension $`n+1`$ attains the full $`\sqrt n`$ loss.
+
 Family 885. [Two permutation questions](../branches/two-maximally-entangled-questions-on-a-reversible-clock.md) convert succinct reversible reachability into a perfect-bias decision and a forced answer on a guaranteed single cycle. [Physical readout](../experiments/reading_a_quantified_bit_from_two_permutation_questions.py) and [Lean estimates](../lean/TwoPermutationQuestions.lean).
 
 [The reference split test](../branches/one-physical-turn-with-many-reference-splits.md) checks both orientations and gives a schedule-independent variation test. The same decoded boundary gives $`2.7052771285`$ bits in both directions. Exchanging one reference pair changes it to two without changing a single fee. Family 885.

@@ -1,5 +1,7 @@
 # When moving a wire preserves agreement on independent memories
 
+[Independent copies](how-many-independent-copies-change-a-moving-wire.md) admit a bound in terms of the observed count of changed sites. Without a wire-size constraint the constant can grow as the square root of the number of copies.
+
 Two local isometries, with an independent shared pure resource, act on the two halves of a finite density $`\rho`$ on $`D,E`$. In the first description $W$ the output registers are split as $`AZ,B`$. In the second $Y$ the split is $`A,ZB`$. The resource and local isometries can change completely. Compare the full outputs, including the wire $Z$, with the same input purification on both sides of the comparison. Write
 ```math
  \tau=\rho_D\otimes\rho_E,\qquad
