@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:05 UTC · Two active comparisons for one idle sector
+
+[The protected block argument](branches/when-returning-the-cubic-tag-costs-half-a-bit.md#two-different-roles-for-the-active-block) uses optimal incoming information to preserve a label ensemble at the helper. The active list in the chosen block compares translated idle states. Its conjugate under the tag change supplies the active list with the same initial receiver marginal as the blank. Only this latter list enters the guessing bound.
+
 ## December 15, 12:59 UTC · Keep the dependent selector diagonal
 
 [Split the two auxiliary row selectors](branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md#why-the-diagonal-selector-is-different) into their axes, equal nonzero values and independent pairs. Coincidence reads the difference of two raw words with no right-side sign. The triple tag preserves the third-order contribution without knowing any of the three words. The earlier independent-noise projection then applies to uniform masks.

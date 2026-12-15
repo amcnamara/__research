@@ -1,5 +1,7 @@
 # The price of reading an external cubic reference
 
+[The reverse half-bit is necessary](when-returning-the-cubic-tag-costs-half-a-bit.md) at the optimal incoming fee when feedback comes first and leaves the active action hidden at each specified exterior flag.
+
 Fix the [twelve sites at mask 641](a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md#input-and-protocol). A player holding the physical receiver side $B$ wants the opposite five-bit action $X$, with erasure allowed. The player has **no access to a purifier in the line problem**. For this diagnostic only, give an external helper the receiver's designated purifying registers $R$. Leave everything else in an untouched system $`E_0`$ purifying $`BR`$, including a register from which $X$ can be read. Allow independent shared pure entanglement and local isometries with all work kept. The forward size $d$ is the product of the dimensions sent by the helper on a fixed schedule. Count each transfer of $M$ to a side holding $Z$ at $`I(E_0:M\mid Z)/2`$ bits on that very trajectory. Measure a label or erasure at the end.
 
 The target is probability $`1/2`$ of a correct action and no wrong label. The direction of the question can be reversed. The following are separate experiments.

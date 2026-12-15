@@ -17906,3 +17906,8 @@ experiments/removing_public_hash_rows_from_passive_replies_with_three_witnesses.
 lean/ThreeSurvivorParity.lean	947
 decision/removing-public-hash-rows-from-passive-replies-with-three-witnesses	947
 passage/f42d7f7e4e7cf02f	947
+branches/when-returning-the-cubic-tag-costs-half-a-bit.md	885
+experiments/translating_one_returned_tag_sector.py	885
+lean/TranslatingOneReturnedTagSector.lean	885
+decision/pricing-the-returned-tag-at-the-six-dimensional-cubic-readout	885
+passage/47545959851db58c	885

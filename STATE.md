@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:05 UTC · The reverse fee at the restored cubic readout
+
+[If all feedback comes first](branches/when-returning-the-cubic-tag-costs-half-a-bit.md) and gives the external helper no active action at each refined exterior flag, exact readout at forward dimension six and incoming fee $`7/4`$ bits requires the full $`1/2`$ bit in reverse. The rephased tag attains it in both orientations. The result includes arbitrary word-coordinate controls retaining that coordinate and arbitrary independent prior entanglement. The original line supplies no such helper.
+
 ## December 15, 12:59 UTC · A joint term from three passive witnesses
 
 [Three unknown satisfying words](branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md) still admit a passive conversion to independent noisy-parity promises on the same signed input. One observed history and one answer produce one example. Of twenty specified directions at least one has positive coefficient at least $`4c/(35q)`$ for forced sign bias $c$ and $q$ possible widths. The first block decodes an original witness. An efficient noisy-parity learner is external.

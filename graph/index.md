@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [The restored exchange with feedback first](../branches/when-returning-the-cubic-tag-costs-half-a-bit.md), [coherent programs in both orientations](../experiments/translating_one_returned_tag_sector.py), [translated supports and costs](../lean/TranslatingOneReturnedTagSector.lean). Under the given action restriction the full reverse price is necessary.
+
 Family 947. [Passive extraction with three witnesses](../branches/removing-public-hash-rows-from-passive-replies-with-three-witnesses.md). [Signed census, reverse injection and silent one-row views](../experiments/removing_public_hash_rows_from_passive_replies_with_three_witnesses.py) and [the selector identities](../lean/ThreeSurvivorParity.lean).
 
 Family 947. [A missing right side](../branches/one-right-side-missed-by-small-matrix-changes.md) rules out extending direct low-rank inverse listing to all singleton requests at once. The two rare symmetric rank events and the collision calculation concern a typical critical binary matrix.
