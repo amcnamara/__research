@@ -1,0 +1,13 @@
+{
+  "id": "first-moment-of-a-planted-exact-cover-with-open-colour-ports",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For 1 ≤ k < d prove k * (8 * (d-k) * (k+1)) ≤ (k+1) * (2*d-k)^2 and for 10*k ≤ d bound twice 8*(d-k)*(k+1) by (2*d-k)^2. Use these to control the ratio of successive first moment terms for a planted exact 3-dimensional matching. Derive the ratio using Nat.choose.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "iteration/dec15-prescribed-incidence-girth",
+    "captured_at": "2026-12-15T08:16:29+00:00",
+    "head": "1af3add78f6d01f4bfc2d3d68a040c77f63886a3"
+  }
+}
