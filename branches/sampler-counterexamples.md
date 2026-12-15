@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One permutation on the candidate labels alone](searching-one-permutation-with-no-spare-labels-or-marked-image.md) admits a forward-only search in $`O(d^{3/4})`$ calls without the receiving image. A retained hit address permits coherent erasure of the unknown output once per batch. The linear cost for extra private positions therefore cannot be used on this smaller domain.
+
 [A quantified bit](two-maximally-entangled-questions-on-a-reversible-clock.md) is forced at exponentially precise bias on a guaranteed single cycle. A fixed local clock answer reaches inverse-polynomial accuracy with no evaluation of the quantified input.
 
 [Column phases of known exponent](counting-forward-calls-with-cyclic-column-phases.md) require order $`\min(d,\sqrt{md})`$ forward calls when the marked output is supplied. Apply extra queries to just the successful address, then replace that position by a fresh miss. Comparing two independent swaps from one permutation prices the histories with the same final visit residues.
