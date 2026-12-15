@@ -1,0 +1,13 @@
+{
+  "id": "recombined-query-energy",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Use a bound on sum of squared active query amplitudes to control recombined subroutine error and catalyst cost. Prove (b−c)^2 ≤ 4a for 0 ≤ a when b and c each square to at most a. Given |correlation| ≤ 2 sqrt(g/A), deduce g ≥ correlation² A/4. Price a linear memory penalty against a square root using Young's inequality.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-recombined-query-amplitudes-after-preparing-a-late-answer",
+    "captured_at": "2026-12-15T08:51:35+00:00",
+    "head": "6d9e64f2c54c9f8f1f5540d98aad1b624036ed59"
+  }
+}
