@@ -34,7 +34,7 @@ In the reverse direction, if a positive law scores below $`1/s`$ against every o
 
 ## A sufficient hardness assumption
 
-Write $X,Y$ for the full positive and negative sets of the function $f$. Use only positives $`X_*`$ whose restrictions to at most two coordinates have matches in $Y$. All other positives are handled exactly by the OR of the at most $`O(n^2)`$ one- and two-literal terms excluding all $Y$. This overhead fits the hardness assumption. In particular, both $`X_*`$ and $Y$ must be nonempty.
+Write $`X,Y`$ for the full positive and negative sets of the function $f$. Use only positives $`X_*`$ whose restrictions to at most two coordinates have matches in $Y$. All other positives are handled exactly by the OR of the at most $`O(n^2)`$ one- and two-literal terms excluding all $Y$. This overhead fits the hardness assumption. In particular, both $`X_*`$ and $Y$ must be nonempty.
 
 Put $`\delta=1/(100s\tau)`$. There are probability measures $`\mu,\nu`$ on $`X_*,Y`$ such that, for **every** circuit $h$ of size at most $`s+n`$,
 ```math
@@ -65,7 +65,7 @@ These sketches are Boolean subcircuits. Only the bit positions chosen from an al
 
 ## A counting lemma with some private negatives
 
-This is the lower bound that allows partial reuse of negative inputs. Choose any event of mass $`\eta\ge 4A/s`$ under $`\rho`$, involving at most $p_0$ distinct positives. Suppose that throughout this event all individual negative lists lie in one common pool of $q_0$ negatives plus at most $`Bs`$ additional negatives per witness. These additions may depend arbitrarily on the witness, and $`B\ge0`$. We claim
+This is the lower bound that allows partial reuse of negative inputs. Choose any event of mass $`\eta\ge 4A/s`$ under $`\rho`$, involving at most $`p_0`$ distinct positives. Suppose that throughout this event all individual negative lists lie in one common pool of $`q_0`$ negatives plus at most $`Bs`$ additional negatives per witness. These additions may depend arbitrarily on the witness, and $`B\ge0`$. We claim
 ```math
 p_0\ln\left(\frac{2+B+q_0/L}{\eta}\right)
   \ \ge\ c\eta L                                      \qquad (1)

@@ -82,7 +82,7 @@ q\min(1,6n\exp(-bq/16))
 ```
 Integrating gives at most $`\delta+2(d\ln 2+1)/b`$ for this contribution in expectation. This charges the additive error once for the entire union.
 
-Since $`q\gt16\delta`$ gives $`d=O(\ln s)`$, a sufficiently large $K'$ puts the failure probability below $`1/(20s)`$ in both experiments. Take the uniform law on the $P$ positive draws and their respective lists. An upper tail at $`1/s`$ for one designated gate costs at most $`(e/20)^{P/s}`$. Increasing $K$ pays for all circuits and gates simultaneously. Together with the consistency checks this proves existence with high probability.
+Since $`q\gt16\delta`$ gives $`d=O(\ln s)`$, a sufficiently large $`K'`$ puts the failure probability below $`1/(20s)`$ in both experiments. Take the uniform law on the $P$ positive draws and their respective lists. An upper tail at $`1/s`$ for one designated gate costs at most $`(e/20)^{P/s}`$. Increasing $K$ pays for all circuits and gates simultaneously. Together with the consistency checks this proves existence with high probability.
 
 ## Why exact witnesses need more rows on this very pool
 

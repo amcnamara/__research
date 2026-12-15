@@ -6,7 +6,7 @@
 
 For a Boolean function $f$, write $`X=f^{-1}(1)`$ and $`Y=f^{-1}(0)`$. A witness is $`(x,F)`$ with $`x\in X`$. The semi-filter $F$ is an upward-closed collection of subsets of $Y$, containing $Y$ and excluding the empty set. A signal $g$ has trace $`[g]=\{y\in Y:g(y)=1\}`$. We require that $F$ accept the traces of the literals true at $x$. The ordinary exact convention also rejects the opposite literals. The basic barrier works with just acceptance. The strengthened SAT test below uses the exact convention.
 
-A binary AND of $g,h$ has a **loss** if
+A binary AND of $`g,h`$ has a **loss** if
 ```math
 [g],[h]\in F,\qquad [g]\cap[h]\notin F.
 ```
@@ -18,7 +18,7 @@ A list $`\mathcal L`$ passes the **ordinary counting rule** at budget $s$ if for
 
 ## A compact sampler independent of the function
 
-Pad the input by fixed zeros to a power of two $N$ between $n$ and $2n$. For sufficiently large $n$, take a linear binary code of length $`m=32N=64h`$ and relative distance at least $`1/8`$ encoded by $`O(n)`$ wires of XOR. This uses [Drucker and Li, v1, Corollary 3.14 and the text immediately after](https://arxiv.org/pdf/2402.00378v1#page=16). Split each high fan-in XOR into a tree, paying for its wires. Write $`c(z)\in\{-1,1\}^m`$ for the signed codeword, taking bit one to sign one. Set $`q=4m=256h`$. For a mask $`a\in G=(\mathbb Z/q)^m`$ use the high byte
+Pad the input by fixed zeros to a power of two $N$ between $n$ and $`2n`$. For sufficiently large $n$, take a linear binary code of length $`m=32N=64h`$ and relative distance at least $`1/8`$ encoded by $`O(n)`$ wires of XOR. This uses [Drucker and Li, v1, Corollary 3.14 and the text immediately after](https://arxiv.org/pdf/2402.00378v1#page=16). Split each high fan-in XOR into a tree, paying for its wires. Write $`c(z)\in\{-1,1\}^m`$ for the signed codeword, taking bit one to sign one. Set $`q=4m=256h`$. For a mask $`a\in G=(\mathbb Z/q)^m`$ use the high byte
 ```math
 j_a(z)=\left\lfloor \frac{\langle a,c(z)\rangle\bmod q}{h}\right\rfloor.
 ```
