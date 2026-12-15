@@ -49,7 +49,13 @@ def passes (x : Word (Option I) J K fill) : Prop :=
     y.reserve = false ∧ (∀ k, y.pad k = false) ∧
     (∀ i, y.matrix i none = slot i) ∧
     (∀ i, slot i = false → ∀ j : J, y.matrix i (some j) = false) ∧
-    (∀ j, extra j → y.matrix (some none) (some j) ^^ payload x (some j) = false)
+    (∀ j, extra j → (y.matrix (some none) (some j) ^^ payload x (some j)) = false)
+
+/-- Check that regrouping the optional pair equation from the first
+archive preserves its predicate, including the Boolean coercion. -/
+theorem regroup (v w : Bool) :
+    (v ^^ decide (w = false)) = true ↔ (v ^^ w) = false := by
+  cases v <;> cases w <;> decide
 
 theorem copied (w : Witness J) (ok : V a w = true) :
     original V a (.copy (fill := fill) (extend a true) w) = position w := by
@@ -118,6 +124,7 @@ theorem hidden_half {B : Type} (tails : Finset B) (addressed : Finset (Bool × B
   · intro u _ v _ e
     exact congrArg Prod.snd e
 
+#print axioms regroup
 #print axioms nonzero
 #print axioms independent
 #print axioms copied

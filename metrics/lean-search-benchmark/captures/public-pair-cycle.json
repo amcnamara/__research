@@ -1,0 +1,13 @@
+{
+  "id": "public-pair-cycle",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Check a rotation of the same public pair names in the PublicMissingSyndrome source. On the ignored-bit row, replace the witness by d bits and one even-check coordinate. Mask the old paired coordinates with their prefix XORs. Prove every new equality including the wrap exactly for even parity, and force a violation on every regular old label. Connect this condition to the disjoint-copy theorem on the chart, with both signs.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-public-access-transfer-against-exact-forced-decisions",
+    "captured_at": "2026-12-15T23:11:31+00:00",
+    "head": "27cf0567701c51c465cae8be6be3f5631736e8ad"
+  }
+}
