@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:37 UTC · Two overlapping spare pools
+
+[General Exact Matching](branches/two-overlapping-spare-pools-and-general-exact-matching.md) is equivalent under deterministic polynomial decision queries to choosing one entry per mixed slot with two rectangular sides and two spare pools sharing at least three names. Two slots per edge already preserve the problem through a signed triple encoding. Known randomized construction applies after recovery. Under the external premise $`\mathrm{P}=\mathrm{BQP}`$ this decision step would also be in deterministic polynomial time. No implication for the unrestricted problem follows.
+
 ## December 15, 07:36 UTC · Traffic on the same public questions
 
 [Under a physical qubit cap](branches/when-a-public-question-forces-traffic-across-the-entire-line.md), silence on the late cubic parity costs order $`\beta h`$ bits of prior joint Holevo information when $`\log_2(1/(p\beta))=o(h)`$. Below that scale a fraction at least $`(1-o(1))\beta`$ of the public questions pay linear traffic on every balanced cut simultaneously. The mean bill is at least $`(1/16-o(1))\beta h^2`$ qubits. Central dense coding attains twice that leading amount on basis sites.

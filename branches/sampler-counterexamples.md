@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two overlapping spare pools](two-overlapping-spare-pools-and-general-exact-matching.md) give a recovered red range from zero through five with modulus one, yet exactly zero, two, three and five occur. A private pair of even right names can transmit one edge of an arbitrary general graph through two slots.
+
 [Sharing two control literals](coupling-dependent-reveal-sets-to-a-verified-signed-output.md#equal-marginals-unequal-costs) keeps individual visibility at three quarters but costs an exponential success factor on repeated four-target groups. An equally visible cycle admits exact preparation in the same mixer model. At quarter triggers, the total absence test can also pass while a proper subset fails.
 
 [The seven-entry slots](choosing-the-same-slots-for-two-sets-of-odd-demands.md) admit separate matchings on both sides of the rejected pin. The public joint test finds nine odd requirements on eight single-use positions. On another valid drawing one side displays only three of five odd entries, but minimum active count still gives seven against the allowance five. Both 104,573-clause signs verify the sibling and exclude this pin.

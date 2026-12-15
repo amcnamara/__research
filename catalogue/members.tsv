@@ -16714,3 +16714,12 @@ experiments/averaged_quantum_responses_under_a_hard_cap.py	885
 lean/SpectralAdviceTilt.lean	885
 decision/pricing-rare-quantum-advice-under-a-hard-bound-on-transmitted-qubits	885
 passage/e1691632cbe3864b	885
+branches/two-overlapping-spare-pools-and-general-exact-matching.md	947
+experiments/encoding_two_idle_counts_on_a_hidden_bipartite_graph.py	947
+experiments/recovering_a_prescribed_red_matching_from_two_idle_pools.py	947
+experiments/recovering_paired_slots_of_an_arbitrary_red_matching.py	947
+experiments/checking_two_hidden_idle_pools_on_both_signed_trials.py	947
+experiments/testing_red_matching_after_pairing_signed_slots.py	947
+lean/TwoSparePools.lean	947
+decision/choosing-a-signed-witness-with-two-shared-spare-pools	947
+passage/f10a35b6ffc899d7	947

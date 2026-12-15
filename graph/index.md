@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Two overlapping spare pools](../branches/two-overlapping-spare-pools-and-general-exact-matching.md) Family 947. Pair slots by repeated real entries, recover graph endpoints without labels and test exact red counts. A public matching graph gives the converse with three edge colours. The shared spare alignment is a real input condition.
+
 Family 885. [Hard communication and advance advice](../branches/when-a-public-question-forces-traffic-across-the-entire-line.md), [two-way and simultaneous controls](../experiments/averaged_quantum_responses_under_a_hard_cap.py) and [binary tilt](../lean/SpectralAdviceTilt.lean). A fixed mask schedule can break the line at different positions. The price still holds on the same masks across all balanced cuts.
 
 [The second parity decision](../branches/choosing-the-second-parity-on-the-four-stopping-laws.md) verifies the four public stopping laws by number, giving the exact early-return region after one parity and the adaptive gap for two queries. The finite optimization requires the prescribed bank sizes and intersection promise.

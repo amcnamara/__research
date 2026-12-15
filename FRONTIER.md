@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:37 UTC · Paired slots before affine elimination
+
+[Two pools](branches/two-overlapping-spare-pools-and-general-exact-matching.md) retain an arbitrary red perfect matching even with three common spare names. The old one-pool solver declines both signed examples. After public pairing, the deterministic range and congruence test rejects the odd count on a graph with a triangle, yet two disjoint cycles already leave gaps that test cannot settle. The randomized operation is available on a recovered display.
+
 ## December 15, 07:36 UTC · A cutoff for entropy on the retained input
 
 [The hard-cap argument](branches/when-a-public-question-forces-traffic-across-the-entire-line.md) requires a public schedule with a physical dimension limit. Can the [earlier triangular truncation](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md#a-single-cutoff-across-all-messages) turn a small sum of actual wire entropies into a suitable response contraction with the same advice? Test the correlation error on the real purification and the second moment on independent memory.

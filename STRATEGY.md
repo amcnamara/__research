@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:37 UTC · Stop at an acquired colour count
+
+For the [two-pool reduction](branches/two-overlapping-spare-pools-and-general-exact-matching.md) grant Deza, Gerard, Ma and Pokutta, version 2, Theorem 3.4 on the acquired graph. A positive exact decision can be lifted one edge at a time, retaining residual isolates. The remaining structural question is whether a usable slot display survives elimination of all linking parities when the two right occurrence directions are identified across each pair.
+
 ## December 15, 07:36 UTC · Measure the averaged reply
 
 [Assign each inexpensive mask to its first deficient cut](branches/when-a-public-question-forces-traffic-across-the-entire-line.md#a-common-set-of-expensive-public-questions). All resulting signed operators act on one initial memory. Bound the norm of their sum before making the information comparison. The tested public schedule has second moment $`0.026233`$ on their sum against just $`0.008680`$ from the separate squares.
