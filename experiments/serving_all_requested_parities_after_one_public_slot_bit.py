@@ -161,6 +161,25 @@ def colors(n,r):
         yield [(a*i%p)%(2*r*r) for i in range(n)]
 
 
+def palette(n,r):
+    """Cover all r-subsets injectively using at most 8r colors."""
+    assert 1<=r<=n
+    if n<=8*r:
+        yield list(range(n))
+        return
+    left = r//2
+    for H in colors(n,r):
+        m = max(H)+1
+        if m<=8*r:
+            yield H
+            continue
+        for j in range(left,m-(r-left)+1):
+            for A in palette(j,left):
+                for B in palette(m-j,r-left):
+                    C = A+[8*left+x for x in B]
+                    yield [C[x] for x in H]
+
+
 def colorful(D,goal,H,r):
     """One representative per used color set and signature, keeping endpoints."""
     n = len(H)
@@ -210,7 +229,7 @@ def labels(n,rows,target):
     W = [[sum(int(bool(v&(2<<(n*i+j))))<<k for k,v in enumerate(rows))
           for j in range(n)] for i in range(n)]
     D = [[a^row[i] for a in row] for i,row in enumerate(W)]
-    for H in colors(n,r):
+    for H in palette(n,r):
         chosen = colorful(D,goal,H,r)
         if chosen is not None:
             p = list(range(n))

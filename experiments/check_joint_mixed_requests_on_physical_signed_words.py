@@ -5,7 +5,7 @@ from operator import xor
 from random import Random
 
 from serving_all_requested_parities_after_one_public_slot_bit import (
-    Trial,labels,evaluate,colors)
+    Trial,labels,evaluate,colors,palette)
 from mixing_the_slot_primaries_through_a_frozen_hub import fixture
 from reading_the_signed_slot_lifts_at_the_first_missing_radius import complete
 from spanning_the_signed_slot_words_by_moving_five_spares import (
@@ -138,7 +138,10 @@ def compact(sign):
         assert hit==('verified' if count else 'empty')
         print('compact',sign,r,goal,hist,hit,flush=True)
     random = Random(37)
-    q = [set(random.sample(sorted(cols),m)) for m in (53,68,75)]
+    # Draw each support with guaranteed primary, product and prefix sites.
+    prefixes = sorted(set(cols)-set(T.keys)-set(T.gates))
+    q = [set(random.sample(T.keys,3)+random.sample(T.gates,5)+
+             random.sample(prefixes,m-8)) for m in (53,68,75)]
     assert all(set(T.gates)&U and set(T.keys)&U and U-set(T.gates)-set(T.keys)
                for U in q)
     hist = counts(total,cols,q)
@@ -168,7 +171,15 @@ def placement():
                for S in combinations(range(20),3))
     assert labels(20,[2<<19],1) is not None
     assert labels(20,[1],0) is None
-    print(cnt,'signatures,',len(H),'hashes verified',flush=True)
+    remaining = [list(range(37,42)),list(range(5))]+[
+        R.sample(range(42),5) for _ in range(128)]
+    for h in palette(42,5):
+        assert min(h)>=0 and max(h)<40
+        remaining = [S for S in remaining if len({h[i] for i in S})<5]
+        if not remaining:
+            break
+    assert not remaining
+    print(cnt,'signatures,',len(H),'hashes, 130 recursive sets verified',flush=True)
 
 
 if __name__=='__main__':
