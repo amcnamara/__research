@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 15, 08:26 UTC · Compare two unnormalized sign masses
+
+[Use the correct and incorrect amplitudes](branches/charging-the-attempt-when-a-cubic-answer-can-abort.md#comparing-two-accepted-signs) to charge linear dependence on the accepted fraction. On uniform flags the signed verifier observable consumes its logarithmic row and column norm against half the smaller rank. An unrestricted global verifier can emit just the correct constant answers at that threshold.
+
+## December 15, 08:26 UTC · Compare joint target probabilities before using a graph reduction
+
+[Two settings of a control](branches/testing-retained-work-on-the-full-failure-report-for-two-targets.md#a-deficit-against-every-scalar-phase) share three named reports. One small constant coefficient forces the other three scalar coefficients toward real orthogonality. Two small constants force corresponding coefficients close across the settings. This prevents the sector distribution required for optimal verification. One coherent qubit realizes the distribution by controlling two phase tables.
+
 ## December 15, 08:25 UTC · When the same local memories change the price of a signed exchange
 
 [The exchange comparison](branches/when-the-same-local-memories-change-the-price-of-a-signed-exchange.md) tests whether the first local density stays fixed after conditioning on the other record. With an appropriate Bell state, independent tags give exactly $`2^{C_2/2}/(d-1)`$ bias in silence for order-two Sibson capacity $`C_2`$. A linked guess can beat this even at the same local information.

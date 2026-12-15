@@ -16864,3 +16864,13 @@ lean/IndependentPartnerReading.lean	885
 experiments/when_the_same_two_tags_change_a_signed_exchange.py	885
 decision/when-the-same-local-memories-change-the-price-of-a-signed-exchange	885
 passage/05bdaa82279c0f36	885
+branches/testing-retained-work-on-the-full-failure-report-for-two-targets.md	885
+experiments/testing_retained_work_on_the_full_failure_report_for_two_targets.py	885
+lean/TwoTargetSignedReports.lean	885
+decision/testing-retained-work-on-the-full-failure-report-for-two-targets	885
+passage/ca79e52a27e96853	885
+branches/charging-the-attempt-when-a-cubic-answer-can-abort.md	885
+experiments/counting_the_receiver_price_of_every_cubic_attempt.py	885
+lean/TwoAcceptedSigns.lean	885
+decision/pricing-the-full-cubic-attempt-with-an-endogenous-success-flag	885
+passage/ff2e7b8e6b24f323	885

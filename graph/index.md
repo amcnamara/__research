@@ -1,5 +1,9 @@
 # Mathematical dependency graph
 
+Family 885. [Receiver cost with local abort](../branches/charging-the-attempt-when-a-cubic-answer-can-abort.md), [two sign masses in Lean](../lean/TwoAcceptedSigns.lean) and [purified attempts](../experiments/counting_the_receiver_price_of_every_cubic_attempt.py). At rate $`1/64`$ the announced and private cases cost $`0.00936`$ and $`0.01532`$ bits at the same bias.
+
+Family 885. [Two simultaneous targets](../branches/testing-retained-work-on-the-full-failure-report-for-two-targets.md) admit a strict coherent advantage on nine proper signed clauses. [All four target orientations](../experiments/testing_retained_work_on_the_full_failure_report_for_two_targets.py) exercise both mixer directions and every individual pin. [Lean](../lean/TwoTargetSignedReports.lean) checks the scalar deficit from the shared reports. The word used by the mixer is already classically available.
+
 [The exchange comparison](../branches/when-the-same-local-memories-change-the-price-of-a-signed-exchange.md) checks both powers and both transmission orders, then uses two couplings on the same local records to separate zero from positive receiver cost. Family 885.
 
 Family 947. [A minimum list of actual signed answers](../branches/how-many-spare-labels-must-move-to-answer-a-signed-query.md). Moving five odd spares from the reference order suffices, and four can miss a full signed parity even after considering every real assignment. A list of 275 answers spans all lifts of 35 covers on the separate 42-label comparison.

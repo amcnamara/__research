@@ -1,5 +1,13 @@
 # Research state
 
+## December 15, 08:26 UTC · Charging the attempted answer
+
+[Local abort](branches/charging-the-attempt-when-a-cubic-answer-can-abort.md) on independent flags and a fresh cubic mask costs order $`p\beta^2h^2`$ receiver bits in the full execution for rate $p$, retained bias $`\beta`$, and $`\log_2(1/(p\beta))=o(h)`$. Some input rates can vanish. A public flag with copies at both ends weights the subsequent costs exactly. A private coherent flag gave a different price on the same accepted outputs.
+
+## December 15, 08:26 UTC · Retaining a fair bit can improve verified success
+
+[On nine individual clauses](branches/testing-retained-work-on-the-full-failure-report-for-two-targets.md) the best raw verified probability with coherent work is about $0.94779115$. Scalar phases of the very same reports give at most $0.94742$, even allowing a randomized choice of the phase table and mixer. A single extra raw control restores optimal scalar success. The direct reader already finds the unique word on these five sites.
+
 ## December 15, 08:25 UTC · When the same local memories change the price of a signed exchange
 
 [The exchange comparison](branches/when-the-same-local-memories-change-the-price-of-a-signed-exchange.md) keeps the local densities identical at every pair. For a target bias $`\beta\sim d^{-3/4}`$ the independent records require $`\Theta(\beta^2\log d)`$ receiver information while the linked records allow silence. Short classical records suffice.

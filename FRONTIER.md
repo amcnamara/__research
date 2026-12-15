@@ -1,5 +1,13 @@
 # Research frontier
 
+## December 15, 08:26 UTC · Dependence of the challenge on the joint input
+
+[The full attempt bound](branches/charging-the-attempt-when-a-cubic-answer-can-abort.md) allows the answer rate to depend on the public question, while requiring a fresh question. Keep a uniform marginal and vary its joint dependence on the flags and memory. Test a source with pairwise independence and a noisy hidden answer. Price the same operator on the coupled and independent sources.
+
+## December 15, 08:26 UTC · A finite advantage for full reports with two simultaneous targets
+
+[The shared reports](branches/testing-retained-work-on-the-full-failure-report-for-two-targets.md) defeat scalar reduction for one raw attempt. The strongest bound here requires a mixer commuting with each target flip and a first operation seeing no raw controls. The earlier one-target composition survives. A constant gap at five sites leaves the asymptotic price of scalar simulation open.
+
 ## December 15, 08:25 UTC · When the same local memories change the price of a signed exchange
 
 [The exchange comparison](branches/when-the-same-local-memories-change-the-price-of-a-signed-exchange.md) confirms the one-sided price in its stated regime. For smaller bias it distinguishes two couplings using lines over a binary extension field. At dimension $64$ the linked bias reaches $0.041996$ without messages and the independent upper bound is below $0.019957$. The bound on communication does not include creating the initial memory.
