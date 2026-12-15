@@ -1,0 +1,13 @@
+{
+  "id": "a-shared-domination-bound-for-quantum-advice-on-selected-copies",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a finite-dimensional Hermitian A and R over ℂ, with A positive semidefinite, R positive definite and d R − A positive semidefinite for a real d, prove Re(Tr(A*A*R⁻¹)) ≤ d * Re(Tr(A)). No commutation. Apply and sum with positive weights to bound the optimized collision factor on each selected subset after one global smooth max-divergence approximation. Inversion may be restricted to support.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-joint-quantum-advice-by-its-average-information-before-the-question",
+    "captured_at": "2026-12-15T07:19:13+00:00",
+    "head": "c84fca3f0a2f86ad10b3ac082ecdc31e100578ee"
+  }
+}
