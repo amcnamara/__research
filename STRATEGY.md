@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:58 UTC · How the two referee labels merge
+
+[The rank exchange calculation](branches/rank-exchange-as-two-referee-rays-merge.md) matches all interior Schmidt levels without changing labels. At the two ends pay the actual referee overlap. Shift one signed scalar test to cancel every discarded probability, avoiding inversion of the nearly coincident referee labels.
+
 ## December 15, 10:51 UTC · Ask what must be read from a successful state
 
 [Copy an output coherently and reverse its preparation](branches/reading-one-public-work-bit-for-a-winning-signed-report.md#the-signed-test-and-the-work-sector). Its sector norm squared and its clean basis amplitude both equal the corresponding output probability. A quarter turn on the chosen bit followed by a quarter turn on the seed achieves the half threshold when the majority bit is supplied. Include failed bit measurements in the verification probability.

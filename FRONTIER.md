@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:58 UTC · How the two referee labels merge
+
+[The rank exchange calculation](branches/rank-exchange-as-two-referee-rays-merge.md) verifies the fixed-game result with a singularity of order $`1/\sin^2\gamma`$ in the first variation remainder. The uniform transition uses flat ranks interchanged at equal weights. It does not control general families of moving sufficient algebras.
+
 ## December 15, 10:51 UTC · Remove separate gate data before a public transfer
 
 [The public bit choice](branches/reading-one-public-work-bit-for-a-winning-signed-report.md#what-one-bit-decides) carries the decision in a supplied circuit. The original formula has a direct reader. A transfer to the clauses themselves must account for the origin of that circuit and the precision of the comparison. At the exact threshold a difference of one accepting input suffices.

@@ -17417,3 +17417,9 @@ experiments/reading_one_public_work_bit_for_a_winning_signed_report.py	885
 lean/MajorityPublicWorkBit.lean	885
 decision/reading-one-public-work-bit-for-a-winning-signed-report	885
 passage/9030cf3b215c26e1	885
+branches/rank-exchange-as-two-referee-rays-merge.md	885
+experiments/rank_exchange_with_two_coalescing_referee_labels.py	885
+lean/RefereeAngleEdges.lean	885
+experiments/arbitrary_discard_after_a_rank_one_exchange.py	885
+decision/rank-exchange-as-two-referee-rays-merge	885
+passage/dc2a264b3e172b43	885

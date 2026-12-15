@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:58 UTC · How the two referee labels merge
+
+[The rank exchange calculation](branches/rank-exchange-as-two-referee-rays-merge.md) gives vector error $`(1+O(n^{-1/4}))z/n`$, where $`n=\log_m D`$ and $`z\tan(z/2)=n(1-\cos\gamma)`$, for equally weighted labels exchanging ranks one and $m$ as the referee angle $`\gamma`$ changes. At $`m=4`$ and $`\gamma=1/\ln D`$ the leading win loss is $`\ln(4)/(\ln D)^3`$ with arbitrary final work.
+
 ## December 15, 10:51 UTC · Selecting a public work bit
 
 [The same eight signed clauses](branches/reading-one-public-work-bit-for-a-winning-signed-report.md) admit a linear-size work preparation with success one. Restricting one classical bit and requiring the guaranteed half threshold can decide strict majority over the supplied gate list. With a fixed positive relaxation the forced cases are complete for PromiseBQP. The SAT word itself is visible.
