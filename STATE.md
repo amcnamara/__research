@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:58 UTC · The threshold for a positive cheaper weight
+
+[One classical flag](branches/a-vanishing-price-on-the-cheaper-parity-sign.md) with at most $T$ coherent calls still requires prior entropy $`\Omega(k)`$ to add correlation of order $`2^{-k/2}`$ over free decoding of the same memory if one sign costs $`o(2^{-k}/T)`$. For $`T\ge4`$, weight $`\Theta(2^{-k}/T)`$ suffices without any prior entanglement if the other sign is unrestricted. Both signs use absolute positions of the public file.
+
 ## December 15, 10:59 UTC · What a moving register costs on a correlated pair
 
 [The maximal correlation test](branches/the-sharp-cost-of-moving-a-register-between-correlated-memories.md) transfers squared vector error to independent marginals at sharp factor $`1/(1-\mu)`$. At mask $`72`$ the triangle has $`\mu=14/15`$. Its excess over the unknown sum of five separate infima is at least $`(57500r)^{-2}`$ for $r$ runs at the middle. Traffic elsewhere is unrestricted.

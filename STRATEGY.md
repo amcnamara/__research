@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:58 UTC · Track the absorbing path through recombination
+
+[Absorbing every active component](branches/a-vanishing-price-on-the-cheaper-parity-sign.md) makes one file-independent effect. Gao's sequential bound prices its loss on the cheap sign. The ordinary hybrid prices its change from the actual response on the other sign. Replacing every oracle by the identity instead gave $26531$ times the actual charge in one cancellation test.
+
 ## December 15, 10:59 UTC · Match the two auxiliary states before centering
 
 [Contract the opposite local isometries](branches/the-sharp-cost-of-moving-a-register-between-correlated-memories.md#different-resources-one-set-of-coefficients). Both resulting columns use the left half of the second resource and the right half of the first. This permits arbitrary prior entanglement on either description. A non-Hermitian column in the flag construction can invalidate a linear estimate even in the absence of a common classical bit.

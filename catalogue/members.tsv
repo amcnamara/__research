@@ -17428,3 +17428,9 @@ experiments/one_flag_at_the_maximal_correlation_of_two_memories.py	885
 lean/TravellingFlagCorrelation.lean	885
 decision/pricing-the-transfer-between-two-quantum-memories-by-their-maximal-correlation	885
 passage/9b67d69b18ec1b4e	885
+branches/a-vanishing-price-on-the-cheaper-parity-sign.md	947
+experiments/a_robust_effect_for_cheaper_parity_calls.py	947
+lean/AbsorbingParityCalls.lean	947
+experiments/check_positive_weight_on_actual_parity_reads.py	947
+decision/allowing-small-positive-query-weight-on-the-cheaper-parity-sign	947
+passage/c85637611f3c20f5	947

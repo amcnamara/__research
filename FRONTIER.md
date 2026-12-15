@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:58 UTC · When the number of slots is unrestricted
+
+[The one-sign threshold](branches/a-vanishing-price-on-the-cheaper-parity-sign.md) weakens as the number of query slots grows. The matching no-message rotation then has higher weight on the other sign. Test the product of the actual two weights, comparing the overlap of the actual vector on one input with the absorbing walk on a filtered vector in the same initial space.
+
 ## December 15, 10:59 UTC · When the linear coefficient vanishes
 
 [Two nonorthogonal product components](branches/the-sharp-cost-of-moving-a-register-between-correlated-memories.md#one-flag-gives-the-exact-coefficient) give transfer ratios approaching infinity with a qubit. Both errors still vanish. Does absence of perfectly common data suffice for continuity for each fixed input, with arbitrary entanglement dimensions?
