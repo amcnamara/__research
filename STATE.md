@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:39 UTC · The cost of removing witness-count advice
+
+[One verified bucket search](branches/searching-a-public-bucket-without-the-witness-count-under-both-clocks.md) that must meet an expected forced budget $A$ for every hidden count $M$ has forced success at most $`O(\min\{1,A\sqrt{M/N}\})`$ at each count in an affine space of size $N$. A common schedule attains this order when the ordinary budget is at least as large. At unit budgets even two possible counts can cost a factor $`q^{1/4}`$ against advice, for $q$ hash widths. This comparison assumes hidden membership. A translated ball with signed clauses still has an exact direct reader.
+
 ## December 15, 12:38 UTC · The double edge behind two missing colours
 
 [The double edge behind two missing colours](branches/two-parallel-edges-explain-the-missing-interior-colours.md) gives exactly two forced absences on both 3,420-clause prints with full exterior coverage. The local proof costs degree two even in the free positive coordinates. Moving the reversals restores a witness for the same request on each signing.

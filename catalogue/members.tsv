@@ -17821,3 +17821,8 @@ experiments/removing_a_parallel_edge_before_the_internal_colour_request.py	947
 branches/two-parallel-edges-explain-the-missing-interior-colours.md	947
 decision/refuting-an-internal-colour-when-every-exterior-value-lifts	947
 passage/ba2c557a76978a83	947
+branches/searching-a-public-bucket-without-the-witness-count-under-both-clocks.md	947
+experiments/searching_a_public_bucket_without_the_witness_count_under_both_clocks.py	947
+lean/CountFreeBucketSearch.lean	947
+decision/searching-a-public-bucket-without-the-witness-count-under-both-clocks	947
+passage/1e92fbcc21e7608e	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:39 UTC · Count advice changes the expected search bound
+
+[Charging the same code across counts](branches/searching-a-public-bucket-without-the-witness-count-under-both-clocks.md#two-possible-counts) rules out a uniformly competitive membership reader on the two-size test. An informed search may still exploit a known scale, and the signed source can disclose a useful section. The optimal simultaneous score when the ordinary budget is smaller than the conditional one remains open. There is no general SAT algorithm.
+
 ## December 15, 12:38 UTC · The double edge behind two missing colours
 
 [The double edge behind two missing colours](branches/two-parallel-edges-explain-the-missing-interior-colours.md) settles the single-option proof cost under that coverage theorem. A degree gap beyond the constant-wire example needs a different obstruction. Separate allowed colours do not guarantee a common witness.

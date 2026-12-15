@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Searching without the witness count](../branches/searching-a-public-bucket-without-the-witness-count-under-both-clocks.md). [Signed rows and both budgets](../experiments/searching_a_public_bucket_without_the_witness_count_under_both_clocks.py) and [the conditional tilt and stopping inequalities](../lean/CountFreeBucketSearch.lean).
+
 Family 947. [The double edge behind two missing colours](../branches/two-parallel-edges-explain-the-missing-interior-colours.md). A direct scan of the two original vertices proves both forbidden options. The four signed exclusions cost degree two before or after normalization, and degree four in the printed clauses.
 
 Family 947. [One pairing for many separate ternary requests](../branches/one-pairing-for-many-separate-ternary-requests.md) compares minimum switches on all simple charts through ten cells without two-edge cuts and routes all individual requests on an unbounded family.

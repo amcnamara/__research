@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:39 UTC · Compare initial work across possible counts
+
+[Stop the empty run](branches/searching-a-public-bucket-without-the-witness-count-under-both-clocks.md#the-empty-run-through-the-first-expensive-step) after a quarter of the square root of the relaxed bucket size, rounded up. Earlier work transfers to a prior with a single visible survivor. Longer attempts have already paid to reach that step. Choosing the comparison count separately at each actual rank bounds one adaptive algorithm even when it can query outside the hash.
+
 ## December 15, 12:38 UTC · The double edge behind two missing colours
 
 [The double edge behind two missing colours](branches/two-parallel-edges-explain-the-missing-interior-colours.md) can be found before recovering squares or an order. A single coincidence of two parallel permutations forbids one colour on each external incidence, leaving a rectangle with unique local lifts. The known coverage theorem makes this scan complete on the long consecutive-step promise.
