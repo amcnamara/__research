@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:14 UTC · Closing two paths by matching the repeated colour
+
+[One repeated prescription](branches/choosing-a-cover-when-two-open-paths-cancel.md) gives a public word on eight signed torus trials where total parity had allowed conflicting paths. With three exceptional edges including the request, the remaining operation is equivalent to prescribing three distinct colours in a cubic bipartite multigraph. A positive alternating linkage can leave no possible third matching.
+
 ## December 15, 09:13 UTC · A joint price for two unequal signs
 
 [For one late question](branches/the-geometric-mean-of-two-late-query-weights-with-advice.md) of correlation $`\beta`$, if the two conditional active weights have geometric mean at most $`2^{-23}\beta^2 A`$, the retained information is at least $`r\beta^2/132`$ bits. The larger weight may be arbitrarily large. This charges a forced pair and, on the four-type public law, pairs of types with different answer probabilities. It allows interference and access to the whole file.

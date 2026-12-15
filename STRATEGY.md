@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:14 UTC · Occupy each exposed colour on the correct side
+
+[Reattach the fixed endpoints](branches/choosing-a-cover-when-two-open-paths-cancel.md) in arbitrary pairs of equal colours across opposite shores. One matching containing the repeated colour leaves at most one edge to orient on the even circles. In the distinct case charge the three actual edge indices. Crossing two right endpoints encodes the whole remaining task in one signed literal.
+
 ## December 15, 09:13 UTC · Amplify on independent axes through one point
 
 [Use separate payloads of one hidden sign](branches/the-geometric-mean-of-two-late-query-weights-with-advice.md#independent-trials-from-intersecting-lines) at each grid point and prepare one original state per line. Conditional on the requested sign, the line views are independent even if the original performance was only an average. A sign-tagged inverse query cancels the Gram changes within each type. A small auxiliary terminal vector corrects the cross terms. Neither vector is supplied to the actual comparison reader.

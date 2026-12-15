@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:14 UTC · When three colours are prescribed separately
+
+[The public two-path reader](branches/choosing-a-cover-when-two-open-paths-cancel.md) leaves three different colours on three specified edges. Disjoint alternating paths, independent class matchings and the right charge do not suffice on the 225-clause example. Check simultaneous extension on the same edge occurrences. Beyond boundedly many exceptional transports seek a direct public inference on a growing core.
+
 ## December 15, 09:13 UTC · The sharp rate for highly unequal query weights
 
 [The two-sign comparison](branches/the-geometric-mean-of-two-late-query-weights-with-advice.md) recovers order $`\beta^2`$ of information per history when the geometric mean is small. Test a code of many messages at one grid point. Compare only coordinates on which a pair differs. Check the cost of simultaneously correcting all cross overlaps against the binary entropy target.

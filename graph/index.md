@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Select a cover after two path disagreements](../branches/choosing-a-cover-when-two-open-paths-cancel.md) by restoring the repeated colour first. The residual with three distinct prescriptions embeds back into one public literal.
+
 Family 947. [The geometric weight bound](../branches/the-geometric-mean-of-two-late-query-weights-with-advice.md) survives arbitrary retained information below a constant times $`r\beta^2`$. The proof uses independent payloads and no cloning. Both same-sign and opposite-sign controls fail if one omits the associated correction.
 
 Family 947. [Compatible selector arms](../branches/when-every-selector-arm-can-be-removed-separately.md) separates a rank objective from the original witness. [Lean](../lean/SelectorArmsAcrossSharedLayers.lean) proves the quotient criterion. [Four mixed inputs](../experiments/check_compatible_arms_before_lifting_the_old_word.py) test two charged signs, a failure of the zero-cost certificate with a real word, and a direct zero-cost lift. [Direct deactivation](../experiments/blocking_the_one_sided_arms_of_a_mixed_selector_map.py) bypasses the objective across the reduction.
