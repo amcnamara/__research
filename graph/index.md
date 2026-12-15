@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Finding the external component](../branches/finding-the-external-component-in-a-hidden-parity-split.md) supplies a search at arbitrary bounded selector width. The [row solver](../experiments/charged_components_from_public_cross_dependencies.py), [Lean implications](../lean/ProjectingAnExternalParityCharge.lean) and [controls](../experiments/check_public_parity_splits_beyond_a_third_pin.py) include all $512$ sign shifts and both verdicts on the $543$-bit switch after earlier greedy and alias failures.
+
 [The singular receiver check](../branches/checking-two-directions-on-the-support-of-an-interactive-input.md) checks the singular case with the norm-preserving trajectory identity, two separate contour shifts on the same operator and a smaller kernel constant. Family 885.
 
 Family 947. [Early quantum returns on both public branches](../branches/nearly-cubic-quantum-reads-to-preserve-one-public-choice.md). Dual laws, adaptive coherent lists and a sharp single-query control with $`512/675`$ dead exit probability.

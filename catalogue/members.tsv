@@ -16814,3 +16814,8 @@ experiments/averaging_the_true_send_frequencies_on_two_faces.py	885
 lean/NormPreservedAlongTheProtocol.lean	885
 decision/checking-two-directions-on-the-support-of-an-interactive-input	885
 passage/d395845e705a946e	885
+branches/finding-the-external-component-in-a-hidden-parity-split.md	947
+lean/ProjectingAnExternalParityCharge.lean	947
+experiments/check_public_parity_splits_beyond_a_third_pin.py	947
+decision/locating-a-charged-split-in-the-measured-parity-dependencies	947
+passage/6e0bbb9031d3d64f	947

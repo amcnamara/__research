@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:12 UTC · A useful split beyond three selectors
+
+[The measured parity dependencies](branches/finding-the-external-component-in-a-hidden-parity-split.md) now identify a bounded list of possible external components. For selector width $s$ and hidden Horn deletion bound $k$, an original word or a refutation takes $`(2(s+1)^2)^{sk}`$ times a polynomial in the input length. A clean component can give a nonzero signal. Retaining a basis of the original rows ensures that some proposal still drops the hidden rank on both children. The paired reading remains a promise. Neither project objective changes.
+
 ## December 15, 08:09 UTC · Checking two directions on the support of an interactive input
 
 [The singular receiver check](branches/checking-two-directions-on-the-support-of-an-interactive-input.md) verifies both factor orientations. Keeping both question operators fixed before inserting flags gives a second moment of $0.08169$ in the three-send test. Skipping the projection between replies gives $0.16367$.

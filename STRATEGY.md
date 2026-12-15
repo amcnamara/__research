@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:12 UTC · Retain sources of the projected original rows
+
+[Cancel quadratic terms across one pair of components at a time](branches/finding-the-external-component-in-a-hidden-parity-split.md#a-short-list-from-the-measured-rows). Evaluate outgoing endpoint sums at public defaults. A hidden change of the conflicting component defines a linear functional that vanishes on misleading clean sources and detects one external dependency. [Lean](lean/ProjectingAnExternalParityCharge.lean) verifies the change identity and basis implication. The algorithm needs the original source of each retained row and never evaluates that hidden functional.
+
 ## December 15, 08:09 UTC · Checking two directions on the support of an interactive input
 
 [The singular receiver check](branches/checking-two-directions-on-the-support-of-an-interactive-input.md) sums the path frequencies in each direction. Every unmatched zero eigenvalue with nonzero overlap yields divergence in the same direction. This identifies the limit of common smoothing. Supported powers alone give a different valid completion away from the tested state.

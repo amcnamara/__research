@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:12 UTC · The number of selectors still enters the rank cost
+
+[The external search](branches/finding-the-external-component-in-a-hidden-parity-split.md#the-fourth-selector) works with arbitrarily many selectors per component at an explicit cost in their number. With a single deleted endpoint in a component that count may still be large. Test whether the public split can identify a bounded list of forms that determine a deleted bit or its parity before charging every selector. [Clean attachments](branches/finding-the-external-component-in-a-hidden-parity-split.md#a-false-positive-from-clean-components) already defeat choosing the first nonzero projection.
+
 ## December 15, 08:09 UTC · Checking two directions on the support of an interactive input
 
 [The singular receiver check](branches/checking-two-directions-on-the-support-of-an-interactive-input.md) raises the late receiver certificate at $`h=4097`$ to over $0.0024961$ bits per retained draw. The proof still needs the true marginals and a full input reference. It supplies no low-communication implementation.
