@@ -1,0 +1,13 @@
+{
+  "id": "counting-the-unused-forward-dimensions-after-one-parity",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In dimension d=6 suppose 32 orthogonal decodings are supported on a subspace E⊗M with rank(E)=r. The remaining rank f satisfies 6*f≤4*r. If each of 16 other supports contributes r/6 after whitening by a positive operator of squared condition number k, prove 5≤k using the tangent to k*t/(1+(k-1)*t) at t=1/16. Include the common-sector and reverse half-information inequalities for 33+15p≤36.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/allowing-one-action-parity-in-the-restored-tag-feedback",
+    "captured_at": "2026-12-15T13:37:52+00:00",
+    "head": "6f719cf2ef3569e03ebec04e0a039e969e771320"
+  }
+}
