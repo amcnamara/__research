@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A rare count letter](pricing-a-count-message-before-the-verified-public-hash.md#prices-on-original-rows) can still cost 32,256 ordinary query slots on one wrong width, even when the chance of both triggers there is only $`2^{-100}`$. Probing the unfiltered set first brings the same contribution below 0.008069. The sender is given the count.
+
 [Eleven points on ten bits](random-prefixes-remove-the-list-price-in-affine-witness-isolation.md) hit each first-one cell exactly once. Under the new depth law they hit a random prefix singly with probability one sixth. In the source experiment the first replacement may change nothing. Only the gain over all replacements is used.
 
 [The same search at width six](searching-a-public-bucket-without-the-witness-count-under-both-clocks.md#public-implementation-and-checks) spends 0.9375 cap units on ordinary histories with either one or eight hidden witnesses in 62 names. On forced histories the mean rises from 0.159574 to 3.623204. Even optimizing a single adaptive verified search for two separated possible sizes leaves a growing loss against size advice. This bound requires hidden membership access.
