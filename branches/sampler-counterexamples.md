@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Repeating a pure record at one hash](simulating-repeated-coherent-records-at-one-public-hash.md) changes the joint state. Coherent placement simulates the averaged state from measured samples at the same seed. Fresh samples need not reproduce that state, even though on a unique input a random sum of the received equations gives a new source for a universal receiver.
+
 [One prior at each rank](the-worst-shared-rank-cost-for-two-maximally-entangled-questions.md) suffices for the optimal leading uniform loss on two maximally entangled questions. The orthogonal 32-name example uses cheaper internal pairings in every tested maximizing assignment. Removing those contributions could overstate the loss.
 
 [Uniform offsets](every-exterior-ternary-value-despite-dense-offsets.md) exclude every old adjacent dual pair despite three realizable readings. A longer relation resolves all three on the same line. Two selected changes can succeed jointly when either alone fails, even though a different position works alone.
