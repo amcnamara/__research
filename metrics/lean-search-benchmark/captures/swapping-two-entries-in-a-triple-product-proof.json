@@ -1,0 +1,13 @@
+{
+  "id": "swapping-two-entries-in-a-triple-product-proof",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "{σ K : Type} [Field K] {S : Set (MvPolynomial σ K)}\n{A B i j Ai Aj Bi Bj : MvPolynomial σ K}\n(hA : Aff A) (hB : Aff B) (hi : Aff i) (hj : Aff j)\n(hAi : Aff Ai) (hAj : Aff Aj) (hBi : Aff Bi) (hBj : Aff Bj)\n(ai : FormalAffinePC.Der S 3 (Ai-A*i)) (aj : FormalAffinePC.Der S 3 (Aj-A*j))\n(bi : FormalAffinePC.Der S 3 (Bi-B*i)) (bj : FormalAffinePC.Der S 3 (Bj-B*j)) :\nFormalAffinePC.Der S 3 (Ai*Bj-Aj*Bi)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/calibrating-every-dynamic-degree-step-through-the-measured-triples",
+    "captured_at": "2026-12-15T12:45:37+00:00",
+    "head": "386bc16fd9f72ec7424c82520c829de9a004d7c9"
+  }
+}
