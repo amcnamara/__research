@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:20 UTC · A third unavoidable reversal
+
+[Two negative tails](branches/when-two-ternary-reversals-must-both-move.md) take opposite values. Three can have all values distinct or all equal. Test whether a single original request rules out every assignment with one tail zero across all minimum switches. The all-equal nonzero case would need a different transfer.
+
 ## December 15, 11:20 UTC · Many double payments
 
 [One exceptional component](branches/two-hidden-deletions-at-one-repeated-parity-target.md) can spend a polynomial list of guesses once. With several such components, is there a bounded list from the local data and the binary implications left after individual pins? Repeating the same polynomial factor per exception would lose the fixed-parameter guarantee.

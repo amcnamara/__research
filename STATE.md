@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:20 UTC · Two reversed links may both have to move
+
+[Exchange the two incoming positions](branches/when-two-ternary-reversals-must-both-move.md) and test one sum on the positive chart. All eighteen hits at a requested 720-clause site need opposite nonzero deviations. On consecutive-step circulants with smaller step at least two the legal words span all conserved readings. This gives a linear-time choice for one linear measurement after order recovery.
+
 ## December 15, 11:20 UTC · Pay for a second hidden deletion once
 
 [The mixed parity search](branches/two-hidden-deletions-at-one-repeated-parity-target.md) permits two deleted sites in one component, with at most one elsewhere. With zero affine part, monomial order $d$ and budget $k$, the cost remains $`(4d+6)^k`$ times polynomial work. It returns exclusion or a checked zero in $47$ or $29$ nodes on two $714874$-bit inputs missed by explicit deletion and the single-payment rule. The earlier width search already handles these signs.

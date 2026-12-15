@@ -17525,3 +17525,10 @@ lean/ALowParityTriggerAcrossTwoComponents.lean	947
 experiments/check_two_hidden_deletions_at_a_repeated_parity_target.py	947
 decision/paying-for-a-second-hidden-deletion-in-one-endpoint-component	947
 passage/22175f35b6066b8b	947
+branches/when-two-ternary-reversals-must-both-move.md	947
+experiments/spanning_ternary_flows_on_a_single_circulant_tour.py	947
+experiments/checking_the_ternary_span_and_two_link_transport.py	947
+experiments/testing_the_requested_arc_through_two_unavoidable_negative_links.py	947
+lean/TwoOppositeLinksOnACirculant.lean	947
+decision/choosing-a-single-arc-with-two-unavoidable-negative-links	947
+passage/af2a14ba13a205f2	947

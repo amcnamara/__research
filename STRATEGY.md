@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:20 UTC · Read the outgoing totals
+
+[One cyclic window](branches/when-two-ternary-reversals-must-both-move.md#a-basis-of-legal-positive-words) expresses conservation by a free sum at every vertex and one constant. Test adjacent pairs, one extra direction at even order and a nonzero constant. Return one scaled legal word. The sharp family needs three changes from either uniform choice.
+
 ## December 15, 11:20 UTC · Inspect outgoing targets after a failed fill
 
 [An active selector at low](branches/two-hidden-deletions-at-one-repeated-parity-target.md#a-low-trigger-need-not-vanish) in a clean crossing block identifies two deleted targets. Its value can matter even in an endpoint component already paid for. On a long forced path, a representative plus a distant site can reach the two deletions even if no gate targets that pair.
