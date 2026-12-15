@@ -91,9 +91,9 @@ def run_bad(g, rule, r, tau):
             return "heavy"
         p = step(rule, d)
         unseen = [x for x in p if x not in d and marked(g, x)]
-        if all(p[x] <= tau for x in unseen):
-            if sum(p[x] for x in unseen) >= (r-len(d))*tau:
-                return "late light" if d else "early light"
+        if (all(p[x] <= tau for x in unseen)
+                and sum(p[x] for x in unseen) >= (r-len(d))*tau):
+            return "late light" if d else "early light"
         for x in unseen:
             if p[x] >= tau and (bad := visit(d | {x})):
                 return bad

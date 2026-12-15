@@ -87,7 +87,7 @@ def encode_word(source, h, a, b):
 
 
 def decode_word(x, a, b):
-    h, k, u = parse(x)
+    _, k, u = parse(x)
     n = len(x)
     f = width(a, b, k, n)
     if f > len(u) or "1" in u[:len(u) - f]:
@@ -190,7 +190,7 @@ def census():
                      for w in ("10", "11") if bit and x in admission}
             yes = tuple(sorted({x for x, _ in pairs}))
 
-            def query(size, rank=None, col=None):
+            def query(size, rank=None, col=None, *, yes=yes):
                 solutions = combinations(yes, size)
                 return any(rank is None or z[rank][col] == "1" for z in solutions)
 
@@ -267,7 +267,7 @@ def delay_and_forgery():
         real = bytearray(steps)
         history = bytearray([sign]) * (steps+1)
 
-        def checks(row, claim, limit):
+        def checks(row, claim, limit, *, sign=sign, n=n, steps=steps):
             state = claim[0]
             assert state == sign
             path = []

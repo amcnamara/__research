@@ -9,7 +9,7 @@ from collections import Counter
 from fractions import Fraction
 from itertools import product
 
-from check_padded_clock_diagonals import enc, head, take, parse, read_int, integer
+from check_padded_clock_diagonals import enc, head, integer, parse, read_int, take
 
 
 def ceil_log(x):
@@ -158,7 +158,7 @@ def charges():
                 dropped += 1
                 continue
             row.append((exponent, last))
-            for t in sorted(set([exponent, (last+exponent)//2, last])):
+            for t in sorted({exponent, (last+exponent)//2, last}):
                 b = bound(t, variant)
                 # Log of number of bits to name all Y values, and every
                 # previous dictionary at u^2 <= s by a list of true keys.
