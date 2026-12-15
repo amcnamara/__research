@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Trace estimation and power cutoffs](../branches/which-traces-determine-the-bias-of-two-quantum-questions.md) on two opposite quantum questions. [Full circuit and integer moment checks](../experiments/reading_a_normalized_trace_from_two_entangled_questions.py) · [Six Lean comparisons](../lean/TraceOnTwoQuestions.lean).
+
 [Physical sign measurements](../branches/when-the-three-copy-bound-is-attained-on-eight-names.md) on the two triangles and a transposition. [Integer duals](../experiments/joint_dual_prices_for_two_triangles_and_a_transposition.py) · [Original question matrices](../experiments/when_the_directed_assignment_needs_an_extra_schmidt_bit.py) · [Lean trace obstruction](../lean/OddBlockInTheThreeCopyAssignment.lean). Family 885.
 
 Family 947. [Two affine readings in a full hull](../branches/two-actual-ternary-values-inside-a-full-affine-hull.md) give a genuine negative request after one shift and two reversals.

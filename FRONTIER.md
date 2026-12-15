@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:48 UTC · Implementing an opposite ordering without a prior
+
+[Estimating the score](branches/which-traces-determine-the-bias-of-two-quantum-questions.md) needs only normalized traces. The [efficient strategy](branches/playing-two-maximally-entangled-questions-from-short-gates.md) supplies many extra entangled pairs. In even dimension the flat score is achievable with none if the eigenbasis is known. Can short circuits pair similar-size spectral subspaces in the implicit game while retaining the original correlations? Charge any extra copies, shared randomness and the loss on near-zero singular values.
+
 ## December 15, 11:44 UTC · Attain the eight-name rank bound exactly at powers of three
 
 [Physical sign measurements](branches/when-the-three-copy-bound-is-attained-on-eight-names.md) give a strict upper bound between powers of three. Quantifying the extra loss from the odd block could improve the finite-rank estimate without changing the proved asymptotic.

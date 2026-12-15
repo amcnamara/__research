@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Two scores and the real trace](which-traces-determine-the-bias-of-two-quantum-questions.md) admit reductions at inverse-polynomial accuracy. Even moments through power 512 can agree exactly with both scores different. The consecutive-power count applies only to that information.
+
 [One mask record per fresh hash](extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md#a-growing-family-misses-every-decodable-tag) gives two ways to encode identical measured answers. A mixture of deterministic tables produces valid tags. Pure square-root probabilities can give no decodable tag under the same Hadamard read even at forced correlation approaching $0.1078127$.
 
 [The first triple](which-three-reversed-ternary-values-must-stay-nonzero.md) can have equal nonzero readings while another minimum switching exposes a zero on the same physical word. A separate 720-clause trial forces the equal case in every switching of minimum size.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:48 UTC · A trace from either game score
+
+[Four more qubits](branches/which-traces-determine-the-bias-of-two-quantum-questions.md) turn a real normalized trace into either bias at constant error scaling. Nonadaptive power traces suffice for the converse at additive accuracy. The first $m$ exact moments leave uncertainty of order $1/m$ on general orthogonal pairs, $1/m^2$ on fixed-point-free permutations. This prices a data restriction and gives no SAT inference.
+
 ## December 15, 11:44 UTC · Attain the eight-name rank bound exactly at powers of three
 
 [Physical sign measurements](branches/when-the-three-copy-bound-is-attained-on-eight-names.md) on the eight-name game meet the three-copy upper bound at Schmidt rank $D$ exactly for powers of three. A directed assignment meets the bound at every $D$. One more shared Bell pair realizes that score with Hermitian signs.

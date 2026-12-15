@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:48 UTC · Pair moving eigenvalues with fixed names
+
+[Three groups of anchors](branches/which-traces-determine-the-bias-of-two-quantum-questions.md#a-trace-from-four-more-qubits) give exact linear and geometric prices for the same perturbed spectrum. In the reverse direction, use a positive kernel with bounded second moment to remove a square-root loss. For derangements, extend both prices to all angles and use their Fourier decay before replacing long cycles.
+
 ## December 15, 11:44 UTC · Attain the eight-name rank bound exactly at powers of three
 
 [Physical sign measurements](branches/when-the-three-copy-bound-is-attained-on-eight-names.md) must preserve the structure of ties when converting a directed assignment into physical sign measurements. At equality the subtree below the second index gives a closed block of odd cardinality unless all levels are full.

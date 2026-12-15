@@ -17626,3 +17626,8 @@ lean/OddBlockInTheThreeCopyAssignment.lean	885
 experiments/when_the_directed_assignment_needs_an_extra_schmidt_bit.py	885
 decision/when-the-three-copy-bound-is-attained-on-eight-names	885
 passage/fa4d3991dd70e82c	885
+branches/which-traces-determine-the-bias-of-two-quantum-questions.md	885
+experiments/reading_a_normalized_trace_from_two_entangled_questions.py	885
+lean/TraceOnTwoQuestions.lean	885
+decision/estimating-the-bias-of-two-short-bell-questions-by-normalized-traces	885
+passage/9f712c8a92a2fe6d	885
