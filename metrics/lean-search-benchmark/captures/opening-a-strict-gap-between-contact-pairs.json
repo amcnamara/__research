@@ -1,0 +1,13 @@
+{
+  "id": "opening-a-strict-gap-between-contact-pairs",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For positive t, a,b∈[0,1], z≥0, z²≤xy, and 2z<x+y, prove (a+t*z+t²*b)² < (1+t*x+t²)*(1+t*y+t²). This tests simultaneous strictness of the normalized first-quadrant contact pairs.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-uniform-rank-constant-on-two-entangled-questions",
+    "captured_at": "2026-12-15T12:35:26+00:00",
+    "head": "11ea2eed58e5997ffe59f1c5f72f070db4835818"
+  }
+}
