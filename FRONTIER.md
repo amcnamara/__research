@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 23:42 UTC · Orienting the public sign without a common planted label
+
+On the [complete planted triples](branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md#with-relative-control), two clean sign conventions have identical averaged matrices. A controlled comparison reads the missing address on a large subspace. [Bare relative calls](branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md#keeping-the-same-geometry-but-hiding-the-relative-control) with arbitrary known compressed dynamics miss the required bias for some plants when the last program cannot inspect the clauses. The real reader sees those clauses. Can their signs supply a useful controlled parity on arbitrary satisfiable bounded-occurrence formulas where the forbidden triples have no given common orientation? Charge the grouping, its inverse and every failed verification on the original joint law.
+
 ## December 15, 23:42 UTC · A common adverse table for public choices
 
 For every proposed uniform polynomial list of at most $G$ readings on the [moved matching](branches/one-cycle-on-the-same-public-names-at-the-missing-answer.md), seek one size with a [weighted table](branches/one-public-reader-that-exposes-the-complete-forced-input.md#when-the-simulator-has-to-pay-the-last-unit) on which all readings cost at most $`G^2-1`$ equality probes out of $`2G^2`$. Use a power of two for $G$. It suffices to include for each reading a pair on which that reading agrees despite opposite forced labels. Finding the conflicting pairs for unrestricted algorithms remains the essential burden. A [direct comparison gate](branches/moving-one-verified-choice-across-individually-easy-hashes.md#where-the-exact-probe-transfer-breaks) defeats the hidden equality shortcut. Average bias is a separate question.

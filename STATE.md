@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 23:42 UTC · What one slope costs on a forced history
+
+**QBIAS stays open.** On unpadded proper formulas with bounded occurrence and every name used, [two uniform circuit transformations](branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md) match raw verification from controlled clause reflections to ordinary verified success multiplied by $`1-(1+\tanh^2(\ln(n)/(2n)))^{-d}`$, up to any fixed inverse power. Here $d$ is the free dimension at the supplied hash. Average the product over forced histories. The comparison adds logarithmic quantum work during preparation. [Keeping the original hash through an inverse](branches/what-one-inverse-at-the-original-forced-hash-recovers.md) improves the conditional extraction account if an initial signed reader is supplied. Neither step gives that reader on arbitrary satisfiable inputs.
+
 ## December 15, 23:42 UTC · Exact public choice and hidden equality probes
 
 **MISS remains open.** A [single cycle on the same names](branches/one-cycle-on-the-same-public-names-at-the-missing-answer.md) moves the SAT choice into old labels whose individual lists are easy to compute. The affine intersection loses $d$ directions for $d$ witness bits, with the minimum $`2d+3`$ changed pins under the stated matching conditions. A [polynomial reader on reordered public rows](branches/one-public-reader-that-exposes-the-complete-forced-input.md) can already force $`(1/2-o(1))N`$ hidden equality probes to reproduce its output without solving the public problem. [Lean](lean/PublicWeightedChoice.lean) checks the sharper finite criterion using a common weighted test. Its polynomial-time consequence is handwritten. No unrestricted algorithm has been forced to err.

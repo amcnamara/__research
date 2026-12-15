@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 23:42 UTC · Ask what fixes the origin of a parity reading
+
+A [second long-lived vector](branches/a-second-low-energy-vector-in-both-public-sign-tests.md) obstructs a fixed-angle accuracy target even in both printed sign tests. [Measured passes after elimination](branches/simulating-moving-clause-tests-after-eliminating-the-public-hash.md) with first rejection recorded permit a classical simulation on the stated sparse inputs. [Coherent reuse](branches/returning-from-a-neighbor-with-the-original-clause-reflections.md) avoids this restriction. The [controlled computation](branches/a-single-slope-and-logarithmic-quantum-work-for-the-public-sign.md) can run in the free data bits themselves. Focus on how a program extracts a direction from the **individual public signs** before resorting to compressed dynamics. Even the [exact comparison](branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md#a-local-inverse-square-root) still needs an ordinary computation with some verified output.
+
 ## December 15, 23:42 UTC · What the simulation would have to preserve
 
 Do not require a hidden singleton to [simulate every public bit reader](branches/one-public-reader-that-exposes-the-complete-forced-input.md#one-algorithm-for-many-harmless-presentations) cheaply. Legal changes of row order let one fixed algorithm expose the entire ordered core of the input. For the [matching transfer](branches/one-cycle-on-the-same-public-names-at-the-missing-answer.md) keep the visible partner relation, the signed comparison gates and all direct inspection. A viable lower bound must exploit correctness on every forced input or otherwise produce a concrete forced mistake. The [weighted criterion](branches/one-public-reader-that-exposes-the-complete-forced-input.md#when-the-simulator-has-to-pay-the-last-unit) tests that missing quantifier. It gives no procedure for finding the adverse inputs.

@@ -6,6 +6,8 @@ A uniform reader meeting this specification for every satisfiable input suffices
 
 The result changes what one needs to construct. It supplies **no reader** with the assumed bias. A classical randomized reader under the stated clock gives $`\mathrm{NP}=\mathrm{RP}`$. A uniform quantum reader gives $`\mathrm{NP}\subseteq\mathrm{BQP}`$, hence $`P=\mathrm{NP}`$ if one additionally assumes $`P=\mathrm{BQP}`$. Conversely, a decision algorithm for SAT in the respective class can decide one branch on the supplied input and answer the forced question with bounded error. Thus this particular weak aggregate task is already as hard as the corresponding decision goal.
 
+[The supplied-hash inverse](what-one-inverse-at-the-original-forced-hash-recovers.md) also prices verification **at the same rows**. [Preparing the public sign by controlled clause reflections](the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md) matches the cost of a verified ordinary computation up to an explicit factor, using a local inverse square root and coherent erasure. This leaves the initial advantage as the premise.
+
 ## Why an isolation argument alone misses the test
 
 * Grant [Valiant and Vazirani, Theorems 1.1 and 2.5](https://ics.uci.edu/~vazirani/ValVaz.pdf#page=5) on random linear isolation. The [positive parallel queries](positive-parallel-sat-decisions-for-a-named-witness-with-few-inversions.md) here in the archive include exact tests of bucket occupancy and multiplicity. A guarantee on the aggregate of all forced questions does not promise a useful answer on isolated witnesses.
