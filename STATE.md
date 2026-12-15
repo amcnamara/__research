@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:12 UTC · A hard sign selection on easy words
+
+[Keeping one arm per selector while preserving the whole product span](branches/when-every-selector-arm-can-be-removed-separately.md) is NP-complete on the paired readings even with three hidden Horn deletions, one per component. Both signs of each mixed selector are separately removable. At most two equations compete with a singleton. [Setting just one-sided selectors](experiments/blocking_the_one_sided_arms_of_a_mixed_selector_map.py) solves the entire hard selection family directly from the mixed rows. Rejecting the selection criterion cannot exclude a witness. Neither project objective changes.
+
 ## December 15, 09:05 UTC · Matching on expanders with no smaller cyclic cut
 
 [One extension per satisfying word](branches/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md) is possible at every fixed even incidence girth from eight onward, with cyclic edge connectivity equal to the girth and a checkable constant spectral gap. The November 28 proof already covers the exact girth and three-vertex connectivity. Sending forced zeroes between otherwise distant parts eliminates the old three-edge separations. At girth eight, 249 and 297 matching variables give two and four extensions respectively. The order-29 obstruction survives simultaneous linear local, real and dynamic field tests on these native graphs, either with a constant unsatisfied fraction or with a single false choice on a uniquely satisfiable input.

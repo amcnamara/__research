@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Compatible selector arms](../branches/when-every-selector-arm-can-be-removed-separately.md) separates a rank objective from the original witness. [Lean](../lean/SelectorArmsAcrossSharedLayers.lean) proves the quotient criterion. [Four mixed inputs](../experiments/check_compatible_arms_before_lifting_the_old_word.py) test two charged signs, a failure of the zero-cost certificate with a real word, and a direct zero-cost lift. [Direct deactivation](../experiments/blocking_the_one_sided_arms_of_a_mixed_selector_map.py) bypasses the objective across the reduction.
+
 Family 947. [Matching expanders with a prescribed girth](../branches/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md) have one extension per input word, minimum cyclic cut equal to girth and a constant spectral gap. [Finite cyclic cuts](../experiments/keeping_the_solutions_and_removing_small_cyclic_cuts.py) and [cluster counting](../lean/CubicMatchingExpanderCut.lean) test the transfer. The order-29 constraints still exclude a perfect matching beyond the reach of simultaneous linear local and field tests.
 
 [The independent simulation check](../branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md) checks the odd amplification on fresh shared copies and extends the tagged lower bound to full-reference trace distance. Family 885.

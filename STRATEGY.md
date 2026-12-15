@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:12 UTC · Keep the price of a rank certificate separate
+
+[Project dependencies onto the omitted arm indices](branches/when-every-selector-arm-can-be-removed-separately.md#a-polynomial-boundary-and-the-pin-test). A singleton consumes one dual column, leaving a second column for a selector marker in linear matroid parity. A two-row alternative can consume both slots. [The signed construction](experiments/both_selector_signs_separately_dispensable_on_every_mixed_site.py) realizes the resulting choice obstruction with no affine part. [The solver](experiments/compatible_selector_arms_on_hidden_cubic_maps.py) checks actual charged bits before giving a verdict.
+
 ## December 15, 09:05 UTC · Try the gap together with the geometry
 
 [Expand the incidence graph through forced entries](branches/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md#where-the-forced-zeroes-go) while keeping the value of each final name a function of at most three original groups. Local correctness can then coexist with a constant unsatisfied fraction and with no small cyclic cut. For any proposed algorithm on reconstructed matching data, measure what it does when the forced entries have been removed and only the original hard relation remains. Keep the proof cost of this removal separate from its algorithmic cost.

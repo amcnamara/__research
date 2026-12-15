@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:12 UTC · Test the witness after omitting the rank demand
+
+[The selector obstruction](branches/when-every-selector-arm-can-be-removed-separately.md#three-hidden-deletions-on-either-outcome) survives cancellation of every affine consequence in the product span, but the signs recovered on one-sided selectors solve it. The remaining test is a word search using the measured implications, including both branches of a pin, on inputs without this shortcut. Hardness at the optimum does not answer whether a choice within the hidden allowance suffices.
+
 ## December 15, 09:05 UTC · After eliminating all smaller cyclic cuts
 
 [The new cubic matching instance](branches/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md#the-common-test-budget) can meet the maximum cyclic connectivity at any fixed exact girth while defeating the listed combined tests at linear width. Its planted parts still have bounded size for fixed girth. Check the false branch and the constant gap directly on the signed input, with a separate lift for each auxiliary choice. To go beyond the local obstruction, require an algorithm that actually selects a witness on an arbitrary surviving relation or a bound against a stronger global inference rule. There is no unconditional class conclusion here.

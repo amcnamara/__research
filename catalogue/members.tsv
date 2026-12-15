@@ -17037,3 +17037,5 @@ lean/NoisyCubicReturn.lean	885
 lean/SelectorArmsAcrossSharedLayers.lean	947
 lean/TwoLateSignCosts.lean	947
 lean/VerifiedTransitionBudget.lean	885
+decision/choosing-compatible-selector-arms-in-a-hidden-parity-basis	947
+passage/f7f3b68ab02d1d38	947
