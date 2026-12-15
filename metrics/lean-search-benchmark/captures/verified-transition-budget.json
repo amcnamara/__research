@@ -1,0 +1,13 @@
+{
+  "id": "verified-transition-budget",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For r nonnegative singular values with sum of squares at most u, prove the lost trace contribution is at most √(r u) plus the nuclear tail. If u≤p/(16r), the tail is ≤√p/4, and g arises from a fitted subspace of dimension at most 64r/p, show the smoothed phase ruling verified raw mass ≥p²/(131072r) at the stated tolerances. Prove a hidden uniformly chosen subset bound by finite sums of squared amplitudes.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preserving-a-verified-report-phase-through-a-low-rank-transition",
+    "captured_at": "2026-12-15T09:08:07+00:00",
+    "head": "98ae3858d03ba1570bd90ec73e04b8d0da09fd29"
+  }
+}
