@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Pinned parity conflicts](../branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md), [public search](../experiments/charging_a_conflict_through_hidden_high_products.py), [one cycle for any nonconstant truth table](../experiments/realizing_a_truth_table_on_one_measured_parity_cycle.py), [original word checks](../experiments/marking_one_parity_class_before_and_after_a_paid_pin.py) and [the path and switch lemmas](../lean/FollowingAHighProductInAPinnedClass.lean).
+
 Family 885. [One Schmidt list and the joint test](../branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md), [smoothed labels and the selector](../experiments/smoothing_spectators_on_the_three_dimensional_pencil.py), [Lean moment and threshold checks](../lean/SmoothedSpectatorLoss.lean). Each placement keeps its own prior. The same retained list pays on the input of one contraction and the output of the other.
 
 Family 947. [One horizontal choice through many vertical choices](../branches/crossing-two-independent-readings-on-one-ternary-strip.md). The final wire agrees even when cut. Fixed boundary pairs followed by horizontal bridges give a public witness with at most five free matching values per piece.

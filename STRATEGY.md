@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 14:21 UTC · Trace a high pair through the hidden spanning list
+
+[Conflicting parity classes](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#why-either-surviving-child-pays) can contain no deletion. If one wrong parity at low is forced, fix either sign and start at the high endpoint together with its active trigger. Follow the quadratic names of hidden pairs until a deletion is reached. One deletion per direct summand ensures this site is new. The search never needs the path or the deletion names.
+
 ## December 15, 14:18 UTC · Read the shared resource at the squared error scale
 
 [The joint square at the same position](branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md#using-the-same-head-twice) gives a bound using the better of the original two lists. In particular, split a list $`\xi`$ at $`0\lt e\lt1`$. At most $`1/e`$ entries exceed $e$ and all others have surprisal at least $`\log(1/e)`$. Thus $`\sum_r\min(\xi_r,e^2)\le e+H(\xi)/\log(1/e)`$. On this pencil a nonvanishing independent error at fixed wire dimension and vanishing true error would require entanglement entropy of order at least $`\log(1/e)`$ in **both** placements.

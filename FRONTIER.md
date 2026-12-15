@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 14:21 UTC · The cost of rejecting pinned branches
+
+[At one deletion per hidden product](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#what-survives-at-one-deletion-per-product), each complete setting of the remaining deletions admits at most one side of a conflict. The cost of failed branches remains open. [A single cycle](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#any-nonconstant-truth-table-at-one-conflict) realizes any nontrivial partition of those settings with exponentially many sites. For odd majority neither side forces a new equation on the remaining deletion bits below half the number of those bits. A stronger selection rule would need to choose the conflict or account for rejections.
+
 ## December 15, 14:18 UTC · Two diffuse shared states on the same entangled input
 
 [The coherent selector](branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md#a-shared-selector-defeats-the-influence-only-shortcut) makes the omitted label term $`5/2`$ times the vacuum square even as all individual position probabilities vanish. Its independent error still vanishes with its true error. The remaining question on the sheared pencil is whether a different qubit placement can keep that independent error positive when both shared states have diffuse Schmidt lists.

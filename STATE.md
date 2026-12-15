@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 14:21 UTC · A hidden parity path forces progress on both signs
+
+[An unpinned word](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#the-unpinned-cube) takes polynomial time with at most one deletion per hidden product. With old pins and one deletion per direct summand, [search](branches/what-a-conflict-in-a-pinned-parity-class-can-reveal.md#search-with-pins) costs $`2^k`$ times a polynomial for $k$ remaining deletions. No order, rank or selector bound is required. One literal pin switches the verdict on the same $8486$ measured equations.
+
 ## December 15, 14:18 UTC · A fixed wire on the sheared entangled pencil
 
 [Either Schmidt list suffices](branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md) for continuity on this three-dimensional input if $R$ weights carry all but a vanishing probability and $`R e^2\to0`$, where $e$ is the true vector error. The other resource can have arbitrary finite dimension. This removes the number of active copies from the bound after the separate square tests stop. Two arbitrary diffuse resources remain open.
