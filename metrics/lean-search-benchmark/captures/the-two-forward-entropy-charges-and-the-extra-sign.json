@@ -1,0 +1,13 @@
+{
+  "id": "the-two-forward-entropy-charges-and-the-extra-sign",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "C a b x y p q loss : ℝ, ha : x - a ≤ p, hb : b - y ≤ q, hmid : y - x ≤ loss, hcost : p + q = 2*C ⊢ b - a ≤ 2*C + loss. For aggregated lower bounds also need c u v d : ℝ, c ≥ u, c ≥ v - u ⊢ 2*c ≥ max u v",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-limited-rounds-when-a-noisy-cubic-reply-may-err",
+    "captured_at": "2026-12-15T09:58:45+00:00",
+    "head": "4300be970cf18d5af3cd4bccafc8c1046d4648bf"
+  }
+}
