@@ -1,0 +1,13 @@
+{
+  "id": "many-hidden-clocked-keys",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For the CLOCK relative sharpness construction, a random table G contains at most one private key per public row. Assume each finite set of j distinct addresses lies in G with probability at most rho^j. An oracle-free weight p(D,x) on addresses has sum at most one for every current list D. Call a run bad if it can repeatedly add an unseen member of G of weight at least tau for r steps, or it stops at j<r with every unseen mark light but total unseen weight at least (r-j) tau. Prove bad probability times (tau/2)^r is at most rho^r by a weighted sampling tree that can freeze its reference list. The weights may depend on earlier guesses.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-one-verifier-exponent-through-padded-diagonal-inputs",
+    "captured_at": "2026-12-15T21:54:53+00:00",
+    "head": "1dcd6dff3eb61d376bb2eaa890149e8db1966387"
+  }
+}
