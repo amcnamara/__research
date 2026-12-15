@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:47 UTC · One wrong request through many simultaneous trials
+
+[One physical bit](branches/a-physical-request-through-many-pins-and-mixed-parity-proofs.md) on the three-site components survives a growing budget of signed, real, moment and dynamic field tests. Granting Pang v2, separate polynomial-resolution calls of sufficiently small exponential size still cannot delete supported local tuples. Arbitrary affine mixtures are covered for binary proofs. The other fields use the local representation. The actual deletion budget grows. No class consequence.
+
 ## December 15, 09:46 UTC · Noisy cubic correction at every size
 
 [The noisy return comparison](branches/the-cost-of-reversing-a-noisy-cubic-answer-at-every-cut.md) shows the cost for exact correction of a noisy cubic sign is positive even at two variable bits. The subtraction from the sum of the smaller cut sizes falls from a linear term to the constant $`17/3`$. The receiver charges agree after reversing the exact circuit and changing the full reference basis.

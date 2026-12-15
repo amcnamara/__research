@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Many pins](../branches/a-physical-request-through-many-pins-and-mixed-parity-proofs.md) gives a direct physical false request with adaptive local tests. [Lean](../lean/JoiningTwoProbesOnTriangleWitnesses.lean) joins two probe proofs. [The public receiver](../experiments/reading_triangle_components_before_a_physical_pin.py) finds one raw coordinate and both answers on the complete controls. [The finite matching comparison](../experiments/check_one_majority_bit_after_all_activation_names_are_scrambled.py) recovers the opposite choice on all four measured inputs, without materializing their ambient dimensions.
+
 [The noisy return comparison](../branches/the-cost-of-reversing-a-noisy-cubic-answer-at-every-cut.md) uses the actual receiver on each inverse send and both endpoint entropies. The loss after averaging ranks is bounded independently of the number of cuts. Family 885.
 
 Family 947. [Charging both kinds of totals on the ternary cover](../branches/what-it-costs-to-read-a-ternary-slope-on-a-signed-cover.md) verifies degree four at the same false literal on 585, 720 and 810 clauses. Either class of totals alone is insufficient for cubic rejection. The local table prevents growing entrance degree.
