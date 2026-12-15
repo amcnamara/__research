@@ -1,0 +1,13 @@
+{
+  "id": "rounding-many-active-laws-with-one-block-table",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a finite set of blocks J and a finite list I of nonnegative weights on those blocks, at density p in [0,1], choose a subset H of at most p * card J + card I + 1 blocks such that every row of weights retains at least fraction p. Use a dependence on the fractional coordinates preserving all the weighted sums and total size before rounding up. Apply to selecting one common table to hit a list of conditional active Fusion laws.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-full-circuit-reuse-beyond-the-affine-negation-bound",
+    "captured_at": "2026-12-15T23:00:37+00:00",
+    "head": "5f2a43ef815ed3f410d3685b49ecc41d9e593538"
+  }
+}
