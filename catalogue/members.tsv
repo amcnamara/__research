@@ -17455,3 +17455,8 @@ experiments/checking_the_actual_prefixes_on_a_single_alternating_tour.py	947
 lean/AlternatingChordPrefixes.lean	947
 decision/testing-signed-chord-minors-against-two-actual-arc-prefixes	947
 passage/58ee7957c55e0559	947
+experiments/one_link_or_two_interior_colours_on_a_single_tour.py	947
+lean/OneColourAtATernaryLink.lean	947
+branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md	947
+decision/testing-one-extra-product-on-a-single-ternary-circuit	947
+passage/b0adc5ff39d11666	947

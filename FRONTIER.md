@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:03 UTC · One link option or two interior readings
+
+[One link option or two interior readings](branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md) keeps four fixed readings in the growing case. A false trial on an unconditioned link would need an additional argument. In the two-reversal comparison, check whether a moving centre still permits affine transport of the option bits.
+
 ## December 15, 11:03 UTC · Rotation and the two chord prefixes
 
 [A full span is sufficient](branches/when-a-chord-minor-loses-the-requested-ternary-reading.md#sweeping-one-change). A deficient span can still distinguish every pair. Check whether three equal coefficients detect the missing direction after reversing a pair of links.

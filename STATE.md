@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:03 UTC · One link option or two interior readings
+
+[One link option or two interior readings](branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md) separates two ways of reaching cubic degree after a fixed prefix. The growing one-circuit examples keep only thirteen successful interior pairs and three successful links. Both signs gave verified words through 10,890 clauses. The printed refutation takes degree four.
+
 ## December 15, 11:03 UTC · Rotation and the two chord prefixes
 
 [Sweeping the first equality at each chord](branches/when-a-chord-minor-loses-the-requested-ternary-reading.md) separates every viable pair on simple single tours up to eleven cells. The first miss at twelve leaves a pair equal on the sweep despite 108 completions for each nonzero difference. Two changes recover all four viable misses through that order.

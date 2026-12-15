@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:03 UTC · One link option or two interior readings
+
+[One link option or two interior readings](branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md) suggests testing a squared link reading before restoring an entire square. The original exact-one rows already give that square from one retained option. A proof using this operation should include its cost when the centre varies with the word.
+
 ## December 15, 11:03 UTC · Rotation and the two chord prefixes
 
 [Carry the triangular prefix transformation](branches/when-a-chord-minor-loses-the-requested-ternary-reading.md#which-matrix-applies). Only the difference of the two tests is pure interlacement. On the 1,170 clauses even the singleton chord matrix with both restricted request rows fails. Trying all impulse columns after rotation gives verified words on both signs.

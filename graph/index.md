@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One link option or two interior readings](../branches/one-link-option-or-two-interior-colours-on-a-ternary-tour.md) on a single alternating circuit. With four prefix readings fixed, a cubic refutation needs two cell colours but just one option at any of three exterior links. Both alternative words lift.
+
 Family 947. [Sweep the first chord visits](../branches/when-a-chord-minor-loses-the-requested-ternary-reading.md) with a sharp pair obstruction at twelve cells.
 
 Family 947. [One late colour](../branches/one-late-colour-on-a-satisfiable-switch-prefix.md) compares circulation with a directed two-path demand on the same input. [Five-cell switch](../experiments/which_four_ternary_terminals_can_pass_a_colour.py) · [physical reader](../experiments/switches_for_a_late_third_colour_in_the_signed_clauses.py) · [three supplied witnesses](../experiments/a_known_word_before_asking_for_a_third_switch_colour.py) · [imbalance replay](../experiments/balancing_every_prescribed_colour_before_routing.py) · [Lean checks](../lean/FiveSquaresForASwitch.lean).
