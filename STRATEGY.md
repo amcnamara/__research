@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:05 UTC · How many colour totals must a proof use?
+
+[How many colour totals must a proof use?](branches/how-many-colour-totals-must-a-proof-use.md) Retire the closure of the requested holes with actual matching edges. Taking preimages in the first fixed permutation can isolate a pigeon. In the 15-site test closure and augmentation work on all 470 low-cardinality subsets.
+
 ## December 15, 09:04 UTC · Removing auxiliary zero pins from cubic matching
 
 [Try one anchor per table](branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md#reading-the-old-coordinates-after-mixing). All 7,776 initial placements against a planted copy leave only the full identity. Read fixed values, collapse binary links and recover the old colours by positions modulo three. The one-cover reader then works on both 82,620-clause torus signs.

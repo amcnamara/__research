@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:05 UTC · How many colour totals must a proof use?
+
+[How many colour totals must a proof use?](branches/how-many-colour-totals-must-a-proof-use.md) After giving both pure shores and all pair exclusions, fixed-degree polynomial calculus on two growing signed blocks needs linearly many individual colour totals. One dense sum gives a short proof. The true signed word still comes from the old public matching procedure.
+
 ## December 15, 09:04 UTC · Removing auxiliary zero pins from cubic matching
 
 [One frozen table for six zeros](branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md) makes each used ternary row cost 51 triples, with exactly one extension per solution. No nontrivial three-edge cut survives. Even with an embedded false trial the 6,120-option example passes the nonnegative and signed pair tests, fails at native degree three and resists printed degree three.

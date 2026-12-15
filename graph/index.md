@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [How many colour totals must a proof use?](../branches/how-many-colour-totals-must-a-proof-use.md) On two large switched blocks, a bounded-degree proof spends linear total support. One public aggregate suffices. The original three-element block already had three sufficient rows.
+
 Family 947. [Compile unpinned irreducible triples and read the hidden source](../branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md) by the overlap of a finite forced table.
 
 Family 885. [Fitting the hidden work directions](../branches/keeping-the-verifier-mixer-when-the-work-has-small-effective-rank.md) retains the verifier mixer and charges the fit and its inverse. [Signed checks](../experiments/keeping_the_verifier_mixer_when_the_work_has_small_effective_rank.py) include destructive cancellation and loss of all the accepted mass when success lies only in the omitted tail. [Lean](../lean/SampledWorkProjection.lean) verifies seven scalar estimates.

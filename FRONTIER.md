@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:05 UTC · How many colour totals must a proof use?
+
+[How many colour totals must a proof use?](branches/how-many-colour-totals-must-a-proof-use.md) A row support bound $b$ gives a tight order $`\lceil h/b\rceil`$ for the number of extra sums on two blocks of size $h$. Support alone leaves the cost of a specific dense family of aggregates undecided.
+
 ## December 15, 09:04 UTC · Removing auxiliary zero pins from cubic matching
 
 [The unpinned reduction](branches/an-unpinned-cubic-prism-with-a-readable-exact-cover.md#no-external-pins-in-the-decision-call) still has recognizable finite tables. It removes the need for a separate pinned decision primitive on nested cuts. Arbitrary irreducible positive ternary choices remain, including an unknown original order when repetitions obscure the colour tags.

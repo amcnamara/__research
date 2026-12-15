@@ -17001,3 +17001,9 @@ experiments/solving_the_three_hidden_trials_on_the_unpinned_prism.py	947
 lean/RoundingAnAuxiliaryPrismCut.lean	947
 decision/removing-the-auxiliary-zero-pins-from-the-cubic-prism	947
 passage/ab952f680dc33f68	947
+experiments/importing_individual_totals_on_a_signed_cubic_colour_pin.py	947
+experiments/comparing_the_unimported_coefficients_of_a_signed_colour_cut.py	947
+lean/PayingForImportedHoleRows.lean	947
+branches/how-many-colour-totals-must-a-proof-use.md	947
+decision/count-the-colour-totalities-used-throughout-a-signed-refutation	947
+passage/a6637359f1d9e118	947
