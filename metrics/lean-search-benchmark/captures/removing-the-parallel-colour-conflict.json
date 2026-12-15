@@ -1,0 +1,13 @@
+{
+  "id": "removing-the-parallel-colour-conflict",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "{σ K : Type} [Field K] {S : Set (MvPolynomial σ K)}\n{p q r b c d : MvPolynomial σ K}\n(aff : p ∈ Submodule.span K (insert 1 (Set.range X)))\n(top : FormalAffinePC.Der S 2 (b+c+d-1))\n(rest : FormalAffinePC.Der S 2 (r+q+d-1))\n(own : FormalAffinePC.Der S 2 (p*r))\n(same : FormalAffinePC.Der S 2 (p*c))\n(remote : FormalAffinePC.Der S 2 (p*q)) : FormalAffinePC.Der S 2 (p*b)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/refuting-an-internal-colour-when-every-exterior-value-lifts",
+    "captured_at": "2026-12-15T12:33:57+00:00",
+    "head": "5a68145a3824c21e7a0ec21273ba583abf3034c8"
+  }
+}
