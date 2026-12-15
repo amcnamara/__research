@@ -17199,3 +17199,8 @@ experiments/two_transverse_lines_after_an_unbalanced_opening.py	947
 lean/TernaryDifferenceThroughAnOpenCirculant.lean	947
 decision/testing-the-opposite-reading-on-one-opened-unbalanced-square-block	947
 passage/607344fb00b82498	947
+branches/alternating-matrix-words-give-local-signs-near-unit-bias.md	885
+experiments/returning_along_alternating_matrix_words_in_a_quantum_xor_game.py	885
+lean/AlternatingCornerGain.lean	885
+decision/alternating-matrix-words-give-local-signs-near-unit-bias	885
+passage/24c1d35eb1a9cf36	885

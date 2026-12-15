@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Alternating matrix words](../branches/alternating-matrix-words-give-local-signs-near-unit-bias.md) replace the qualitative discrepancy threshold by a dimension-free finite estimate on the original local spaces. The proof uses both row and column bounds on each list. Family 885.
+
 Family 947. [Construct five ternary terminal pairs](../branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md) and pass the exact zero indicator across a growing circulant.
 
 Family 885. [Capped cubic exchange](../branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md), [four-wire charges and the two-copy experiment](../experiments/an_and_query_inside_the_noisy_cubic_return.py), [orbit mass and information ledger](../lean/CappedCubicAND.lean). The paid mixture has weight at least $`21/128`$ at every used cut.

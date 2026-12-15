@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:58 UTC · A finite bound for local signs near unit quantum XOR bias
+
+[Alternating matrix words](branches/alternating-matrix-words-give-local-signs-near-unit-bias.md) give an explicit dimension-independent estimate for the remaining near-unit quantum XOR comparison. With common-list bias at least $`1-\delta`$, unentangled local signs lose at most $`\exp(-\Omega(\sqrt{\ln(1/\delta)}))`$ as the gap tends to zero. This independently checks the tracial argument.
+
 ## December 15, 09:57 UTC · Five terminal pairs after opening a square network
 
 [Two transverse lines of ternary readings](branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md) give five guaranteed terminal pairs when the remaining graph is unbalanced. The bound is sharp on arbitrarily large simple four-edge-connected contractions. One prescribed end can force a single opposite reading. Both 8,910-clause signs have two covers at the viable choice and none at either other choice.

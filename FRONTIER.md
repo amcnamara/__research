@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:58 UTC · A finite bound for local signs near unit quantum XOR bias
+
+[Alternating matrix words](branches/alternating-matrix-words-give-local-signs-near-unit-bias.md) still require a path length that grows when the missing mass shrinks. A single shift hits only at length 65 with initial deficit $`1/65`$. A power bound would require controlling the accumulation of discrepancy across successive improvements or bypassing those steps.
+
 ## December 15, 09:57 UTC · Five terminal pairs after opening a square network
 
 [The five guaranteed pairs](branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md) can omit a compatible request with 821 lifts at 1,440 clauses. The earlier cut method repairs that example. Large unbalanced pieces beyond a bounded interface may still require singular line choices.

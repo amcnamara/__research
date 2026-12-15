@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:58 UTC · A finite bound for local signs near unit quantum XOR bias
+
+[Alternating matrix words](branches/alternating-matrix-words-give-local-signs-near-unit-bias.md) can be combined in a single signed sum. Keep both adjoint discrepancies on the same purification. Sum the squares over all indices before applying a singular-value cutoff. The number of words affects enumeration time but does not multiply the error.
+
 ## December 15, 09:57 UTC · Five terminal pairs after opening a square network
 
 [Compute the second line](branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md#two-guaranteed-lines) by closing the link with the slope of the first and varying the shift. On the two-step circulant recover the public order and carry at most six readings to compute the full table.
