@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:34 UTC · Choosing the second parity on the four stopping laws
+
+[The second parity decision](branches/choosing-the-second-parity-on-the-four-stopping-laws.md) checks the transfer of Razborov’s exact-size distribution by a common permutation after padding. Stop before an unaffordable reply. With arbitrary activations the four sublinear-budget limits still hold. The finite advantage leaves general polynomial-time search open.
+
 ## December 15, 07:33 UTC · Can the public names index harder monotone formulas?
 
 [Independent permission tests](branches/higher-degree-queries-at-a-single-forced-choice.md) require only positive witnesses in the two halves. Sherstov’s [Theorem 4.15](https://web.cs.ucla.edu/~sherstov/pdf/adeg-dnf-stoc22.pdf#page=53) supplies harder monotone formulas in the communication model. Can a small public layout verify one term from each family without listing all terms in auxiliary names? Include the signed placement, uniformity and the raw cost of the first successful operation.

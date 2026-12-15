@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:34 UTC · Choosing the second parity on the four stopping laws
+
+[The second parity decision](branches/choosing-the-second-parity-on-the-four-stopping-laws.md) prices the decision to continue after one reply on the four fixed-size laws. At two-thirds accuracy an early bit on either unconstrained law can reach $11/12$ separately. The sharp common rate is $8/9$. Reserve this finite calculation for the specified two-subset support.
+
 ## December 15, 07:33 UTC · Charge the endpoint at which search is cheap
 
 [Truncate the intermediate experiment](branches/higher-degree-queries-at-a-single-forced-choice.md#charging-the-starting-corner) where its mass first exceeds twice the starting mass. With the minimum-cost transcript bound of Ben-David and Blais this prices both edges from a single forced endpoint, including prefixes of zero starting mass. For a new public choice, seek a short positive certificate on each side independently.

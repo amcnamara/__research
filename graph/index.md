@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The second parity decision](../branches/choosing-the-second-parity-on-the-four-stopping-laws.md) verifies the four public stopping laws by number, giving the exact early-return region after one parity and the adaptive gap for two queries. The finite optimization requires the prescribed bank sizes and intersection promise.
+
 Family 947. [Four stopping costs for higher-degree probes](../branches/higher-degree-queries-at-a-single-forced-choice.md). Proper histograms can agree while both forced outcomes occur. One higher-degree reply escapes the classical query lower bound.
 
 Family 885. [Dependent signed triggers](../branches/coupling-dependent-reveal-sets-to-a-verified-signed-output.md) admit exact controlled preparation precisely under a logarithmic capacity cut condition. The [acquired rational factors](../experiments/coupling_dependent_reveal_sets_to_a_verified_signed_output.py) on a ring split 106 controls between real targets. [Lean](../lean/SignedTriggerSplit.lean) checks the conditional branch weights used in both directions.

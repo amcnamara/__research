@@ -16703,3 +16703,9 @@ lean/PrivateActivationOwners.lean	947
 experiments/compare_unrestricted_quadratics_on_private_activation_slots.py	947
 decision/pricing-higher-degree-activation-reads-on-a-forced-public-choice	947
 passage/92a96b270d21d525	947
+branches/choosing-the-second-parity-on-the-four-stopping-laws.md	947
+experiments/testing_the_first_response_on_numbered_clause_offsets.py	947
+experiments/choosing_the_second_parity_on_the_four_stopping_laws.py	947
+lean/EarlyReturnsAfterOneParity.lean	947
+decision/choosing-the-second-parity-on-the-four-stopping-laws	947
+passage/045f8e4606de7ad3	947

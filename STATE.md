@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:34 UTC · Choosing the second parity on the four stopping laws
+
+[The second parity decision](branches/choosing-the-second-parity-on-the-four-stopping-laws.md) confirms both signs on 1280 settings of the public shortcut. One extra active clause reverses its answer while seven or twelve forced words survive. At eight addresses per half, fixed two-query accuracy $37/56$ rises to $39/56$ when the second parity depends on the first reply.
+
 ## December 15, 07:33 UTC · Quadratic access to an extending bit
 
 [Three permission lists](branches/higher-degree-queries-at-a-single-forced-choice.md) force $`\Omega((n-h)^{3/2})`$ expected adaptive quadratic replies on each forced, dead or flexible law, at two-thirds correctness on the forced cases. Here $h$ of the $n$ names are fixed. Even all pairwise pattern counts per block may be known. A cubic reply works on the same laws. Its ordinary evaluation can scan the public input.
