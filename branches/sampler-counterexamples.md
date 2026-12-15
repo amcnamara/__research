@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A rare list of actual positions](acquiring-count-advice-before-the-public-history.md#what-changes-when-locations-can-be-sent) serves all counts through any fixed constant with sender cost of order at most $`T\sqrt q`$ in the sparse regime. A message conveying the count alone can require order $`Tq^{3/2}`$ even on two such levels.
+
 [The two forbidden matching subsets](when-every-shorter-list-of-ternary-readings-extends.md) have size $`n/2-O(\sqrt n)`$ with all pairs attainable. Different successful lists force independent pattern bits in disjoint groups of eight columns, so polynomially many predetermined patterns with sublinear changes cannot cover all successful lists.
 
 [The zero and unit words](turning-a-noisy-parity-direction-into-one-passive-answer.md#the-square-root-rank-can-be-necessary-for-these-views) on $r$ active names have full-rank overlap only $`2^{-r(r+2)}`$ at the first fitting width. At $`r=\lfloor\sqrt{\log_2 n}\rfloor`$ the diagonal reply still has inverse-polynomial agreement, while every tested view with fewer fixed columns has fair labels.
