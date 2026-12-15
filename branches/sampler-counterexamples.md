@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One mask record per fresh hash](extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md#a-growing-family-misses-every-decodable-tag) gives two ways to encode identical measured answers. A mixture of deterministic tables produces valid tags. Pure square-root probabilities can give no decodable tag under the same Hadamard read even at forced correlation approaching $0.1078127$.
+
 [The first triple](which-three-reversed-ternary-values-must-stay-nonzero.md) can have equal nonzero readings while another minimum switching exposes a zero on the same physical word. A separate 720-clause trial forces the equal case in every switching of minimum size.
 
 [A shared quantum position](playing-two-maximally-entangled-questions-from-short-gates.md) suffices to implement both limiting bias values to inverse-polynomial loss from unitary gate lists acting on one side. Both parties keep every failed phase comparison in the score.
