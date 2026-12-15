@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:52 UTC · Preserve the two signs of a shared name
+
+[Paths of products](branches/bisection-at-one-lost-dimension-of-the-parity-products.md#making-a-path-indivisible) let an old monomial carry two independent directions while costing only one name per part. The exact minima on two measured lists are $16$ and $17$. Removing shifts changes them to $6$ and $26$. A supplied common line leaves the assignment of the quotient factors unresolved.
+
 ## December 15, 12:52 UTC · Charge a drop in occupancy
 
 [Put one unique satisfiability source behind each possible bucket of each map](branches/the-harmonic-cost-of-thinning-a-small-witness-set.md#excluding-a-bucket-after-the-circuit-has-been-seen). Choose one right side per round after the filter sees the whole positive graph. Each live word is deleted with the same probability. Charging the harmonic sum of the score gives an upper bound even with arbitrary dependencies. Use pairwise independence only on the entire tag domain or in the direct sampler. Adjust depth zero for small starting sets.

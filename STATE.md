@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:52 UTC · One lost rank dimension can encode bisection
+
+[The exact order test](branches/bisection-at-one-lost-dimension-of-the-parity-products.md) on paired lists is NP-complete at allowance one and unrestricted order. Hardness survives the mixed quadratic print with one hidden deletion, a visible solution and rank one at every cut of a supplied tree. Zero affine rank gives a polynomial test, including all readings admitting zero hidden deletions.
+
 ## December 15, 12:52 UTC · A sharp conditional threshold with few witnesses
 
 [Deleting rare buckets](branches/the-harmonic-cost-of-thinning-a-small-witness-set.md) gives leading probabilities $1/\ln M$ for isolating a word and $2/\log_2 M$ for forcing a fresh odd-power parity when the nonzero count is at most $M$, a fixed positive power of the description length. A polynomial-size circuit-dependent improvement by any constant factor above one across all these inputs implies $\mathrm{NP}\subseteq\mathrm{P/poly}$. There is no affine promise here. No forced-bit reader or uniform implication follows.

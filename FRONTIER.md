@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:52 UTC · Bypassing the exact order test
+
+[The bisection construction](branches/bisection-at-one-lost-dimension-of-the-parity-products.md#realizing-the-list-with-one-hidden-deletion) lifts the all-zero old word. Can a reader with small hidden deletion budget exploit one-dimensional cuts to find a physical word or exclusion even when exact order recognition is expensive? Test changed signs and actual pins, including the earlier visible controls.
+
 ## December 15, 12:52 UTC · From harmonic thinning to answering the mask
 
 [Slow deletion](branches/the-harmonic-cost-of-thinning-a-small-witness-set.md) prices forcing and isolation separately. Any argument about finding the forced sign must also account for cases with several surviving words and the sampling distribution on dead ones. Seek a transfer to a public reader or a new regime where the regional statistic can be tested efficiently. Test the affine promise independently because the bucket graph can be nonlinear.

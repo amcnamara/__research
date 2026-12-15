@@ -17871,3 +17871,9 @@ experiments/harmonic_witness_deletion.py	947
 lean/HarmonicWitnessDeletion.lean	947
 decision/matching-the-harmonic-price-of-isolation-on-small-witness-sets	947
 passage/e9b59d2e0b722de7	947
+branches/bisection-at-one-lost-dimension-of-the-parity-products.md	947
+experiments/one_rank_dimension_on_graphic_parity_names.py	947
+experiments/check_bisections_of_path_products_on_mixed_equations.py	947
+lean/OneLostDimensionOnBisectionPaths.lean	947
+decision/testing-unbounded-physical-order-at-one-lost-parity-dimension	947
+passage/4fd2070f9df13239	947
