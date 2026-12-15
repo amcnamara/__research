@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One horizontal choice through many vertical choices](../branches/crossing-two-independent-readings-on-one-ternary-strip.md). The final wire agrees even when cut. Fixed boundary pairs followed by horizontal bridges give a public witness with at most five free matching values per piece.
+
 [Forecasting the verifier's private tape](../branches/forecasting-the-private-tape-from-a-simulated-view.md) gives a uniform $`\mathrm{BPP}`$ decision under [joint posterior sampling](../branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) for private-coin honest-verifier arguments at a fixed gap above the simulation error. Family 947.
 
 Family 947. [Two copied ternary pairs interact across four columns](../branches/which-two-copied-ternary-choices-can-interact.md). The relation omits one joint choice and cannot enforce a nonconstant function on all three trits.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 14:08 UTC · Check the actual return before composing choices
+
+[Open the last returning wire](branches/crossing-two-independent-readings-on-one-ternary-strip.md#the-three-visits) and compute its two endpoints independently. The end groups narrow the vertical pair to equal nonzero trits, forcing both ordered horizontal readings. For constructing a word, first split at forced pairs and then propagate both trits on each remaining horizontal bridge.
+
 ## December 15, 14:07 UTC · A bounded test for the private verifier tape
 
 [Forecasting the verifier's private tape](branches/forecasting-the-private-tape-from-a-simulated-view.md) charges the appended private tape once by multiplying empirical verifier forecasts, with each prefix evaluated using a separate simulator circuit. Testing the score on accepting views and clipping their next sampling weights requires a number of nested sampler constructions controlled by the fixed gap. A real-view sampler is unnecessary.

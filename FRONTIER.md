@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 14:08 UTC · When the crossing still separates
+
+[An arbitrary number of independent crossings](branches/crossing-two-independent-readings-on-one-ternary-strip.md#public-reconstruction-by-horizontal-bridges) can lie along one strand with only five missing links per piece after cutting bridges. A reduction from an arbitrary formula would still need a way to make those choices interact under the same displacement without retaining this decomposition. Neither hardness nor a general extension rule follows from the crossings.
+
 ## December 15, 14:07 UTC · A bounded test for the private verifier tape
 
 [Forecasting the verifier's private tape](branches/forecasting-the-private-tape-from-a-simulated-view.md) uses a fixed number of nested samplers and tries every resulting schedule. A shrinking gap in $`c-\epsilon-s`$ with substantial simulation error can make both costs superpolynomial. Preserve uniformity against tests depending on the whole instance. The conditional argument supplies no filter on the original equations.

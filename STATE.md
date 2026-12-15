@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 14:08 UTC · Independent choices through one ternary strip
+
+[Three visits to one strip](branches/crossing-two-independent-readings-on-one-ternary-strip.md) carry a horizontal bit across any number of independent vertical bits with a common set of matching pins. The two returning groups eliminate every unwanted exit of the central four columns. Equality of the ends follows even before the last wire is closed. Cutting horizontal bridges leaves at most five unknown matching values per piece, so these instances have a polynomial witness algorithm.
+
 ## December 15, 14:07 UTC · A bounded test for the private verifier tape
 
 [Forecasting the verifier's private tape](branches/forecasting-the-private-tape-from-a-simulated-view.md) shows what the [uniform sampling hypothesis](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) would buy for classical private-coin arguments with polynomially many rounds. With completeness $c$, computational soundness $s$ and uniform honest-view simulation error $`\epsilon`$, any fixed positive $`c-\epsilon-s`$ suffices for $`\mathrm{BPP}`$. Negligible error permits inverse-polynomial $`c-s`$. The hypothesis and worst-case witness problem remain open.

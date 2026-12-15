@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The four central columns of a ternary crossing](crossing-two-independent-readings-on-one-ternary-strip.md#the-three-visits) allow an unwanted exit for each possible input. Two groups on the actual return eliminate all such exits. In the resulting chain the exponential number of input choices coexists with an efficient reconstruction by bridges.
+
 [A classical search before the hash](buying-the-public-hash-signal-with-only-classical-probes.md#the-address-arm) can save a square root of the number of public widths by sending one found word on a separate arm. On 1,680 five-subsets with a zero quadruple, the choices of that word have different probabilities of surviving a forced question. A lower bound using the complete transcript must allow adaptive selection.
 
 [An ordered state lost in its sum](filling-many-holes-on-a-single-ternary-strip.md#a-family-with-growing-width-after-retaining-the-pins) forces any selected trit by closing an odd cycle. On the same signed layouts the coarser table retaining only horizontal sums accepts all three readings.

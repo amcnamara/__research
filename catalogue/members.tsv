@@ -18129,3 +18129,10 @@ lean/PrivateTapeLogLoss.lean	947
 lean/PrivateTapeClippedTest.lean	947
 decision/forecasting-the-private-tape-from-a-simulated-view	947
 passage/ec0996291a88cd82	947
+branches/crossing-two-independent-readings-on-one-ternary-strip.md	947
+experiments/reading_a_ternary_strip_through_horizontal_bridges.py	947
+experiments/checking_two_crossing_readings_on_a_ternary_strip.py	947
+experiments/checking_unassisted_four_column_crossings.cpp	947
+lean/TwoIndependentStripReadings.lean	947
+decision/crossing-two-independent-choices-on-one-ternary-strip	947
+passage/ad9383906896420a	947
