@@ -1,0 +1,13 @@
+{
+  "id": "signed-two-versus-one-failure-gram",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For scalar amplitudes e,x,y,z,h on the empty, first, second, both and opposite reports, prove 3(9(h−e)^2+9(x−e)^2+9(y−e)^2+3(z−e)^2+3(x−h)^2+3(y−h)^2+(z−h)^2) ≤ 171e²+57x²+57y²+19z²+57h² by its exact sum of squares, and certify the conditional charge 509/1024 and equality on complex scalar phases.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-a-signed-witness-from-the-failure-pattern-alone",
+    "captured_at": "2026-12-15T07:35:50+00:00",
+    "head": "1ef06de81ca28b70ba5be2f2aae2f7dbec0fff87"
+  }
+}
