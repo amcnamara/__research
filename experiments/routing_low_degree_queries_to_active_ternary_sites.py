@@ -55,6 +55,10 @@ class Missing(Exception):
     """One more input of a local function is needed."""
 
 
+class ImpossibleTrace(Exception):
+    """A formal input tuple cannot describe a legal word."""
+
+
 def product_test(tests):
     """Polynomial for the indicator that every requested value is attained.
 
@@ -93,6 +97,10 @@ def terms(query, equations, tape):
             try:
                 value = query(ask)
                 good = prod(value(i) for i in names)
+            except ImpossibleTrace:
+                # No parameter completing this transcript is accepted by
+                # the carrier constraints. Do not try to index an empty list.
+                continue
             except Missing as e:
                 (j,) = e.args
                 stack.extend(token | {j: b} for b in tape[j])

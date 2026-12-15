@@ -188,6 +188,26 @@ def raw(seed):
     S = Strip(R, fixed)
     U = Frontier([], {}, {})
     signedA, signedB = map(tr, (L[0][1], L[2][1]))
+    # The formal query enumerates every residue. The zero linear form
+    # takes only the first. Either fictitious choice would leave the
+    # positive row without a flag history.
+    i = next(
+        v
+        for v, name in R.names.items()
+        if S.by[S.edge[S.link[name]][0]][1:] == ("E", 1, 0)
+    )
+    tape = S.tape | {("sum", 0): range(3)}
+    target = S.recover((1, 1, 0).__getitem__, lambda key: 0)[i]
+
+    def trial(ask):
+        b = (int(ask(("sum", 0)) == 0), 1, 0)
+        word = S.reader(b.__getitem__, ask)
+        return lambda v: int(word(v) == target)
+
+    P = terms(trial, {(i,): 1}, tape)
+    assert P and all((("sum", 0), 0) in r for r in P)
+    assert forward(P, {0: {}}, 3, tape, U) is not False
+    print("impossible flag histories skipped", seed, flush=True)
     f = {(abs(a),): 1 if a > 0 else -1 for a in (signedA, signedB)}
     const = sum(a < 0 for a in (signedA, signedB))
     count = 0

@@ -17,7 +17,11 @@ from programming_a_single_ternary_strip_by_matching_requests import prescribe, v
 from recovering_the_clause_matrix_of_a_single_ternary_strip import recover
 from releasing_one_vertex_of_a_programmed_matching import valid
 from retaining_a_matching_of_requested_ternary_colours import step
-from routing_low_degree_queries_to_active_ternary_sites import blocks, cost
+from routing_low_degree_queries_to_active_ternary_sites import (
+    ImpossibleTrace,
+    blocks,
+    cost,
+)
 
 
 def layout(P):
@@ -227,7 +231,8 @@ class Strip:
 
     def reader(self, bit, ask):
         def choose(k, L):
-            assert L
+            if not L:
+                raise ImpossibleTrace(k)
             return L[0] if len(L) == 1 else L[ask(k) % len(L)]
 
         @cache
