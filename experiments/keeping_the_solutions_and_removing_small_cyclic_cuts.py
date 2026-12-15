@@ -184,7 +184,9 @@ def compare(tied):
 
 
 if __name__ == "__main__":
+    # The first unfiltered shuffle keeps the answers but has a short cycle.
+    labels, bad = compile_gate(1)
+    assert girth(graph(len(labels), bad)) == 6
+    assert check_words(labels, bad, False)[1, 1] == 1
     compare(True)
     compare(False)
-
-

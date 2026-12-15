@@ -1,0 +1,13 @@
+{
+  "id": "cubic-matching-expander-cut",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a cubic graph partitioned into bounded connected clusters, show the boundary of any set controls its size or its complement via a directed expander whose arcs lift to distinct links. For small cuts show the common majority on a punctured transitive graph and planted matching core using large bundles. Verify the exact-one Boolean gate, including uniqueness of the extension and conservation at every failed original clause.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth",
+    "captured_at": "2026-12-15T08:57:39+00:00",
+    "head": "5617bdb6c2de4161c213f6a2b7e62224deb29a51"
+  }
+}
