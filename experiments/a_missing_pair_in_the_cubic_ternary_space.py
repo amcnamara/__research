@@ -105,11 +105,11 @@ def split(P,n,d):
 
 class Piece:
     """Keep global edge names, expose one local label at each cut."""
-    def __init__(self,E,S,pins=()):
+    def __init__(self,E,S,pins=(),*,terminal_count=2):
         S = sorted(S)
         edges = [e for e,(u,v,_) in enumerate(E) if u in S or v in S]
         self.ends = [e for e in edges if any(a not in S for a in E[e][:2])]
-        assert len(self.ends)==2
+        assert len(self.ends)==terminal_count
         self.vars = {t:i for i,t in enumerate(t for e in edges for t in E[e][2].values())}
         A = {u:[] for u in S}
         for e in edges:

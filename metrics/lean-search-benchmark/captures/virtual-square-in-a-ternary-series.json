@@ -1,0 +1,13 @@
+{
+  "id": "virtual-square-in-a-ternary-series",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In formal polynomial calculus with affine p,q,D,h and derivable p*q=0, D=q*q-p*p, p^3=p, q^3=q, show D*p=-p, D*q=q, D*D=p*p+q*q at cap three, and prove (h+1-p-q+D)^2=h^2+1+4*q^2-4*q+2*h-2*h*p-2*h*q+2*h*D preserving the cap.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/transporting-a-failed-first-split-across-six-terminal-ternary-pieces",
+    "captured_at": "2026-12-15T10:37:52+00:00",
+    "head": "178170ec6447391d9148fa6f277bfac01930d18e"
+  }
+}
