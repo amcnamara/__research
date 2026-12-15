@@ -1,0 +1,13 @@
+{
+  "id": "freezing-symmetric-pair-tables",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "M B = 0, B.transpose = B, K M + U H = I over a commutative ring. Deduce B = U (H B H.transpose) U.transpose. When the same-row restrictions of U Z U.transpose separate symmetric Z, a feasible same-row-zero B vanishes.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-frozen-variables-and-cuts-in-the-prescribed-girth-transfer",
+    "captured_at": "2026-12-15T08:38:47+00:00",
+    "head": "6073aa8dc296690adaf5a3a0d8f5fd715cd6cefb"
+  }
+}
