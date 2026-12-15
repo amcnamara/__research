@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [A small verified transition](../branches/preserving-a-verified-report-phase-through-a-low-rank-transition.md) suffices for a common rule with no mixer queries before its final use. [The checker](../experiments/preserving_a_verified_report_phase_through_a_low_rank_transition.py) tests both hidden signs, cancellation, finite coherent estimates and a partition charging rare label groups. [Lean](../lean/VerifiedTransitionBudget.lean) checks the scalar budgets and finite averaging step.
+
 [Select a cover after two path disagreements](../branches/choosing-a-cover-when-two-open-paths-cancel.md) by restoring the repeated colour first. The residual with three distinct prescriptions embeds back into one public literal.
 
 Family 947. [The geometric weight bound](../branches/the-geometric-mean-of-two-late-query-weights-with-advice.md) survives arbitrary retained information below a constant times $`r\beta^2`$. The proof uses independent payloads and no cloning. Both same-sign and opposite-sign controls fail if one omits the associated correction.

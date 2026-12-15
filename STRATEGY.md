@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:15 UTC · Compare amplitudes against a successful direction only in the proof
+
+[Truncating on the right](branches/preserving-a-verified-report-phase-through-a-low-rank-transition.md#charge-an-operator-error-on-the-input) charges operator error on the initial work via the known Frobenius norm of the successful pullback. Projected lengths are needed in the phase calculation on the signed control. No access to the successful direction is used. The price depends on the singular tail relative to the trace.
+
 ## December 15, 09:14 UTC · Occupy each exposed colour on the correct side
 
 [Reattach the fixed endpoints](branches/choosing-a-cover-when-two-open-paths-cancel.md) in arbitrary pairs of equal colours across opposite shores. One matching containing the repeated colour leaves at most one edge to orient on the even circles. In the distinct case charge the three actual edge indices. Crossing two right endpoints encodes the whole remaining task in one signed literal.

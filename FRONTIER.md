@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:15 UTC · Charge what the verifier reveals during learning
+
+[A single phase rule across a partition](branches/preserving-a-verified-report-phase-through-a-low-rank-transition.md#exact-cost-of-one-rule-across-a-partition-of-mixers) can lose an extra factor $p$ on the original signed test. The public control bits identify the optimal group there. For general mixers the open comparison is whether paid verification on fresh samples recovers this factor without being given a successful state. Retain all failed training events.
+
 ## December 15, 09:14 UTC · When three colours are prescribed separately
 
 [The public two-path reader](branches/choosing-a-cover-when-two-open-paths-cancel.md) leaves three different colours on three specified edges. Disjoint alternating paths, independent class matchings and the right charge do not suffice on the 225-clause example. Check simultaneous extension on the same edge occurrences. Beyond boundedly many exceptional transports seek a direct public inference on a growing core.

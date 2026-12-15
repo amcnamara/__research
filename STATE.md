@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:15 UTC · Wide input and accepted work can have a small transition
+
+[A common phase rule](branches/preserving-a-verified-report-phase-through-a-low-rank-transition.md) preserves at least $`p^2/(131072r)`$ raw verification if the transition from preparation to its normalized successful pullback has singular tail at most $`\sqrt p/4`$ past rank $r$. The rule uses no information about the mixer before the final call. Its first circuit and inverse are supplied. Both individual work states can have exponentially broad tails.
+
 ## December 15, 09:14 UTC · Closing two paths by matching the repeated colour
 
 [One repeated prescription](branches/choosing-a-cover-when-two-open-paths-cancel.md) gives a public word on eight signed torus trials where total parity had allowed conflicting paths. With three exceptional edges including the request, the remaining operation is equivalent to prescribing three distinct colours in a cubic bipartite multigraph. A positive alternating linkage can leave no possible third matching.
