@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [How much one revealed address saves](../branches/buying-the-public-hash-signal-with-only-classical-probes.md). [Adaptive transcripts and both costs](../experiments/buying_the_public_hash_signal_with_only_classical_probes.py) and [exceptional sets with too many zero quadruples](../lean/ClassicalHashTranscripts.lean).
+
 Family 947. [Independent matching readings across ternary strips](../branches/how-many-ternary-readings-can-cross-the-same-strip.md). A single late trit distinguishes the strings.
 
 Family 947. [Many unassigned entries on one ternary cycle](../branches/filling-many-holes-on-a-single-ternary-strip.md). An 81-state table uses a common choice on two sections and closes with the states exchanged. Scattered openings can instead give partial bijections on a growing grid.

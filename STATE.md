@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:53 UTC · The price of showing the reader a marked address
+
+[Classical probes before the hash](branches/buying-the-public-hash-signal-with-only-classical-probes.md) cost order $`N\min(1,2^{(3d-H)/2})`$ for a count message at growing $`H=\log_2(N/T^2)`$ with $`q=2^d`$ widths. A separate arm transmitting one actual location attains order $`N\min(2^{d-H/2},2^{-H/4})`$. Even the entire classical transcript needs that much to preserve both receiver budgets and a constant fraction of the informed verified score at all counts. This is a hidden membership bound.
+
 ## December 15, 13:53 UTC · Independent ternary pairs across strips
 
 [One later signed request can distinguish earlier strings](branches/how-many-ternary-readings-can-cross-the-same-strip.md). Even at total zero there are exponentially many strings. A direct reader separates them at determined horizontal states.

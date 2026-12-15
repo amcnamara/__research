@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:53 UTC · Test discoveries at the count where both prices meet
+
+[Keep the marked address fixed](branches/buying-the-public-hash-signal-with-only-classical-probes.md#a-discovered-mark-must-still-survive) while removing one point per zero quadruple. Four-wise independence then limits the probability that the address survives a forced test. After revealing an adaptive classical transcript use the uniform posterior on the unseen domain. Only short all-zero transcripts have to pay across two counts.
+
 ## December 15, 13:53 UTC · Independent ternary pairs across strips
 
 [Cut each strip at determined horizontal pairs](branches/how-many-ternary-readings-can-cross-the-same-strip.md#a-direct-completion-from-the-public-clauses). At most four open trits per segment and two neighbouring segments suffice for a linear traversal after acquisition.

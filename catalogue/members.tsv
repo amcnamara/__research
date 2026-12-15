@@ -18094,3 +18094,8 @@ lean/ParallelTernaryReadings.lean	947
 experiments/transmitting_many_requested_ternary_options_between_strips.py	947
 decision/transmitting-independent-ternary-choices-between-long-strips	947
 passage/417ffdd4d50100c4	947
+branches/buying-the-public-hash-signal-with-only-classical-probes.md	947
+experiments/buying_the_public_hash_signal_with_only_classical_probes.py	947
+lean/ClassicalHashTranscripts.lean	947
+decision/buying-the-public-hash-signal-with-only-classical-probes	947
+passage/c61704016d23ce5a	947

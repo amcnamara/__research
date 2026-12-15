@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:53 UTC · Can a coherent sender gain more from location information?
+
+[The sharp transcript bound](branches/buying-the-public-hash-signal-with-only-classical-probes.md#short-transcripts-that-found-nothing) uses individual classical probes. For coherent probes the posterior after looking at the queried addresses can change the delivered state. The [count-only estimate](branches/acquiring-count-advice-before-the-public-history.md) permits such probes but excludes address information. Public signed inspection still bypasses hidden search on the small examples.
+
 ## December 15, 13:53 UTC · Independent ternary pairs across strips
 
 [Seven possible pairs propagate independently](branches/how-many-ternary-readings-can-cross-the-same-strip.md#a-matching-with-independent-pairs). The two reversals give three possibilities at the first position. Exact memory must distinguish the strings only when earlier requests are unavailable later.
