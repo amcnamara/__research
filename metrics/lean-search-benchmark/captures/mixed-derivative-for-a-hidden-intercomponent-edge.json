@@ -1,0 +1,13 @@
+{
+  "id": "mixed-derivative-for-a-hidden-intercomponent-edge",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A measured forbidden (true,false) function equals the binary XOR of reduced hidden products. On a square of two free bits each mixed summand depends only on those bits and vanishes on the three allowed combinations. Show one hidden summand always equals the measured forbidden corner via its mixed derivative, even if other summands vanish only in their mixed derivative.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-hidden-path-behind-a-measured-midpoint-split",
+    "captured_at": "2026-12-15T11:59:20+00:00",
+    "head": "1994db1b8bdf1b6e4f69185584be3cdb35edb1b8"
+  }
+}
