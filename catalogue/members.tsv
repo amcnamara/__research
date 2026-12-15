@@ -17489,3 +17489,8 @@ experiments/counting_forward_calls_with_cyclic_column_phases.py	885
 lean/CyclicColumnPhases.lean	885
 decision/counting-forward-calls-with-cyclic-column-phases	885
 passage/2811b0401c9659c6	885
+experiments/all_the_reference_splits_at_a_masked_cubic_turn.py	885
+experiments/reading_a_ternary_arc_when_two_negative_links_cancel.py	947
+experiments/testing_the_sum_of_three_rejoined_ternary_arcs.py	947
+experiments/turning_the_tagged_exchange_with_one_common_boundary.py	885
+lean/OneTrajectoryManyPhaseTests.lean	885
