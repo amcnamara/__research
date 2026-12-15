@@ -1,0 +1,13 @@
+{
+  "id": "conditioning-passive-parity",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Control the weighted appearance of a designated witness in a small hashed affine hull. Use the conditional variance after the designated hit and threshold at half the conditional mean. Convert the bound to a sum of squared Fourier weights applicable to a seed-independent parity predictor.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-independent-samples-of-forced-replies-with-the-activated-verifier-visible",
+    "captured_at": "2026-12-15T11:25:51+00:00",
+    "head": "2b250707d004c485aa8cf1adceba24df68c5d6f4"
+  }
+}
