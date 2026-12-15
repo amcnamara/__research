@@ -327,7 +327,7 @@ def plane(U, k, d, p, q, log):
     return points
 
 
-def signed(C, first, second, log=None):
+def signed(C, first, second, log=None, *, backend=plane):
     """Return a complete table of signed pairs or None outside the test.
     The two reversed tails have just three pairs, with a fixed sum.
     """
@@ -368,7 +368,7 @@ def signed(C, first, second, log=None):
                 if not all(R.values()):
                     continue
             else:
-                R = plane(U, k, d, Counter((g, h, e)), Counter((g, h, b)), log)
+                R = backend(U, k, d, Counter((g, h, e)), Counter((g, h, b)), log)
             if not R:
                 continue
             ans = {}
