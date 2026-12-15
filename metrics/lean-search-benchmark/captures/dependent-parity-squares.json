@@ -1,0 +1,13 @@
+{
+  "id": "dependent-parity-squares",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "def square (x h y a : Bool) : Bool :=\n  (!(x || h) || (y == a)) && (!(y || a) || (x == h))\n\ndef triangle (x y z h i j u v w : Bool) : Bool :=\n  square x h u w && square y i v (!w) && square z j u v\n\ntheorem sectionLaw (h i j : Bool) :\n    triangle h i j h i j ((!h) && i) i false = !(h && i && j) := by\n  revert h i j\n  decide\n\ntheorem projectionLaw (x y z h i j u v w : Bool) :\n    triangle x y z h i j u v w = true → (h && i && j) = false := by\n  revert x y z h i j u v w\n  decide",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-original-zero-after-all-affine-and-mandatory-selector-trials",
+    "captured_at": "2026-12-15T09:21:32+00:00",
+    "head": "45c6d8b7a50176aea3c7c2a6e7dcf7f01adad691"
+  }
+}
