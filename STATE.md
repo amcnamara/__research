@@ -4,6 +4,10 @@
 
 For [two arbitrary states at the first site](branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md) with root fidelity $`F\gt0`$, exact nonaborting correction costs $`\Theta(Fh^2)`$ receiver information when $`\log(1/F)=O(h)`$. Even with identical averaged inputs and advance information, two full rank pairs in dimension six give growing cost ratios. The protocol allows arbitrary exact local operations.
 
+## December 15, 09:27 UTC · Near-perfect quantum XOR games
+
+[Finite permutation strategies](branches/near-perfect-quantum-xor-games-from-two-matrix-bounds.md) carry a bias approaching one through both matrix relaxations in Regev and Vidick. The common-list bound uses maximally entangled strategies. The two-list bound permits arbitrary shared entanglement. For either comparison the bias loss is at most of order the relaxation loss times its logarithmic factor. A separate cubic correction keeps at least 63 percent of the relaxation bias throughout. The perfect commuting case gives perfect bias in the closure of finite-dimensional strategies, the implication singled out in Harris’s thesis. The construction does not require finite attainment at one.
+
 ## December 15, 09:26 UTC · Three prescribed colours
 
 [Conditional matching supports](branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md) rule out the 225, 360, 450 and 495 requests, including examples with joint fractional decompositions. One probe constructs both 270-clause words. Two possible end pairings suffice along any single unmarked square chain.

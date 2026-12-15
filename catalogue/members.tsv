@@ -17080,6 +17080,12 @@ experiments/testing_three_prescribed_colours_against_full_partitions.py	947
 lean/TwoOpenSquareBoundaryPairs.lean	947
 decision/separating-three-prescribed-edges-in-one-bipartite-cubic-colouring	947
 passage/28e62fe39e27d502	947
+branches/near-perfect-quantum-xor-games-from-two-matrix-bounds.md	885
+lean/SemicircleQuantumXor.lean	885
+experiments/rounding_two_lists_by_real_involutions.py	885
+experiments/pricing_the_linear_term_in_an_odd_semicircle_transform.py	885
+decision/rounding-near-perfect-quantum-xor-games-by-weighted-random-blocks	885
+passage/8c46c09541c6b7fa	885
 branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md	885
 lean/PrivateCubicLength.lean	885
 experiments/two_local_quantum_states_for_a_late_cubic_answer.py	885

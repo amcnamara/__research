@@ -4,6 +4,10 @@
 
 [Choose the input purifications](branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md#a-reference-split-that-keeps-the-purifier-outside-the-protocol) for the lower bound without handing out the reference. In the protocol use a fidelity preserving measurement and cap all privately chosen pass counts at $`2\lceil1/(2F)\rceil`$. Price the entropy of each mixed message even when a branch has stopped.
 
+## December 15, 09:27 UTC · Test the cost of approaching bias one
+
+Grant [the common and weighted rounding](branches/near-perfect-quantum-xor-games-from-two-matrix-bounds.md) as a working mathematical step. For a finite resource bound check the order of the two factors using noncommuting questions. For a simulation application, first make the row and column bounds on a single approximation approach one, then require the physical answer on the original reference. A bias comparison alone does not control local time or register size. Distinguish a new near-one estimate from an earlier constant-factor theorem or rounding an existing strategy.
+
 ## December 15, 09:26 UTC · Three prescribed colours
 
 [Check each forbidden alternating route](branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md#a-forced-path-and-its-conditional-version) against the union of perfect matchings even after requiring one more edge. Combine the surviving colours by binary clauses. Keep print recovery and exact small enumeration as separate checks.

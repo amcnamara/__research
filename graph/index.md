@@ -2,6 +2,8 @@
 
 Family 885. [Private lengths on one public clock](../branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md), [occupancy inequalities](../lean/PrivateCubicLength.lean) and [full density and wire checks](../experiments/two_local_quantum_states_for_a_late_cubic_answer.py). At $`z=1/1024`$, two six-dimensional pairs with common information $`0.99902343748`$ bits gave root fidelities $`0.00097821,0.03677194`$.
 
+Family 885. [Near-perfect quantum XOR games](../branches/near-perfect-quantum-xor-games-from-two-matrix-bounds.md) transfer both relaxations to physical suprema using [matched noncrossing pairs](../experiments/rounding_two_lists_by_real_involutions.py). A separate [integer calculation](../experiments/pricing_the_linear_term_in_an_odd_semicircle_transform.py) gives a 63 percent guarantee for every bias. [Scalar estimates](../lean/SemicircleQuantumXor.lean) control the error near one. The perfect commuting implication concerns closure.
+
 Family 947. [Probe the paths that separate three prescribed edge colours](../branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md) and combine all three palettes.
 
 Family 885. [Learning the work direction](../branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md) uses the paid two-preparation swap on the input and its flagged pullback. [The signed experiment](../experiments/paying_for_verifier_calls_to_learn_the_successful_report_directions.py) charges rare and impossible flags, noisy overlap training and every accepted output. [Lean](../lean/PaidTransitionFlags.lean) checks the retry inequality and raw probability calculation.

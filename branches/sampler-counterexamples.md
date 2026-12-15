@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Near-perfect quantum XOR rounding](near-perfect-quantum-xor-games-from-two-matrix-bounds.md) uses synchronized involutions, then a common state supplying all weights in the second relaxation. It gives a comparison for signed payoffs of trace norm at most one. No ability to find a satisfying assignment follows from a relaxation for two cooperating parties.
+
 [A matching linkage on a negative trial](choosing-a-cover-when-two-open-paths-cancel.md) can leave two vertices with the same unique available neighbour. Repeated-colour matching supplies a verified word on toroidal corrections despite two inconsistent open paths under another matching.
 
 [Choosing a phase before seeing the mixer](preserving-a-verified-report-phase-through-a-low-rank-transition.md#exact-cost-of-one-rule-across-a-partition-of-mixers) costs a further factor $p$ on the same connected signed verifier with original success $p$. A common randomized rule for all groups has worst verified success at most $`p^2/r`$, attained simultaneously. A rule reading the group flips from the public circuit attains $p/r$. Here $r$ is the rank of the reduced transition to the actual successful state. This limits a uniform conversion across mixers. It gives no hardness for the signed clauses alone.
