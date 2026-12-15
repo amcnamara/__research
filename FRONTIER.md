@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:58 UTC · Proof degree on ordered ternary strips
+
+[Proof degree on ordered ternary strips](branches/when-one-colour-indicator-reduces-the-degree-on-ordered-strips.md) gives an upper bound of $`1+\max(5+2b,3b)`$ for rejection after at most $b$ omissions per boundary once the reversed pair is fixed, including the cost of discharging that choice. Any further comparison needs a genuine cost beyond this bound or a loss of information when boundary data are compressed. Fixed length seven keeps bounded transverse width.
+
 ## December 15, 13:54 UTC · A joint comparison after the local squares stop
 
 [On the sheared pencil](branches/where-the-two-square-tests-stop-on-entangled-pencils.md#opposite-minimal-indices) the diagonal witness on each side is indefinite and their sum is positive off scalars. Can the joint payment be localized to a live position without multiplying the error by the number of active sites? Keep the two original Schmidt lists.

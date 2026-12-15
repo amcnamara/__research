@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:58 UTC · Proof degree on ordered ternary strips
+
+[Proof degree on ordered ternary strips](branches/when-one-colour-indicator-reduces-the-degree-on-ordered-strips.md) shows how to retain just the polynomials needed through a repeated segment. The projected two-column spaces survive every even repetition. Keep the square of the incoming upper horizontal on the first ordinary strip when the scalar calculation loses the answer. It is already the complement of an original option.
+
 ## December 15, 13:54 UTC · Preserve the algebra through the strongest square
 
 [Conjugate a maximal-rank square witness by its kernel vectors](branches/where-the-two-square-tests-stop-on-entangled-pencils.md#why-the-residual-space-can-stay-an-algebra) to keep the joint residual space multiplicatively closed. At a halt the left and right spanning columns can be different. Test the same physical coordinate jointly before pricing a wire.

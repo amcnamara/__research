@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:58 UTC · Proof degree on ordered ternary strips
+
+[Proof degree on ordered ternary strips](branches/when-one-colour-indicator-reduces-the-degree-on-ordered-strips.md) separates rejecting two proposed colours from deriving the third. Scalar cubic closure stops at 1,246 of 1,540 dimensions on the seven-column base, with the answer outside. An affine assignment on each extra ordinary strip preserves that obstruction. Reusing one existing option gives degree three directly. Both 45,900-clause layouts select only colour two after 220 requests. The main proof is unchanged.
+
 ## December 15, 13:54 UTC · An obstruction with two entangled pencil vectors
 
 [The two local squares](branches/where-the-two-square-tests-stop-on-entangled-pencils.md) stop exactly on algebras with a spanning trace-preserving column on each side. A sheared three-dimensional example has no common bit and retains this obstruction on any nonzero part of every tensor power. Uniform continuity for that input remains open. A rotated regular example with two repeated eigenvalues succeeds in two steps.

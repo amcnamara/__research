@@ -18104,3 +18104,8 @@ experiments/where_two_local_squares_stop_on_entangled_pencils.py	885
 lean/KernelOfAMatchedSquare.lean	885
 decision/testing-a-moving-quantum-wire-on-two-entangled-pencil-vectors	885
 passage/5c62a54b398d0c54	885
+lean/ReusingOneTernarySquareMoment.lean	947
+experiments/forcing_the_last_trit_on_a_cycle_of_ordered_strips.py	947
+branches/when-one-colour-indicator-reduces-the-degree-on-ordered-strips.md	947
+decision/refuting-the-return-of-a-wrong-ordered-ternary-strip-state	947
+passage/8ffbd33f1f35961e	947
