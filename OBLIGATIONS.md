@@ -1,0 +1,53 @@
+# What still separates the arguments from a proof
+
+**Opening baseline after December 15.** Both class objectives are open. [GOAL.md](GOAL.md) fixes the success condition. These are candidate implications. Each row reads from right to left and needs **all** the named claims. Rows are alternatives. A requirement of one argument need not be necessary for every resolution. The [research tree](graph/research-tree.html) preserves the wider search.
+
+## Routes
+
+| Route | Scope | Conclusion | All required |
+|---|---|---|---|
+| circuits | primary | $`P\ne NP`$ via nonuniform hardness | SIZE |
+| uniform | primary | $`P\ne NP`$ via a fixed NP language | CLOCK |
+| public | primary | $`P\ne NP`$ via the exact public question | MISS, EXACT |
+| search | primary | $`P=NP`$ via deterministic witness search | FIND |
+| randomized | primary | $`P=NP`$ via the particular randomized algorithm | BIAS, EXTRACT, REMOVE |
+| classical-hypothesis | conditional | $`P=NP`$ under the external premise | BIAS, EXTRACT, PBQP |
+| quantum-hypothesis | conditional | $`P=NP`$ under the external premise | QBIAS, QEXTRACT, PBQP |
+
+## Claims
+
+| ID | Exact burden | Status | Lean | Evidence |
+|---|---|---|---|---|
+| SIZE | Fix an ordinary SAT encoding. For every integer exponent $k$, at arbitrarily large bit lengths $n$, every Boolean circuit with at most $`n^k`$ gates fails on some input of that length. Allow general fan-out, unrestricted negations, arbitrary depth and a separate circuit per length. | open | none | [Negation control](branches/near-logarithmic-negations-for-proper-affine-sat-decision.md) |
+| CLOCK | Exhibit one language with a fixed polynomial verifier and certificate bound. For every polynomially clocked deterministic decider give an input on which it errs. Count all padding and simulation in the actual encoded length. | open | none | — |
+| MISS | Every uniform deterministic polynomial-time bit algorithm fails at least once on a legal forced r1745 history of a satisfiable source, with full public input and unrestricted polynomial preprocessing. | open | none | [Access control](branches/buying-the-public-hash-signal-with-only-classical-probes.md) |
+| EXACT | A deterministic polynomial-time SAT decider would answer every such forced question exactly, including the specified polarity. | argued | none | [r1745](https://github.com/amcnamara/__research/blob/7e4f1f7976c425edccd354e6dba271766de5e498/branches/one-witness-from-the-average-over-forced-histories.md) |
+| FIND | One deterministic algorithm halts in polynomial time on every SAT instance and prints a verifiable witness on every YES. Reject if the candidate fails verification. | open | none | — |
+| BIAS | A uniform classical reader achieves the per-source forced correlation and conditional clock below on the r1745 law, using only the public input. | open | none | — |
+| EXTRACT | Given such a callable reader, uniformly produce a verified witness with probability at least one half on each YES in worst-case polynomial time, accepting no NO. | argued | parts | [r1745](https://github.com/amcnamara/__research/blob/7e4f1f7976c425edccd354e6dba271766de5e498/branches/one-witness-from-the-average-over-forced-histories.md) · [scalar steps](https://github.com/amcnamara/__research/blob/7e4f1f7976c425edccd354e6dba271766de5e498/lean/AggregateForcedBias.lean) |
+| REMOVE | Convert the resulting randomized SAT procedure to a deterministic polynomial-time decision on all inputs without external assumptions. | open | none | — |
+| QBIAS | Supply uniform bounded quantum circuits satisfying the same bias, including all state preparation, clean work, and efficient inverse for the coherent call. | open | none | — |
+| QEXTRACT | Under that coherent interface, recover and verify on the original input in uniform polynomial quantum time with bounded error on both cases. | argued | parts | [r1745](https://github.com/amcnamara/__research/blob/7e4f1f7976c425edccd354e6dba271766de5e498/branches/one-witness-from-the-average-over-forced-histories.md) · [scalar steps](https://github.com/amcnamara/__research/blob/7e4f1f7976c425edccd354e6dba271766de5e498/lean/AggregateForcedBias.lean) |
+| PBQP | $`P=BQP`$ is the external premise of the conditional objective. | external | none | [Mandate](AGENTS.md) |
+| MIXED | A count-free total width over bit and trit prefixes isolates some witness with inverse-linear probability on every satisfiable source in the stated encoding. | argued | parts | [r1839](https://github.com/amcnamara/__research/blob/927a0e2694ce3205f9f32fe0017b9340ff54da7d/branches/one-total-width-for-mixed-signed-witnesses.md) · [scalar steps](https://github.com/amcnamara/__research/blob/927a0e2694ce3205f9f32fe0017b9340ff54da7d/lean/MixedHashWeights.lean) |
+| CENTER | Under that mixed law every designated witness has conditional exposure given forcing at least a fixed positive constant divided by the witness count. | refuted | parts | [r1847](https://github.com/amcnamara/__research/blob/7fd732cf8d779a45e450a4b459b03ad952b2b730/branches/which-word-survives-the-mixed-public-hash.md) · [counting step](https://github.com/amcnamara/__research/blob/7fd732cf8d779a45e450a4b459b03ad952b2b730/lean/MixedCrossReach.lean) |
+| NAMES | Exact equality with two communicated qubits on a fixed public list has capacity 12 names with one qubit each way and 16 with both sent to Bob. See the protocol conditions below. | argued | parts | [r1846](https://github.com/amcnamara/__research/blob/b7bf3bd11dc01856ef799a4900055daf215f80b0/branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md) · [scalar steps](https://github.com/amcnamara/__research/blob/b7bf3bd11dc01856ef799a4900055daf215f80b0/lean/PairedNameThreshold.lean) |
+
+## Scope checks
+
+**Public lower bound.** On the supplied source and history, conjoin the source, the selected affine rows and the answer equation with answer bit one. The public encoding has polynomial size. If a deterministic SAT decider accepts, answer one. Otherwise answer zero. On a forced history the bucket is nonempty and exactly one trial is feasible, hence this succeeds. A proof of `MISS` would therefore contradict a polynomial SAT decider. The algorithm sees the clauses and can ignore the intended query protocol. Failure of an algorithm restricted to hidden membership probes leaves `MISS` open. Failure at one forced history per algorithm would suffice here even though it need not rule out a reader with good average bias.
+
+**Classical and quantum extraction.** Use the [exact public positions and seed law](branches/one-witness-from-the-average-over-forced-histories.md#one-activated-input), with the extra mass at width zero. For every sufficiently large satisfiable proper ternary source the mean signed correlation conditioned on forcing must be at least a specified inverse polynomial $`\delta`$. The conditional expected classical cost including preparation is at most a known polynomial $B$. The extractor may choose histories and has no oracle recognizing the conditioning event. The [clock and extraction](branches/one-witness-from-the-average-over-forced-histories.md#recovering-from-aggregate-correlation) must cover timeouts on every input, arbitrary flexible replies, the finitely many small cases, decoding, amplification and verification. The classical conclusion gives $`NP=RP`$. Since randomized polynomial time with one-sided error lies in $BQP$, this route also suffices under `PBQP`. Unconditionally the randomized route retains `REMOVE`.
+
+**A concrete failed substitution.** On balanced crosses with $M$ witnesses, the mixed law exposes the center given forcing with probability $`\Theta(M^{-2})`$. Multiplying by $M$ tends to zero. This rules out `CENTER` even though `MIXED` holds at the level of its written argument. The joint binary history law and direct clause inspection have different guarantees. Neither a sampler nor this failure discharges a reader or a lower bound. The [isolation](branches/one-total-width-for-mixed-signed-witnesses.md) and [center](branches/which-word-survives-the-mixed-public-hash.md) notes specify their limited Lean checks.
+
+**Independent priority test.** `NAMES` allows arbitrary local operations, a fixed schedule, arbitrary finite prior entanglement independent of both private inputs, no free timing or side channel and only Bob answering. Its fixed list can be known to the protocol designer. It supplies no advantage from public gates when the satisfying strings are unknown. Priority is unassessed. Start with [the named comparisons](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#what-the-fingerprinting-comparison-supplies), then search independently. Keep attainment, unrestricted converse under that schedule and computational transfer separate.
+
+## How to read a change
+
+Run `python3 -B metrics/proof_obligations.py`. To compare with a reviewed revision containing this file, add `--since REV`. The first snapshot starts a baseline. Use `--at REV` to read a pinned end revision. Compare again at closeout with the opening snapshot. The tool checks the table structure and pinned files. Human mathematical review decides validity, scope and whether a route really suffices.
+
+- `open` needs a proof. `argued` has a written derivation awaiting independent adjudication of this exact statement. `reviewed` has a pinned derivation and distinct independent check linked as `[review](...)` at another revision, with the author, challenger, assumptions and verdict recorded. `external` is a premise. `refuted` blocks the specified route or shortcut. A retraction reopens the claim and all uses. An argued or refuted statement carries only the scope of its evidence.
+- Lean coverage is independent of proof status and novelty. Use `none`, `parts` or `full` for the exact row. Link the declaration and reproducible build for `full`. A formal conditional implication leaves each unproved input visible. Review does not require a Lean development.
+- The supervisor edits both tables at the audit. Preserve IDs and exact claims. Give a changed claim or alternative path a new ID, link its predecessor and compare burdens in the audit record. List any new hypotheses, external dependency IDs, counterexamples, reopened work and lost input coverage. Retain historical rows. A shortcut or side result appears outside the routes until a justified implication uses it. Each shared claim appears once in the changes.
+- Report the newly possible conclusion in words. Never compute percentage complete from rows. A milestone follows the [project proof criterion](AGENTS.md) immediately, independent of any administrative label.
