@@ -1,0 +1,13 @@
+{
+  "id": "unavoidable-loss-from-the-sum-of-reply-effects",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Take real inner product spaces E,F and a finite alphabet I with K = Fintype.card I ≥ 2. For each i : I take R i : E →ₗ[ℝ] F with ∀ x, ∑ i, ‖R i x‖^2 = ‖x‖^2 and y i : E satisfying ∀ x, ⟪R i w, R i x⟫ = ⟪y i,x⟫ at a fixed unit w, ∑ i, y i = w. For t ≥ 0, 2*K*t ≤ 1 show ∑ i, (‖y i - t•w‖^2 - ‖R i (y i - t•w)‖^2) ≥ (K-1)*t^2. Need finite Cauchy applied to R i (y j - t•w) over j ≠ i, with noncommuting positive reply effects.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-whether-earlier-interactive-equality-bounds-exclude-thirteen",
+    "captured_at": "2026-12-15T21:56:21+00:00",
+    "head": "e4b4a124933f8c0fd62d94bbd4561e8a0493bfaf"
+  }
+}
