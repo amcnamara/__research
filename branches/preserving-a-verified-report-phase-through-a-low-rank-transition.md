@@ -32,6 +32,8 @@ The algorithm only uses the initial data to choose its rule. Given an independen
 
 ## Charge an operator error on the input
 
+The closest truncation comparison is [Li, Bertini, Klobas and Zhou, preprint version 1, equations 2–4](https://arxiv.org/pdf/2605.12665#page=2). Grant their reduced transition formulation for influence matrices, its trace-norm error against an observable and optimal singular truncation. Their joint sweep contracts both influences to obtain the projectors. Here only the first side is available for choosing the rule. We use truncation of the transition solely for analysis and implement a projection learned from that first side.
+
 Write $`\eta=\sum_{j\gt r}s_j(C)\le\sqrt p/4`$ in decreasing order. For any work contraction $Q$, let $`u=\|Q\rho Q^\dagger\|`$ in operator norm. Then
 
 ```math
