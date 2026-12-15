@@ -13,7 +13,9 @@ from visible_clauses_on_two_fixed_demand_matrices import Public, clean
 def ternary(row, n):
     """All signs of distinct spare names. No auxiliary choices."""
     need = 3 - len(row)
-    pad = [i for i in range(1, n + 1) if i not in map(abs, row)][:need]
+    # At most len(row) of the first three names can be occupied.
+    # These give exactly the same first spare names as scanning all n.
+    pad = [i for i in range(1, min(n, 3) + 1) if i not in map(abs, row)][:need]
     assert len(pad) == need
     for signs in product((1, -1), repeat=need):
         yield clean(tuple(row) + tuple(t * b for t, b in zip(pad, signs, strict=True)))
