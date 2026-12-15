@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The second return coefficient](../branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md) checks padded matchings and endpoint loss. An elliptic integral fixes the exact leading constant for equal entropy and unequal log variance. The shared state must return and only local isometries are used. Family 885.
+
 Family 947. [Find a visible principal kernel](../branches/which-independent-ternary-choices-survive-the-last-check.md) and separate an actual hit from a maximal independent choice.
 
 Family 947. [Safe later choices on the attached grid](../branches/which-later-choices-are-safe-on-a-grid-of-ternary-squares.md). Triangle membership and port cycles suffice for the first choices. Full cubic closure then decides every prefix of old link requests or later lines. A quadratic probe first leaves an impossible prefix at steps 21 and 23 of two signed trials.

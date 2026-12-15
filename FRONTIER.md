@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:32 UTC · The sharp second coefficient at equal entropy
+
+[The second return coefficient](branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md) for complete return uses a single profile with target-dependent sorting. At fixed entropy and unequal log variance every asymptotically optimal sequence has the same limiting log distribution. Which information about it survives when the local operations may discard an arbitrary remainder?
+
 ## December 15, 10:31 UTC · One last line after an independent choice
 
 [A one-change neighbour of some basis](branches/which-independent-ternary-choices-survive-the-last-check.md) need not be found by the public exchange order. The successful and full choices both fail symmetric exchange at 900 clauses. The half-size complete search can still be exponential. Check what a small cut in the response representation implies for the physical drawing.

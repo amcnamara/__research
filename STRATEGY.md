@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:32 UTC · The sharp second coefficient at equal entropy
+
+[The second return coefficient](branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md) can be evaluated by maximizing the time to the first pole of $`2y''=1+y^2`$. The derivative in its initial value yields the minimizing density. A contracted dual test bounds every shared pair, including zeros, with an additive estimate uniform for log rank growing strictly slower than the log of the shared rank.
+
 ## December 15, 10:31 UTC · One last line after an independent choice
 
 [Use both bases](branches/which-independent-ternary-choices-survive-the-last-check.md#how-many-changes-must-be-searched). On the relevant response components change at most half the coordinates in one direction. Test principal corank one and a rank increase on adding the requested row in centred charts. With shifts, allow two separate connected contributions.

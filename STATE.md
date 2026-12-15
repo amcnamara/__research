@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:32 UTC · The sharp second coefficient at equal entropy
+
+[The second return coefficient](branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md) lies between $`105.9015057680877`$ and $`105.9015057680878`$. At equal entropy multiply by the absolute gap of log variances and divide by $`4(\ln D)^2`$ for the leading Euclidean error at shared rank $D$. The unique limiting probability density on the scaled log axis vanishes quartically at each end.
+
 ## December 15, 10:31 UTC · One last line after an independent choice
 
 [Minimum changes force a unique linear completion](branches/which-independent-ternary-choices-survive-the-last-check.md) for a viable external arc on an unbalanced connected ternary square chart. All ten greedy omissions still fail on the 900-clause input. Search by connected changes finds both signed words there and through 54,000 clauses. Both 720 signs give exact exclusions.

@@ -17327,3 +17327,9 @@ experiments/checking_both_bases_at_the_same_ternary_request.py	947
 experiments/test_the_two_ternary_bases_against_shifted_tables.py	947
 decision/completing-a-ternary-arc-after-all-but-one-independent-choice	947
 passage/d4c0f669cb20aee0	947
+branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md	885
+experiments/sorting_tied_schmidt_products_at_equal_entropy.py	885
+experiments/bracketing_the_second_order_return_constant.py	885
+lean/SecondLogMomentBound.lean	885
+decision/the-sharp-second-coefficient-for-returning-an-entangled-pair	885
+passage/a50df3dd4381fd88	885
