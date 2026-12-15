@@ -1,0 +1,13 @@
+{
+  "id": "powers-of-a-perturbed-memory-channel",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a normed ring A, a : A and n : ℕ, prove that if 1/8 ≤ (n:ℝ)*‖a‖ ≤ 1/4 then 1/16 ≤ ‖(1+a)^n - 1‖. Need no dependence on the size of finite-dimensional Hilbert space.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-continuous-transfer-at-unit-maximal-correlation",
+    "captured_at": "2026-12-15T10:59:09+00:00",
+    "head": "40a3de2357cd02fa1f96ae6fc1efcbdd2886d259"
+  }
+}
