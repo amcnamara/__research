@@ -18,7 +18,7 @@ MATHLIB = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 KERNEL = "6caaee842e94"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 ROOT = Path(__file__).resolve().parents[1]
-ENTRIES = ["ExtractPhysical", "ExtractPolarity", "ExtractSlowdown", "ExtractMisleading"]
+ENTRIES = ["ExtractWhole", "ExtractPolarity", "ExtractSlowdown", "ExtractMisleading"]
 PROOFS = [
     "Loop.Binary.extraction",
     "Machine.Fetch.simulate",
@@ -27,6 +27,8 @@ PROOFS = [
     "Loop.Prepared.recoverLaw",
     "Loop.Prepared.extraction",
     "Loop.Prepared.physicalSearch",
+    "Loop.Prepared.Whole.charged",
+    "Loop.Prepared.Whole.fromString",
     "Loop.Print.exact_law",
     "Loop.Print.public_clock",
     "Loop.Print.after_translation",
@@ -44,7 +46,7 @@ PROOFS = [
 # coins and six deadlines. The first answer controls the next read. A
 # permanently stuck cell is reachable only when the first answer is one.
 # The last test sends both timeout defaults through the actual list boxes.
-PROBES = """import ExtractPhysical
+PROBES = """import ExtractWhole
 open PublicExtraction PublicExtraction.Loop
 open Machine
 
@@ -127,6 +129,35 @@ def sent (x lock : Bit) (t : ℕ) : ℕ × ℕ :=
 #eval ((Fetch.double consumer).n+1, ((List.range 384).map exercise).foldl
   (fun (x,y,z) (a,b,c) => (x+a,y+b,z+c)) (0,0,0))
 #eval [sent 0 1 3, sent 1 0 3, sent 1 0 4, sent 1 1 4]
+def writer : Code where
+  n := 3
+  halt s := if s=3 then some 0 else none
+  port s := if s=0 then 5 else if s=1 then 1 else 2
+  step s _ _ b _ :=
+    if s=0 then ⟨if b=0 then 1 else 3,3,3,1,0,0⟩
+    else if s=1 then ⟨2,if b=0 then 2 else 3,0,2,0,0⟩
+    else ⟨3,if b=0 then 2 else 3,0,0,1,1⟩
+
+def tapeSource (x y : Bit) : Bus := fun d i j k =>
+  if j=0 ∧ k=0 then
+    if d=1 ∧ i=1 then y else if d=2 ∧ i=0 then x else 0
+  else 0
+
+def wholeTest (q : ℕ) : Bool :=
+  let x := coinWord q 0
+  let y := coinWord q 1
+  let j := (coinWord q 2).val
+  let k := (coinWord q 3).val
+  let d : Fin 15 := ⟨(q/16)%15,Nat.mod_lt _ (by decide)⟩
+  let i := if q/240=4 then 1000000 else q/240
+  let answer := if d=0 ∧ j=0 ∧ k=0 then
+    (if i=0 then x else if i=1 then y else if i=2 then 1 else 0)
+    else 0
+  Prepared.panel (Prepared.Whole.cell writer) (tapeSource x y) 10 d i j k == some answer
+
+#eval ((List.range 1200).filter wholeTest).length
+#eval let f := fun t i => Prepared.panel (Prepared.Whole.cell writer) (tapeSource 0 0) t 0 i 0 0
+      [f 9 2, f 9 3, f 10 3, f 9 1000000, f 10 1000000]
 """
 
 OBSERVED = [
@@ -135,6 +166,8 @@ OBSERVED = [
     "13", "1", "100000", "100000", "0", "320793", "100000", "95510",
     "(41, 128, 48, 0)",
     "[(1, 1), (0, 1), (0, 0), (0, 1)]",
+    "1200",
+    "[some 1, none, some 0, none, some 0]",
 ]
 
 
@@ -200,6 +233,7 @@ def build(math, work):
         print(root, len(modules), "modules so far", flush=True)
     imports = "".join("import " + t + "\n" for t in ENTRIES)
     query = imports + "open PublicExtraction\n#check Loop.Binary.extraction\n#check Loop.Prepared.physicalSearch\n"
+    query += "#check Loop.Prepared.Whole.fromString\n"
     query += "".join("#print axioms " + t + "\n" for t in PROOFS)
     log = run(command + ["--stdin"], query)
     checks = audit(log)
