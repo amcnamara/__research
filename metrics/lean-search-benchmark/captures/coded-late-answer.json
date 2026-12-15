@@ -1,0 +1,13 @@
+{
+  "id": "coded-late-answer",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a many-message late-decision proof, bound the diagonal cost when two residual vectors have an assigned off-diagonal overlap. Verify the categorical compression bound from a projection decomposition with squared norm p. Also check the exponential moment estimate using a rational finite geometric power comparison.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-a-coded-set-of-answers-against-geometric-query-weight",
+    "captured_at": "2026-12-15T09:19:37+00:00",
+    "head": "29436a1217e5827930575f926e798f94efcde2c2"
+  }
+}
