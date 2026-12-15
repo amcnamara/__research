@@ -1,0 +1,13 @@
+{
+  "id": "compose-two-opposite-ternary-lines-at-three",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem series {S : Set (MvPolynomial σ K)} {x y z : MvPolynomial σ K}\n    (hx : Aff x) (hy : Aff y) (hz : Aff z)\n    (left : Der S 3 (x*y)) (right : Der S 3 ((1-y)*z)) : Der S 3 (x*z)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-prescribed-square-witness-by-successive-ternary-probes",
+    "captured_at": "2026-12-15T10:04:29+00:00",
+    "head": "c05cb2fff9cb4002814f74c25824fde07397041e"
+  }
+}
