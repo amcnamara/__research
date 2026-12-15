@@ -1,0 +1,13 @@
+{
+  "id": "measuring-a-random-prefix-of-monotone-signed-clauses",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "With Hilbert work kept in a finite sum of vector-valued amplitudes, prove that testing the state against many target differences of squared mass ≤M on disjoint balls costs at most M times the probability of their union. Prove a path bound from weighted increments giving a single sampled prefix test, without dependence on the number of visits or normalization on surviving flags.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T22:27:02+00:00",
+    "head": "ef100da30c3b5207408df508f162fd6d935c2d39"
+  }
+}
