@@ -17648,3 +17648,8 @@ experiments/check_one_internal_affine_loss_on_a_parity_chain.py	947
 lean/OneChargeForAnExtraParityCorner.lean	947
 decision/testing-one-double-payment-when-a-local-parity-equation-is-missing	947
 passage/46854199764c0fcb	947
+branches/copying-the-omitted-parity-at-every-middle-prefix.md	885
+experiments/symmetric_prefixes_and_the_omitted_cubic_parity.py	885
+lean/TwoDirectionsAtEveryPrefix.lean	885
+decision/charging-symmetric-progress-on-the-same-cubic-exchange-at-every-turn	885
+passage/44043fb1f5bebecd	885

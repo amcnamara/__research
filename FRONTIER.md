@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:53 UTC · Can the opposite reference expose a whole action?
+
+[A controlled exchange](branches/copying-the-omitted-parity-at-every-middle-prefix.md#symmetrization-reversal-and-a-bypass) saturates all optimal middle tests while paying $`22`$ on the line. The prefix estimates at small excess force nearly equal Holevo information on every one-bit parity against the system including its own word reference. Test whether there is then a measurement with a success flag that recovers the full action, as in the coherent lottery. Price separately any use of the inaccessible reference.
+
 ## December 15, 11:51 UTC · Which product partition can be inferred cheaply?
 
 [The parity charge](branches/one-remote-payment-for-each-missing-parity-product.md#where-to-spend-one-unit) works on a given partition even when monomials overlap. Can a small total rank loss and bounded local supports be recovered on the measured products when both the monomial partition and the direct sums of the full functions have large parts?

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:53 UTC · Copy the one bit left out of the cancellation
+
+[Give the opposite purifying system](branches/copying-the-omitted-parity-at-every-middle-prefix.md#one-additional-reference-bit) a copy of the missing parity. The gains $`5,3`$ change to $`4,4`$, keeping the same initial mean. Measure this and the original split along the same trajectory. Data processing after a controlled phase and conditional Shearer compare the two readings. Every prefix with separate signals and a copied transcript as specified loses at least one tenth of its full information from the mean progress.
+
 ## December 15, 11:51 UTC · A charge for the final two free sites
 
 [Complete the local spans for the proof](branches/one-remote-payment-for-each-missing-parity-product.md#completing-the-proof-basis) by adding one absent corner per missing dimension. Jointly pinning the free sites of a quadratic monomial leaves at most one site free. At a remote binary implication it suffices to pin either remaining site. This bounds the search without learning the missing equations.

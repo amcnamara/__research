@@ -1,5 +1,7 @@
 # Recovering the tagged endpoints only where the input lives
 
+[An extra reference bit](copying-the-omitted-parity-at-every-middle-prefix.md) forces the two cumulative directional prices to approach each other at every middle prefix if the total approaches the sum of individual minima.
+
 [The sharp maximal correlation bound](the-sharp-cost-of-moving-a-register-between-correlated-memories.md) extends the interval calculation to a six-site triangle with no extra tag. The bound depends on the actual joint input, allowing different shared states in the two comparisons.
 
 By comparison [removing all messages](when-small-receiver-information-lets-both-parties-stay-silent.md) approximates the entire protocol and returns an extra shared resource at small total cost. The directed test here allows large cost in the other direction and restores just one input side, with the surplus register reassigned in the purifications.

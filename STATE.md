@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:53 UTC · Hidden progress at the middle of the exchange
+
+On [the twelve-site signed input](branches/copying-the-omitted-parity-at-every-middle-prefix.md) at mask $`641`$, let $E$ be the excess over the sum $`12`$ of individual minima. At every physical prefix the middle directional charges differ by $`O(\sqrt E+E)`$, and the opposite physical party has at most $`124E`$ bits about the other five-bit action. With the local reference included on the independent replacement, that information must instead approach $`5/4`$ times the cumulative middle price. The unrestricted gap remains open.
+
 ## December 15, 11:51 UTC · Positive parity deficit and repeated deletions
 
 [The mixed parity reader](branches/one-remote-payment-for-each-missing-parity-product.md) gives a checked witness or exclusion with any distribution of hidden deletions and arbitrary affine rank. With $k$ deletions, monomial block order $d$ and public rank deficit $t$, the bound is $`(8d+2+2\lfloor\log_2(2n)\rfloor)^{k+t}`$ times polynomial work on $n$ old sites.
