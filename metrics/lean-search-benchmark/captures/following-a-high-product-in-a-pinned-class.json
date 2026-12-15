@@ -1,0 +1,13 @@
+{
+  "id": "following-a-high-product-in-a-pinned-class",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "namespace HighPair\n\nvariable {α : Type}\nabbrev Gate (α : Type) := α → Bool → α → α → Bool → Prop\n\n/-- Inputs are ordered only to state a step. A flip changes the order. -/\ninductive Path (G : Gate α) (i u : α) : α → α → Prop where\n  | here : Path G i u i u\n  | flip {x y} : Path G i u x y → Path G i u y x\n  | hop {x y z b e} :\n    Path G i u x y → G x b y z e → Path G i u x z\n\ndef high (D : α → Prop) (lo : α → Bool) (endPin : α → Bool → Prop)\n    (j : α) : Prop := ¬D j ∧ endPin j (!lo j)\n\ndef gain (D start : α → Prop) (endPin : α → Bool → Prop) : Prop :=\n  ∃ j, D j ∧ ¬start j ∧ ∃ b, endPin j b\n\ntheorem transport {G : Gate α} {i u x y : α}\n    {D start : α → Prop} {lo : α → Bool} {endPin : α → Bool → Prop}\n    (fires : ∀ i b u v e, G i b u v e → ¬D i → b = !lo i)\n    (matchLow : ∀ i b u v e, G i b u v e → ¬D u → ¬D v → e = (lo u ^^ lo v))\n    (fresh : ∀ i b u v e, G i b u v e → D v → ¬start v)\n    (propagate : ∀ i b u v e, G i b u v e → endPin i b →\n        ∀ a, endPin u a → endPin v (a ^^ e))\n    (hi : high D lo endPin i) (hu : high D lo endPin u)\n    (path : Path G i u x y) :\n    (high D lo endPin x ∧ high D lo endPin y) ∨ gain D start endPin",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/recovering-a-pinned-parity-word-with-one-deletion-per-hidden-product",
+    "captured_at": "2026-12-15T14:04:53+00:00",
+    "head": "278e3afd25fdbb736fb300c1d071e1caf18ff738"
+  }
+}
