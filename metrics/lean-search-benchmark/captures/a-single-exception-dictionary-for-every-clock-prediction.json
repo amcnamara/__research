@@ -1,0 +1,13 @@
+{
+  "id": "a-single-exception-dictionary-for-every-clock-prediction",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Fix a finite key-address universe and a family of reference query distributions indexed by every short description. A hidden table is hopeless if every true-address dictionary of size below rL still admits some bad descriptor (r adaptive heavy hits or excessive final light mass). Given that rL specified distinct addresses are simultaneously true in at most B tables, prove that the number of hopeless tables times (tau/2)^(rL) is at most B times the L-th power of the number of descriptions. Allow the dictionary and all L bad descriptors to depend arbitrarily on the table. This must allow a single dictionary serving all descriptions.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-one-verifier-exponent-through-padded-diagonal-inputs",
+    "captured_at": "2026-12-15T22:25:32+00:00",
+    "head": "89130c709c18a4449cd3aaf5fc11d18c7175cb60"
+  }
+}

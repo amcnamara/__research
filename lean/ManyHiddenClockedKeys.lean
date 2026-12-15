@@ -163,3 +163,100 @@ end Probe
 end HiddenClockKeys
 
 #print axioms HiddenClockKeys.Probe.count_bad
+
+/-!
+One common dictionary for ALL the descriptions. After guessing n new
+addresses one may use their whole set as the next initial dictionary.
+In particular the addresses recorded while the reference was frozen
+are available at the next round. No descriptor parameters are fixed
+across rounds.
+-/
+namespace HiddenClockKeys.Probe
+open Finset
+variable {X : Type} [DecidableEq X] [Fintype X]
+
+/-- A bound at every leaf, with a common nonnegative weight c, propagates
+to the root. Only sets of the terminal size are needed. -/
+theorem leaf_bound (p : Probe X) (T : Finset (Finset X)) (K : ℕ) (B c : ℝ)
+    (hb : 0 ≤ B) (terminal : ∀ s : Finset X, s.card = K →
+      ((T.filter (s ⊆ ·)).card : ℝ) * c ≤ B)
+    (n : ℕ) (d s : Finset X) (size : s.card + n = K) :
+    (∑ g ∈ T, p.win g n d s) * c ≤ B := by
+  induction n generalizing d s with
+  | zero =>
+    simpa only [win, ← sum_filter, sum_const, nsmul_eq_mul, mul_one]
+      using terminal s (by simpa using size)
+  | succ n ih =>
+    simp only [win]
+    rw [sum_comm, sum_mul]
+    calc
+      _ ≤ ∑ x ∈ univ \ s, p.w d x * B := by
+        refine sum_le_sum ?_
+        intro x hx
+        rw [← mul_sum, sum_add_distrib, mul_assoc, add_mul]
+        have eq : (insert x s).card + n = K := by
+          rw [card_insert_of_not_mem (mem_sdiff.mp hx).2]
+          omega
+        calc
+          _ ≤ p.w d x / 2 * (B + B) :=
+            mul_le_mul_of_nonneg_left (add_le_add (ih _ _ eq) (ih _ _ eq))
+              (div_nonneg (p.pos d x) (by norm_num))
+          _ = p.w d x * B := by ring
+      _ ≤ B := by
+        rw [← sum_mul]
+        have le : ∑ x ∈ univ \ s, p.w d x ≤ 1 :=
+          (sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ => p.pos d _)).trans
+            (p.mass d)
+        exact mul_le_of_le_one_left hb le
+
+/-- If no small dictionary suffices simultaneously for all descriptions
+on any table in T, an entire sequence of L choices must be paid for. -/
+theorem missing_dictionary {J : Type} (menu : Finset J) (P : J → Probe X)
+    (T : Finset (Finset X)) (r L : ℕ) (hr : 0 < r) (τ B : ℝ)
+    (ht : 0 ≤ τ) (hb : 0 ≤ B)
+    (terminal : ∀ s : Finset X, s.card = L * r →
+      ((T.filter (s ⊆ ·)).card : ℝ) ≤ B)
+    (miss : ∀ g ∈ T, ∀ d : Finset X, d ⊆ g → d.card < L * r →
+      ∃ j ∈ menu, (P j).Bad g τ r d) :
+    (T.card : ℝ) * (τ / 2) ^ (L * r) ≤ B * (menu.card : ℝ) ^ L := by
+  let w := (τ/2)^r
+  have hw : 0 ≤ w := by unfold w; positivity
+  have step (i : ℕ) (d : Finset X) (size : d.card + i * r = L * r) :
+      ((T.filter (d ⊆ ·)).card : ℝ) * w ^ i ≤ B * (menu.card : ℝ) ^ i := by
+    induction i generalizing d with
+    | zero =>
+      simpa using terminal d (by simpa using size)
+    | succ i ih =>
+      rw [Nat.succ_mul] at size
+      have lt : d.card < L * r := by omega
+      have total : ((T.filter (d ⊆ ·)).card : ℝ) * w ≤
+          ∑ g ∈ T, ∑ j ∈ menu, (P j).win g r d d := by
+        rw [← nsmul_eq_mul, ← sum_const]
+        calc
+          _ ≤ ∑ g ∈ T.filter (d ⊆ ·), ∑ j ∈ menu, (P j).win g r d d := by
+            apply sum_le_sum
+            intro g hg
+            obtain ⟨inT,sub⟩ := mem_filter.mp hg
+            obtain ⟨j,hj,bad⟩ := miss g inT d sub lt
+            exact ((P j).heavy g r d τ ht sub bad).trans
+              (single_le_sum (f := fun k => (P k).win g r d d)
+                (fun k _ => (P k).nonneg _ _ _ _) hj)
+          _ ≤ _ := sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
+            (fun g _ _ => sum_nonneg fun j _ => (P j).nonneg g r d d)
+      rw [pow_succ', ← mul_assoc]
+      refine (mul_le_mul_of_nonneg_right total (pow_nonneg hw i)).trans ?_
+      rw [sum_comm, sum_mul]
+      calc
+        _ ≤ ∑ _ ∈ menu, B * (menu.card : ℝ) ^ i := by
+          refine sum_le_sum ?_
+          intro j _
+          apply (P j).leaf_bound T (d.card+r) _ _ (by positivity) _ r d d rfl
+          intro s hs
+          exact ih s (by omega)
+        _ = _ := by rw [sum_const, nsmul_eq_mul, pow_succ]; ring
+  simpa [w, pow_mul'] using
+    step L ∅ (by simp)
+
+end HiddenClockKeys.Probe
+
+#print axioms HiddenClockKeys.Probe.missing_dictionary
