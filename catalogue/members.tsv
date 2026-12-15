@@ -17928,3 +17928,9 @@ lean/EmptyAffineSlice.lean	947
 experiments/forced_power_readings_before_a_new_linear_constraint.py	947
 decision/pricing-a-forced-parity-by-the-next-empty-affine-slice	947
 passage/f616ac0914297805	947
+lean/PropagatingAFactorAlongATernaryInterval.lean	947
+experiments/refuting_a_separated_pair_of_ternary_readings.py	947
+experiments/keeping_the_first_ternary_reading_without_the_second_pin.py	947
+branches/the-degree-of-a-missing-pair-at-arbitrary-ternary-distance.md	947
+decision/charging-a-missing-pair-despite-full-ternary-projections	947
+passage/11e19dc90ccef7a6	947

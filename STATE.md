@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:10 UTC · Two costs of excluding a distant ternary answer
+
+[Two costs of excluding a distant ternary answer](branches/the-degree-of-a-missing-pair-at-arbitrary-ternary-distance.md) keeps the signed first request fixed on both layouts. At 1,080 clauses each has two live second answers. The missing trial costs three after importing totals and four on the raw signed clauses, uniformly on the growing separated cycle. The twelve-cell scalar exclusion needs degree five without the second pin.
+
 ## December 15, 13:05 UTC · A forced parity on a hidden affine graph
 
 [The precommitted linear forms](branches/charging-an-affine-parity-to-the-next-empty-region.md) improve the leading fixed-order constant to $2$. If arbitrary efficient pruning achieves fresh odd-power forcing $`2/(\alpha\log_2 L+1-\delta)`$ for fixed positive $`\alpha,\delta`$ on nonempty hidden affine sets of at most $`L^\alpha`$ words, then $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. Even $`\delta=0`$ suffices for $`0\lt\alpha\lt1`$. The inference prices extra slots and lets the filter inspect all circuit bytes. No predictor is constructed.

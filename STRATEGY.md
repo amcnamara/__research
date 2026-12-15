@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:10 UTC · Two costs of excluding a distant ternary answer
+
+[Two costs of excluding a distant ternary answer](branches/the-degree-of-a-missing-pair-at-arbitrary-ternary-distance.md) replaces the split on the conserved flux by multiplying one affine factor at a time. Transporting it down the first interval kills every obstruction from the second. For the lower bound every extra option can be expressed with three old indicators in a strengthened twelve-cell system.
+
 ## December 15, 13:05 UTC · Account for earlier linear constraints before pricing the force event
 
 [The empty-region charge](branches/charging-an-affine-parity-to-the-next-empty-region.md) uses live potential $`2-2^{j-d}`$ at level $j$ of dimension $d$ before restriction. A dependent candidate is constant throughout the current region. Subtract its contribution before charging the probability of losing all retained points. Three expected visits per dyadic occupancy range suffice for a fixed leading gap with linearly many candidate slots.

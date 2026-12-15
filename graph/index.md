@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two costs of excluding a distant ternary answer](../branches/the-degree-of-a-missing-pair-at-arbitrary-ternary-distance.md) gives exact degree three for the failed paired trial at every separation on the short-step family. The original clauses cost four. Direct scalar deduction at twelve cells costs five.
+
 Family 947. [An affine comparison with precommitted forms](../branches/charging-an-affine-parity-to-the-next-empty-region.md) attains leading numerator $2$ for fresh parity with a conditional nonuniform consequence. The proof accounts for dependence of each new row on all earlier choices.
 
 Family 947. [A quantum count message through the search](../branches/sending-one-quantum-state-about-the-count-before-a-public-hash.md). [Noncommuting effects, active costs and original returns](../experiments/sending_one_quantum_state_about_the_count_before_a_public_hash.py) and [the sequential distance argument](../lean/QuantumCountWindow.lean).

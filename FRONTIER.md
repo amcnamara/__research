@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:10 UTC · Two costs of excluding a distant ternary answer
+
+[Two costs of excluding a distant ternary answer](branches/the-degree-of-a-missing-pair-at-arbitrary-ternary-distance.md) separates checking a proposed second value from propagating its exclusion without the trial axiom. The scalar gap at twelve cells leaves the deduction cost on the original option bits to test.
+
 ## December 15, 13:05 UTC · Extra information from dependent retained words
 
 [The affine potential](branches/charging-an-affine-parity-to-the-next-empty-region.md) uses only the projected rank. For actual odd powers, four survivors forming a plane have independent encoded labels and a strict force deficit. Test whether their frequency earns extra weight on terminal regions and check the cost of isolating a plane under a biased list of forms.
