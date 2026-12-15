@@ -17710,3 +17710,10 @@ experiments/check_parity_parts_on_a_ring_of_triangles.py	947
 lean/IndependentPacksOfLongParityColumns.lean	947
 decision/finding-small-parity-parts-with-little-total-rank-loss	947
 passage/f98cb48c2151b9ef	947
+experiments/log_rank_loss_on_two_quantum_questions.py	885
+experiments/realizing_ternary_measurements_through_dense_offsets.py	947
+experiments/refuting_the_missing_flux_with_unrestricted_ternary_offsets.py	947
+experiments/testing_dense_shifts_and_the_two_changed_lines.py	947
+lean/ClosingACycleOfWeightedTernaryImplications.lean	947
+lean/SineEdgePrice.lean	885
+lean/UnchargedTernaryBlocks.lean	947
