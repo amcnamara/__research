@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:48 UTC · When two free ends force the middle charge
+
+[The endpoint comparison](branches/when-two-free-ends-preserve-the-entire-middle-charge.md) leaves approximate extension open on sparse exchange graphs. Any uniform estimate must account for vanishing coefficients, since a bipartition already permits free transmission of a bit that is determined at both ends.
+
 ## December 15, 10:47 UTC · Can sustained traffic both ways attain the sum?
 
 [An approaching sequence](branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md) at mask $`641`$ must pay a limiting inferior price of at least $`1/132^2`$ in each middle direction. A fixed number of runs cannot suffice. For a sparser record, test whether maximal correlation controls the comparison between two endpoint descriptions, including with a travelling register.

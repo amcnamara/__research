@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The endpoint comparison](../branches/when-two-free-ends-preserve-the-entire-middle-charge.md) identifies exactly which simple graphs of payload rays force extension beyond the support, tests both simultaneous marginals at mask $`641`$ and separates the five individual infima from simultaneous attainment on a triangle. Family 885.
+
 Family 885. [Endpoints on the true support](../branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md), [interval summation](../lean/TaggedExchangeIntervals.lean), [singular, two-end and middle controls](../experiments/recovering_the_actual_endpoint_at_each_turn_of_a_tagged_exchange.py). The fixed-cap lower bound improves to an inverse square in the number of middle runs.
 
 Family 947. [One product or one split across six ternary links](../branches/one-ternary-product-or-a-split-at-six-crossing-links.md). Two of eight product positions suffice in the projected cubic proof on every series length. All Boolean line selectors together still miss. The interior colours yield a direct cubic proof and a checked word on the only live option.

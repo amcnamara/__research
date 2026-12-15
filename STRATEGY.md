@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:48 UTC · When two free ends force the middle charge
+
+[The endpoint comparison](branches/when-two-free-ends-preserve-the-entire-middle-charge.md) uses the off-diagonal matrix units fixed by one recovery marginal. Propagation on the graph of common neighbors can force the full identity even when the partial traces span only $`15`$ of $`25`$ dimensions. Compare proper-side entropies without splitting the two residual environments.
+
 ## December 15, 10:47 UTC · Compare replacements before changing supports
 
 [Use directed recovery](branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md#joint-replacement-at-one-time) once per boundary to decode the original inputs at both ends, leaving unrestricted joint residual work. At fixed word each replacement acts locally on the two memories. Transfer distances between replacements, keeping the true run on its original support. The signed entropy difference across the middle is independent of which side receives.

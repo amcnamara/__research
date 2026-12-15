@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:48 UTC · When two free ends force the middle charge
+
+[The endpoint comparison](branches/when-two-free-ends-preserve-the-entire-middle-charge.md) checks mask $`641`$ with a common hidden bit across the two recovered ends. Replacing the record preserves all four middle entropies, with half price $`2.5`$. Arbitrary nonzero exchange coefficients force exact extension on every input precisely for connected nonbipartite support graphs. A weighted triangle on six sites forces total two with free ends, while the sum of separate infima is at most $`1.834283`$.
+
 ## December 15, 10:47 UTC · A price for changing direction at the middle
 
 At mask $`641`$ the [supported endpoint calculation](branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md) gives $`E+1800r\sqrt E+66\sqrt{rv}\ge1/2`$. Here $E$ is the excess over $`12`$, and $v$ counts information sent against the chosen middle direction over $r$ successive intervals. With $r$ middle runs the gap is at least $`(7200r)^{-2}`$, regardless of the number of messages on any other edge.

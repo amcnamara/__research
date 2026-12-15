@@ -17385,3 +17385,10 @@ lean/TaggedExchangeIntervals.lean	885
 experiments/recovering_the_actual_endpoint_at_each_turn_of_a_tagged_exchange.py	885
 decision/recovering-both-tagged-endpoints-on-the-true-input-through-an-unbounded-schedule	885
 passage/16a59f36f9744bee	885
+branches/when-two-free-ends-preserve-the-entire-middle-charge.md	885
+experiments/two_endpoint_recoveries_with_one_shared_masked_bit.py	885
+lean/EndpointRaySteps.lean	885
+experiments/check_support_rays_for_a_zero_information_transfer.py	885
+experiments/six_sites_and_an_unmarked_triangle_of_exchange_rays.py	885
+decision/when-two-free-ends-preserve-the-entire-middle-charge	885
+passage/a1bf126ac45b3ebd	885
