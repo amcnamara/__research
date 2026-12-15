@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:18 UTC · A minimum list of actual signed answers
+
+[A minimum list of actual signed answers](branches/how-many-spare-labels-must-move-to-answer-a-signed-query.md) uses the tight minimum to enumerate partial tuples and a permutation ball to cover the spare choices. On cyclic pinned prints this bypasses derivation of all neutral exclusions. Keep simultaneous requests separate.
+
 ## December 15, 08:18 UTC · Agreeing on the weight of a pair
 
 [Check support before integer feasibility](branches/checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md#what-the-support-removes), then require a common nonnegative pair table. The 16-element planted case already yields to two rounds of fractional probes. Signed integer feasibility alone can depend on using a coordinate forced to vanish in every fractional solution.

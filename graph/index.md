@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A minimum list of actual signed answers](../branches/how-many-spare-labels-must-move-to-answer-a-signed-query.md). Moving five odd spares from the reference order suffices, and four can miss a full signed parity even after considering every real assignment. A list of 275 answers spans all lifts of 35 covers on the separate 42-label comparison.
+
 Family 947. [Reject the middle colour by symmetric pair weights](../branches/checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md) after every supported singleton survives.
 
 Family 947. [A late history](../branches/what-quantum-memory-saves-before-a-public-history-is-chosen.md) costs the sharp random access rate even with a fresh coherent query budget below the degree scale. Each ordered product pays separately for its odd indices. A free single read can defeat a charge based solely on the answer. The underlying activation problem still has an efficient scan.

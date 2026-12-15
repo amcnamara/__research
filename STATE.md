@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:18 UTC · A minimum list of actual signed answers
+
+[A minimum list of actual signed answers](branches/how-many-spare-labels-must-move-to-answer-a-signed-query.md) serves any single affine query by a minimum basis of real witnesses. The compact hard trial needs 44 primary or 86 complete words among 17,280. The rejected trial returns no words. The three-shore comparison still charges acquisition of the rare covers.
+
 ## December 15, 08:18 UTC · Agreeing on the weight of a pair
 
 [An integer identity](branches/checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md) rejects the impossible middle colour on the 42-element triple instance. All 119 separate supported probes survive. Requiring symmetry of the joint masses makes 214 nonnegative terms sum to a negative number. The contradiction descends through every indicated port expansion.

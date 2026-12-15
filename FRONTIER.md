@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:18 UTC · A minimum list of actual signed answers
+
+[A minimum list of actual signed answers](branches/how-many-spare-labels-must-move-to-answer-a-signed-query.md). The sharp universal radius is three for primary readings and five for all old names. Even an exact affine hull need not give a joint assignment to two bits. On the three-shore controls the remaining lift cost after a rare basis is one witness per free majority site.
+
 ## December 15, 08:18 UTC · Agreeing on the weight of a pair
 
 [The exclusion on 42 elements](branches/checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md) has a polynomial linear program before cubic extraction. A stricter test needs an impossible pin with a feasible joint table. The receiver still uses the cubic equations to return the actual covers.
