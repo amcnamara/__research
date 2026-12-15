@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:42 UTC · Necessary requests in a cubic ternary refutation
+
+[Necessary requests in a cubic ternary refutation](branches/how-many-pins-a-cubic-ternary-refutation-must-use.md) prices the two minimum forbidden sublists of an alternating matching. Fixing either 104 or 224 earlier requests excludes zero at column ten directly. Both other trits lift. The same proof degrees three and four persist with or without the failed trial added.
+
 ## December 15, 13:41 UTC · Joining ternary strips
 
 [Retain the ordered pair at fixed total](branches/when-the-total-between-ternary-strips-loses-a-request.md). Three states per boundary suffice for a growing number of strips with two missing matching values per boundary after fixing the reversals.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:42 UTC · Necessary requests in a cubic ternary refutation
+
+[Necessary requests in a cubic ternary refutation](branches/how-many-pins-a-cubic-ternary-refutation-must-use.md) separates the number of premises used from the degree needed to combine them. The loss from conditioning two boundary readings and one exceptional reversal is at most three degrees on the full cyclic table. In the two minimum sublists the reversal sum cancels exactly.
+
 ## December 15, 13:41 UTC · Joining ternary strips
 
 [Close the cyclic tables on their starting assignments](branches/when-the-total-between-ternary-strips-loses-a-request.md#a-cycle-with-no-compatible-word). Every strip can accept all three orders on both sides while one decrement prevents a complete word.

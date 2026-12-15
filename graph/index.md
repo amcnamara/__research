@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Necessary requests in a cubic ternary refutation](../branches/how-many-pins-a-cubic-ternary-refutation-must-use.md) gives exact degrees three and four in the native and printed presentations. Both 105-request and 225-request minimum lists need every pin, including all four clauses of each padded unit.
+
 Family 947. [A ternary cycle where every local total is compatible](../branches/when-the-total-between-ternary-strips-loses-a-request.md). Ordered pairs resolve it at arbitrary width.
 
 Family 947. [Intersection lines and assignment](../branches/recovering-the-line-of-a-parity-split-before-assignment.md) with [the public order test](../experiments/ordering_parity_parts_by_the_rank_of_the_affine_terms.py), [checks on the mixed inputs](../experiments/check_intersection_lines_of_summed_parity_products.py) and [the two reach and rank lemmas](../lean/NestedReachAcrossAParitySplit.lean).

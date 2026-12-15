@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:42 UTC · Necessary requests in a cubic ternary refutation
+
+[Necessary requests in a cubic ternary refutation](branches/how-many-pins-a-cubic-ternary-refutation-must-use.md) settles the dense alternating example by two local sections and one sum. The separate cyclic strip examples can have every scalar total live. A proof on those would have to use additional information about which horizontal states can occur together.
+
 ## December 15, 13:41 UTC · Joining ternary strips
 
 [Every supplied request can be indispensable](branches/when-the-total-between-ternary-strips-loses-a-request.md#every-single-deletion-extends) at growing width and density approaching half the cells. The reader still enumerates the trits omitted at one boundary.
