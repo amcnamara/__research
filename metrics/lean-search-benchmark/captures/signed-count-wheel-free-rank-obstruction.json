@@ -1,0 +1,13 @@
+{
+  "id": "signed-count-wheel-free-rank-obstruction",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On three vectors of unit length in the real plane, dot products x,y,z must have zero Gram determinant. Prove their deviations from −1/2, −1/10, −11/16 force (2/9)·(x+1/2)^2+(10/121)·(y+1/10)^2+(64/81)·(z+11/16)^2≥1/1800. Justify the square cost by eliminating a weighted triangle vertex. Derive an explicit bound on minus probability for any complex scalar phase per conflict count.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/retaining-work-on-the-actual-count-of-failed-signed-clauses",
+    "captured_at": "2026-12-15T08:03:07+00:00",
+    "head": "6f86ad940480c9c5f99ea9c100e0e5c6425ef1e2"
+  }
+}
