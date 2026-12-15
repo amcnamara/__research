@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:31 UTC · Reordering the paired heads of a ternary tour
+
+[Lift a circuit after identifying the permutation orbits](branches/generating-the-ternary-circulation-space-after-permuting-distant-heads.md#choosing-the-quotient-circuits). A circuit using all joins would close the endpoint constraints. Exchange it against another circuit meeting it in a path. A failure exposes a two-edge cut in the original graph.
+
 ## December 15, 11:28 UTC · Track the address spent on a return
 
 [Retaining the image next to its input](branches/pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md#a-legal-return) lets one repeated call replace that pair by two copies of the image. The blank reference then sees a uniform diagonal common to all permutations. The return consumes the input address. A stronger adversary estimate could price this consumption over multiple calls.

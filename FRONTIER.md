@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:31 UTC · Reordering the paired heads of a ternary tour
+
+[Compatibility of two words](branches/generating-the-ternary-circulation-space-after-permuting-distant-heads.md#an-actual-request-with-three-reversals) answers the joint request on growing grids with one tail at zero. Tests requiring three equal nonzero tails and affine offsets remain distinct. A full affine hull can still conceal a missing value.
+
 ## December 15, 11:28 UTC · Which comparison survives the first return
 
 [The variable receiving image](branches/pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md#exact-losses-for-the-same-permutation-at-every-call) defeats the proposed independent comparison charge even when all previous losses tend to zero. It remains open whether a sequence of returns can improve the three-quarter-power search cost, or whether a bound on their sum can separate it from inversion at a known receiving label.

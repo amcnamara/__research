@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:31 UTC · Reordering the paired heads of a ternary tour
+
+[Permuting distant heads](branches/generating-the-ternary-circulation-space-after-permuting-distant-heads.md) on a cycle of short and long arcs restores the entire conserved span for every nonidentity permutation at gaps of three or more with no two-edge cut. Two compatible generators also answer actual three-reversal requests missed by a table of width ten.
+
 ## December 15, 11:28 UTC · A saved permutation image can return through the blank
 
 [Two signed histories](branches/pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md) refute a per-call lower-bound step for search on a hidden permutation without a supplied receiving image. The loss at the next query can grow as $`\sqrt{k}/d`$ after $k$ calls even when the marked input mass of the averaged vector is below $1/d$. The total charge on the example remains $`O(k/d)`$.
