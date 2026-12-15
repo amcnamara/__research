@@ -1,0 +1,13 @@
+{
+  "id": "hidden-arcs-after-disabling-free-parity-products",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem connects {V : Type} (bar : V → V) (arc : V → V → Prop)\n    (unit : V → Prop) (p q : V)\n    (inv : ∀ v, bar (bar v) = v)\n    (dual : ∀ a b, arc a b → arc (bar b) (bar a))\n    (left : ∃ x, Model bar arc unit x ∧ x p = true)\n    (right : ∃ y, Model bar arc unit y ∧ y q = false)\n    (sound : ∀ x, Model bar arc unit x → x p = true → x q = true) :\n    Reach arc p q",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-many-pairs-of-hidden-deletions-without-enumerating-their-locations",
+    "captured_at": "2026-12-15T11:31:36+00:00",
+    "head": "025039bd75b524b6509ad03342af50e149e68dc8"
+  }
+}
