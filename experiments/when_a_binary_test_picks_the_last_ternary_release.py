@@ -217,6 +217,84 @@ def translated():
     print("independent columns", yes, 150 - yes, flush=True)
 
 
+def two_rows():
+    # Row operations and coordinate permutations put every rank-two
+    # system in one of the following lists. Repeated columns are retained.
+    from itertools import combinations_with_replacement
+
+    stats = []
+    for L in (5, 6):
+        total = yes = 0
+        for rest in combinations_with_replacement(product(range(3), repeat=2), L - 2):
+            cols = ((1, 0), (0, 1), *rest)
+            R = [(dict(enumerate(row)), 0) for row in zip(*cols, strict=True)]
+            total += 1
+            p = isolate(L, R, (), 2)
+            if p is not None:
+                yes += 1
+                for b in product(range(2), repeat=2 * L):
+                    if any(
+                        sum(b[i] * cols[i // 2][j] for i in range(2 * L)) % 3
+                        for j in range(2)
+                    ):
+                        continue
+                    assert sum(all(b[i] for i in term) for term in p) % 2 == (
+                        not any(b)
+                    )
+        stats.append((L, total, yes))
+    assert stats == [(5, 165, 29), (6, 495, 0)]
+    print("two rows", stats, flush=True)
+
+
+def private(seed):
+    # Here the verifier is given only the new shuffled clauses, together
+    # with the signed request positions and the parity test. Check both
+    # alternative core fillings and the parity of opposite rails.
+    from checking_matching_requests_without_the_construction_labels import shuffle
+    from programming_a_single_ternary_strip_by_matching_requests import encode
+    from reading_dense_ternary_equations_on_the_actual_strip import Strip
+    from recovering_the_clause_matrix_of_a_single_ternary_strip import recover
+    from routing_low_degree_queries_to_active_ternary_sites import (
+        Frontier,
+        forward,
+        product_test,
+        terms,
+    )
+
+    C, J, L = encode(3, [1, -1], [{0, 2}, {0, 2}], seed)
+    D, tr = shuffle(pad(C, J), seed + 14)
+    R = recover(D)
+    t = tr(L[1][1])
+    a, b = map(tr, (L[0][1], L[2][1]))
+    S = Strip(R, {abs(t): int(t > 0)})
+    U = Frontier([], {}, {})
+    totals = []
+    for r in (0, 1):
+        bits = (r, 1, 1 - r)
+        old = S.recover(bits.__getitem__, lambda _i: 0)
+        new = S.recover(bits.__getitem__, lambda _i: 1)
+        i = next(i for i in sorted(R.names) if new[i] != old[i])
+        for change, y in product(range(2), repeat=2):
+            tests = [
+                {(abs(a),): 1, (abs(b),): 1, (): y + int(a < 0) + int(b < 0)},
+                {(i,): 1, (): old[i] ^ change},
+            ]
+            P = terms(
+                lambda ask, bits=bits: S.reader(bits.__getitem__, ask),
+                product_test(tests, field=2),
+                S.tape,
+                field=2,
+            )
+            w = forward(P, {}, 3, S.tape, U, field=2)
+            assert (w is not False) == bool(y)
+            if w is not False:
+                W = S.recover(bits.__getitem__, lambda k, w=w: w.get(k, 0))
+                assert W[i] == old[i] ^ change
+                assert sum(W[abs(e)] == (e > 0) for e in (a, b)) == y
+                totals.append((r, change))
+    print("private", seed, len(D), a, b, totals, flush=True)
+
+
 def dense():
     # On the pinned false target all charge bits are one.
     M = Model(2, [(), ()])
@@ -245,6 +323,8 @@ if __name__ == "__main__":
     interpolation()
     rank_budget()
     translated()
+    two_rows()
     dense()
     for seed in (37, 38):
+        private(seed)
         printed(seed)
