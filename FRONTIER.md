@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:20 UTC · Many double payments
+
+[One exceptional component](branches/two-hidden-deletions-at-one-repeated-parity-target.md) can spend a polynomial list of guesses once. With several such components, is there a bounded list from the local data and the binary implications left after individual pins? Repeating the same polynomial factor per exception would lose the fixed-parameter guarantee.
+
 ## December 15, 11:19 UTC · The unpadded permutation interval
 
 [The signed search without a supplied image](branches/searching-one-permutation-with-no-spare-labels-or-marked-image.md) leaves the exponent between $1/2$ and $3/4$. The known-image cleanup step spends one call, and erasing an arbitrary image after a retained hit costs at most square root of the full domain. A stronger lower must control an algorithm combining the image erasure with search rather than charging each as an independent required operation.

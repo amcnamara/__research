@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:20 UTC · Pay for a second hidden deletion once
+
+[The mixed parity search](branches/two-hidden-deletions-at-one-repeated-parity-target.md) permits two deleted sites in one component, with at most one elsewhere. With zero affine part, monomial order $d$ and budget $k$, the cost remains $`(4d+6)^k`$ times polynomial work. It returns exclusion or a checked zero in $47$ or $29$ nodes on two $714874$-bit inputs missed by explicit deletion and the single-payment rule. The earlier width search already handles these signs.
+
 ## December 15, 11:19 UTC · A sublinear search with no receiving image
 
 [One fixed permutation](branches/searching-one-permutation-with-no-spare-labels-or-marked-image.md) on just the $d$ candidates permits a verified submission after $`O(d^{3/4})`$ forward calls. There are no auxiliary query labels, inverses or supplied images. This rules out transferring the linear lower bound for private extra labels to this domain. A square-root lower bound remains.

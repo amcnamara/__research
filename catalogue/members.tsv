@@ -17519,3 +17519,9 @@ experiments/searching_one_permutation_with_no_spare_labels_or_marked_image.py	88
 lean/ErasingTheUnknownImage.lean	885
 decision/searching-one-permutation-with-no-spare-labels-or-marked-image	885
 passage/00478cbc082f1826	885
+branches/two-hidden-deletions-at-one-repeated-parity-target.md	947
+experiments/one_double_payment_after_an_indirect_parity_conflict.py	947
+lean/ALowParityTriggerAcrossTwoComponents.lean	947
+experiments/check_two_hidden_deletions_at_a_repeated_parity_target.py	947
+decision/paying-for-a-second-hidden-deletion-in-one-endpoint-component	947
+passage/22175f35b6066b8b	947

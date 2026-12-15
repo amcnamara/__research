@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:20 UTC · Inspect outgoing targets after a failed fill
+
+[An active selector at low](branches/two-hidden-deletions-at-one-repeated-parity-target.md#a-low-trigger-need-not-vanish) in a clean crossing block identifies two deleted targets. Its value can matter even in an endpoint component already paid for. On a long forced path, a representative plus a distant site can reach the two deletions even if no gate targets that pair.
+
 ## December 15, 11:19 UTC · Erase an unknown output once per batch
 
 [Retain the input label](branches/searching-one-permutation-with-no-spare-labels-or-marked-image.md#clearing-an-unknown-image) when a unique hit is found. Query the same permutation on a superposition excluding that label. A second use of the permutation and an equality projection give a small rotation toward blank. The amplitude lost over order $`\sqrt d`$ iterations is only $`O(1/\sqrt d)`$, so an outer batch of order $`\sqrt d`$ preserves enough interference to find the mark.
