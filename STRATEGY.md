@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:26 UTC · Three prescribed colours
+
+[Check each forbidden alternating route](branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md#a-forced-path-and-its-conditional-version) against the union of perfect matchings even after requiring one more edge. Combine the surviving colours by binary clauses. Keep print recovery and exact small enumeration as separate checks.
+
 ## December 15, 09:26 UTC · Weight an amplitude before normalizing the work
 
 [Charge every trial](branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md#paying-for-every-failed-direction) with the same random direction held through all failures. Matching the unnormalized trained direction to the phase gives a positive squared norm in the mean amplitude. A second-moment bound charges even the zero flags. The initial projection uses only the report circuit. The seed uses a call to the unchanged mixer and an inverse per attempt.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:26 UTC · Three prescribed colours
+
+[Two disjoint cells](branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md#exact-checks-on-the-same-input) on 30 vertices have only trivial three-edge cuts. Every single chain attempt stays unresolved. Four small cores exclude jointly. Unrestricted simultaneous pairing with three prescribed edges remains open here.
+
 ## December 15, 09:26 UTC · Which early verification calls are necessary?
 
 [Independent attempts](branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md#verified-probability-and-cost) cost at most $`\lceil16/(p\kappa^2)\rceil`$ mixer calls and as many inverses. Test a fixed bounded number of coherent queries on the same seed in place of retrying. Separate a hidden accepting work value from an explicit public description.

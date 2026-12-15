@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Probe the paths that separate three prescribed edge colours](../branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md) and combine all three palettes.
+
 Family 885. [Learning the work direction](../branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md) uses the paid two-preparation swap on the input and its flagged pullback. [The signed experiment](../experiments/paying_for_verifier_calls_to_learn_the_successful_report_directions.py) charges rare and impossible flags, noisy overlap training and every accepted output. [Lean](../lean/PaidTransitionFlags.lean) checks the retry inequality and raw probability calculation.
 
 Family 947. [The cutoff-rate comparison](../branches/the-cutoff-rate-for-two-unequal-quantum-query-weights.md) handles arbitrarily unequal coherent query weights. An output-invisible phase on the numbered inputs blocks the direct pair correction above this rate.

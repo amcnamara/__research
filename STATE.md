@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:26 UTC · Three prescribed colours
+
+[Conditional matching supports](branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md) rule out the 225, 360, 450 and 495 requests, including examples with joint fractional decompositions. One probe constructs both 270-clause words. Two possible end pairings suffice along any single unmarked square chain.
+
 ## December 15, 09:26 UTC · Early verification can recover the group factor
 
 [Training with the actual mixer](branches/paying-for-verifier-calls-to-learn-the-successful-report-directions.md) preserves at least $`\kappa/2048`$ verified mass given first success at least $p$ and verified transition of squared Frobenius norm at least $`\kappa`$. This yields $`p/(4096r)`$ under the earlier rank-tail promise. Both inverse circuits are required. One initial fit suffices. The algorithm does not receive a successful state.

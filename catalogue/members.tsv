@@ -17073,3 +17073,10 @@ experiments/paying_for_verifier_calls_to_learn_the_successful_report_directions.
 lean/PaidTransitionFlags.lean	885
 decision/paying-for-verifier-calls-to-learn-the-successful-report-directions	885
 passage/03bff349e2d691e0	885
+branches/testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md	947
+experiments/three_fixed_colours_on_a_bipartite_cubic_graph.py	947
+experiments/reading_a_chain_of_unmarked_squares_before_the_three_colours.py	947
+experiments/testing_three_prescribed_colours_against_full_partitions.py	947
+lean/TwoOpenSquareBoundaryPairs.lean	947
+decision/separating-three-prescribed-edges-in-one-bipartite-cubic-colouring	947
+passage/28e62fe39e27d502	947
