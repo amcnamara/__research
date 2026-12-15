@@ -8,28 +8,25 @@ Browse the mathematics [result catalogue](CONTENTS.md). It includes historical p
 
 ## Team
 
-During a research run, one [`$supervisor`](./skills/supervisor) session coordinates eight [`$researcher`](./skills/researcher) sessions. All of the agents are running `gpt-6.3-astra-max`. The researcher agents individually have the following specializations:
+The [supervisor](SUPERVISOR.md) coordinates eight [researchers](RESEARCHER.md). The [proof register](OBLIGATIONS.md) shows what each candidate argument still requires. The [independent reviews](metrics/proof-reviews.md) distinguish proof coverage, originality relative to published work and relevance to the main problem.
 
-- Constructive research (1) — Choose restrictions from the public equations and recover a first witness.
-- Quantum construction (1) — Develop and test quantum algorithms that start with the public input and pay for preparation, interference and readout.
-- Sustained investigation (1) — Maintain ownership of a promising theorem or unresolved problem across research iterations.
-- Lower bounds and separation (1) — Investigate fundamental computational limitations and establish when restricted results generalize.
-- Mathematical discovery (1) — Propose new mathematical connections and test their predictions on examples and counterexamples.
-- Research synthesis (1) — Start from a proof step another researcher needs. Search earlier project results and public research, test whether a theorem or obstruction applies, and hand the owner evidence that can change their next step.
-- Independent verification (1) — Challenge pivotal claims through independent derivations, counterexamples, replication, and formal verification.
-- Adaptive exploration (1) — Test competing hypotheses and pursue emerging opportunities as research priorities evolve.
+| Researchers | Focus |
+|---|---|
+| 3 | Unrestricted lower bounds and barriers for general circuits, uniform time and full public input |
+| 2 | Deterministic SAT search and uniform witness recovery |
+| 1 | Quantum algorithms and conditional complexity |
+| 1 | End-to-end formal verification of a consequential reduction |
+| 1 | Independent novelty assessment and synthesis |
 
-The supervisor manages a shared ticket board where researchers pull work and update progress, and researchers communicate their findings directly with the supervisor using [Codex messages](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-queue) and record proofs and other artifacts in the repository.
+Promising arguments get three to six hours with one owner across routine checks. At each audit compare what follows for the original problem, which assumptions remain and which strategies a counterexample has ruled out. Ticket counts track operations. The [staffing baseline](metrics/research-capacity.md) separates researcher effort, review concentration and shared file activity.
 
-The supervisor also reviews priorities hourly, and aligns research objectives based on the following heuristics:
-- 50% for a direction's mathematical potential
-- 35% for recent progress per unit of effort
-- 15% for exploration, with a penalty for stagnation
+Apply the research weights in [GOAL.md](GOAL.md) to mathematical potential (50%), progress per unit of effort (35%) and exploration (15%), with a penalty for stagnation.
 
-The supervisor maintains three files to establish a log of [exploration and exploitation](https://en.wikipedia.org/wiki/Multi-armed_bandit) of the research objective:
-- [STATE.md](./STATE.md) contains verified results, what they cover, and what remains open.
-- [STRATEGY.md](./STRATEGY.md) contains reasoning behind current research focus, evidence for continuing or redirecting, etc.
-- [FRONTIER.md](./FRONTIER.md) exploring open questions or alternate areas of research focus, and what outcomes should drive decision making.
+The shared [ticket board](skills/researcher/scripts/tickets.py) records ownership, leases and handbacks. The supervisor tracks the research in three complementary records.
+
+- [STATE.md](STATE.md) describes what the evidence establishes.
+- [STRATEGY.md](STRATEGY.md) explains decisions to continue or redirect work.
+- [FRONTIER.md](FRONTIER.md) identifies open questions and decisive tests.
 
 For further details read the [supervisor brief](SUPERVISOR.md) and [researcher brief](RESEARCHER.md).
 

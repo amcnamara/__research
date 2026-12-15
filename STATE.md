@@ -1,5 +1,13 @@
 # Research state
 
+## December 15 · Baseline for comparing proof obligations
+
+**Main proof unchanged.** The [last run](archive/sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) closed at signed revision `e22a6949d`. Its scientific cutoff remains `eaa69f922`. All leases returned. The [obligation register](OBLIGATIONS.md) starts at `3d7df2c1a`. This change opens no window and advances no scientific audit cutoff.
+
+The full public reader remains missing. The classical extraction implication still requires a separate derandomization step for unconditional equality. Both the classical and quantum reader routes suffice under the external premise $`P=BQP`$ if the corresponding reader and reduction hold. No unrestricted separation is established. The [first independent reviews](metrics/proof-reviews.md) cover the two-way equality converse and the full classical reduction. Priority of the former and end-to-end formalization of the latter remain open.
+
+The [staffing baseline](metrics/research-capacity.md) separates the 231 research handbacks of eight researchers from the coordinator's 23. One owner performed 32 of 35 linked checks. The records do not measure uninterrupted time, an error rate or the marginal benefit of adding people.
+
 ## December 15, 14:30 UTC · Final review of witness counts and correlated information
 
 **Reviewed for closeout through `eaa69f92202e389412f625b2dfb675a999c8c9c4`.** The [final research report](archive/sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) accounts for r1596–r1850. All 255 tickets are closed, including 254 mathematical handbacks and one administrative correction. The last closure was at 14:27:21 UTC. The [final rebuild](metrics/search-checkpoints/rebuilds/2026-12-15T143000Z.json) follows the separate 14:00 hourly review at `8049b6e18`. No further dispatch belongs to this run.

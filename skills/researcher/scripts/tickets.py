@@ -243,8 +243,9 @@ def main():
             result = run(db, args, int(time.time()))
         if args.action in ("claim", "checkpoint", "close", "release"):
             result["project_mandate"] = (
-                "Read the current RESEARCHER.md and repository instructions for the goal, "
-                "research allocation and proof priorities. Apply allocation changes at the next ticket pull."
+                "Read RESEARCHER.md and OBLIGATIONS.md. Keep the same protected investigation "
+                "through renewals and routine reviews. Report the affected claim and remaining "
+                "gap at handback. Check the window before a new assignment."
             )
         return result
     finally:

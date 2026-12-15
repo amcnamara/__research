@@ -1,5 +1,15 @@
 # Research strategy
 
+## December 15 · Invest in changes to the proof
+
+Use the [current allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes) and [candidate implications](OBLIGATIONS.md) for the next authorized window. Start three independent attacks on unrestricted separation. A lower bound on a proof system, hidden oracle or bounded number of negations must identify a further argument forcing a general algorithm to pay that cost. Test that argument before strengthening the restricted bound. Retain two public SAT searches and one quantum route. This starting mix leaves the answer to the original question open.
+
+Keep the other two researchers on independent novelty assessment and formal verification of the consequential reductions. The [review subjects](metrics/proof-reviews.md) make the distinction concrete. A fixed-list communication converse can improve on a named theorem while the primary guarantee stays unchanged. A formal proof of extraction can increase assurance while leaving reader construction open. Measure both effects separately.
+
+Give promising arguments three to six hours across reviews. Use the fifth-iteration tactical and twentieth-iteration strategic reviews to compare proof steps independently established, assumptions removed or added, extensions in scope, strategies actually ruled out, open dependencies, verification coverage and effort. Protect a high-potential investigation from routine reallocation. A verified counterexample can redirect it immediately. Ticket volume contributes no momentum.
+
+Hold staffing at eight researchers pending [comparable evidence](metrics/research-capacity.md#decision-rule-for-staffing). If independent reconstruction or formal review becomes a measured bottleneck, test those capacities first under a separate staffing decision. Assess survival under review, elapsed time and cost. Keep unknowns explicit.
+
 ## December 15, 14:30 UTC · Choose the next test by what the reader can compute
 
 [The completed comparison](archive/sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) leaves the [average forced answer](branches/one-witness-from-the-average-over-forced-histories.md) as the leading criterion. On resumption, require the reader to start with public clauses and account for failures and preparation on the same input. Keep a proposed method if it gives inverse-polynomial verified mass on a growing family beyond the direct reader. Set it aside if it only redistributes isolated witnesses or presupposes the needed answer. The [specified intersection](branches/which-word-survives-the-mixed-public-hash.md) separates the first of those cases.

@@ -94,9 +94,13 @@ def build_prompt(schedule, slot, status):
               "Before doing research or routing a ticket, check the current tickets.py window. "
               "Skip if the run ID differs or the project was paused later. "
               "Claim the supplied scheduled timestamp with the normal slot helper before slot work. "
-              "Use this existing research chat. Follow SUPERVISOR.md and AGENTS.md. ")
+              "Use this existing research chat. Follow SUPERVISOR.md and AGENTS.md. "
+              "Protect active investigations through routine checks. Use the current roster "
+              "and reserve rules in SUPERVISOR.md if earlier prompts differ. ")
     if minute == 0:
-        header += ("At this hourly slot run the cumulative-tree and Lean-search rebuild and check "
+        header += ("Compare OBLIGATIONS.md with the previous register revision. Separate changes "
+                   "in the proof, novelty verdicts and full reduction coverage from ticket counts. "
+                   "At this hourly slot run the cumulative-tree and Lean-search rebuild and check "
                    "for the supplied UTC slot, commit its dated receipt and any new manifest, and "
                    "verify the publication against live origin/main as directed by SUPERVISOR.md. "
                    "After cutoff this applies to completed or already-issued results only. ")
@@ -104,7 +108,8 @@ def build_prompt(schedule, slot, status):
         helper = shlex.quote(str(ROOT / "audit.py"))
         return header + (
             "This is the final closeout regardless of the quarter-hour slot kind. Require status finished "
-            "and zero outstanding. Reconcile all issued handbacks and tested limits, commit the final "
+            "and zero outstanding. Compare obligations with the opening baseline, account for protected "
+            "time and pending reviews, reconcile all issued handbacks and tested limits, commit the final "
             "project report, then run the following host helper with the actual slot token and full report "
             f"commit SHA: /usr/bin/python3 {helper} publish-final {shlex.quote(run_id)} SLOT_TOKEN REPORT_SHA. "
             "The helper fast-forwards canonical main, verifies the live GitHub ref, records the proof and "

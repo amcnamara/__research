@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15 · The next unrestricted tests
+
+Use the [standing investigation table](#parallel-investigations-under-the-conditional-objective) and [current roles](SUPERVISOR.md#allocating-researchers-across-proof-routes). The [claim register](OBLIGATIONS.md) states the exact burden on each path. These priorities await an authorized opening. Earlier dated tickets and deadlines describe completed work.
+
 ## December 15, 14:27 UTC · The computational gap in comparing witnesses
 
 [The fixed-background comparison](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#protocol-and-finite-score) gives the exact average bound with free choice of direction. The [one-way state estimate](branches/the-shared-state-behind-an-accurate-equality-test.md) certifies a shared pair near that bound. It leaves the choice of encoding open. For public circuits it remains to find a usable advantage over a shared random hash. [The resulting quantum sampler](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#sampling-without-a-count) would cover typical generated outputs. A rare prescribed output and the classical sampler premise for [private verifier views](branches/forecasting-the-private-tape-from-a-simulated-view.md) still need separate arguments.
@@ -3914,6 +3918,21 @@ Apply the [supervisor's matching priority](SUPERVISOR.md) at the next handback. 
 The arithmetic continuation already has a discriminator. Linear couplings can merge all previously recovered quadratic factors. Test whether the two directions across each cut can be found from the clauses and used to return an original witness at bounded cost. The random-current continuation similarly tests acquisition of its mixed blocks and weights. Compare these steps with any further matching variant at the next allocation. [Arithmetic result](branches/hidden-quadratic-factors-in-a-shared-sat-sign.md) · [Current result](branches/centered-correlations-on-two-signed-prism-gates.md)
 
 ## Parallel investigations under the conditional objective
+
+### Next opening · Unconditional and conditional arguments
+
+The [register](OBLIGATIONS.md) separates the primary objective from paths using $`P=BQP`$. This allocation supersedes the dated rotations below. Keep the owner on the same proof through routine checkpoints. At the next funded audit link each investigation to the actual lease and its evidence, or record it as pending. The following are questions, with no claims issued.
+
+| Owner and claim | First test and decision |
+|---|---|
+| `9a1c` · SIZE | Apply the proposed circuit invariant to unrestricted elimination on the [proper affine input](branches/near-logarithmic-negations-for-proper-affine-sat-decision.md). If it also predicts superpolynomial size there, reject that transfer. Require a hard feature surviving general reuse and cancellation. |
+| `ca37` · CLOCK | Fix the verifier and certificate exponent first. If the diagonal input is padded to length $N$, a candidate decider can still spend $`N^k`$ steps on that padded input. Test whether a transcript or alternative certificate can be verified with one fixed exponent for every $k$. Retire any argument that only diagonalizes against the old unpadded clock. |
+| `7f81` · MISS | Grant an exact SAT decider and test `EXACT` on the actual public formula with one trial pinned. Locate the non-oracle feature needed to force an error by every deterministic polynomial reader. If arbitrary preprocessing can recover the answer, retire just that hidden-access transfer. |
+| `13ec` · FIND | Test a public branch choice when both continuations pass the available local tests and only one extends. Compose successful choices on the source and price failure on dead prefixes. |
+| `306e` · BIAS | On the [original joint history](branches/one-witness-from-the-average-over-forced-histories.md#one-activated-input) try to infer the bit from public gates without witnessing forcing. Bound the signed conditional advantage for each source and the preparation cost. |
+| `5251` · QBIAS | Replace every word-dependent resource by a preparation from public input. Test the advantage after accounting for inverse calls, failures and output verification. |
+| `3033` · EXTRACT | Start with the full consuming theorem and [listed dependencies](metrics/proof-reviews.md#can-the-extraction-implication-be-checked-end-to-end). Test whether conditioning and adaptive costs can be justified by the supplied reader alone. |
+| `0321` · NAMES | Compare the [claimed 13-name exclusion](metrics/proof-reviews.md#does-the-two-way-converse-improve-published-mathematics) against published arguments with arbitrary interaction on the fixed schedule. Separate the known construction from the converse. |
 
 ### December 15 UTC · Witness choices, matching proofs and correlated information
 
