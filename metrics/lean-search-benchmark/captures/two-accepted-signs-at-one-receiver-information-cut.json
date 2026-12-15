@@ -1,0 +1,13 @@
+{
+  "id": "two-accepted-signs-at-one-receiver-information-cut",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For real a,b,c,d,p,β,γ with a²+b²=p, a²−b²=pβ, c²−d²≤pγ, 0≤γ≤β≤1, prove that (a−c)²+(b−d)²≥p(β−γ)²/4, preferably sharpened to p(1−sqrt(1−(β−γ)²))/2. Interpret these as the two root masses reported with either sign, comparing unnormalized responses with one-sided bias.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-the-full-cubic-attempt-with-an-endogenous-success-flag",
+    "captured_at": "2026-12-15T08:18:34+00:00",
+    "head": "c523d7458278efe185b6a341a2bd29b68a68055d"
+  }
+}
