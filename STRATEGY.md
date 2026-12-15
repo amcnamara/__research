@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:48 UTC · Test a free endpoint before substituting
+
+[The free endpoint comparison](branches/localizing-the-original-affine-residue-before-a-parity-split.md#restrict-once-and-retain-the-original-blocks) toggles one site outside the initial affine support at the unknown low word. This preserves every affine residue even when the low word itself violates one. The resulting disabling rule allows a search with no selector count.
+
 ## December 15, 10:48 UTC · When two free ends force the middle charge
 
 [The endpoint comparison](branches/when-two-free-ends-preserve-the-entire-middle-charge.md) uses the off-diagonal matrix units fixed by one recovery marginal. Propagation on the graph of common neighbors can force the full identity even when the partial traces span only $`15`$ of $`25`$ dimensions. Compare proper-side entropies without splitting the two residual environments.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:48 UTC · Count only the missing local dimensions
+
+[Affine localization](branches/localizing-the-original-affine-residue-before-a-parity-split.md) can still branch on many independent ties. Can a deficit of one between the direct sum of the block images and their measured span suffice even if any of the blocks might need the imported equation?
+
 ## December 15, 10:48 UTC · When two free ends force the middle charge
 
 [The endpoint comparison](branches/when-two-free-ends-preserve-the-entire-middle-charge.md) leaves approximate extension open on sparse exchange graphs. Any uniform estimate must account for vanishing coefficients, since a bipartition already permits free transmission of a bit that is determined at both ends.
