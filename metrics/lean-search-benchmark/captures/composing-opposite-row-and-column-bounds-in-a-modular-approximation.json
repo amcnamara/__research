@@ -1,0 +1,13 @@
+{
+  "id": "composing-opposite-row-and-column-bounds-in-a-modular-approximation",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For rectangular complex matrices over finite types define rows(f,a) := PosSemidef (a • I − Σ_i f_i f_i†) and cols(f,a) for f†. Show rows(f,a) and rows(g,b) imply rows((i,j)↦f_i * g_j, a*b), likewise cols, for nonnegative real a,b. Deduce a fourth-order ordered product bound for a compressed reply when only separate, possibly unrelated, local decompositions for the two orientations are available.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-receiver-information-by-two-modular-rotations-of-the-sent-registers",
+    "captured_at": "2026-12-15T07:50:26+00:00",
+    "head": "a024750d7e20300e708fa2f3ccd0ee64066ab334"
+  }
+}
