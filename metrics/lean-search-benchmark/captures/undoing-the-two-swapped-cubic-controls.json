@@ -1,0 +1,13 @@
+{
+  "id": "undoing-the-two-swapped-cubic-controls",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "G an additive commutative group of exponent two, L an additive endomorphism, A,D additive characters G→ZMod 2, a b d e : G. With α=A, β=L e, γ=d and δ=D the controlled swapped basis labels r′=a+b+β+e, t′=a+L b+d+L d obey r′=a′+b′, t′=a′+L b′ for a′=a+β+d, b′=b+d+e, and A a+D (L b)+A (b+d+(a+b))+D (a+L b+(a+β))=A d+D β. Prove these exact relabeling identities and the information-gain scalar.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/correcting-a-cubic-sign-stored-only-in-the-joint-quantum-record",
+    "captured_at": "2026-12-15T09:34:06+00:00",
+    "head": "48a7c7a03978d1b19fc2d272b04f5a06d87a9274"
+  }
+}
