@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One product or one split across six ternary links](../branches/one-ternary-product-or-a-split-at-six-crossing-links.md). Two of eight product positions suffice in the projected cubic proof on every series length. All Boolean line selectors together still miss. The interior colours yield a direct cubic proof and a checked word on the only live option.
+
 Family 947. [A circuit of zero readings](../branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) leaves ordinary conservation and signed equality. A negative cycle in a four-edge-connected remainder permits one extra prescribed difference.
 
 Family 947. [Prior rank for a flag](../branches/the-prior-rank-for-one-classical-flag.md) locates the one-bit gain threshold at the square root of the number of words, with the same received memory and four individual calls. A shared rotation is optional for mean correlation.

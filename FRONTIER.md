@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:46 UTC · One product or one split across six ternary links
+
+Grant [One product or one split across six ternary links](branches/one-ternary-product-or-a-split-at-six-crossing-links.md) on shifted series, including the original 45 by 45 intersection, the one-product test and the immediate central word. A later obstruction must survive every paid interior name or change the growth mechanism. Visible series themselves are contractible.
+
 ## December 15, 10:43 UTC · A single circuit fixes every reading when zeroed
 
 [Alternating circuit removal](branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) leaves a sharp question when one circuit exhausts all arcs. Give its visits in cyclic order and charge an increment and its negative at the two positions for each cell. Test a real requested arc after granting the small rank changes, ternary probes and cut methods.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:46 UTC · One product or one split across six ternary links
+
+Retain the affine representative of an internal reading and its square in [One product or one split across six ternary links](branches/one-ternary-product-or-a-split-at-six-crossing-links.md). The telescoping identities preserve native indicator proofs at cap three or the old degree if larger. Before adding a split, price one named quadratic product on an actual requested option.
+
 ## December 15, 10:43 UTC · Separate equality signs from flow incidence
 
 [Suppressing a circuit](branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) makes formerly paired ends opposite in value. Their conservation columns remain ordinary incidence. Common values propagate with signs, so a negative product recovers the final unit of rank needed for a prescribed difference. The grid comparisons still admit a one-change shortcut at the smaller sizes.

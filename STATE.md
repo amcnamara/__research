@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:46 UTC · One product or one split across six ternary links
+
+[One product or one split across six ternary links](branches/one-ternary-product-or-a-split-at-six-crossing-links.md) distinguishes projected degree four from native degree three on the same 720-clause false reading and on both growing shores. The public selector reads the unique live values through 5,760 clauses. Both 7,200-clause positive controls also passed. Restoring the full signed entrance costs four. This advances a restricted proof comparison only.
+
 ## December 15, 10:43 UTC · Separation by an alternating circuit
 
 [Zeroing one circuit](branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) solves every external reading away from a single negative link off that circuit when suppressing its vertices leaves a four-edge-connected graph with unbalanced signs. The circuit visits each vertex once and both unused ends must lead off it. The growing grid has only singleton and adjacent-pair cuts through six. On both 269,730-clause signs the witness separates copies of the same projected arc.

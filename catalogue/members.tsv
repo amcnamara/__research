@@ -17373,3 +17373,10 @@ experiments/testing_a_singular_ternary_request_after_a_circuit_is_deleted.py	947
 lean/ConstantDifferencesOnTernaryCircuits.lean	947
 decision/choosing-a-prescribed-arc-without-a-transitive-diamond	947
 passage/626ac89662cd89dc	947
+experiments/closing_the_ternary_series_with_the_original_square_names.py	947
+experiments/separating_two_sets_of_forty_five_ternary_readings.py	947
+lean/VirtualSquareInATernarySeries.lean	947
+experiments/reading_the_only_live_option_at_the_six_ternary_terminals.py	947
+branches/one-ternary-product-or-a-split-at-six-crossing-links.md	947
+decision/transporting-a-failed-first-split-across-six-terminal-ternary-pieces	947
+passage/ae89dae574a0287f	947
