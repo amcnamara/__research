@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:05 UTC · Try the gap together with the geometry
+
+[Expand the incidence graph through forced entries](branches/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md#where-the-forced-zeroes-go) while keeping the value of each final name a function of at most three original groups. Local correctness can then coexist with a constant unsatisfied fraction and with no small cyclic cut. For any proposed algorithm on reconstructed matching data, measure what it does when the forced entries have been removed and only the original hard relation remains. Keep the proof cost of this removal separate from its algorithmic cost.
+
 ## December 15, 09:05 UTC · Charge fresh shared copies and test the active reference at trace accuracy
 
 [The independent simulation check](branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md) compresses the entire repeated test between clean spare states, retaining every error sector in the vector comparison. At the lower bound, use the coherence with the passive reference for small active probability. A dephased tag discards this information.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Matching expanders with a prescribed girth](../branches/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md) have one extension per input word, minimum cyclic cut equal to girth and a constant spectral gap. [Finite cyclic cuts](../experiments/keeping_the_solutions_and_removing_small_cyclic_cuts.py) and [cluster counting](../lean/CubicMatchingExpanderCut.lean) test the transfer. The order-29 constraints still exclude a perfect matching beyond the reach of simultaneous linear local and field tests.
+
 [The independent simulation check](../branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md) checks the odd amplification on fresh shared copies and extends the tagged lower bound to full-reference trace distance. Family 885.
 
 Family 947. [How many colour totals must a proof use?](../branches/how-many-colour-totals-must-a-proof-use.md) On two large switched blocks, a bounded-degree proof spends linear total support. One public aggregate suffices. The original three-element block already had three sufficient rows.

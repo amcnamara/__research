@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:05 UTC · Matching on expanders with no smaller cyclic cut
+
+[One extension per satisfying word](branches/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md) is possible at every fixed even incidence girth from eight onward, with cyclic edge connectivity equal to the girth and a checkable constant spectral gap. The November 28 proof already covers the exact girth and three-vertex connectivity. Sending forced zeroes between otherwise distant parts eliminates the old three-edge separations. At girth eight, 249 and 297 matching variables give two and four extensions respectively. The order-29 obstruction survives simultaneous linear local, real and dynamic field tests on these native graphs, either with a constant unsatisfied fraction or with a single false choice on a uniquely satisfiable input.
+
 ## December 15, 09:05 UTC · Charge fresh shared copies and test the active reference at trace accuracy
 
 [The independent simulation check](branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md) retains the exponential communication lower bound for trace accuracy on the full output including the coherent reference. Fresh copies reduce the 173-step check from 8,944 to 6,536 transmitted qubits. This assumes arbitrary finite shared entanglement and unrestricted local work.

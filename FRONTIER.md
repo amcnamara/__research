@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:05 UTC · After eliminating all smaller cyclic cuts
+
+[The new cubic matching instance](branches/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md#the-common-test-budget) can meet the maximum cyclic connectivity at any fixed exact girth while defeating the listed combined tests at linear width. Its planted parts still have bounded size for fixed girth. Check the false branch and the constant gap directly on the signed input, with a separate lift for each auxiliary choice. To go beyond the local obstruction, require an algorithm that actually selects a witness on an arbitrary surviving relation or a bound against a stronger global inference rule. There is no unconditional class conclusion here.
+
 ## December 15, 09:05 UTC · Charge fresh shared copies and test the active reference at trace accuracy
 
 [The independent simulation check](branches/keeping-the-unused-copies-and-the-active-reference-in-a-simulation.md) shows why common approximation on a convex promise is needed. The new comparison controls trace distance including the reference and all target environments. It supplies no efficient construction of the local matrices or restriction to maximally entangled pairs.

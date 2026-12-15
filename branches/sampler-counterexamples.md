@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Cubic matching expanders](preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md) keep a constant unsatisfied fraction on the unguarded order-29 input and preserve one solution with a false switch on the guarded version. Both defeat the same joint test through linear width on the matching variables. The graph has exact prescribed girth and even its smallest cyclic cut has that size. The gap assertion concerns the unguarded instance.
+
 [One cover through a single open path](finding-one-cover-when-colour-choices-grow-exponentially.md) gives deterministic signed answers on toroidal pairs with exponentially many different covers. The false choice admits positive weights and a signed integer vector on their support. Two inconsistent paths can return the required parity.
 
 [A fixed mixer on signed clauses](using-a-fixed-verifier-mixer-after-erasing-the-report-work.md) gives exact success one with the original work. Replacing that work by a phase of the reported failures and a fixed state at the mixer loses a sharp factor asymptotic to $`\pi/(4D)`$ in work dimension $D$. Reports equal at a hidden control eliminate every spare accepted work label. A redesigned mixer already restores certainty on the same examples.

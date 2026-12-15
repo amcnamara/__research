@@ -17013,3 +17013,8 @@ experiments/test_the_active_reference_and_the_one_common_simulator.py	885
 lean/ActiveTagInTraceDistance.lean	885
 decision/keeping-the-unused-copies-and-the-active-reference-in-a-simulation	885
 passage/0d30cd2faceb2081	885
+branches/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth.md	947
+experiments/keeping_the_solutions_and_removing_small_cyclic_cuts.py	947
+lean/CubicMatchingExpanderCut.lean	947
+decision/preserving-each-witness-on-cubic-matching-expanders-of-prescribed-girth	947
+passage/881fc70b09b92fda	947
