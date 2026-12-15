@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:11 UTC · From two uniform Schmidt lists to more general inputs
+
+[The uniform rank cost for two maximally entangled questions](branches/the-worst-shared-rank-cost-for-two-maximally-entangled-questions.md) uses a bounded half-chord on every edge. Which sharp costs survive for unequal Schmidt weights on a common basis? Compare a single rare label against several high-price labels and retain internal matches. Keep the separate question of a trace-free gate generator on succinct inputs.
+
 ## December 15, 12:11 UTC · From one measurement to a joint choice
 
 [The exterior construction](branches/every-exterior-ternary-value-despite-dense-offsets.md) gives one line at a time. For four unavoidable reversals check whether every minimum frame can force three equal nonzero tails and a zero on a single request. Internal measurements in a square also require more than a spanning argument.

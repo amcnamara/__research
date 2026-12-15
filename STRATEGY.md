@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:11 UTC · Price the log ratio of two frequencies
+
+[After compressing the phase list](branches/the-worst-shared-rank-cost-for-two-maximally-entangled-questions.md#one-prior-for-all-the-rows), a common sine profile dispenses with the occurrence numbers of every chosen pair. Each squared translation length is weighted by a geometric mean. Dividing by the arithmetic mean gives a bounded coefficient independently of question dimension. The converse charges all internal pairings as well as unmatched mass.
+
 ## December 15, 12:11 UTC · Make the dependency compatible
 
 Choose an [opposite word](branches/every-exterior-ternary-value-despite-dense-offsets.md) whose dot product with the shifts is zero. Invertible propagation and up to two changes outside that word leave just one compatible relation. The actual line of witnesses matters because on steps one and two even a full affine hull can miss a reading.

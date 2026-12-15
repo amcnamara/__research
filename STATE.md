@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:11 UTC · One shared state at each rank
+
+[The largest loss in bias](branches/the-worst-shared-rank-cost-for-two-maximally-entangled-questions.md) on two equiprobable maximally entangled questions times the squared natural log of the prior rank tends to 21.01128546. This includes nonorthogonal questions. A fixed orthogonal pair gives a positive coefficient. The gate generator uses adaptive normalized traces offline. No class implication.
+
 ## December 15, 12:11 UTC · Three exterior readings under arbitrary shifts
 
 [Dense affine shifts](branches/every-exterior-ternary-value-despite-dense-offsets.md) preserve all three values of any one exterior link on a two-reversal chart rejoining to consecutive steps $`k,k+1`$ with $`k\ge2`$ and $`n\ge12k+5`$. A single pattern of local equalities suffices per link. The 0321 counterexample to the earlier [rank test](branches/when-two-ternary-reversals-must-both-move.md#signed-checks-and-scope) is fixed at `ad4164111`. All 1,190 ranks were recomputed from current residuals.

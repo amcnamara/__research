@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Sharp worst prior cost for two maximally entangled questions](../branches/the-worst-shared-rank-cost-for-two-maximally-entangled-questions.md) by a single integrated sine profile and a two-group bound with slack. [Swaps and joint assignments](../experiments/log_rank_loss_on_two_quantum_questions.py) · [Five Lean steps](../lean/SineEdgePrice.lean).
+
 Family 947. [An uncharged relation under arbitrary shifts](../branches/every-exterior-ternary-value-despite-dense-offsets.md) gives a single pattern accepting all three exterior readings on long consecutive-step circulants.
 
 Family 947. [Recovering a partition of parity products](../branches/finding-small-parity-parts-with-little-total-rank-loss.md) uses [independent row packs](../experiments/recovering_a_low_loss_partition_of_parity_products.py) and a [support bound](../lean/IndependentPacksOfLongParityColumns.lean). The [measured controls](../experiments/check_parity_parts_on_a_ring_of_triangles.py) separate an explicit deletion refusal and an order-specific charged search from a direct three-control exclusion.
