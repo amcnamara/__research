@@ -105,6 +105,10 @@ def check(data,h,pin,kind):
     plain,_ = cell(h,pin,E,L)
     raw,groups,pad = restricted_names(C,keys,plain)
     witness = partial_obstruction(raw,groups,set(map(abs,keys)),E)
+    distinct_bad = len({u for u,_,_,_ in witness})
+    print('cross terms and distinct faulty gates',len(witness),distinct_bad,flush=True)
+    if h==2:
+        assert distinct_bad==dict(plain=0,hub=20,suffix=34,cross=2)[kind]
     if kind=='plain':
         assert not witness
     if kind in ['hub','suffix','cross'] and h>=2:
