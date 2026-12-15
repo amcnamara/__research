@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:14 UTC · Moving three destinations on a ternary cycle
+
+[Eight distinct endpoints can still miss a pair](branches/one-three-or-five-patterns-for-two-readings-after-moving-three-heads.md#eight-different-endpoints) at every length in a family with three changes to the short-step arrival order. Of 588,540 disjoint placements per smallest graph, exactly two do. A reversal can be close to an observation.
+
 ## December 15, 13:11 UTC · Testing the arity and advice costs
 
 [The shared-register transfer](branches/testing-an-arbitrary-isolator-on-one-shared-register-per-table.md) pays for an arbitrary filter by evaluating each retained candidate in a known region. Can this comparison cover even smaller improvements at polynomial lengths? [Exactly two words](branches/how-well-can-an-arbitrary-filter-separate-two-witnesses.md) suffice for a nonuniform implication above half. Establish which transfers allow uniform computation from the circuit alone. For larger polynomial powers of description length, test the same finite game with fewer source slots than target words.

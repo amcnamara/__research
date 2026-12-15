@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Three, five and one patterns for two exterior readings](../branches/one-three-or-five-patterns-for-two-readings-after-moving-three-heads.md) after moving three destinations. Eight separate endpoints also admit a missing pair.
+
 Family 947. [Arbitrary pruning on shared registers](../branches/testing-an-arbitrary-isolator-on-one-shared-register-per-table.md) and [the two-witness threshold and finite game](../branches/how-well-can-an-arbitrary-filter-separate-two-witnesses.md). [Two-block code](../experiments/lookup_on_one_shared_register_per_block.py) · [finite comparisons](../experiments/choosing_a_uniform_pair_after_pruning.py) · [Lean charges](../lean/SharedSelectorRegisters.lean).
 
 Family 947. [Signed pair classes on parity paths](../branches/a-common-signed-conjunction-on-parity-paths.md) with [the public cover](../experiments/choosing_signed_conjunctions_to_cover_the_measured_parities.py), [rank-one prints and the cycle](../experiments/check_signed_controls_on_rank_one_parity_paths.py) and [branch equivalence](../lean/OneSignedPairInsteadOfATriple.lean).

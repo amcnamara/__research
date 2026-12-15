@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:14 UTC · Moving three destinations on a ternary cycle
+
+[Seven pairs become nine when two destinations move](branches/one-three-or-five-patterns-for-two-readings-after-moving-three-heads.md). The same two literals require five fixed local patterns to cover all possible values there. Moving the last destination gives all nine with one shared pattern.
+
 ## December 15, 13:11 UTC · Arbitrary pruning on two words and on long tables
 
 [Beating one half on exactly two satisfying assignments](branches/how-well-can-an-arbitrary-filter-separate-two-witnesses.md) by any inverse-polynomial additive margin implies NP has polynomial-size circuits. Independent retention is optimal up to inverse-polynomial error for counts bounded by any polynomial in the arity or a fixed sublinear power of length, under the corresponding nonuniform hardness assumption. [An arbitrary pruning guarantee](branches/testing-an-arbitrary-isolator-on-one-shared-register-per-table.md) of $\omega(1/n)$ in arity $n$ at all lengths implies subexponential circuits for SAT. Polynomial lengths have a separate threshold $\omega(1/\sqrt{n\log n})$. No uniform decision claim.
