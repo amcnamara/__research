@@ -1,0 +1,13 @@
+{
+  "id": "count-free-bucket-search",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let A0 be the squared norm of empty active queries through l steps, A1 the reference expected cost, D the sum of expected squared prefix distances. Prove A0 ≤ 4 A1 given A0 ≤ 2 A1+2D and 4D ≤ A0. Also bound tail-and-verified probability ≤ 10 α sqrt(Y) A0 at a capped first crossing and show the covariance inequality for decreasing f(k) by a finite double sum.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/searching-a-public-bucket-without-the-witness-count-under-both-clocks",
+    "captured_at": "2026-12-15T12:30:39+00:00",
+    "head": "7b41b5f0757b02944d822bdfc6ee10b3f2a75e7e"
+  }
+}
