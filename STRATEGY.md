@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:52 UTC · What survives a change of drawing on the public spare menus
+
+[The public menu counts](branches/what-survives-a-change-of-drawing-on-the-public-spare-menus.md) gives a count under the pinned cyclic menu promise. The normalized real rank $`4t-2+E`$ recovers the cycle parameter $t$ and extra-label bit $E$. With $s$ odd spares a positive decision then gives $`t 2^{3-E}s!`$ labelled tuples. Count local lifts separately.
+
 ## December 15, 07:48 UTC · Preserve the input size through one positive derivation
 
 [Check a single proof path](branches/nearly-cubic-read-cost-from-one-indexed-monotone-term.md#the-exact-positive-certificate) with bounded branching through the modular color map. The table decoder carries a guessed bit on one address coordinate. The largest list takes a vanishing fraction of the private input size. The number of expanded terms alone would not imply this.

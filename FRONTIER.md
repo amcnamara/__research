@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:52 UTC · What survives a change of drawing on the public spare menus
+
+[The public menu counts](branches/what-survives-a-change-of-drawing-on-the-public-spare-menus.md) shows why a Whitney flip must transport the target even when the public real labels span the same space. Keeping the old target reversed both verdicts on three squares. The reader passed all $640$ parity targets of the smaller mixed controls. Counting arbitrary signed fibers remains open here.
+
 ## December 15, 07:48 UTC · Ordinary quantum addresses versus a whole parity register
 
 [The nearly cubic bound](branches/nearly-cubic-read-cost-from-one-indexed-monotone-term.md) charges one classical answer per probe. A coherent parity oracle with one address bit per slot reveals all activations at once. What lower survives on both signs and both free clocks with ordinary short row addresses, allowing intermediate measurements and charging all variable input operations?

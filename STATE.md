@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:52 UTC · What survives a change of drawing on the public spare menus
+
+[The public menu counts](branches/what-survives-a-change-of-drawing-on-the-public-spare-menus.md) verifies the common-pool decision on both neutral prints with 363785 clauses. Their initial demands are three and five on one sign and five and five on the other. Each gives $576$ lifted words on the live pin and zero on the other.
+
 ## December 15, 07:48 UTC · Reading one true term on the public matrices
 
 [The indexed monotone family](branches/nearly-cubic-read-cost-from-one-indexed-monotone-term.md) costs $`\Omega((n-h)^{3-\eta})`$ expected adaptive classical replies at every fixed binary degree, for any fixed positive $`\eta`$ and constant bias. Each forced, dead and flexible law pays separately. The public row numbering and bottom-up scan give a verified full word on each live arm. The cost is polynomial.
