@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Using several independent parities to rule out a missing colour](../branches/how-many-independent-parities-can-rule-out-one-missing-colour.md) identifies the exact rank cost on the cyclic surplus with binary critical number. Every proper subspace of the projective example keeps exponential proof size. The full set gives a quartic proof.
+
 [The signed majority check](../branches/a-false-majority-bit-on-the-original-signed-matching-clauses.md) preserves the budget for every section of the printed clauses. A four-site support check recovers the matching equations. The public tests include one false majority pin at both finite girths. Family 947.
 
 Family 885. [Correcting the noisy sign](../branches/correcting-a-fully-supported-noisy-cubic-answer.md), [opposite mixture weights](../lean/NoisyCubicReturn.lean), [all four wire charges](../experiments/reversing_the_exact_cubic_answer_with_a_noisy_pad.py) and [conditional prefix use](../experiments/sending_only_the_active_prefix_to_correct_a_noisy_cubic_answer.py). At $`q=2^{-14}`$ the two actual directions cost $`0.03535664`$ and $`0.03559228`$ bits.

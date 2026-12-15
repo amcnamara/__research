@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:24 UTC · Using several independent parities to rule out a missing colour
+
+[Using several independent parities to rule out a missing colour](branches/how-many-independent-parities-can-rule-out-one-missing-colour.md) gives a family where two dense summaries suffice but even their sum alone needs linear degree. With all projective signatures the necessary rank reaches the logarithmic bound and the degree drops to exactly four. A direct word satisfies the other signed request.
+
 ## December 15, 09:19 UTC · One majority literal can request the false matching branch
 
 [The signed majority check](branches/a-false-majority-bit-on-the-original-signed-matching-clauses.md) shows that one majority request on the signed print can be impossible while surviving all the combined tests at the native linear budgets. The public reader lists twelve covers and both signs pass the contrary pair controls on 28,665 and 65,520 clauses. This limits a proof system, with no class conclusion.

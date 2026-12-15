@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:24 UTC · Using several independent parities to rule out a missing colour
+
+[Using several independent parities to rule out a missing colour](branches/how-many-independent-parities-can-rule-out-one-missing-colour.md) charges the entire subspace supplied to one dynamic proof. Use the advancing occupancy equations for the upper bound and project the two disjoint systems separately after each mixed multiplication. With unrestricted imports one dense sum already settles the wrong choice.
+
 ## December 15, 09:19 UTC · One majority literal can request the false matching branch
 
 [The signed majority check](branches/a-false-majority-bit-on-the-original-signed-matching-clauses.md) uses every fixed choice of the five fillings over each occupied position. Each printed name reads a single rare literal or constant. Mix the real witnesses and retain an integral witness from one section. Charge each new majority pin only once.

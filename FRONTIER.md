@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:24 UTC · Using several independent parities to rule out a missing colour
+
+[Using several independent parities to rule out a missing colour](branches/how-many-independent-parities-can-rule-out-one-missing-colour.md) settles the rank question for prescribed binary summaries on the cyclic surplus. On the actual colour choices test instead whether the ternary sums are available at low degree before integer saturation, and whether they return a complete word.
+
 ## December 15, 09:19 UTC · One majority literal can request the false matching branch
 
 [The signed majority check](branches/a-false-majority-bit-on-the-original-signed-matching-clauses.md) shows that four-site nonnegative tables force the native capacity on the original clauses. Three-site tables can select two triples together on the unpinned print. Even granting the native equations does not defeat the growing false request within the combined budgets.

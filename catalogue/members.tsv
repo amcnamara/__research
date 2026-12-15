@@ -17056,3 +17056,9 @@ experiments/one_false_majority_literal_on_the_signed_matching_rows.py	947
 lean/OneColourLiteralSections.lean	947
 decision/a-false-majority-bit-on-the-original-signed-matching-clauses	947
 passage/5df5334c8012bfa4	947
+experiments/reading_imported_binary_rows_on_a_cyclic_colour_cut.py	947
+experiments/keeping_a_cubic_obstruction_inside_the_four_degree_colour_test.py	947
+lean/KeepingOneFilteredBlockSeparate.lean	947
+branches/how-many-independent-parities-can-rule-out-one-missing-colour.md	947
+decision/test-a-prescribed-space-of-colour-summaries-before-the-first-pin	947
+passage/2c0ddc6791107956	947
