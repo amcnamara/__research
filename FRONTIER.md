@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:32 UTC · A weak advantage at a measured stopping time
+
+[The current information bound](branches/the-quantum-adversary-cost-of-a-late-public-choice.md#one-late-question) for correlation $`\beta\to0`$ grants a cap $`o(\beta A)`$. Straight truncation grants expected $`o(\beta^2 A)`$. Can an algorithm use its retained state to recognize a rare occasion for extra reads? Price the active branches under the same product law, including the case with no prior information.
+
 ## December 15, 08:31 UTC · Recovering the high-girth copies on signed inputs
 
 [The prior proof and signed comparison](branches/which-prescribed-girth-covers-survive-in-the-signed-print.md) cover the November tables and the local controls. Arbitrary nested cuts still need incoming boundary choices tested and an irreducible graph can have no visible attachment.

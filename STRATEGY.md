@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:32 UTC · Count distinct query slots before averaging over signs
+
+[Commute the local adversary once](branches/the-quantum-adversary-cost-of-a-late-public-choice.md#a-single-law-for-all-ordered-products) for each sign of odd multiplicity. Each query can be hit only once. At a fixed set of $k$ slots use one shared signing in all slots. Its average retains all bijections while paying a single product of operator norms. This gives $`\binom{2T}{k}A^{-k}`$ XOR correlation at most with $T$ queries and adversary value $A$.
+
 ## December 15, 08:31 UTC · Recovering the high-girth copies on signed inputs
 
 [Look for repeated columns](branches/which-prescribed-girth-covers-survive-in-the-signed-print.md#a-public-test-using-two-of-the-three-shores) in the binary cycle space on the rare rows. At a fixed local size cap, check each candidate layer for one extension at each equal boundary value. The 42-element examples drop from 280 or 154 parity coordinates to 28.

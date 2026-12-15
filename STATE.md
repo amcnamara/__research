@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:32 UTC · The query cost of a late decision beyond polynomial degree
+
+[One input law](branches/the-quantum-adversary-cost-of-a-late-public-choice.md) for each nonconstant partial Boolean decision $f$ preserves the sharp random access rate when expected fresh queries are $`o(Q(f))`$. On the signed tripartite shifts the memory bound survives $`o(m^{1/3})`$ fresh probes even though the answer has an exact bounded polynomial of degree $`O(\log m)`$ on the promise. Good public targets exist by counting. Linear storage and an efficient classical scan are still available.
+
 ## December 15, 08:31 UTC · Recovering the high-girth copies on signed inputs
 
 [Two-edge cuts on the rare rows](branches/which-prescribed-girth-covers-survive-in-the-signed-print.md) suffice on both finite prescribed-girth constructions. At 30,870 and 70,560 clauses the 126 pieces are recovered without labels and the smaller cubic calculation gives all 35 underlying covers. Each cover has independently five signed lifts per third-shore group.

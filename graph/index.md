@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The full adversary scale](../branches/the-quantum-adversary-cost-of-a-late-public-choice.md) replaces degree for one late forced choice. An average over signs filters bijections at distinct query slots. Two opposite signed arms realize the separation on the public body. The price is for one bounded-access decision with a retained state.
+
 Family 947. [Compare prior exact girth and recover signed replacements](../branches/which-prescribed-girth-covers-survive-in-the-signed-print.md) using pairs of cycle columns and the local extension table.
 
 Family 947. [Exact incidence girth](../branches/preserving-every-cover-at-each-prescribed-even-girth.md) preserves every cover. [Planted alternatives](../lean/PlantedMatchingFirstMoment.lean) and [girth eight and ten](../experiments/testing_unique_matching_extensions_at_girth_eight_and_ten.py) test a substitution carrying supported probes, pair weights and ordinary polynomial calculus degree in both directions. The earlier November 28 proof already establishes the complexity classification.
