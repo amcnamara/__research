@@ -1,6 +1,6 @@
 # Independent proof and novelty reviews
 
-The [register](../OBLIGATIONS.md) tracks claims on candidate paths and selected side results. This file records the comparison subjects and the evidence still missing. The two entries below are opening priorities for the next authorized window. Neither is a live lease. A reviewer who contributed to the target argument must disclose the overlap and hand independent adjudication to someone else.
+The [register](../OBLIGATIONS.md) tracks claims on candidate paths and selected side results. This file records the comparison subjects and the evidence still missing. The [December 15 opening](2026-12-15-protected-investigations.md#opening-receipt--212305-utc) confirmed first-epoch leases r1857 for `EXTRACT` and r1858 for `NAMES`. Both parent links match. Priority remains unresolved and end-to-end coverage remains partial. The supervisor will check the consuming interface separately from 3033’s earlier timeout work. A reviewer who contributed to the target argument must disclose the overlap and hand independent adjudication to someone else.
 
 ## Does the two-way converse improve published mathematics?
 

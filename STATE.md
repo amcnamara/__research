@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 21:21 UTC · Protected sprint opening
+
+**Main proof unchanged.** The [opening receipt](metrics/2026-12-15-protected-investigations.md#opening-receipt--212305-utc) confirms r1851–r1858, with first checkpoints from all eight owners. The [seven paths](OBLIGATIONS.md) at frozen revision `df536a6d2` match live opening revision `d73cfe762`. The preselected direct-access challenge is `MISS`. The two independent review subjects are the classical extraction chain and the interactive equality ceiling. This staffing record leaves the scientific review cutoff at `eaa69f922`.
+
 ## December 15 · Baseline for comparing proof obligations
 
 **Main proof unchanged.** The [last run](archive/sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) closed at signed revision `e22a6949d`. Its scientific cutoff remains `eaa69f922`. All leases returned. The [obligation register](OBLIGATIONS.md) starts at `3d7df2c1a`. This change opens no window and advances no scientific audit cutoff.
