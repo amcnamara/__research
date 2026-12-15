@@ -1,0 +1,13 @@
+{
+  "id": "one-flag-per-padded-clock",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A single sparse oracle defeats every clocked tally decider and prevents a sound diagonal check on each verifier's own column. Rows are indexed by their length, with value zero for absence, else one marked string. Suppose every verifier event V i k n reads rows strictly below its reserved marker R i n, the distinct marker sequences are increasing and skip the tally rows, and k can delay all events past any fixed prefix. Tally computations have finite use and an untouched alternative on a sufficiently long fresh row. Prove there exists one infinite tape with all tally disagreements and, for each i, a k where the opposing decider agrees on an empty column or accepts at every V-positive length. Make the finite extension and the number of retries explicit.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-one-verifier-exponent-through-padded-diagonal-inputs",
+    "captured_at": "2026-12-15T21:35:55+00:00",
+    "head": "b0862b9eb51aaebd8da843ec60620d49a8471812"
+  }
+}

@@ -47,7 +47,8 @@
     "intersecting-families": "holdout",
     "signed-sdp": "development",
     "valued-csp": "development",
-    "1622": "development"
+    "1622": "development",
+    "padded-clocks": "development"
   },
   "file_lookups": {
     "A connected SAT image with expensive native matching trees": [
