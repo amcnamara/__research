@@ -1,0 +1,13 @@
+{
+  "id": "restricting-complement-literals-to-partial-matchings",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "If a formal binary polynomial calculus proof uses products by variables and their complements and every restricted line has small degree after reducing on partial matchings, show that projecting every line yields a refutation using only one extra degree even after arbitrary linear combination degree falls. What generic simulation captures this, without bounding the degree or number of raw literals in the original proof?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/comparing-the-even-matching-obstruction-with-existing-proof-systems",
+    "captured_at": "2026-12-15T07:10:04+00:00",
+    "head": "ae61f139d6d675061e5b9ecf360667cd0cb622a5"
+  }
+}
