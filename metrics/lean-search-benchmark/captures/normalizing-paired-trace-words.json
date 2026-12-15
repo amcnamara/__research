@@ -1,0 +1,13 @@
+{
+  "id": "normalizing-paired-trace-words",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A : Type*, [Monoid A], Φ : A →* A, r : A, h : ∀ x : A, r * x = Φ x * r,\nS : Submonoid A, step : ∀ x ∈ S, Φ x ∈ S, w : List A, mem : ∀ x ∈ w, x ∈ S\n⊢ ∃ v ∈ S, (w.map (· * r)).prod = v * r ^ w.length",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-exact-play-against-limiting-play-in-rank-one-games",
+    "captured_at": "2026-12-15T10:16:16+00:00",
+    "head": "10833a32fdef64cfeec207f6a24bef81d5c4ff60"
+  }
+}
