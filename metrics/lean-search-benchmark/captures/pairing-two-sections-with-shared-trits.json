@@ -1,0 +1,13 @@
+{
+  "id": "pairing-two-sections-with-shared-trits",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Two paths traverse the same list of column pairs. In each pair both transitions use the same trit before the fixed shift on the second arrival. Show by induction that reachability in the synchronized product is equivalent to choosing a common list of trits and running both paths independently on that list, including crossed endpoints.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/filling-many-holes-in-an-alternating-ternary-matching",
+    "captured_at": "2026-12-15T13:40:02+00:00",
+    "head": "2e0b42396cc0ce2a165cde78511c2e1f355edca7"
+  }
+}
