@@ -1,0 +1,13 @@
+{
+  "id": "two-opposite-ternary-links-and-the-circulant-line-recurrence",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In Fin 3, if the signed link values have opposite deviations, exchanging the corresponding inputs allows a free translation. Show that translating all coordinates by the sum on these two links sets that sum to zero. In a circulant with jumps d−1 and d, show the local repeated-input or repeated-output alternative is exactly a test on two neighbouring sums. Show the two unit-response equations over Fin 3 are nonsingular unless their two cross coefficients multiply to one.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-single-arc-with-two-unavoidable-negative-links",
+    "captured_at": "2026-12-15T11:13:44+00:00",
+    "head": "76dc8be219024c43ef96f66eb1db2443dc3dbaa5"
+  }
+}
