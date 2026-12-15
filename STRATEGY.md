@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:11 UTC · Recover the direction before eliminating the private variables
+
+[The arm test](branches/eliminating-private-endpoints-of-two-parity-selectors.md#at-most-one-edge-per-sign-towards-a-given-component) limits each sign to one edge per target. A passive endpoint in a doubled direction has two definitions. Their equality is a constraint on just the two active parities. Restore every private filling after the binary test.
+
 ## December 15, 10:10 UTC · Charge the active ends of a prescribed change
 
 [Opposite pairs](branches/following-opposite-pairs-to-a-prescribed-ternary-witness.md) give a polynomial search for each fixed bound on three- or four-end junctions from the computed centre. Count that cost on the actual requested component after the affine substitutions. Simple reflected circulants already reverse the preference between junctions and line choices.

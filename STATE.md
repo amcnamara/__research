@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:11 UTC · Many private sites still allow one binary decision
+
+[Private endpoint elimination](branches/eliminating-private-endpoints-of-two-parity-selectors.md) gives a polynomial word algorithm at two selectors per endpoint component, zero affine part and dispensability of each arm. Each passive endpoint may serve one external component. A single site serving two can encode a clause. The new algorithm needs no bound on the total deletion budget.
+
 ## December 15, 10:10 UTC · Branching on signed ternary deviations
 
 [Opposite pairs](branches/following-opposite-pairs-to-a-prescribed-ternary-witness.md) give both noncentral 990-clause requests in both signs at exactly two junctions. A single forced cycle succeeds through 54,000 clauses in a growing family with grid minors and only trivial four-edge cuts. The orthogonal response excludes all changes of two lines from either uniform choice there.

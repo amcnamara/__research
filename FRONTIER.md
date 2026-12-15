@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:11 UTC · Separate the two kinds of components
+
+[Private parity contacts](branches/eliminating-private-endpoints-of-two-parity-selectors.md#measured-comparisons) admit a polynomial decision on a 69-deletion comparison, but need an active-site cap. Try bounding only the size of components on quadratic monomials. Does grouping their truth tables expose a common Horn orientation at fixed deletion cost?
+
 ## December 15, 10:10 UTC · Two arc readings without a four-edge replacement
 
 [The cycle test](branches/following-opposite-pairs-to-a-prescribed-ternary-witness.md) misses a reflected joint that an affine four-terminal piece repairs. With a single negative link, conservation forces its centred value to zero. Test separation from a second named link on the positive network when every four-edge cut is trivial. Compare direct witnesses with successive ternary probes.

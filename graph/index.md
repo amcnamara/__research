@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Private parity endpoints](../branches/eliminating-private-endpoints-of-two-parity-selectors.md) supplies a [polynomial receiver](../experiments/contract_private_parity_endpoints_before_phase_selection.py) for any number of private sites under the two-selector hypotheses. [Lean](../lean/OneEdgeInEachParityArm.lean) checks the dimension step and local projection. [Mixed controls](../experiments/check_two_selectors_with_arbitrarily_many_private_contacts.py) include the identical shared-ring inputs, which fall outside the rule.
+
 Family 947. [Opposite pairs and ternary junctions](../branches/following-opposite-pairs-to-a-prescribed-ternary-witness.md) give prescribed original words with bounded branching. A growing piece with only singleton cuts of size four separates this from two changes of uniform line.
 
 Family 885. [Two decisions at bias one](../branches/deciding-perfect-quantum-play-and-finite-attainment.md) distinguish finite play from arbitrarily good approximations on explicit rational inputs. [Exact Gaussian rational controls](../experiments/deciding_perfect_play_by_two_trace_tests.py) separate the tests on a conditional state exchange and recover all 64 complete two-by-three signed tables. [Lean](../lean/PerfectTraceTests.lean) checks five algebraic and scalar steps.
