@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:30 UTC · Measured proofs of midpoint exclusions
+
+[Measured proofs of midpoint exclusions](branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md) keep a path of implications at fixed degree by using the named triple products. Each paid group of at most three sites adds one to the bound. On 96,804 bits two public sites reduce the degree from four in the longer proof to the optimal three.
+
 ## December 15, 12:27 UTC · Preserve easy coordinates while hashing
 
 [Encode eight corners in a ternary plane](branches/choosing-a-hash-that-preserves-three-way-affine-choices.md#a-ternary-restriction-with-binary-public-pins) so the three legal choices fill a line. Check invalid binary seed digits even on unused rows. The tag and verification remain on the original Boolean word. Compare solved component families with the same public formula under binary restrictions before attributing a difficulty to the source.

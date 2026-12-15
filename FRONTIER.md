@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:30 UTC · Measured proofs of midpoint exclusions
+
+[Measured proofs of midpoint exclusions](branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md) use two public controls on both lock sizes, a shortcut also used on the mixed fan. The measured degree argument handles dense mixing, but expanding the products can still cost a power of the dimension growing with the search budget. Witness choice outside the covered search remains open.
+
 ## December 15, 12:27 UTC · Where a single field stops helping
 
 [Changing from binary rows to ternary rows](branches/choosing-a-hash-that-preserves-three-way-affine-choices.md) removes every hard supplied restriction on affine three-way choices. A pair of Boolean indicators already cuts out a five-point table, outside that closure. Test mixed tractable inputs, overlapping choices and restrictions that preserve a solution even if no common field describes the components. Require the same aggregate guarantee on arbitrary inputs.

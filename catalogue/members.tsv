@@ -17790,3 +17790,9 @@ experiments/choosing_a_hash_for_signed_three_way_choices.py	947
 lean/HashingThreeWayChoices.lean	947
 decision/hashing-a-public-choice-without-solving-a-new-regular-decoding-problem	947
 passage/6f9d407118a46146	947
+lean/MeasuredBinaryConflict.lean	947
+metrics/lean-search-benchmark/captures/propagating-a-measured-binary-conflict.json	947
+experiments/proving_the_midpoint_rejections_on_the_measured_rows.py	947
+branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md	947
+decision/converting-a-parity-midpoint-exclusion-into-a-measured-refutation	947
+passage/9bc37a709c89d0db	947

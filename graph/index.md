@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Measured proofs of midpoint exclusions](../branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md). Use the printed products to group three paid sites per affine factor and retain a rejected sign as an equation. On 483,541 measured rows a proof at degree three uses two earlier exclusions, while changing one supplied equation admits a verified word.
+
 Family 947. [Binary path restrictions and a ternary alternative](../branches/choosing-a-hash-that-preserves-three-way-affine-choices.md) at exactly the critical width. [Both signed bodies](../experiments/choosing_a_hash_for_signed_three_way_choices.py) · [NOR, parity, padding and probability](../lean/HashingThreeWayChoices.lean).
 
 Family 947. [Testing a pairing under every minimum switching](../branches/when-four-reversed-ternary-links-cannot-be-paired.md) by binary bases. A single signed request forces odd intersection on nine cells.

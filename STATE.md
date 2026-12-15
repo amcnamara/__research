@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:30 UTC · Measured proofs of midpoint exclusions
+
+[Measured proofs of midpoint exclusions](branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md) derive the surviving sign from the opposite branch. Two earlier midpoint choices cost no further degree on 483,541 equations. Changing just the second supplied equation admits a checked word. Unpinned degree two has no affine fall even after arbitrary affine mixing.
+
 ## December 15, 12:27 UTC · Public restrictions can add the entire search problem
 
 [At the critical binary width](branches/choosing-a-hash-that-preserves-three-way-affine-choices.md), paths of equalities between copies in disjoint exactly-one triples encode a circuit with one extension per accepting input. This concerns individual histories. A ternary hash from fair public bits keeps the aggregate extraction guarantee on all inputs and admits a deterministic reader on the signed affine family at every width. No general reader or hardness on random histories follows.
