@@ -1,0 +1,13 @@
+{
+  "id": "common-table-for-clock-and-circuit-prefixes",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Choose one actual finite table of independent key rows. Every preannounced adaptive prediction tree on this table must miss the Hamming target. Simultaneously, for each scale and short prefix (even a prefix chosen after seeing the table), one small dictionary of true addresses must stop every bad query run on every descriptor at that prefix. Derive the inclusion bound for actual valid tables, including distinct guesses in the same row. Combine the two numerical losses without assuming the short summaries are independent of the key rows.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-one-verifier-exponent-through-padded-diagonal-inputs",
+    "captured_at": "2026-12-15T22:42:22+00:00",
+    "head": "207adc82310e15c47ae81524322200fe0ad4c9ea"
+  }
+}
