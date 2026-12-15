@@ -16939,3 +16939,11 @@ lean/WeakLateQueryClock.lean	947
 experiments/check_late_queries_with_an_abrupt_measured_stop.py	947
 decision/pricing-a-weak-late-answer-under-the-actual-expected-query-clock	947
 passage/16201fc6414340f9	947
+branches/capping-mixed-three-edge-cuts-by-pinned-triple-decisions.md	947
+experiments/pinned_one_in_three_on_an_irreducible_cubic_prism.py	947
+experiments/passing_three_port_choices_through_mixed_cubic_cuts.py	947
+experiments/checking_nested_three_port_choices_on_the_original_signs.py	947
+experiments/carrying_the_coherent_false_pin_through_the_prism.py	947
+lean/ThreePortColourBalance.lean	947
+decision/choosing-across-nested-three-edge-cuts-without-a-known-copy-size	947
+passage/eafa347d70c0a0a3	947

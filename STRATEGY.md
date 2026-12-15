@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:48 UTC · Passing arbitrary pins across three-edge cuts
+
+[Count outgoing colours with bipartition signs](branches/capping-mixed-three-edge-cuts-by-pinned-triple-decisions.md#which-edge-values-cross-a-cut). On three distinct colours copy one common bit. On a single colour retain exactly one outgoing choice. Every subset of either list passes to the next piece by fixing edge values. Keep the cost of deciding each final piece explicit.
+
 ## December 15, 08:48 UTC · Include measured duration in the information test
 
 [Charge both live prefix vectors](branches/the-information-price-of-a-weak-late-answer-at-expected-cost.md#control-of-both-live-vectors) at each query. Permanent stop records exclude cross terms with the inactive subspace. The real part of the transformed count then absorbs the charge while a decreasing similarity gives the binary entropy rate. Test the capped duration itself before comparing actual answers on any pair of types.

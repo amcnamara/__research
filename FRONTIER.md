@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:48 UTC · Passing arbitrary pins across three-edge cuts
+
+[The prism with fixed zeros](branches/capping-mixed-three-edge-cuts-by-pinned-triple-decisions.md#compiling-a-mixed-piece-back-to-ordinary-incidence) fits arbitrary positive ternary rows into a linear number of triples without nontrivial three-edge cuts. Dropping the zeros immediately recovers binary equations. Test whether removing auxiliary pins can retain the same degree and coherent pair comparisons.
+
 ## December 15, 08:48 UTC · Interference with a skipped query
 
 [On the signed controls](branches/the-information-price-of-a-weak-late-answer-at-expected-cost.md#abrupt-and-interfering-controls) two paid positions with squared active amplitudes totaling $`1/128`$ yield correlation above $`0.062`$ by interference. This invalidates the measured estimate for that weighted charge. Price the off-diagonal terms when the reader also has retained quantum information and can choose the active amplitudes from it.

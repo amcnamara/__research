@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:48 UTC · Passing arbitrary pins across three-edge cuts
+
+[Capping nested pieces](branches/capping-mixed-three-edge-cuts-by-pinned-triple-decisions.md) reduces finding a triple cover to ordinary pinned decisions on pieces without nontrivial three-edge cuts. Signed 885 and 1,020 clause tests pass. With 702 auxiliary zeros the irreducible prism still carries the coherent 39-element false request.
+
 ## December 15, 08:48 UTC · The cost of weak answers when the reader can stop early
 
 [At measured mean](branches/the-information-price-of-a-weak-late-answer-at-expected-cost.md) $`o(\beta A)`$ an independent uniform request of correlation $`\beta`$ needs $`(1-o(1))r[1-H_2((1+\beta)/2)]`$ retained bits of information about $r$ independent inputs, even as $`\beta`$ vanishes. Here $A$ is the adversary scale of the two prescribed laws. On the four public history types each mean must separately be $`\Omega(\beta A)`$ at $`o(r\beta^2)`$ information. The solver pays for every physical invocation.

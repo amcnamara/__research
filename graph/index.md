@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Carry all permitted boundary choices through nested cuts](../branches/capping-mixed-three-edge-cuts-by-pinned-triple-decisions.md) and compile mixed pieces onto a pinned cubic prism.
+
 Family 947. [A weak late answer](../branches/the-information-price-of-a-weak-late-answer-at-expected-cost.md) costs the full information rate at measured mean $`o(\beta A)`$. The bound permits adaptive use of a retained state and an independent late question. The active-amplitude control gives a separate cost model.
 
 Family 947. [One deleted endpoint per component](../branches/removing-components-before-guessing-hidden-parity-sites.md) gives a local replacement rule and an [explicit solver](../experiments/safe_substitutions_before_guessing_hidden_parity_sites.py). The [original rows](../experiments/check_conflict_first_splits_with_one_hole_per_parity_component.py) and [connected tests](../experiments/check_connected_parity_arms_before_component_decomposition.py) separate the earlier rule from compulsory-site selection. The exponential tree is specific to that rule.
