@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:56 UTC · Beyond direct inversion on a fixed matrix
+
+[The missing singleton](branches/one-right-side-missed-by-small-matrix-changes.md) is found with constant probability by $`2^{O(\log^2 k)}`$ sampling work, with uniqueness certification extra. To answer every right side one needs either a new way of using responses or changes that escape the rank bound. The example supplies no general decoder lower bound.
+
 ## December 15, 12:55 UTC · The exact degree cost of the measured triple names
 
 [The exact degree cost of the measured triple names](branches/how-much-degree-the-measured-triple-names-save.md) narrows the dynamic degree to at most two consecutive possibilities and gives an exact test at either one. To convert that test into a word algorithm, bound the degree of every false trial along a feasible path. The old expanding source rules out such a uniform bound over unrestricted activations.

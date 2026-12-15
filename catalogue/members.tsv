@@ -17895,3 +17895,9 @@ experiments/repacking_monomials_on_the_measured_activation_rows.py	947
 branches/how-much-degree-the-measured-triple-names-save.md	947
 decision/calibrating-every-dynamic-degree-step-through-the-measured-triples	947
 passage/73d4928beed35436	947
+branches/one-right-side-missed-by-small-matrix-changes.md	947
+experiments/a_rank_gate_for_postselected_binary_requests.py	947
+lean/PostselectedBinaryRequests.lean	947
+experiments/testing_the_gate_on_singleton_public_hashes.py	947
+decision/testing-whether-one-binary-matrix-can-be-decoded-at-every-right-side	947
+passage/074e7e62cec9a3a1	947

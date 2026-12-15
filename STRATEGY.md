@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:56 UTC · Keep rare rank events when counting collisions
+
+[The two-form calculation](branches/one-right-side-missed-by-small-matrix-changes.md) conditions a kernel on containing a fixed number of possible collisions, then exposes the cross products before the uniform symmetric blocks. It controls errors relative to two small rank tails. Repeating guesses against the same matrix cannot overcome rejection of the intended word throughout the permitted rank neighborhood.
+
 ## December 15, 12:55 UTC · The exact degree cost of the measured triple names
 
 [The exact degree cost of the measured triple names](branches/how-much-degree-the-measured-triple-names-save.md) permits a cap test directly on the recovered cubic span, including affine trial pins. Take the complete low-degree intersection again after each growth. The sparse printer also preserves exponential proof size in the number of old variables by a monomial section.

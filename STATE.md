@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:56 UTC · A singleton request selected after the binary matrix
+
+[The corank screen](branches/one-right-side-missed-by-small-matrix-changes.md) leaves planted success within negligible loss, yet on typical critical-width matrices it prevents direct inverse listing at some singleton requests after every logarithmic rank change. The fraction of high-corank words alone in their bucket is $`e^{-\lambda}+o(1)`$ among such words. Both signs failed under the screen on 19,197 public names at rank one. This refutes the simultaneous extension of the specific procedure.
+
 ## December 15, 12:55 UTC · The exact degree cost of the measured triple names
 
 [The exact degree cost of the measured triple names](branches/how-much-degree-the-measured-triple-names-save.md) identifies the entire binary proof space after arbitrary affine mixing. Each multiplication pays up to three old bits with room for all three on the parent. All 256 three-bit activation sets match the predicted dimensions. On 37,008 physical bits the dynamic refutation uses degree three, while the static proof needs at least five.

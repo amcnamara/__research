@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A missing right side](../branches/one-right-side-missed-by-small-matrix-changes.md) rules out extending direct low-rank inverse listing to all singleton requests at once. The two rare symmetric rank events and the collision calculation concern a typical critical binary matrix.
+
 Family 947. [The exact degree cost of the measured triple names](../branches/how-much-degree-the-measured-triple-names-save.md) gives a public closure test for each ordinary cap from three onward. Height six costs three dynamically and at least five statically.
 
 Family 947. [One missing pair despite every scalar projection](../branches/one-missing-pair-despite-every-affine-ternary-reading.md) gives the two-link decision and the common-plane criterion on the short-step cycle.
