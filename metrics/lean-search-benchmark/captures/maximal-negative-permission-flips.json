@@ -1,0 +1,13 @@
+{
+  "id": "maximal-negative-permission-flips",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On a monotone Boolean permission cube let M be a family of maximal negatives. Prove that freely flipping any subset to positive preserves monotonicity, and a split into two strictly stronger restrictions recovers the true value if every honest positive extends to one and neither negative restriction can be flipped. For an active Fusion law on flipped addresses, prove literal exactness and the containment of active loss in the union of missed row and column samples when each circuit input on the address grid depends on at most one axis.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-full-circuit-reuse-beyond-the-affine-negation-bound",
+    "captured_at": "2026-12-15T22:36:34+00:00",
+    "head": "b9114395fb2bcde86e1a765bf4d3d25e652174e8"
+  }
+}
