@@ -16807,3 +16807,5 @@ lean/MeasuredActivationExits.lean	947
 experiments/check_the_two_measured_quantum_clocks_on_public_trials.py	947
 decision/querying-one-forced-public-bit-through-short-coherent-addresses	947
 passage/3c0fbc3077615d7f	947
+experiments/charged_components_from_public_cross_dependencies.py	947
+experiments/checking_the_two_strip_identity_with_a_singular_receiver.py	885
