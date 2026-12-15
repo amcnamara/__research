@@ -1,0 +1,13 @@
+{
+  "id": "alternating-corner-addition",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Rounding a near-unit common quantum XOR list by a soft perturbation. Need a contraction and geometric increase of the squared norm. For unit x, V contraction, P=1−V*V, Q=1−VV*. Matrix identity ||Vx±QTPx/12||²≤||Vx||²+(2/3+1/9)<x,Px> by ||T||≤4. For a≤p/64 and tail≤p/32, comparison leak ≤p/16 gives mean residual p−3a−tail−leak ≥ (9/10)^2 p. Desire one update saving p/1024 and charging simultaneous-adjoint disagreement via bad set.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-whether-almost-consistent-matrix-lists-yield-local-signs",
+    "captured_at": "2026-12-15T09:51:28+00:00",
+    "head": "46b66229ffa5905ccc62d3790631d73b5779f63c"
+  }
+}
