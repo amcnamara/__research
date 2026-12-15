@@ -38,7 +38,7 @@ def graph(s):
     ]
 
 
-def fill(h, edges, m, root, need, fixed=None):
+def fill(h, edges, m, root, need, fixed=None, component=None):
     """Keep the specified edge labels. The remaining edges must be connected."""
     flow = {} if fixed is None else fixed.copy()
     adj = [[] for _ in range(h)]
@@ -54,7 +54,7 @@ def fill(h, edges, m, root, need, fixed=None):
             if b not in parent:
                 parent[b] = (a, e, -d)
                 order.append(b)
-    if len(order) != h:
+    if set(order) != component if component is not None else len(order) != h:
         return
     left = need.copy()
     for e, x in flow.items():
@@ -116,8 +116,10 @@ class Model:
             self.ports[a].append((e, 1))
             self.ports[c].append((e, -1))
         self.test = []
+        self.windows = []
         for v, ports in enumerate(self.ports):
             assert len(ports) == 9
+            first = len(self.cnf)
             words = [[d * x for x in self.bits[e]] for e, d in ports]
             # For modulus M=2^b-1 complement represents negation.
             # Add M-pay, sum in ordinary binary, then fold twice.
@@ -130,6 +132,7 @@ class Model:
             ok = self.OR(low, -self.any([-x for x in z[:b]]))
             self.test.append(ok)
             self.cnf.append((*self.digits[v], ok))
+            self.windows.append(range(first, len(self.cnf)))
 
     def next(self):
         self.B += 1
@@ -166,11 +169,14 @@ class Model:
             carry = self.OR(self.AND(x, y), self.AND(xy, carry))
         return out
 
-    def evaluate(self, x, t, pay, flow):
+    def evaluate(self, x, t, pay, flow, raw_digits=None):
         """Run the gates even when the input violates the last check."""
         w = {self.one: 1}
         for (a, b), z in zip(self.digits, x + t, strict=True):
             w[a], w[b] = digit(z)
+        if raw_digits:
+            w.update(raw_digits)
+            assert [w[a] + w[b] for a, b in self.digits] == x + t
         w.update(zip(self.pay, pay, strict=True))
         for z, slots in zip(flow, self.bits, strict=True):
             assert 0 <= z <= self.mod
