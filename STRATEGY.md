@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:46 UTC · Noisy cubic correction at every size
+
+[The noisy return comparison](branches/the-cost-of-reversing-a-noisy-cubic-answer-at-every-cut.md) gives the entropy loss on every positive rank. Compare the two exceptional eigenvalues at the same product before averaging the kernel size. The same estimate applies to the two local quantum states using their root fidelity.
+
 ## December 15, 09:44 UTC · Charging both kinds of totals on the ternary cover
 
 [Charging both kinds of totals on the ternary cover](branches/what-it-costs-to-read-a-ternary-slope-on-a-signed-cover.md) explains the local exception to the growing entrance obstruction. On transported cubic choices the same three edges supply every label at a vertex. Derive pure pair exclusions at cap four. Price any conversion of one bit to a fixed colour separately.

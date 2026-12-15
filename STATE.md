@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:46 UTC · Noisy cubic correction at every size
+
+[The noisy return comparison](branches/the-cost-of-reversing-a-noisy-cubic-answer-at-every-cut.md) shows the cost for exact correction of a noisy cubic sign is positive even at two variable bits. The subtraction from the sum of the smaller cut sizes falls from a linear term to the constant $`17/3`$. The receiver charges agree after reversing the exact circuit and changing the full reference basis.
+
 ## December 15, 09:44 UTC · Charging both kinds of totals on the ternary cover
 
 [Charging both kinds of totals on the ternary cover](branches/what-it-costs-to-read-a-ternary-slope-on-a-signed-cover.md) gives ternary degrees 3, 2 and 2 after saturation. The slope chart has the same costs on these pins. Conservation plus one nonzero slope rejects the previously missed 810 request. The distinct 1,440-clause request is feasible.

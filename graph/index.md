@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The noisy return comparison](../branches/the-cost-of-reversing-a-noisy-cubic-answer-at-every-cut.md) uses the actual receiver on each inverse send and both endpoint entropies. The loss after averaging ranks is bounded independently of the number of cuts. Family 885.
+
 Family 947. [Charging both kinds of totals on the ternary cover](../branches/what-it-costs-to-read-a-ternary-slope-on-a-signed-cover.md) verifies degree four at the same false literal on 585, 720 and 810 clauses. Either class of totals alone is insufficient for cubic rejection. The local table prevents growing entrance degree.
 
 Family 885. [Split sign at a cubic cut](../branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md), [label identity](../lean/SplitSignReturn.lean), [physical states and wire prices](../experiments/reading_an_orthogonal_sign_across_a_cubic_cut.py) and [simultaneous actions](../experiments/forwarding_a_shortened_cubic_action_at_every_cut.py). At field degree nine the optimal mean total on the tagged exchange with two payload qubits is $`939/128`$ bits.

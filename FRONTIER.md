@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:46 UTC · Noisy cubic correction at every size
+
+[The noisy return comparison](branches/the-cost-of-reversing-a-noisy-cubic-answer-at-every-cut.md) shows what a small phase error can invalidate. A single altered table entry changed a reverse fee even though the inverse uses the adjoint of the actual gate. An approximate reply needs a separate charge for the return.
+
 ## December 15, 09:44 UTC · Charging both kinds of totals on the ternary cover
 
 [Charging both kinds of totals on the ternary cover](branches/what-it-costs-to-read-a-ternary-slope-on-a-signed-cover.md) leaves the task of finding an actual completion when low-degree exclusion fails. Test the joint reading on two-edge cuts with both individual projections full. The 1,440-clause feasible request already has a verified completion.
