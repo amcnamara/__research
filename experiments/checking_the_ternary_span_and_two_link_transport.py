@@ -23,7 +23,8 @@ def rank(words, m):
     B = {}
     for X in words:
         v = [X[i] for i in range(m)]
-        for i, a in enumerate(v):
+        for i in range(m):
+            a = v[i]
             if a:
                 if i not in B:
                     B[i] = [x * a % 3 for x in v]
@@ -96,6 +97,8 @@ def reversal_test(A):
 
 
 def compare():
+    assert rank([[1, 1], [1, 1]], 2) == 1
+    assert rank([[1, 1], [1, 0]], 2) == 2
     rng = Random(6861)
     count = 0
     for n in range(7, 75):
