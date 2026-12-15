@@ -16736,3 +16736,8 @@ experiments/checking_both_neutral_slot_proofs_on_the_signed_primaries.py	947
 branches/the-price-of-a-vacant-slot-on-both-signed-pins.md	947
 decision/force-the-neutral-exclusion-at-growing-degree-with-a-public-cubic-count	947
 passage/98687069e532eac5	947
+branches/preparing-a-signed-witness-from-the-failure-pattern-alone.md	885
+experiments/preparing_a_signed_witness_from_the_failure_pattern_alone.py	885
+lean/SignedFailureGram.lean	885
+decision/preparing-a-signed-witness-from-the-failure-pattern-alone	885
+passage/07ad180872802847	885

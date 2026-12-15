@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:45 UTC · A verified word from the failures alone
+
+[One report without the raw controls](branches/preparing-a-signed-witness-from-the-failure-pattern-alone.md) still attains certainty on the four-cycle and a shared pair of targets. In connected groups of nine fresh sites the raw controls allow certainty, while even joint quantum work using only the reported failures loses an exponential factor. The direct classical reader already finds the answer in every case.
+
 ## December 15, 07:39 UTC · Paired vacancies make a forced fact costly even with a witness
 
 [Paired vacancies make a forced fact costly even with a witness](branches/the-price-of-a-vacant-slot-on-both-signed-pins.md). Growing neutral menus transfer graph pigeonhole degree through every signed name. At 363,785 clauses both signs admit verified cubic traces of depth twelve. The positive traces force all nine old neutral exclusions and admit a checked word. Ordinary monomial size under arbitrary input mixing remains separate.

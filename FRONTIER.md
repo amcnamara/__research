@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:45 UTC · What a shared failure pattern can hide
+
+[Identical signed reports](branches/preparing-a-signed-witness-from-the-failure-pattern-alone.md#connected-clauses-that-separate-the-two-models) at distances zero and one preclude Hogg’s distance phase here. Two overlap examples admit other exact phases. In the guarded family a sharp trace of $361/768$ when controls are hidden gives minus probability $509/1024$ overall. Unrestricted quantum SAT search lies outside the comparison.
+
 ## December 15, 07:39 UTC · Paired vacancies make a forced fact costly even with a witness
 
 [Paired vacancies make a forced fact costly even with a witness](branches/the-price-of-a-vacant-slot-on-both-signed-pins.md). The occupied slots test separates proof degree on a family with a public solution algorithm. To bound proof size separately, track the images of products and private XORs after restriction and price any changes to the public masking.

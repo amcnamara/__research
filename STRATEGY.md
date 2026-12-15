@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:45 UTC · Price the simultaneous report table
+
+[Take the local Walsh quadratic forms](branches/preparing-a-signed-witness-from-the-failure-pattern-alone.md#the-hidden-branch) on the distinct reports, including the empty report shared by both target values. A positive diagonal upper bound tensors through unrestricted shared work. The hidden five-report optimum needs complex phases to beat fourth roots. A local inverse in each sector attains the verified probability.
+
 ## December 15, 07:39 UTC · Paired vacancies make a forced fact costly even with a witness
 
 [Paired vacancies make a forced fact costly even with a witness](branches/the-price-of-a-vacant-slot-on-both-signed-pins.md). Retain two paired vacancies in the restriction. Fixed column totals would admit a count modulo four. In a tight count derive zero fills down every adder from its last carry. This pays for the positive forced fact in the same system as rejection.
