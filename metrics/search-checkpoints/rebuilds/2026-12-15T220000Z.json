@@ -1,0 +1,290 @@
+{
+  "scheduled_utc": "2026-12-15T22:00:00Z",
+  "reviewed_commit": "913e150323d203bb99f0a98c4b511e8efd840a9d",
+  "manifest": "metrics/search-checkpoints/242a305f8154371b7559000386ac67375434f5e2d17569f080f3ce021d7ac9fb-lean-bm25.json",
+  "manifest_sha256": "2e681fadfaf3d340ce092de03da6c47424ead1700fab180a3e0f3407c5739092",
+  "accuracy": {
+    "suite_tree": "277f884053accea28dec7e928360f6f191c46422",
+    "scorer_blob": "84ee80938441d8119acef5bc7ed7321e70add881",
+    "results": "metrics/search-checkpoints/evaluations/08fb660e4b86630732cfdac3a26912b95e08b4e9b13cbb9784e9b6c89b26863a.json",
+    "sha256": "08fb660e4b86630732cfdac3a26912b95e08b4e9b13cbb9784e9b6c89b26863a",
+    "summary": {
+      "file_lookups": 86,
+      "cited_file_top5": 33,
+      "archived_ticket_files": {
+        "queries": 40,
+        "available": 40,
+        "found_top5": 10
+      },
+      "reference_controls": {
+        "direct": {
+          "available": 4,
+          "surfaced_top5": 3
+        },
+        "near_miss": {
+          "available": 2,
+          "surfaced_top5": 0
+        }
+      },
+      "human": {
+        "queries": 680,
+        "statuses": {
+          "awaiting_review": 671,
+          "outside_index": 9
+        },
+        "usable_top5": 0,
+        "answerable": 0,
+        "usable_top5_rate": null,
+        "known_near_misses_top5": 0
+      },
+      "by_split": {
+        "development": {
+          "queries": 545,
+          "statuses": {
+            "awaiting_review": 537,
+            "outside_index": 8
+          },
+          "usable_top5": 0,
+          "answerable": 0,
+          "usable_top5_rate": null,
+          "known_near_misses_top5": 0
+        },
+        "holdout": {
+          "queries": 135,
+          "statuses": {
+            "awaiting_review": 134,
+            "outside_index": 1
+          },
+          "usable_top5": 0,
+          "answerable": 0,
+          "usable_top5_rate": null,
+          "known_near_misses_top5": 0
+        }
+      },
+      "false_direct_use_recommendations": null,
+      "retriever_output": "ranked_candidates_only"
+    },
+    "comparison": {
+      "reviewed_commit": "eaa69f92202e389412f625b2dfb675a999c8c9c4",
+      "basis": "rescored_with_same_suite",
+      "results": "metrics/search-checkpoints/evaluations/ab25f4377be9db5ec9f3ca2b78308bc6a13f50ad7737251e727988fdcc3d759a.json",
+      "sha256": "ab25f4377be9db5ec9f3ca2b78308bc6a13f50ad7737251e727988fdcc3d759a",
+      "changes": {
+        "file_lookups": {
+          "gained": [],
+          "lost": [
+            "Weak parity predictions of a projective score above the visible zero baseline"
+          ],
+          "rank_changes": {
+            "A full-temperature included-row reader on frustrated nonplanar SAT stars": [
+              387,
+              410
+            ],
+            "A noisy cold SAT parity against adaptive polynomial sign queries": [
+              170,
+              189
+            ],
+            "An integer wrong spectrum for the temperature path on the genuine retained SAT matrix": [
+              143,
+              149
+            ],
+            "Deterministic star sampling on separated compact components": [
+              132,
+              138
+            ],
+            "Distinct residual cubes in named-bit sum-of-squares refutations": [
+              55,
+              65
+            ],
+            "Fisher zeros and cancellation in weak signed-star marginals": [
+              461,
+              483
+            ],
+            "Five-occurrence exact cover on closed orientable surfaces": [
+              24,
+              28
+            ],
+            "Four-valued signed star sums and the excess over quarter deletion": [
+              355,
+              368
+            ],
+            "Honest words and strict verifier gaps on covers of the same compact components": [
+              123,
+              125
+            ],
+            "How much of a positive current reveals its signed parity": [
+              513,
+              539
+            ],
+            "How wide a noisy native SAT sheet must be to transmit a distant parity": [
+              82,
+              85
+            ],
+            "Integer permanents from random numerical scores on fixed satisfiable paired graphs": [
+              83,
+              93
+            ],
+            "Joining complete component laws at the compact 15+15 verifier": [
+              89,
+              84
+            ],
+            "Matching the choices of overlapping signed exact-cover rows": [
+              42,
+              44
+            ],
+            "Near-square noisy parity equations on the complete signed SAT lift": [
+              80,
+              84
+            ],
+            "One affine residual on a genuine ordinary gap": [
+              743,
+              770
+            ],
+            "One random parity of a numerical projective score suffices for integer counting": [
+              609,
+              637
+            ],
+            "One weak parity marginal on a sign-balanced path between SAT prints": [
+              237,
+              250
+            ],
+            "One withheld cold parity bit on a stream of actual SAT equations": [
+              607,
+              636
+            ],
+            "Passing SAT words from noisy conditional reads on one cold signed carrier": [
+              80,
+              84
+            ],
+            "Perfect matching completion with mostly inactive clause guards": [
+              6,
+              7
+            ],
+            "Pricing the physical row mean by average loss on original words": [
+              38,
+              37
+            ],
+            "Quadratic sign questions and an exact reader on the same noisy frustrated plane": [
+              70,
+              78
+            ],
+            "Quantum moment levels for singleton answers to the three-copy clause test": [
+              198,
+              209
+            ],
+            "Reading binary clauses in the full fiber of a compact row basis": [
+              19,
+              20
+            ],
+            "Reading diffuse Fourier passage with two classical phase evaluations": [
+              138,
+              152
+            ],
+            "Recovering hidden signed clauses from common guard words": [
+              25,
+              27
+            ],
+            "Rounding a four-residue star profile on the complete folded SAT reduction": [
+              73,
+              82
+            ],
+            "Short phase products and a long triangle audit on the signed SAT lift": [
+              196,
+              200
+            ],
+            "Summing all signed star representatives at dense syndromes": [
+              20,
+              23
+            ],
+            "The absolute-error threshold for odds-calibrated cold SAT search": [
+              182,
+              193
+            ],
+            "The attainable even outputs of the signed mod-four star map": [
+              11,
+              12
+            ],
+            "The exact intact partition of the numbered robust lift": [
+              4,
+              3
+            ],
+            "The original clause optimum calibrates the unpinned physical row mean": [
+              314,
+              328
+            ],
+            "The price of q-Horn deletion on the original signed SAT reduction": [
+              33,
+              36
+            ],
+            "The temperature response of a received ordinary clause": [
+              116,
+              122
+            ],
+            "Weak parity predictions of a projective score above the visible zero baseline": [
+              5,
+              8
+            ],
+            "What a regular matroid can predict about one withheld cold SAT parity": [
+              579,
+              601
+            ],
+            "What signed determinants reveal about a paired projective score": [
+              20,
+              17
+            ]
+          }
+        },
+        "reference_controls": {
+          "direct": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {},
+            "newly_available": [],
+            "no_longer_available": []
+          },
+          "near_miss": {
+            "gained": [],
+            "lost": [
+              "fresh-rows-shared-column"
+            ],
+            "rank_changes": {
+              "fresh-rows-shared-column": [
+                5,
+                null
+              ]
+            },
+            "newly_available": [],
+            "no_longer_available": []
+          }
+        },
+        "archived_ticket_files": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {
+            "four-residue-signed-star-approximation-on-the-complete-folded-sat-test": [
+              4,
+              3
+            ],
+            "lean-cap-three-signature-separation-for-the-three-device-sat-reader": [
+              2,
+              1
+            ]
+          },
+          "newly_available": [],
+          "no_longer_available": []
+        },
+        "human_answerable": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {}
+        },
+        "human_known_near_misses": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {}
+        },
+        "status_changes": {}
+      }
+    }
+  }
+}
