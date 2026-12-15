@@ -1,0 +1,13 @@
+{
+  "id": "three-survivor-signs-and-rank-corrections",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Prove the identity expressing the one-tag and three-tag forced agreement terms by splitting the two auxiliary row selectors into zero, dependent and independent cases. Show that equal signs return that sign, disagreement gives zero, and check the weighted coefficient bound used by the passive receiver.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/removing-public-hash-rows-from-passive-replies-with-three-witnesses",
+    "captured_at": "2026-12-15T12:53:12+00:00",
+    "head": "20ef180eccddd51c1eb5050422531d03e0b85a3d"
+  }
+}
