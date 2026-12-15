@@ -1,0 +1,13 @@
+{
+  "id": "repeated-mask-amplitudes",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For t copies, k centered positions. If binomial coefficient times k! equals falling(t,k), prove that the product of the binomial arm, k! enumerations, the assignment normalization and the mask weights equals (1−κ)^(t−k) κ^k/N^t. Also under an affine parity shift by (rA,r·a), prove pointwise cancellation of an opposite pair of signs on a dead seed, and a two-copy (distinct addresses) seed-product discrepancy.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/simulating-repeated-coherent-records-at-one-public-hash",
+    "captured_at": "2026-12-15T12:10:23+00:00",
+    "head": "6a2b50fd58319921400cf9bfe3219109cc6bf2fc"
+  }
+}
