@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:52 UTC · Keeping an earlier signed choice
+
+[Dense ternary offsets](branches/keeping-an-exterior-colour-while-choosing-a-second-one.md) now allow growing lists with independent adjacent responses separated by $`12k+8`$ at steps $`k,k+1`$ for $`k\ge2`$. Two departure sites at distance at least $`26k+20`$ have all nine pairs unless both requested links are the reversals. Those have exactly three. Both signs through 44,820 clauses give the specified words.
+
 ## December 15, 12:50 UTC · Randomizing the count message
 
 [Advice before one hash](branches/pricing-a-count-message-before-the-verified-public-hash.md) can be shorter if the sender sometimes abstains. On the full cube with $`q-2`$ names and unit expected budgets, keeping a constant fraction of each informed verified score takes $`\log_2 q+O(1)`$ deterministic bits or $`\log_2\log_2 q+O(1)`$ randomized bits. Both costs average over the sender's coins. The sender receives the witness count externally. The necessity proof assumes hidden membership access.

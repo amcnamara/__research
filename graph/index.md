@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Growing lists on one ternary pattern](../branches/keeping-an-exterior-colour-while-choosing-a-second-one.md) with a uniform spacing bound, an exact far pair test and direct verification on signed prints.
+
 Family 947. [Advice sent before a hash](../branches/pricing-a-count-message-before-the-verified-public-hash.md). [Original rows and early stopping](../experiments/pricing_a_count_message_before_the_verified_public_hash.py) and [arithmetic for packing and trigger costs](../lean/CountMessagePrice.lean).
 
 Family 947. [The odd-power prefix test](../branches/the-forced-prefix-charge-for-odd-power-tags.md) has leading constant $`2.632843018\ldots`$ for a fixed order. It verifies the advice step with overlapping affine components and both signs of the public odd-power masks. The consequence for arbitrary pruning on small hidden affine graphs remains nonuniform.

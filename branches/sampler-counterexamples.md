@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Single-link coverage](keeping-an-exterior-colour-while-choosing-a-second-one.md) alone cannot promise a retained choice. One of nine pairs fails on the short-step control with all four projections full. The larger consecutive steps admit the separated extension except for the prescribed sum of both reversed links.
+
 [A rare count letter](pricing-a-count-message-before-the-verified-public-hash.md#prices-on-original-rows) can still cost 32,256 ordinary query slots on one wrong width, even when the chance of both triggers there is only $`2^{-100}`$. Probing the unfiltered set first brings the same contribution below 0.008069. The sender is given the count.
 
 [Eleven points on ten bits](random-prefixes-remove-the-list-price-in-affine-witness-isolation.md) hit each first-one cell exactly once. Under the new depth law they hit a random prefix singly with probability one sixth. In the source experiment the first replacement may change nothing. Only the gain over all replacements is used.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:52 UTC · The near pair test
+
+[Far exterior requests](branches/keeping-an-exterior-colour-while-choosing-a-second-one.md) are settled on consecutive steps starting at two. The short-step comparison at `52ed658ce` misses one pair despite four full projections. Move the higher-step requests together, excluding common endpoints and the sum of the reversed pair. Determine whether failures of one pattern still leave some verifiable word.
+
 ## December 15, 12:50 UTC · Advice can be short even when the count is unknown to the reader
 
 [The sparse advice procedure](branches/pricing-a-count-message-before-the-verified-public-hash.md) gives the sender only the count and charges abstention. No public procedure to produce those message probabilities is supplied. The original clauses can also reveal a much cheaper section. A bound for arbitrary readers of the signed input remains open.

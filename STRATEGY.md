@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:52 UTC · Repair every zero coefficient together
+
+In [simultaneous ternary extension](branches/keeping-an-exterior-colour-while-choosing-a-second-one.md), repair a cyclic system from one zero backward through every affected row. When translation leaves the flux fixed, require every closed block to admit nonzero flux. This is equivalent to forcing equal constants across the opposite equations. It leaves a single scalar test even with a growing list.
+
 ## December 15, 12:50 UTC · An early probe on the original witnesses
 
 [Split the trigger probability](branches/pricing-a-count-message-before-the-verified-public-hash.md#randomizing-the-count-message) between the sender before the hash and the receiver at the offered width. A wrong width can still be expensive. Search the original space with increasing caps first and abort on any mark. This protects the ordinary and forced costs while retaining the useful contribution on the correct width.
