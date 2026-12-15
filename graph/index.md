@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Comparing the two pins of the signed verifier by its own failed rows](../branches/choosing-a-work-bit-from-the-same-ordered-clause-report.md). [Physical and restricted readers](../experiments/choosing_a_work_bit_from_the_same_ordered_clause_report.py) test coin and deterministic votes on 30 inputs. [Lean](../lean/TwoMarkedClauseReports.lean) checks the forced flip, counts and threshold arithmetic.
+
 Family 947. [A positive price on the cheaper sign](../branches/a-vanishing-price-on-the-cheaper-parity-sign.md) gives the sharp conditional weight scale for one transmitted bit at a fixed number of slots, using both flag outcomes and actual public addresses.
 
 Family 885. [Maximal correlation for a moving register](../branches/the-sharp-cost-of-moving-a-register-between-correlated-memories.md), [flag and prior tests](../experiments/one_flag_at_the_maximal_correlation_of_two_memories.py), [Lean implications](../lean/TravellingFlagCorrelation.lean). This gives the six-site triangle a positive excess at bounded middle alternation.

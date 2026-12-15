@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:59 UTC · One signed input for the vote and the final check
+
+[Two singleton failure reports](branches/choosing-a-work-bit-from-the-same-ordered-clause-report.md) count the two pin values bijectively. The deterministic vote on the mask alone requires a PP comparison in the worst case for a fixed bit at exact half success. A deterministic polynomial procedure suffices at every inverse-polynomial relaxation. Both anchored words are available directly.
+
 ## December 15, 10:58 UTC · The threshold for a positive cheaper weight
 
 [One classical flag](branches/a-vanishing-price-on-the-cheaper-parity-sign.md) with at most $T$ coherent calls still requires prior entropy $`\Omega(k)`$ to add correlation of order $`2^{-k/2}`$ over free decoding of the same memory if one sign costs $`o(2^{-k}/T)`$. For $`T\ge4`$, weight $`\Theta(2^{-k}/T)`$ suffices without any prior entanglement if the other sign is unrestricted. Both signs use absolute positions of the public file.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:59 UTC · Precision on the report itself
+
+[Counting both pinned sectors](branches/choosing-a-work-bit-from-the-same-ordered-clause-report.md#relax-the-threshold-and-use-a-direct-reader) removes the separate circuit from the work-bit problem. The strict majority transfer still requires resolving one word in an exponential space. Approximate both conditional densities additively by deterministic truncated clause branching. This closes the inverse-polynomial regime for this specific vote.
+
 ## December 15, 10:58 UTC · When the number of slots is unrestricted
 
 [The one-sign threshold](branches/a-vanishing-price-on-the-cheaper-parity-sign.md) weakens as the number of query slots grows. The matching no-message rotation then has higher weight on the other sign. Test the product of the actual two weights, comparing the overlap of the actual vector on one input with the absorbing walk on a filtered vector in the same initial space.

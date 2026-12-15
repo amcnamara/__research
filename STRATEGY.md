@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:59 UTC · Balance failures before making a comparison
+
+[Split one of seven forbidden control triples](branches/choosing-a-work-bit-from-the-same-ordered-clause-report.md#a-switch-in-numbered-clauses). A single forced-bit flip pairs acceptance with one marked failure. Balance a vote over all assignments and reverse it only on those two reports. A common default on each side contributes no bias, and a unique extra word controls ties. Price the comparison using all assignments before conditioning.
+
 ## December 15, 10:58 UTC · Track the absorbing path through recombination
 
 [Absorbing every active component](branches/a-vanishing-price-on-the-cheaper-parity-sign.md) makes one file-independent effect. Gao's sequential bound prices its loss on the cheap sign. The ordinary hybrid prices its change from the actual response on the other sign. Replacing every oracle by the identity instead gave $26531$ times the actual charge in one cancellation test.
