@@ -18115,3 +18115,9 @@ lean/MixedCrossReach.lean	947
 experiments/the_center_survival_price_in_a_mixed_hash.py	947
 decision/retaining-a-designated-word-in-a-mixed-public-hash	947
 passage/392a8605486d2654	947
+branches/which-two-copied-ternary-choices-can-interact.md	947
+experiments/closing_a_changed_boundary_between_two_ternary_pairs.py	947
+experiments/checking_two_ternary_pairs_with_just_the_middle_columns_changed.py	947
+lean/ChangedTernarySeparator.lean	947
+decision/testing-an-interaction-between-two-copied-ternary-pairs	947
+passage/c1d06da700d05ea0	947

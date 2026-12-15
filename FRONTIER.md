@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 14:07 UTC · Two ternary requests interact across four columns
+
+[Nesting of allowed values](branches/which-two-copied-ternary-choices-can-interact.md#which-exits-survive-the-return) prevents this layout from enforcing a permutation of all three values. Every admitted pair of inputs can leave unchanged. The [single-strip crossing](experiments/checking_two_crossing_readings_on_a_ternary_strip.py) uses the earlier fixed horizontal states and a different displacement. The result leaves several interacting high-degree segments open. No implication for general witness choice.
+
 ## December 15, 13:59 UTC · Separate exposure from computation
 
 [Direct inspection](branches/which-word-survives-the-mixed-public-hash.md#the-signed-input-and-the-reader) bypasses the small exposure on a signed cross. Check whether a candidate preservation statement requires an answer on every input, a typical old witness or a specified survivor in a supplied bucket. The mixed-hash aggregate conclusion alone covers only recovery of some witness.

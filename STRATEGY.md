@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 14:07 UTC · Two ternary requests interact across four columns
+
+[Try each row at a single exceptional segment](branches/which-two-copied-ternary-choices-can-interact.md#deciding-the-request-from-signed-clauses). Agreement with the immediate neighbours still leaves 17 rows on each large failed trial. Closing the remaining paths removes them all. The extra work per chart is linear at the fixed cap.
+
 ## December 15, 13:59 UTC · Price the specified witness and the denominator separately
 
 [Distinct singleton and triple sums](branches/which-word-survives-the-mixed-public-hash.md#a-hull-bound-for-growing-buckets) survive true power-tag dependencies. The cubic affine-hull lower bound lets both width sums converge. For any blind union of $r$ rectangles on an $`X\times Y`$ grid, averaged joint center and force probability is at most $`r/(XY)`$. Translated matchings attain it when they fit.

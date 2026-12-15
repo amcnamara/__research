@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two copied ternary pairs interact across four columns](../branches/which-two-copied-ternary-choices-can-interact.md). The relation omits one joint choice and cannot enforce a nonconstant function on all three trits.
+
 Family 947. [A center of a translated cross](../branches/which-word-survives-the-mixed-public-hash.md) can be exponentially less likely than a uniformly chosen witness to survive a forced mixed history. The signed source reveals the same center in polynomial time.
 
 Family 947. [Proof degree on ordered ternary strips](../branches/when-one-colour-indicator-reduces-the-degree-on-ordered-strips.md) is exactly three for the native options and four on signed clauses. At length seven, the scalar cubic calculus rejects either wrong trial yet misses the direct answer. The complement of one horizontal zero indicator recovers it.

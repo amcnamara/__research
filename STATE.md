@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 14:07 UTC · Two ternary requests interact across four columns
+
+[One changed group of four columns](branches/which-two-copied-ternary-choices-can-interact.md) excludes exactly one of nine joint choices while leaving each individual reading unrestricted. All possible return sums are included. Restoring the group restores all six excluded signed trials through 146,160 clauses.
+
 ## December 15, 13:59 UTC · A rare center in a frequently forced question
 
 [Translated signed crosses](branches/which-word-survives-the-mixed-public-hash.md) have $M$ solutions. On balanced grids, given forcing the chance to retain the particular center is $`\Theta(1/M^2)`$ under the nested mixed law and $`\Theta(1/M)`$ on the older joint binary hash. On $31126122$ solutions the first probability is over six million times below the uniform share. Direct clause inspection still finds the old center.
