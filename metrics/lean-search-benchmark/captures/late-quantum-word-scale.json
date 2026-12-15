@@ -1,0 +1,13 @@
+{
+  "id": "late-quantum-word-scale",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Show that averaging a product of signs over all sign assignments keeps exactly the bijections from query slots to the odd indices. A missing label pairs summands by flipping its sign. If every label occurs, the finite self-map is a permutation and the sign products cancel.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-late-public-queries-at-the-full-adversary-scale",
+    "captured_at": "2026-12-15T08:24:53+00:00",
+    "head": "12b09b3efed9e68cd1fe90c1bfa95f0c080a94ed"
+  }
+}
