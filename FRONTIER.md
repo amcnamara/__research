@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:55 UTC · Fixed wires on hidden components
+
+[Agreement on a fixed wire](branches/changing-hidden-components-of-a-fixed-quantum-wire.md) covers a pair of entangled states beyond both one-sided projection tests. Does every support without a perfect common bit admit a useful enlargement? Restricting to an invertible pencil preserves each existing local orthogonal projection.
+
 ## December 15, 12:52 UTC · Bypassing the exact order test
 
 [The bisection construction](branches/bisection-at-one-lost-dimension-of-the-parity-products.md#realizing-the-list-with-one-hidden-deletion) lifts the all-zero old word. Can a reader with small hidden deletion budget exploit one-dimensional cuts to find a physical word or exclusion even when exact order recognition is expensive? Test changed signs and actual pins, including the earlier visible controls.

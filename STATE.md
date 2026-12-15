@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:55 UTC · Fixed wires on hidden components
+
+[Agreement on a fixed wire](branches/changing-hidden-components-of-a-fixed-quantum-wire.md) passes to finite products and to finite mixtures with no perfect common bit. It also passes to larger supports when both marginal supports agree. Two coherent entangled controls have nontrivial orthogonal projections on each side but no matched pair of them.
+
 ## December 15, 12:52 UTC · One lost rank dimension can encode bisection
 
 [The exact order test](branches/bisection-at-one-lost-dimension-of-the-parity-products.md) on paired lists is NP-complete at allowance one and unrestricted order. Hardness survives the mixed quadratic print with one hidden deletion, a visible solution and rank one at every cut of a supplied tree. Zero affine rank gives a polynomial test, including all readings admitting zero hidden deletions.

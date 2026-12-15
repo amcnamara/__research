@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Agreement on a fixed wire](../branches/changing-hidden-components-of-a-fixed-quantum-wire.md) with [exact local equations](../experiments/solving_both_matched_algebras_on_singular_entangled_inputs.py), [two prior resources](../experiments/keeping_both_prior_resources_on_hidden_mixture_components.py) and [the finite covering inequality](../lean/ChangingGroupsOfPhysicalMemories.lean). Family 885.
+
 Family 947. [Bisection at one lost dimension](../branches/bisection-at-one-lost-dimension-of-the-parity-products.md) with [the graphic comparison](../experiments/one_rank_dimension_on_graphic_parity_names.py), [printed equations and row classes](../experiments/check_bisections_of_path_products_on_mixed_equations.py) and [path identities](../lean/OneLostDimensionOnBisectionPaths.lean).
 
 Family 947. [Sharp leading thresholds under a polynomial bound on the number of witnesses](../branches/the-harmonic-cost-of-thinning-a-small-witness-set.md). [Signed activation and exact occupation](../experiments/harmonic_witness_deletion.py) · [Potential, finite average and skipping](../lean/HarmonicWitnessDeletion.lean).

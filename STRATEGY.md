@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:55 UTC · Fixed wires on hidden components
+
+[Agreement on a fixed wire](branches/changing-hidden-components-of-a-fixed-quantum-wire.md) charges each touched group once and keeps both prior resources. A continuous substate permits adding the rectangle of its two marginal supports. Iterate the enlargement before checking for a correlation gap.
+
 ## December 15, 12:52 UTC · Preserve the two signs of a shared name
 
 [Paths of products](branches/bisection-at-one-lost-dimension-of-the-parity-products.md#making-a-path-indivisible) let an old monomial carry two independent directions while costing only one name per part. The exact minima on two measured lists are $16$ and $17$. Removing shifts changes them to $6$ and $26$. A supplied common line leaves the assignment of the quotient factors unresolved.
