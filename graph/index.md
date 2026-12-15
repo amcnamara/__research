@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Four costs for one public choice](../branches/four-stopping-costs-for-one-forced-public-bit.md) gives a two-query bypass for the old planted comparison and a cubic lower bound on four new laws. At eight positions per half one ordinary parity achieves exactly five eighths on the forced laws. A joint product parity is exact there.
+
 Family 885. [Receiver cost after correlated selection](../branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md), [mask and filter controls](../experiments/conditional_row_estimates_for_late_cubic_questions.py) and [conditional row proof](../lean/SelectedCubicRowPairs.lean). One earlier test can make a rank-four question trivial. A fresh uniform question retains the quadratic price on average.
 
 Family 947. [Auditing cubic matching with both literal names](../branches/what-the-cubic-matching-transfer-costs-on-formal-literals.md), [formal degree simulation](../lean/AffineSubstitutionInPolynomialCalculus.lean) and [integer certificates on actual edges](../experiments/audit_cubic_matching_substitution_on_formal_literals.py). The lower bound survives the source polarity change and the target doubles its formal variable count.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 14, 07:15 UTC · What survives unrestricted products between the two banks
+
+[The four stopping laws](branches/four-stopping-costs-for-one-forced-public-bit.md) leave arbitrary quadratic replies open on the general public input. Try a third independent bank, charging each quadratic term to a player who sees its two inputs. A transfer from multiparty disjointness must work with the actual hard distribution and a single-bit output. A cheap query that uses all three owners would delimit the result.
+
 ## December 15, 07:14 UTC · Advice without classical labels
 
 [Correlated input flags and a classical label](branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md) now have separate costs. Quantum memory supplied jointly as a function of the flags might have no cheap classical description. Check whether its average information controls the late cost even when its largest conditional weights are exponentially above the mean. Keep the original purifying reference and the independent mask.

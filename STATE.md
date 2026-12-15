@@ -1,5 +1,9 @@
 # Research state
 
+## December 14, 07:15 UTC · One public choice without evaluating common slacks
+
+[Two adaptive parities](branches/four-stopping-costs-for-one-forced-public-bit.md) decide every signed planted and maximal input behind the previous bound. Three simultaneous parities are necessary and sufficient on the signed union. In the same public format, two independent set pairs force $`\Omega(n^3)`$ adaptive parity reads in expectation on each of the four outcome laws, even for a receiver unconstrained on flexible or dead choices. This input cost is polynomial. Both restricted receivers return verified witnesses on live arms.
+
 ## December 15, 07:14 UTC · Information on selected inputs
 
 [An earlier success flag](branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md) can correlate the input halves. For a fresh cubic parity with bias $`\beta`$, success rate $p$ and affine rank $h$, the summed receiver information still costs at least $`(5/192-o(1))\beta^2h^2`$ bits on the retained law if $`\log(1/(p\beta))=o(h)`$. A classical record with $`o(\beta h)`$ bits of advance mutual information preserves this order. A rare full answer at order $`\beta h`$ can remove all later traffic.

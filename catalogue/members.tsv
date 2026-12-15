@@ -16648,3 +16648,10 @@ experiments/conditional_row_estimates_for_late_cubic_questions.py	885
 lean/SelectedCubicRowPairs.lean	885
 decision/pricing-receiver-information-after-a-correlated-success-event	885
 passage/d0a39f887c689559	885
+branches/four-stopping-costs-for-one-forced-public-bit.md	947
+experiments/forced_public_choices_in_two_activation_halves.py	947
+lean/FourActivationClocks.lean	947
+experiments/check_four_stopping_laws_on_disjoint_activations.py	947
+experiments/two_direct_parity_reads_on_planted_and_maximal_trials.py	947
+decision/testing-a-forced-public-choice-without-reconstructing-common-slacks	947
+passage/556f6be6364bb034	947

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 14, 07:15 UTC · Count which product terms a single reply combines
+
+[The public slot comparison](branches/four-stopping-costs-for-one-forced-public-bit.md) charges two communication bits plus the mixed binary rank per reply. An ordinary parity has no mixed rank. A joint parity of paired products can answer the new forced question in one read with probability three quarters, but its implementation uses a linear scan of the private slots. Distinguish this stronger access from the complexity of a selected lift.
+
 ## December 15, 07:14 UTC · Condition on one half of the retained word
 
 [The conditional row calculation](branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md#a-conditional-matrix-at-one-cut) uses the true distribution of one input half given the other. It charges the largest joint atom without dividing by the smallest positive marginal. In the joint answer calculation, an unselected copy contributes a factor of one even if it contains strongly correlated flags.
