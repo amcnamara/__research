@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:10 UTC · Keep the leftover state in the finite question
+
+[Trace tests on the same referee](branches/deciding-perfect-quantum-play-and-finite-attainment.md#the-finite-test) distinguish an auxiliary pair one may consume, a pair one must return, and an unrestricted sequence of approximations. For finite strategies the two unknown moment factors cancel against marginal moments. For the limit compare all weighted words after simultaneously conjugating by the two densities. Even equality for every unrotated word can miss a failed transfer.
+
 ## December 15, 10:06 UTC · Compare forward information on two purifications
 
 [Keep each site's input copy](branches/two-forward-runs-charge-an-imperfect-cubic-reply.md#why-the-imperfect-return-can-be-avoided) and use the smaller side as the classical reference in conditional entropy. The reference sign preserves the price of each forward wire. Combine angular and trace estimates at the output to avoid any dimension loss from private work. A random suffix translation also preserves the rare input mass needed for the AND test.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The exact game decision](deciding-perfect-quantum-play-and-finite-attainment.md) requires the explicit reference blocks or the entire rational Hermitian signed question. A limit of perfect approximations may require growing resources. Even the exact polynomial decision in the table size supplies no such running time for generating a word from a succinct description.
+
 [Centred series with a prescribed colour](choosing-ternary-square-readings-across-two-edge-cuts.md) have a common unexpanded solution. On a visible series of length $k$ the two target readings require at least $`3k`$ choices of each line. Every independent-basis proposal and every bounded change from either uniform line has zero hit probability for large $k$. A supplied dependent choice verifies, and the series can be contracted.
 
 [Resampling after training](separating-initial-acceptance-and-report-overlap-in-verifier-training.md#signed-examples-and-failures) loses a factor $r$ on a connected signed partition into groups of size $r$. Fourier phases agree with the retained work only at their own frequency. Reusing the phase gives $1/d$ conditional success on $d$ indices and independent redrawing gives $1/(rd)$. The proof covers growing groups. Two separately charged rotations recover order $1/d$ before conditioning. A public reader still solves these clauses directly.

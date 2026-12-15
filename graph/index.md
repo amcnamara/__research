@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Two decisions at bias one](../branches/deciding-perfect-quantum-play-and-finite-attainment.md) distinguish finite play from arbitrarily good approximations on explicit rational inputs. [Exact Gaussian rational controls](../experiments/deciding_perfect_play_by_two_trace_tests.py) separate the tests on a conditional state exchange and recover all 64 complete two-by-three signed tables. [Lean](../lean/PerfectTraceTests.lean) checks five algebraic and scalar steps.
+
 Family 885. [An imperfect product sign](../branches/two-forward-runs-charge-an-imperfect-cubic-reply.md), [two forward and one reversed wire comparison](../experiments/paying_for_one_more_sign_when_a_cubic_reply_can_err.py), [charge algebra](../lean/NoisyCubicForward.lean). On mask $`45`$, translation gives the same $`16/15`$ density factor for either parity inside its true noise class.
 
 Family 947. [The entropy of a rare activation sector](../branches/when-the-erased-activation-sector-has-vanishing-weight.md) controls the very weak parity regime. The same compression preserves both actual and reference leakage.

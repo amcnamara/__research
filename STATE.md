@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:10 UTC · Finite play and value one admit different exact tests
+
+[Two rational algorithms](branches/deciding-perfect-quantum-play-and-finite-attainment.md) decide finite perfection and limiting perfection in polynomial time on explicitly listed rank-one games and Hermitian quantum XOR games. Two separate perfect one-way transfers suffice for the limiting case. A perfect finite rank-one strategy can use one copy of the target marginal as its prior purification. For XOR, finite perfection implies a perfect product strategy. The decision uses the full input table and gives no approximation at interior values.
+
 ## December 15, 10:06 UTC · An occasional error preserves the cubic message cost
 
 [The same noisy record](branches/two-forward-runs-charge-an-imperfect-cubic-reply.md) still costs $`\Omega_c(h^2\sqrt q)`$ with unrestricted interaction at mean error $`\epsilon\le c q`$ for any fixed $`0\le c\lt1`$. The [preprint AND bound](https://arxiv.org/pdf/2609.39328v2#page=4) additionally forces $`\Omega_c(h^2/t)`$ at $t$ messages per cut. The original exact protocol matches the combined order when $`\log\min(t,1/\sqrt q)=O(h)`$. Error $q$ is free.

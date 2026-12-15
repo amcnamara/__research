@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:10 UTC · How much entanglement buys a specified error?
+
+[Perfect play on explicit input](branches/deciding-perfect-quantum-play-and-finite-attainment.md) separates finite and limiting strategies exactly. On the limiting side seek a single resource by question size that works on all coherent labels, with matching lower bounds when the entire auxiliary state must return. Test hostile Schmidt tails and the original signed exchange where no finite pair attains equality. Count the number of entangled qubits separately from the cost of selecting the local operations.
+
 ## December 15, 10:06 UTC · Different optimal deliveries along one line
 
 [The parity-orbit comparison](branches/two-forward-runs-charge-an-imperfect-cubic-reply.md#randomizing-the-rare-input) covers mean error bounded away from the silent rate by a fixed fraction. For a different record, the [tagged exchange](branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md#the-whole-line), compare a single physical schedule with the sum of the individual cut optima when the preferred direction changes inside the line.
