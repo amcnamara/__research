@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Endpoints on the true support](../branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md), [interval summation](../lean/TaggedExchangeIntervals.lean), [singular, two-end and middle controls](../experiments/recovering_the_actual_endpoint_at_each_turn_of_a_tagged_exchange.py). The fixed-cap lower bound improves to an inverse square in the number of middle runs.
+
 Family 947. [One product or one split across six ternary links](../branches/one-ternary-product-or-a-split-at-six-crossing-links.md). Two of eight product positions suffice in the projected cubic proof on every series length. All Boolean line selectors together still miss. The interior colours yield a direct cubic proof and a checked word on the only live option.
 
 Family 947. [A circuit of zero readings](../branches/why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) leaves ordinary conservation and signed equality. A negative cycle in a four-edge-connected remainder permits one extra prescribed difference.

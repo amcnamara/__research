@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:47 UTC · A price for changing direction at the middle
+
+At mask $`641`$ the [supported endpoint calculation](branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md) gives $`E+1800r\sqrt E+66\sqrt{rv}\ge1/2`$. Here $E$ is the excess over $`12`$, and $v$ counts information sent against the chosen middle direction over $r$ successive intervals. With $r$ middle runs the gap is at least $`(7200r)^{-2}`$, regardless of the number of messages on any other edge.
+
 ## December 15, 10:46 UTC · One product or one split across six ternary links
 
 [One product or one split across six ternary links](branches/one-ternary-product-or-a-split-at-six-crossing-links.md) distinguishes projected degree four from native degree three on the same 720-clause false reading and on both growing shores. The public selector reads the unique live values through 5,760 clauses. Both 7,200-clause positive controls also passed. Restoring the full signed entrance costs four. This advances a restricted proof comparison only.

@@ -17380,3 +17380,8 @@ experiments/reading_the_only_live_option_at_the_six_ternary_terminals.py	947
 branches/one-ternary-product-or-a-split-at-six-crossing-links.md	947
 decision/transporting-a-failed-first-split-across-six-terminal-ternary-pieces	947
 passage/ae89dae574a0287f	947
+branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md	885
+lean/TaggedExchangeIntervals.lean	885
+experiments/recovering_the_actual_endpoint_at_each_turn_of_a_tagged_exchange.py	885
+decision/recovering-both-tagged-endpoints-on-the-true-input-through-an-unbounded-schedule	885
+passage/16a59f36f9744bee	885

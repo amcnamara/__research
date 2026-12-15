@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:47 UTC · Compare replacements before changing supports
+
+[Use directed recovery](branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md#joint-replacement-at-one-time) once per boundary to decode the original inputs at both ends, leaving unrestricted joint residual work. At fixed word each replacement acts locally on the two memories. Transfer distances between replacements, keeping the true run on its original support. The signed entropy difference across the middle is independent of which side receives.
+
 ## December 15, 10:46 UTC · One product or one split across six ternary links
 
 Retain the affine representative of an internal reading and its square in [One product or one split across six ternary links](branches/one-ternary-product-or-a-split-at-six-crossing-links.md). The telescoping identities preserve native indicator proofs at cap three or the old degree if larger. Before adding a split, price one named quadratic product on an actual requested option.

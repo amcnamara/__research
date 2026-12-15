@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:47 UTC · Can sustained traffic both ways attain the sum?
+
+[An approaching sequence](branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md) at mask $`641`$ must pay a limiting inferior price of at least $`1/132^2`$ in each middle direction. A fixed number of runs cannot suffice. For a sparser record, test whether maximal correlation controls the comparison between two endpoint descriptions, including with a travelling register.
+
 ## December 15, 10:46 UTC · One product or one split across six ternary links
 
 Grant [One product or one split across six ternary links](branches/one-ternary-product-or-a-split-at-six-crossing-links.md) on shifted series, including the original 45 by 45 intersection, the one-product test and the immediate central word. A later obstruction must survive every paid interior name or change the growth mechanism. Visible series themselves are contractible.

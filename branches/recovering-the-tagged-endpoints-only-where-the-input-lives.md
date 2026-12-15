@@ -1,5 +1,7 @@
 # Recovering the tagged endpoints only where the input lives
 
+By comparison [removing all messages](when-small-receiver-information-lets-both-parties-stay-silent.md) approximates the entire protocol and returns an extra shared resource at small total cost. The directed test here allows large cost in the other direction and restores just one input side, with the surplus register reassigned in the purifications.
+
 Take the [fixed twelve-site input and exact answer requirement](a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md#input-and-protocol) at mask $`641`$. Let $`C_j`$ count half the receiver information at edge $j$ in bits, with every environment retained and the full original reference. Keep finite fixed schedules and free input-independent prior entanglement. Allow **arbitrarily many messages** at the two ends. Write
 ```math
  E=\sum_{j=1}^{11}C_j-12,\qquad s=\sqrt E .

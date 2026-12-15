@@ -1,5 +1,7 @@
 # A fixed number of deliveries keeps the tagged cut prices apart
 
+[Recovery restricted to the actual support](recovering-the-tagged-endpoints-only-where-the-input-lives.md) removes the outside message limits. It gives a polynomial price in the number of runs at the middle, including a penalty for small reverse traffic.
+
 Consider the [twelve-site exchange](the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md#a-literal-mask). Suppose the product of the local answers is always correct and every edge carries at most $`t\ge1`$ messages, counting both directions together. Then the total receiver information in bits satisfies
 ```math
  \sum_{j=1}^{11} C_j\ \ge\ 12+\frac{1}{[2(320t+100)5^t]^2}.
