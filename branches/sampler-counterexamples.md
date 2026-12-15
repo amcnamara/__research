@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Selecting one public work bit](reading-one-public-work-bit-for-a-winning-signed-report.md) at exact half success can encode strict majority even though an explicit circuit verifies with certainty. The circuit under examination is additional public input. The eight signed clauses by themselves give away the only passing word.
+
 [Same projected arc, different sheets](why-zeroing-an-alternating-circuit-can-separate-two-arcs.md) gives two 269,730-clause hits. Both uniform choices give only constants on every cyclic cover in this family. The independent transversal is applied after circuit removal. One visible change also suffices on the tested smaller covers.
 
 [Two hidden sets of phase labels](paying-asymmetric-mixer-costs-for-two-successful-report-projections.md) force order $`1/\sqrt\kappa`$ inverse calls to recover a constant fraction of the transition guarantee on the same mixer. Initial verification has probability $1/4$. With one set of phases removed a single inverse suffices. Both implementations reveal the hidden label on inspection.
