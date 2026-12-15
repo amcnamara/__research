@@ -1,0 +1,13 @@
+{
+  "id": "energy-of-a-first-failed-copy",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Prove in Lean for u : ι → ℝ with [Fintype ι], nonnegative e A B d and all u i nonnegative. Assume d ≤ 4, d ≤ (∑ i,u i)+e^2 and (∑ i,w i*u i) ≤ A*Real.sqrt (∑ i,(w i)^2)*e+B*(∑ i,w i)*e^2 for every nonnegative w. If 1 ≤ r and (∑ i,u i)=r*Real.sqrt (∑ i,(u i)^2), show d ≤ (4+A+B)*r*e.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-how-many-independent-copies-can-amplify-a-moving-quantum-wire",
+    "captured_at": "2026-12-15T11:11:44+00:00",
+    "head": "f017ef5adffd2dce329456fca2225fcd8dbefd83"
+  }
+}
