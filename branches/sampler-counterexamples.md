@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Column phases of known exponent](counting-forward-calls-with-cyclic-column-phases.md) require order $`\min(d,\sqrt{md})`$ forward calls when the marked output is supplied. Apply extra queries to just the successful address, then replace that position by a fresh miss. Comparing two independent swaps from one permutation prices the histories with the same final visit residues.
+
 [One sign per active interval](one-sign-per-active-interval-of-a-ternary-tour.md) gives a binary test of the local choices on a ternary tour. A translation reduces direct branching cost on a growing grid. Two intervals recover the one-impulse miss at 1,080 clauses.
 
 [Two single-row failures](choosing-a-work-bit-from-the-same-ordered-clause-report.md) compare the two pinned counts on the same connected signed clauses used in verification. A difference of one word changes the selected work bit at exact half success. With any inverse-polynomial relaxation deterministic branching on short clauses suffices.
