@@ -1,0 +1,13 @@
+{
+  "id": "one-subexponential-language",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Fix integers A,B>0 for a diagonal allowing floor(A*k*floor(log2 N)/B) freely chosen bits at the final length N. Compress the header, length and payload for the k≥i+1 tests R_i. Assume every competitor D_i makes arbitrarily long errors on R_i and a finite time-bounded test eventually sees each error. Show a single language R_{stage(n)} has errors against all D_i, with rate tending to zero from a uniform (i+1)*(cost-overhead) ≤ C*n bound on the binary cost exponent. Check absorbing header and constant terms in one actual k-clock and the converse packing inequality at the equality boundary using j low bits of N and floor(A*k*j/B) payload bits.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/keeping-one-verifier-exponent-through-padded-diagonal-inputs",
+    "captured_at": "2026-12-15T22:03:26+00:00",
+    "head": "c27207b9fa6fe57971a3dd1ac46b1cfbf8f8bd14"
+  }
+}
