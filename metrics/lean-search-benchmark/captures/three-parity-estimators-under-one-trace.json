@@ -1,0 +1,13 @@
+{
+  "id": "three-parity-estimators-under-one-trace",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For complex square matrices σ,A,B,C, let δ_A=(σA+Aσ)/2 and analogues. Define the triangle error e(B,C)=tr(σB²)+tr(σC²)−2tr(δ_A B C). Prove cyclic sum of e(B,C) equals twice the sum of tr(σ(A²−ABC)) over cyclic choices. Derive a nonnegative bound on the sum of three product discrepancies under contraction and the scalar square-root loss comparison for all readings.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/decoding-five-action-bits-from-nearly-equal-parity-informations",
+    "captured_at": "2026-12-15T11:58:46+00:00",
+    "head": "1994db1b8bdf1b6e4f69185584be3cdb35edb1b8"
+  }
+}
