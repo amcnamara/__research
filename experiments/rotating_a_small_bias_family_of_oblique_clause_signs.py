@@ -108,7 +108,7 @@ def ag(m):
     return count/count.sum()
 
 
-def twirl(op, P, J, use, m):
+def twirl(op, P, J, use, m, beta=BETA):
     weights = ag(m)
     chars = np.array([[(-1)**parity(p & y) for y in range(N)] for p in range(N)])
     bias = max(abs(chars@weights)[1:])
@@ -122,7 +122,7 @@ def twirl(op, P, J, use, m):
     M = minus@minus
     Z = [sym(plus@U@minus) for U in op]
     X = [-sum(a*chars[p, 1 << j]*(V@M@V)
-              for p, (a, V) in enumerate(zip(weights, Z)))/tanh(BETA) for j in range(D)]
+              for p, (a, V) in enumerate(zip(weights, Z)))/tanh(beta) for j in range(D)]
     edge_error = 0.
     for j in range(D):
         K = np.array([[float(y == (z ^ (1 << j))) for y in use] for z in use])
