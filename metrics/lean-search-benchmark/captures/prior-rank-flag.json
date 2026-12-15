@@ -1,0 +1,13 @@
+{
+  "id": "prior-rank-flag",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Prove the minimum factor from the feasible two-label mask count, and control the product of the one-bit collision and the prior-rank support probabilities: for N≥2, (N−1)²(√2 N−1) ≥ N³/5; if n≥1 and c≤4R²/n, p≤1/n are nonnegative, then (4√(cp))² ≤ (8R/n)².",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/bounding-the-prior-schmidt-rank-for-one-bit-late-parity-activation",
+    "captured_at": "2026-12-15T10:35:50+00:00",
+    "head": "f72283e590aeec0696aa2c5d52cc597e27df7d06"
+  }
+}
