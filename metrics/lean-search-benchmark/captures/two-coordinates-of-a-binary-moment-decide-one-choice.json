@@ -1,0 +1,13 @@
+{
+  "id": "two-coordinates-of-a-binary-moment-decide-one-choice",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A binary table is determined by its lower entries. If multiplying the table by a coordinate makes every entry zero and also equals the lower entries, the table must vanish. An actual evaluation of Boolean monomials belongs to the branch selected by that coordinate.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-triple-that-extends-across-growing-colour-demands",
+    "captured_at": "2026-12-15T08:10:33+00:00",
+    "head": "34dd0e5c4dfd29b0aaaf321f4601193585905afa"
+  }
+}
