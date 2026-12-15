@@ -17283,3 +17283,9 @@ lean/TaggedExchangeSupport.lean	885
 experiments/zero_information_on_the_two_ends_of_a_tagged_exchange.py	885
 decision/attaining-different-optimal-cubic-costs-along-one-line	885
 passage/ab24531d315e5e85	885
+branches/one-algebra-for-three-perfect-play-tests.md	885
+experiments/testing_three_kinds_of_perfect_play_in_one_paired_algebra.py	885
+experiments/retaining_the_reference_indices_of_a_signed_rational_game.py	885
+lean/NormalizingPairedTraceWords.lean	885
+decision/one-algebra-for-three-perfect-play-tests	885
+passage/316e4dea1a7e482c	885

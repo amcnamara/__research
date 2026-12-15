@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[One modular algebra](../branches/one-algebra-for-three-perfect-play-tests.md) separates complete return, arbitrary final remainder and the supremum by tests of marginal powers. Signed complex identities now simplify before comparison. Family 885.
+
 Family 885. [Two free ends](../branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md), [trace factorization](../lean/TaggedExchangeSupport.lean), [signed word and support checks](../experiments/zero_information_on_the_two_ends_of_a_tagged_exchange.py). Matching the two outside minima increases the least possible charge on the central edge from $`2`$ to $`2.5`$.
 
 Family 947. [Extend one prescribed arc after a four-terminal replacement](../branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md) despite linear costs for both line changes and branching.

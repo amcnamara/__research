@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:24 UTC · One paired algebra decides three perfect-play questions
+
+[One modular algebra](branches/one-algebra-for-three-perfect-play-tests.md) decides limiting success, finite perfect play and complete return in dimension at most $`d^2+e^2`$ on supports of sizes $d,e$. Finite play tests normalized marginal powers through $de$. A two-dimensional algebra can first fail arbitrarily late. Two valid complex rational inputs exposed equality checks corrected in `f790ebe52`.
+
 ## December 15, 10:20 UTC · A conflict between optimal cubic deliveries
 
 [The individual cut prices](branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md) on the split tagged record do not always add to an attainable total. At degree $`13`$, polynomial $`8275`$, mask $`641`$, two payload qubits and twelve sites, the minima sum to $`12`$ bits. Keeping both outer prices zero forces at least $`12.5`$ bits, attainable by forwarding the prefix actions. The proof allows finite protocols of any length and finite prior entanglement.

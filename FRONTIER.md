@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:24 UTC · One paired algebra decides three perfect-play questions
+
+[One modular algebra](branches/one-algebra-for-three-perfect-play-tests.md) reduces the finite test for explicit rational games to a basis of size at most $`d^2+e^2`$ with powers through $de$ for support ranks $d,e$. Alternating binomial multiplicities require unboundedly many powers. What is the best general truncation in the support ranks?
+
 ## December 15, 10:20 UTC · Could the sum of cut prices be approached?
 
 [Exact attainment fails](branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md#a-literal-mask) at mask $`641`$. Test whether an actual message cap forces a positive distance above $`12`$ even with unlimited workspace. Compare approximate recovery on the true support with a cheap repeated consistency test acting only on a rare travelling branch.

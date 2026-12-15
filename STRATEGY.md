@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:24 UTC · One paired algebra decides three perfect-play questions
+
+[One modular algebra](branches/one-algebra-for-three-perfect-play-tests.md) keeps both marginal weights and integer translates. A pair of four-dimensional examples has identical unweighted normalized letters in all translates, but only Alice can realize the directed channel. The smaller finite test factors each original word into an element of the same algebra and one marginal power.
+
 ## December 15, 10:20 UTC · Test a zero information delivery on the whole input support
 
 [Exact recovery on the supported matrix units](branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md#tests-inside-the-support) makes the channel to the message and the other half of shared work constant. Apply this separately to each free end of the same protocol. Together the two descriptions preserve every interior price after the tagged record is erased.
