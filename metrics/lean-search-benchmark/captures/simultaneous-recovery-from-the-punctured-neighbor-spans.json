@@ -1,0 +1,13 @@
+{
+  "id": "simultaneous-recovery-from-the-punctured-neighbor-spans",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For arbitrary superposition of accepted solution labels and entangled work, model the center, tilted center, ideal neighbor vector and its orthogonalized version as c,g,v,w in one real inner product space. Assuming exact orthogonality of w and g, unit v,w, ‖v-w‖≤a, ‖g-c-t•v‖≤b, prove -⟪c,w⟫≥t*(1-a²/2)-b. Charge a whole coherent preparation error separately to bound squared raw success linearly in the accepted input weight including any dirty work.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T23:22:48+00:00",
+    "head": "c1533e528b65a4ffa331f832f7e5d0ce21f71da0"
+  }
+}
