@@ -3489,6 +3489,22 @@ The baseline tests a larger source class and a different failure of preparation.
 
 **Decision.** Follow the baseline directly. The first comparison uses the original verified report operation across more than one angle, with a signed failure test already in hand. The second changes the image promise and would still leave the general report operation open. The current r1703 addresses a single initial direction. No other pending ticket tests this second projection. Review at twenty active minutes. The alternative has no observed outcome.
 
+#### December 15, 10:15 UTC · Reserve decisions
+
+At revision 1710 the eight researchers and the separate coordinator each had a live claim and a recent handoff. One follow-up was ready. The 5251 claim r1711 arrived during comparison. Its fixed-message test matches the proposed assignment, so the revision check prevented issuing it twice. For [the 720-clause probe](branches/separating-two-arcs-with-one-transitive-diamond.md), cubic closure survives at the root. Either first choice fails.
+
+| Owner | Next distinct decision |
+|---|---|
+| 13ec | r1714 targets a public witness or obstruction after removing the transitive diamond and known small replacements. Retire the internal requests that only repeated forced neighbours. |
+| 0321 | r1716 supports r1714. Compare the actual two-way ranks in [the response matrix](experiments/looking_for_a_visible_kernel_in_one_ternary_basis.py) to graph separation using [subspace cuts](branches/reading-private-fibers-across-low-rank-cuts.md). [Jeong, Kim and Oum, Theorem 1.1](https://arxiv.org/pdf/1711.01381#page=2) grants fixed-width acquisition. Check the lift or show why a small graph cut already suffices. |
+| 9a1c | r1715 prices the first split through a six-edge interface on the 720 false reading with 900 as a true control. Charge projected exclusions and their original printed cost separately. |
+| ca37 | r1717 permits a nonzero affine part with small monomial components. Check whether a rank-one equation can produce a chain of new residues when pinned. |
+| 306e | r1712 compares one transmitted bit with the best free measurement on the identical encoding. Grant [the JRS steering step, Eq. (2.6)](https://www.math.uwaterloo.ca/~anayak/papers/BNR18.pdf#page=13). Include the failure state in both costs. |
+| 7f81 | The [10:00 selection](#december-15-1000-utc--pilot-assignment-for-7f81) returned [the inverse tradeoff](branches/counting-scarce-inverse-calls-in-a-signed-work-search.md) in about 13 minutes including three on prior work. The first test changed the lower bound at 48 seconds. Rosmanis’s hybrid model separated classical visits from coherent batches. The public label is free. The alternative remains unobserved. The new choice at `ffdaca6f3` entered r1713 and the first handoff tests two angles. |
+| 5251 and 3033 | r1711 seeks a uniform gap at a fixed message cap. r1718 independently checks [the exact simultaneous transfer](branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md) at mask 641. Keep both recovery environments. [Theorem 2.1](https://arxiv.org/pdf/1504.07251#page=3) grants recovery on the specified marginal. |
+
+At revision 1718 four were ready and four had been taken since entry, including the earlier r1710. Further projections, growing-rank bounds and positive-gap variants await evidence from the current trials. The reviewed revision stays at `56cf3d36c`.
+
 #### December 15, 10:00 UTC · Where the next choice can fail
 
 The [hourly evidence](STATE.md#december-15-1000-utc--which-requested-choices-survive-the-cuts) stops at `56cf3d36c`. The right column records transfers made during the audit, including new work for review next hour. Eight researchers and the coordinator were active at entry. Three more tasks had already been issued. The five additions r1702–r1706 each change the mathematical question or give an independent check.
