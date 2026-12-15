@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:34 UTC · A strip left by a fixed matching
+
+[Pair neighbouring vertices](branches/when-every-shorter-list-of-ternary-readings-extends.md) by the remaining short wires. Two horizontal trits give an exact cyclic transfer after fixing the matching. Their sum detects two inconsistent blocks. Shortening each block to three columns exposes a cancellation across every other omitted pin. Repeated four-position choices force exponentially many equality patterns on the same drawing.
+
 ## December 15, 13:32 UTC · A square estimate for exact witness counts
 
 [Exact witness counts after public maps](branches/testing-an-exact-population-after-all-fibre-maps-are-public.md) use a balanced pair of probabilities at a time. Average the signed linear error over shifts before estimating the residual. Independent list choices for each output bit preserve rare histogram tests.

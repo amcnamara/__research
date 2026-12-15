@@ -18023,3 +18023,10 @@ experiments/averaging_fibre_probabilities_before_retaining_an_exact_population.p
 lean/ExposedFibreSquares.lean	947
 decision/testing-an-exact-population-after-all-fibre-maps-are-public	947
 passage/29a18d650820aaf1	947
+branches/when-every-shorter-list-of-ternary-readings-extends.md	947
+experiments/retaining_a_matching_of_requested_ternary_colours.py	947
+experiments/checking_the_last_colour_of_a_ternary_matching.py	947
+experiments/detecting_both_minimal_forbidden_ternary_lists.py	947
+lean/CyclicTernaryStrip.lean	947
+decision/retaining-a-dense-list-of-disjoint-ternary-requests	947
+passage/574c9cdea8c83686	947

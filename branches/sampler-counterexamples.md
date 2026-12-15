@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[The two forbidden matching subsets](when-every-shorter-list-of-ternary-readings-extends.md) have size $`n/2-O(\sqrt n)`$ with all pairs attainable. Different successful lists force independent pattern bits in disjoint groups of eight columns, so polynomially many predetermined patterns with sublinear changes cannot cover all successful lists.
+
 [The zero and unit words](turning-a-noisy-parity-direction-into-one-passive-answer.md#the-square-root-rank-can-be-necessary-for-these-views) on $r$ active names have full-rank overlap only $`2^{-r(r+2)}`$ at the first fitting width. At $`r=\lfloor\sqrt{\log_2 n}\rfloor`$ the diagonal reply still has inverse-polynomial agreement, while every tested view with fewer fixed columns has fair labels.
 
 [Taking every output at one public input](hiding-a-large-prescribed-number-of-satisfying-words.md#checks) isolates with certainty on a full function graph. Hiding the input coordinate in a four by four table cuts the chance to $1037/2048$ against a benchmark of $27/64$. Using $4096$ outputs gives $0.421944$ on the same control.

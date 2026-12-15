@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:34 UTC · Filling the holes in a matching
+
+[The two exact minimal supports](branches/when-every-shorter-list-of-ternary-readings-extends.md) decide every sublist of one impossible matching. For arbitrary colours a long interval of missing trits can leave many names connecting opposite parts of the same strip. Check whether processing the two intervals together suffices and test scattered gaps on the same clauses.
+
 ## December 15, 13:32 UTC · A square estimate for exact witness counts
 
 [Exact witness counts after public maps](branches/testing-an-exact-population-after-all-fibre-maps-are-public.md) still require a separate source pair for each map and output function. Can their combined cost fall while preserving the same chosen count? The interval result for $`c\lt1/2`$ can vary the final count.

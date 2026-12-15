@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:34 UTC · Two minimal lists of impossible colours
+
+[Dense ternary matchings](branches/when-every-shorter-list-of-ternary-readings-extends.md) can require $`n/2-O(\sqrt n)`$ specified colours to exclude extension on drawings of unbounded width. Every ordered pair occurs. Either of two extra pins with the indispensable requests suffices. At 28,440 clauses the two minimal supports have 105 entries each and the common 104 admit a word. A nine-state table finds the changed last value on both signs.
+
 ## December 15, 13:32 UTC · A square estimate for exact witness counts
 
 [Exact witness counts after public maps](branches/testing-an-exact-population-after-all-fibre-maps-are-public.md) give the independent retention benchmark on any menu up to $`L^\alpha`$ solutions. Improving isolation or fresh coded forcing by $`L^{-c}`$ for fixed $`0\lt c\lt1/3`$ implies $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. The count may exceed description length $L$.

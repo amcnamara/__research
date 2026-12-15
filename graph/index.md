@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A growing matching with exactly two minimal exclusions](../branches/when-every-shorter-list-of-ternary-readings-extends.md). A nine-state cyclic table returns the surviving trit despite failure of the separated test and large distance from the unpinned basis.
+
 [Exact witness counts after public maps](../branches/testing-an-exact-population-after-all-fibre-maps-are-public.md) match the independent comparison at any fixed exponent below one third. Family 947.
 
 Family 947. [A forced third colour despite every complete affine pair](../branches/when-two-recorded-ternary-colours-force-a-third.md) on disjoint short-step links.
