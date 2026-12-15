@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One degree saved by choosing the anchor](../branches/anchoring-one-end-or-the-other-of-the-same-two-reversed-links.md) proves the additive allowance sharp on the native option indicators. The same internal request on 360 clauses needs degree three with the short link fixed and two with the long link fixed. Both signs lift through 11,250 clauses.
+
 [The two local estimates](../branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) and a matching width test against the first ambiguous position. Family 885.
 
 Family 947. [Two adjacent pairs for a prescribed ternary reading](../branches/three-prescribed-ternary-values-without-a-common-centre.md) after affine rejoining, including an unbounded grid family.

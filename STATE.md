@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:55 UTC · One degree saved by choosing the anchor
+
+[One degree saved by choosing the anchor](branches/anchoring-one-end-or-the-other-of-the-same-two-reversed-links.md) gives native ternary proof degrees three for the free and short-link readings and two for the long-link and sum-normalized readings of one internal option. The original signed clauses need four. Adding a normalization can lower the degree. The earlier reversed inequality was corrected at 8eb6a716e. Neither of the two positive alternatives changes.
+
 ## December 15, 11:54 UTC · Coherent positions with two different phase reports
 
 [The two local estimates](branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) match the full Bell contraction on every report pair. For $m$ positions and $B$ bins, $`O(Bm/\tau)`$ phase calls per slot and $`O(m/\tau)`$ common shifts suffice at list failure ## December 15, 11:54 UTC · Coherent positions with two different phase reports

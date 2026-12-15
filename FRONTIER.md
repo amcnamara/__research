@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:55 UTC · One degree saved by choosing the anchor
+
+[One degree saved by choosing the anchor](branches/anchoring-one-end-or-the-other-of-the-same-two-reversed-links.md) separates proof degrees on an internal edge. The visible attachment leaves recognition and both true words inexpensive. An exterior reading with genuine additive offsets poses a different test because a missing value can survive the affine hull.
+
 ## December 15, 11:54 UTC · Coherent positions with two different phase reports
 
 [The two local estimates](branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) can still contribute on unequal lists. The lower bounds require recovering each true bin from phase probes. Can a score guarantee alone avoid the dependence on the full list, while keeping the two local circuits and a common prior?

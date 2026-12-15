@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:55 UTC · One degree saved by choosing the anchor
+
+Use [One degree saved by choosing the anchor](branches/anchoring-one-end-or-the-other-of-the-same-two-reversed-links.md) to check both normalizations before transferring lower bounds. Loss of one degree is possible on the very same request, even though a visible two-edge cut can leave arbitrary positive attachments free to contract.
+
 ## December 15, 11:54 UTC · Coherent positions with two different phase reports
 
 [The two local estimates](branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) retain the matched position register. The sine amplitudes are a Fourier transform of two frequencies. Keep the wrap term in the circular moment, then average boundary crossings before charging every estimate. A measurement of the position erases the signal.
