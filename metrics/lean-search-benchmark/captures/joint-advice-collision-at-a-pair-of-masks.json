@@ -1,0 +1,13 @@
+{
+  "id": "joint-advice-collision-at-a-pair-of-masks",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given real flattened Hilbert–Schmidt coordinates x i for joint advice and y a i for a signed response operator on question a, and nonnegative mask weights w a, prove that (∑ i, x i * ∑ a, w a * y a i)^2 ≤ (∑ i, (x i)^2) * ∑ a, w a * ∑ b, w b * cap a b assuming ∀ a b, ∑ i, y a i * y b i ≤ cap a b. Require ordered pairs even for distinct noncommuting observables.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/challenging-the-conditional-information-bound-with-selective-filters",
+    "captured_at": "2026-12-15T07:12:07+00:00",
+    "head": "9baded0617d20cdb0901f2c491e4aacf900a92cd"
+  }
+}
