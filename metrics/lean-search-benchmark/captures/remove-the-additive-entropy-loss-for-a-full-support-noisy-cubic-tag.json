@@ -1,0 +1,13 @@
+{
+  "id": "remove-the-additive-entropy-loss-for-a-full-support-noisy-cubic-tag",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given 1/2≤a≤1, b=1−a, f≤1, a*g≥b*f from concavity and g(0)=0, entropies A=H+b*r−g and B=H+a*r−f, show B−A≥(a−b)(r−2). Given 0≤r≤l, 0≤s, I0≤1+(1−s)r, I1≥s*r−1−D and I1−I0≤2C, show 2C≥(2s−1)l−2−D−(l−r) when s≤1.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-a-perfect-return-on-a-fully-supported-noisy-cubic-answer",
+    "captured_at": "2026-12-15T09:06:38+00:00",
+    "head": "c63288ce764e740adf542d727f7115a5a3bfbbd1"
+  }
+}
