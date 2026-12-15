@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Four additional qubits](../branches/the-angle-limit-for-reading-a-trace-from-either-bell-score.md) and the rotation threshold for two short Bell questions. Family 885.
+
 Family 885. [Sharp worst prior cost for two maximally entangled questions](../branches/the-worst-shared-rank-cost-for-two-maximally-entangled-questions.md) by a single integrated sine profile and a two-group bound with slack. [Swaps and joint assignments](../experiments/log_rank_loss_on_two_quantum_questions.py) · [Five Lean steps](../lean/SineEdgePrice.lean).
 
 Family 947. [An uncharged relation under arbitrary shifts](../branches/every-exterior-ternary-value-despite-dense-offsets.md) gives a single pattern accepting all three exterior readings on long consecutive-step circulants.

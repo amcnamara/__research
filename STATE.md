@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:13 UTC · How far the trace rotation can go
+
+[Four additional qubits](branches/the-angle-limit-for-reading-a-trace-from-either-bell-score.md) recover the trace from either designated bias up to rotation sine $`\sin(\pi/24)`$. The earlier sine $`80/1601`$ passes. Using $`11020/84461`$ reduces the larger error multiplier from about 2136 to below 313.292.
+
 ## December 15, 12:11 UTC · One shared state at each rank
 
 [The largest loss in bias](branches/the-worst-shared-rank-cost-for-two-maximally-entangled-questions.md) on two equiprobable maximally entangled questions times the squared natural log of the prior rank tends to 21.01128546. This includes nonorthogonal questions. A fixed orthogonal pair gives a positive coefficient. The gate generator uses adaptive normalized traces offline. No class implication.

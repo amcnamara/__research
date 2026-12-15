@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:13 UTC · How far the trace rotation can go
+
+[Four additional qubits](branches/the-angle-limit-for-reading-a-trace-from-either-bell-score.md) lose each single-score inverse above the threshold. Whether the two scores together retain the trace there is a different problem. The boundary only constrains this particular circuit family.
+
 ## December 15, 12:11 UTC · From two uniform Schmidt lists to more general inputs
 
 [The uniform rank cost for two maximally entangled questions](branches/the-worst-shared-rank-cost-for-two-maximally-entangled-questions.md) uses a bounded half-chord on every edge. Which sharp costs survive for unequal Schmidt weights on a common basis? Compare a single rare label against several high-price labels and retain internal matches. Keep the separate question of a trace-free gate generator on succinct inputs.

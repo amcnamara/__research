@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:13 UTC · How far the trace rotation can go
+
+[Four additional qubits](branches/the-angle-limit-for-reading-a-trace-from-either-bell-score.md) encounter two different constraints at the same angle. For flat resources the next moving label crosses a padding phase. For unrestricted resources a single rare extreme first breaks a product inequality with the padding. Redirecting a fraction of two rows makes the improvement quantitative.
+
 ## December 15, 12:11 UTC · Price the log ratio of two frequencies
 
 [After compressing the phase list](branches/the-worst-shared-rank-cost-for-two-maximally-entangled-questions.md#one-prior-for-all-the-rows), a common sine profile dispenses with the occurrence numbers of every chosen pair. Each squared translation length is weighted by a geometric mean. Dividing by the arithmetic mean gives a bounded coefficient independently of question dimension. The converse charges all internal pairings as well as unmatched mass.
