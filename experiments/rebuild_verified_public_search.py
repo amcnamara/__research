@@ -18,7 +18,7 @@ MATHLIB = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 KERNEL = "6caaee842e94"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 ROOT = Path(__file__).resolve().parents[1]
-ENTRIES = ["ExtractWhole", "ExtractPolarity", "ExtractSlowdown", "ExtractMisleading"]
+ENTRIES = ["ExtractFormula", "ExtractPolarity", "ExtractSlowdown", "ExtractMisleading"]
 PROOFS = [
     "Loop.Binary.extraction",
     "Machine.Fetch.simulate",
@@ -29,6 +29,9 @@ PROOFS = [
     "Loop.Prepared.physicalSearch",
     "Loop.Prepared.Whole.charged",
     "Loop.Prepared.Whole.fromString",
+    "Loop.Formula.same",
+    "Loop.Formula.bounded",
+    "Loop.Formula.search",
     "Loop.Print.exact_law",
     "Loop.Print.public_clock",
     "Loop.Print.after_translation",
@@ -45,8 +48,8 @@ PROOFS = [
 # The physical test enumerates a three-bit cell source, three independent
 # coins and six deadlines. The first answer controls the next read. A
 # permanently stuck cell is reachable only when the first answer is one.
-# The last test sends both timeout defaults through the actual list boxes.
-PROBES = """import ExtractWhole
+# The list test sends both timeout defaults through the actual list boxes.
+PROBES = """import ExtractFormula
 open PublicExtraction PublicExtraction.Loop
 open Machine
 
@@ -158,6 +161,25 @@ def wholeTest (q : ℕ) : Bool :=
 #eval ((List.range 1200).filter wholeTest).length
 #eval let f := fun t i => Prepared.panel (Prepared.Whole.cell writer) (tapeSource 0 0) t 0 i 0 0
       [f 9 2, f 9 3, f 10 3, f 9 1000000, f 10 1000000]
+def formula : Formula.Tree 3 :=
+  .gate ⟨0,0,0,1⟩ (.gate ⟨0,1,1,0⟩ (.name 0) (.name 2))
+    (.gate ⟨0,1,1,1⟩ (.name 1) (.gate ⟨1,1,0,0⟩ (.name 0) .off))
+
+def reading (q : ℕ) : Bit :=
+  let D := Formula.build formula
+  D.trace (fun i => coinWord q i.val) (Formula.lower formula []).ins.length D.out.val
+
+def trialGate (i : ℕ) : Bool :=
+  let f := coinWord i
+  let e : Formula.Tree 2 := .gate ⟨f 0,f 1,f 2,f 3⟩ (.name 0) (.name 1)
+  let row := (Formula.table e).getD (4+(f 5).val) []
+  let b := (row.getD (f 4).val []).getD 0 false
+  b == (f (2*(f 5).val+(f 4).val) == 1)
+
+#eval (Binary.width (Formula.table formula),Binary.inputLength (Formula.table formula),
+  Formula.setup formula,(List.range 8).map reading)
+#eval ((List.range 64).filter trialGate).length
+#eval Binary.width (Formula.table (v:=0) .off)
 """
 
 OBSERVED = [
@@ -168,6 +190,8 @@ OBSERVED = [
     "[(1, 1), (0, 1), (0, 0), (0, 1)]",
     "1200",
     "[some 1, none, some 0, none, some 0]",
+    "(3, 882, 13274, [0, 0, 0, 1, 1, 0, 1, 0])",
+    "64", "0",
 ]
 
 
@@ -234,6 +258,7 @@ def build(math, work):
     imports = "".join("import " + t + "\n" for t in ENTRIES)
     query = imports + "open PublicExtraction\n#check Loop.Binary.extraction\n#check Loop.Prepared.physicalSearch\n"
     query += "#check Loop.Prepared.Whole.fromString\n"
+    query += "#check Loop.Formula.search\n"
     query += "".join("#print axioms " + t + "\n" for t in PROOFS)
     log = run(command + ["--stdin"], query)
     checks = audit(log)
