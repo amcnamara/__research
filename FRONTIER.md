@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:15 UTC · Choosing ternary lines in any order
+
+[Choosing ternary lines in any order](branches/choosing-ternary-lines-without-listing-the-square-covers.md) succeeds on two tested signings through 7,920 clauses and also on the six reflected ring requests through 2,160. Does one four-terminal affine piece permit later local choices on a growing exterior, after the first feasible reading has already been found?
+
 ## December 15, 10:14 UTC · How many parity requests can initiate a call
 
 [The finite one-qubit gain](branches/the-dimension-of-a-late-parity-memory.md) uses a request whose free-sign states all lie on a single ray. At growing word length, test how many independent masks can permit nonzero active amplitudes on a positive fraction of files with a small fixed memory. Compare the possible change of correlation with direct free measurements on exactly the same record. A sent qubit with arbitrary prior entanglement can leave a much larger support.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:15 UTC · Choosing ternary lines in any order
+
+[Choosing ternary lines in any order](branches/choosing-ternary-lines-without-listing-the-square-covers.md) requires degree four on the boundary equations of the eleven-square family. Internal variables reduce the worst base order to three. The same word can be selected from a 64-dimensional compressed space without listing any of the other words, despite a growing obstruction to reducing the entire fourth layer.
+
 ## December 15, 10:14 UTC · A physical memory limit for the late parity
 
 [One-sided readings](branches/the-dimension-of-a-late-parity-memory.md) require $`2^b\ge 1+(2^k-1)\beta^2/2`$ for $b$ retained qubits, $k$ hidden bits and correlation $\beta$. With shared entanglement and $b$ sent qubits use $`4^b`$. A free classical grouping costs at most six more stored qubits. At $k=2$ a single qubit improves from $`1/\sqrt3`$ to about $0.586724$ with four calls to the sibling history. Both orientations passed $768$ verified lifts on the public pair.

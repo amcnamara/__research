@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Choosing ternary lines in any order](../branches/choosing-ternary-lines-without-listing-the-square-covers.md) gives a signed word on every eleven-square series by degree-four probing. The quartic test is sharp for arbitrary boundary probe order. Twelve minimal cubic failures disappear when internal variables remain.
+
 Family 947. [Hard memory for late parities](../branches/the-dimension-of-a-late-parity-memory.md) charges all physical qubits or a prior-entangled message. Preserved root fidelity and the initial pretty-good decoder bound the gain by six stored qubits. Four sibling calls raise the one-qubit optimum on the actual two-bit source.
 
 [The synchronized transfer](../branches/the-exact-silent-error-when-both-sides-carry-the-label.md) checks opposite shifts, uniform minimax and the return of the shared vector. The exact coherent-label overlap is the infimum over the convex input promise of the sum of the largest eigenvalues of its subnormalized diagonal blocks. Family 885.

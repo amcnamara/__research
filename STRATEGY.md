@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:15 UTC · Choosing ternary lines in any order
+
+[Choosing ternary lines in any order](branches/choosing-ternary-lines-without-listing-the-square-covers.md) uses the image ranks of commuting matrices satisfying the ternary field identity. Mere equality of successive quotient dimensions misses a false six-line prefix. Test every retained line instead of relying on a complete list of possible answers.
+
 ## December 15, 10:14 UTC · Charge dimension before the late call
 
 [Preserved cross inner products](branches/the-dimension-of-a-late-parity-memory.md) let us use the initial binary pretty-good measurement errors even after fresh calls. Summing over parities gives a whole-word measurement with no file access. This bounds the qubit saving uniformly in the bias, while the earlier mutual information saving can grow. The two-bit example gives strict improvement under the fixed dimension constraint. It charges the real four positions and keeps a shared Bell pair separate.
