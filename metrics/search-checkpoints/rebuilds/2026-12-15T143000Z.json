@@ -1,0 +1,199 @@
+{
+  "scheduled_utc": "2026-12-15T14:30:00Z",
+  "reviewed_commit": "eaa69f92202e389412f625b2dfb675a999c8c9c4",
+  "manifest": "metrics/search-checkpoints/81e428e4175b273c1be4863a275383ce210459c2a4173ae6b48bc3f70c2018e4-lean-bm25.json",
+  "manifest_sha256": "df38e08a9b7da54b7adc0deb96079a849e0e41b56fdbcf46cfb8a4a20c6f9b38",
+  "accuracy": {
+    "suite_tree": "5e38b5c1e8c33d60c23bb87a9fea0bc290b0e159",
+    "scorer_blob": "84ee80938441d8119acef5bc7ed7321e70add881",
+    "results": "metrics/search-checkpoints/evaluations/98d4b717caad381d5973055b32e54c1647f69d92544148169d82e2e55f6e1ddb.json",
+    "sha256": "98d4b717caad381d5973055b32e54c1647f69d92544148169d82e2e55f6e1ddb",
+    "summary": {
+      "file_lookups": 86,
+      "cited_file_top5": 34,
+      "archived_ticket_files": {
+        "queries": 40,
+        "available": 40,
+        "found_top5": 10
+      },
+      "reference_controls": {
+        "direct": {
+          "available": 4,
+          "surfaced_top5": 3
+        },
+        "near_miss": {
+          "available": 2,
+          "surfaced_top5": 1
+        }
+      },
+      "human": {
+        "queries": 667,
+        "statuses": {
+          "awaiting_review": 658,
+          "outside_index": 9
+        },
+        "usable_top5": 0,
+        "answerable": 0,
+        "usable_top5_rate": null,
+        "known_near_misses_top5": 0
+      },
+      "by_split": {
+        "development": {
+          "queries": 537,
+          "statuses": {
+            "awaiting_review": 529,
+            "outside_index": 8
+          },
+          "usable_top5": 0,
+          "answerable": 0,
+          "usable_top5_rate": null,
+          "known_near_misses_top5": 0
+        },
+        "holdout": {
+          "queries": 130,
+          "statuses": {
+            "awaiting_review": 129,
+            "outside_index": 1
+          },
+          "usable_top5": 0,
+          "answerable": 0,
+          "usable_top5_rate": null,
+          "known_near_misses_top5": 0
+        }
+      },
+      "false_direct_use_recommendations": null,
+      "retriever_output": "ranked_candidates_only"
+    },
+    "comparison": {
+      "reviewed_commit": "8049b6e180d2300b327a2a961ec7d718cfded98e",
+      "basis": "rescored_with_same_suite",
+      "results": "metrics/search-checkpoints/evaluations/06f43f2e06a2e550040062240c164eeaf13759bb9c932c3ec57d697d17a525e7.json",
+      "sha256": "06f43f2e06a2e550040062240c164eeaf13759bb9c932c3ec57d697d17a525e7",
+      "changes": {
+        "file_lookups": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {
+            "A noisy cold SAT parity against adaptive polynomial sign queries": [
+              168,
+              170
+            ],
+            "An integer wrong spectrum for the temperature path on the genuine retained SAT matrix": [
+              141,
+              143
+            ],
+            "Fisher zeros and cancellation in weak signed-star marginals": [
+              458,
+              461
+            ],
+            "Four-valued signed star sums and the excess over quarter deletion": [
+              352,
+              355
+            ],
+            "How much of a positive current reveals its signed parity": [
+              510,
+              513
+            ],
+            "Integer permanents from random numerical scores on fixed satisfiable paired graphs": [
+              80,
+              83
+            ],
+            "Matching the choices of overlapping signed exact-cover rows": [
+              43,
+              42
+            ],
+            "One affine residual on a genuine ordinary gap": [
+              741,
+              743
+            ],
+            "One random parity of a numerical projective score suffices for integer counting": [
+              605,
+              609
+            ],
+            "One weak parity marginal on a sign-balanced path between SAT prints": [
+              235,
+              237
+            ],
+            "One withheld cold parity bit on a stream of actual SAT equations": [
+              605,
+              607
+            ],
+            "Passing SAT words from noisy conditional reads on one cold signed carrier": [
+              79,
+              80
+            ],
+            "Quantum moment levels for singleton answers to the three-copy clause test": [
+              197,
+              198
+            ],
+            "Reading diffuse Fourier passage with two classical phase evaluations": [
+              137,
+              138
+            ],
+            "Rounding a four-residue star profile on the complete folded SAT reduction": [
+              70,
+              73
+            ],
+            "Short phase products and a long triangle audit on the signed SAT lift": [
+              198,
+              196
+            ],
+            "The absolute-error threshold for odds-calibrated cold SAT search": [
+              180,
+              182
+            ],
+            "The original clause optimum calibrates the unpinned physical row mean": [
+              311,
+              314
+            ],
+            "What a regular matroid can predict about one withheld cold SAT parity": [
+              577,
+              579
+            ]
+          }
+        },
+        "reference_controls": {
+          "direct": {
+            "gained": [],
+            "lost": [],
+            "rank_changes": {},
+            "newly_available": [],
+            "no_longer_available": []
+          },
+          "near_miss": {
+            "gained": [
+              "fresh-rows-shared-column"
+            ],
+            "lost": [],
+            "rank_changes": {
+              "fresh-rows-shared-column": [
+                null,
+                5
+              ]
+            },
+            "newly_available": [],
+            "no_longer_available": []
+          }
+        },
+        "archived_ticket_files": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {},
+          "newly_available": [],
+          "no_longer_available": []
+        },
+        "human_answerable": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {}
+        },
+        "human_known_near_misses": {
+          "gained": [],
+          "lost": [],
+          "rank_changes": {}
+        },
+        "status_changes": {}
+      }
+    }
+  }
+}

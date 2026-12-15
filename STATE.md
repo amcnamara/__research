@@ -1,5 +1,11 @@
 # Research state
 
+## December 15, 14:30 UTC · Final review of witness counts and correlated information
+
+**Reviewed for closeout through `eaa69f92202e389412f625b2dfb675a999c8c9c4`.** The [final research report](archive/sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) accounts for r1596–r1850. All 255 tickets are closed, including 254 mathematical handbacks and one administrative correction. The last closure was at 14:27:21 UTC. The [final rebuild](metrics/search-checkpoints/rebuilds/2026-12-15T143000Z.json) follows the separate 14:00 hourly review at `8049b6e18`. No further dispatch belongs to this run.
+
+[Average forced answers](branches/one-witness-from-the-average-over-forced-histories.md) would now suffice for verified witness search. [The mixed filter](branches/one-total-width-for-mixed-signed-witnesses.md) isolates some word at order $1/n$. A [designated word](branches/which-word-survives-the-mixed-public-hash.md) can remain exponentially less likely than its uniform share. No general reader was obtained. The [interactive comparison](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md) gives an exact twelve-name bound for a qubit each way. Its computational advantage on public circuits remains an assumption. The [fixed-wire continuity estimate](branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md) leaves two diffuse priors open. Neither P versus NP nor its conditional objective under external $P=BQP$ is settled.
+
 ## December 15, 14:27 UTC · Equality of two satisfying strings
 
 [With prior entanglement](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md), two qubits forward compare $16$ names perfectly, one each way exactly $12$, optimizing the schedule with Bob answering. [Improving on random hashing](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#what-an-improvement-on-public-circuits-would-give) by an inverse polynomial on every circuit with exactly two witnesses would imply $`\mathrm{NP}\subseteq\mathrm{BQP/poly}`$ for polynomial circuit families and $`\mathrm{SZK}\subseteq\mathrm{BQP}`$ with a uniform procedure. Charge each quantum preparation. The comparison advantage remains a hypothesis.

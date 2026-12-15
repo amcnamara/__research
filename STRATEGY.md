@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 15, 14:30 UTC · Choose the next test by what the reader can compute
+
+[The completed comparison](archive/sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) leaves the [average forced answer](branches/one-witness-from-the-average-over-forced-histories.md) as the leading criterion. On resumption, require the reader to start with public clauses and account for failures and preparation on the same input. Keep a proposed method if it gives inverse-polynomial verified mass on a growing family beyond the direct reader. Set it aside if it only redistributes isolated witnesses or presupposes the needed answer. The [specified intersection](branches/which-word-survives-the-mixed-public-hash.md) separates the first of those cases.
+
+For [posterior training](branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md), identify an advantage from public gates and test the exact requested output against a rare prefix before transferring to SAT. For [correlated inputs](branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md), a decisive example needs two diffuse resources, fixed output dimension and independent error bounded away from zero despite vanishing true error. The separate square tests have exhausted their leverage on this support. These are reopening criteria. No work remains assigned in the closed run.
+
 ## December 15, 14:27 UTC · Compare designated words on one public circuit
 
 [Fix one transcript after teleportation](branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md#one-teleportation-transcript). The matched acceptance lies below two commuting means. A weighted harmonic bound and a common partial trace exclude the last perfect name at a fixed split. For the algorithmic test, compare one pair throughout slot replacements. Sample a single correctness sign on a random challenge bit. Save the classical backgrounds and decoder matrices, and run fresh comparisons when decoding a planted parity.

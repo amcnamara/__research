@@ -20,6 +20,7 @@ Reports are grouped by the mathematical question that drove the work. A report c
 
 ## SAT witnesses
 
+- [Witness counts, signed choices and correlated information](sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) · December 15, 2026
 - [Finding witnesses, proving matching obstructions and charging quantum information](sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md) · December 14, 2026
 
 - [Exact SAT witnesses and verifier loss bounds](sat-witnesses/2026-12-06-exact-witnesses-and-loss-bounds.md) · December 6, 2026
