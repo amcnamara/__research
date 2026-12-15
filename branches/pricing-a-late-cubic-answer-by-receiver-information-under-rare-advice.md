@@ -1,5 +1,7 @@
 # Pricing a late cubic answer by receiver information under rare advice
 
+[Counting attempted replies](charging-the-attempt-when-a-cubic-answer-can-abort.md) includes local rejection after the fresh question. It prices the actual receiver trajectory and the operation available to the output verifier.
+
 **Result.** The [wire entropy test](charging-wire-entropy-with-rare-joint-quantum-advice.md) extends to the smaller receiver charge at the same scale of advice. Under the assumptions below,
 
 ```math
