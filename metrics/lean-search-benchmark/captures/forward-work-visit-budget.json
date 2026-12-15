@@ -1,0 +1,13 @@
+{
+  "id": "forward-work-visit-budget",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given normalized masses on final visit-count vectors, equal unmarked masses and guess contributions on every vector where an input was never queried, prove total forward success summed over hidden labels at most Q+1 with no terms for rejected paths removed. Include the finite expectation bound over marked labels using weighted supports. Check the unitary query induction that gives nonnegative degree support and exact coincidence off a visited label.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/training-without-inverting-a-mixer-that-relabels-its-work",
+    "captured_at": "2026-12-15T09:57:25+00:00",
+    "head": "72aaf0205774077405ff8f393c1afaf3b4eb65b0"
+  }
+}
