@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:12 UTC · Retain interference inside every visit count
+
+[Sample a phase-averaged computation](branches/training-without-inverting-a-mixer-that-relabels-its-work.md#simulating-the-phase-average-by-requesting-classical-columns) with at most one classical column request per forward slot. Given the new histogram, reconstruct and add all histories in it before choosing the next column. This can take exponential time. With a plain permutation and hidden image, pad each candidate with independently completed positions and charge leakage out of the recorded sectors.
+
 ## December 15, 10:11 UTC · Recover the direction before eliminating the private variables
 
 [The arm test](branches/eliminating-private-endpoints-of-two-parity-selectors.md#at-most-one-edge-per-sign-towards-a-given-component) limits each sign to one edge per target. A passive endpoint in a doubled direction has two definitions. Their equality is a constraint on just the two active parities. Restore every private filling after the binary test.

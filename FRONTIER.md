@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:12 UTC · How many inverse calls must undo a forward visit?
+
+[The forward visit bound](branches/training-without-inverting-a-mixer-that-relabels-its-work.md#fixed-hidden-phases) uses nonnegative exponents. A single inverse can cancel a visit. With no image hint, compare the total forward budget at different inverse limits on the very same signed input. The separate unpadded plain permutation question remains open.
+
 ## December 15, 10:11 UTC · Separate the two kinds of components
 
 [Private parity contacts](branches/eliminating-private-endpoints-of-two-parity-selectors.md#measured-comparisons) admit a polynomial decision on a 69-deletion comparison, but need an active-site cap. Try bounding only the size of components on quadratic monomials. Does grouping their truth tables expose a common Horn orientation at fixed deletion cost?

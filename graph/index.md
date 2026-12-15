@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Hidden receiving labels and the signed monitor](../branches/training-without-inverting-a-mixer-that-relabels-its-work.md). [The signed experiment](../experiments/training_without_inverting_a_mixer_that_relabels_its_work.py) compares inversion with and without phases. [Histogram replay](../experiments/replaying_the_visit_histogram_of_a_tagged_work_oracle.py) tests a classical column simulation. [Lean](../lean/ForwardWorkVisitBudget.lean) checks finite coverage and the unvisited probability recurrence.
+
 Family 947. [Private parity endpoints](../branches/eliminating-private-endpoints-of-two-parity-selectors.md) supplies a [polynomial receiver](../experiments/contract_private_parity_endpoints_before_phase_selection.py) for any number of private sites under the two-selector hypotheses. [Lean](../lean/OneEdgeInEachParityArm.lean) checks the dimension step and local projection. [Mixed controls](../experiments/check_two_selectors_with_arbitrarily_many_private_contacts.py) include the identical shared-ring inputs, which fall outside the rule.
 
 Family 947. [Opposite pairs and ternary junctions](../branches/following-opposite-pairs-to-a-prescribed-ternary-witness.md) give prescribed original words with bounded branching. A growing piece with only singleton cuts of size four separates this from two changes of uniform line.

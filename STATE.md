@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:12 UTC · Identical verification and different training costs
+
+[Outgoing work phases](branches/training-without-inverting-a-mixer-that-relabels-its-work.md) preserve every terminal probability in the connected signed monitor. With $Q$ controlled forward training calls, independent hidden column phases give exact optimal verified probability $`\min(1,(Q+1)/d)`$ on $d$ candidates. This includes the Haar mean and the separate promise that the image of the mark in a phased permutation is public. A printed comparison still reveals the mark.
+
 ## December 15, 10:11 UTC · Many private sites still allow one binary decision
 
 [Private endpoint elimination](branches/eliminating-private-endpoints-of-two-parity-selectors.md) gives a polynomial word algorithm at two selectors per endpoint component, zero affine part and dispensability of each arm. Each passive endpoint may serve one external component. A single site serving two can encode a clause. The new algorithm needs no bound on the total deletion budget.

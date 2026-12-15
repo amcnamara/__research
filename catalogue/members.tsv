@@ -17256,3 +17256,7 @@ passage/0fcb8e991ae7b8c9	947
 branches/eliminating-private-endpoints-of-two-parity-selectors.md	947
 decision/contracting-passive-endpoints-local-to-one-external-component	947
 passage/f17ade1a4a687a52	947
+branches/training-without-inverting-a-mixer-that-relabels-its-work.md	885
+experiments/replaying_the_visit_histogram_of_a_tagged_work_oracle.py	885
+decision/training-without-inverting-a-mixer-that-relabels-its-work	885
+passage/8a0efa7e061c61ae	885
