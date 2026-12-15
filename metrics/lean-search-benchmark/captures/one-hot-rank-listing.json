@@ -1,0 +1,13 @@
+{
+  "id": "one-hot-rank-listing",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Convert the mean missed probability for a planted witness into the probability that a random bucket list misses any survivors, assuming a concentration bound after random matrix perturbation and a repeated-attempt miss rate.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/listing-survivors-after-low-rank-changes-to-one-public-hash",
+    "captured_at": "2026-12-15T12:17:39+00:00",
+    "head": "8108554f8d4237871b47ed7ac83371a804be5c71"
+  }
+}
