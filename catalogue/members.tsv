@@ -17136,3 +17136,9 @@ lean/SquaresAtOneCubicVertex.lean	947
 experiments/checking_every_small_cubic_square_partition_by_occurrence.py	947
 decision/recovering-a-square-decomposition-when-ternary-transport-frames-overlap	947
 passage/6543b0b1180c9337	947
+branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md	885
+lean/SplitSignReturn.lean	885
+experiments/reading_an_orthogonal_sign_across_a_cubic_cut.py	885
+experiments/forwarding_a_shortened_cubic_action_at_every_cut.py	885
+decision/correcting-a-cubic-sign-stored-only-in-the-joint-quantum-record	885
+passage/09430749400abbfa	885

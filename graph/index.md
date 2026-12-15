@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Split sign at a cubic cut](../branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md), [label identity](../lean/SplitSignReturn.lean), [physical states and wire prices](../experiments/reading_an_orthogonal_sign_across_a_cubic_cut.py) and [simultaneous actions](../experiments/forwarding_a_shortened_cubic_action_at_every_cut.py). At field degree nine the optimal mean total on the tagged exchange with two payload qubits is $`939/128`$ bits.
+
 Family 947. [Recover overlapping square partitions](../branches/when-two-square-partitions-give-different-ternary-choices.md) and count the whole ambiguous ring by its four exposed edges.
 
 Family 885. [Local simulation at vanishing receiver information](../branches/when-small-receiver-information-lets-both-parties-stay-silent.md) works uniformly on a convex family with the full purification and an approximately returned catalyst. [Three-send matrix tests and layers](../experiments/omitting_every_message_by_opposite_strip_shifts.py) separate the two contours and a flat resource. [Lean scalar costs](../lean/OppositeStripCost.lean) check the Fourier multipliers. No local efficiency bound.

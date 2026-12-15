@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:43 UTC · A split answer with fixed local marginals
+
+[An orthogonal sign on two sites](branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md) can cost zero or $`\Theta(h\min(h,n))`$ summed receiver bits, at identical local densities and averaged private input. The tagged exchange with $`n\ge2`$ payload qubits per end costs exactly $`\min(r/2,n)`$ bits on a mask of cross rank $r$ at one cut, allowing free prior entanglement. Forwarding a linear function achieves every minimum simultaneously if all ranks are at most $`2n`$.
+
 ## December 15, 09:41 UTC · Overlapping ternary squares
 
 [A pair of neighbours at one vertex](branches/when-two-square-partitions-give-different-ternary-choices.md) fixes the whole square partition of a connected subcubic transport. Two distinct partitions force a ring with an exact four-edge table. Thus overlapping candidates are permitted in the four-edge-connected ternary completion theorem. Both 46,080-clause signs now give words.

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:43 UTC · Choose the split of the purifying registers
+
+[Relabel both orientations locally](branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md#the-reference-that-charges-the-cheaper-choice) in the entropy calculation on the actual source. Orthogonal local Bell labels let the entropy gains add. For normalized symmetric and antisymmetric questions, charge either a tilt in pad weights or a random crossed pair partition by conditional entropy concavity. No orientation or reference is supplied to a protocol.
+
 ## December 15, 09:41 UTC · Overlapping ternary squares
 
 [Start at each possible root pair](branches/when-two-square-partitions-give-different-ternary-choices.md#which-choices-can-disagree) and propagate. Distinguish vertex partitions from the independent choices of which parallel edge to use. Across a ring count the same solutions just once and close on its lightest link.

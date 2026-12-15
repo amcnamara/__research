@@ -1,5 +1,7 @@
 # Correcting a padded cubic sign from a local quantum state
 
+[Orthogonal signs held at different sites](what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md) can still require the full quadratic information scale. The local measurement premise is essential.
+
 For a local binary quantum record, the cost of exact correction is controlled by its **root fidelity**. Two positive definite, noncommuting pairs can have the same averaged input and the same advance information yet require costs differing by an unbounded factor.
 
 Use the [noisy return problem](correcting-a-fully-supported-noisy-cubic-answer.md#registers-and-protocol). Place $h$ fair bits on a line, giving the variable coordinates of $x$ with highest coordinate one in $`\mathbb F_{2^{h+1}}`$. Give all sites a uniform linear functional $a$ and require signs with product $`S=(-1)^{a(x^3)}`$ on every input, without abstention. Take the mask independent of the word. At the first site keep the fair independent sign pad $U$. Replace the noisy tag by an arbitrary finite-dimensional system $E$ in one of two known states $`\rho_{US}`$, with no other input advice. All of $E$ is held there.

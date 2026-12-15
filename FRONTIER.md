@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:43 UTC · Physical message limits after a late cubic question
+
+[The split exchange](branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md#the-whole-line) prices every cut. Whether one protocol realizes intermediate cut minima together remains open. A different issue arises on a [fully supported noisy record](branches/correcting-a-fully-supported-noisy-cubic-answer.md). Its unlimited information upper can require exponentially many messages. Test a fixed cap by embedding a two-input AND question while charging only the actual prior.
+
 ## December 15, 09:41 UTC · Overlapping ternary squares
 
 [Changing only the partition](branches/when-two-square-partitions-give-different-ternary-choices.md#when-choosing-the-other-partition-changes-a-hit) exchanges the two successful demands at 270 clauses. At 1,440 there is only one chart and the pinned independent choice still misses an actual extension. That request needs a different completion rule.
