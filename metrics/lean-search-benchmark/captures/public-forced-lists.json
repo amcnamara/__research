@@ -1,0 +1,13 @@
+{
+  "id": "public-forced-lists",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given an NP predicate class C and a P subclass D separating disjoint C predicates, decide at least one proposed bit in every C-coded list of bounded length when some proposed bit is forced by an NP viability predicate. Need an induction protecting all partial extensions of consistent labels via separation and handling dead and ambiguous predicates.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-public-access-transfer-against-exact-forced-decisions",
+    "captured_at": "2026-12-15T21:29:59+00:00",
+    "head": "ecba8cbd6f2e12c0ab776f86d425163a1cca9903"
+  }
+}
