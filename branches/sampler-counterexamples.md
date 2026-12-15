@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Eliminated right parities](restoring-the-paired-slots-after-eliminating-all-label-equations.md) share two directions per pair. An action on the polar relations recovers six pairs from 120 mixed quadratics and 104 inputs. Both shifted primaries lose 37 clauses on the impossible count.
+
 [Hiding the controls from the first operation](preparing-a-signed-witness-from-the-failure-pattern-alone.md#connected-clauses-that-separate-the-two-models) changes certainty to exponential loss in a connected signed family. Three quarter-probability triggers would expose each target often enough with raw controls. On identical reports even unlimited retained work gives minus probability at most $509/1024$ per group and a product moment bound. A complex scalar phase attains the resulting success bound.
 
 [Two overlapping spare pools](two-overlapping-spare-pools-and-general-exact-matching.md) give a recovered red range from zero through five with modulus one, yet exactly zero, two, three and five occur. A private pair of even right names can transmit one edge of an arbitrary general graph through two slots.

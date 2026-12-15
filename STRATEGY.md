@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:56 UTC · Separate acquisition from growing quotas
+
+[The paired solver](branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md) uses a linear action on exterior relations among the polar equations, then a local multiplication table to recover choices. One required edge in every colour now makes the remaining extension question a triple cover. Test a pin that survives every pair projection and the previous kernel and rank checks.
+
 ## December 15, 07:52 UTC · What survives a change of drawing on the public spare menus
 
 [The public menu counts](branches/what-survives-a-change-of-drawing-on-the-public-spare-menus.md) gives a count under the pinned cyclic menu promise. The normalized real rank $`4t-2+E`$ recovers the cycle parameter $t$ and extra-label bit $E$. With $s$ odd spares a positive decision then gives $`t 2^{3-E}s!`$ labelled tuples. Count local lifts separately.

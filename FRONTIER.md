@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:56 UTC · When two slots become one group
+
+[Exterior relations](branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md) can split six pieces after the label parities have been substituted into every equation. Twenty-two test directions merged two pieces in one sign. Twenty-five recovered all six. The default solver retains the full fallback. At degree two the companion `30a07bb91` handles extra crossings outside that argument.
+
 ## December 15, 07:52 UTC · What survives a change of drawing on the public spare menus
 
 [The public menu counts](branches/what-survives-a-change-of-drawing-on-the-public-spare-menus.md) shows why a Whitney flip must transport the target even when the public real labels span the same space. Keeping the old target reversed both verdicts on three squares. The reader passed all $640$ parity targets of the smaller mixed controls. Counting arbitrary signed fibers remains open here.

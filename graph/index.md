@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[Matching after eliminating the label rows](../branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md) Family 947. Split the kernel of exterior multiplication into edge pieces. The local tables recover mixed squares and spare differences. Counting repeated differences then exposes one matching problem and an exact lift.
+
 [The public menu counts](../branches/what-survives-a-change-of-drawing-on-the-public-spare-menus.md) checks the labelled common-pool fiber at every active weight and derives the count for the pinned cyclic controls. The three-square stale-target example distinguishes two decisions. Family 947.
 
 Family 947. [Nearly cubic read cost at every fixed binary degree](../branches/nearly-cubic-read-cost-from-one-indexed-monotone-term.md). The public selector checks one recursively indexed monotone term, and a direct scan reconstructs every required choice.

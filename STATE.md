@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:56 UTC · Recovery after every affine link is gone
+
+[The exterior kernel](branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md) restores the edge pieces of the paired Exact Matching construction after all affine equations have been eliminated. Each vertex and colour needs at least three incident edges for this proof. Two balanced dummy graphs enforce that condition before compression. The recovered matching operation has a known randomized algorithm. The conclusion is confined to the prescribed family.
+
 ## December 15, 07:52 UTC · What survives a change of drawing on the public spare menus
 
 [The public menu counts](branches/what-survives-a-change-of-drawing-on-the-public-spare-menus.md) verifies the common-pool decision on both neutral prints with 363785 clauses. Their initial demands are three and five on one sign and five and five on the other. Each gives $576$ lifted words on the live pin and zero on the other.
