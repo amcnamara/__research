@@ -1,0 +1,13 @@
+{
+  "id": "quadratic-proof-invariant-after-anchoring-a-ternary-link",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a submodule W of MvPolynomial over a field containing every axiom of degree at most d, if W ∩ {totalDegree < d} has a spanning set whose variable products lie in W and 1 ∉ W, prove there is no formal degree-d polynomial-calculus refutation. The certificate for the anchored reading has d=2 and the low rows are precisely the affine pivots.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/deciding-whether-anchoring-a-rejoined-reading-really-changes-proof-degree",
+    "captured_at": "2026-12-15T11:48:26+00:00",
+    "head": "d2e411c0519f17d48594cd58dcb6efae9f1c9e56"
+  }
+}
