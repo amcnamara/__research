@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Relabeling the outgoing work](training-without-inverting-a-mixer-that-relabels-its-work.md) preserves every single-trial verification probability. Independent hidden phases on $d$ inputs raise the cost of forward training for constant success to order $d$ even if the image of the mark is given. Without phases a plain permutation with that image costs order $`\sqrt d`$. Public comparison code still reveals the mark.
+
 [Orthogonal responses on ternary squares](following-opposite-pairs-to-a-prescribed-ternary-witness.md) have no suitable singular principal minor of order one or two near a prescribed colour, even when a single forced opposite-pair cycle gives a full word. Conversely the reflected circulant defeats two junctions.
 
 [The exact game decision](deciding-perfect-quantum-play-and-finite-attainment.md) requires the explicit reference blocks or the entire rational Hermitian signed question. A limit of perfect approximations may require growing resources. Even the exact polynomial decision in the table size supplies no such running time for generating a word from a succinct description.
