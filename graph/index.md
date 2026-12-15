@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Capped cubic exchange](../branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md), [four-wire charges and the two-copy experiment](../experiments/an_and_query_inside_the_noisy_cubic_return.py), [orbit mass and information ledger](../lean/CappedCubicAND.lean). The paid mixture has weight at least $`21/128`$ at every used cut.
+
 Family 947. [A late parity of one hidden word](../branches/a-late-parity-of-one-hidden-activation-word.md) has an exact no-query price. Erasing the word on only one sign can save a growing factor.
 
 Family 885. [Separate the cost of the success event from the projected word](../branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md). [The signed experiment](../experiments/separating_initial_acceptance_and_report_overlap_in_verifier_training.py) replays every rotation length on two positive angles and a zero and checks correlated phase scratch. [Lean](../lean/SeparateVerificationAngles.lean) checks each principal rotation, its fresh verification and the total probability charge.

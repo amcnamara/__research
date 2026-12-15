@@ -17186,3 +17186,8 @@ lean/WholeParityWord.lean	947
 experiments/check_a_late_parity_on_signed_positions.py	947
 decision/charging-all-parity-activations-of-one-hidden-public-word	947
 passage/ee3ba134837a96f4	947
+branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md	885
+lean/CappedCubicAND.lean	885
+experiments/an_and_query_inside_the_noisy_cubic_return.py	885
+decision/charging-a-capped-number-of-messages-on-a-noisy-cubic-sign	885
+passage/5a96e5ae1cbbd4ba	885

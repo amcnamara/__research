@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:56 UTC · Can an occasional error avoid the message bound?
+
+[Exact conversion](branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md#from-two-output-signs-to-one-answer) uses perfect replies on a rare fourth corner. Under a small mean error on the true law, test both parity orbits, charge the extra copied sign and compare an error equal to $q$ from a silent guess.
+
 ## December 15, 09:53 UTC · Interference with a rare enabled input
 
 [The erasure test](branches/a-late-parity-of-one-hidden-activation-word.md#erasing-the-word-on-just-one-branch) supplies a charged comparison with zero weight on one sign. For $`\log(1/\beta)`$ large compared with $k$, the entropy of the small component can dominate. A sharper lower bound would have to price the coherence that reaches the unrestricted branch.

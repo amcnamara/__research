@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:56 UTC · Keep both arguments nonzero in an inner product reduction
+
+[Use two extra coordinates](branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md#a-whole-inner-product-inside-one-cut) to force an orbit of nonzero orthogonal pairs. The original law dominates the averaged three-corner simulation. Split references in opposite orders. Copying a retained product sign uses an extra delivery at zero information when both parties already agree on the charged law.
+
 ## December 15, 09:53 UTC · Keep a signed sum of response observables
 
 [Walsh orthogonality](branches/a-late-parity-of-one-hidden-activation-word.md#a-frame-for-the-individual-signed-scores) controls the second reference moment with the whole physical oracle present. Use Hoeffding's extremal two-point law for the entropy test. At unequal weights, relabel every new file with an independent invertible affine map. Translations alone can miss a parity column.

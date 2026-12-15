@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:56 UTC · Message limits change the cost of a rare cubic error
+
+[Counting both directions](branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md) with at most $t$ messages per cut on the fully supported classical tag gives optimal exact cost $`\Theta(h^2\max\{1/t,\sqrt q\})`$ for $`\log\min(t,1/\sqrt q)=O(h)`$, assuming [Yao and Zhou v2, Theorem 1.1](https://arxiv.org/pdf/2609.39328v2#page=4). The earlier logarithmic bound suffices to separate $`t=h`$ from the unlimited price at $`q=2^{-h}`$.
+
 ## December 15, 09:53 UTC · Reading one parity of a hidden activation word
 
 [The minimum retained information](branches/a-late-parity-of-one-hidden-activation-word.md) for all nonzero parity questions with no probes is an explicit binary relative entropy. At weak gap $`\beta`$ with $`\log(1/\beta)=o(k)`$, the leading price on a hidden $k$-bit word falls from $`\beta k`$ to $`\beta^2 k`$ when one sign may query freely and the other has zero active weight. Twenty calls on $442$ names verify a strict improvement.
