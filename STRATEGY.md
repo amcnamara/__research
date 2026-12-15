@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:53 UTC · Independent ternary pairs across strips
+
+[Cut each strip at determined horizontal pairs](branches/how-many-ternary-readings-can-cross-the-same-strip.md#a-direct-completion-from-the-public-clauses). At most four open trits per segment and two neighbouring segments suffice for a linear traversal after acquisition.
+
 ## December 15, 13:51 UTC · Carry the ordered horizontal state
 
 [Cut the cycle at both ends of the displacement](branches/filling-many-holes-on-a-single-ternary-strip.md#two-sections-with-a-common-choice) and use the same trit on both paths. For scattered openings first check whether each individual field of a short table determines its whole row. Then one seed propagates through a connected component. The test can bypass large width after the requests are fixed.

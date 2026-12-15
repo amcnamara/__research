@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:53 UTC · Independent ternary pairs across strips
+
+[Seven possible pairs propagate independently](branches/how-many-ternary-readings-can-cross-the-same-strip.md#a-matching-with-independent-pairs). The two reversals give three possibilities at the first position. Exact memory must distinguish the strings only when earlier requests are unavailable later.
+
 ## December 15, 13:51 UTC · Branches in a short ternary table
 
 [Ordered trit transmission](branches/filling-many-holes-on-a-single-ternary-strip.md#scattered-holes-with-ordered-states) allows many missing matching entries on a single strip. Its proof uses partial bijections on all fields. Check whether a branching table can carry a vertical variable and a horizontal decision past each other, or whether a loss of dependence gives another exact extension test.

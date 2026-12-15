@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:53 UTC · Independent ternary pairs across strips
+
+[One later signed request can distinguish earlier strings](branches/how-many-ternary-readings-can-cross-the-same-strip.md). Even at total zero there are exponentially many strings. A direct reader separates them at determined horizontal states.
+
 ## December 15, 13:51 UTC · Matching entries left open on one cycle
 
 [Two synchronized sections](branches/filling-many-holes-on-a-single-ternary-strip.md) extend any choice of missing entries inside a single interval of length at most the smaller return distance. Ordered four-column tables handle another family with growing grid minors even after the pins. At 38,880 clauses only one of three choices extends although the sums alone permit all three. Both procedures construct real words on every accepted input.

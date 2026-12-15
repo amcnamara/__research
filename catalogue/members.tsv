@@ -18088,3 +18088,9 @@ experiments/checking_many_missing_matching_trits_on_one_cycle.py	947
 lean/PairedStripSections.lean	947
 decision/filling-many-holes-in-an-alternating-ternary-matching	947
 passage/b4c079c74b9cf373	947
+branches/how-many-ternary-readings-can-cross-the-same-strip.md	947
+experiments/reading_separate_ternary_choices_across_multiple_strips.py	947
+lean/ParallelTernaryReadings.lean	947
+experiments/transmitting_many_requested_ternary_options_between_strips.py	947
+decision/transmitting-independent-ternary-choices-between-long-strips	947
+passage/417ffdd4d50100c4	947
