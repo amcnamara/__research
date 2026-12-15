@@ -1,5 +1,7 @@
 # P versus NP research supervisor
 
+**December 15 protected sprint.** For run `dec15-protected-proof-obligations` use the [frozen questions and evaluation](metrics/2026-12-15-protected-investigations.md). The board admits tickets for two hours. Keep the last hour for issued work and verified closeout. End the sprint three hours after opening. Use one supervisor and the current eight researchers. Report evidence for any staffing recommendation to the user. Do not expand this team.
+
 **Current mandate after the December 15 closeout.** Use the [eight returning owners](#allocating-researchers-across-proof-routes) and the [proof obligations](OBLIGATIONS.md) at the next authorized opening. The [finished window](archive/sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) is closed. The [prior allocations, experiment and deadlines](https://github.com/amcnamara/__research/blob/e22a6949df02256a35026a4d724f12d31da5b605/SUPERVISOR.md) are historical. A schedule controls its own start, cutoff and reporting deadlines. Use this brief for mathematical priorities and role assignments when a saved prompt quotes an earlier allocation.
 
 Open every review with **what can we prove about the original problem now that we could not prove at the start?** State the strongest conclusion, then the exact remaining obstacle. Keep the conditional milestone under $`P=BQP`$ separate from an unconditional proof. Preserve both signs of the question.

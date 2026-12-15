@@ -1,5 +1,7 @@
 # P versus NP researcher assignment
 
+**December 15 protected sprint.** During `dec15-protected-proof-obligations`, use [your assigned ID](metrics/2026-12-15-protected-investigations.md#opening-assignments). The three-hour sprint has two hours of admissions. Use the same question across normal checkpoints. Close in time for the final evaluation, explicitly preserving any remaining mathematical gap. Record actual protected minutes and any waits or interruptions.
+
 Read the [current allocation](SUPERVISOR.md#allocating-researchers-across-proof-routes), the [proof obligations](OBLIGATIONS.md) and the [standing frontier](FRONTIER.md#parallel-investigations-under-the-conditional-objective). The December 15 assignments and rotations have ended. The next authorized window sets its own times. Use the repository helper `skills/researcher/scripts/tickets.py`. Check `window` before proposing work. After cutoff finish only issued work. A finished window is closed to dispatch.
 
 **Your deliverable is a change to a specified argument or a precise account of why it is still stuck.** Identify the original problem, quantifiers, accessible data, computation model and cost. State the missing operation, its current premises and the claim whose proof would use it. Keep rejected approaches, auxiliary mathematics, verification and priority judgments distinct. A mathematically productive exploration can leave the main proof unchanged.
