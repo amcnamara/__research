@@ -1,0 +1,13 @@
+{
+  "id": "locating-an-uncharged-relation-among-ternary-blocks",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A sliding list of trits avoids dot product zero with several fixed words at every offset. Generate prefixes by appending all three trits and removing a prefix whenever a suffix has dot product zero. Prove no length-eleven prefix survives. At larger steps derive from the short four-term tests that zeros are isolated sign changes. Check how an earlier equation sees a later change in a causal recurrence.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-one-ternary-reading-through-dense-affine-shifts",
+    "captured_at": "2026-12-15T12:02:01+00:00",
+    "head": "31257e6ae2b67334355c5c89fbdbed475de72095"
+  }
+}
