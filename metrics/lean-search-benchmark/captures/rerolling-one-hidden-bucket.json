@@ -1,0 +1,13 @@
+{
+  "id": "rerolling-one-hidden-bucket",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "An exposed bank of h bucket maps has c collisions for a fixed pair. Put r=1/q, b=1/(q-1)^2. If p is survival, a modified conditional survival, j joint mass with j=p(1-b)^(h-c)=a(1-r)^c, prove p+a−2j≤p(hb+2cr) when cr≤1/2. This bounds disagreement in a size-biased coupling by the sparse mean.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-finite-isolation-game-at-polynomial-description-length",
+    "captured_at": "2026-12-15T13:11:38+00:00",
+    "head": "b0aa924e5e2e740583fc5922b741df670376c746"
+  }
+}
