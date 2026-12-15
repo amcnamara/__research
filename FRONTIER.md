@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:30 UTC · Keep the measured and physical probes separate
+
+[The one-guard family](branches/after-every-singleton-and-selector-test-the-word-can-still-encode-sat.md#exact-cost-one) survives every single recovered-site test and still encodes an arbitrary proper formula. Its [large comparison](experiments/check_dependent_parity_squares_on_mixed_quadratic_rows.py) knows the mixing rule. The next question is how many simultaneous trials survive when only public coordinates, possibly long source parities, are available.
+
 ## December 15, 09:29 UTC · What a split quantum sign reveals
 
 [Exact correction from one record](branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md) is silent at orthogonal support. Put a separate portion of that record at each end. With both local densities fixed, compare a pair readable by the product of local signs with a pair requiring joint access. Test whether independent prior entanglement suffices on the true mask and flag input.

@@ -17091,3 +17091,10 @@ lean/PrivateCubicLength.lean	885
 experiments/two_local_quantum_states_for_a_late_cubic_answer.py	885
 decision/correcting-a-cubic-sign-stored-in-one-of-two-local-quantum-states	885
 passage/4ad8bcc563048587	885
+branches/after-every-singleton-and-selector-test-the-word-can-still-encode-sat.md	947
+experiments/dependent_parity_squares_around_one_clause.py	947
+lean/DependentParitySquares.lean	947
+experiments/check_dependent_parity_squares_on_mixed_quadratic_rows.py	947
+experiments/one_paid_selector_still_requires_an_original_witness.py	947
+decision/testing-the-original-zero-after-all-affine-and-mandatory-selector-trials	947
+passage/c937150bffad5034	947

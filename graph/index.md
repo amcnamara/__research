@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [A supplied optimum of one](../branches/after-every-singleton-and-selector-test-the-word-can-still-encode-sat.md) leaves a complete 3-SAT decision after every affine singleton intersection vanishes. [Lean](../lean/DependentParitySquares.lean) checks the section and projection. [Two physical orders](../experiments/check_dependent_parity_squares_on_mixed_quadratic_rows.py) test a known sparse transformation and a smaller dense input with its hidden coordinates withheld. At budget zero the spanning list gives a word immediately.
+
 Family 885. [Private lengths on one public clock](../branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md), [occupancy inequalities](../lean/PrivateCubicLength.lean) and [full density and wire checks](../experiments/two_local_quantum_states_for_a_late_cubic_answer.py). At $`z=1/1024`$, two six-dimensional pairs with common information $`0.99902343748`$ bits gave root fidelities $`0.00097821,0.03677194`$.
 
 Family 885. [Near-perfect quantum XOR games](../branches/near-perfect-quantum-xor-games-from-two-matrix-bounds.md) transfer both relaxations to physical suprema using [matched noncrossing pairs](../experiments/rounding_two_lists_by_real_involutions.py). A separate [integer calculation](../experiments/pricing_the_linear_term_in_an_odd_semicircle_transform.py) gives a 63 percent guarantee for every bias. [Scalar estimates](../lean/SemicircleQuantumXor.lean) control the error near one. The perfect commuting implication concerns closure.

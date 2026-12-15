@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:30 UTC · Charge witness search separately from a supplied basis
+
+[Four dependent products](branches/after-every-singleton-and-selector-test-the-word-can-still-encode-sat.md#a-square-for-each-occurrence) project a triangle to a proper clause. One helper per sign and a degree-two section preserve every original assignment, while opposite singleton trials share no affine row. [A single guard](experiments/one_paid_selector_still_requires_an_original_witness.py) pays the entire sign cost. Use the genuine deletion bound for the three-selector algorithm.
+
 ## December 15, 09:29 UTC · One public clock for private correction lengths
 
 [Choose the input purifications](branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md#a-reference-split-that-keeps-the-purifier-outside-the-protocol) for the lower bound without handing out the reference. In the protocol use a fidelity preserving measurement and cap all privately chosen pass counts at $`2\lceil1/(2F)\rceil`$. Price the entropy of each mixed message even when a branch has stopped.
