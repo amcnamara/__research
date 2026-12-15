@@ -17754,3 +17754,10 @@ lean/OneInternalTernaryColour.lean	947
 experiments/checking_one_interior_option_against_every_exterior_projection.py	947
 decision/lifting-an-exterior-ternary-choice-to-one-internal-option	947
 passage/d0abb2782296a3e2	947
+branches/keeping-the-exact-parity-order-at-one-lost-dimension.md	947
+experiments/checking_recovered_parts_by_enumerating_their_total_loss.py	947
+experiments/obtaining_exact_parity_parts_at_one_lost_dimension.py	947
+experiments/replaying_a_rank_loss_allowance_on_scrambled_signed_controls.py	947
+lean/OneDimensionBetweenTwoParts.lean	947
+decision/keeping-the-exact-parity-order-at-one-lost-dimension	947
+passage/c91664472b715e11	947

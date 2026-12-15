@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:25 UTC · Exact parity order at total loss one
+
+[The parity partition test](branches/keeping-the-exact-parity-order-at-one-lost-dimension.md) accepts four triangles on a common edge at order four and rejects five. For several dimensions a new test must still recognize exceptional columns without seeing the partition. This step alone decides no unrestricted SAT instance.
+
 ## December 15, 12:18 UTC · Internal colours after rejoining
 
 [Two opposite lines recover the internal table](branches/which-interior-colours-survive-two-crossed-ternary-links.md#the-local-calculation) when both crossed wires meet the target. Full separate coverage gives no simultaneous extension theorem.

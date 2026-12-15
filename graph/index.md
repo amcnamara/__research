@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The parity partition test](../branches/keeping-the-exact-parity-order-at-one-lost-dimension.md) uses two basis rows or a common quotient to keep the requested size. Both signs and every small basis passed. Family 947.
+
 Family 947. [Interior options on two reversed ternary links](../branches/which-interior-colours-survive-two-crossed-ternary-links.md) isolate a physical loop exception with every exterior colour still present.
 
 Family 885. [Many vacuum and Bell mixtures](../branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md), [every live subset](../experiments/one_live_lowering_over_vacuum_and_bell_inputs.py), [Lean singleton and scalar estimates](../lean/OneLiveCoordinateOnEntangledInputs.lean). Uniformity survives arbitrary different priors on this entangled physical input.

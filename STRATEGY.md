@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:25 UTC · Exact parity order at total loss one
+
+[The parity partition test](branches/keeping-the-exact-parity-order-at-one-lost-dimension.md) adds one row from two coordinates in separate full parts. A solution into at least three parts then becomes a direct sum. For two parts, quotient by each possible shared line and track the union of labels assigned to either side.
+
 ## December 15, 12:18 UTC · Internal colours after rejoining
 
 [Use a compact motion at each end of the propagation](branches/which-interior-colours-survive-two-crossed-ternary-links.md#attaching-a-second-block). One moves the target mean while keeping both local differences stationary. The other supplies an uncharged dependency. At most two changes in a shared gap connect them. With both anchors at the target, take opposite local lines.
