@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:39 UTC · Charge the two projections in order
+
+[Condition first on the selected bit string](branches/successive-choices-on-bits-and-trits-in-one-signed-history.md#unequal-fibres), then count the surviving trit strings for that particular choice. Whole-word independence fails for shared projections. Both conditional clocks stay payable on the full law, including invalid and unused digit checks.
+
 ## December 15, 13:34 UTC · A strip left by a fixed matching
 
 [Pair neighbouring vertices](branches/when-every-shorter-list-of-ternary-readings-extends.md) by the remaining short wires. Two horizontal trits give an exact cyclic transfer after fixing the matching. Their sum detects two inconsistent blocks. Shortening each block to three columns exposes a cancellation across every other omitted pin. Repeated four-position choices force exponentially many equality patterns on the same drawing.

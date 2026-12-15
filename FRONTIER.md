@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:39 UTC · Test many splits at one total width
+
+[A rectangle chosen before the extra constraints](branches/successive-choices-on-bits-and-trits-in-one-signed-history.md#arbitrary-rectangles-selected-before-the-extra-constraints) costs two width guesses. Reaching the one-field order requires a linear number of such rectangles. Test whether one selectable total width can combine that many splits on arbitrary unequal fibres, while retaining deterministic elimination on products.
+
 ## December 15, 13:34 UTC · Filling the holes in a matching
 
 [The two exact minimal supports](branches/when-every-shorter-list-of-ternary-readings-extends.md) decide every sublist of one impossible matching. For arbitrary colours a long interval of missing trits can leave many names connecting opposite parts of the same strip. Check whether processing the two intervals together suffices and test scattered gaps on the same clauses.

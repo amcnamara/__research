@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:39 UTC · Two field widths in one signed history
+
+[Successive choices on bits and trits](branches/successive-choices-on-bits-and-trits-in-one-signed-history.md) give deterministic reading at every pair of widths on recognized local affine products. The same law forces a sign on every satisfiable source with probability between $`1/(96q^2)`$ and $`14/q`$, for $`q=\Theta(n)`$. Full products and matched projection graphs exhibit the two different orders.
+
 ## December 15, 13:34 UTC · Two minimal lists of impossible colours
 
 [Dense ternary matchings](branches/when-every-shorter-list-of-ternary-readings-extends.md) can require $`n/2-O(\sqrt n)`$ specified colours to exclude extension on drawings of unbounded width. Every ordered pair occurs. Either of two extra pins with the indispensable requests suffices. At 28,440 clauses the two minimal supports have 105 entries each and the common 104 admit a word. A nine-state table finds the changed last value on both signs.

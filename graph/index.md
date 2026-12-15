@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Bits and trits on one body](../branches/successive-choices-on-bits-and-trits-in-one-signed-history.md) admit exact product reading. Independent row widths give the sharp worst order for a single source-independent rectangle, including translated prefixes.
+
 Family 947. [A growing matching with exactly two minimal exclusions](../branches/when-every-shorter-list-of-ternary-readings-extends.md). A nine-state cyclic table returns the surviving trit despite failure of the separated test and large distance from the unpinned basis.
 
 [Exact witness counts after public maps](../branches/testing-an-exact-population-after-all-fibre-maps-are-public.md) match the independent comparison at any fixed exponent below one third. Family 947.

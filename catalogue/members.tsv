@@ -18030,3 +18030,9 @@ experiments/detecting_both_minimal_forbidden_ternary_lists.py	947
 lean/CyclicTernaryStrip.lean	947
 decision/retaining-a-dense-list-of-disjoint-ternary-requests	947
 passage/574c9cdea8c83686	947
+branches/successive-choices-on-bits-and-trits-in-one-signed-history.md	947
+experiments/one_signed_body_for_two_projection_widths.py	947
+lean/SuccessiveHashFibers.lean	947
+experiments/the_worst_and_best_rates_of_a_rectangular_hash.py	947
+decision/reading-a-mixed-binary-and-ternary-witness-under-one-public-law	947
+passage/7a23b620c1276fe5	947
