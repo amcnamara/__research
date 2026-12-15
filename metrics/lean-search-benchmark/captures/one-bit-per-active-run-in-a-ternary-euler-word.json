@@ -1,0 +1,13 @@
+{
+  "id": "one-bit-per-active-run-in-a-ternary-euler-word",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let val : Bool → Fin 3 give the two nonzero trits. At each visit encode the pair by a bit of sign, a bit of single nonzero incidence, and an order bit. Show the ternary conservation and equal-pair disjunction are equivalent to excluding two singles and requiring XOR of the two run bits to equal the XOR of both phase bits and the boundary bit. Derive the lower bound on repeated letters of an interval with a late first endpoint.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-a-prescribed-arc-on-one-alternating-euler-circuit",
+    "captured_at": "2026-12-15T10:57:38+00:00",
+    "head": "d735c2fdba1223a382abcebd0e18795b6acdf278"
+  }
+}
