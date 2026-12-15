@@ -1,0 +1,13 @@
+{
+  "id": "quadratic-dual-return-coefficient",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "a w b z δ : ℝ, ha : 0 ≤ a, hb : 0 ≤ b, hz : 0 ≤ z, hd : 0 ≤ δ,\nh : a * (w^2 + b^2) ≤ 2*z*w + δ\n⊢ b * (a*b - z) ≤ δ",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-first-unequal-log-moment-in-a-returned-entangled-pair",
+    "captured_at": "2026-12-15T10:28:31+00:00",
+    "head": "445d068b641b89773bf647b177ad2a2640ff2282"
+  }
+}
