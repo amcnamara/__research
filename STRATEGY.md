@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 09:19 UTC · One majority literal can request the false matching branch
+
+[The signed majority check](branches/a-false-majority-bit-on-the-original-signed-matching-clauses.md) uses every fixed choice of the five fillings over each occupied position. Each printed name reads a single rare literal or constant. Mix the real witnesses and retain an integral witness from one section. Charge each new majority pin only once.
+
 ## December 15, 09:17 UTC · Reverse a perfect product of signs
 
 [Applying local phases](branches/correcting-a-fully-supported-noisy-cubic-answer.md#reverse-charges-on-a-correlated-input) equals one unitary on the actual reference under perfect correctness without abstention. Preserve the initial information in the subtraction. In the noisy case the two entropies have swapped mixture weights. A conditional entropy chord removes the fixed additive loss. Price both wire directions in the rotating upper bound.

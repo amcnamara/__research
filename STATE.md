@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 09:19 UTC · One majority literal can request the false matching branch
+
+[The signed majority check](branches/a-false-majority-bit-on-the-original-signed-matching-clauses.md) shows that one majority request on the signed print can be impossible while surviving all the combined tests at the native linear budgets. The public reader lists twelve covers and both signs pass the contrary pair controls on 28,665 and 65,520 clauses. This limits a proof system, with no class conclusion.
+
 ## December 15, 09:17 UTC · Correcting an answer with error on every input
 
 [Perfect nonaborting correction of a padded cubic sign](branches/correcting-a-fully-supported-noisy-cubic-answer.md) flipped with probability $q$ costs $`\Theta(\sqrt q\, h^2)`$ summed receiver information for $`\log(1/q)=O(h)`$. A recognizable mode costs only $`O(H_2(q)h^2)`$ at the same joint dependence. For general records with product marginal and at most $`1-\delta`$ bits of joint dependence, the optimal order over records is $`\delta h^2`$ for $`\delta h\to\infty`$.

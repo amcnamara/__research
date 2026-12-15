@@ -17051,3 +17051,8 @@ passage/98cc9529c1eb3207	885
 branches/correcting-a-fully-supported-noisy-cubic-answer.md	885
 decision/testing-a-perfect-return-on-a-fully-supported-noisy-cubic-answer	885
 passage/e034e56368fc0b6f	885
+branches/a-false-majority-bit-on-the-original-signed-matching-clauses.md	947
+experiments/one_false_majority_literal_on_the_signed_matching_rows.py	947
+lean/OneColourLiteralSections.lean	947
+decision/a-false-majority-bit-on-the-original-signed-matching-clauses	947
+passage/5df5334c8012bfa4	947

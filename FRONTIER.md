@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 09:19 UTC · One majority literal can request the false matching branch
+
+[The signed majority check](branches/a-false-majority-bit-on-the-original-signed-matching-clauses.md) shows that four-site nonnegative tables force the native capacity on the original clauses. Three-site tables can select two triples together on the unpinned print. Even granting the native equations does not defeat the growing false request within the combined budgets.
+
 ## December 15, 09:17 UTC · Two possible states for a local sign
 
 [The noisy answer comparison](branches/correcting-a-fully-supported-noisy-cubic-answer.md#exact-correction-by-repeated-returns) uses a classical guess with symmetric error. Test arbitrary states indexed by the padded sign at one site. Can fidelity price the resulting correction, including the information leaked by different retry lengths?
