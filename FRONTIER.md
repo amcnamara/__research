@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:40 UTC · Move from a bounded rank to the cost of a word
+
+[Assignment after recovering a line](branches/recovering-the-line-of-a-parity-split-before-assignment.md#assigning-the-quotient-factors) can price a large order without bounding selector count. A [binary solve](branches/recovering-the-line-of-a-parity-split-before-assignment.md#full-word-comparison) still settles the tested marks. Check whether the actual word can be obtained at unbounded order by tracing which free deletions meet in a hidden pair.
+
 ## December 15, 13:39 UTC · Test many splits at one total width
 
 [A rectangle chosen before the extra constraints](branches/successive-choices-on-bits-and-trits-in-one-signed-history.md#arbitrary-rectangles-selected-before-the-extra-constraints) costs two width guesses. Reaching the one-field order requires a linear number of such rectangles. Test whether one selectable total width can combine that many splits on arbitrary unequal fibres, while retaining deterministic elimination on products.

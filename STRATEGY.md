@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:40 UTC · Find the shared line independently of its support
+
+[One additional start](branches/recovering-the-line-of-a-parity-split-before-assignment.md#recovering-candidates-without-a-support-bound) in a directed graph on basis and nonbasis items suffices after the two-coordinate lift. Precharge every name in the projected line on both sides. The affine rank bounds how many factor colors must be fixed before the remaining incidence graph is a forest.
+
 ## December 15, 13:39 UTC · Charge the two projections in order
 
 [Condition first on the selected bit string](branches/successive-choices-on-bits-and-trits-in-one-signed-history.md#unequal-fibres), then count the surviving trit strings for that particular choice. Whole-word independence fails for shared projections. Both conditional clocks stay payable on the full law, including invalid and unused digit checks.

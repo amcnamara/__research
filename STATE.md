@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:40 UTC · Arbitrary order at bounded affine rank
+
+[Order recognition](branches/recovering-the-line-of-a-parity-split-before-assignment.md) for parity products at total loss one takes $`2^\alpha`$ times a polynomial for affine rank $`\alpha`$. At rank two the successful intersection can involve four quadratic names. The same $7091$ measured equations have a word by one binary solve.
+
 ## December 15, 13:39 UTC · Two field widths in one signed history
 
 [Successive choices on bits and trits](branches/successive-choices-on-bits-and-trits-in-one-signed-history.md) give deterministic reading at every pair of widths on recognized local affine products. The same law forces a sign on every satisfiable source with probability between $`1/(96q^2)`$ and $`14/q`$, for $`q=\Theta(n)`$. Full products and matched projection graphs exhibit the two different orders.
