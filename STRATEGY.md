@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:36 UTC · Measure the averaged reply
+
+[Assign each inexpensive mask to its first deficient cut](branches/when-a-public-question-forces-traffic-across-the-entire-line.md#a-common-set-of-expensive-public-questions). All resulting signed operators act on one initial memory. Bound the norm of their sum before making the information comparison. The tested public schedule has second moment $`0.026233`$ on their sum against just $`0.008680`$ from the separate squares.
+
 ## December 15, 07:34 UTC · Choosing the second parity on the four stopping laws
 
 [The second parity decision](branches/choosing-the-second-parity-on-the-four-stopping-laws.md) prices the decision to continue after one reply on the four fixed-size laws. At two-thirds accuracy an early bit on either unconstrained law can reach $11/12$ separately. The sharp common rate is $8/9$. Reserve this finite calculation for the specified two-subset support.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Hard communication and advance advice](../branches/when-a-public-question-forces-traffic-across-the-entire-line.md), [two-way and simultaneous controls](../experiments/averaged_quantum_responses_under_a_hard_cap.py) and [binary tilt](../lean/SpectralAdviceTilt.lean). A fixed mask schedule can break the line at different positions. The price still holds on the same masks across all balanced cuts.
+
 [The second parity decision](../branches/choosing-the-second-parity-on-the-four-stopping-laws.md) verifies the four public stopping laws by number, giving the exact early-return region after one parity and the adaptive gap for two queries. The finite optimization requires the prescribed bank sizes and intersection promise.
 
 Family 947. [Four stopping costs for higher-degree probes](../branches/higher-degree-queries-at-a-single-forced-choice.md). Proper histograms can agree while both forced outcomes occur. One higher-degree reply escapes the classical query lower bound.

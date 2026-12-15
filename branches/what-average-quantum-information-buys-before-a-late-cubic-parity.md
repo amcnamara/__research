@@ -1,5 +1,7 @@
 # What average quantum information buys before a late cubic parity
 
+[A fixed cap on physical traffic](when-a-public-question-forces-traffic-across-the-entire-line.md) allows a direct measurement of the signed reply operator and forces more advance information for silence. The simultaneous cut result uses public schedules.
+
 A register can carry vanishingly little information about the flags on average even when the [collision test](pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md) charges almost the entire word length. In that regime a late communication cost still follows. The proof chooses the protocol simulator on its true input, then changes the input **once** for a bounded score. The same approximation must serve every subset of scored positions.
 
 ## The retained information tradeoff

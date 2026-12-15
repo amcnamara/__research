@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:36 UTC · A cutoff for entropy on the retained input
+
+[The hard-cap argument](branches/when-a-public-question-forces-traffic-across-the-entire-line.md) requires a public schedule with a physical dimension limit. Can the [earlier triangular truncation](branches/the-entropy-of-the-messages-after-a-cubic-challenge.md#a-single-cutoff-across-all-messages) turn a small sum of actual wire entropies into a suitable response contraction with the same advice? Test the correlation error on the real purification and the second moment on independent memory.
+
 ## December 15, 07:34 UTC · Choosing the second parity on the four stopping laws
 
 [The second parity decision](branches/choosing-the-second-parity-on-the-four-stopping-laws.md) checks the transfer of Razborov’s exact-size distribution by a common permutation after padding. Stop before an unaffordable reply. With arbitrary activations the four sublinear-budget limits still hold. The finite advantage leaves general polynomial-time search open.

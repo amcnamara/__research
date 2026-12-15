@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:36 UTC · Traffic on the same public questions
+
+[Under a physical qubit cap](branches/when-a-public-question-forces-traffic-across-the-entire-line.md), silence on the late cubic parity costs order $`\beta h`$ bits of prior joint Holevo information when $`\log_2(1/(p\beta))=o(h)`$. Below that scale a fraction at least $`(1-o(1))\beta`$ of the public questions pay linear traffic on every balanced cut simultaneously. The mean bill is at least $`(1/16-o(1))\beta h^2`$ qubits. Central dense coding attains twice that leading amount on basis sites.
+
 ## December 15, 07:34 UTC · Choosing the second parity on the four stopping laws
 
 [The second parity decision](branches/choosing-the-second-parity-on-the-four-stopping-laws.md) confirms both signs on 1280 settings of the public shortcut. One extra active clause reverses its answer while seven or twelve forced words survive. At eight addresses per half, fixed two-query accuracy $37/56$ rises to $39/56$ when the second parity depends on the first reply.
