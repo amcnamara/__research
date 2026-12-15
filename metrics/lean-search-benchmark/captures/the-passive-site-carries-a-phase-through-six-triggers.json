@@ -1,0 +1,13 @@
+{
+  "id": "the-passive-site-carries-a-phase-through-six-triggers",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem signal (u v y a z e t : Bool) :\n    contact u v y a z e t ↔\n    (z = (y ^^ t ^^ (!u && (y ^^ a ^^ e)))) ∧ ((y || (a ^^ e)) → u = v) := by\n  ...\ntheorem threeGuards (f g h : Bool) :\n    (∃ p q r s : Bool, (f → p = q) ∧ (g → q = r) ∧ (h → r = s) ∧ p ≠ s) ↔\n    ¬ (f ∧ g ∧ h) := by\n  ...",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-a-word-with-two-selectors-and-unboundedly-many-passive-endpoints",
+    "captured_at": "2026-12-15T09:56:44+00:00",
+    "head": "720bb4d8f3e3cdb84d8ea14f008a3ecbcd0deee7"
+  }
+}
