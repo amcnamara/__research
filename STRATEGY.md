@@ -1,5 +1,23 @@
 # Research strategy
 
+## December 15, 12:00 UTC · Get the prediction from the signed input
+
+**Keep the public reader first.** The [aggregate reduction](branches/one-witness-from-the-average-over-forced-histories.md) tolerates bad answers on every singleton. It needs a uniform reader on all satisfiable inputs. A quantum reader with the required polynomial cost and bias would put SAT in BQP and give $P=NP$ under the external premise $P=BQP$. The reader is unproved. Conversely a decision algorithm could answer by testing the two extensions. The reduction locates the remaining difficulty.
+
+Invest further when a callable procedure on a growing nonlinear family beats both direct search and the available public decomposition, with the whole layout and failed attempts charged. Require a word passing every original clause for exact search. For the pivot reduction keep the strict loss threshold $`3m/32`$ on $m$ clauses. A supplied sample, a planted right side or success conditional on detecting a live bucket does not meet that test. Park density-only variations if the improvement disappears on the ordinary law. Reopen when the actual equations permit a cheaper operation.
+
+**Keep an independent constructive alternative.** For the [hidden product search](branches/one-remote-payment-for-each-missing-parity-product.md), $k$ deletions, at most $d$ monomials per part and total rank loss $t$ give a deterministic bound on the promised mixed inputs of
+
+```math
+(8d+2+2\lfloor\log_2(2n)\rfloor)^{k+t}\mathop{\mathrm{poly}}\nolimits(L).
+```
+
+Here $L$ counts input bits and $n$ counts recovered old sites. One hidden spanning list must still admit the low word after deletions. The [partition check](branches/finding-small-parity-parts-with-little-total-rank-loss.md) after the cutoff addresses acquisition with a polynomial increase in order. Small rank at each cut alone needs a different argument. Check that implication before spending on further changes to branch ordering.
+
+**Tactical review.** Park more span-only decisions on affine ternary requests. The two-value cycle refutes the criterion. An actual common line or a counterexample on an internal option would change that decision. Keep the fixed-wire and cut tests at their own scope. If the total excess is $E$, each physical action information is at most $124E$ at every prefix of the masked example. A coherent swap can pass the middle tests while paying 22 across the line. A useful successor must price the missing physical access or expose an obstruction on another cut. More symmetric controls alone would leave that issue intact.
+
+**Formal priority.** The score aggregation and clock have checked declarations. The next reusable step is to connect forced masks to decodable odd sums in a small affine hull, with the zero field element and all failed decodings included. Grant the finite Cauchy–Schwarz theorem and require the actual character identity. A general predictor still needs an algorithm. Prioritize the independent acquisition check and the exact requested word over further scalar estimates.
+
 ## December 15, 12:13 UTC · How far the trace rotation can go
 
 [Four additional qubits](branches/the-angle-limit-for-reading-a-trace-from-either-bell-score.md) encounter two different constraints at the same angle. For flat resources the next moving label crosses a padding phase. For unrestricted resources a single rare extreme first breaks a product inequality with the padding. Redirecting a fraction of two rows makes the improvement quantitative.
