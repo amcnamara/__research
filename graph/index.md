@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Binary hash elimination with unused source bits](../branches/a-free-affine-factor-on-the-binary-public-activation.md) keeps the original critical decoding target. At every rank the fresh right-side guesses have the same cost as choosing the planted completion. A supplied full-rank path tests the concise public reader on $155975$ names.
+
 Family 885. [Charging the external reference](../branches/the-price-of-reading-an-external-cubic-reference.md), [actual orientations](../experiments/transferring_the_word_reference_of_a_completed_exchange.py), [Lean errors](../lean/HalfErasureReferencePrice.lean). Physical one-way and interactive access differ even with free entanglement.
 
 Family 947. [Measured proofs of midpoint exclusions](../branches/what-a-negative-midpoint-search-proves-on-the-measured-bits.md). Use the printed products to group three paid sites per affine factor and retain a rejected sign as an equation. On 483,541 measured rows a proof at degree three uses two earlier exclusions, while changing one supplied equation admits a verified word.

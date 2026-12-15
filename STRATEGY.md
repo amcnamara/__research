@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:34 UTC · Account for the full word in the mask
+
+[The Gaussian reader](branches/a-free-affine-factor-on-the-binary-public-activation.md) works with few residual equations, few triples or few directions in the affine relaxation. Every forced question is easy for logarithmically many triples. When the number $k$ of triples grows faster than $`\log n`$, the low and high ranges have negligible total forced weight. Keeping only old coordinates in the power tag can reverse a verified answer.
+
 ## December 15, 12:32 UTC · Translate the blank before counting labels
 
 [For a one-way encoder](branches/the-price-of-reading-an-external-cubic-reference.md#why-the-one-way-encoder-needs-eight-dimensions), the physical word characters commute with the helper's channel. Replacing a mixed payload by the pure payload at factor sixteen lets the $`33`$ required conditional states test all $`64`$ translates. With feedback, price silent simulation on each reverse-only segment, using the forward dimension limit to bound their number.

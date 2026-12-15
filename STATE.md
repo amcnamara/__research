@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:34 UTC · Extra free coordinates at the binary critical width
+
+[Eliminating free bits](branches/a-free-affine-factor-on-the-binary-public-activation.md) preserves the old uniform and exact planted recovery rates from a padded decoder at every rank. A weak aggregate reader on a polynomially padded product would still give a regular binary decoder on the original triples. No such general decoder follows from the elimination.
+
 ## December 15, 12:32 UTC · A helper outside the exchange
 
 [Reading the physical half erasure](branches/the-price-of-reading-an-external-cubic-reference.md) on the completed exchange with an external helper takes forward dimension eight one way or six with feedback. Both attain the minimum $`1.75`$ incoming half-information bits. A reverse qubit costs $`0.5`$ in the smaller construction. The decoded independent comparison needs dimension six and $`1.25`$ bits. The line itself supplies no such reference.
