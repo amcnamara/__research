@@ -17671,3 +17671,8 @@ experiments/choosing_the_cheaper_anchor_on_one_internal_ternary_option.py	947
 branches/anchoring-one-end-or-the-other-of-the-same-two-reversed-links.md	947
 decision/deciding-whether-anchoring-a-rejoined-reading-really-changes-proof-degree	947
 passage/22a80457c2e38fa8	947
+branches/playing-two-short-quantum-questions-with-no-prior.md	885
+experiments/playing_two_questions_by_greedy_phase_matching.py	885
+lean/GreedySpectralFrame.lean	885
+decision/playing-two-succinct-bell-questions-without-prior-entanglement	885
+passage/dd6eded451652d8d	885

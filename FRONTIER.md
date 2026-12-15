@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:00 UTC · Cost of the shared state beyond flat bias
+
+[Short circuits on the question alone](branches/playing-two-short-quantum-questions-with-no-prior.md) reach flat bias with trace estimates in preparation. Can they reach the unrestricted optimum on all pairs with shared-state size depending only on the additive error? Track every label when moving between unequal ranks and compare with examples requiring unbounded rank.
+
 ## December 15, 11:55 UTC · One degree saved by choosing the anchor
 
 [One degree saved by choosing the anchor](branches/anchoring-one-end-or-the-other-of-the-same-two-reversed-links.md) separates proof degrees on an internal edge. The visible attachment leaves recognition and both true words inexpensive. An exterior reading with genuine additive offsets poses a different test because a missing value can survive the affine hull.

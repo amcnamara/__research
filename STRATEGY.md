@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:00 UTC · Grow the log determinant before normalizing
+
+[A positive average of directional curvatures](branches/playing-two-short-quantum-questions-with-no-prior.md#a-direction-with-large-average-curvature) gives a short sum of projected Pauli operators matching any two partitions with close ranks. Apply a bounded function of a Hermitian matrix with gap one. Charge the remaining mass on maximally mixed data and the trace cost of choosing each direction.
+
 ## December 15, 11:55 UTC · One degree saved by choosing the anchor
 
 Use [One degree saved by choosing the anchor](branches/anchoring-one-end-or-the-other-of-the-same-two-reversed-links.md) to check both normalizations before transferring lower bounds. Loss of one degree is possible on the very same request, even though a visible two-edge cut can leave arbitrary positive attachments free to contract.

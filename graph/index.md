@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Normalized traces to short local circuits](../branches/playing-two-short-quantum-questions-with-no-prior.md) without a prior via matching phase subspaces. [Explicit projected gates and scores](../experiments/playing_two_questions_by_greedy_phase_matching.py) · [Five Lean steps](../lean/GreedySpectralFrame.lean).
+
 Family 947. [One degree saved by choosing the anchor](../branches/anchoring-one-end-or-the-other-of-the-same-two-reversed-links.md) proves the additive allowance sharp on the native option indicators. The same internal request on 360 clauses needs degree three with the short link fixed and two with the long link fixed. Both signs lift through 11,250 clauses.
 
 [The two local estimates](../branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) and a matching width test against the first ambiguous position. Family 885.

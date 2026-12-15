@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Pairing spectral groups](playing-two-short-quantum-questions-with-no-prior.md) implements near-flat play with no shared resource at play time. Choosing the two descriptions costs adaptive trace estimates, even though the earlier many-Bell strategy needs no such preparation.
+
 [A single additive offset](three-prescribed-ternary-values-without-a-common-centre.md) restores all three values on the 720 trial formerly allowing one. A second adjacent pair at a position with unequal recurrence responses can give a shared pattern for every reading.
 
 [A hidden pure response table](simulating-clean-mask-records-from-independent-public-replies.md) with fresh classical hashes can average to a public coherent state and a single classical example. Reusing a seed on purpose breaks that simulation. Extracting a word universally from even one clean record at the critical correlation would already imply SAT has a bounded-error quantum algorithm.

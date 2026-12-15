@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:00 UTC · Two questions without a prior
+
+[Matching spectral groups](branches/playing-two-short-quantum-questions-with-no-prior.md) gives local circuits attaining the flat bias within inverse-polynomial slack, without shared entanglement or random bits beyond the question. A joint compiler uses adaptive normalized traces before the question arrives. The generally larger unrestricted bias is separate. No class implication.
+
 ## December 15, 11:55 UTC · One degree saved by choosing the anchor
 
 [One degree saved by choosing the anchor](branches/anchoring-one-end-or-the-other-of-the-same-two-reversed-links.md) gives native ternary proof degrees three for the free and short-link readings and two for the long-link and sum-normalized readings of one internal option. The original signed clauses need four. Adding a normalization can lower the degree. The earlier reversed inequality was corrected at 8eb6a716e. Neither of the two positive alternatives changes.
