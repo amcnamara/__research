@@ -1,0 +1,13 @@
+{
+  "id": "fusion-reused-mask-translation",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a reused De Morgan DAG on n bits and a semi-filter F over negative inputs accepting all literals true at x, formalize the implication that if no charged AND pair covers F then every gate true at x has accepted trace on Y. At a rounded modular threshold test and its complement this forces the opposite status for every superseding interval and its complement. For a weight translate by the signed codeword of x show at least one of two translated masks obstructs survival, and count those states before any walk is fixed.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-full-circuit-reuse-beyond-the-affine-negation-bound",
+    "captured_at": "2026-12-15T21:39:11+00:00",
+    "head": "56189a55e685e4dac5b9d22f4c4187db9704b102"
+  }
+}
