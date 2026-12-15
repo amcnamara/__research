@@ -1,0 +1,13 @@
+{
+  "id": "amplifying-one-compressed-block-on-a-fixed-purification",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let m = 2*n+1 have n≥1. For 0 ≤ u ≤ θ and m*θ = π/2, prove σ ≤ Real.sin (m*u) when 0 ≤ σ ≤ 1 and Real.sin u = σ * Real.sin θ. Aim to prove sin((2*n+1)*u) = sin u * (1 + 2*∑ k in range n, cos(2*(k+1)*u)) and antitonicity of this sum. Use the resulting inequality to bound the squared residual from the intended block by 1−σ².",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/implementing-a-quantum-interaction-at-exponential-cost-in-receiver-information",
+    "captured_at": "2026-12-15T08:34:06+00:00",
+    "head": "de55cd08beed8eff9e6b3ab0f0e4085f41100022"
+  }
+}
