@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:40 UTC · Test alignment before converting probability into amplitude
+
+[Average full residual vectors over the forced affine hull](branches/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md#direct-read-and-a-sufficient-test-on-forced-masks). The unwanted entries vanish without a global cleanliness condition. Charge a comparison vector by its mean squared length on the original forced law. The tangent for clean stochastic pairs makes the gap between measured correlation and coherent recovery explicit.
+
 ## December 15, 11:39 UTC · Two options on a cycle with three negative links
 
 [Two options on a cycle with three negative links](branches/two-restored-options-on-a-cycle-with-three-reversed-links.md) let a proof alternate two affine coefficients. The three negative readings sum to zero, making the bit for distinct values affine in original options. One such bit alone can leave both cubic branch refutations invisible at the root.

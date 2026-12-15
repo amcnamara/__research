@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:40 UTC · One coherent mask per fresh hash
+
+[One supplied record](branches/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md) can recover a verified SAT word from aggregate forced correlation without an inverse or another call at the same hash. A mixture of deterministic response tables aligned only on forced entries suffices. A pure pair of nonnegative answer amplitudes has a sharp limiting correlation threshold about $0.107813$ for this direct label decoder. There is no general supplier here.
+
 ## December 15, 11:39 UTC · Two options on a cycle with three negative links
 
 [Two options on a cycle with three negative links](branches/two-restored-options-on-a-cycle-with-three-reversed-links.md) give exact native degree three versus four on signed clauses. Even when every internal scalar is supplied a cubic probe can miss. The successful pair comes from the two minimum triples containing the actual request.

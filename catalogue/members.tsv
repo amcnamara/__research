@@ -17608,3 +17608,9 @@ experiments/which_two_reversal_triples_supply_a_cubic_exclusion.py	947
 branches/two-restored-options-on-a-cycle-with-three-reversed-links.md	947
 decision/testing-whether-a-single-reversed-arc-request-needs-a-split-on-three-tails	947
 passage/1a096532bab59f97	947
+branches/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md	947
+experiments/extracting_a_witness_from_one_coherent_mask_record_per_fresh_hash.py	947
+lean/ForcedAnswerAmplitudes.lean	947
+experiments/check_spare_names_in_the_coherent_mask_body.py	947
+decision/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash	947
+passage/ed4589ac8583a4f5	947
