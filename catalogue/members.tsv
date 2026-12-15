@@ -18141,3 +18141,5 @@ experiments/realizing_a_truth_table_on_one_measured_parity_cycle.py	947
 experiments/teleporting_the_two_witness_comparison.py	947
 lean/ComparingTwoNames.lean	947
 lean/FollowingAHighProductInAPinnedClass.lean	947
+experiments/smoothing_spectators_on_the_three_dimensional_pencil.py	885
+lean/SmoothedSpectatorLoss.lean	885
