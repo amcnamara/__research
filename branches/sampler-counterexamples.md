@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A saved image](pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md) lets the blank and marked histories agree on one output after $k$ signed calls. The next overlap loss can reach order $`\sqrt{k}/d`$ even with averaged marked input mass below $1/d$. The total loss on these calls remains small for $`k=o(d)`$.
+
 [Two triangles and a transposition](the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md) give an eight-name, two-question game with a nonattained score and a sharp rank loss. A common maximally entangled prior alone never attains the best limiting bias.
 
 [Two moving tails](when-two-ternary-reversals-must-both-move.md) gives eighteen signed solutions where forcing either reversed link to zero would give none. The same requested literal fails after changing the second reversal.
