@@ -1,0 +1,13 @@
+{
+  "id": "public-lost-directions",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In the PublicMissingSyndrome chart, one ignored program bit is fixed to zero in the original request. Show that flipping its first-column equation, replacing its d witness-column equations via the candidate flag and optionally payload corrections, gives the same choice and a disjoint set of old witnesses with labels all nonzero. Verify cost on a hidden singleton by counting selected-bit halves on the empty transcript, including the polynomial solver for the signed equality control separately.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-the-public-access-transfer-against-exact-forced-decisions",
+    "captured_at": "2026-12-15T22:58:57+00:00",
+    "head": "09d3d3d8c0d52b1c907c2924f2dfe7777d8bb3e8"
+  }
+}
