@@ -1,0 +1,13 @@
+{
+  "id": "reversal-of-a-sliding-window-ternary-recurrence",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "A nonconstant recurrence over the ternary field, each new term equal to the sum of the preceding k terms, cannot agree with a reversal on 2k consecutive terms. Compare two length-k windows and recover adjacent entries over Fin 3. Need a local induction for backwards propagation of constant values and compatibility of two opposite response rows.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-one-ternary-reading-without-a-common-centre",
+    "captured_at": "2026-12-15T11:49:20+00:00",
+    "head": "783aed9a0c312c903a3d0621e41e70a3cde69c39"
+  }
+}
