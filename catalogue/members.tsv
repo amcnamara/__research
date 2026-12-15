@@ -17484,3 +17484,8 @@ lean/FilteredParityTrajectory.lean	947
 experiments/check_equal_product_on_signed_parity_trajectories.py	947
 decision/charging-both-actual-parity-weights-without-a-clock-bound	947
 passage/2320d1426a4db36b	947
+branches/counting-forward-calls-with-cyclic-column-phases.md	885
+experiments/counting_forward_calls_with_cyclic_column_phases.py	885
+lean/CyclicColumnPhases.lean	885
+decision/counting-forward-calls-with-cyclic-column-phases	885
+passage/2811b0401c9659c6	885

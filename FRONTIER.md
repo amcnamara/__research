@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:09 UTC · What the receiving image buys
+
+[The cyclic bound](branches/counting-forward-calls-with-cyclic-column-phases.md#what-the-hint-gives) uses the receiving image to clear the marked output coherently, also for a plain permutation. A mark independent of the permutation still gives a perfect verification flag on a basis input. The missing operation is disposing of the unknown successful image while repeated attempts interfere.
+
 ## December 15, 11:07 UTC · A public escape from the single-message price
 
 [The two conditional charges](branches/when-both-signs-pay-for-coherent-parity-calls.md) price a decoder with one transmitted bit. On the very same signed histories four target positions suffice to answer exactly. Or read $k$ basis histories in $4k$ calls and keep $k$ classical bits for all future requests. A stronger entropy exponent alone leaves this operation intact. Prioritize a decision on the activation input itself.

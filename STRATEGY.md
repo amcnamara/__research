@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:09 UTC · Pay for returning to zero residue
+
+[Keep all miss registers](branches/counting-forward-calls-with-cyclic-column-phases.md#replenish-a-batch-with-a-miss) on both branches of a batch. Only a unique hit needs its phase cancelled. In the converse take two independent swaps of the marked image relative to one center. Each returned marked component contributes to a squared norm on average. Charge all departures by the remaining distance around the residue cycle.
+
 ## December 15, 11:07 UTC · Filter the initial vector of a free experiment
 
 [The two-cost proof](branches/when-both-signs-pay-for-coherent-parity-calls.md) compares the actual vector with a different initial vector propagated through the absorbing walk. The free measurement uses the same filter on every file. On a zero-activity control the absorbing eigenvalue approaches zero while the improvement stays fixed. The limit in the filter must be taken for each finite clock.

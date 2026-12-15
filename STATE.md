@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:09 UTC · Invert a permutation with cyclic column phases
+
+With hidden fixed $m$-th roots and the receiving image given, [forward access](branches/counting-forward-calls-with-cyclic-column-phases.md) reaches order $`\min(1,(1+Q+Q^2/m)/d)`$ success on $d$ labels in $Q$ controlled calls. This is tight for the worst case and the uniform mean, without extra positions. The same order prices training before an actual signed check. A public comparison gate still reveals the answer.
+
 ## December 15, 11:07 UTC · A two-sign cost without a clock bound
 
 [One classical transmission](branches/when-both-signs-pay-for-coherent-parity-calls.md) of one bit with sublinear prior entanglement entropy needs $`\sqrt{L_-L_+}=\Omega(2^{-k})`$ for a gain of order $`2^{-k/2}`$ over the best free read of the same memory. This prices actual query weights even with unrestricted finite recombination. An unassisted rotation attains the order. Four raw position calls can instead read the forced sign exactly.

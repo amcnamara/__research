@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Forward inversion with cyclic column phases](../branches/counting-forward-calls-with-cyclic-column-phases.md). [The signed batches and swap comparison](../experiments/counting_forward_calls_with_cyclic_column_phases.py) include every residue collision, erased position and rejected test. [Lean](../lean/CyclicColumnPhases.lean) checks arrival nonnegativity, the cyclic potential, the deficit bound and the rotation inequalities.
+
 Family 947. [Two actual query weights on correlated parities](../branches/when-both-signs-pay-for-coherent-parity-calls.md) gives the uncapped geometric threshold for a gain over free access to a single-bit encoding. On a zero endpoint the absorbing loss tends to zero while the gain stays positive.
 
 Family 885. [Continuity for moving a wire](../branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md), [paired channel checks](../experiments/reversing_the_power_of_two_matched_memory_channels.py), [Lean power estimate](../lean/PowersOfAPerturbedMemoryChannel.lean). This covers the fixed-state boundary where the linear estimate vanishes.
