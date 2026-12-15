@@ -1,0 +1,13 @@
+{
+  "id": "one-ternary-option-as-an-affine-square",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In formal polynomial calculus over characteristic three let x,t be affine with t=1-x^2 and x^3=x. Derive t^2=t and xt=0 at cap three, and conversely given three sum-one affine pair-disjoint indicators derive the zero indicator as 1-(y-z)^2 at degree two.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/testing-one-extra-product-on-a-single-ternary-circuit",
+    "captured_at": "2026-12-15T10:55:25+00:00",
+    "head": "f5b28fa6df5d059a94369110bbd5c3b2f934cba5"
+  }
+}
