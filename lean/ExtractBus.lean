@@ -146,6 +146,24 @@ theorem timedBit (C : Machine.Code) {K l o c w t : X → ℕ}
 
 #print axioms timedBit
 
+/-- A caller can use any serialized input format for which it constructs
+every timed answer in the fixed language. Only concrete finite machines
+will occur in the two final hypotheses. -/
+structure Capped where
+  reader : Reader Query
+  answer : ∀ {X : Type} {r : X → Env} {K l o c w t : X → ℕ}
+    {p : ∀ x, Fin (widthTag (count (r x).n (K x)))},
+    Has r K → Has r l → Has r o → Has r c → Has r w → Has r t → Idx r p →
+    Reads r fun x => reader.call
+      (fun z => question (active (r x).matrix (K x))
+        ((Layout.history _).get (r x).stream (o x))
+        (maskAt (r x).stream _ (l x) (o x) (c x) (p x)) z)
+      ((Layout.privateTape (t x)).get (r x).stream (w x))
+
+def rawCaller (C : Machine.Code) : Capped where
+  reader := C.reader
+  answer hK hl ho hc hw ht hp := timedBit C hK hl ho hc hw ht hp
+
 end Loop
 end
 end PublicExtraction

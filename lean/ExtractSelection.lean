@@ -55,13 +55,13 @@ theorem take_first {A B : X → Type} {m : X → ℕ}
   apply hm.up.all
   exact (Idx.arg.lt Idx.arg.up).imp before.not
 
-abbrev Response (C : Machine.Code) (e : ℕ) (b : Env) (K : ℕ)
+abbrev Response (C : Capped) (e : ℕ) (b : Env) (K : ℕ)
     (i : Fin (reps e (count b.n K))) :=
   (solver C.reader b.matrix K e).once (((Layout.all e _).get b.stream 0) i)
 
 variable {K : X → ℕ}
 
-theorem yes_flag (C : Machine.Code) (e : ℕ) (hK : Has r K)
+theorem yes_flag (C : Capped) (e : ℕ) (hK : Has r K)
     {i : ∀ x, Fin (reps e (count (r x).n (K x)))} (hi : Idx r i) :
     Knows r fun x => sees (fun _ => True) (Response C e (r x) (K x) (i x)) := by
   have hn := (Has.size r).count hK
@@ -73,7 +73,7 @@ theorem yes_flag (C : Machine.Code) (e : ℕ) (hK : Has r K)
   · simp only [sees_test,and_true]
     exact trial_accept C e hK.up.up hi.up.up Idx.arg
 
-theorem yes_bit (C : Machine.Code) (e : ℕ) (hK : Has r K)
+theorem yes_bit (C : Capped) (e : ℕ) (hK : Has r K)
     {i : ∀ x, Fin (reps e (count (r x).n (K x)))} (hi : Idx r i)
     {s : ∀ x, Fin (r x).n} (hs : Idx r s) :
     Knows r fun x => sees (fun y => y (s x) = 1) (Response C e (r x) (K x) (i x)) := by
@@ -89,10 +89,10 @@ theorem yes_bit (C : Machine.Code) (e : ℕ) (hK : Has r K)
 
 #print axioms yes_bit
 
-def computed (C : Machine.Code) (c e : ℕ) (b : Env) :=
+def computed (C : Capped) (c e : ℕ) (b : Env) :=
   search C.reader c e b.matrix b.stream
 
-theorem present (C : Machine.Code) (c e : ℕ) (r : X → Env) :
+theorem present (C : Capped) (c e : ℕ) (r : X → Env) :
     Knows r fun x => sees (fun _ => True) (computed C c e (r x)) := by
   have hk := (Has.size r).limit c e
   have hn := ((Has.size r).count hk).reps e
@@ -101,7 +101,7 @@ theorem present (C : Machine.Code) (c e : ℕ) (r : X → Env) :
     (a := fun _ j => j) (f := fun x => Response C e (r x) (limit c e (r x).n)) hn
     (yes_flag C e hk.up Idx.arg) (yes_flag C e hk.up.up Idx.arg)
 
-theorem output_bit (C : Machine.Code) (c e : ℕ)
+theorem output_bit (C : Capped) (c e : ℕ)
     {s : ∀ x, Fin (r x).n} (hs : Idx r s) :
     Knows r fun x => sees (fun y => y (s x)=1) (computed C c e (r x)) := by
   have hk := (Has.size r).limit c e

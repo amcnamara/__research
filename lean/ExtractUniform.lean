@@ -64,7 +64,7 @@ theorem coins_le (n : ℕ) : S.coins n ≤ S.bound n := by
 
 end SearchCode
 
-theorem build (C : Machine.Code) (c e : ℕ) :
+theorem build (C : Capped) (c e : ℕ) :
     ∃ S : SearchCode, (∀ n, S.coins n = randomLength c e n) ∧
       ∀ {n} (M : CNF n) (s : Stream), S.read M s = search C.reader c e M s := by
   obtain ⟨a,ha⟩ := (Has.size SearchCode.blank).randLength c e
@@ -101,7 +101,7 @@ def Verified (S : SearchCode) (d : ℕ) : Prop :=
     ((∃ x, verify M x = true) →
       1/2 ≤ 𝔼 w : Bits (S.coins n), found (S.run M w))
 
-theorem compiled (C : Machine.Code) (c e : ℕ) :
+theorem forCaller (C : Capped) (c e : ℕ) :
     ∃ S : SearchCode, ∃ d : ℕ, ∀ E : Tag, Bias C.reader E c e → Verified S d := by
   obtain ⟨S,len,same⟩ := build C c e
   obtain ⟨d,hd⟩ := S.poly
@@ -117,6 +117,10 @@ theorem compiled (C : Machine.Code) (c e : ℕ) :
     rw [len]
     simp_rw [same M]
     exact yes_stream premise M hx
+
+theorem compiled (C : Machine.Code) (c e : ℕ) :
+    ∃ S : SearchCode, ∃ d : ℕ, ∀ E : Tag, Bias C.reader E c e → Verified S d :=
+  forCaller (rawCaller C) c e
 
 theorem uniformSearch {C : Machine.Code} {c e : ℕ} {E : Tag} (premise : Bias C.reader E c e) :
     ∃ S : SearchCode, ∃ d, Verified S d := by

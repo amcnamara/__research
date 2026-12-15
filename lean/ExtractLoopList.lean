@@ -37,14 +37,14 @@ theorem loop_majority {l : X → ℕ} {v : ∀ x, Bits (l x) → Bit}
 
 variable {K l t o : X → ℕ} {j : ∀ x, Fin (widthTag (count (r x).n (K x)))}
 
-def observations (C : Machine.Code) (b : Env) (K l t o : ℕ) :
+def observations (C : Capped) (b : Env) (K l t o : ℕ) :
     Fin (widthTag (count b.n K)) → Bits l → Bit :=
   let N := count b.n K
   let seed := (Layout.history N).get b.stream o
   let table := (Layout.draws l (widthTag N) t).get b.stream (o+(Layout.history N).length)
   ask (fun h w => C.reader.call (question (active b.matrix K) seed h) w) table
 
-theorem observation_eq (C : Machine.Code) (b : Env) (K l t o : ℕ)
+theorem observation_eq (C : Capped) (b : Env) (K l t o : ℕ)
     (j : Fin (widthTag (count b.n K))) (i : Fin (2^l)) :
     observations C b K l t o j ((digits l).symm i) =
       C.reader.call (fun z => question (active b.matrix K)
@@ -60,14 +60,14 @@ theorem observation_eq (C : Machine.Code) (b : Env) (K l t o : ℕ)
   rw [h, Equiv.apply_symm_apply,digits_inverse]
   rfl
 
-theorem measured (C : Machine.Code) (hK : Has r K) (hl : Has r l)
+theorem measured (C : Capped) (hK : Has r K) (hl : Has r l)
     (hL : Has r fun x => 2^l x) (ht : Has r t) (ho : Has r o) (hj : Idx r j)
     {i : ∀ x, Fin (2^l x)} (hi : Idx r i) :
     Reads r fun x => observations C (r x) (K x) (l x) (t x) (o x) (j x)
       ((digits _).symm (i x)) := by
   have hn := (Has.size r).count hK
   have hw := hn.coinBase hl hL ht ho hi.val hj
-  exact (timedBit C hK hl ho hi.val hw ht hj).congr (fun _ => (observation_eq ..).symm)
+  exact (C.answer hK hl ho hi.val hw ht hj).congr (fun _ => (observation_eq ..).symm)
 
 theorem guess_bit {i j : ∀ x, Fin (2^l x)} {a : X → Bit}
     (hl : Has r l) (hi : Idx r i) (hj : Idx r j) (ha : Reads r a) :
@@ -78,7 +78,7 @@ theorem guess_bit {i j : ∀ x, Fin (2^l x)} {a : X → Bit}
   exact (hi.val.up.unpack (Has.arg r _)).mul (hj.val.up.unpack (Has.arg r _))
 
 set_option maxRecDepth 2048 in
-theorem decode_bit (C : Machine.Code) (hK : Has r K) (hl : Has r l)
+theorem decode_bit (C : Capped) (hK : Has r K) (hl : Has r l)
     (hL : Has r fun x => 2^l x) (ht : Has r t) (ho : Has r o) (hj : Idx r j)
     {i : ∀ x, Fin (2^l x)} {a : X → Bit} (hi : Idx r i) (ha : Reads r a) :
     Reads r fun x => decode (observations C (r x) (K x) (l x) (t x) (o x))
@@ -93,7 +93,7 @@ theorem decode_bit (C : Machine.Code) (hK : Has r K) (hl : Has r l)
 
 abbrev Choices (l K : ℕ) := 2 * 2^l * (D K * D K)
 
-def trialWord (C : Machine.Code) (e : ℕ) (b : Env) (K : ℕ)
+def trialWord (C : Capped) (e : ℕ) (b : Env) (K : ℕ)
     (i : Fin (reps e (count b.n K))) (j : Fin (Choices (ell e (count b.n K)) K)) :
     Bits b.n :=
   (solver C.reader b.matrix K e).candidate (((Layout.all e _).get b.stream 0) i)
@@ -103,7 +103,7 @@ def drawAt (e N : ℕ) (i : Fin (reps e N)) :=
   0 + ((Layout.history N).length +
     (Layout.draws (ell e N) (widthTag N) (steps e N)).length)*i.val
 
-theorem trialWord_eq (C : Machine.Code) (e : ℕ) (b : Env) (K : ℕ)
+theorem trialWord_eq (C : Capped) (e : ℕ) (b : Env) (K : ℕ)
     (i : Fin (reps e (count b.n K))) (j : Fin (Choices (ell e (count b.n K)) K))
     (s : Fin b.n) :
     trialWord C e b K i j s = decode
@@ -121,7 +121,7 @@ theorem Idx.mod {a b : X → ℕ} {u : ∀ x, Fin (a x * b x)}
     Idx (n := b) r fun x => (u x).modNat := hu.val.mod hb
 
 set_option maxRecDepth 4096 in
-theorem trial_bit (C : Machine.Code) (e : ℕ) (hK : Has r K)
+theorem trial_bit (C : Capped) (e : ℕ) (hK : Has r K)
     {a : ∀ x, Fin (reps e (count (r x).n (K x)))}
     {b : ∀ x, Fin (Choices (ell e (count (r x).n (K x))) (K x))}
     {s : ∀ x, Fin (r x).n}
@@ -139,7 +139,7 @@ theorem trial_bit (C : Machine.Code) (e : ℕ) (hK : Has r K)
   simp_rw [trialWord_eq]
   exact decode_bit C hK (hn.ell e) hq (hn.steps e) ho hh (hu.mod hq) (hu.div hq).val
 
-theorem trial_accept (C : Machine.Code) (e : ℕ) (hK : Has r K)
+theorem trial_accept (C : Capped) (e : ℕ) (hK : Has r K)
     {a : ∀ x, Fin (reps e (count (r x).n (K x)))}
     {b : ∀ x, Fin (Choices (ell e (count (r x).n (K x))) (K x))}
     (ha : Idx r a) (hb : Idx r b) :
