@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:54 UTC · Charge one involution per primitive in an ordered quantum word
+
+[The fixed-cost involution bound](branches/charging-an-ordered-quantum-word-by-one-involution-per-call.md) preserves the common-law calculation on opposite signed arms. A single query returning a parity of two histories defeats exact vanishing. The improvement still needs each primitive address to read one history and leaves unrestricted witness access open.
+
 ## December 15, 08:52 UTC · Before counting a signed colour once
 
 [Before counting a signed colour once](branches/before-counting-a-signed-colour-once.md). On 585, 630 and 720 clauses the binary cubic decision begins after saturation. A growing public example admits a shortcut through three dummy totals. The number of separate colour totals sufficient beyond that example remains open.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The fixed-cost involution bound](../branches/charging-an-ordered-quantum-word-by-one-involution-per-call.md) conjugates a query involution to sharpen fixed-budget XOR and retained-memory prices on opposite arms. Family 947.
+
 Family 947. [Before counting a signed colour once](../branches/before-counting-a-signed-colour-once.md). Six signed trials isolate every untouched exterior clause by varying its three majority names. Growing examples need linear proof degree for a rejection which costs degree two on the exact-one rows.
 
 Family 885. [Converting the first operation only](../branches/using-a-fixed-verifier-mixer-after-erasing-the-report-work.md) avoids computing the accepted word. [Signed grids](../experiments/using_a_fixed_verifier_mixer_after_erasing_the_report_work.py) hide a control at exactly the needed failures, so the other accepted work columns contribute zero. [Lean](../lean/FixedMixerProjection.lean) checks the four-direction bound and error estimates.

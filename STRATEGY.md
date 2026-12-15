@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:54 UTC · Charge one involution per primitive in an ordered quantum word
+
+[The fixed-cost involution bound](branches/charging-an-ordered-quantum-word-by-one-involution-per-call.md) bounds the norm after conjugation by controlling the odd commutators. The resulting XOR decay holds for every fixed gap below the total adversary scale in primitive calls including the undo. Apply the separate measured-stop estimate when only an actual mean is bounded.
+
 ## December 15, 08:52 UTC · Before counting a signed colour once
 
 [Before counting a signed colour once](branches/before-counting-a-signed-colour-once.md). Before using exact cover rows, identify which direction of each clause requires a global count. Test multiplication by summing on small cubes of partial solutions. For growing signed controls, give a literal projection and a separate recovery algorithm.
