@@ -17660,3 +17660,9 @@ experiments/choosing_two_adjacent_pairs_on_an_affine_ternary_cycle.py	947
 lean/UnequalTernaryResponses.lean	947
 decision/choosing-one-ternary-reading-without-a-common-centre	947
 passage/bbba6be8ca3f7416	947
+branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md	885
+experiments/checking_the_phase_reports_of_two_bell_questions.py	885
+experiments/preparing_the_two_frequency_sine_window.py	885
+lean/SineWindowAndAmbiguousBins.lean	885
+decision/when-two-players-disagree-about-the-phase-of-a-bell-question	885
+passage/4dc2fbeb14cc50bd	885

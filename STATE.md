@@ -1,5 +1,11 @@
 # Research state
 
+## December 15, 11:54 UTC · Coherent positions with two different phase reports
+
+[The two local estimates](branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) match the full Bell contraction on every report pair. For $m$ positions and $B$ bins, $`O(Bm/\tau)`$ phase calls per slot and $`O(m/\tau)`$ common shifts suffice at list failure ## December 15, 11:54 UTC · Coherent positions with two different phase reports
+
+[The two local estimates](branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) match the full Bell contraction on every report pair. For $m$ positions and $B$ bins, $`O(Bm/\tau)`$ phase calls per slot and $`O(m/\tau)`$ common shifts suffice at list \tau`$. Both orders are necessary in the stated phase-only model with an input-independent shift law.
+
 ## December 15, 11:53 UTC · Three readings without a common centre
 
 [Two adjacent pairs](branches/three-prescribed-ternary-values-without-a-common-centre.md) give a common pattern of line choices that realizes every colour of a prescribed exterior link after rejoining two reversals on sufficiently long circulants of consecutive steps starting at two or higher. This works with one shifted ordinary link even at unbounded graph width. The actual values can collapse to two on steps one and two.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:54 UTC · Coherent positions with two different phase reports
+
+[The two local estimates](branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) can still contribute on unequal lists. The lower bounds require recovering each true bin from phase probes. Can a score guarantee alone avoid the dependence on the full list, while keeping the two local circuits and a common prior?
+
 ## December 15, 11:53 UTC · No clear window between shifts
 
 [The opposite pair](branches/three-prescribed-ternary-values-without-a-common-centre.md) needs a placement where its homogeneous flow has zero dot product with the actual offsets. Dense shifts can obstruct this test. Determine their true image under a single reading, including whether another choice of the two local equalities can restore the missing value.

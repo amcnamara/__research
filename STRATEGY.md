@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:54 UTC · Coherent positions with two different phase reports
+
+[The two local estimates](branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) retain the matched position register. The sine amplitudes are a Fourier transform of two frequencies. Keep the wrap term in the circular moment, then average boundary crossings before charging every estimate. A measurement of the position erases the signal.
+
 ## December 15, 11:53 UTC · Separate the motion from consistency
 
 [Move one adjacent pair](branches/three-prescribed-ternary-values-without-a-common-centre.md) to see the request. Use the opposite pattern at another pair to identify the only obstruction to consistency. A sliding recurrence and its reflection must differ in every double window. This constructs the solutions directly after a single additive offset.

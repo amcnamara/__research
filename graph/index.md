@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The two local estimates](../branches/when-two-players-disagree-about-the-phase-of-a-bell-question.md) and a matching width test against the first ambiguous position. Family 885.
+
 Family 947. [Two adjacent pairs for a prescribed ternary reading](../branches/three-prescribed-ternary-values-without-a-common-centre.md) after affine rejoining, including an unbounded grid family.
 
 Family 885. [Copying the omitted parity](../branches/copying-the-omitted-parity-at-every-middle-prefix.md), [all reference splits](../experiments/symmetric_prefixes_and_the_omitted_cubic_parity.py), [Lean balance](../lean/TwoDirectionsAtEveryPrefix.lean). At every prefix the two middle charges must balance as the total approaches $`12`$.
