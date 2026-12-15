@@ -211,12 +211,19 @@ class Program:
         k, U, V, Q, d, gates = self.shape
         X = prescribe(gates, Q, self.signs, self.rows) | values(gates, bits)
         assert close(V, U, k, d, X)
+        return self.pack(X)
+
+    def pack(self, X, patches=None):
+        k, U, _, _, d, _ = self.shape
         selected = {self.options[j][(x + 2 * (j % 2)) % 3] for j, x in X.items()}
         for i, (x, y, z, t) in enumerate(ports(graph(len(U), k + 1))):
             key = ((X[x] + d[x]) % 3, (X[y] + d[y] + 1) % 3, X[z], (X[t] + 2) % 3)
             for a, u in enumerate(f.STATES[key]):
                 selected.add(self.options[2 * len(U) + 4 * i + a][u])
         W = self.M.old_word(selected, pay=False)
+        if patches:
+            for name in selected & patches.keys():
+                W.update(patches[name])
         verify(self.C, self.J, W)
         return W
 
