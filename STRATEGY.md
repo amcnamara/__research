@@ -1,5 +1,13 @@
 # Research strategy
 
+## December 15, 08:00 UTC · Test the choice on the surviving triples
+
+Grant recovery of all edge pieces on the [paired family](branches/restoring-the-paired-slots-after-eliminating-all-label-equations.md). Spend the next test on unbounded interacting colours. Keep a signed input only when the simpler public tests fail on that very choice. [Ciardo and Živný, Remark 19](https://arxiv.org/pdf/2107.05018#page=14) applies the supported integer test inside every singleton step. On the later 42-element control this still misses a false pin. Test nonnegative pair weights before paying for degree three. Invest further if an original word survives at growing size without a supplied skeleton. Move on if the new family only repeats a bounded quotient.
+
+A different approach is to construct a short list of genuine words before seeing the query. An affine basis drawn from the satisfying words answers every attainable one-bit affine request by inspection. Indeed, if the request is constant on the list it stays constant on its affine hull. This avoids demanding a low-degree derivation of every fixed bit. The unresolved cost is finding such a list or certifying exhaustion on arbitrary public inputs. Simultaneous requests need another argument.
+
+Keep the arithmetic alternative parked. Even granting the [announced first-zero bound](FRONTIER.md#december-7-number-theory-announcement), the two succinct clocks can share period 60,060. A polynomial method to choose a satisfying residue or certify absence without expanding the recurrence would change that decision.
+
 ## December 15, 08:15 UTC · A measurement on the local prior
 
 [Bound a single exchange block](branches/what-one-site-knows-about-the-partner-in-a-signed-exchange.md#the-block-on-one-side) by the row of one factorization. Apply a bounded increasing matrix function to the row squares. Compare the resulting operator on the true marginal and on the average at the same local index. Clipping eigenvalues at one need not preserve the needed matrix order.
