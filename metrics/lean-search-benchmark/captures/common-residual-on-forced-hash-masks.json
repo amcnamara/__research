@@ -1,0 +1,13 @@
+{
+  "id": "common-residual-on-forced-hash-masks",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given the signed square-root difference r ∈ [−1,1], common pure-class residuals, β the maximum of (r√(2−r²)−r)/(1+r) on the nonnegative interval, prove the universal affine envelope, exact cancellation at a mixture and weighted squared-progress over retained seeds with error terms by tangent. Avoid deterministic-answer assumption.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash",
+    "captured_at": "2026-12-15T11:32:29+00:00",
+    "head": "508186b70268149cfad933f9040824874d2dca94"
+  }
+}
