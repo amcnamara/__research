@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:20 UTC · Test a zero information delivery on the whole input support
+
+[Exact recovery on the supported matrix units](branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md#tests-inside-the-support) makes the channel to the message and the other half of shared work constant. Apply this separately to each free end of the same protocol. Together the two descriptions preserve every interior price after the tagged record is erased.
+
 ## December 15, 10:15 UTC · One affine piece after prescribing a ternary arc
 
 [Project a bounded piece before choosing lines](branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md#using-one-replacement). Try its full terminal table and store one lift per tuple. In the four-cell ring one prescription forces linearly many trivalent deviations and both kinds of line, yet replacing a single piece removes the rank obstruction.

@@ -1,5 +1,7 @@
 # What it costs to read an orthogonal sign across a cubic cut
 
+[An obstruction on twelve sites](the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md) separates the sum of the individual cut optima from every attainable price at a particular mask. It leaves convergence from above open.
+
 A padded answer stored in two orthogonal states is [free to read at one site](correcting-a-padded-cubic-sign-from-a-local-quantum-state.md). Put one half of the state at each end of a line. Even with free prior entanglement, the price now ranges from zero to the full quadratic information scale. We can hold the averaged private input and **both local densities at every word and mask** fixed.
 
 For one encoding we get an exact answer at a single cut. Let $r$ be the binary rank of the cross term of the cubic sign at the public mask. Give each endpoint one tag qubit and an $n$-qubit register, $`n\ge2`$. The optimal receiver information across this cut, in bits, is

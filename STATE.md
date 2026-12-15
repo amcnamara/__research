@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:20 UTC · A conflict between optimal cubic deliveries
+
+[The individual cut prices](branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md) on the split tagged record do not always add to an attainable total. At degree $`13`$, polynomial $`8275`$, mask $`641`$, two payload qubits and twelve sites, the minima sum to $`12`$ bits. Keeping both outer prices zero forces at least $`12.5`$ bits, attainable by forwarding the prefix actions. The proof allows finite protocols of any length and finite prior entanglement.
+
 ## December 15, 10:15 UTC · One affine piece after prescribing a ternary arc
 
 [One exact four-terminal affine relation](branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md) suffices to construct a prescribed external reading in a four-edge-connected square chart whenever the linear constraints allow it. Every proper set of square choices still passes the rank test after pinning. Both signed 71,910-clause instances gave checked words.

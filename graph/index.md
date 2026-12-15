@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Two free ends](../branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md), [trace factorization](../lean/TaggedExchangeSupport.lean), [signed word and support checks](../experiments/zero_information_on_the_two_ends_of_a_tagged_exchange.py). Matching the two outside minima increases the least possible charge on the central edge from $`2`$ to $`2.5`$.
+
 Family 947. [Extend one prescribed arc after a four-terminal replacement](../branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md) despite linear costs for both line changes and branching.
 
 Family 947. [Choosing ternary lines in any order](../branches/choosing-ternary-lines-without-listing-the-square-covers.md) gives a signed word on every eleven-square series by degree-four probing. The quartic test is sharp for arbitrary boundary probe order. Twelve minimal cubic failures disappear when internal variables remain.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:20 UTC · Could the sum of cut prices be approached?
+
+[Exact attainment fails](branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md#a-literal-mask) at mask $`641`$. Test whether an actual message cap forces a positive distance above $`12`$ even with unlimited workspace. Compare approximate recovery on the true support with a cheap repeated consistency test acting only on a rare travelling branch.
+
 ## December 15, 10:15 UTC · One affine piece after prescribing a ternary arc
 
 [The simultaneous pressure test](branches/one-affine-piece-suffices-for-a-prescribed-ternary-arc.md#forcing-all-three-costs-on-one-pin) leaves the whole set of lines deficient by one on an unbalanced graph with a nonforced reading. The three-sheet inputs can have no proper piece to replace. Determine whether any successful request there admits an independent choice off just one cell followed by a successful last check.
