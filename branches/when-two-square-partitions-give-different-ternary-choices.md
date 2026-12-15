@@ -1,0 +1,76 @@
+# When two square partitions give different ternary choices
+
+[Input and completion](one-ternary-equation-per-square-in-a-signed-cover.md) at `48a7c7a03` supply the two outer steps. Start with mixed compact clauses, with an optional rare literal. Use their recognition of a connected bipartite cubic graph $G$ with indexed edges. Each edge carries a permutation of three colours, giving the right reading from the left reading. A cover chooses one reading per edge with all three present at each vertex. An occurrence of a triple fixes both readings on that edge. The extracted graph, including the actual permutations, is the only input to the partition test. No placement, torus, horizontal direction or order of sites is given.
+
+**Result.** The prior unpinned word theorem and its balanced or slope-forced pin cases still hold if **some** partition into squares with fixed-point-free transport contracts to a four-edge-connected multigraph. Other eligible squares may overlap that partition. If there are two different partitions of the vertices into squares, even without the transport hypothesis, we can count the covers and lift a word for **any** one prescribed reading in polynomial time. The count concerns the triple cover before choosing free majority sites in the SAT expansion.
+
+[The reader](../experiments/reading_overlapping_squares_of_a_ternary_transport.py) at `38049938d` returns a verified word, a certified exclusion, or an unresolved result. In particular a failed attempt to find a qualifying partition cannot certify exclusion.
+
+## Which choices can disagree
+
+Ignore parallelism for vertex adjacency. In a connected bipartite graph of maximum degree three, choose the two internal neighbours of one root. There are at most three unordered pairs. Their common neighbours must be exactly the root and one opposite corner. Indeed if there were another common neighbour outside the chosen square, it would lose two distinct neighbours to that square and could not itself be covered.
+
+Once a cell has been chosen, any uncovered vertex touching the covered set needs both of its remaining neighbours. Apply the same common-neighbour test, discard a contradiction or a repeated vertex, and continue through the connected graph. Each possible start thus determines at most one complete partition. A queue of neighbours handles each start in linear time at bounded degree. [The Lean lemma](../lean/SquaresAtOneCubicVertex.lean) `SquarePartition.propagate` proves directly that equality of the internal neighbour sets at one root implies equality of every cell under the stated local square and connectivity hypotheses. Lean 4.19, trust zero, no axioms. Enumeration, signed recognition and completion are outside this formal lemma.
+
+For each vertex square try the Cartesian product of its four local edge lists. Retain choices for which one circuit of the square acts without fixed points. Starting corner and orientation do not affect the test, by conjugation and inversion. Use `normalize` from `87a64d5e5` to obtain the actual frames. Choices across disjoint cells multiply independently. The unused edge at each vertex is a port, possibly paired with another port of that very cell. The contracted edges between different cells depend only on the vertex sets. Any choice of eligible internal edges works for the cut test. A loop from a duplicate interior edge would already give a cut of size at most two isolating this cell if another cell is present.
+
+Let $P$ and $Q$ be distinct **vertex** partitions. They cannot share a cell by propagation. The unused occurrences of $P$ form a perfect matching. A square of $Q$ must cross between cells of $P$, requiring at least two edges between cells. Its matching edges must be disjoint, so exactly two are used, alternating with two internal edges. The two links go between the same two cells. Every vertex therefore uses its unused occurrence from $P$ in $Q$. In particular there are no duplicate interior edges or other loops at contraction. Every cell sends its four links in pairs. The connected contraction is either two cells with four links, or a cycle with each link doubled. In the latter case each consecutive pair of cells determines the unique replacement square joining them, so there are exactly two partitions. In the two-cell case there are at most three in total. This also handles unoriented crossings since the graph supplies the two endpoints of every link.
+
+If there is just one partition, give its eligible chart to `complete` from `87a64d5e5`. On the four-edge-connected promise that proof needs only the chosen cells, their two local alternatives and the connectivity of the contraction. Overlapping unused candidates do not enter its rank bound. Balance of the original slopes and whether the global sum forces a reading are properties of the same input before the choice. This proves the first assertion once we cover the case of several partitions.
+
+## Exact tables when the cells form a cycle or a path
+
+More generally, take any one recovered partition for which ignoring loops and merging parallel links gives a path or cycle, including a single cell. Process a path in order from a leaf. On a cycle leave a group of minimum link multiplicity for the closing step. Each prefix then exposes at most four occurrences. For a cycle the minimum multiplicity is one or two. With minimum two all groups have size two, and with minimum one the other exposed group has size at most three. An arbitrary closing group would be incorrect at this width. In the first implementation `67e2308ad` a cycle alternating three and one links could expose six and hit an assertion. The minimum choice in `38049938d` handles all 120 shuffled six-cell controls, each of count 24.
+
+Store the left readings on exactly those crossing occurrences. Each cell has four chosen interior edges. Try their $`3^4`$ possible left readings. Distinctness at each endpoint determines the missing port reading, or the placement is illegal. Convert to left readings by the given permutations, check both ends of any extra edge inside the cell, and check a requested reading wherever its edge is encountered. Combine rows agreeing on common occurrences, forget completed occurrences and sum multiplicities on equal new states. The induction counts partial choices with each assigned internal or crossing occurrence fixed once. Retaining one predecessor per positive state reconstructs a word. At most 81 states are needed. The counts have linearly many bits since there are only three choices per edge. Different partitions represent the same search, so use **one** for counting. This proves the second assertion.
+
+The [parallel control](../experiments/testing_both_partitions_of_one_ternary_ladder.py) `copies(m)` makes the distinction visible. In a ring of $`m\ge 3`$ cells, duplicate one internal edge at every cell with shifts plus and minus one. All other maps are identities. Link the two remaining ports on to the ring, one link per neighbour. The vertex partition is unique and permits $`2^m`$ choices of eligible edge lists. At the duplicated pair the two readings must be distinct on each shore, so in the order of the positive and negative shifts they are $`x,x+1`$ on the left and reversed on the right. The two other incident edges then agree. The two external ports agree as well. Fixing their common colour leaves two choices per cell, giving $`3\cdot 2^m`$ covers, without multiplying by the number of charts. The test runs through fifty cells.
+
+## When choosing the other partition changes a hit
+
+Use $`2m`$ rungs indexed cyclically, each with a left and right vertex and an identity rung edge. Join the left end at $j$ to the right end at $`j+1`$ by $`x\mapsto s_j x+1`$, and the left end at $`j+1`$ to the right end at $j$ by $`x\mapsto s_j x`$, over $`\mathbb F_3`$. Use $`s_0=-1`$ and all other signs positive. Every square on two consecutive rungs is eligible. Pairing even rungs forward or backward gives two partitions.
+
+For a direct count, write $`a_j,b_j`$ for the readings arriving from the previous rung at the current left and right vertices, and $`D_j=b_j-a_j`$. A common rung colour must differ from both. When they differ it is unique. When they coincide the two other readings give a free sign $`\delta_j\in\{-1,1\}`$. Take $`\delta_j=0`$ at unequal inputs. The departing reading at the right is $`a_j+\delta_j`$ and at the left is $`b_j+\delta_j`$. Hence
+
+```math
+D_{j+1}=s_j D_j+1,\qquad a_{j+1}=s_j(a_j+\delta_j).
+```
+
+Closure gives $`D_0=m`$, $`D_j=j-m`$ for positive indices and $`2a_0=\sum_{j\gt0}\delta_j-\delta_0`$. Thus all free signs are independent and each yields exactly one cover. The number $r$ of free signs and the number of covers are
+
+```math
+r=\left\lfloor\frac{2m+1}{3}\right\rfloor,\qquad 2^r.
+```
+
+For a first rung colour $x$, the other signs must sum to $`2(x+m)`$ modulo three. Indeed if $`D_0\ne0`$ then $`x=a_0-m`$. Otherwise $`x=a_0-\delta_0`$ and that first sign cancels from the equation. For $k$ independent signs the numbers summing to zero and to each specified nonzero residue are respectively $`(2^k+2(-1)^k)/3`$ and $`(2^k-(-1)^k)/3`$, by adjoining the last sign. Take $`k=r`$ except at $`3\mid m`$, when $`k=r-1`$ and the unused first sign doubles both counts. The tables agree through $`m=50`$.
+
+At $`m=3`$ both 270-clause prints have counts 0, 2 and 2 on that rung. Hold the received graph and `complete` fixed and change only the eligible partition. In the first print the two positive requests at literals −22 and −87 are found only on the second and the first partitions respectively. In the second print −41 and 8 are found only on the first and the second. The exact table excludes −51 and −28. The older forced-neighbour and prescribed-edge procedures decline on all six. At $`m=20`$ both 1,800-clause prints give 2,731, 2,730 and 2,731. All hits were checked on the actual clauses. These calculations do not infer impossibility from the unsuccessful choice of an independent set.
+
+## Overlap at unbounded width
+
+Split each vertex of a $`d\times d`$ torus, $`d\ge3`$, into a horizontal and a vertical cell. Each is a complete bipartite square with vertices numbered zero and one on each shore. Shift the edge between its two zeroes by one, leaving the other three unchanged. Connect the zeroes of the two cells of a site by two opposite links. Connect the ones along the corresponding horizontal and vertical circuits. Reflect just the first outgoing horizontal circuit link and give all other links identity transport.
+
+The contraction has minimum cut four. In the unsplit torus each partially selected row or column costs at least two edges, and if all rows or all columns are whole, any nontrivial cut costs at least $`2d`$. In the split torus a cut below four would be even, hence if it splits a site it must split exactly one and cut no old link. Deleting that site leaves the unsplit torus connected, so its neighbours cannot lie on opposite sides as required.
+
+Each site gives a third eligible square across its two links. Its two internal shifts sum to two in a circuit. These exhaust the extra squares by the double-link argument. The contraction is not a doubled cycle, so only the intended partition covers all vertices. Its width is unbounded since contracting the double links recovers the torus. The two original vertex sets of each added link are public only through the recovered graph.
+
+The signed input forces a reading at the reflection by summing the vertex equations. The $`2d^2`$ internal unit shifts and the correction $`-2x`$ at the reflection must sum to zero, so the left reading is $`x=d^2`$ modulo three. On both signs at widths 3, 4, 8 and 16 the old reader declines the viable request. The very same completion on the acquired chart gives a word. Both other requests are excluded by the global sum. On 46,080 clauses 768 eligible squares give 512 disjoint cells. Both cases require an exchange of length three after 511 greedy insertions, yielding verified words at literals −766 and −25,700. The original probes, both shortened 3,144,952 calls, the heavy refusal, parity and the 2,048 host assignments were checked.
+
+A separate [compatible pin](../experiments/testing_a_forced_neighbour_before_the_square_choice.py) at `85781800d` on 1,440 clauses has only one partition and one occurrence chart. On requests −418 and 258 the rank reaches 15 of 16 after pinning and 16 before. Both attempts still miss. The earlier explicit dependent line choice verifies a word on both. There is no alternative square partition to repair this failure.
+
+## Prior comparisons and replay
+
+In graph terminology the vertex problem asks for a factor by four-cycles. [Alon and Yuster, Theorem 1.1](https://math.haifa.ac.il/raphy/papers/exactfac.pdf#page=2) needs linear minimum degree. In the travelling salesman formulation [Boyd and Sebő, Lemma 2](https://arxiv.org/pdf/1705.02385#page=7) start with a cubic square graph and the matching whose removal exposes the squares, and find a Hamiltonian cycle containing the matching. Here even that matching is hidden. A tour alone also leaves the transports unchecked. For example taking all positive signs on eight rungs above gives eight unit shifts whose sum rules out any cover. The [four-terminal disk](boundary-color-relations-on-pinned-four-terminal-cubic-disks.md) uses ordinary colours with even boundary multiplicities. The [constant-pin encoding](four-cycle-precoloring-extension-with-three-or-four-pins.md) at `a45112543` and [unpinned count](one-unpinned-count-recovers-all-four-cycle-extension-counts.md) at `9a465eb92` concern a specified planar boundary and ordinary edge differences. A twisted square has a shifted conservation row and two ternary alternatives. The [prescribed-edge test](testing-three-prescribed-edge-colours-on-a-single-bipartite-factorization.md) handles an ordinary complementary factor after a few exceptions. In the split torus every disjoint cell has nonidentity circuit permutation, so no vertex frame choice confines the exceptions to fewer edges than cells. No priority assertion about unlabelled factor recognition is needed.
+
+From `0a88cf7ef` run both checks with Python 3.14 and NetworkX.
+
+```sh
+python3.14 -B experiments/checking_every_small_cubic_square_partition_by_occurrence.py
+python3.14 -B experiments/testing_both_partitions_of_one_ternary_ladder.py
+cd lean
+lean -t 0 SquaresAtOneCubicVertex.lean
+```
+
+[Independent enumeration](../experiments/checking_every_small_cubic_square_partition_by_occurrence.py) compares all 1,306 connected cubic bipartite adjacency arrays with at most four vertices on each shore. Occurrences are ordered within each array and a seeded permutation assigned to each. The 1,272 arrays with four vertices per shore include 960 without a partition, 288 with one and 24 with three. The 12,996 single-demand checks over all partitions agree with direct permutations at the left vertices. The second replay verifies the named signed controls and the old nonforced miss on a clean archive.
+
+This supplies the missing partition for the ternary completion theorem. Cases without any usable partition and general nonforced requests remain outside its guarantee.
