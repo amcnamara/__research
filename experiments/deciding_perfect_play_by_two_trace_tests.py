@@ -130,7 +130,8 @@ def check(name, p, q, expected, verbose=True):
 
 def signature(m):
     """Rational sign on a trace-norm-one Hermitian game matrix, else None."""
-    assert m.H == m
+    m = compact(m)
+    assert compact(m.H-m).nnz() == 0
     poly = m.charpoly()
     x = poly.gen
     f, g = Poly(1, x, domain='QQ'), Poly(1, x, domain='QQ')
@@ -149,8 +150,8 @@ def signature(m):
     s = zeros(m.rows)
     for c in (b*g-a*f).all_coeffs():
         s = compact(s*m + c*eye(m.rows))
-    assert s.H == s and s*s == eye(s.rows)
-    return s if (s*m).trace() == 1 else None
+    assert compact(s.H-s).nnz() == 0 and compact(s*s-eye(s.rows)).nnz() == 0
+    return s if compact(s*m).trace().expand(complex=True) == 1 else None
 
 
 def xor_tables(m, n):
@@ -167,7 +168,8 @@ def xor_tables(m, n):
         w.append(d)
         r = compact(r - d*v*v.H)
     q = [s*v for v in p]
-    assert matrixsum(d*v*u.H for d, v, u in zip(w, p, q)) == m
+    residues = matrixsum(d*v*u.H for d, v, u in zip(w, p, q)) - m
+    assert compact(residues).nnz() == 0
     assert m.rows % n == 0
     # Use weight d_i on diagonal slots, and drop the common nonzero
     # reference scalar on each off-diagonal slot.
@@ -249,6 +251,28 @@ def run():
     assert signature(test) == compact(basis*diag(1, 1, -1, -1)*basis.H)
     h = xor_tables(test, 2)
     assert not decide(h, "limit")[0]
+    # The complex off-diagonal forces simplification of the rational
+    # elimination residue. Structural equality alone can reject zero.
+    a = Matrix([[4, 1+I], [1-I, 2]])
+    m = diag(a, a, -a, -a)/24
+    assert signature(m) == diag(eye(4), -eye(4))
+    h = xor_tables(m, 2)
+    assert all(decide(h, mode)[0] for mode in ("unitary", "finite", "limit"))
+    # A rational complex rotation also mixes the two signs themselves.
+    big = tensor(u, eye(4))
+    h = xor_tables(big*m*big.H, 2)
+    assert all(decide(h, mode)[0] for mode in ("unitary", "finite", "limit"))
+    # In a complex reflection both the involution and its norm test
+    # contain products whose unsimplified expressions differ from one.
+    for zval in (1+I, 3-2*I, 1-I, I, 4+7*I):
+        x = Matrix([1, zval])
+        reflection = compact(eye(2)-2*x*x.H/(x.H*x)[0].expand(complex=True))
+        m = tensor(reflection/2, eye(2)/2)
+        assert signature(m) == compact(tensor(reflection, eye(2)))
+        h = xor_tables(m, 2)
+        assert all(decide(h, mode)[0] for mode in ("unitary", "finite", "limit"))
+        assert signature(m/2) is None
+    print("two rank-eight purifications and five complex reflections passed")
     print("all exact checks passed")
 
 
