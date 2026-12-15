@@ -1,0 +1,13 @@
+{
+  "id": "two-active-frames-of-half-chords",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a b c d : ℝ with a*d - b*c = 1 and each absolute value ≤ 1, set D=((a²+b²)-(c²+d²))/2 and E=((d²+b²)-(c²+a²))/2. Prove D^2+E^2 ≤ 9/16. For a b c nonnegative masses summing to 1 with a≥b≥c, prove a*b*(1-b)+c*(1-c)^2 ≤ 64/243.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-uniform-rank-constant-on-two-entangled-questions",
+    "captured_at": "2026-12-15T12:30:31+00:00",
+    "head": "a8ff0a589c1ef1ddbcf0d4ea1ae3cd79038a9c3f"
+  }
+}
