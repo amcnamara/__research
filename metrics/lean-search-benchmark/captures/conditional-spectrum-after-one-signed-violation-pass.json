@@ -1,0 +1,13 @@
+{
+  "id": "conditional-spectrum-after-one-signed-violation-pass",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given nonnegative weights p x s on two finite alphabets with uniform first marginal and every nonzero term satisfying w s ≤ a x in ℕ, prove a bound on (∑ s, Real.sqrt (∑ x, p x s))² / 2^r from the t^a and t^(-w) sums, specializing at t=3/√7 to the sharp factor ((8+√63)/16)^r for independent 7/16 visibility.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-a-verified-witness-from-the-signed-public-input",
+    "captured_at": "2026-12-15T07:09:58+00:00",
+    "head": "ae61f139d6d675061e5b9ecf360667cd0cb622a5"
+  }
+}
