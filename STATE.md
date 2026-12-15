@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 12:06 UTC · Pricing a verified survivor on two histories
+
+[Searching an affine relaxation after the public hash](branches/reading-a-forced-mask-by-searching-the-public-hash-bucket.md) at fixed query cost gains at most a logarithmic factor in the forced score compared with unfiltered witness search. For a uniformly hidden set of density $`\alpha`$ with verification required, equal expected budgets $T$ on forced and ordinary histories give optimal forced score of order $`\min(1,(T^2\alpha)^{1/3},T\sqrt{q\alpha})`$, where $q$ counts width choices. A public signed family of exponentially bad affine density admits exact section search.
+
 ## December 15, 12:04 UTC · Shortcuts between residual parity components
 
 [Measured implications](branches/which-shortcuts-survive-the-hidden-parity-clauses.md) crossing between strong components have direct hidden copies once local forced literals are removed. A shortest path suffices under the full local span hypothesis. With two deletions, the test visits five nodes on each sign versus 49 and 47 on a saturated chain.

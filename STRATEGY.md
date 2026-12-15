@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:06 UTC · Charge both query clocks on the same history
+
+[Compare a hidden set conditioned on force with an independent unconditional set](branches/reading-a-forced-mask-by-searching-the-public-hash-bucket.md#two-priors-at-the-same-public-input) using the same public mask, hash and algorithm. The overlap loss pays the geometric mean of the two active query probabilities. A single randomized width attains the tradeoff when the witness count scale is known. The fixed-cap algorithm uses no count.
+
 ## December 15, 12:04 UTC · Shortcuts between residual parity components
 
 [Measured implications](branches/which-shortcuts-survive-the-hidden-parity-clauses.md) can be checked on a square of the two free bits. A nonzero mixed coefficient requires a hidden summand depending on both. The two unforced settings and absence of a reverse edge force the same forbidden corner.

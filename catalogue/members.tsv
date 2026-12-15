@@ -17699,3 +17699,8 @@ experiments/shortcuts_inside_a_long_hidden_implication_chain.py	947
 lean/DirectHiddenEdgesOfAnImplicationPath.lean	947
 decision/which-shortcuts-survive-the-hidden-parity-clauses	947
 passage/f7364ee8c7ba8d3d	947
+branches/reading-a-forced-mask-by-searching-the-public-hash-bucket.md	947
+experiments/reading_a_forced_mask_by_searching_the_public_hash_bucket.py	947
+lean/ForcedBucketPrices.lean	947
+decision/reading-a-forced-mask-by-searching-the-public-hash-bucket	947
+passage/64e702a6b97413f1	947

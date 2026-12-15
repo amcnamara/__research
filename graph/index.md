@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Verified search on two hash distributions](../branches/reading-a-forced-mask-by-searching-the-public-hash-bucket.md). [Signed rows, exact ranks and rare widths](../experiments/reading_a_forced_mask_by_searching_the_public_hash_bucket.py) and [four query inequalities](../lean/ForcedBucketPrices.lean).
+
 [Measured implications](../branches/which-shortcuts-survive-the-hidden-parity-clauses.md) allow a shortest path through retained parity components. Family 947.
 
 Family 885. [One erasure flag](../branches/one-erasure-flag-from-all-the-cubic-parities.md), [joint decoder](../experiments/decoding_five_actions_with_a_single_quantum_flag.py), [Lean ordered traces](../lean/ParityEstimatorProducts.lean). The simulated erasure channel acts on classical inputs.
