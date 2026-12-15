@@ -199,7 +199,27 @@ class Scopes:
             # Here H is bounded by the release rank plus a constant times
             # the number of selected inputs. Charge every vertex.
             G, S, E, T = set(), set(range(h)), set(range(len(M.edges))), set(range(h))
-        # Every consistent affine slice leaves some nonzero X on G.
+        return self.windows(
+            pins,
+            stats,
+            G,
+            S,
+            E,
+            T,
+            lambda want: (
+                affine(h, equations, want, G)
+                if G
+                else solve3(2 * h, equations + close_at(want))
+            ),
+        )
+
+    def windows(self, pins, stats, G, S, E, T, choose):
+        """Try all assignments off the large component.
+
+        choose(want) returns all 2H trits or False. With a nonempty G
+        its completion must have some nonzero release in G.
+        """
+        M, h = self.M, self.M.h
         exposed = sorted(S | {h + i for i in T})
         indices = {j for i in exposed for j in M.digits[i]}
         menu = sorted((indices | {M.pay[i] for i in S}) - pins.keys())
@@ -215,11 +235,7 @@ class Scopes:
                 for v, x in enumerate(M.trits[i])
             ):
                 continue
-            answer = (
-                affine(h, equations, want, G)
-                if G
-                else solve3(2 * h, equations + close_at(want))
-            )
+            answer = choose(want)
             if answer is False:
                 continue
             assert answer is not None

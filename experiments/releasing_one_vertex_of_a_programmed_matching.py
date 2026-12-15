@@ -251,7 +251,7 @@ class Model:
         return w
 
 
-def recognize(P):
+def candidates(P):
     """From an ordered matrix and observed physical readings to the source."""
     if P.fixed or P.B % 2:
         return
@@ -283,17 +283,23 @@ def recognize(P):
             break
         else:
             M = Model(s, F)
-            if M.B != n:
-                continue
-            B, S, R, _ = M.matrix()
-            if (B, S, R) != (P.B, P.signs, P.rows):
-                continue
-            pins = {}
-            for a, b, v in P.observed:
-                if a % 2 or b != a + 1 or a >= 4 * h or a // 2 in pins:
-                    return
-                pins[a // 2] = v
-            return M, pins
+            if M.B == n:
+                yield M, count - len(M.cnf)
+
+
+def recognize(P):
+    for M, extra in candidates(P):
+        if extra:
+            continue
+        B, S, R, _ = M.matrix()
+        if (B, S, R) != (P.B, P.signs, P.rows):
+            continue
+        pins = {}
+        for a, b, v in P.observed:
+            if a % 2 or b != a + 1 or a >= 4 * M.h or a // 2 in pins:
+                return
+            pins[a // 2] = v
+        return M, pins
 
 
 def read(D, selector=None):
