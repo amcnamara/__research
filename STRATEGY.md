@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:44 UTC · Attain the eight-name rank bound exactly at powers of three
+
+[Physical sign measurements](branches/when-the-three-copy-bound-is-attained-on-eight-names.md) must preserve the structure of ties when converting a directed assignment into physical sign measurements. At equality the subtree below the second index gives a closed block of odd cardinality unless all levels are full.
+
 ## December 15, 11:44 UTC · Exactly two affine readings
 
 [Use the shared jump](branches/two-actual-ternary-values-inside-a-full-affine-hull.md#decision-by-differences). At fixed flux, meeting two consecutive tests at one slot frees a different slot to close the cycle. Otherwise only two uniform choices remain. This recovers the exact image after public rejoining.

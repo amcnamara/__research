@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:44 UTC · Attain the eight-name rank bound exactly at powers of three
+
+[Physical sign measurements](branches/when-the-three-copy-bound-is-attained-on-eight-names.md) on the eight-name game meet the three-copy upper bound at Schmidt rank $D$ exactly for powers of three. A directed assignment meets the bound at every $D$. One more shared Bell pair realizes that score with Hermitian signs.
+
 ## December 15, 11:44 UTC · Exactly two affine readings
 
 [A full affine hull still loses a colour](branches/two-actual-ternary-values-inside-a-full-affine-hull.md). At every length from five on, cross and reverse the two links leaving one site of the short and long cycle. A single offset on an ordinary long link of the specified residue permits exactly two readings of another arc. Differences of actual words generate the whole conserved direction space.

@@ -17620,3 +17620,9 @@ lean/TwoAffineValuesOnATernaryCycle.lean	947
 experiments/checking_affine_ternary_words_before_and_after_rejoining.py	947
 decision/testing-an-affine-list-of-achievable-values-after-ternary-rejoining	947
 passage/f4fbd0c245904443	947
+branches/when-the-three-copy-bound-is-attained-on-eight-names.md	885
+experiments/joint_dual_prices_for_two_triangles_and_a_transposition.py	885
+lean/OddBlockInTheThreeCopyAssignment.lean	885
+experiments/when_the_directed_assignment_needs_an_extra_schmidt_bit.py	885
+decision/when-the-three-copy-bound-is-attained-on-eight-names	885
+passage/fa4d3991dd70e82c	885

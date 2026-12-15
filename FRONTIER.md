@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:44 UTC · Attain the eight-name rank bound exactly at powers of three
+
+[Physical sign measurements](branches/when-the-three-copy-bound-is-attained-on-eight-names.md) give a strict upper bound between powers of three. Quantifying the extra loss from the odd block could improve the finite-rank estimate without changing the proved asymptotic.
+
 ## December 15, 11:44 UTC · Exactly two affine readings
 
 [Both values have physical witnesses](branches/two-actual-ternary-values-inside-a-full-affine-hull.md#controls-and-limits) and the width-six alternative also works. Check whether a strict graph of growing width can retain this obstruction after the receiver permutation that restored the full homogeneous span.
