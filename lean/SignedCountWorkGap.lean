@@ -56,9 +56,43 @@ theorem scalarBound (x y z s : ℝ) (h : det3 x y z = 0)
     s ≤ 777/2560 - 1/230400 := by
   linarith [planarDeficit x y z h]
 
+theorem threeInterior : det3 (-1/9) (1/8) (-1/12) = 5015/5184 := by
+  norm_num [det3]
+
+theorem threeRows (x y z : ℝ) (h : det3 x y z = 0) :
+    (3/8:ℝ)^2 ≤ (x+1/9)^2 + (y-1/8)^2 + (z+1/12)^2 := by
+  by_contra! bad
+  have hx : (x+1/9)^2 < (3/8:ℝ)^2 := by
+    nlinarith [sq_nonneg (y-1/8), sq_nonneg (z+1/12)]
+  have hy : (y-1/8)^2 < (3/8:ℝ)^2 := by
+    nlinarith [sq_nonneg (x+1/9), sq_nonneg (z+1/12)]
+  have hz : (z+1/12)^2 < (3/8:ℝ)^2 := by
+    nlinarith [sq_nonneg (x+1/9), sq_nonneg (y-1/8)]
+  have ax : |x| ≤ 35/72 := by rw [abs_le]; constructor <;> nlinarith
+  have ay : |y| ≤ 1/2 := by rw [abs_le]; constructor <;> nlinarith
+  have az : |z| ≤ 11/24 := by rw [abs_le]; constructor <;> nlinarith
+  have a : |x*y*z| ≤ 35/72 * (1/2) * (11/24) := by
+    rw [abs_mul, abs_mul]
+    gcongr
+  have hb := (abs_le.mp a).1
+  have x2 := sq_le_sq' (abs_le.mp ax).1 (abs_le.mp ax).2
+  have y2 := sq_le_sq' (abs_le.mp ay).1 (abs_le.mp ay).2
+  have z2 := sq_le_sq' (abs_le.mp az).1 (abs_le.mp az).2
+  unfold det3 at h
+  linarith only [hb,x2,y2,z2,h]
+
+theorem threeGap (x y z p : ℝ) (h : det3 x y z = 0)
+    (price : 12/169*((x+1/9)^2+(y-1/8)^2+(z+1/12)^2) ≤
+      128*(45/128 - p)) :
+    p ≤ 45/128 - 27/346112 ∧ (1-2*(45/128))*(45/128-p) > 1/44000 := by
+  constructor <;> linarith [threeRows x y z h]
+
 #print axioms planar
 #print axioms interior
 #print axioms triangle
 #print axioms planarDeficit
 #print axioms scalarBound
+#print axioms threeInterior
+#print axioms threeRows
+#print axioms threeGap
 end SignedCountWorkGap
