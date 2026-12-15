@@ -1,0 +1,13 @@
+{
+  "id": "count-message-packing-for-hash-search",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given dyadic counts sharing one message and a common nonnegative ordinary budget over ranks, prove the sum of their geometrically weighted expenses is at most a constant times that budget. Prove the algebraic cap for a wrong sparse arm and the good-coin extraction bound needed to freeze random advice.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-a-count-message-before-the-verified-public-hash",
+    "captured_at": "2026-12-15T12:43:09+00:00",
+    "head": "df4df2913d04c5477cc099c7e5cc21783e36c7eb"
+  }
+}
