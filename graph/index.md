@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Short circuits for two maximally entangled questions](../branches/playing-two-maximally-entangled-questions-from-short-gates.md) use the position itself as a small game. [Placement, phase and occurrence tests](../experiments/playing_two_unitaries_at_a_coherent_random_position.py) · [Five scalar bounds](../lean/CoherentPositionScore.lean).
+
 Family 885. [Separable inputs with a fixed wire](../branches/a-fixed-quantum-wire-over-many-separable-memories.md), [two priors](../experiments/a_qubit_across_nonorthogonal_product_memories.py), [alternating overlap path](../experiments/conditioning_on_one_overlap_edge_of_two_separable_memories.py), [Lean weights](../lean/TwoPriorsAtOneWire.lean). The transfer is uniform in the number of copies.
 
 Family 947. [Bisecting the remaining implications](../branches/bisecting-the-remaining-implications-on-a-hidden-parity-presentation.md) gives [a search](../experiments/bisecting_the_residual_implications_of_hidden_parity_gates.py) with no bound on deletions per endpoint component. [Lean](../lean/HiddenArcsAfterDisablingFreeParityProducts.lean) checks the hidden reachability step. [The controls](../experiments/check_many_unlocated_deletions_on_two_linked_parity_paths.py) exhibit an extra measured arc before removing forced vertices and an earlier refusal on $79071$ physical equations.

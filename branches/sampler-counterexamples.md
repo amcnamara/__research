@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[A shared quantum position](playing-two-maximally-entangled-questions-from-short-gates.md) suffices to implement both limiting bias values to inverse-polynomial loss from unitary gate lists acting on one side. Both parties keep every failed phase comparison in the score.
+
 [A saved image](pricing-a-return-to-the-blank-after-a-hidden-permutation-hit.md) lets the blank and marked histories agree on one output after $k$ signed calls. The next overlap loss can reach order $`\sqrt{k}/d`$ even with averaged marked input mass below $1/d$. The total loss on these calls remains small for $`k=o(d)`$.
 
 [Two triangles and a transposition](the-exact-price-of-a-quantum-xor-game-on-matched-coordinates.md) give an eight-name, two-question game with a nonattained score and a sharp rank loss. A common maximally entangled prior alone never attains the best limiting bias.

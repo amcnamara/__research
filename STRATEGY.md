@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:37 UTC · Preserve the position while reading the phases
+
+[Conditional phase lists](branches/playing-two-maximally-entangled-questions-from-short-gates.md#a-conditional-game-on-the-position) reduce a large game to a small one by coherently moving the actual question among blank Bell pairs. Estimate phases in conjugate bases with shifted bins. For arbitrary priors, erase the occurrence labels by reversible reindexing in one harmonic pair. Discarding these labels directly could destroy the score.
+
 ## December 15, 11:37 UTC · Keep the two Schmidt weights through restriction
 
 [Use the geometric coefficient](branches/a-fixed-quantum-wire-over-many-separable-memories.md#which-prior-appears-in-each-sum) on the two adjoint sums together. The bounded wire controls the opposite order. For a separable input restrict to a single edge of the graph joining overlapping local vectors. Pair the two resulting singleton estimates before paying for the other degrees.

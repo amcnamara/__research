@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:37 UTC · Counting phases and playing the game
+
+[Short circuits for both values](branches/playing-two-maximally-entangled-questions-from-short-gates.md) leave open the resources required to estimate those values. Can normalized traces suffice for additive accuracy, and can controlled rotations recover a trace even for an orthogonal pair of questions? Separate deterministic and randomized reductions from a single physical experiment.
+
 ## December 15, 11:37 UTC · Where a product decomposition is needed
 
 [Removing the wire](branches/a-fixed-quantum-wire-over-many-separable-memories.md) allows the geometric estimate even on entangled physical inputs. At unit complex correlation without a perfect common bit, extending the fixed-qubit conclusion to an entangled physical density still needs a replacement for the single-edge restrictions.

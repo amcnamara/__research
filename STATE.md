@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:37 UTC · Implementing two short quantum questions
+
+[Coherent placement](branches/playing-two-maximally-entangled-questions-from-short-gates.md) implements both bias optima within inverse-polynomial error when the two maximally entangled questions are given by gate lists acting on one side. The uniform circuits prepare the prior, include every failure and need no list of eigenvectors. Orthogonal questions need $O(1/\epsilon^2)$ positions. Exponentially precise play remains separate. No class implication.
+
 ## December 15, 11:37 UTC · Bounded transfer on repeated separable memories
 
 [A fixed wire](branches/a-fixed-quantum-wire-over-many-separable-memories.md) on any number of copies of a finite separable input without a perfect common bit converts true vector error $e$ to independent squared error $`O_{\rho,m}(e^{1/4}(1+\log(1/e))^{5/4})`$. The two prior entangled states may have arbitrary finite sizes. This rules out a qubit compression retaining constant separation in the earlier binary experiment.
