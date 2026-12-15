@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:13 UTC · Sharp silent transfer when both sites already know the label
+
+[The synchronized transfer](branches/the-exact-silent-error-when-both-sides-carry-the-label.md) keeps the reference and returns its shared state in the target. For one message and a coherent copy of the label at each site, the exact worst squared error over convex families follows the polygon through $`(\log_2 k,2-2/k)`$. A flat pair of rank $`\lceil\sqrt d\rceil`$ suffices and sometimes that rank is necessary for message dimension $d$.
+
 ## December 15, 10:12 UTC · Identical verification and different training costs
 
 [Outgoing work phases](branches/training-without-inverting-a-mixer-that-relabels-its-work.md) preserve every terminal probability in the connected signed monitor. With $Q$ controlled forward training calls, independent hidden column phases give exact optimal verified probability $`\min(1,(Q+1)/d)`$ on $d$ candidates. This includes the Haar mean and the separate promise that the image of the mark in a phased permutation is public. A printed comparison still reveals the mark.

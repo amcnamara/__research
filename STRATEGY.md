@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:13 UTC · Sharp silent transfer when both sites already know the label
+
+[The synchronized transfer](branches/the-exact-silent-error-when-both-sides-carry-the-label.md) certifies the common simulator by convexity of the compressed physical blocks. Pairing the real arguments of the Poisson kernels halves the information term in the general estimate. The exact single-transfer bound uses a stronger hypothesis on the inputs. The two labels already agree coherently and neither site holds any further system besides the message and the shared resource.
+
 ## December 15, 10:12 UTC · Retain interference inside every visit count
 
 [Sample a phase-averaged computation](branches/training-without-inverting-a-mixer-that-relabels-its-work.md#simulating-the-phase-average-by-requesting-classical-columns) with at most one classical column request per forward slot. Given the new histogram, reconstruct and add all histories in it before choosing the next column. This can take exponential time. With a plain permutation and hidden image, pad each candidate with independently completed positions and charge leakage out of the recorded sectors.

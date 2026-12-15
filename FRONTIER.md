@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:13 UTC · Sharp silent transfer when both sites already know the label
+
+[The synchronized transfer](branches/the-exact-silent-error-when-both-sides-carry-the-label.md) has worst vector error $`\sqrt C`$ through one bit of receiver information $C$ when the message has dimension at least two. How much of this remains with a quantum system left on the sending side or with several successive transfers?
+
 ## December 15, 10:12 UTC · How many inverse calls must undo a forward visit?
 
 [The forward visit bound](branches/training-without-inverting-a-mixer-that-relabels-its-work.md#fixed-hidden-phases) uses nonnegative exponents. A single inverse can cancel a visit. With no image hint, compare the total forward budget at different inverse limits on the very same signed input. The separate unpadded plain permutation question remains open.
