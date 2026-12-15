@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:44 UTC · Exactly two affine readings
+
+[A full affine hull still loses a colour](branches/two-actual-ternary-values-inside-a-full-affine-hull.md). At every length from five on, cross and reverse the two links leaving one site of the short and long cycle. A single offset on an ordinary long link of the specified residue permits exactly two readings of another arc. Differences of actual words generate the whole conserved direction space.
+
 ## December 15, 11:40 UTC · One coherent mask per fresh hash
 
 [One supplied record](branches/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md) can recover a verified SAT word from aggregate forced correlation without an inverse or another call at the same hash. A mixture of deterministic response tables aligned only on forced entries suffices. A pure pair of nonnegative answer amplitudes has a sharp limiting correlation threshold about $0.107813$ for this direct label decoder. There is no general supplier here.

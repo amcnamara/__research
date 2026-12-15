@@ -17614,3 +17614,9 @@ lean/ForcedAnswerAmplitudes.lean	947
 experiments/check_spare_names_in_the_coherent_mask_body.py	947
 decision/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash	947
 passage/ed4589ac8583a4f5	947
+branches/two-actual-ternary-values-inside-a-full-affine-hull.md	947
+experiments/testing_the_actual_affine_values_on_two_step_links.py	947
+lean/TwoAffineValuesOnATernaryCycle.lean	947
+experiments/checking_affine_ternary_words_before_and_after_rejoining.py	947
+decision/testing-an-affine-list-of-achievable-values-after-ternary-rejoining	947
+passage/f4fbd0c245904443	947

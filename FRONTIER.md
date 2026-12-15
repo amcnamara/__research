@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:44 UTC · Exactly two affine readings
+
+[Both values have physical witnesses](branches/two-actual-ternary-values-inside-a-full-affine-hull.md#controls-and-limits) and the width-six alternative also works. Check whether a strict graph of growing width can retain this obstruction after the receiver permutation that restored the full homogeneous span.
+
 ## December 15, 11:40 UTC · The direct tag decoder can lose a measured signal
 
 [The same answer probabilities](branches/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md#a-growing-family-misses-every-decodable-tag) permit a working mixture of deterministic tables and a pure nonnegative example with zero direct recovery. The latter shifts just the final field coordinate, so an altered decoder could recover the source word. A stronger obstruction would have to price such a correction, the possibility of multiple records and the public input. General efficient preparation of records with the positive forced-mask condition remains open.

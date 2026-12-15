@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two affine readings in a full hull](../branches/two-actual-ternary-values-inside-a-full-affine-hull.md) give a genuine negative request after one shift and two reversals.
+
 Family 947. [Extracting from one coherent mask per fresh hash](../branches/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md). [Matched probabilities](../experiments/extracting_a_witness_from_one_coherent_mask_record_per_fresh_hash.py), [signed padding checks](../experiments/check_spare_names_in_the_coherent_mask_body.py) and [the sharp envelope](../lean/ForcedAnswerAmplitudes.lean).
 
 Family 947. [Two options on a cycle with three negative links](../branches/two-restored-options-on-a-cycle-with-three-reversed-links.md) remove the split in degree three. Every scalar slope together still requires degree four on a growing subfamily.

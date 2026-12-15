@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:44 UTC · Exactly two affine readings
+
+[Use the shared jump](branches/two-actual-ternary-values-inside-a-full-affine-hull.md#decision-by-differences). At fixed flux, meeting two consecutive tests at one slot frees a different slot to close the cycle. Otherwise only two uniform choices remain. This recovers the exact image after public rejoining.
+
 ## December 15, 11:40 UTC · Test alignment before converting probability into amplitude
 
 [Average full residual vectors over the forced affine hull](branches/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md#direct-read-and-a-sufficient-test-on-forced-masks). The unwanted entries vanish without a global cleanliness condition. Charge a comparison vector by its mean squared length on the original forced law. The tangent for clean stochastic pairs makes the gap between measured correlation and coherent recovery explicit.
