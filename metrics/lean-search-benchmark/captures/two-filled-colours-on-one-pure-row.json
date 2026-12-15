@@ -1,0 +1,13 @@
+{
+  "id": "two-filled-colours-on-one-pure-row",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In formal ordinary polynomial calculus over any field on signed literals, let x,y be incidences of one pure row at columns zero and one. Let a,b,c and d,e,f be the remaining two pure rows. From the two products (1-a)(1-b)(1-c), (1-d)(1-e)(1-f) and the conflict products x*a, x*d, y*b, y*e, c*f at degree four, derive x*y at the same formal degree. Variables may be affine linear polynomials.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/pricing-the-ternary-slope-equations-on-the-same-signed-pin",
+    "captured_at": "2026-12-15T09:37:39+00:00",
+    "head": "3644387897a0ad9895de0e563e0e610c9a007abe"
+  }
+}
