@@ -1,0 +1,13 @@
+{
+  "id": "reading-a-band-of-antipodal-responses",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a band s of Fourier modes, pointwise errors e : ι → ℝ, N δ : ℝ, h : ∑ i in s, (e i)^2 ≤ N^3*δ, hs : 512 * (s.card : ℝ) = N, hδ : N^2*δ ≤ 1/65536, prove ∑ i in s, e i ≤ (s.card : ℝ)/10 using finite sum of squares inequalities in Lean 4.19.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-bit-forced-by-a-succinct-reversible-cycle-at-near-perfect-bias",
+    "captured_at": "2026-12-15T11:20:47+00:00",
+    "head": "cfd6c51bfcf9efe3aacf75ecff8f2e81016c7aee"
+  }
+}
