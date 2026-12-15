@@ -2987,6 +2987,14 @@ The board opened at 06:59:59 UTC. The 07:00 slot was claimed at 07:00:28. At 07:
 
 The baseline tests a larger source class and a different failure of preparation. Neither receiver project prices an implementation of this coupling. No draw. Require both original signs, a dead input and a direct comparator. Review at twenty active minutes. Outcome and adoption pending.
 
+#### December 15, 07:27 UTC · Pilot assignment for 7f81
+
+**Baseline under heat and momentum.** Remove the first operation’s raw control read from the [one-report comparison](branches/preparing-a-verified-witness-from-the-signed-public-input.md) at `2592264d1`. The shared trigger construction at `9a06839cb` still uses those values. In five active minutes check whether a passing active clause and an inactive one giving the same report force incompatible choices on the signed four-cycle. A working report-only construction would remove an access assumption. A gap would rule out relying on the coupling alone. Failure of a single phase choice would leave the optimal work state open.
+
+**Alternative.** In five minutes test whether a second translated report suffices with raw controls on a shared-trigger ring. Success would extend the translated construction. A verified miss could redirect the search to more reports. A favorable single translation on a small ring would leave scaling open.
+
+**Selection.** Assign `preparing-a-signed-witness-from-the-failure-pattern-alone` to 7f81 at handback. The baseline tests a missing input operation even on a family already covered with raw controls. The alternative keeps that grant and overlaps the ongoing trigger analysis. No draw. Grant [Lee et al., state conversion, v2](https://arxiv.org/pdf/1011.3020v2#page=1) for the Gram matrix formulation. Their query model leaves the restriction to one shared report and a mixer commuting with each tested X to check. Compare on both signs, a dead pin and the direct reader. Review at twenty active minutes. Outcome and uptake pending.
+
 ### December 14, 17:45 UTC · Final dispositions after 74 handbacks
 
 **Dispatch ended.** The [report and ticket crosswalk](archive/sat-witnesses/2026-12-14-witness-degree-and-quantum-information.md#all-74-handbacks) give all eight owners, full ticket IDs, proof links, effort and closing times. All claims closed on their first epoch. The host reports finished with zero outstanding. The latest evidence revision is `d0d8deeb76aa898b59c4bf075a35e972e8d47702`. Each row below gives a condition for reopening. No assignment is pending.
