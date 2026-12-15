@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 13:05 UTC · A forced parity on a hidden affine graph
+
+[The precommitted linear forms](branches/charging-an-affine-parity-to-the-next-empty-region.md) improve the leading fixed-order constant to $2$. If arbitrary efficient pruning achieves fresh odd-power forcing $`2/(\alpha\log_2 L+1-\delta)`$ for fixed positive $`\alpha,\delta`$ on nonempty hidden affine sets of at most $`L^\alpha`$ words, then $`\mathrm{NP}\subseteq\mathrm{P/poly}`$. Even $`\delta=0`$ suffices for $`0\lt\alpha\lt1`$. The inference prices extra slots and lets the filter inspect all circuit bytes. No predictor is constructed.
+
 ## December 15, 13:07 UTC · A count message retained through the search
 
 [One unassisted quantum state](branches/sending-one-quantum-state-about-the-count-before-a-public-hash.md) about the count needs the same order of dimension as the randomized classical alphabet to preserve a constant of the informed score. This holds with the message still available at the mask and during adaptive queries. The lower bound uses the forced budget alone and requires hidden membership access. Visible signed tables solve the controls directly.

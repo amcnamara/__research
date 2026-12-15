@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [An affine comparison with precommitted forms](../branches/charging-an-affine-parity-to-the-next-empty-region.md) attains leading numerator $2$ for fresh parity with a conditional nonuniform consequence. The proof accounts for dependence of each new row on all earlier choices.
+
 Family 947. [A quantum count message through the search](../branches/sending-one-quantum-state-about-the-count-before-a-public-hash.md). [Noncommuting effects, active costs and original returns](../experiments/sending_one_quantum_state_about_the_count_before_a_public_hash.py) and [the sequential distance argument](../lean/QuantumCountWindow.lean).
 
 Family 885. [The restored exchange with feedback first](../branches/when-returning-the-cubic-tag-costs-half-a-bit.md), [coherent programs in both orientations](../experiments/translating_one_returned_tag_sector.py), [translated supports and costs](../lean/TranslatingOneReturnedTagSector.lean). Under the given action restriction the full reverse price is necessary.

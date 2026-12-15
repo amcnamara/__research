@@ -17922,3 +17922,9 @@ experiments/sending_one_quantum_state_about_the_count_before_a_public_hash.py	94
 lean/QuantumCountWindow.lean	947
 decision/sending-one-quantum-state-about-the-count-before-a-public-hash	947
 passage/1486ed1438ee90d9	947
+branches/charging-an-affine-parity-to-the-next-empty-region.md	947
+experiments/the_empty_half_of_a_committed_affine_graph.py	947
+lean/EmptyAffineSlice.lean	947
+experiments/forced_power_readings_before_a_new_linear_constraint.py	947
+decision/pricing-a-forced-parity-by-the-next-empty-affine-slice	947
+passage/f616ac0914297805	947

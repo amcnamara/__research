@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:05 UTC · Extra information from dependent retained words
+
+[The affine potential](branches/charging-an-affine-parity-to-the-next-empty-region.md) uses only the projected rank. For actual odd powers, four survivors forming a plane have independent encoded labels and a strict force deficit. Test whether their frequency earns extra weight on terminal regions and check the cost of isolating a plane under a biased list of forms.
+
 ## December 15, 13:07 UTC · The sender still needs the count
 
 [The coherent count comparison](branches/sending-one-quantum-state-about-the-count-before-a-public-hash.md) closes a dimension saving for one unassisted message about the size alone. It assumes no additional description of the actual hidden set. With a polynomial expected gate premise the measurement of the count scale can be implemented in polynomial time. Acquiring such advice from a signed input remains a different task.

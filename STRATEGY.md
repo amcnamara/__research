@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:05 UTC · Account for earlier linear constraints before pricing the force event
+
+[The empty-region charge](branches/charging-an-affine-parity-to-the-next-empty-region.md) uses live potential $`2-2^{j-d}`$ at level $j$ of dimension $d$ before restriction. A dependent candidate is constant throughout the current region. Subtract its contribution before charging the probability of losing all retained points. Three expected visits per dyadic occupancy range suffice for a fixed leading gap with linearly many candidate slots.
+
 ## December 15, 13:07 UTC · Read a count scale from empty query attempts
 
 [Simulate the search](branches/sending-one-quantum-state-about-the-count-before-a-public-hash.md#the-empty-computation-gives-a-measurement) at empty membership and test whether a random early call is reached. The average test on ranks near a transition level has constant power on that message. It has geometrically small power on later messages. Testing spaced levels in increasing order keeps the disturbance bounded on one copy. This produces a single count measurement for the dimension bound.
