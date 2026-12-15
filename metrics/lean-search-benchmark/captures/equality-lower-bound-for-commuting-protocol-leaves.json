@@ -1,0 +1,13 @@
+{
+  "id": "equality-lower-bound-for-commuting-protocol-leaves",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "I finite nonempty, H any real Hilbert space, w : H unit. Each yes leaf ℓ of a c-bit tree gives bounded contractions A ℓ i, B ℓ j : H →L[ℝ] H, A and its adjoint commuting with B, probability ‖B ℓ j (A ℓ i w)‖². Prove s² ≤ (#leaves) b for s the mean yes on equal indices and b on independent indices, with no dimension bound. Seek surjectivity of x ↦ F x + t • x for t > 0 and F = average Aᵢ† Aᵢ via coercivity and the real inner product, and bound each equal average by AM-GM on a decomposition w=y+z with F y=t z. Then deduce a lower bound with two-sided error.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-whether-earlier-interactive-equality-bounds-exclude-thirteen",
+    "captured_at": "2026-12-15T22:14:15+00:00",
+    "head": "627e55ea703cdc623b07f314bf6e65371cc1832a"
+  }
+}
