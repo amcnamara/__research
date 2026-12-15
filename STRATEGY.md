@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 13:51 UTC · Carry the ordered horizontal state
+
+[Cut the cycle at both ends of the displacement](branches/filling-many-holes-on-a-single-ternary-strip.md#two-sections-with-a-common-choice) and use the same trit on both paths. For scattered openings first check whether each individual field of a short table determines its whole row. Then one seed propagates through a connected component. The test can bypass large width after the requests are fixed.
+
 ## December 15, 13:48 UTC · Use the final surviving trit level
 
 [Weight a binary value](branches/one-total-width-for-mixed-signed-witnesses.md#the-last-surviving-trit-level) by the inverse survival rate of its longest nonempty trit prefix. A second-moment tail pays all ties on that last prefix. Requiring the exact binary run then blocks every earlier tied level without paying a second guessed width.

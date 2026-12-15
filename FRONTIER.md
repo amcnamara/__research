@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 13:51 UTC · Branches in a short ternary table
+
+[Ordered trit transmission](branches/filling-many-holes-on-a-single-ternary-strip.md#scattered-holes-with-ordered-states) allows many missing matching entries on a single strip. Its proof uses partial bijections on all fields. Check whether a branching table can carry a vertical variable and a horizontal decision past each other, or whether a loss of dependence gives another exact extension test.
+
 ## December 15, 13:48 UTC · Test which witness the combined hash retains
 
 [Constant conditional success on some word](branches/one-total-width-for-mixed-signed-witnesses.md) need not give inverse-count probability on each. Test a row and a column with their common point demanded, triggering both signs at the same public activations. Distinguish the probability of retention on forced histories from what direct inspection can recover.

@@ -18081,3 +18081,10 @@ lean/MixedHashWeights.lean	947
 experiments/charging_the_last_survivor_in_a_union_of_rectangles.py	947
 decision/combining-many-split-hashes-in-one-signed-choice	947
 passage/9cd064af204b2ac0	947
+branches/filling-many-holes-on-a-single-ternary-strip.md	947
+experiments/reading_two_sections_of_one_ternary_strip_together.py	947
+experiments/propagating_the_ordered_states_of_a_ternary_strip.py	947
+experiments/checking_many_missing_matching_trits_on_one_cycle.py	947
+lean/PairedStripSections.lean	947
+decision/filling-many-holes-in-an-alternating-ternary-matching	947
+passage/b4c079c74b9cf373	947

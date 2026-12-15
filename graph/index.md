@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Many unassigned entries on one ternary cycle](../branches/filling-many-holes-on-a-single-ternary-strip.md). An 81-state table uses a common choice on two sections and closes with the states exchanged. Scattered openings can instead give partial bijections on a growing grid.
+
 Family 947. [A single mixed width](../branches/one-total-width-for-mixed-signed-witnesses.md) gives inverse-linear force and singleton probability on every source without count advice. The signed reader covers recognized affine products.
 
 Family 947. [Uniform posterior from a two-word pruner](../branches/training-a-uniform-sampler-from-an-advantage-on-two-witnesses.md) · [first-miss training and deployment checks](../experiments/training_on_the_first_failed_hash.py) · [Lean probability estimates](../lean/FirstMissedHash.lean).
