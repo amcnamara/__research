@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:34 UTC · Public parity search without a selector count
+
+[One hidden deletion](branches/one-hidden-deletion-along-a-long-parity-path.md) per endpoint component suffices for a witness or exclusion in $`(4d+6)^k`$ times polynomial work, with total budget $k$, monomial block order at most $d$ and zero affine part. A request conflict on a long forced path needs only the two end blocks and a single representative. The test includes both verdicts on the original quadratics.
+
 ## December 15, 10:33 UTC · One sent bit and a receiving system of growing rank
 
 [Four coherent calls](branches/a-one-bit-flag-and-four-calls-for-all-parities.md) raise the best correlation of the same received state from order $`1/s`$ to order $`1/\sqrt s`$ on all nonzero parities of $s$ possible words. The sender uses one classical flag and a pure shared state of Schmidt rank $`s+1`$. Each flag value contributes half the free correlation. At five hidden bits the two optima are $0.045914$ and $0.072362$. Measuring whether to activate gives only $0.041576$ in this circuit.

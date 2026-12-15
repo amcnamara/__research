@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:34 UTC · Pin a representative of a forced path
+
+[The overwrite argument](branches/one-hidden-deletion-along-a-long-parity-path.md#a-bounded-list-of-proposed-pins) uses a solution for one block outside a path and the hidden orientation inside. Either value at one representative determines the deleted site when it lies on the path. Unit propagation then completes the remaining paid components without recovering that site’s identity.
+
 ## December 15, 10:33 UTC · Keep the failed remote preparation
 
 [One flag sent before the request](branches/a-one-bit-flag-and-four-calls-for-all-parities.md) can retain all the advantage of a large receiving space in order of magnitude. The standard remote preparation discards the failed register. Keeping it permits a comparison with the best free measurement on the identical memory. Its cheap supports already span the full failed block. On success, aligned paying columns maximize the trace norm, and four coherent absolute positions at a superposition of histories suffice.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [An unknown deletion on a parity path](../branches/one-hidden-deletion-along-a-long-parity-path.md) gives a [public search](../experiments/paying_for_one_hidden_site_on_a_long_forced_parity_path.py) at bounded monomial order, zero affine part and at most one deletion per endpoint component. [Lean](../lean/DisablingAlongAnActivatedParityPath.lean) checks the local overwrite and path determination. [The checker](../experiments/check_monomial_components_at_the_hidden_horn_budget.py) covers both measured answers, a chain with $101$ sites and a two-deletion failure.
+
 Family 947. [One classical flag for all parity requests](../branches/a-one-bit-flag-and-four-calls-for-all-parities.md) has exact free and late response values on the same received state. Four ordinary coherent slots attain the full order permitted by communication. The receiving dimension grows.
 
 [The second return coefficient](../branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md) checks padded matchings and endpoint loss. An elliptic integral fixes the exact leading constant for equal entropy and unequal log variance. The shared state must return and only local isometries are used. Family 885.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:34 UTC · Which affine residues matter to a local transfer?
+
+[The monomial block proof](branches/one-hidden-deletion-along-a-long-parity-path.md) uses independent cancellation of quadratic terms to move from a hidden list to all measured products. Can a bounded affine rank pay for this step even when pinning the affine support creates further affine relations? Two deletions in a single endpoint component already defeat the present payment rule at zero rank.
+
 ## December 15, 10:33 UTC · How large a prior state does the flag need?
 
 [The flag experiment](branches/a-one-bit-flag-and-four-calls-for-all-parities.md) uses Schmidt rank $`s+1`$ to obtain an advantage of order $`1/\sqrt s`$. Compare the projection mass supplied by a single classical message to the sparse support estimate at a restricted prior rank. Test steering two half labels instead of a single label, preserving the failure term and an arbitrary paying sign.

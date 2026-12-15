@@ -17339,3 +17339,9 @@ lean/OneParityFlag.lean	947
 experiments/check_both_outcomes_of_the_parity_flag.py	947
 decision/paying-one-transmitted-bit-to-activate-a-late-parity-read	947
 passage/20b85da55a93e98a	947
+branches/one-hidden-deletion-along-a-long-parity-path.md	947
+experiments/paying_for_one_hidden_site_on_a_long_forced_parity_path.py	947
+lean/DisablingAlongAnActivatedParityPath.lean	947
+experiments/check_monomial_components_at_the_hidden_horn_budget.py	947
+decision/recovering-a-bounded-deletion-search-from-small-monomial-components	947
+passage/2849b1cb1863ef2e	947
