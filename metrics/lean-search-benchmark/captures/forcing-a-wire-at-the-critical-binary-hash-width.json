@@ -1,0 +1,13 @@
+{
+  "id": "forcing-a-wire-at-the-critical-binary-hash-width",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Show that three exact-one relations compute a unique NOR of two input bits with only positive variable copies, preserving independent linear constraints upon projection. Pad with forced triples to exactly the largest binary hash width with 2^m at most 3^k. For ternary affine filters charge both width and sampler loss in the isolated prefix probability.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/hashing-a-public-choice-without-solving-a-new-regular-decoding-problem",
+    "captured_at": "2026-12-15T12:19:03+00:00",
+    "head": "89f2c4a5d63996da06255833b318cbe1ce327b41"
+  }
+}
