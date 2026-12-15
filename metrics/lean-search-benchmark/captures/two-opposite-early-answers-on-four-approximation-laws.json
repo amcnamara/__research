@@ -1,0 +1,13 @@
+{
+  "id": "two-opposite-early-answers-on-four-approximation-laws",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let two signed Boolean cube measures with equal low moments be split into positive laws, and let each law have total mass 1. Condition the laws on the correct live and dead labels so each loses at most a of its mass. For an algorithm whose early outcomes have matching expectations on the unconditioned laws, bound all four probabilities of stopping early on the conditioned laws at fixed error. Separate the two endpoints and charge the mean cost.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/querying-one-forced-public-bit-through-short-coherent-addresses",
+    "captured_at": "2026-12-15T07:51:04+00:00",
+    "head": "7ac2d05f1798feddd2766995504ea049eebe9657"
+  }
+}
