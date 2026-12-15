@@ -1,5 +1,11 @@
 # Research state
 
+## December 15, 23:40 UTC · Which public gates can be used in the two-word test?
+
+**BIAS stays open.** On any proper formula with exactly two satisfying words, a [uniform polynomial-time procedure proposing a parity with a local correction](branches/two-public-words-with-a-local-correction-to-the-cut.md) would suffice if it separates the two words with probability at least $`1/2+L^{-\nu}`$ for every sufficiently large description length $L$ and one fixed exponent $`\nu\gt0`$. The correction may be any Boolean function of a fixed number of positions chosen from the whole proper assignment, including auxiliary gates. The procedure sees the clauses and neither word. The reduction would give a polynomial clock and signed correlation at least $`2/3`$ on each forced history. This would imply $`\mathrm{NP}=\mathrm{RP}`$. No such procedure is known here.
+
+On the constructed pairs even [dense parities of certain printed products](branches/which-mixed-gates-preserve-the-hidden-pair-test.md) are allowed. The proof uses a graph on possible tags with at most two common neighbors for a nonedge. At two tag bits a parity of three products separates every pair, which rules out inferring a growing advantage from that pilot. The [direct signed reader](branches/a-signed-public-answer-without-knowing-the-selector.md) still requires a promise about low-degree selectors.
+
 ## December 15, 23:00 UTC · What the extraction clock buys
 
 **Main proof unchanged.** The [second hourly review](metrics/2026-12-15-protected-investigations.md#second-hourly-review) covers `913e15032` through [5f2a43ef815ed3f410d3685b49ecc41d9e593538](https://github.com/amcnamara/__research/commit/5f2a43ef815ed3f410d3685b49ecc41d9e593538). At that revision [Binary.extraction](lean/ExtractChecked.lean) gives a uniform, charged search under a public bias hypothesis. I rebuilt its 54 modules at trust zero and checked the input and timeout argument. The translation from the wider physical interface remains written. [EXTRACT and NAMES](OBLIGATIONS.md) passed independent review with partial formal coverage. Priority of the strict capacity bound remains unresolved.

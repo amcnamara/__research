@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 23:40 UTC · A common exponent across tag widths
+
+Can the public coefficients alone select a [cut that distinguishes the two solutions](branches/which-mixed-gates-preserve-the-hidden-pair-test.md) of the hidden binary system more often than chance by a fixed inverse polynomial? Take a unique payload on $n$ names and tag width $k$ of order $`C\log_2 n`$. Choose $C$ after fixing the exponent. A uniform nonzero tag parity has separation probability $`1/2+1/(2(2^k-1))`$ for every pair. That gives an inverse polynomial at any one fixed logarithmic scale. Its exponent grows with $C$. Require one exponent across the growing choices of this constant, count all proper gate names and charge preparation without a supplied payload. A method working only on generated payloads with known answers would leave the worst-case search step open.
+
 ## December 15, 23:00 UTC · Recovering a sign from visible clauses
 
 Keep the [source parity test](branches/a-single-parity-separating-two-hidden-public-words.md) focused on the missing uniform advantage. A successful procedure must work on every promised source and pay for its preparation. Exposing mixed product names can change that test. On the lower-bound side, [one unsolved label](branches/one-missing-forced-answer-among-solved-public-hashes.md) survives identical replies elsewhere. Its input still exposes the program through the support choice. A lower bound must survive reading that choice. The [clock test](branches/one-fixed-verifier-that-waits-for-an-actual-error.md) would reopen with a proof about progress of its ordinary index. Leave the [independent capacity review](metrics/proof-reviews.md#december-15-2026--names-verdict) separate from the search for a protocol.

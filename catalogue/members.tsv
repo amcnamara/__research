@@ -18371,3 +18371,12 @@ experiments/testing_the_same_gate_budget_in_the_fusion_rule.py	040
 lean/OneTableForManyActiveLaws.lean	040
 lean/PublicLostDirections.lean	947
 lean/TwirlingObliqueClauseSigns.lean	947
+lean/LocalPairCut.lean	947
+experiments/adding_a_local_correction_to_a_public_parity.py	947
+experiments/check_a_corrected_cut_on_a_hidden_line.py	947
+branches/two-public-words-with-a-local-correction-to-the-cut.md	947
+experiments/reading_all_tag_products_of_a_hidden_binary_system.py	947
+lean/RankOneTagIncidence.lean	947
+branches/which-mixed-gates-preserve-the-hidden-pair-test.md	947
+decision/obtaining-a-signed-advantage-from-public-gates-on-the-joint-law	947
+passage/e0d6f3df16c42a6f	947

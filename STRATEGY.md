@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 15, 23:40 UTC · Choosing a bit without a supplied solution
+
+Seek a computable sign from the public formula. A [single parity](branches/a-single-parity-separating-two-hidden-public-words.md) can now include a [bounded number of nonlinear inputs](branches/two-public-words-with-a-local-correction-to-the-cut.md). Charge the choice of positions after inspecting the formula. On the hidden binary system also allow [tag-dependent linear combinations of its output rows](branches/which-mixed-gates-preserve-the-hidden-pair-test.md). A single proposal must apply to both possible assignments. A procedure evaluating the entire hidden matrix on a supplied word can simply find the changing coordinate by elimination. That shortcut lies outside this test.
+
+Keep raw clauses available. On the padded controls [joint rank tests](branches/what-rank-tests-see-before-the-public-answer-is-fixed.md) can miss the answer even when many readings are requested. The comparison for ordinary degree concerns the projection and leaves internal gate dimensions open. For a [timing signal](branches/when-an-unsigned-public-time-signal-gives-the-answer.md), price every call and cap the actual clock before a polynomial simulation.
+
 ## December 15, 23:00 UTC · Cap the original clock before translation
 
 Use the [reviewed extraction interface](metrics/2026-12-15-protected-investigations.md#independent-extraction-review-at-23-utc) to test candidate readers. Charge preparation inside the reader and cut off its original steps before applying a polynomial simulation. A bound on the first moment alone cannot control that slowdown. Keep the test on the joint law, including the extra width-zero mass. [The two-model control](lean/ExtractMisleading.lean) can pass while failing on every singleton. Prioritize evidence of a usable correlation on all sources. Retire a proposed statistic when its entire observable distribution agrees on the opposed trials. Preserve the direct public lower-bound and shared-circuit tests independently.
