@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:07 UTC · Filter the initial vector of a free experiment
+
+[The two-cost proof](branches/when-both-signs-pay-for-coherent-parity-calls.md) compares the actual vector with a different initial vector propagated through the absorbing walk. The free measurement uses the same filter on every file. On a zero-activity control the absorbing eigenvalue approaches zero while the improvement stays fixed. The limit in the filter must be taken for each finite clock.
+
 ## December 15, 11:08 UTC · Why reverse the operator products
 
 [Match the two channel columns](branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md#a-finite-witness-for-the-estimate) in opposite product order. If the first-order trace defect could cancel, iterating to a constant displacement and compressing the common index would give a nonscalar matched pair of channels with faithful stationary states. This produces a forbidden common projection. Separation gives a finite matrix certificate.

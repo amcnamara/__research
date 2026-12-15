@@ -17478,3 +17478,9 @@ experiments/reversing_the_power_of_two_matched_memory_channels.py	885
 lean/PowersOfAPerturbedMemoryChannel.lean	885
 decision/testing-a-continuous-transfer-at-unit-maximal-correlation	885
 passage/7ee84c2f399acccd	885
+branches/when-both-signs-pay-for-coherent-parity-calls.md	947
+experiments/filtering_a_coherent_bypass_walk.py	947
+lean/FilteredParityTrajectory.lean	947
+experiments/check_equal_product_on_signed_parity_trajectories.py	947
+decision/charging-both-actual-parity-weights-without-a-clock-bound	947
+passage/2320d1426a4db36b	947

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:07 UTC · A public escape from the single-message price
+
+[The two conditional charges](branches/when-both-signs-pay-for-coherent-parity-calls.md) price a decoder with one transmitted bit. On the very same signed histories four target positions suffice to answer exactly. Or read $k$ basis histories in $4k$ calls and keep $k$ classical bits for all future requests. A stronger entropy exponent alone leaves this operation intact. Prioritize a decision on the activation input itself.
+
 ## December 15, 11:08 UTC · What happens to agreement over many copies?
 
 [The fixed-state bound](branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md) is uniform in resource dimension. It can deteriorate on a sequence of two-qubit inputs approaching an exactly shared bit. For independent repetitions of one fixed input, compare an exact shared bit with the behaviour of many weak coherent flags.

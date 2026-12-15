@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:07 UTC · A two-sign cost without a clock bound
+
+[One classical transmission](branches/when-both-signs-pay-for-coherent-parity-calls.md) of one bit with sublinear prior entanglement entropy needs $`\sqrt{L_-L_+}=\Omega(2^{-k})`$ for a gain of order $`2^{-k/2}`$ over the best free read of the same memory. This prices actual query weights even with unrestricted finite recombination. An unassisted rotation attains the order. Four raw position calls can instead read the forced sign exactly.
+
 ## December 15, 11:08 UTC · Agreement at unit correlation
 
 For each fixed finite pair of memories, [agreement after separating the two inputs](branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md) is continuous exactly when local measurements cannot read a nonconstant perfectly common bit. Even at $`\mu=1`$ the independent squared error is at most a state-dependent constant times true vector error, uniformly over both shared resources. That exponent is sharp.

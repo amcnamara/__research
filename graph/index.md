@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Two actual query weights on correlated parities](../branches/when-both-signs-pay-for-coherent-parity-calls.md) gives the uncapped geometric threshold for a gain over free access to a single-bit encoding. On a zero endpoint the absorbing loss tends to zero while the gain stays positive.
+
 Family 885. [Continuity for moving a wire](../branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md), [paired channel checks](../experiments/reversing_the_power_of_two_matched_memory_channels.py), [Lean power estimate](../lean/PowersOfAPerturbedMemoryChannel.lean). This covers the fixed-state boundary where the linear estimate vanishes.
 
 Family 947. [One sign per active interval of a ternary tour](../branches/one-sign-per-active-interval-of-a-ternary-tour.md) tests exact supports and separates every pair on helical grids. On a 1,080-clause trial two intervals repair the failure of one.
