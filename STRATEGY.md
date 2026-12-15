@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 07:24 UTC · The first spare-slot cut has ordinary degree three
+
+[The first spare-slot cut has ordinary degree three](branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md). First test failed events in individual slots. Cyclic two-position demands eliminate the first two banks. Three remaining spares on two slots admit the same argument. Grant the flow solver separately. Count gates alone give no hardness diagnosis.
+
 ## December 15, 07:20 UTC · Recognize columns after removing the spares
 
 [Normalize the shared spare set](branches/choosing-the-same-slots-for-two-sets-of-odd-demands.md) before giving the real columns to graphic recognition. Full demands admit a flow cut. If another drawing changes the odd counts, minimum weight matching prices the active slots without reconstructing the old drawing. Compare any relaxation with exact red matching and the recorded permanent and Pfaffian bounds.

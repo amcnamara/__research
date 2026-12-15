@@ -16680,3 +16680,10 @@ experiments/comparing_real_choices_with_the_minimum_active_slot_count.py	947
 lean/SharedSlotCapacity.lean	947
 decision/choosing-a-public-witness-by-separating-integer-capacity-violations	947
 passage/6e5935f07e00b60a	947
+experiments/finding_a_common_capacity_from_sparse_odd_probes.py	947
+experiments/proving_the_slot_count_from_local_signed_indicators.py	947
+experiments/check_odd_probes_on_the_two_signed_slot_trials.py	947
+lean/RepeatedOddProbeCapacity.lean	947
+branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md	947
+decision/price-the-public-odd-probes-on-the-three-spare-pins	947
+passage/9dd0f436d9e3a2f5	947

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [The first spare-slot cut has ordinary degree three](../branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md). Sparse parity tests suffice without graphic realization. Both signed layouts also admit a counted proof with depth ten at eight slots.
+
 [Choosing the same slots for two demand families](../branches/choosing-the-same-slots-for-two-sets-of-odd-demands.md) Family 947. Align the spare points by local square tests, realize the real columns as incidence vectors and minimize the active count by weighted matching. This handles unsaturated realizations and recovers an actual word. Allowing arbitrary private pools retains three-dimensional matching.
 
 Family 947. [Sparse monomial size on even matching rectangles](../branches/which-even-matching-bounds-follow-from-the-rectangle-obstruction.md) follows from a prior degree lemma after controlling products of negative literals under a random partial matching.

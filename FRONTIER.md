@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 07:24 UTC · The first spare-slot cut has ordinary degree three
+
+[The first spare-slot cut has ordinary degree three](branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md). The test leaves open the case of a growing spare pool. Retain the exact original gate parser, paid count and honest witness as simultaneous controls on the larger trial.
+
 ## December 15, 07:20 UTC · How much sharing is needed
 
 [One common spare pool](branches/choosing-the-same-slots-for-two-sets-of-odd-demands.md) allows a polynomial witness. Many private pools already encode three-dimensional matching, even with seven options per slot. At two pools the required counts can couple. Charge acquiring their coordinates, then test what deterministic inference survives a prescribed red count. The linked degree comparison receives the paired neutral slot restriction.

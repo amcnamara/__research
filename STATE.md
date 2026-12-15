@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 07:24 UTC · The first spare-slot cut has ordinary degree three
+
+[The first spare-slot cut has ordinary degree three](branches/which-integer-count-is-needed-on-the-two-signed-slot-tests.md). On 104,573 signed clauses a formal affine trace takes 232,982 operations. The paid count takes 445,958. Both proofs fail correctly after the four-clause repair, where all extended bits have legal values. Both signs and the 113,577-clause layout agree.
+
 ## December 15, 07:20 UTC · Two demands on the same slot
 
 [Public capacity recovery](branches/choosing-the-same-slots-for-two-sets-of-odd-demands.md) selects one witness for translated rectangular choices with a common spare pool. Both separate assignments pass on the wrong pin, but nine odd requirements need eight slots with no allowed overlap. The right pin uses five real slots and satisfies every clause. A neutral spare retains the upper bound on a larger input for the separate degree audit. The main proof remains open.
