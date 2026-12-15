@@ -1,0 +1,13 @@
+{
+  "id": "reusing-a-single-ternary-square-moment",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem moment\n    {σ K : Type} [Field K] {S : Set (MvPolynomial σ K)}\n    {a w : MvPolynomial σ K}\n    (af : a ∈ Submodule.span K (insert 1 (Set.range X)))\n    (wf : w ∈ Submodule.span K (insert 1 (Set.range X)))\n    (defn : Der S 3 (a*a-w)) (trit : Der S 3 (a*a*a-a)) :\n    Der S 3 (a*w-a) ∧ Der S 3 (w*w-w) ∧ Der S 3 (w*w*w-w)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/refuting-the-return-of-a-wrong-ordered-ternary-strip-state",
+    "captured_at": "2026-12-15T13:51:48+00:00",
+    "head": "e3c14d926e1cddfef82b31a9111a2c12ad40725a"
+  }
+}
