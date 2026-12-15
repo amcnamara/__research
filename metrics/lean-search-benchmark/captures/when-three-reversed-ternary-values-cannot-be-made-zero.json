@@ -1,0 +1,13 @@
+{
+  "id": "when-three-reversed-ternary-values-cannot-be-made-zero",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Three ternary numbers sum to zero. Are they distinct or equal, and when a term is zero can we swap the heads of the other two? Need the equivalence of simultaneous nonvanishing with a common nonzero reading. For a directed torus bound the support along a path between marked rows using nonnegative counts of east and south steps.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/choosing-an-original-ternary-arc-with-three-unavoidable-reversals",
+    "captured_at": "2026-12-15T11:33:57+00:00",
+    "head": "444f42762368dfadcca0f4bb76dd078cae360e23"
+  }
+}
