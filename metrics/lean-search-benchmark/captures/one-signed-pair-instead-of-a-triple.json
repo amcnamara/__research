@@ -1,0 +1,13 @@
+{
+  "id": "one-signed-pair-instead-of-a-triple",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem cover (s u v e c : Bool) :\n    (s && (u ^^ v ^^ e)) = false ↔\n    (s && (u == c)) = (s && (v == (c ^^ e)))",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-a-physical-word-across-rank-one-parity-cuts",
+    "captured_at": "2026-12-15T13:03:00+00:00",
+    "head": "48845e8fef67a69b74775473de51abab8b136ed9"
+  }
+}
