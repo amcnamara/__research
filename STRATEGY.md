@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:52 UTC · Before counting a signed colour once
+
+[Before counting a signed colour once](branches/before-counting-a-signed-colour-once.md). Before using exact cover rows, identify which direction of each clause requires a global count. Test multiplication by summing on small cubes of partial solutions. For growing signed controls, give a literal projection and a separate recovery algorithm.
+
 ## December 15, 08:51 UTC · Charge inverse calls at the original verifier
 
 [Projecting onto a random direction](branches/using-a-fixed-verifier-mixer-after-erasing-the-report-work.md#finite-cost-from-a-given-first-circuit) preserves the initial vector in expectation up to a known constant. The projected singular vector transformation implements its phase away from small overlaps. Pay the bad set on the initial uniform state over words and seeds. No lower bound on the worst overlap is required. The mixer is inherited.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:52 UTC · Before counting a signed colour once
+
+[Before counting a signed colour once](branches/before-counting-a-signed-colour-once.md) separates the global counting step from the printed clauses. A growing false rare bit costs linear polynomial calculus degree and exponential formal proof size over every field. Matching reconstructs the true choice on the same input.
+
 ## December 15, 08:51 UTC · Erasing small work without knowing the answer
 
 [With the original mixer](branches/using-a-fixed-verifier-mixer-after-erasing-the-report-work.md) a scalar phase and one replacement state independent of the word preserve a sharp fraction of raw verification. The fraction is $4/9$ at dimension two and asymptotic to $`\pi/(4D)`$ in work dimension $D$. Polynomial work dimension and inverse-polynomial success suffice for a polynomial approximation using the original preparation and inverse. The circuit to be converted still has to exist.

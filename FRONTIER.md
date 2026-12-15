@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:52 UTC · Before counting a signed colour once
+
+[Before counting a signed colour once](branches/before-counting-a-signed-colour-once.md). On 585, 630 and 720 clauses the binary cubic decision begins after saturation. A growing public example admits a shortcut through three dummy totals. The number of separate colour totals sufficient beyond that example remains open.
+
 ## December 15, 08:51 UTC · An inherited mixer need not use a supplied word
 
 [The fixed mixer transfer](branches/using-a-fixed-verifier-mixer-after-erasing-the-report-work.md) removes both known-output and normalized-column requirements of the earlier phase rounding if the original work is small. The sharp example uses an exponentially growing coordinate register on short circuits. A fresh mixer solves those signed examples trivially. For exponential ambient work the cost of identifying a useful small support is still open here.

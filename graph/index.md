@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [Before counting a signed colour once](../branches/before-counting-a-signed-colour-once.md). Six signed trials isolate every untouched exterior clause by varying its three majority names. Growing examples need linear proof degree for a rejection which costs degree two on the exact-one rows.
+
 Family 885. [Converting the first operation only](../branches/using-a-fixed-verifier-mixer-after-erasing-the-report-work.md) avoids computing the accepted word. [Signed grids](../experiments/using_a_fixed_verifier_mixer_after_erasing_the_report_work.py) hide a control at exactly the needed failures, so the other accepted work columns contribute zero. [Lean](../lean/FixedMixerProjection.lean) checks the four-direction bound and error estimates.
 
 Family 885. [The missing fraction of joint information](../branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md), [moment elimination](../lean/CoherentCubicTilt.lean) and [singular output tests](../experiments/testing_the_entropy_price_of_a_coherent_cubic_answer.py). At eigenvalue ratio $`2^{4000}`$ replacing the matrix derivative by a scalar product missed by $`0.31311`$.
