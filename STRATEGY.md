@@ -1,5 +1,15 @@
 # Research strategy
 
+## December 15, 11:00 UTC · Which choice must a solver make?
+
+**Tactical and strategic review.** Keep the signed witness effort on a first requested reading from the original input. At 720 clauses [one interior product](branches/one-ternary-product-or-a-split-at-six-crossing-links.md) removes the need for a split. Park additional tests of the same visible series. [Small response width](branches/which-ternary-response-cuts-compress-the-drawing.md) cannot evade large carving width asymptotically. Reopen a width proposal on a different invariant with a public decomposition and an actual extension guarantee.
+
+Try proving that efficiently constructible circulation changes span the space needed for **one linear request** on a rejoined positive chart. When the request is homogeneous up to rescaling, a single detected nonzero value gives a witness. Spend further effort if the argument reaches a family beyond the tested circuits. A feasible request annihilating the constructed span retires its proposed completeness. Keep the choice of prefix free. The later [third-colour obstruction](branches/one-late-colour-on-a-satisfiable-switch-prefix.md) uses a long externally fixed history and leaves the first word easy. Its bounded-demand refinement alone invokes [Cavallaro, Kawarabayashi and Kreutzer, preprint Theorem 1.2](https://arxiv.org/pdf/2402.13716v1#page=4) with the augmented demand graph Eulerian.
+
+A different route asks only for an average correlation over forced parity histories. Encode the original witness before hashing. Test whether a heavy Fourier label in an affine hull decodes to a short nonempty set of real witnesses even when all singleton answers fail. Require a polynomial clock, a lower bound for the forced fraction and final verification. Even a successful reduction still needs a uniform predictor. Preserve the independent information and succinct-game challenges. Their local or oracle models do not imply an unrestricted running time.
+
+The [minimum-change lemma](lean/MinimumChangesInATernaryBasis.lean) already covers uniqueness given minimality. Prioritize a formal transfer from a discovered family of actual changes to a requested original literal once a general acquisition argument survives. More proofs of the known scalar identities would leave the search intact. The pilot comparisons had no random disagreement this hour. Keep the trial open. Measure missing handoffs separately from idle time. The current proof criteria and earlier stopping decisions remain unchanged.
+
 ## December 15, 11:13 UTC · One trajectory for all the reference splits
 
 [The reference split test](branches/one-physical-turn-with-many-reference-splits.md) compares $`496`$ true-law splits on one protocol by adding twice the actual cumulative middle charge to each potential. The shifted quantities are monotone. Use the same decoded interior work at a chosen boundary and pay its error once per potential.
