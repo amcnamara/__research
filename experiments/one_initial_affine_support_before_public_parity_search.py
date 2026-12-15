@@ -44,6 +44,9 @@ class AffineReader(Reader):
     def step(self,paid=0,fixed=0,value=0):
         assert not self.support&~fixed and not value&~fixed
         assert all((a & (2*value+1)).bit_count()%2==0 for a in self.A.basis)
+        return self._requests(paid,fixed,value)
+
+    def _requests(self,paid,fixed,value):
         res = up(self.H,fixed,value)
         if res is None:
             return State("NO",fixed,value,reason="propagation")

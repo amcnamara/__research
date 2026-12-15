@@ -1,0 +1,13 @@
+{
+  "id": "pinning-the-endpoints-of-an-unknown-parity-link",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem pinCredit {I : Type} [DecidableEq I] (bad fixed X : Finset I)\n    (next : Bool → Finset I) (kept : ∀ b, fixed ⊆ next b)\n    (forced : ∀ b, X ⊆ next b) (i : I) (old : i ∉ fixed)\n    (path : i ∈ X) (hits : i ∈ bad) :\n    ∀ b, (bad \\ next b).card + 1 ≤ (bad \\ fixed).card",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-only-missing-quadratic-dimensions-in-parity-search",
+    "captured_at": "2026-12-15T10:55:34+00:00",
+    "head": "829836bf3ecaa15cad05eca3a21744b29c3d5dab"
+  }
+}
