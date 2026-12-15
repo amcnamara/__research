@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:28 UTC · What survives an exact girth requirement
+
+[The matching substitution](branches/preserving-every-cover-at-each-prescribed-even-girth.md) gives one extension per cover at each fixed even incidence girth at least eight. The [November 28 proof](https://github.com/kolinhuang0427/open-math-results/blob/4b2f97a9d9ae2fe971a91fdbc8f9bf414ed4acff/targets/docker-2611.31145-cubic-3con-3dm-girth/PROOF.md) already gives the parsimonious classification. Our separate planting preserves supported singletons, nonnegative pair feasibility and ordinary polynomial calculus on old queries at every degree cap of at least two. The 42-element controls lift to 6,174 and 14,112 triples with the same 13, zero and 22 extensions. The input may still expose the parts by three-edge cuts.
+
 ## December 15, 08:26 UTC · Charging the attempted answer
 
 [Local abort](branches/charging-the-attempt-when-a-cubic-answer-can-abort.md) on independent flags and a fresh cubic mask costs order $`p\beta^2h^2`$ receiver bits in the full execution for rate $p$, retained bias $`\beta`$, and $`\log_2(1/(p\beta))=o(h)`$. Some input rates can vanish. A public flag with copies at both ends weights the subsequent costs exactly. A private coherent flag gave a different price on the same accepted outputs.

@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[Prescribing the incidence girth](preserving-every-cover-at-each-prescribed-even-girth.md) keeps the 13, zero and 22 cover counts and the false branch with 119 supported probes. A sum in each colour identifies the three port values even on pair tables. This explains why the [shorter pair certificate](checking-a-triple-pin-with-one-symmetric-table-of-pair-weights.md) survives too. The count refers to covers before further choices of signed auxiliary bits.
+
 [A coherent choice between two phases](testing-retained-work-on-the-full-failure-report-for-two-targets.md) beats every scalar phase of the complete named failures by more than $1/3000$ in raw verification probability. Nine signed triples on five sites leave one word. Reading a single extra control restores optimal scalar success. The final unitary preserves the two individual target sectors and uses the known answer.
 
 [All 119 surviving probes](every-supported-singleton-on-a-false-colour-choice.md) on a false distortion-colour choice separately have a rational solution and a support-compatible signed integer solution. The same witnesses copy to connected expansions. [Reading the actual offers](which-colour-survives-the-cubic-equations-on-a-signed-choice.md) gives zero covers there and 13 and 22 at the other two colours before expansion.

@@ -16874,3 +16874,8 @@ experiments/counting_the_receiver_price_of_every_cubic_attempt.py	885
 lean/TwoAcceptedSigns.lean	885
 decision/pricing-the-full-cubic-attempt-with-an-endogenous-success-flag	885
 passage/ff2e7b8e6b24f323	885
+branches/preserving-every-cover-at-each-prescribed-even-girth.md	947
+experiments/testing_unique_matching_extensions_at_girth_eight_and_ten.py	947
+lean/PlantedMatchingFirstMoment.lean	947
+decision/preserving-every-cover-at-each-prescribed-even-girth	947
+passage/8e8b276446c39e54	947

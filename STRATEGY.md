@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:28 UTC · Check both directions of a substitution
+
+For an exact-one reduction, try subtracting the internal sums of two colours to equate the ports before solving for any private variable. A return substitution by constants and signed literals then [transports proofs and relaxations](branches/preserving-every-cover-at-each-prescribed-even-girth.md#what-a-choice-of-port-costs) at their original degree. Check auxiliary word counts separately. Also follow tracker flags through to the linked commit. The November 28 precursor to this control already covers the decision and counting claim.
+
 ## December 15, 08:26 UTC · Compare two unnormalized sign masses
 
 [Use the correct and incorrect amplitudes](branches/charging-the-attempt-when-a-cubic-answer-can-abort.md#comparing-two-accepted-signs) to charge linear dependence on the accepted fraction. On uniform flags the signed verifier observable consumes its logarithmic row and column norm against half the smaller rank. An unrestricted global verifier can emit just the correct constant answers at that threshold.
