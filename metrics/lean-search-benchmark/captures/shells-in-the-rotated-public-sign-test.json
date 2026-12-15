@@ -1,0 +1,13 @@
+{
+  "id": "shells-in-the-rotated-public-sign-test",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a finite character group and a list of local constraints, show that if f_y is the vector contribution of the row character y, and averaging over translates y+v on each tested row set S produces an input fixed by a contraction P, then on the radius r ball Φ = ∑_{|y|≤r} f_y, the defect Φ−P Φ is exactly the defect on a signed sum restricted to r−|S| < |y| ≤ r+|S|. Derive a lower bound a−T ε ≤ ‖Φ‖ ‖post‖ on the surviving branch using a test vector of vacuum overlap a, and a squaring obstruction to the requested fidelity. Use real Hilbert space if needed.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T21:36:54+00:00",
+    "head": "b0862b9eb51aaebd8da843ec60620d49a8471812"
+  }
+}
