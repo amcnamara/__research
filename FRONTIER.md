@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:19 UTC · The unpadded permutation interval
+
+[The signed search without a supplied image](branches/searching-one-permutation-with-no-spare-labels-or-marked-image.md) leaves the exponent between $1/2$ and $3/4$. The known-image cleanup step spends one call, and erasing an arbitrary image after a retained hit costs at most square root of the full domain. A stronger lower must control an algorithm combining the image erasure with search rather than charging each as an independent required operation.
+
 ## December 15, 11:18 UTC · Does a bounded wire allow uniformity?
 
 [The joint register](branches/how-many-independent-copies-change-a-moving-wire.md#one-joint-register-suffices-for-the-lower-bound) uses $`\lceil\log_2(n+1)\rceil`$ qubits and no shared entanglement. Compare a wire of fixed dimension with completely local operations even when the two shared resources may differ. Keep the geometric and complex maximal correlations distinct.

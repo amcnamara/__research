@@ -17514,3 +17514,8 @@ experiments/where_the_first_purified_memory_copy_changes.py	885
 lean/FirstFailedMemoryCopy.lean	885
 decision/testing-how-many-independent-copies-can-amplify-a-moving-quantum-wire	885
 passage/71a3bbfcbaa0b992	885
+branches/searching-one-permutation-with-no-spare-labels-or-marked-image.md	885
+experiments/searching_one_permutation_with_no_spare_labels_or_marked_image.py	885
+lean/ErasingTheUnknownImage.lean	885
+decision/searching-one-permutation-with-no-spare-labels-or-marked-image	885
+passage/00478cbc082f1826	885

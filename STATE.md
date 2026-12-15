@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:19 UTC · A sublinear search with no receiving image
+
+[One fixed permutation](branches/searching-one-permutation-with-no-spare-labels-or-marked-image.md) on just the $d$ candidates permits a verified submission after $`O(d^{3/4})`$ forward calls. There are no auxiliary query labels, inverses or supplied images. This rules out transferring the linear lower bound for private extra labels to this domain. A square-root lower bound remains.
+
 ## December 15, 11:18 UTC · Measuring which copies change
 
 For $n$ repetitions of one fixed density without a perfect common bit, [the independent squared error](branches/how-many-independent-copies-change-a-moving-wire.md) is bounded by $`K_\rho\sqrt N`$ times true vector error. The effective count $`N\le n`$ is the inverse collision probability for the first failed local purification test. The worst growth $`\sqrt n`$ is attained at unit complex correlation with a wire of dimension $`n+1`$.

@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Sublinear search with no receiving image or spare labels](../branches/searching-one-permutation-with-no-spare-labels-or-marked-image.md). [The signed simulation](../experiments/searching_one_permutation_with_no_spare_labels_or_marked_image.py) includes every mark and permutation on four labels. [Lean](../lean/ErasingTheUnknownImage.lean) checks the erasure recurrence and outer progress.
+
 Family 885. [First failed copy](../branches/how-many-independent-copies-change-a-moving-wire.md), [collective register](../experiments/where_the_first_purified_memory_copy_changes.py), [Lean weighted bound](../lean/FirstFailedMemoryCopy.lean). A register of dimension $`n+1`$ attains the full $`\sqrt n`$ loss.
 
 Family 947. [Three-arc requests after rejoining](../branches/which-three-arc-sums-are-invisible-after-the-heads-are-rejoined.md) with an exact cycle obstruction at lengths indivisible by three.

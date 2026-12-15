@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:19 UTC · Erase an unknown output once per batch
+
+[Retain the input label](branches/searching-one-permutation-with-no-spare-labels-or-marked-image.md#clearing-an-unknown-image) when a unique hit is found. Query the same permutation on a superposition excluding that label. A second use of the permutation and an equality projection give a small rotation toward blank. The amplitude lost over order $`\sqrt d`$ iterations is only $`O(1/\sqrt d)`$, so an outer batch of order $`\sqrt d`$ preserves enough interference to find the mark.
+
 ## December 15, 11:18 UTC · Center the local witnesses before summing
 
 [Keep every top singular vector](branches/how-many-independent-copies-change-a-moving-wire.md#retaining-the-entire-matched-subspace) when maximal correlation equals one. Contractivity of the original columns bounds fluctuations with product-state variance. The projected columns then pay the one-site witness on each coordinate, weighted by the first-failure law. No inverse of an exponentially small input probability is needed.
