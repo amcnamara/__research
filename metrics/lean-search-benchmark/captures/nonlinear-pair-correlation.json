@@ -1,0 +1,13 @@
+{
+  "id": "nonlinear-pair-correlation",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For a finite additive Boolean group of directions, the sum of f(t) f(t+d) over all t in an affine coset and all d in a direction subspace is nonnegative by translating through each orbit. Removing the zero term costs one per t for each of at most k direction subspaces disjoint away from zero. Used to bound the bias of an affine cut with a nonlinear correction on two solution tags.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/obtaining-a-signed-advantage-from-public-gates-on-the-joint-law",
+    "captured_at": "2026-12-15T23:19:36+00:00",
+    "head": "547d7889425b84e7d4fa875aec88f75f9b1c6364"
+  }
+}
