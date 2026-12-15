@@ -1,0 +1,13 @@
+{
+  "id": "conditioning-the-clock-for-oblique-violation-labels",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Implementing polar labels via operators V_i = J U_i J^{-1} on an auxiliary clock. If every propagator from i to j has norm ≤K, prove the inverse of the lower bidiagonal identity-minus-shift has norm ≤K times clock length, identify its last-first block with the whole product, and bound a normalized path vector without a per-coordinate filtering factor.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/preparing-and-inverting-a-forced-sign-from-the-public-source",
+    "captured_at": "2026-12-15T22:38:04+00:00",
+    "head": "3d84ad352bada6e20043a252fab299745bd8cf11"
+  }
+}
