@@ -57,6 +57,9 @@ class Reader:
         S = raw.links(n,self.H)
         if S is None or raw.unsplit(n,S).basis:
             raise ValueError("the zero-affine paired reading is required")
+        self._geometry(S)
+
+    def _geometry(self,S):
         self.parts = raw.parts(S)
         self.owner = {1<<j:c for c in self.parts for j in raw.bits(c)}
         self.width = max(((c&sum(S)).bit_count() for c in self.parts),default=0)
@@ -131,6 +134,9 @@ class Reader:
                 if not self.local(c,requests[c],edges[c]):
                     return propose("local",c,[h])
 
+        return self._parities(paid,fixed,value,req,adj,propose)
+
+    def _parities(self,paid,fixed,value,req,adj,propose):
         # Parity offsets in the equality graph, ignoring every disabling
         # request until after the graph components have been computed.
         seen = word = 0
@@ -139,7 +145,7 @@ class Reader:
                 continue
             for j in raw.bits(c):
                 root = 1<<j
-                if seen&root:
+                if (seen|fixed)&root:
                     continue
                 component = root
                 stack = [root]
@@ -173,6 +179,9 @@ class Reader:
         log.update(n=self.n,blocks=len(self.blocks),d=self.d,width=self.width,
                    steps=0,depth=0,local=0,path=0,path_size=0,choices=0)
 
+        return self._search(k,log,0,0)
+
+    def _search(self,k,log,initial_fixed,initial_value):
         def visit(paid,fixed,value,depth):
             s = self.step(paid,fixed,value)
             log["steps"] += 1
@@ -188,6 +197,8 @@ class Reader:
                 # One guess has to make progress on both of its branches.
                 complete = True
                 for b in (0,1):
+                    if s.fixed&i and s.value&i!=i*b:
+                        continue
                     verdict,x = visit(paid|self.owner[i],s.fixed|i,s.value|(i*b),depth+1)
                     if verdict=="YES":
                         return verdict,x
@@ -197,7 +208,7 @@ class Reader:
                     return "NO",None
             return "OPEN",None
 
-        return visit(0,0,0,0)
+        return visit(0,initial_fixed,initial_value,0)
 
 
 def public(N,rows,k,d,logs=None):

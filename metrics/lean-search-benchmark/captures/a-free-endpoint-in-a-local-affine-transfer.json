@@ -1,0 +1,13 @@
+{
+  "id": "a-free-endpoint-in-a-local-affine-transfer",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem highFromFreeEndpoint {I : Type} [DecidableEq I]\n    (z : I → Bool) (i u v : I) (b e : Bool) (hi : i ≠ u) (hv : v ≠ u)\n    (g a : (I → Bool) → Bool)\n    (transfer : ∀ x, gate i u v b e x = (g x ^^ a x))\n    (atLow : g z = false) (atFlip : g (flip z u) = false)\n    (free : a z = a (flip z u)) : z i ≠ b",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/localizing-an-affine-residue-in-the-small-monomial-deletion-search",
+    "captured_at": "2026-12-15T10:39:26+00:00",
+    "head": "e16c803fa4e59cb324e96e5872730e6673932f33"
+  }
+}
