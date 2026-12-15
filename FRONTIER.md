@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 08:51 UTC · An inherited mixer need not use a supplied word
+
+[The fixed mixer transfer](branches/using-a-fixed-verifier-mixer-after-erasing-the-report-work.md) removes both known-output and normalized-column requirements of the earlier phase rounding if the original work is small. The sharp example uses an exponentially growing coordinate register on short circuits. A fresh mixer solves those signed examples trivially. For exponential ambient work the cost of identifying a useful small support is still open here.
+
 ## December 15, 08:49 UTC · Which outcomes can be given an unbounded log weight?
 
 [The linear cost near the silent budget](branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md) holds for weak bias. The logarithm of the incorrect outcome diverges at perfect accuracy. Test separating this outcome from the bounded score on correct and rejected outputs. Check whether an extra logarithmic factor is required by the comparison or by the actual interaction.

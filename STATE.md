@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 08:51 UTC · Erasing small work without knowing the answer
+
+[With the original mixer](branches/using-a-fixed-verifier-mixer-after-erasing-the-report-work.md) a scalar phase and one replacement state independent of the word preserve a sharp fraction of raw verification. The fraction is $4/9$ at dimension two and asymptotic to $`\pi/(4D)`$ in work dimension $D$. Polynomial work dimension and inverse-polynomial success suffice for a polynomial approximation using the original preparation and inverse. The circuit to be converted still has to exist.
+
 ## December 15, 08:49 UTC · Coherent advice near the silent threshold
 
 [The sharp order](branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md) of summed receiver information is $`\delta p\beta^2h^2`$ at fractional information deficit $`\delta`$ with $`\log(1/(\delta p\beta))=o(h)`$ and bias bounded away from one. Arbitrary noncommuting initial memory obeys this lower bound on the product marginal. A classical record and a coherent return attain the order.

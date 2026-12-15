@@ -16952,3 +16952,8 @@ lean/CoherentCubicTilt.lean	885
 experiments/testing_the_entropy_price_of_a_coherent_cubic_answer.py	885
 decision/pricing-quantum-memory-near-the-silent-cubic-question-threshold	885
 passage/ae22b4aff4692628	885
+branches/using-a-fixed-verifier-mixer-after-erasing-the-report-work.md	885
+experiments/using_a_fixed_verifier_mixer_after_erasing_the_report_work.py	885
+lean/FixedMixerProjection.lean	885
+decision/using-a-fixed-verifier-mixer-after-erasing-the-report-work	885
+passage/dbf8fecbeab57740	885

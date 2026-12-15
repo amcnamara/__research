@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 08:51 UTC · Charge inverse calls at the original verifier
+
+[Projecting onto a random direction](branches/using-a-fixed-verifier-mixer-after-erasing-the-report-work.md#finite-cost-from-a-given-first-circuit) preserves the initial vector in expectation up to a known constant. The projected singular vector transformation implements its phase away from small overlaps. Pay the bad set on the initial uniform state over words and seeds. No lower bound on the worst overlap is required. The mixer is inherited.
+
 ## December 15, 08:49 UTC · Transport the commutator between the two states
 
 [Use the actual Gibbs root](branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md#moving-the-commutator-to-the-actual-state) and propagate the Golden–Thompson remainder through the logarithmic mean. This pays for a unitary change of output linearly in squared error, independently of the smallest eigenvalue. Include lost norm in a separate rejection space and use the overlap integral before Jensen.
