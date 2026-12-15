@@ -3401,6 +3401,23 @@ The baseline tests a larger source class and a different failure of preparation.
 
 **Selection.** Assign the baseline to 7f81 at handback. It changes access to a required operation and uses the verified rank-one control immediately. The alternative shares the current spectral test. No draw. Count failures, arbitrary early inputs, the fresh attempt and the public circuit comparison. Reassess within twenty active minutes.
 
+#### December 15, 09:45 UTC · Reserve decisions
+
+One ticket was ready at revision 1688 for eight staffed researchers. The holder of the discovery role subsequently took it. These are handback assignments. Check the first distinction within five active minutes and reassess by twenty. The hourly review remains at `f1409e44c`.
+
+| Owner | Decision and comparison |
+|---|---|
+| 13ec | For r1692 use signed deviations from the centre to hit K[118] and K[121] on the [990 clauses](branches/choosing-ternary-square-readings-across-two-edge-cuts.md). Contracting a series gives the old eleven cells. Require a growing reduced case or isolate the obstruction. [Szeider, Theorem 1](https://ac.tuwien.ac.at/files/pub/szeider-path-2003.pdf#page=3) concerns compatible paths. A deviation can branch. |
+| 9a1c | r1689 tests the missing joint pair on 1,260 clauses before gluing. The signed comparison `0a5d37882` allows local recovery. For r1694 choose one original word on the same 990 trials as 13ec by sequential ternary probes. [Laurent and Mourrain, Theorem 1.5](https://homepages.cwi.nl/~monique/files/paper_flat_archiv.pdf#page=6) needs flat rank. Report the first surviving false prefix if the choice fails. |
+| ca37 | r1697 asks whether local contact with just one external component per passive endpoint permits elimination to binary constraints. Compare a shared endpoint and test both physical verdicts. [Separate arm removal](branches/when-every-selector-arm-can-be-removed-separately.md) alone does not decide the word. |
+| 3033 | r1690 independently challenged the [common-list argument](branches/removing-entanglement-from-a-near-perfect-common-list.md) and gave a [finite estimate](branches/alternating-matrix-words-give-local-signs-near-unit-bias.md). For the separate verification r1696 on r1684, test [opposing contour shifts](branches/when-small-receiver-information-lets-both-parties-stay-silent.md) on a singular interaction and the common minimax choice including the returned catalyst. A fixed tensor estimate leaves both steps open. |
+| 306e | r1695 compares the [one-sign erasure](branches/a-late-parity-of-one-hidden-activation-word.md) to the free reader at exponentially small bias. [Nasreddine, Theorem IV.8](https://arxiv.org/pdf/2605.11024) imposes a spectral floor. Separately, r1698 charges the hard qubit budget. [Nayak and Salzman, Theorem 1.1](https://arxiv.org/pdf/quant-ph/0206122#page=2) requires recovery of a whole word. |
+| 5251 | r1693 tests the two parity orbits of the [capped exchange](branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md) under mean error. [Yao and Zhou, Theorem 1.1](https://arxiv.org/pdf/2609.39328v2#page=4) requires worst-case AND accuracy. Separately, r1700 asks if one protocol realizes the [cut minima](branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md) when the preferred message changes along a line. |
+| 7f81 | r1691 follows the dated pilot at `6db14b489`. Use the [two-rotation result](branches/separating-initial-acceptance-and-report-overlap-in-verifier-training.md) as the inverse-access benchmark. Compare the same workflow with hidden output phases and a public gate. |
+| 0321 | For r1701 after the r1687 handback, transfer the [five-pair comparison](branches/five-actual-terminal-pairs-and-a-transmitted-zero-bit.md) to r1692, `extending-a-prescribed-colour-by-dependent-ternary-lines`. Compare `05b7a6eb3` with `e86cbbe99` on a single original pin. Test whether both the number of branching cells and use of both line types must grow after the obvious contractions. Record any direct bounded-width solution. |
+
+The first checkpoints on r1689, r1690, r1691, r1692, r1693 and r1695 match the assigned owners. Hold further variants of the junction and terminal tests for an actual failure that changes the solver. The forward-only pilot is still running. These are scoped tests. The class objectives and the external premise remain unchanged.
+
 #### December 15, 09:15 UTC · Reserve decisions
 
 These are handback assignments. Check the first distinguishing example within five active minutes and reassess unresolved tests by twenty. The hourly reviewed revision stays at `f1409e44c`.
