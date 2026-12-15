@@ -17333,3 +17333,9 @@ experiments/bracketing_the_second_order_return_constant.py	885
 lean/SecondLogMomentBound.lean	885
 decision/the-sharp-second-coefficient-for-returning-an-entangled-pair	885
 passage/a50df3dd4381fd88	885
+branches/a-one-bit-flag-and-four-calls-for-all-parities.md	947
+experiments/one_classical_flag_for_every_hidden_parity.py	947
+lean/OneParityFlag.lean	947
+experiments/check_both_outcomes_of_the_parity_flag.py	947
+decision/paying-one-transmitted-bit-to-activate-a-late-parity-read	947
+passage/20b85da55a93e98a	947

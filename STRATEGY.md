@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 10:33 UTC · Keep the failed remote preparation
+
+[One flag sent before the request](branches/a-one-bit-flag-and-four-calls-for-all-parities.md) can retain all the advantage of a large receiving space in order of magnitude. The standard remote preparation discards the failed register. Keeping it permits a comparison with the best free measurement on the identical memory. Its cheap supports already span the full failed block. On success, aligned paying columns maximize the trace norm, and four coherent absolute positions at a superposition of histories suffice.
+
 ## December 15, 10:32 UTC · The sharp second coefficient at equal entropy
 
 [The second return coefficient](branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md) can be evaluated by maximizing the time to the first pole of $`2y''=1+y^2`$. The derivative in its initial value yields the minimizing density. A contracted dual test bounds every shared pair, including zeros, with an additive estimate uniform for log rank growing strictly slower than the log of the shared rank.

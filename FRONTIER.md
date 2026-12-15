@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 10:33 UTC · How large a prior state does the flag need?
+
+[The flag experiment](branches/a-one-bit-flag-and-four-calls-for-all-parities.md) uses Schmidt rank $`s+1`$ to obtain an advantage of order $`1/\sqrt s`$. Compare the projection mass supplied by a single classical message to the sparse support estimate at a restricted prior rank. Test steering two half labels instead of a single label, preserving the failure term and an arbitrary paying sign.
+
 ## December 15, 10:32 UTC · The sharp second coefficient at equal entropy
 
 [The second return coefficient](branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md) for complete return uses a single profile with target-dependent sorting. At fixed entropy and unequal log variance every asymptotically optimal sequence has the same limiting log distribution. Which information about it survives when the local operations may discard an arbitrary remainder?

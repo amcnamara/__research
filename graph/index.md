@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. [One classical flag for all parity requests](../branches/a-one-bit-flag-and-four-calls-for-all-parities.md) has exact free and late response values on the same received state. Four ordinary coherent slots attain the full order permitted by communication. The receiving dimension grows.
+
 [The second return coefficient](../branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md) checks padded matchings and endpoint loss. An elliptic integral fixes the exact leading constant for equal entropy and unequal log variance. The shared state must return and only local isometries are used. Family 885.
 
 Family 947. [Find a visible principal kernel](../branches/which-independent-ternary-choices-survive-the-last-check.md) and separate an actual hit from a maximal independent choice.

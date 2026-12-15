@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 10:33 UTC · One sent bit and a receiving system of growing rank
+
+[Four coherent calls](branches/a-one-bit-flag-and-four-calls-for-all-parities.md) raise the best correlation of the same received state from order $`1/s`$ to order $`1/\sqrt s`$ on all nonzero parities of $s$ possible words. The sender uses one classical flag and a pure shared state of Schmidt rank $`s+1`$. Each flag value contributes half the free correlation. At five hidden bits the two optima are $0.045914$ and $0.072362$. Measuring whether to activate gives only $0.041576$ in this circuit.
+
 ## December 15, 10:32 UTC · The sharp second coefficient at equal entropy
 
 [The second return coefficient](branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md) lies between $`105.9015057680877`$ and $`105.9015057680878`$. At equal entropy multiply by the absolute gap of log variances and divide by $`4(\ln D)^2`$ for the leading Euclidean error at shared rank $D$. The unique limiting probability density on the scaled log axis vanishes quartically at each end.
