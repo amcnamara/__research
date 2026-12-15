@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:13 UTC · One trajectory for all the reference splits
+
+[The reference split test](branches/one-physical-turn-with-many-reference-splits.md) preserves the directed recovery charges at mask $`641`$. Holding each reference split fixed across the trajectory, the difference between any two optimal phase tests has total variation at most four times the excess. A spread of one bit at a single actual boundary forces at least half a bit of excess, independently of later turns.
+
 ## December 15, 11:09 UTC · Invert a permutation with cyclic column phases
 
 With hidden fixed $m$-th roots and the receiving image given, [forward access](branches/counting-forward-calls-with-cyclic-column-phases.md) reaches order $`\min(1,(1+Q+Q^2/m)/d)`$ success on $d$ labels in $Q$ controlled calls. This is tight for the worst case and the uniform mean, without extra positions. The same order prices training before an actual signed check. A public comparison gate still reveals the answer.

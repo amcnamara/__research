@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:13 UTC · One trajectory for all the reference splits
+
+[The reference split test](branches/one-physical-turn-with-many-reference-splits.md) compares $`496`$ true-law splits on one protocol by adding twice the actual cumulative middle charge to each potential. The shifted quantities are monotone. Use the same decoded interior work at a chosen boundary and pay its error once per potential.
+
 ## December 15, 11:09 UTC · Pay for returning to zero residue
 
 [Keep all miss registers](branches/counting-forward-calls-with-cyclic-column-phases.md#replenish-a-batch-with-a-miss) on both branches of a batch. Only a unique hit needs its phase cancelled. In the converse take two independent swaps of the marked image relative to one center. Each returned marked component contributes to a squared norm on average. Charge all departures by the remaining distance around the residue cycle.

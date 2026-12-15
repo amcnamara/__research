@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+[The reference split test](../branches/one-physical-turn-with-many-reference-splits.md) checks both orientations and gives a schedule-independent variation test. The same decoded boundary gives $`2.7052771285`$ bits in both directions. Exchanging one reference pair changes it to two without changing a single fee. Family 885.
+
 Family 885. [Forward inversion with cyclic column phases](../branches/counting-forward-calls-with-cyclic-column-phases.md). [The signed batches and swap comparison](../experiments/counting_forward_calls_with_cyclic_column_phases.py) include every residue collision, erased position and rejected test. [Lean](../lean/CyclicColumnPhases.lean) checks arrival nonnegativity, the cyclic potential, the deficit bound and the rotation inequalities.
 
 Family 947. [Two actual query weights on correlated parities](../branches/when-both-signs-pay-for-coherent-parity-calls.md) gives the uncapped geometric threshold for a gain over free access to a single-bit encoding. On a zero endpoint the absorbing loss tends to zero while the gain stays positive.

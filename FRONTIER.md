@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:13 UTC · One trajectory for all the reference splits
+
+[The reference split test](branches/one-physical-turn-with-many-reference-splits.md) leaves arbitrary alternating schedules open. A coherent choice between idle and full transmission can have zero spread. At active weight $p$ its absolute shifted potential still increases by $p$. A single exchange in two copies carries only its own sign, restricting attempts to combine reference choices.
+
 ## December 15, 11:09 UTC · What the receiving image buys
 
 [The cyclic bound](branches/counting-forward-calls-with-cyclic-column-phases.md#what-the-hint-gives) uses the receiving image to clear the marked output coherently, also for a plain permutation. A mark independent of the permutation still gives a perfect verification flag on a basis input. The missing operation is disposing of the unknown successful image while repeated attempts interfere.
