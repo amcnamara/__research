@@ -1,5 +1,7 @@
 # How many independent copies change a moving wire?
 
+[Keeping the wire bounded](a-fixed-quantum-wire-over-many-separable-memories.md) gives uniform continuity for repeated separable inputs without a perfect common bit, even with different entangled priors.
+
 Fix a finite bipartite density $`\rho`$ with no nonconstant bit available with perfect agreement by local measurements alone. Write $`a,b`$ for its two faithful marginals after support restriction, and $`\tau=a\otimes b`$. Give the two sites $n$ independent copies. Use the [two descriptions of a moving register](the-sharp-cost-of-moving-a-register-between-correlated-memories.md) with local operations joint across all copies, and arbitrary finite entangled priors independent of the physical inputs. The two descriptions $`W,Y`$ may use different priors. Let
 ```math
  e^2=\mathrm{Tr}(\rho^{\otimes n}(W-Y)^\dagger(W-Y)),\qquad

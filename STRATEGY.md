@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 11:37 UTC · Keep the two Schmidt weights through restriction
+
+[Use the geometric coefficient](branches/a-fixed-quantum-wire-over-many-separable-memories.md#which-prior-appears-in-each-sum) on the two adjoint sums together. The bounded wire controls the opposite order. For a separable input restrict to a single edge of the graph joining overlapping local vectors. Pair the two resulting singleton estimates before paying for the other degrees.
+
 ## December 15, 11:35 UTC · Time a callable parity reader on its forced histories
 
 [Callable parity checks](branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) must keep the history, polarity, timeout flag and every other work register in the inverse. A fair fallback kills a delayed history in the clean amplitude. Taking a direct projection against the forced masks prices their probability once.

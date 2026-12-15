@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 885. [Separable inputs with a fixed wire](../branches/a-fixed-quantum-wire-over-many-separable-memories.md), [two priors](../experiments/a_qubit_across_nonorthogonal_product_memories.py), [alternating overlap path](../experiments/conditioning_on_one_overlap_edge_of_two_separable_memories.py), [Lean weights](../lean/TwoPriorsAtOneWire.lean). The transfer is uniform in the number of copies.
+
 [Callable parity checks](../branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) test [the timed circuit](../experiments/undoing_a_slow_reader_on_the_forced_history_distribution.py) and [a single viable word](../experiments/a_tight_delay_on_every_live_singleton.py). [Lean clock inequalities](../lean/StoppingAForcedParityReader.lean). Family 947.
 
 Family 947. [Generate the conserved space of a ternary tour](../branches/generating-the-ternary-circulation-space-after-permuting-distant-heads.md) after a nontrivial permutation of widely separated heads.

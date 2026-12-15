@@ -17572,3 +17572,9 @@ lean/StoppingAForcedParityReader.lean	947
 experiments/a_tight_delay_on_every_live_singleton.py	947
 decision/what-a-delayed-reply-costs-on-a-forced-public-history	947
 passage/3c397840ab19382b	947
+branches/a-fixed-quantum-wire-over-many-separable-memories.md	885
+experiments/a_qubit_across_nonorthogonal_product_memories.py	885
+lean/TwoPriorsAtOneWire.lean	885
+experiments/conditioning_on_one_overlap_edge_of_two_separable_memories.py	885
+decision/moving-one-qubit-across-many-independent-correlated-inputs	885
+passage/95587992e5d3fe80	885

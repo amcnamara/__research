@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 11:37 UTC · Where a product decomposition is needed
+
+[Removing the wire](branches/a-fixed-quantum-wire-over-many-separable-memories.md) allows the geometric estimate even on entangled physical inputs. At unit complex correlation without a perfect common bit, extending the fixed-qubit conclusion to an entangled physical density still needs a replacement for the single-edge restrictions.
+
 ## December 15, 11:35 UTC · Time a callable parity reader on its forced histories
 
 [Callable parity checks](branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) still require a callable predictor. With a mandatory first tick, the deterministic cap $T$ can cost signed correlation $`(B-1)/T`$ for conditional budget $B$. This bound is sharp in the clean table test. It does not cover passive access.

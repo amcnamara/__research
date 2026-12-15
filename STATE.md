@@ -1,5 +1,9 @@
 # Research state
 
+## December 15, 11:37 UTC · Bounded transfer on repeated separable memories
+
+[A fixed wire](branches/a-fixed-quantum-wire-over-many-separable-memories.md) on any number of copies of a finite separable input without a perfect common bit converts true vector error $e$ to independent squared error $`O_{\rho,m}(e^{1/4}(1+\log(1/e))^{5/4})`$. The two prior entangled states may have arbitrary finite sizes. This rules out a qubit compression retaining constant separation in the earlier binary experiment.
+
 ## December 15, 11:35 UTC · Time a callable parity reader on its forced histories
 
 [Callable parity checks](branches/what-a-delayed-reply-costs-on-a-forced-public-history.md) preserve verified extraction when every singleton reply is wrong and favorable answers take the longest. The delayed three-word table uses 99.38 percent of the signed loss allowance. Its unconditional verified probability exceeds 0.20474, even with zero among the labels.
