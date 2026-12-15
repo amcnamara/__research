@@ -1,0 +1,13 @@
+{
+  "id": "balanced-late-slots",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Bound a weighted sum of signed answers by the mean squared answers and combine two nonnegative conditional costs by Cauchy–Schwarz without balancing each conditional pair.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-a-late-activation-on-a-fixed-population-of-both-signs",
+    "captured_at": "2026-12-15T09:29:26+00:00",
+    "head": "f2c8c47e83c76bb0da178e550c5158dff6da99ff"
+  }
+}
