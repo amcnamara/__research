@@ -17732,3 +17732,9 @@ experiments/isolating_all_ternary_readings_that_miss_a_value_on_short_and_long_l
 branches/which-affine-readings-on-a-ternary-cycle-can-miss-a-colour.md	947
 decision/refuting-a-missing-colour-inside-the-full-ternary-affine-hull	947
 passage/89d85f03e92bc0c1	947
+branches/recovering-in-the-requested-one-hot-bucket.md	947
+experiments/one_hot_hashes_at_a_given_right_side.py	947
+lean/OneHotHashTransfer.lean	947
+experiments/check_bucket_occupancy_for_regular_triples.py	947
+decision/recovering-a-word-in-the-same-random-bucket-of-one-hot-triples	947
+passage/daaf1e9ac72638ce	947

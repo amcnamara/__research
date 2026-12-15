@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 15, 12:13 UTC · One survivor versus the entire requested list
+
+[The same-bucket transfer](branches/recovering-in-the-requested-one-hot-bucket.md) gets one verified output on average. Repeating on a right side where every attempt fails is ineffective. Test whether random sums of fresh equations, guessed right sides and within-triple permutations change that guarantee on the same binary source. Count all extra calls and compare uniform and planted failures separately.
+
 ## December 15, 12:13 UTC · A missing affine colour on the short and long cycle
 
 [A missing affine colour on the short and long cycle](branches/which-affine-readings-on-a-ternary-cycle-can-miss-a-colour.md) covers exterior requests on the ordered short and long cycle. Six cells give exceptional affine directions, all resolved by the cubic test. A separate test is needed for interior colour requests or several simultaneous readings.

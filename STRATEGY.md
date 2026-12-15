@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 15, 12:13 UTC · Test the hash even on an easy source
+
+[One literal per triple](branches/recovering-in-the-requested-one-hot-bucket.md) makes ordinary witness choice immediate. An aggregate reader would decode independent binary equations on that same word space. Shorter challenges require hiding the omitted target rows, while longer ones already imply them. The fourth moment uses $21$ additive quadruples per triple and keeps the transfer cost independent of the number of widths.
+
 ## December 15, 12:13 UTC · A missing affine colour on the short and long cycle
 
 Use [A missing affine colour on the short and long cycle](branches/which-affine-readings-on-a-ternary-cycle-can-miss-a-colour.md) before trying to extract a proof obstruction from a full affine hull on the two-step cycle. Two nonadjacent repeated types allow a sum-preserving pair of free jumps. Two disjoint repetitions force every missed functional to depend only on the flux.
