@@ -1,0 +1,13 @@
+{
+  "id": "composing-a-missing-colour-pair",
+  "family": "bounded-occurrence-sat",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem splice {S : Set (MvPolynomial σ K)} {x y z u v : MvPolynomial σ K}\n    (hx : Aff x) (hy : Aff y) (hz : Aff z) (hu : Aff u) (hv : Aff v)\n    (row : Der S 3 (y+u+v-1))\n    (a : Der S 3 (x*y) ∨ Der S 3 (y*z))\n    (b : Der S 3 (x*u) ∨ Der S 3 (u*z))\n    (c : Der S 3 (x*v) ∨ Der S 3 (v*z)) : Der S 3 (x*z)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/detecting-a-missing-terminal-pair-by-ternary-polynomial-calculus",
+    "captured_at": "2026-12-15T09:49:47+00:00",
+    "head": "f3f6313652974a0588f5f8ef12494d869a4cecea"
+  }
+}
