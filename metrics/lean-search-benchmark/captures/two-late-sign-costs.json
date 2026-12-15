@@ -1,0 +1,13 @@
+{
+  "id": "two-late-sign-costs",
+  "family": "bounded-occurrence-sat",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "In a two-sign advisory quantum query problem prove a paired Gram cancellation under the same sign and opposite signs, including appended inverse histories and reciprocal weights. Verify the numerical estimate 5/4096 + 2*33*256/2^23 < 1/256 and the entropy conversion from (3/8)-(4/7)^2/2-(4/7)/16 > .7/4.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/bounding-both-signs-of-a-coherent-late-query-with-retained-memory",
+    "captured_at": "2026-12-15T09:07:03+00:00",
+    "head": "e6416c15e9ba4b3d256489503a47dfa233f81bbd"
+  }
+}
