@@ -60,7 +60,7 @@ theorem run_succ (S D : Schedule) (rule : Rule) (p : Source) (i : ℕ) :
     run S D rule p (i+1) = step S D rule (p,i,run S D rule p i) := rfl
 
 theorem invariant (pos : 0<S p.1) (D : Schedule) (rule : Rule) (i : ℕ) :
-    Inv p (Safe S D rule) i (run S D rule p i) := by
+    Inv p (SafeAt S D rule p) i (run S D rule p i) := by
   induction i with
   | zero =>
     rw [run_zero]
@@ -85,7 +85,7 @@ theorem stopped (pos : 0<S p.1) (D : Schedule) (rule : Rule) :
 theorem request_trace (pos : 0<S p.1) (ask : due S D rule p i = true) :
     i < p.1.choose 2 ∧
     ∃ h r g, (issue S D p (run S D rule p i).2.1).2.1 = (p,h,r,g) ∧
-      Ready (S p.1) (D p.1) p h r g ∧ (Safe S D rule → Live p [] → Live p h) := by
+      Ready (S p.1) (D p.1) p h r g ∧ (SafeAt S D rule p → Live p [] → Live p h) := by
   obtain ⟨go,send⟩ := Bool.and_eq_true _ _ |>.mp ask
   have inv := invariant (p:=p) pos D rule i
   have len := inv.current go
@@ -97,12 +97,16 @@ theorem verified (pos : 0<S p.1) (D : Schedule) (rule : Rule) :
     Checked p (solve S D rule p) :=
   (invariant (p:=p) pos D rule (fuel p)).checked
 
-theorem succeeds (pos : 0<S p.1) (safe : Safe S D rule) (yes : ∃ w, Good p w) :
+theorem succeeds_at (pos : 0<S p.1) (safe : SafeAt S D rule p) (yes : ∃ w, Good p w) :
     ∃ w ∈ solve S D rule p, Good p w := by
   have i := invariant (p:=p) pos D rule (fuel p)
   obtain ⟨w,hw⟩ := List.exists_mem_of_ne_nil _ (i.found safe (live_start.mpr yes)
     (stopped pos D rule))
   exact ⟨w,hw,i.checked.2 w hw⟩
+
+theorem succeeds (pos : 0<S p.1) (safe : Safe S D rule) (yes : ∃ w, Good p w) :
+    ∃ w ∈ solve S D rule p, Good p w :=
+  succeeds_at pos (safe p) yes
 
 theorem rejects (pos : 0<S p.1) (D : Schedule) (rule : Rule)
     (no : ¬∃ w, Good p w) : solve S D rule p = [] := by

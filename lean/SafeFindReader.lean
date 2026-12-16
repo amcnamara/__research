@@ -72,20 +72,28 @@ theorem reader_code {display : Display} (hd : Prog display) (c : Machine.Table) 
     Prog (reader display c clock) :=
   parse.program (Prog.left (Prog.left Prog.same)) (Prog.seq (Machine.call_code c clock) hd)
 
-def Answers (S D : Schedule) (display : Display) (c : Machine.Table) (clock : Bound) :=
-  ∀ p h r g, Ready (S p.1) (D p.1) p h r g → Live p h →
+def AnswersAt (S D : Schedule) (display : Display) (c : Machine.Table) (clock : Bound)
+    (p : Source) :=
+  ∀ h r g, Ready (S p.1) (D p.1) p h r g → Live p h →
     let tape := display (p,h,r,g)
     ∃ t b, t ≤ clock.eval tape.length ∧ (Machine.run c tape t).1 = 0 ∧
       (Machine.run c tape t).2.2 = serialize (b : Ban) ∧ b.1 ∈ g ∧ Avoid p h b
 
-theorem safe_reader {S D : Schedule} {display : Display} {c : Machine.Table} {clock : Bound}
-    (hyp : Answers S D display c clock) : Safe S D (reader display c clock) := by
-  intro p h r g ready live
-  obtain ⟨t,b,cap,halt,read,mem,sound⟩ := hyp p h r g ready live
+def Answers (S D : Schedule) (display : Display) (c : Machine.Table) (clock : Bound) :=
+  ∀ p, AnswersAt S D display c clock p
+
+theorem safe_at {p : Source} {S D : Schedule} {display : Display} {c : Machine.Table} {clock : Bound}
+    (hyp : AnswersAt S D display c clock p) : SafeAt S D (reader display c clock) p := by
+  intro h r g ready live
+  obtain ⟨t,b,cap,halt,read,mem,sound⟩ := hyp h r g ready live
   exact ⟨b, by
     unfold reader
     rw [Machine.response _ _ _ cap halt,read]
     exact parse_ok (ready.full mem).1,mem,sound⟩
+
+theorem safe_reader {S D : Schedule} {display : Display} {c : Machine.Table} {clock : Bound}
+    (hyp : Answers S D display c clock) : Safe S D (reader display c clock) :=
+  fun p => safe_at (hyp p)
 
 /-- The clock and code are fixed before the source. No constraint is
 placed on the machine's behaviour off the live domain. -/

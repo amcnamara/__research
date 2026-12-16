@@ -12,22 +12,22 @@ variable {p : Source} {h : History} {S D : Schedule} {rule : Rule}
 
 theorem answered {r : Bank} {g : Graph}
     (q : Ready (S p.1) (D p.1) p h r g) :
-    Progress p h (Safe S D rule) (validate g (rule (p,h,r,g)),[]) := by
+    Progress p h (SafeAt S D rule p) (validate g (rule (p,h,r,g)),[]) := by
   rcases validate_cases g (rule (p,h,r,g)) with ⟨none,bad⟩|⟨b,out,mem,test⟩
   · refine Or.inl ⟨none,by simp [Checked],?_⟩
     intro safe yes
-    obtain ⟨b,hb,he,_⟩ := safe p h r g q yes
+    obtain ⟨b,hb,he,_⟩ := safe h r g q yes
     exact (bad ⟨b,hb,he⟩).elim
   · refine Or.inr ⟨b,by rw [test],q.full mem,?_⟩
     intro safe yes
-    obtain ⟨a,ha,_,ok⟩ := safe p h r g q yes
+    obtain ⟨a,ha,_,ok⟩ := safe h r g q yes
     have e : b = a := by simpa using out.symm.trans ha
     exact e.symm ▸ ok.keep yes
 
 theorem progress (pos : 0<S p.1) (ok : Legal p.1 h) :
-    Progress p h (Safe S D rule) (move S D rule p h) := by
+    Progress p h (SafeAt S D rule p) (move S D rule p h) := by
   unfold move act
-  rcases proper (y:=Safe S D rule) S D pos ok with ⟨ask,r,g,hq,q⟩|⟨halt,hc⟩
+  rcases proper (y:=SafeAt S D rule p) S D pos ok with ⟨ask,r,g,hq,q⟩|⟨halt,hc⟩
   · rw [if_pos ask,hq]
     exact answered q
   · rw [halt,if_neg (by decide)]

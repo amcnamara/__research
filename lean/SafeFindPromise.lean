@@ -23,9 +23,11 @@ def Avoid (p : Source) (h : History) (b : Ban) : Prop :=
   ∀ w, Target p h w → (∀ z, Target p h z → observe z b.1 = observe w b.1) →
     observe w b.1 ≠ b.2
 
-def Safe (S D : Schedule) (rule : Rule) : Prop :=
-  ∀ p h r g, Ready (S p.1) (D p.1) p h r g → Live p h →
+def SafeAt (S D : Schedule) (rule : Rule) (p : Source) : Prop :=
+  ∀ h r g, Ready (S p.1) (D p.1) p h r g → Live p h →
     ∃ b, rule (p,h,r,g) = [b] ∧ b.1 ∈ g ∧ Avoid p h b
+
+def Safe (S D : Schedule) (rule : Rule) := ∀ p, SafeAt S D rule p
 
 /-- Length zero is also the output on timeout. Any extra ban,
 ineligible address, reversed edge or repeated pair leads to rejection. -/
