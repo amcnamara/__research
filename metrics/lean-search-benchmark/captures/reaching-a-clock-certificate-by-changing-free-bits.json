@@ -1,0 +1,13 @@
+{
+  "id": "reaching-a-clock-certificate-by-changing-free-bits",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let proofs c be selected by a deterministic map from masks. Validity for each c is a subcube of masks. Assume that the selector hits every output on every subcube with at least k free bits. A valid proof excludes its fixed pattern from the current predicted response. The verifier emits that pattern when selected and the shorter prediction rejects. Show that a proof on any k-free subcube forces a disagreement after changing only uncited bits, and bound the number of masks admitting proofs under agreement by the number of certificates times 2^k.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T03:40:18+00:00",
+    "head": "b0bf0dd2973d7023cfddf6730fb696633b8b8a51"
+  }
+}
