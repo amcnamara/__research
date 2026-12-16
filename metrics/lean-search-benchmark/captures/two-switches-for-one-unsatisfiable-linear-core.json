@@ -1,0 +1,13 @@
+{
+  "id": "two-switches-for-one-unsatisfiable-linear-core",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Lean goal. Given three old Boolean literals p,q,r in a deleted clause, two private wires and two mode bits, prove the four distinct triple clauses imply both modes false if the old clause fails. In the polynomial ring over an arbitrary field, setting modes to one and the wires to 1-r and 1-p should map the four resulting violation indicators to two copies of the old one plus two field polynomials, without degree increase. Use this to carry high-degree negative examples through the permission projection.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T06:21:50+00:00",
+    "head": "f7ef2a8d22289c629cbf29372c94fa72be70c2d9"
+  }
+}
