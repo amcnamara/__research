@@ -18476,3 +18476,9 @@ lean/SafeFindLoop.lean	947
 lean/SafeFindSearch.lean	947
 lean/PublicMajorityCollision.lean	947
 lean/TwoInputSlotsAtASharedGate.lean	040
+branches/choosing-a-parity-by-compressing-the-local-clause-tables.md	947
+branches/why-a-short-certificate-can-reject-every-corrected-cut.md	947
+lean/SafeFindClock.lean	947
+lean/SafeFindClockCost.lean	947
+lean/SafeFindReader.lean	947
+lean/SafeFindSerialize.lean	947
