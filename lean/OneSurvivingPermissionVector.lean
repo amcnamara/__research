@@ -152,6 +152,35 @@ theorem avoid_all (T : Y → Finset I) (U : Space I) (y : Y) {v : ℕ}
 end
 
 /-- Resolve both ranges of excess rank uniformly in the direction dimension. -/
+theorem section_target [Fintype Y] [DecidableEq Y]
+    (W : Space I) (T : Y → Finset I) (y : Y) {v : ℕ}
+    (hv : 136 ≤ v) (size : Fintype.card Y = 2 ^ v)
+    (sep : ∀ z, z ≠ y → (v - 1).choose 2 ≤ #(T z \ T y))
+    (G : Finset I) (cost : #G ≤ 7 * ((v + 2) / 3)) (off : G ⊆ (T y)ᶜ)
+    (hit : ∀ z, z ≠ y → ∃ i ∈ G, i ∈ T z)
+    {k : ℕ} (have_rank : k ≤ seen W (T y))
+    (room : seen W (T y) + seen W (T y)ᶜ + 28*k ≤
+         dim W + 28*seen W (T y) + 28) :
+    ∃ U ≤ W, dim U = k ∧ ∃ x, uniqueOn T x U y := by
+  obtain ⟨V, vw, dv, inj, spill⟩ := lift W (T y)
+  have enough : k ≤ dim V := by omega
+  by_cases cap : k + #G ≤ dim V
+  · obtain ⟨U, le, d, w⟩ := guarded T V y inj G cap off hit
+    exact ⟨U, le.trans vw, d, w⟩
+  obtain ⟨U, le, d, bound⟩ := low_spill V (T y)ᶜ enough
+  refine ⟨U, le.trans vw, d, avoid_all T U y (kills V _ inj le) size ?_⟩
+  intro z ne
+  have small : seen U (T y)ᶜ ≤ 63 * (v + 2) + 1 := by omega
+  have pairs : 64 * v + 127 ≤ (v - 1).choose 2 := by
+    rw [Nat.choose_two_right]
+    have h : 2 * (64 * v + 127) ≤ (v - 1) * (v - 1 - 1) := by
+      have a : v - 1 + 1 = v := by omega
+      have b : v - 1 - 1 + 2 = v := by omega
+      nlinarith [Nat.mul_le_mul (show 135 ≤ v - 1 by omega)
+        (show 134 ≤ v - 1 - 1 by omega)]
+    omega
+  exact le_trans (by omega) (sep z ne)
+
 theorem section_of_ranks [Fintype Y] [DecidableEq Y]
     (W : Space I) (T : Y → Finset I) (y : Y) {v : ℕ}
     (hv : 136 ≤ v) (size : Fintype.card Y = 2 ^ v)
@@ -160,25 +189,9 @@ theorem section_of_ranks [Fintype Y] [DecidableEq Y]
     (hit : ∀ z, z ≠ y → ∃ i ∈ G, i ∈ T z)
     (choice : 5 * dim W + 2 * seen W (T y)ᶜ ≤ 54 * seen W (T y)) :
     ∃ U ≤ W, dim U = (dim W + 7) / 8 ∧ ∃ x, uniqueOn T x U y := by
-  obtain ⟨V, vw, dv, inj, spill⟩ := lift W (T y)
-  let k := (dim W + 7) / 8
-  have enough : k ≤ dim V := by unfold k; omega
-  by_cases cap : k + #G ≤ dim V
-  · obtain ⟨U, le, d, w⟩ := guarded T V y inj G cap off hit
-    exact ⟨U, le.trans vw, d, w⟩
-  obtain ⟨U, le, d, bound⟩ := low_spill V (T y)ᶜ enough
-  refine ⟨U, le.trans vw, d, avoid_all T U y (kills V _ inj le) size ?_⟩
-  intro z ne
-  have small : seen U (T y)ᶜ ≤ 63 * (v + 2) := by unfold k at *; omega
-  have pairs : 64 * v + 126 ≤ (v - 1).choose 2 := by
-    rw [Nat.choose_two_right]
-    have h : 2 * (64 * v + 126) ≤ (v - 1) * (v - 1 - 1) := by
-      have a : v - 1 + 1 = v := by omega
-      have b : v - 1 - 1 + 2 = v := by omega
-      nlinarith [Nat.mul_le_mul (show 135 ≤ v - 1 by omega)
-        (show 134 ≤ v - 1 - 1 by omega)]
-    omega
-  exact le_trans (by omega) (sep z ne)
+  have full := seen_subadd W (T y) (T y)ᶜ
+  rw [union_compl, seen_univ] at full
+  exact section_target W T y hv size sep G cost off hit (by omega) (by omega)
 
 #print axioms section_of_ranks
 

@@ -310,13 +310,13 @@ theorem preserving (D : Z → Y → Y) (perm : ∀ z, Function.Bijective (D z)) 
 /-- T chooses each label a fraction 1/8 of the time. For each fixed
 noise seed D permutes the assignments. Over the seeds old labels survive
 with probability 1/27 and every other label appears at least twice as often. -/
-theorem rank_choice [Nonempty Y] [Nonempty Z]
+theorem rank_mean [Nonempty Z]
     (W : Space I) (T : Y → Finset I) (D : Z → Y → Y)
     (perm : ∀ z, Function.Bijective (D z))
     (uniform : ∀ i, 8 * visits T i = Fintype.card Y)
     (low : ∀ y i, i ∈ T y → 27 * visits (fun z => T (D z y)) i = Fintype.card Z)
     (high : ∀ y i, i ∈ (T y)ᶜ → 2 * Fintype.card Z ≤ 27 * visits (fun z => T (D z y)) i) :
-    ∃ y, 5 * dim W + 2 * seen W (T y)ᶜ ≤ 54 * seen W (T y) := by
+    (∑ y, (5 * dim W + 2 * seen W (T y)ᶜ)) ≤ ∑ y, 54 * seen W (T y) := by
   obtain ⟨B, _, ind, sz⟩ := basis W univ
   rw [seen_univ] at sz
   have h := sum_le_sum (s := univ) fun y _ =>
@@ -329,10 +329,19 @@ theorem rank_choice [Nonempty Y] [Nonempty Z]
     linarith only [h]
   have count : 8 * (∑ y, #(B ∩ T y)) = Fintype.card Y * dim W := by
     rw [visits_total, mul_sum, sum_const_nat (fun i _ => uniform i), sz, mul_comm]
+  simp only [sum_add_distrib, ← mul_sum, sum_const, card_univ, smul_eq_mul]
+  linarith only [bound, count]
+
+theorem rank_choice [Nonempty Y] [Nonempty Z]
+    (W : Space I) (T : Y → Finset I) (D : Z → Y → Y)
+    (perm : ∀ z, Function.Bijective (D z))
+    (uniform : ∀ i, 8 * visits T i = Fintype.card Y)
+    (low : ∀ y i, i ∈ T y → 27 * visits (fun z => T (D z y)) i = Fintype.card Z)
+    (high : ∀ y i, i ∈ (T y)ᶜ → 2 * Fintype.card Z ≤ 27 * visits (fun z => T (D z y)) i) :
+    ∃ y, 5 * dim W + 2 * seen W (T y)ᶜ ≤ 54 * seen W (T y) := by
   by_contra! bad
   have lt := sum_lt_sum_of_nonempty (s := univ) univ_nonempty (fun y _ => bad y)
-  simp only [sum_add_distrib, ← mul_sum, sum_const, card_univ, smul_eq_mul] at lt
-  linarith only [bound, count, lt]
+  exact Nat.not_lt_of_le (rank_mean W T D perm uniform low high) lt
 
 end Counts
 
