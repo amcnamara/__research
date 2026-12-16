@@ -1,0 +1,13 @@
+{
+  "id": "mirrored-output-dimensions-in-a-public-two-word-choice",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Each source bit affords two positions in opposite order. For i:Fin m and x i:Bool put t = 2*i + (x i).toNat, giving sizes indexed by t and 4*m-1-t. In Lean finite sums, if a map into the two positions at another y is injective and sends every source index to a weakly larger size index, show x=y. This is a one-way injection, with no reverse map supplied or assumed to obey the same rule.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T03:46:17+00:00",
+    "head": "37355a4ac2f2e4488df50ad7b739dd10845064c3"
+  }
+}
