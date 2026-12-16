@@ -1,0 +1,13 @@
+{
+  "id": "simultaneous-robust-vote-policies-on-a-common-set",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let f : (I → Bool) → Bool. Suppose that for every vote vector f chooses a bit supported by more than t members of A, and similarly for B. Prove 2*t < (A ∩ B).card. Then any forced query wrong for ≤ t members of U requires at least U.card / t forced rows to cover U if every reader has two rows where its outputs agree at opposite labels.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T02:24:22+00:00",
+    "head": "bc08b2929167932eeff39a7c54e20f0b58f5bff0"
+  }
+}
