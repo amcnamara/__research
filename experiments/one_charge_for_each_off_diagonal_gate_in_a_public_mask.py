@@ -70,9 +70,13 @@ def bound(N,r,q,ell,J,b):
     M = comb(N,r)
     Y = numbers(n,r)
     P = numbers(n,r-1)
-    short = neighbourhood(P,max(0,J-1)*b)
-    long = neighbourhood(P,J*b)
-    scores = [-x+ell*(y+((1<<J)-1)*z) for x,y,z in zip(Y,long,short,strict=True)]
+    # The empty subset of the controls charges all q endpoints. An
+    # unchanged varying cell leaves the ordinary parity contribution.
+    scores = [-x+q*abs(y) for x,y in zip(Y,P,strict=True)]
+    for s in range(1,J+1):
+        cost = ell*comb(J,s)
+        for w,x in enumerate(neighbourhood(P,s*b)):
+            scores[w] += cost*x
     for j in range(2,q+1):
         cost = comb(q,j)<<J
         for w,x in enumerate(neighbourhood(numbers(n,r-j),J*b)):
