@@ -1,0 +1,13 @@
+{
+  "id": "the-shared-proofs-that-survive-a-monotone-restriction",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For D : DAG I Z with negative predicate Y : Z → Prop, write Live D Y g z := Cert D z (fun i => somewhere Y (D.val i)) g. Given a restricted input set with positive top x, a negative y on it accepted by D, and transfer of Live from y to x, derive one supported proof at x. Alternatively assume each true signal at x is unaffected on at least one of two negative probes with disjoint exceptional sites. Can both escapes be derived directly on shared names, and can a paired opposite sign feeding an AND be bypassed in both the original and the pruned circuit?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T01:59:47+00:00",
+    "head": "b048057fb45066be111f37df8101b57e37bcf5c1"
+  }
+}
