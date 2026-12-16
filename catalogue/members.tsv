@@ -18798,3 +18798,13 @@ experiments/forced_prefix_answers_without_private_witness_recovery.py	947
 branches/forced-prefix-answers-without-private-witness-recovery.md	947
 decision/forced-prefix-answers-without-private-witness-recovery	947
 passage/54730bb0183c118f	947
+branches/when-all-proper-sets-of-clocked-runs-miss-the-same-error.md	2245
+branches/what-it-costs-to-replay-an-accepted-proof-on-its-own-case.md	2245
+lean/FullFrozenCycle.lean	2245
+lean/FrozenDiagonalCases.lean	2245
+experiments/check_only_the_full_frozen_cycle_triggers.py	2245
+experiments/check_replaying_the_validating_case_of_a_frozen_proof.py	2245
+decision/dec16-rare-clock-errors	2245
+decision/dec16-clock-cycle	2245
+decision/forcing-an-ordinary-error-on-the-actual-frozen-column	2245
+passage/41f6c5113a322b1f	2245

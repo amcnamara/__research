@@ -1,5 +1,11 @@
 # Research frontier
 
+## December 16, 04:43 UTC · One selected rejection beyond the exact linear clock
+
+**CLOCK · r1860.** For $`k\ge2`$ give a reason that an ordinary predictor on the [selected-member inputs](branches/why-the-frozen-test-must-be-allowed-to-select-a-member.md) must either err or admit a fitting indexed rejection proof on one actual member. For the [block criterion](branches/crossing-the-last-tape-writes-on-a-frozen-column.md) price the circuits and raw data at their own padded lengths. Names for arbitrary oracle answers do not supply ordinary transition equations.
+
+Reopen the common-proof argument only with a way past the single movable defect in the [diagonal case](branches/what-it-costs-to-replay-an-accepted-proof-on-its-own-case.md#why-the-original-bound-still-matters). The [uncited-position](branches/which-input-bits-a-proof-of-rejection-must-use.md) and [adaptive-read](branches/reading-the-actual-input-at-every-line-of-a-clock-proof.md) bounds can force a discrepancy from enough proofs. [An ordinary program](branches/why-an-almost-always-zero-answer-does-not-yield-a-short-proof.md) shows that correct answers on every selected shorter word, constant main truths and agreement on almost all masks do not supply that density.
+
 ## December 16, 04:37 UTC · The joint public calculation remains available
 
 **MISS · r1861.** Keep the [separated reader bound](branches/forced-prefix-answers-without-private-witness-recovery.md) scoped to a bounded transcript followed by affine tests. Reopen a transfer to arbitrary readers only if their *joint* computation on the two public inputs can be limited in a way that survives the direct equality control.

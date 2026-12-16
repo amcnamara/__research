@@ -1,5 +1,29 @@
 # Iteration ledger
 
+December 16, 04:43 UTC · Family 2245, CLOCK, ca37, r1860 epoch one. [At the unit deadline](../branches/an-actual-error-at-the-last-address-of-the-frozen-column.md) every ordinary predictor errs. A program with a larger exponent solves those lookup tests. For a general clock [one signed proof](../branches/which-signed-response-patterns-a-frozen-program-must-hide.md) can force a real error with the same verifier. The [last-write price](../branches/crossing-the-last-tape-writes-on-a-frozen-column.md) uses at most $`3H-2`$ reports per tape for $H$ blocks before splitting initial data. [Selection](../branches/why-the-frozen-test-must-be-allowed-to-select-a-member.md) bypasses the common torus example. [A zero main truth](../branches/why-an-almost-always-zero-answer-does-not-yield-a-short-proof.md) can coexist with rare errors and exponentially few masks admitting any proof. [Every proper projection can pass](../branches/when-all-proper-sets-of-clocked-runs-miss-the-same-error.md) before one complete offer fails. The [same-case replay](../branches/what-it-costs-to-replay-an-accepted-proof-on-its-own-case.md) keeps all assumed checker inputs fixed and exceeds the old budget. The unrestricted trigger remains unproved. Neither class objective changed.
+
+**Verification.** The three-hour boundary included the last proof's Lean and executable checks. Its handwritten argument landed at 04:40:55. A clean archive of `6a810c09a` passed all eleven linked Python checks and ten Lean files from 04:41:21 to 04:41:42. The 31 distinct axiom reports used only subsets of `propext`, `Classical.choice` and `Quot.sound`. Checks cover the logical, counting and indexing lemmas specified in the notes. The asymptotic machine implementations, construction of local proofs and time charges remain handwritten. For a replay from that tree use Lean 4.19.0, with `MATH` pointing to a matching Lake workspace using mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
+
+```sh
+set -e
+work=$(mktemp -d)
+for name in FrozenColumnDefect MovingDefectAtAClockedRead LastWriteAcrossClockBlocks FrozenAddressWindows FrozenSignedResponses RareFrozenResponse FullFrozenCycle FrozenDiagonalCases
+do
+  LEAN_PATH="$work" lean +leanprover/lean4:v4.19.0 --trust=0 -DwarningAsError=true -o "$work/$name.olean" "lean/$name.lean"
+done
+for name in FrozenSubcube AdaptiveFrozenFaces
+do
+  src="$PWD/lean/$name.lean"
+  (cd "$MATH" && lake env lean --trust=0 -DwarningAsError=true "$src")
+done
+for name in smaller_defects_on_the_frozen_column selecting_a_member_on_the_frozen_column persistence_from_compact_clock_records clock_blocks_on_original_reads frozen_column_after_last_address signed_answers_on_the_same_frozen_words free_bits_in_a_frozen_signed_proof adaptive_clock_proof_faces rare_errors_on_both_frozen_questions only_the_full_frozen_cycle_triggers replaying_the_validating_case_of_a_frozen_proof
+do
+  python3 -B "experiments/check_$name.py"
+done
+```
+
+**Cost and prior.** From claim at 01:39:43 through 04:43 UTC the question was protected for about 183 minutes. About 170–178 active minutes including verification and roughly 12–16 minutes of archive and literature comparison, all estimates. Calibration and its receipt took 82 seconds from the first checkpoint. The remaining time was on CLOCK without reassignment. No wait for another assignment or approval. Opening and reading took 82 seconds before the claim. Several context recoveries interrupted work for unmeasured periods. Tests and publication overlapped research. The repeated Markdown sweeps took roughly 10–12 seconds each, one literature call blocked for about 31 seconds, and signing and checking live pushes usually took 3–4 seconds each. Exact cumulative blocking time and longest uninterrupted computation are unknown. [Williams and Krajíček](../branches/when-a-shorter-question-finds-a-real-error-on-the-same-clock.md#extracting-the-error) prompted testing a defect on a full shorter input. [Bounded consistency](../branches/what-it-costs-to-replay-an-accepted-proof-on-its-own-case.md#prior-and-evidence) prompted the adversarial test of changing the checker in a replay. Priority is open. No independent full proof review is claimed.
+
 December 16, 04:37 UTC · Family 947, MISS, 7f81, same r1861. [The final transfer](../branches/forced-prefix-answers-without-private-witness-recovery.md) at `e29648913` removes the private projection requirement for separated readers. Signed `5677b3359` checks 224 full returns including 48 changes of private argument. Joint equality bypasses the communication cap. The combined archive at `c85a425d3` passed 13 earlier programs and 35 component declarations. The general public lower bound remains open.
 
 December 16, 04:27 UTC · Family 947, MISS, 7f81, r1861 epoch one. [Prefix voting](../branches/covering-a-public-reader-list-on-one-sat-prefix-tree.md) has a [history-only limit](../branches/when-a-public-vote-policy-needs-the-clause-table-again.md). [Index deletion](../branches/deleting-the-least-supported-public-witness-index.md) and [balanced errors](../branches/balanced-forced-answers-against-every-public-reader-at-once.md) improve the conditional support to logarithmic. [Modular readers](../branches/one-public-program-against-each-single-prime-reader.md) admit a public mixed-prime shortcut. [Parallel lists](../branches/what-changes-when-all-opposite-collisions-share-one-program.md), [slot thresholds](../branches/how-many-public-programs-can-one-reader-cover-at-once.md), [all masks](../branches/all-forced-masks-on-one-public-bucket.md) and [disjoint rows](../branches/how-many-hash-rows-can-name-an-arbitrary-sat-prefix-list.md) locate the unproved step. Clean signed replays include 384 zero-width returns, 176 with two more rows, then 52 on the list compiler. Lean checks component lemmas at trust zero. The general reader failure and both class objectives are unchanged.

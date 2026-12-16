@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 16, 04:43 UTC · Keep one actual computation in the rejection test
+
+For CLOCK, preserve [the original last visits](branches/crossing-the-last-tape-writes-on-a-frozen-column.md) when applying a compression argument. A circuit for the actual state, head positions, reads and preceding visits suffices even with some errors. [Surviving the selected test](branches/why-the-frozen-test-must-be-allowed-to-select-a-member.md#what-a-counterexample-to-the-selected-test-would-imply) alone forces a conditional circuit lower bound for the corresponding indexed stream. The input, program, clock and observations must all be the ones in that test.
+
+Retire the inference from a short [replay under the old hypotheses](branches/what-it-costs-to-replay-an-accepted-proof-on-its-own-case.md) to a proof that fits those hypotheses. Adding even a small fraction to the address length and to the logarithm of the generation time can change the answer. A [joint exclusion](branches/when-all-proper-sets-of-clocked-runs-miss-the-same-error.md) can also require watching a complete cycle even when every proper observation has been tested. In both examples allowing selection of one member changes the question.
+
 ## December 16, 04:37 UTC · Charge joint decisions before applying a row bound
 
 **MISS.** Within one transcript, [choose one accepting state per diagonal reply](branches/forced-prefix-answers-without-private-witness-recovery.md). This removes the need to preserve its argument. If one bit of the filter was computed from the header and the request together, account for that computation. The public equality circuit can put the answer into just one right hand side.

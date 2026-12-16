@@ -1,5 +1,11 @@
 # Research state
 
+## December 16, 04:43 UTC · A real discrepancy at the exact unit deadline
+
+**CLOCK remains open.** For the [fixed verifier](branches/one-fixed-verifier-that-waits-for-an-actual-error.md), every ordinary program limited to $`N+2`$ steps errs at arbitrarily large lengths on its frozen column. [Tables with the address at the end](branches/an-actual-error-at-the-last-address-of-the-frozen-column.md) force this without assuming a short proof. The same tests allow a successful program at any larger integer clock exponent.
+
+For other clocks the opposing program can itself check a [short proof of one rejection](branches/when-a-shorter-question-finds-a-real-error-on-the-same-clock.md) or [one signed exclusion](branches/which-signed-response-patterns-a-frozen-program-must-hide.md) on smaller words at their full padded lengths. A mistake there already suffices. [A cubic program](branches/what-it-costs-to-replay-an-accepted-proof-on-its-own-case.md) passes all of one such test even with the complete acceptance computations of the proof checker available as premises. The replay that would force an error changes the permitted budget. It is still open how to force a fitting proof or an error on arbitrary ordinary programs.
+
 ## December 16, 04:37 UTC · When the private witness can change
 
 **MISS.** On a [fixed equality test](branches/forced-prefix-answers-without-private-witness-recovery.md), a reader exchanging $c$ bits between header and request before $k$ affine tests on $N$ private bits avoids collisions on at most $`2^c\sum_{a=0}^{\min(k,N)}\binom Na`$ headers. Only the reply must be determined. Summing this bound over the menu gives a common adverse header when the sum is below the header count. The direct public equality algorithm still wins.
