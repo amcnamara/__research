@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16, 04:27 UTC · When can all public prefix searches succeed?
+
+**MISS · r1861.** Find a satisfiable formula where [every restart](branches/balanced-forced-answers-against-every-public-reader-at-once.md) of the fixed polynomial search fails for the proposed menu, or show how to pick a verified word on arbitrary satisfiable formulas. Allow the solver to inspect both signed trials, as in the [disjoint-row control](branches/how-many-hash-rows-can-name-an-arbitrary-sat-prefix-list.md#evidence). The [fixed program decoder](branches/what-changes-when-all-opposite-collisions-share-one-program.md) can retain a false positive at the correct count. The [mask-only version](branches/all-forced-masks-on-one-public-bucket.md) still needs to rule out a polynomial list containing the truth. The external premise $P=BQP$ would suffice for deterministic SAT given such a list, but neither alternative is proved.
+
 ## December 16, 04:23 UTC · Can sharing reduce the information needed for a proof?
 
 **SIZE · r1859, active.** The [fixed sketch](branches/seven-genuine-negatives-after-a-linear-sketch-of-the-full-sat-input.md) and [adaptive questions](branches/adaptive-parity-questions-with-a-shared-monotone-circuit-at-each-answer.md) restrict interaction with raw permissions. The [modular transfer](branches/supporting-sat-proofs-when-each-modular-test-accepts-many-residues.md) instead restricts the conditions for taking original supported signals as true. Seek a bound on this choice that tolerates arbitrary intermediate cancellations. Do not assume a proof can use only constantly many negatives. Exact Hamming weight already permits complements by monotone thresholds on each layer, and one row accepting a large set of residues can encode more than one equality.

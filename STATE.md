@@ -1,5 +1,11 @@
 # Research state
 
+## December 16, 04:27 UTC · A single adverse size for public SAT readers
+
+**MISS remains open.** The [balanced search](branches/balanced-forced-answers-against-every-public-reader-at-once.md) either returns an actual solution on YES or lists tests including a true one where each of $G$ readers gives the same answer on a constant fraction of opposite pairs. It needs $`O(\log(G+2))`$ forced positions, even with previous answers disclosed. [One row per block](branches/how-many-hash-rows-can-name-an-arbitrary-sat-prefix-list.md) keeps the same source, sign and marker. The $k$ disjoint row supports may change. Avoiding those tests gives a deterministic 3-SAT algorithm costing $`2^{O(n/k)}n^{O(1)}`$ on $n$ variables. No argument forces the failed search for arbitrary polynomial readers.
+
+With [one fixed bucket](branches/all-forced-masks-on-one-public-bucket.md), the obstruction is exactly the failure to list parallel SAT truth vectors. Even changing only raw masks at width zero suffices for that implication. A successful list would cover all tag masks and a fixed number of new affine equations using one candidate space. The [single-prime lower bound](branches/one-public-program-against-each-single-prime-reader.md) gives actual simultaneous errors for restricted readers. One public reader using both moduli wins on those inputs.
+
 ## December 16, 04:23 UTC · How much must one accepting proof reveal?
 
 **SIZE remains open.** For the full SAT permission input, [two genuine negatives](branches/two-unsatisfiable-inputs-supporting-every-gate-of-one-proof.md) support every visited signal of some accepting proof below the gate threshold $`3n-O(n^{26/27})`$. With unrestricted polynomial budgets, [even a tautology](branches/when-a-short-list-of-negative-supporters-reveals-a-satisfying-assignment.md) can force arbitrarily long polynomial lists. A near-minimum weighted list can even reveal a satisfying assignment.

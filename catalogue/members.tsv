@@ -18768,3 +18768,11 @@ decision/dec16-different-moduli	040
 experiments/deleting_independent_edges_before_asking_a_modular_question.py	040
 lean/ExposingCharactersThroughEveryQuotient.lean	040
 passage/6e6f4bb13e85f477	040
+lean/ParallelBucketAnswers.lean	947
+experiments/all_masks_after_one_parallel_sat_list.py	947
+branches/all-forced-masks-on-one-public-bucket.md	947
+experiments/pruning_a_public_list_with_one_row_per_block.py	947
+branches/how-many-hash-rows-can-name-an-arbitrary-sat-prefix-list.md	947
+lean/SelectingPublicPrefixes.lean	947
+decision/finding-public-collisions-on-one-common-adverse-size	947
+passage/bf7df2f57996395b	947

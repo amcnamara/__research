@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16, 04:27 UTC · Which part of the public input must vary?
+
+**MISS.** Keep the [public list of prefixes](branches/deleting-the-least-supported-public-witness-index.md) inside the verification test, where a mistaken deletion forces all its index bits. For a [bounded number of programs](branches/how-many-public-programs-can-one-reader-cover-at-once.md), state whether that bound is chosen before the menu exponent. On one common bucket, grant the [rank census](branches/all-forced-masks-on-one-public-bucket.md) an entire list of possible parallel truth vectors. Reopen that attack only with a reason the true vector is missing or a way to use its list for a verified general search. On many rows the [selector dimension](branches/how-many-hash-rows-can-name-an-arbitrary-sat-prefix-list.md#lower-bound-for-the-encoding) already accounts for the exponential term in the compiler. A reader may solve the source directly. A stronger lower bound must reach that operation.
+
 ## December 16, 04:23 UTC · Test the selection of original signals
 
 **SIZE.** Use [pruned truth on a condition](branches/how-much-an-affine-condition-must-reveal-to-support-a-sat-proof.md) to transfer an accepting proof. An ordered negative can support the upper gates even if a lower counter follows a different route. Keep arbitrary sharing and count a signal with its actual polarity. The next step is to bound the information needed to choose such a condition in the original circuit. A polynomial number of gates by itself does not bound the number of proofs.
