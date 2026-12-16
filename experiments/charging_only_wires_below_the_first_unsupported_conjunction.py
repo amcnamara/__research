@@ -13,6 +13,7 @@ from cutting_a_false_acceptance_without_copying_the_shared_circuit import (
     compile_packet_solver,
     implies,
     leaf,
+    literal_oracle,
     pattern,
 )
 from paying_for_both_affine_operands_of_one_sat_test import instance
@@ -99,7 +100,10 @@ def fragments(g, table, yes, no, swap):
     cut = g.rewire(changes, ends)
     joined = full(used) + len(ends) - 1
     assert len(cut.rows) == joined <= full(whole)
-    assert cut.eval(table)[cut.out] & (yes | no) == yes
+    sources = sum(a in steps and a not in sub for a in g.src)
+    assert joined + sources <= full(whole)
+    result = cut.eval(table)[cut.out]
+    assert result & (yes | no) == yes
     return (
         len(g.rows),
         len(whole),
@@ -108,11 +112,14 @@ def fragments(g, table, yes, no, swap):
         full(used),
         len(ends),
         joined,
+        sources,
+        format(result >> (yes | no).bit_length(), "04x"),
     )
 
 
 def packet():
     names, layout, _, inputs, tags = check_layout()
+    assert literal_oracle(names, layout, inputs) == 0xCCCC
     yes = pattern(leaf(j) for j in range(1024))
     no = ((1 << 1024) - 1) ^ yes
     assert (yes.bit_count(), no.bit_count()) == (362, 662)

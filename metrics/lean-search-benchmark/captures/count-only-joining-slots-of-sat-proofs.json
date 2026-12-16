@@ -1,0 +1,13 @@
+{
+  "id": "count-only-joining-slots-of-sat-proofs",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a finite union of subproofs of accepting proofs on CompactFusion.DAG, each first failed conjunction is a sink, other visited internal nodes of in-degree one or two keep exactly their used input slots. Show that the number of nodes with two used inputs plus number of distinct sinks minus one is at most the number with two used inputs in the original proof union with one sink, even on shared gates. Which finset or graph lemmas count the increase using only arrows added, including slots at old gates?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T15:57:20+00:00",
+    "head": "dbd164168084616434038cd97e7cee684279061d"
+  }
+}
