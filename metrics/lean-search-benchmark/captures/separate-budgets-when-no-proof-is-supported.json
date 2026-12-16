@@ -1,0 +1,13 @@
+{
+  "id": "separate-budgets-when-no-proof-is-supported",
+  "family": "040",
+  "kind": "ticket",
+  "scope": "local_lean",
+  "query": "Does failure of support have exactly the decision budgets on shared circuits, and what was already known?\n[SIZE] Independently freeze and search before opening the author comparison at 0656f9c2a. Challenge shared descendants, separate budgets, depth and the two-output formula. Formalize the consequential conversion and report priority separately.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-exact-gate-and-depth-cost-of-lost-support",
+    "captured_at": "2026-12-16T15:07:28+00:00",
+    "head": "9a56c00bd0b4233137cb54e625c8ff91be135b13"
+  }
+}
