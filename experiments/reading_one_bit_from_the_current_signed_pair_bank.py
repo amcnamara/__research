@@ -364,8 +364,8 @@ def controls(K, feedback, *, replace=False):
                 plan.add(w, q, v if r else ~v, ZERO)
                 plan.add(z, w, ONE if r else ZERO, ~u)
         left, right = plan.site(), plan.site()
-        plan.add(q, left, ONE, ONE)
-        plan.add(q, right, ONE, ZERO)
+        plan.add(q, left, ONE, ZERO)
+        plan.add(q, right, ONE, ONE)
         plan.add(left, right, ONE, ZERO)
         plan.add(plan.path[-1], left, ONE, ZERO)
         plan.path.extend((left, right))
@@ -396,7 +396,14 @@ def terminal(plan, h):
         # forces the same control value. Propagate from this consequence.
         a, b = path[-2:]
         (q,) = {i for i, j in choices if j == a and (i, b) in choices}
-        assert choices[q, a] == (1, 1) and choices[q, b] == (1, 0)
+        assert choices[q, a] == (1, 0) and choices[q, b] == (1, 1)
+        # Check the implication on the *actual* three commands.
+        direction = (1 - bits[a], bits[b])
+        assert direction == (1, 0)
+        assert not any(
+            (1, s) != choices[q, a] and (1, t) != choices[q, b] and (s, t) != direction
+            for s, t in product(range(2), repeat=2)
+        )
         bits[q] = 0
         while choices:
             changed = False
@@ -547,7 +554,7 @@ def first_loss(signs):
     return hi, h[lo]
 
 
-def all_worlds(t, q, n, mask, M, inp):
+def all_worlds(t, q, n, mask, M, inp, h):
     F = mask
 
     def full(i, j):
@@ -558,14 +565,18 @@ def all_worlds(t, q, n, mask, M, inp):
         assert full(i, j)
         F &= ~(M[i][a] & M[j][b])
 
-    for k, (a, b) in enumerate(inp):
+    # Reindex the whole control block from the generated bans. In
+    # particular never generate the two activations a second time.
+    controls = h[-4 * t - 4 : -1]
+    root = controls[0][0]
+    names = {root: q, root + 2 * t + 1: q + 1, root + 2 * t + 2: q + 2}
+    for k in range(t):
+        names[3 * k + 2] = 3 * k
         for r in range(2):
-            w = 3 * k + 1 + r
-            impose(w, q, 1 ^ b ^ r, 0)
-            impose(3 * k, w, r, 1 - a)
-    impose(q, q + 1, 1, 0)
-    impose(q, q + 2, 1, 1)
-    impose(q + 1, q + 2, 1, 0)
+            names[root + 2 * k + r + 1] = 3 * k + 1 + r
+    assert sorted(names.values()) == list(range(n))
+    for i, j, x, y in controls:
+        impose(names[i], names[j], x, y)
     assert F.bit_count() == 3 and all(
         not full(i, j) for i, j in combinations(range(n), 2)
     )
@@ -582,8 +593,11 @@ def local_checks():
         mask = (1 << (1 << n)) - 1
         zero = [mask // ((1 << (1 << i)) + 1) for i in range(n)]
         M = [(z, mask ^ z) for z in zero]
+        plan = controls(t + 1, 0)
         for inp in product(product(range(2), repeat=2), repeat=t):
-            all_worlds(t, q, n, mask, M, inp)
+            _, C = pack(*documents((*inp, (0, 0))))
+            h, _ = run(plan, C)
+            all_worlds(t, q, n, mask, M, inp, h)
             count += 1
     return count
 
