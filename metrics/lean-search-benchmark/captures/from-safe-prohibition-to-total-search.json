@@ -1,0 +1,13 @@
+{
+  "id": "from-safe-prohibition-to-total-search",
+  "family": "bounded-occurrence-sat",
+  "kind": "ticket",
+  "scope": "local_lean",
+  "query": "Does the promised safe prohibition alone suffice for a deterministic polynomial witness program including dead instances?\n[FIND] Independently formalize r1854 294ae248c from the consuming theorem backward. Charge relaxed lists, peeling, finite traversal, promised calls, timeout and source verification. Test that no oracle for live targets enters. A gap or only partial coverage stays explicit.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-complete-safe-prohibition-to-search-program",
+    "captured_at": "2026-12-16T01:42:47+00:00",
+    "head": "7c86e699066f7b596542cc8e32d440064b71169c"
+  }
+}
