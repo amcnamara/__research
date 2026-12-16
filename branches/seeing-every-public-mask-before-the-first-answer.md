@@ -49,11 +49,11 @@ The dot on matrices sums over all entries. The amplitude at $`(W,a)`$ on the cle
 
 For a forced $M$, every character of that coset equals $`(-1)^{a\cdot Mu}`$. Otherwise a failed orthogonality at one row supplies a translation by an element of $V$ pairing opposite characters. Hence
 
-```math[0pt]
+```math
 \begin{aligned}
 \sum_{a\ne0}\sum_{W\in S_a}\widehat f_a(W)
 &=p_s^{-1}\mathbb E_M\,1_E
-  \sum_{y\in C(M)}\sum_{a\ne0}(-1)^{a\cdot(y+Y)}\\
+  \sum_{y\in C(M)}\sum_{a\ne0}(-1)^{a\cdot(y+Y)}\\[0pt]
 &= Q\,\Delta_s,
 \end{aligned}
 ```
