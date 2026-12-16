@@ -1,0 +1,56 @@
+{
+  "format_version": 1,
+  "scope": "Supervisor local Lean-only lexical search",
+  "recorded_at_utc": "2026-12-16T04:06:40Z",
+  "source": {
+    "repository": "https://github.com/amcnamara/__research",
+    "commit": "7d9557057a021d978b019c856cb6fd7870664e66",
+    "lean_git_tree": "d794a198d3f43effc5bced87f4ef9ca4b4edb65f",
+    "file_count": 1266,
+    "passage_count": 18778,
+    "ordered_passages_sha256": "c4d714d4e1039269e373b1095d2bdcd4390e55ec5e5386572938b8fe265b4013",
+    "passage_encoding": "file_rows({'lean'}) in insertion order, each row a compact UTF-8 JSON array with ensure_ascii=False and one trailing LF",
+    "declaration_count": 10696,
+    "ordered_declarations_sha256": "17ba6ac94bf931297caf2c09df5805616d1a0e1d6929d60088f4252236991c02"
+  },
+  "retrieval": {
+    "entrypoint": "graph/search_archive.py",
+    "arguments": [
+      "--source",
+      "lean",
+      "--limit",
+      "5"
+    ],
+    "engine": "SQLite FTS5/BM25",
+    "python_version": "3.14.0",
+    "sqlite_version": "3.51.1",
+    "embedding_model": null,
+    "result_unit": "named Lean declaration",
+    "declaration_extractor": "graph/lean_declarations.py",
+    "extractor_blob": "811485cb5b3a06e7c0272435451f4a116a408ce2"
+  },
+  "queries": [
+    {
+      "query": "in a nested family of sets, every element of a later nonempty set equals the sole member of an earlier set",
+      "ranked_targets": [
+        "lean/LastWriteAcrossClockBlocks.lean:21",
+        "lean/OneAlternativeLawPerPrefixLength.lean:8",
+        "lean/PositiveSubsetLayers.lean:39",
+        "lean/HornCornersAfterMeasuredSpan.lean:60",
+        "lean/CommonSupportInScatteredOldMeasurements.lean:25"
+      ],
+      "stdout_sha256": "4c6c4a57d9cc3e1392b0f580669b351edd86840e5a607275f12059266532a410"
+    },
+    {
+      "query": "bucket nested occupied winner",
+      "ranked_targets": [
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/ChangedTernarySeparator.lean:33",
+        "lean/SurvivingReleaseWindows.lean:41",
+        "lean/ExtractPrefix.lean:140"
+      ],
+      "stdout_sha256": "2bf3921c7491b45c335b90a709020ee41be33279d646b322c0a58123755d348b"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16, 04:00 UTC · Test the first lost extension
+
+The [compiled search criterion](https://github.com/amcnamara/__research/blob/7d9557057a021d978b019c856cb6fd7870664e66/lean/SafeFindSharp.lean) makes chronological reachability a test for proposed FIND obstructions. A positive rule can guarantee preservation at every legal live history. A negative test of a particular program must also account for what the program asks. Replay its exact earlier outputs from the original formula and locate the first timeout, illegal reply or ban that loses the last extension on its live path. A failure to supply a specific repair proves less than failure to choose the ban. Keep the [two-input repair](https://github.com/amcnamara/__research/blob/7d9557057a021d978b019c856cb6fd7870664e66/branches/what-one-safe-literal-substitution-would-have-to-find.md) as a control when challenging literal substitutions. The missing uniform rule and the unconditional objective are unchanged.
+
 ## December 16, 02:20 UTC · Count collisions when testing a proposed cut
 
 For the [corrected-parity search](branches/what-a-separating-parity-with-a-constant-correction-would-compute.md#a-collision-control-for-the-receiving-algorithm), keep all mask draws at each fixed unique payload. The parity of all tags wins on $`28/37`$ of the proper pairs in the control. Including the dormant draws gives $`28/64`$ both on the actual instance and under independent replacement of the designated answers. A usable alternative to the original per-formula premise would give an inverse-polynomial absolute gap **between these last two probabilities** for every unique payload. A favorable conditional average alone no longer qualifies.
