@@ -57,7 +57,7 @@ Assign each required value a different argument and take the union bound.
 
 Here is the projection $`\pi`$ of this problem to the original catalogue. Use three digits of radix $`b=\lceil p^{1/3}\rceil`$ for a value. Each of the $k$ arguments gets three disjoint banks of $b$ truth variables apiece. Require each bank to select exactly its computed digit. For each argument and each value $w$, take the single ternary clause negating the three indicators of those digits in those banks. Its permission is $`z_w`$. All $k$ copies of that permission change together. For that argument the only one of these clauses falsified is the one at the actual value.
 
-The controls fit. Guess the $`2a`$ coefficients in binary, check their ranges and evaluate by repeated multiplication and addition modulo $p$. Check pairwise inequality of the results and compute the digits by binary division. These computations have polynomial size in $L$, using schoolbook binary arithmetic. Ordinary gate equations for an AND of two distinct wires $u,w$ with fresh output $t$ are
+The controls fit. Guess the $`2a`$ coefficients in binary, check their ranges and evaluate by repeated multiplication and addition modulo $p$. Check pairwise inequality of the results and compute the digits by binary division. These computations have polynomial size in $L$, using schoolbook binary arithmetic. Ordinary gate equations for an AND of two distinct wires $`u,w`$ with fresh output $t$ are
 ```math
 (\neg u\lor\neg w\lor t),\quad (u\lor\neg t),\quad(w\lor\neg t).
 ```

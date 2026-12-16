@@ -147,4 +147,64 @@ The [finite test](../experiments/using_one_colouring_with_the_other_positions_fa
 
 At four graph vertices the triangle test separates cliques of order three from two-colourable graphs. Two switches per edge give 4,096 words. A version with four copies of each controlled permission on 7,752 signed positions gives 3,267 satisfiable words by direct Z3 replay. The seventeen-gate graph solver agrees on every word. With a specified planted triangle the first losing capacity is three questions with no condition, two after imposing either the parity of the three planted switches or one of the switches. This is a small adverse control, not an extrapolation of the asymptotic estimates.
 
+The second replay uses twelve **single** permissions on the same 7,752 positions, fixing two pads by six signed clauses that allow either value of the third variable. It checks all 4,096 switch words against the signed clauses. The cover with the membership test has 7,749 binary ANDs and 7,750 binary ORs. All four combinations of the fixed-position predicates give the claimed function of the switches. On all 3,267 positive words in the face the program checks the two actual negative supporters below $G$ and the false-positive control. The membership test and the other arm add only constant, repeated or complemented readings on the face.
+
 The mixed approximation, the choice of blocks, the catalogue realization and the combined probability calculation are written arguments. Lean checks the finite collision and rank lemmas, without a formal derivation of the full comparison. On the whole catalogue the cover has no requirement to fail support on positives outside the face. The [charge on all positive inputs](charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md) consequently stays separate. Neither a proof of the unrestricted gate bound nor a refutation of such a bound follows.
+
+## Clean replay
+
+On the signed archive `2a7b8d105` all seven Python tests passed and all seventeen Lean modules, including the shared base, built with Lean 4.19.0 at trust zero. The printed axiom lists are contained in `propext`, `Classical.choice` and `Quot.sound`. The earlier coefficient $`3+1/3456`$ has a formal arithmetic implication given the structural counts. The [stronger coefficient](what-two-ordered-cuts-in-a-shared-sat-circuit-must-read.md#consequence-for-the-finite-size-calculation) and the full probability arguments remain handwritten.
+
+Use the local mathlib project at `../math` with mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, Python 3.14.0 with Z3 4.15.4, and start at the repository root. The two Lean lemmas specific to the mixed comparison require just the imports of `RetainingThePositiveCoordinatesAfterChoosingEquations` and `RepeatedCollisionsAfterMarkingFreshVertices` and the file `SpendingOneColourBlockToRecoverTheOverlap`. The complete replay uses the following commands.
+
+```bash
+set -eu -o pipefail
+export PATH=$HOME/.elan/bin:$PATH ELAN_TOOLCHAIN=leanprover/lean4:v4.19.0
+export LEAN_PATH=$(python3 - <<'PY'
+from pathlib import Path
+import subprocess
+base=Path("../math").resolve()
+deps=subprocess.check_output(["lake","env","printenv","LEAN_PATH"], cwd=base,text=True).strip().split(":")
+print(":".join([str(base/p) for p in deps]))
+PY
+)
+test "$(git -C ../math/.lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+lean --version
+here=$(mktemp -d)
+git archive 2a7b8d1056fced0163e70157cf1c3f891a671368 lean experiments | tar xf - -C "$here"
+cd "$here/lean"
+export LEAN_PATH="$PWD:$LEAN_PATH"
+for module in \
+  CompactFusionMasks \
+  TwoPositivePathsThroughOneGate \
+  CountingTablesAfterFixingEveryDataWire \
+  CountingOnlySlotsUsedInFailingProofs \
+  KeepingTwoOccurrencesThroughRepeatedElimination \
+  FollowingOneOwnerThroughCopiedSlots \
+  ComparingDifferentCutsOnTwoPositivePaths \
+  PickingAnEquationFromAnEmptyAffineSection \
+  CountingFreshOnesInTheAffineConditionTree \
+  RestoringFourteenTriplesAtAFalseInput \
+  PayingForEveryZeroAtAWeightTest \
+  FindingAReferenceAmongOverlappingSections \
+  RetainingThePositiveCoordinatesAfterChoosingEquations \
+  ChangingALiteralInEveryVisitedFailedProof \
+  CountingActualRowsAtASplitOfTheRememberedAnswers \
+  SpendingOneColourBlockToRecoverTheOverlap \
+  RepeatedCollisionsAfterMarkingFreshVertices
+do
+  lean --trust=0 -DwarningAsError=true -o "$module.olean" "$module.lean"
+done
+cd ../experiments
+for program in \
+  charging_only_wires_below_the_first_unsupported_conjunction \
+  reading_the_same_sat_bit_between_two_different_cuts \
+  charging_affine_conditions_on_a_first_dead_fragment \
+  paying_for_every_zero_at_a_first_unsupported_and \
+  comparing_two_ranks_after_a_reference_section \
+  splitting_a_visited_negative_literal_in_a_local_response \
+  using_one_colouring_with_the_other_positions_fair
+do
+  /opt/homebrew/bin/python3 -B "$program.py"
+done
+```
