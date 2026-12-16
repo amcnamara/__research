@@ -1,0 +1,13 @@
+{
+  "id": "a-matching-coordinate-cancels-every-incidence-sum",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For each finite character index c let w c be a scalar vector over a field. For every test set T with |T|≤d suppose each c has an index i outside T with w c i = -1. Prove that the sum of ∏_{i∈S} w c i over c and all S⊇T vanishes, then transfer this incidence identity through an additive projection carrying the empty coefficient to one.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T05:03:29+00:00",
+    "head": "89039eb1e3ed442cc2bfe1e6d1ce4055684ad9a4"
+  }
+}
