@@ -28,6 +28,15 @@ CREATE TABLE IF NOT EXISTS events (
 CREATE TABLE IF NOT EXISTS research_windows (
     id TEXT NOT NULL UNIQUE, opened_at INTEGER NOT NULL, closes_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS fixed_cutoffs (
+    id TEXT PRIMARY KEY REFERENCES research_windows(id)
+);
+CREATE TRIGGER IF NOT EXISTS preserve_fixed_cutoff
+BEFORE UPDATE OF closes_at ON research_windows
+WHEN NEW.closes_at != OLD.closes_at AND EXISTS(SELECT 1 FROM fixed_cutoffs WHERE id=OLD.id)
+BEGIN
+    SELECT RAISE(ABORT, 'fixed admission cutoff; late completion does not reopen admissions');
+END;
 CREATE TRIGGER IF NOT EXISTS research_window_ticket_cutoff
 BEFORE INSERT ON tickets
 WHEN (SELECT closes_at FROM research_windows ORDER BY rowid DESC LIMIT 1)
@@ -53,6 +62,8 @@ def arguments():
     start = commands.add_parser("start-window", help="start one named ticket-admission window")
     start.add_argument("id", type=nonempty, help="reusing the run ID preserves its current cutoff")
     start.add_argument("--hours", type=int, required=True)
+    start.add_argument("--fixed-cutoff", action="store_true",
+                       help="lock the admission deadline even while issued work is finishing")
     extend = commands.add_parser("extend-window", help="move the current open window's cutoff later")
     extend.add_argument("id", type=nonempty)
     extend.add_argument("--until", required=True, help="absolute ISO 8601 cutoff with a UTC offset")
@@ -151,8 +162,14 @@ def run(db, args, now):
             return current
         if current["status"] == "accepting":
             raise ValueError(f"window {current['id']} already admits tickets until {current['closes_at']}")
+        if current["status"] == "draining" and db.execute(
+            "SELECT 1 FROM fixed_cutoffs WHERE id=?", (current["id"],)
+        ).fetchone():
+            raise ValueError("finish the existing protected window before starting another")
         db.execute("INSERT INTO research_windows(id, opened_at, closes_at) VALUES (?, ?, ?)",
                    (args.id, now, now + args.hours * 3600))
+        if args.fixed_cutoff:
+            db.execute("INSERT INTO fixed_cutoffs VALUES (?)", (args.id,))
         return window(db, now)
     revision = db.execute("SELECT count(*) FROM tickets").fetchone()[0]
     if action == "list":
@@ -244,8 +261,9 @@ def main():
         if args.action in ("claim", "checkpoint", "close", "release"):
             result["project_mandate"] = (
                 "Read RESEARCHER.md and OBLIGATIONS.md. Keep the same protected investigation "
-                "through renewals and routine reviews. Report the affected claim and remaining "
-                "gap at handback. Check the window before a new assignment."
+                "through renewals and routine reviews. Test the missing operation directly. "
+                "Park equivalent reformulations unless they remove a specific difficulty. "
+                "Report claim, remaining gap and stopping evidence. No new tickets after cutoff."
             )
         return result
     finally:

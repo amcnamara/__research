@@ -101,6 +101,13 @@ def build_prompt(schedule, slot, status):
         header += (f"The sprint ends at {schedule['ends_at']}. Skip prompts delivered after that time. "
                    "Finish the signed evaluation within the window. Preserve unresolved obligations "
                    "and report any demonstrated need for more staff or coordinators. ")
+    if schedule.get("target_at"):
+        header += (f"Ticket creation stops at {schedule['cutoff_at']}. The research target is "
+                   f"{schedule['target_at']}. At or after target finish only in-flight work, its "
+                   "verification and the signed evaluation. Never extend admissions. Protect the "
+                   "same owners, including after recovery. At the target record any overrun and "
+                   "the specific remaining step. No new variants. Follow the sprint brief for "
+                   "blind review, stopping decisions and the three-hour comparison. ")
     if minute == 0:
         header += ("Compare OBLIGATIONS.md with the previous register revision. Separate changes "
                    "in the proof, novelty verdicts and full reduction coverage from ticket counts. "
@@ -194,6 +201,10 @@ def tick(schedule, window, state, now, queue, receipt_for):
             raise ValueError("sprint must reserve time after the admission cutoff")
         if now >= end:
             return True
+    if schedule.get("target_at"):
+        if (schedule.get("ends_at") or seconds(schedule["cutoff_at"]) != closes
+                or seconds(schedule["target_at"]) <= closes):
+            raise ValueError("completion-only schedule requires the original cutoff and a later target")
     if schedule["interval_seconds"] != INTERVAL:
         raise ValueError("expected the existing 900-second cadence")
     if now < opens:
@@ -209,6 +220,8 @@ def tick(schedule, window, state, now, queue, receipt_for):
                      next_run_at=utc_stamp(max(first, latest)))
         if schedule.get("ends_at"):
             state["ends_at"] = schedule["ends_at"]
+        if schedule.get("target_at"):
+            state["target_at"] = schedule["target_at"]
         save_state(state)
     previous_close = seconds(state["closes_at"])
     if seconds(state["opens_at"]) != opens or closes < previous_close:
@@ -263,6 +276,10 @@ def bound_schedule():
     schedule["run_id"] = binding["run_id"]
     if "ends_at" in binding:
         schedule["ends_at"] = binding["ends_at"]
+    if "target_at" in binding:
+        if "ends_at" in schedule:
+            raise ValueError("cannot combine a soft target with a hard stop")
+        schedule.update(target_at=binding["target_at"], cutoff_at=binding["cutoff_at"])
     return schedule
 
 
