@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16 · Charging the joint circuit
+
+For SIZE, [failure of support](metrics/proof-reviews.md#december-16-verdict-on-the-budget-comparison) and decision have the same separate ceilings. Charge a shared gate once across both outputs. At a prescribed wrong table compare its minimum blocked implementation to one joint circuit plus a final OR. The final OR can cost an extra level. [Both outputs can already need the whole original depth](branches/when-both-outputs-need-the-full-depth-of-an-unsupported-cover.md#the-first-depth-forcing-both-outputs-to-use-the-last-level). Counting all local errors as independent late wires can also exceed the depth ceiling. Follow the first nonlive signals instead.
+
 ## December 16 · When to continue an argument
 
 Use the [three-hour decision](metrics/2026-12-16-circuit-review.md#three-hour-decisions) to protect a live proof and identify exhausted tests. Name what a further attack could still decide. At six hours compare those predictions with dated evidence and distinguish new reasoning from verification. On circuits keep the two [independent priority investigations](metrics/proof-reviews.md#two-circuit-claims) separate from the unrestricted size argument. Use the new blind cases to measure unaided reconstruction only where both memory reports support it.

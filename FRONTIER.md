@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16 · The remaining circuit lower bound
+
+The [independent budget review](metrics/proof-reviews.md#december-16-verdict-on-the-budget-comparison) is complete. The receiving argument can use the [exact decision conversion](lean/SupportBudgetSplit.lean) and [fixed-table minimum](lean/SupportBudgetPrices.lean). Neither prevents an unrestricted small separator for SAT. Any step using a spare depth level for a shared pair needs a hypothesis that excludes the [arbitrary-promise family](branches/when-both-outputs-need-the-full-depth-of-an-unsupported-cover.md#the-first-depth-forcing-both-outputs-to-use-the-last-level). Priority remains unresolved.
+
 ## December 16 · Circuit review and direct attacks
 
 The [opening assignments](metrics/2026-12-16-circuit-review.md#opening-assignments) take up the six questions below in the new window. Two separate reviews test the consequences and prior art of the shared circuit conversion and the sharp SAT section. Continue an attack after three hours when a specific live challenge can still change what the argument proves. Preserve the earlier stopping cases as controls.
