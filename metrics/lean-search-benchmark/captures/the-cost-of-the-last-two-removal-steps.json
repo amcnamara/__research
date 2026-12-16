@@ -1,0 +1,13 @@
+{
+  "id": "the-cost-of-the-last-two-removal-steps",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "d : ℕ\nhd : 0 < d\nm s : ℚ\nhm : 1 ≤ s\nhs : s ≤ m\nf : ℕ → ℚ\nhn : ∀ i, 0 ≤ f i\nhz : f 0 = 0\nstep : ∀ i, 4*m*f (i+1) = f i / w i\n-- Reindex the levels with cost at level j paid by 1/4 of the previous gain. Show the remaining budget covers the final interpolated level.\n⊢ (∑ i ∈ Finset.range d, ((m-s)*A i-s*B i)) + ((m-s)*U-s*W) ≤ -W",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T06:32:55+00:00",
+    "head": "dd4cc2e1a53d36cb0611307711a4b610c635255a"
+  }
+}
