@@ -1,0 +1,13 @@
+{
+  "id": "balanced-public-error-counts",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem chooseDeletion {k : ℕ} (R : Finset I) (errors : I → (Fin k → Bool) → (Fin k → Bool)) (encoded : I → (Fin k → Bool) → ℕ) (good : (Fin k → Bool) → ℕ) (bij : ∀ i, Function.Bijective (errors i)) (h : (∑ i ∈ R, ∑ y, encoded i y) < ∑ y, good y) : ∃ z, 0 < good z ∧ (∑ i ∈ R, encoded i (errors i z)) < good z",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T03:00:07+00:00",
+    "head": "23d7eaf73624a57c4970de2fd1e05ddb35355ad6"
+  }
+}
