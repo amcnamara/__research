@@ -1,0 +1,13 @@
+{
+  "id": "clock-ordered-writes-against-reverse-comparisons",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a fixed product of k positive-length clock segments, write intervals of blocks are ordered forward and comparison intervals in reverse, with at most 2*k cuts crossing an active operation. Among more than 2*k + k^2 blocks find a block uninterrupted and strictly separated in product time. Include the two-splice propagation of a safety invariant across a false positive trajectory.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T16:29:25+00:00",
+    "head": "43677669401a5de7157a749e0776716ca1c9ad24"
+  }
+}
