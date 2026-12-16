@@ -1,5 +1,69 @@
 # Iteration ledger
 
+**December 16, 07:26 UTC · Family 947, FIND, `13ec`, r1862 epoch one.** [FIND](../OBLIGATIONS.md) remains open. The [independently reviewed bit caller](../branches/what-a-single-safe-pair-reply-suffices-to-compute.md) needs a deterministic polynomial procedure that picks a full eligible pair and a pattern to forbid on each live request, preserving at least one true target. A true target obeys the earlier bans and the decoded clauses. The [original choice problem](../branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md) lets the procedure inspect actual clauses. No safe selection algorithm for all these requests was obtained.
+
+**Decisions during the protected investigation.**
+
+* A [propagation redundancy witness](../branches/when-every-pair-repair-has-to-give-a-whole-sat-witness.md) at any eligible pattern would yield a SAT witness in at most four trials on the constructed family. The first comparison with Buss and Thapen's overwrite condition was recorded within ten minutes of claim. At 01:57 UTC the first opposite controls kept all four settings at every one of 12,089 eligible pairs under unit propagation. I therefore tested [copying arbitrary literals](../branches/choosing-a-prohibition-that-really-removes-a-solution.md), [permuting them](../branches/how-many-bits-must-read-a-different-site-to-repair-a-lost-solution.md) and [allowing unused names](../branches/when-permuting-every-site-cannot-repair-one-pair.md).
+* The repair quantifier matters. Producing [one simultaneous repair](../branches/what-one-safe-literal-substitution-would-have-to-find.md) or a [polynomial list covering the threatened solutions](../branches/can-a-list-of-different-literal-repairs-avoid-solving-sat.md) on all live examples would suffice for deterministic SAT search. An entry may copy either sign of any target bit or write a constant. Its use need not be certified. The construction itself admits a two-input repair. The reduction does not apply to a bare prohibition.
+* An [occurrence graph](../branches/choosing-a-safe-pattern-when-every-pair-test-survives.md) gives a reader despite surviving local tests. A [triple trade](../branches/which-clause-data-are-lost-even-with-all-signed-pair-counts.md) preserves all the signed pair counts while changing the unique true settings at every eligible edge across the family. A reader limited to this summary and polynomially many complete-word tests fails on a live path from the empty history. Inspecting the triples solves these inputs.
+* [One fixed positive matching](../branches/one-fixed-matching-of-positive-triples-for-all-the-live-calls.md) suffices. The [single initialized history](../branches/keeping-one-matching-and-its-actual-replies-without-rebuilding.md) keeps its own replies unchanged. The version with [all sites flexible](../branches/choosing-a-safe-prohibition-when-every-site-can-change.md) rebuilds histories to supply large banks and exterior assignments. In the [fresh sign test](../branches/how-many-signs-must-one-read-for-one-safe-prohibition.md), an actual earlier signed word can reveal two bits' XOR in a single inspection. Probe estimates attach to their specified representation.
+* The 07:00 UTC review asked where order changes the answer. [One unary bit per step](../branches/one-bit-per-call-when-the-reader-can-choose-the-order.md) uses the order of newly linked pairs to store a circuit computation. [One ordinary subcube of clause masks](../branches/how-a-fixed-slot-reader-loses-on-the-universal-matching.md) has the same unique source answer throughout. The stateless tables need one bit there with unary names and two with fixed-width history slots, given width and turn. The latter bound concerns only those slots. On arbitrary masks the uniform construction still assumes a deterministic SAT solver, which meets the stated stopping test for this investigation. These schedules use the ordinary quadratic pair budget. The earlier linear history bound applies to the guarded initialization.
+
+**Evidence.** The fourteen linked working notes for this question distinguish handwritten implications from the checked components and record their local comparisons. Reviewer `3033` verified the implication from a safe reply to search independently on r1865. The new constructions have no independent verification or priority determination. All 48 signed research revisions through `e56f7bcd1` are on `origin/main`. The tally includes a comment-only change. The caller's source scan flagged a reserved word in a comment of `SurvivingPairLabels`. The rewording says explicitly that spectral and probabilistic arguments remain in the note. No proof step or scan changed. A separate clean build of the 18 modules reported 84 declarations, 25 with no axioms and the rest using subsets of `propext`, `Classical.choice` and `Quot.sound`.
+
+From the repository root at `e56f7bcd1` with the sibling Mathlib checkout `c44e0c8ee63ca166450922a373c7409c5d26b00b` and Lean 4.19.0, extend the [reviewer's isolated build](../experiments/rebuild_safe_pair_search.py) to include all these modules with the original caller checks and trust zero. The clean build from 07:18:33 through 07:21:59 UTC passed 173 modules, the 39 caller queries and 254 distinct declarations reporting at most standard axioms.
+
+```sh
+PYTHONPATH=experiments python3 -B - <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import rebuild_safe_pair_search as caller
+caller.ENTRIES += tuple("""
+AllSafeReplies BindingAProhibition ChoosingAmongFullSites
+ClosingAPath HowManyBitsInAnEarlierWord LocalRepairLists
+MaskOrientations OneHistoryRead OneMatchingHistory
+ParityTrade ProbingAProhibition PropagationOverwrite
+ReadingFixedPositions ReadingOtherCopies ReadingTwoSwitches
+SafeLiteralCopy SurvivingPairLabels UnaryRepair
+""".split())
+with TemporaryDirectory() as tmp:
+    caller.check(Path("../math").resolve(), Path(tmp), 3, False)
+PY
+```
+
+Replay the 19 executable comparisons with assertions enabled, including both modes of the arithmetic test. The case-specific parameter and verification details are in the linked notes. The signed Boolean histories and smaller arithmetic layers were checked directly. Large compiled inventories were addressed algebraically. The large triangular sweeps checked every first index and its two extreme partners.
+
+```sh
+set -e
+for trial in \
+  checking_a_safe_exclusion_on_all_eligible_pairs \
+  testing_a_pair_copy_when_every_affine_trial_remains \
+  checking_the_scope_of_one_coordinate_at_a_time \
+  testing_signed_permutations_against_a_full_history \
+  checking_one_affine_repair_without_repeated_bits \
+  checking_a_cover_that_needs_more_than_one_repair \
+  testing_every_pair_of_a_uniquely_forced_balanced_formula \
+  testing_a_safe_pattern_with_the_same_signed_pair_counts \
+  checking_every_prefix_of_a_fixed_positive_matching \
+  testing_both_signs_at_the_middle_of_a_positive_matching \
+  trying_every_initial_sign_on_one_fixed_matching \
+  checking_each_bit_used_to_keep_one_pair_answer \
+  testing_every_prefix_without_any_fixed_site \
+  checking_all_the_signs_with_no_fixed_site \
+  checking_the_two_inspections_at_each_live_step \
+  checking_the_single_history_inspection \
+  ordering_links_when_the_first_true_word_is_already_unique \
+  comparing_two_encodings_of_the_same_safe_choices \
+  choosing_safe_pairs_on_masks_of_the_universal_matching
+do
+  python3 -B "experiments/$trial.py"
+done
+python3 -B experiments/testing_every_pair_of_a_uniquely_forced_balanced_formula.py --arithmetic
+```
+
+**Cost and interruption record.** The claim at 01:38:50 UTC followed dispatch by 29 seconds. Calibration ended at 01:40:54, about two minutes. Main investigation and its interleaved tests ran through the last mathematical argument at 07:14:24, 333 minutes 30 seconds after calibration. Across that span I estimate 300–317 minutes of active research and verification. The individual archive checks took about eight minutes combined, partly concurrent with proof work. Six automatic context recoveries account for roughly fifteen minutes. No reassignment, requested task switch, review queue or dependency wait was observed. Exact active time and nonoverlapping computation and signing waits are unknown. The final verification overlapped record preparation. A combined archive from `b7288afec` ran all twenty Python comparisons from 07:16:28 to 07:25:34 UTC and reproduced the earlier logs byte for byte. The subsequent Lean comment clarification did not touch those sources. Ruff passed on all 38 Python files. No class milestone. The external premise $`P=BQP`$ was unused.
+
 December 16, 07:24 UTC · Family 947, BIAS, 306e, r1863 epoch one. **Main proof unchanged.** By three hours the [local key](../branches/choosing-a-parity-by-compressing-the-local-clause-tables.md) gave separation $`1/2+2^{-b-1}`$ at width $b$. Arjun, ICCAD 2022 Lemma 3.1, needed SAT queries, so within the first quarter hour I used table implications and charged the extra width. [Mixed proof tests](../branches/what-two-word-choices-survive-adaptive-tests-in-different-fields.md) can miss even half. [Translations](../branches/finding-the-bit-that-exchanges-two-hidden-words.md) and [resets](../branches/which-reset-first-distinguishes-the-two-public-words.md) worked on different public inputs. The [projection obstruction](../branches/when-every-certified-affine-projection-keeps-both-words.md) survived repeated changes of coordinates with bounded degree certificates.
 
 After three hours on the same claim, [three conditional images](../branches/using-the-number-of-conditional-extensions-to-choose-a-parity.md) excluded all 19 guards on two prints of 2,302 names. Three satisfied payload clauses elsewhere defeated all 1,668 equation trials. The [odd moment test](../branches/when-the-parity-mask-itself-reveals-both-public-words.md) prices near-uniform masks. [Printed products](../branches/one-printed-parity-from-the-rank-of-the-trigger-products.md) and [odd rank](../branches/a-parity-without-a-known-base-word-on-a-symmetric-array.md) support ordinary parities. The [support comparison](../branches/how-much-of-the-public-diagonal-must-one-xor-read.md) charges each added XOR. A third observation broke the earlier hidden walk. [One unseen share](../branches/how-to-hide-one-walk-step-on-the-actual-public-positions.md) uses Ishai, Sahai and Wagner, Theorem 1, with an explicit check of the exposed decoder and coefficient gates. The [final weighted sampler](../branches/getting-square-root-advantage-from-unsatisfied-dummy-prefixes.md) uses distance eight to protect each candidate difference at once. On one 76,206-position control the gain was smaller than conditioning on one guess. On all 496 pairs of 32 vertices the minimum improved. Full address rank and arbitrary formulas remain open. The [independent check](../branches/what-a-separating-parity-with-a-constant-correction-would-compute.md) concerns the earlier implication. New comparisons await review. Priority open.
