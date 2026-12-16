@@ -1,0 +1,13 @@
+{
+  "id": "price-the-shared-rank-outside-one-coloured-block",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given K and U submodules of a finite-dimensional space over ZMod 2, let F be the directions keeping one exceptional block fixed. Show that restricting to F and imposing U drops cost K ⊤ by at least the codimension of (F ⊓ K) ⊔ (F ⊓ U) inside F, even if the original codimension of K ⊔ U was zero. Show that if a pivot basis avoiding the block generates the same image of K on E, every target setting differing on E is compatible on the block while preserving all required ones.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T18:04:21+00:00",
+    "head": "1b8f9c522543284fa3a05fb44ebcaa9637450b6f"
+  }
+}
