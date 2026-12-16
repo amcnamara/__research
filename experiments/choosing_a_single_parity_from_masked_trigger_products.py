@@ -28,7 +28,7 @@ def signs(k):
     return [v for v in range(1<<k) if parity(v)]
 
 
-def source(k,active,edges=True):
+def source(k,active,edges=True,*,omit=frozenset()):
     """One private nonconstant word. No switch position.
     A new product replaces a use of one of the ternary implications.
     """
@@ -53,7 +53,7 @@ def source(k,active,edges=True):
         for j,t in enumerate(tags):
             if i==j:
                 continue
-            if edges and parity(V[i]&V[j]):
+            if edges and parity(V[i]&V[j]) and (min(i,j),max(i,j)) not in omit:
                 p=n+m+1+len(prods)
                 prods[i,j]=p
                 binary(-p,s)

@@ -1,0 +1,13 @@
+{
+  "id": "agreeing-on-all-pressed-tests",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "U S T : Type\n[Fintype U] [Fintype S] [Fintype T] [Zero T] [DecidableEq T]\ngood : U → Prop\n[DecidablePred good]\nscore : U → S → T → ℤ\nmiss : ∀ u, ¬ good u → ∀ t, ∃ e : S ≃ S, ∀ s, score u (e s) t = -score u s t\nlive : ∀ u, good u → ∀ s, ∃ e : T ≃ T, ∀ t, score u s (e t) = -score u s t\npin : ∀ u, good u → ∀ s, score u s 0 = 1\n⊢ (∑ u, ∑ s, ∑ t, if t = 0 then 0 else score u s t) =\n    - ((Finset.univ.filter good).card : ℤ) * Fintype.card S",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T05:27:42+00:00",
+    "head": "4dc048b54e1586741a14c32fb4c699c219cb8303"
+  }
+}
