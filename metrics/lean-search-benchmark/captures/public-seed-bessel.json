@@ -1,0 +1,13 @@
+{
+  "id": "public-seed-bessel",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For finite sets A B and real vectors X_i j centered pairwise orthogonal with ∑j X_i j ^ 2 ≤ 1, ∑i (max 0 (∑j a j * X_i j))^2 ≤ ∑j a j ^2. Want all residual projections via sum of squares.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T03:46:18+00:00",
+    "head": "37355a4ac2f2e4488df50ad7b739dd10845064c3"
+  }
+}

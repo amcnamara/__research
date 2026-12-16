@@ -1,0 +1,13 @@
+{
+  "id": "public-omission-collision-bound",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Fintype V Fintype B Fintype R. Each hash r:R maps V into B with at most k<B used bins on a candidate subset S, every unequal pair has probability ≤1/B of collision. Then (B-k)*S.card ≤ k*(B-1) by sum of bucket squares.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T03:44:54+00:00",
+    "head": "fdaaf8d09da9aa9387caff32629a39995c70c7a7"
+  }
+}
