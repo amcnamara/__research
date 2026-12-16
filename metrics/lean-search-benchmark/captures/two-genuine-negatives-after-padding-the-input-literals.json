@@ -1,0 +1,13 @@
+{
+  "id": "two-genuine-negatives-after-padding-the-input-literals",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In an arbitrary shared nonuniform signed circuit that accepts a particular genuine negative y, replace every source literal by its OR with [input=y]. Prove pointwise agreement and simultaneous support at y for all internal names on any proof. The untouched source literals can instead use the complementary negative.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T06:01:57+00:00",
+    "head": "972be75b77f5cce2ad0c4b1c5ee63b80389229c1"
+  }
+}
