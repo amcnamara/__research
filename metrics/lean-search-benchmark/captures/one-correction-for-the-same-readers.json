@@ -1,0 +1,13 @@
+{
+  "id": "one-correction-for-the-same-readers",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem two_modes (B : Public Q K W) (k : K) (h : List (Q × W)) (honest : ∀ p ∈ h, B.valid (some k) p.1 p.2) (forced : ∀ p ∈ h, ∀ w, B.valid (some k) p.1 w → B.bit p.1 w = B.bit p.1 p.2) : ∃ m : Bool, B.covers k m none h",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T16:10:51+00:00",
+    "head": "2ce11fbcbed08d931db1fbee30e0c04959ed4ad7"
+  }
+}
