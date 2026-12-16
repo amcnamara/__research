@@ -1,0 +1,13 @@
+{
+  "id": "finding-a-free-negative-leaf-at-a-reached-conjunction",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a partial view closed under extensions to two more gate questions and backed by genuine negatives, prove an essential negative literal split in any actual visited proof at a lower completion of its forced ones. Include shared nodes, OR choices and AND siblings.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T17:44:35+00:00",
+    "head": "f17ba5bc03caecf914332db883a3b376d93c55ca"
+  }
+}
