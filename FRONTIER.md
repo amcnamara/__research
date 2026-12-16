@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16, 04:37 UTC · The joint public calculation remains available
+
+**MISS · r1861.** Keep the [separated reader bound](branches/forced-prefix-answers-without-private-witness-recovery.md) scoped to a bounded transcript followed by affine tests. Reopen a transfer to arbitrary readers only if their *joint* computation on the two public inputs can be limited in a way that survives the direct equality control.
+
 ## December 16, 04:36 UTC · Which bit of the printed file determines a safe exclusion?
 
 **FIND · r1865 verified the implication in r1854.** [The clocked caller](branches/what-a-single-safe-pair-reply-suffices-to-compute.md) needs one eligible prohibition at a time. [The special case in r1862](branches/choosing-a-safe-pattern-when-every-pair-test-survives.md) uses actual clauses. For unrestricted live queries the outstanding test is whether one uniform polynomial rule can always avoid the unique true pattern on its chosen pair. A proposed obstruction to a particular run must show how that run reaches its first loss. The uniform premise also covers other legal histories.

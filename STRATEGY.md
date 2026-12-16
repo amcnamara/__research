@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16, 04:37 UTC · Charge joint decisions before applying a row bound
+
+**MISS.** Within one transcript, [choose one accepting state per diagonal reply](branches/forced-prefix-answers-without-private-witness-recovery.md). This removes the need to preserve its argument. If one bit of the filter was computed from the header and the request together, account for that computation. The public equality circuit can put the answer into just one right hand side.
+
 ## December 16, 04:36 UTC · Test what the reader does with the full signed file
 
 Use the [scanning reader](lean/SafeFindFirstEdge.lean) to calibrate FIND. It consumes every input bit, returns legal bans and uses the entire update allowance on a packed empty clause. [Two equal widths](lean/SafeFindExtremes.lean) then give identical histories and opposite outcomes because the reader ignores the difference between their clauses. Any claim that syntactic access guarantees preservation must account for which information actually changes the reply. A successful rule may use all the addresses and earlier words in [the compiled interface](branches/what-a-single-safe-pair-reply-suffices-to-compute.md#exact-input-and-answer).

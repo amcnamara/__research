@@ -1,5 +1,7 @@
 # Mathematical dependency graph
 
+Family 947. The [simultaneous collision bound for separated readers](../branches/forced-prefix-answers-without-private-witness-recovery.md) uses [triangular evaluation](../lean/SelectingPublicPrefixes.lean) on one diagonal state per header, with no need to retain actual witness names. Changing one joint right side allows a direct reader to keep all answers.
+
 Family 947. [Search from a safe pair prohibition](../branches/what-a-single-safe-pair-reply-suffices-to-compute.md) now has an [all-string bit program](../lean/SafeFindBinary.lean) and a [signed receipt](../lean/SafeFindFiled.lean). The only search premise is a timely safe choice on each live call made by this program. [The full-budget control](../lean/SafeFindExhaust.lean) reaches every possible call even with no solution. The missing choice is unchanged.
 
 Family 947. [Simultaneous collisions on a common SAT input](../branches/how-many-hash-rows-can-name-an-arbitrary-sat-prefix-list.md) follow from failure of the [balanced prefix search](../branches/balanced-forced-answers-against-every-public-reader-at-once.md) on a satisfiable source. The [one-bucket comparison](../branches/all-forced-masks-on-one-public-bucket.md) characterizes the different requirement of [listing parallel satisfiability vectors](../branches/what-changes-when-all-opposite-collisions-share-one-program.md). [Public modular programs](../branches/one-public-program-against-each-single-prime-reader.md) force collisions for single-prime readers. The mixed reader and direct finite solver survive.

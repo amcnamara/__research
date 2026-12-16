@@ -1,5 +1,9 @@
 # Research state
 
+## December 16, 04:37 UTC · When the private witness can change
+
+**MISS.** On a [fixed equality test](branches/forced-prefix-answers-without-private-witness-recovery.md), a reader exchanging $c$ bits between header and request before $k$ affine tests on $N$ private bits avoids collisions on at most $`2^c\sum_{a=0}^{\min(k,N)}\binom Na`$ headers. Only the reply must be determined. Summing this bound over the menu gives a common adverse header when the sum is below the header count. The direct public equality algorithm still wins.
+
 ## December 16, 04:36 UTC · The exact condition for the signed caller
 
 **FIND remains open.** [The independent formal review](branches/what-a-single-safe-pair-reply-suffices-to-compute.md) confirms the safe prohibition implication through a single polynomially clocked bit program on all strings. The program constructs the ordered ternary clauses and checked earlier witnesses, rejects every NO and returns an original satisfying assignment on YES exactly when its own live calls get timely safe replies. [The signed receipt](lean/SafeFindFiled.lean) recovers the same answer under every ban retained at the end. This removes the need to assume a separate witness printer or a test for liveness. Constructing a rule for those calls is still the missing operation.
