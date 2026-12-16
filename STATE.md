@@ -1,5 +1,15 @@
 # Research state
 
+## December 16 · A fixed clock and a false circuit output
+
+**CLOCK remains open.** The [joint test](branches/what-one-indexed-proof-must-hide-at-the-frozen-clock.md#the-comparison) uses one actual main word at each large length and every shorter question reached from it. Together with the earlier lookups, the order and indexed proof tests have a surviving ordinary program exactly if some polynomial-time addressed family of $`2^n`$ gates with no inputs eventually outputs zero but requires $`2^{\Omega(n)}`$ bits to describe an indexed rejection proof at every sufficiently large $n$. A quadratic clock then suffices on these words. Such a survivor need not be correct on the entire column.
+
+The [scan substitution](lean/FrozenEarlyAccept.lean) and [rounded budgets](lean/FrozenUnaryBudgets.lean) passed Lean at trust zero. The full machine construction, indexing and equivalence are handwritten. Adding the [noisy sampler](branches/when-a-noisy-sampler-gives-away-a-padded-rejection.md) keeps the necessity. The [converse with this additional test](branches/how-a-tagged-inverse-pays-for-an-indexed-clock-proof.md#the-sparse-sequence) uses a further assumption on inversion. No such hard family or general source of short proofs is known here.
+
+## December 16, 17:44 UTC · Can a certificate predict the answer actually returned?
+
+**MISS remains open.** On two [oppositely scored lists](branches/can-one-false-public-challenge-per-claim-defeat-every-list.md), let $n$ be the shorter length. If every public task is nonempty and each fixed claim admits a false proof on at most $`1/(32\sqrt{3n})`$ of the challenges, the actual nested search misses at least $`1/192`$ of tasks under a uniform choice of side and address. The missing construction must certify the output of that search on its own printed tasks. Proving [existence of a positive list](branches/when-the-last-feasible-positive-list-still-omits-answers.md) fails. At 8,192 rows the last feasible count leaves 421 positives unused. Requiring one more removes every solution. A direct reader solved all 28 live signed controls, including 24 where the weak menu had a genuine four-position collision.
+
 ## December 16, 17:00 UTC · A list of jointly forced labels
 
 **The main proof remains open.** Reviewed through `65da028e54744bd1ca41f89b0115b0ae3071b829`. On one shared hash a reader that beats fair labels for its actual list by an inverse polynomial on every satisfiable source would yield randomized SAT search. The [audit](metrics/2026-12-16-circuit-review.md#hourly-audit-at-1700-utc) records the missing advantage, the proposed linear gate improvement and the order obstruction for CLOCK. The [register](OBLIGATIONS.md) adds BATCH outside the routes. All seven open operations remain. Both independent circuit reviews sustained their specified results. Priority is unresolved.

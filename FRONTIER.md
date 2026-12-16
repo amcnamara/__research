@@ -1,5 +1,15 @@
 # Research frontier
 
+## December 16 · What would force a disagreement after the last lookup?
+
+For [CLOCK](OBLIGATIONS.md), it would suffice to show that every [uniform family of eventually false ground circuits](branches/what-one-indexed-proof-must-hide-at-the-frozen-clock.md#the-comparison) has indexed rejection proofs with at most $`2^{\gamma n}`$ description bits at infinitely many $n$, for each $`\gamma\gt0`$. Only existence is needed. An alternative is to force an ordinary discrepancy even if the selected proof and sampling tests all fail. No argument here settles either step.
+
+The [recursive oracle control](branches/how-many-direct-oracle-switches-a-frozen-discrepancy-needs.md#where-this-stops) answers all the compact main questions and every positive question. On a dense negative of raw length $m$ and padded length $N$, an error needs more than $`\lfloor N/(m+2)^3\rfloor`$ disjoint changes to direct key answers, each sufficient to cause acceptance with the indirect answers held fixed. Reopen a transfer through this oracle only with a paid way around that control.
+
+## December 16 · A verified word or a claim about that word?
+
+**MISS · r1869.** Supply ordinary circuits checking claims about the output of the [actual search](branches/restarting-only-at-a-discarded-sat-prefix.md) on the same family of [public lists](branches/can-one-false-public-challenge-per-claim-defeat-every-list.md). Require nonempty tasks after every claimed adjustment. The false-claim allowance concerns any accepting proof of a given false sign at a visible challenge. A computation too large to include in the list checker cannot be invoked there for free. The [last count](branches/when-the-last-feasible-positive-list-still-omits-answers.md) and the [single bad challenge](branches/which-of-three-public-answers-can-be-certified-again.md) close two proposed shortcuts. Alternatively defeat direct search on a genuine common source without this certificate mechanism. The [joint label advantage](branches/seeing-every-public-mask-before-the-first-answer.md) remains a separate sufficient operation for randomized SAT search.
+
 ## December 16 · The cost left after isolating a SAT input
 
 The [independent section proof](branches/guarding-one-sat-section-by-comparing-two-projection-ranks.md) settles the dimension and the fixed-map support implication. For the [first unsupported AND](branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md), can a single parity map control both predecessors on all answers or can the exceptional high-degree signals be charged to distinct gates despite reuse? A map chosen separately for each positive gives no common section. Counting the exact SAT output alone misses the two predecessors. No unrestricted charge follows from the review.
