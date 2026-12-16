@@ -172,7 +172,7 @@ def rivals(a, t, D):
             yield from walk(j + 1, changed)
             yield from walk(j + 1, changed + (b,))
         elif changed:
-            raise ValueError("outside sufficient size bound")
+            yield j, changed
 
     yield from walk(0, ())
 
@@ -206,7 +206,14 @@ def prefix_fill(v, a, t, y, D, images, ones, log):
     active = defaultdict(list)
     dead = set()
     count = weight = 0
+    unit = 1 << (t + 1)
     for j, delta in rivals(a, t, D):
+        m = comb(a + j, 3) - comb(a + j - len(delta), 3)
+        # Normally there are at least j checks. If only the final
+        # singleton changes are short, spend the spare checks elsewhere.
+        quota = min(j + 1, m - D)
+        if quota <= 0:
+            raise ValueError("outside sufficient size bound")
         z = list(y)
         for i in delta:
             z[i] ^= 1
@@ -215,11 +222,13 @@ def prefix_fill(v, a, t, y, D, images, ones, log):
             for tri in combinations(range(a + j), 3)
             if any(i in delta for i in tri)
         )
-        for left, (p, tail) in enumerate(checks(points, images, j)):
-            active[p].append((count, tail, 1 << (t - j + left)))
+        for left, (p, tail) in enumerate(checks(points, images, quota)):
+            active[p].append((count, tail, unit >> (quota - left)))
         count += 1
-        weight += 1 << (t - j)
-    assert weight == (1 << t) - 1
+        weight += unit >> quota
+        if weight >= unit:
+            raise ValueError("outside sufficient size bound")
+    log["initial_risk"] = weight, unit
     log["cylinders"] = count
     for p in sorted(active):
         loss = [0, 0]
@@ -236,7 +245,7 @@ def prefix_fill(v, a, t, y, D, images, ones, log):
             ones.add(p)
         dead.update(i for i, hit in bad if choose != hit)
         weight += 2 * loss[choose] - sum(loss)
-        assert 0 <= weight < 1 << t
+        assert 0 <= weight < unit
     assert weight == 0 and len(dead) == count
 
 
@@ -252,7 +261,9 @@ def fill(v, y, moves, a, D, log):
         None,
     )
     if t is None:
-        raise ValueError("outside sufficient size bound")
+        if v - a > 38 or comb(v - 1, 2) <= D:
+            raise ValueError("outside sufficient size bound")
+        t = v - a
     b = a + t
     assert comb(b, 2) > D
     log["extra"] = t
