@@ -1,0 +1,13 @@
+{
+  "id": "clock-census-by-earlier-matches",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given finite address-label cells and an ordered list of samples, prove exactly that total mass missing after clipping each multiplicity at K equals the number of samples with K earlier copies of the same cell. For a batch of incomplete witness counts show global floor controls total absolute errors.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T15:36:23+00:00",
+    "head": "5403d4b5386f561e9e01adb91dc43b217452f0ac"
+  }
+}
