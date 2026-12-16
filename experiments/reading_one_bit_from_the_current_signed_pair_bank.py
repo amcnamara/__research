@@ -7,7 +7,9 @@ relaxed problem and enumerating its first word, independently of the gate
 calculation. A long final run of constant commands is recorded by its length.
 """
 
+from collections import defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import combinations, pairwise, product
 from math import isqrt
 
@@ -209,13 +211,42 @@ def trial(history, i, j):
     return w[order[i]] ^ (w[order[j]] if j >= 0 else 0)
 
 
-def run(plan, C, *, gate_check=True):
+@lru_cache(maxsize=64)
+def small_trial(n, clauses):
+    """Cache the first word for a *renamed* small binary problem."""
+    (w,) = list_up_to(n + 2, list(clauses), 1, [n + 1, n + 2])
+    assert w[-2:] == (1, 1)
+    return w
+
+
+def projected(adjacency, i, j):
+    stack = [i] if j < 0 else [i, j]
+    seen = set()
+    sides = set()
+    while stack:
+        v = stack.pop()
+        if v in seen:
+            continue
+        seen.add(v)
+        for edge in adjacency[v]:
+            sides.add(edge)
+            stack.extend(edge[:2])
+    order = {k: pos for pos, k in enumerate(sorted(seen))}
+    constraints = tuple(
+        clause(order[u], order[v], a, b) for u, v, a, b in sorted(sides)
+    )
+    w = small_trial(len(seen), constraints)
+    return w[order[i]] ^ (w[order[j]] if j >= 0 else 0)
+
+
+def run(plan, C, *, index=False):
     """Audit the positions and recompute the current responses from scratch.
     Do not retain a gate array. Prefix is the literal history, sparsely encoded.
     """
     prefix = {}
     front = 1 + plan.H
     history = []
+    adjacency = defaultdict(list)
     census = {"old": 0, "trial": 0, "source": 0, "constant": plan.H - plan.used}
     for turn in range(len(plan.calls)):
         op = plan.next(turn)
@@ -232,15 +263,17 @@ def run(plan, C, *, gate_check=True):
                 row = C[i] if i < len(C) else (-1, 1)
                 b = int(j in row)
             else:
-                if gate_check:
-                    assert all(v < plan.H - 2 for _, v, _, _ in history)
-                b = trial(history, i, j)
+                b = projected(adjacency, i, j) if index else trial(history, i, j)
         census[kind] += 1
         x, y = op.if_one if b else op.if_zero
         u, v = op.left, op.right
+        assert 0 <= u < v < plan.H - 2
         front += u + v + 5
         prefix[front - 2], prefix[front - 1] = x, y
         history.append((u, v, x, y))
+        if index:
+            adjacency[u].append(history[-1])
+            adjacency[v].append(history[-1])
     assert sum(census.values()) == plan.turns and plan.front == front
     assert plan.next(plan.turns - 1) == Ban(
         plan.H - 2, plan.H - 1, None, (1, 0), (1, 0)
