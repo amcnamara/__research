@@ -1,0 +1,13 @@
+{
+  "id": "the-one-unseen-row-of-a-masked-public-and",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "ι : Type\ninst : Fintype ι\norder : LinearOrder ι\nx y : ι → ZMod 2\np : ι → ι → ZMod 2\n-- For i<j, the masked AND coefficient ij is p i j. The reverse uses p i j + x i*y j + x j*y i and the diagonal x i*y i. Sum all rows. After updating only a single hidden share row in the inputs, move just incident masks by an involution fixing every other directed output.\n⊢ (∑ i, ∑ j, gate x y p i j) = (∑ i, x i)*(∑ i, y i)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T06:56:56+00:00",
+    "head": "71eb8eb297bfe36e4a51c53ee303b4ec7645b198"
+  }
+}
