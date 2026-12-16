@@ -1,0 +1,13 @@
+{
+  "id": "all-masks-at-one-public-bucket",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let ι be independent of witness type X. Given a common predicate R : X → Prop, Φ : X → V into F₂-module V, trial functional u : V →ₗ[F₂] F₂ with ∀ x, u (Φ x) ≠ 0 ↔ keeps x ∧ readout x = b, and candidate basis B with Submodule.span F₂ B = Submodule.span F₂ (Φ ⁇ R), prove (∃ v ∈ B, u v ≠ 0) ↔ ∃ x, R x ∧ keeps x ∧ readout x = b.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T04:12:59+00:00",
+    "head": "e6a35e96914d1b579f367c21ed4956ee501147d5"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "parallel-rank-census",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For W : Finset V in a finite dimensional vector space V over K, S=Submodule.span K (↑W), r=Module.finrank K S. For a canonical bit predicate P on Submodule K V prove P S ↔ ∃ T ⊆ W, T.card = r ∧ Module.finrank K (Submodule.span K (↑T)) = r ∧ P (Submodule.span K (↑T)).",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T04:13:13+00:00",
+    "head": "68491121933813bd9b4fa82b7a8cb9f468a1fb6e"
+  }
+}
