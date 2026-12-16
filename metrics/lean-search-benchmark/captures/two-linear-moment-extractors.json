@@ -1,0 +1,13 @@
+{
+  "id": "two-linear-moment-extractors",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "K V : Type\n[Field K] [AddCommGroup V] [Module K V]\nx y : K\nh : x ≠ y\nc d : V\nL M : V →ₗ[K] K\na : L (c+d) = 0\nb : M (c+d) = 0\nu : L (x • c + y • d) = 1\nv : M (x • c + y • d) = 0 ∨ M (x • c + y • d) = 1\n⊢ (M c = 0 ∧ M d = 0) ∨ (M c = L c ∧ M d = L d)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T05:13:10+00:00",
+    "head": "84c678b783ed0e6b727942363335e32b2d9b69f9"
+  }
+}
