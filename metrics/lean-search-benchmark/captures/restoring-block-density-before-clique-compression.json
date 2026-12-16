@@ -1,0 +1,13 @@
+{
+  "id": "restoring-block-density-before-clique-compression",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a finite product of B blocks over alphabet size Q, let a(C) be the number of rejected colourings in any cylinder fixing k blocks. If more than the 4^(d-B) fraction is rejected, find a cylinder fixing fewer than B-d blocks with a>0 and every subcylinder fixing j further blocks satisfying a(D) Q^j ≤ a(C) 4^j. Use the precise bounds for the density-restored sunflower step.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T03:52:03+00:00",
+    "head": "d9aa4def313545646c1662e925be7a06ecab35f8"
+  }
+}
