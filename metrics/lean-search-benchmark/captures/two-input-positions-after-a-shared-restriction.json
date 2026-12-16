@@ -1,0 +1,13 @@
+{
+  "id": "two-input-positions-after-a-shared-restriction",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For finite I and a b h e : I → ℕ, if every vertex has h i + 2 ≤ 2 * a i + b i + e i, the sum of b is at most the sum of h plus unused slots and dropped charges, and unused slots plus the sum of a is at most two per remaining binary gate plus one output, bound |I| by twice the remaining gate count plus the errors. Can this be combined with deletion of gates in threes to give a size bound for the original DAG under a two-probe test?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T02:11:15+00:00",
+    "head": "6f9e3d1014ca4a4a11016f9b1bdfdf661dd2f69d"
+  }
+}
