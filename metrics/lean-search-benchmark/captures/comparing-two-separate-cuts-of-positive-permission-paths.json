@@ -1,0 +1,13 @@
+{
+  "id": "comparing-two-separate-cuts-of-positive-permission-paths",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For CompactFusion.DAG, prove the following. For an ordered pair of permissions i,j on a four-point square with output 0 at 00 and 1 at 11, every path from positive j meets some gate implying H, every path from positive i meets some gate implied by K, and H implies K. Then at 01 the original values of H and K equal the output. Whenever two such 01 rows differ by lowering a third permission k and the output falls, there are positive k paths to both H and K. Find existing drop-path or DAG separation lemmas in Lean at the pinned version.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T16:29:02+00:00",
+    "head": "43677669401a5de7157a749e0776716ca1c9ad24"
+  }
+}
