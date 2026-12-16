@@ -1,0 +1,13 @@
+{
+  "id": "an-unverified-guess-of-the-exchange-direction",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On α finite, let F = ZMod 2 and dot a u = ∑ j, a j * u j. For a proposed exchange direction u with u j = 1 set p a = a + (1+dot a u) • e_j. Prove the signed sum of (-1)^(dot (p a) d) over all a : α → F is zero for every d≠0, d≠u and minus the cardinality when d=u. Deduce the exact gain of a list of guesses on two distinct public words, including all unverified misses.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T03:14:08+00:00",
+    "head": "37333375698ba3ada7429186192f92ed39c2dc81"
+  }
+}
