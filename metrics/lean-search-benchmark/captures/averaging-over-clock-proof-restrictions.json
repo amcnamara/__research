@@ -1,0 +1,13 @@
+{
+  "id": "averaging-over-clock-proof-restrictions",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On each free-coordinate set partition all masks into cells using a disjoint decision tree for each proposal. A small cell is unconstrained, but a valid large cell has at most 2^k times its number of assigned errors by surjectivity on every k-subcube. Each error identifies a single proposal. Deduce the union bound after averaging the number of masks in small cells over the free-coordinate sets, with no proposal factor on the errors.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T03:50:27+00:00",
+    "head": "201fe7269570ba9b9fccffb8d3945a7603730737"
+  }
+}
