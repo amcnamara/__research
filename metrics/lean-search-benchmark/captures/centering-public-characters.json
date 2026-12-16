@@ -1,0 +1,13 @@
+{
+  "id": "centering-public-characters",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem center (a : Fin t → Fin n → Γ) (h : ℕ) : ∃ u : Fin t → Γ, ∀ c : Fin t → Fin n → Γ, Hamming c ≤ h → ∀ i z, freq (fun j => a i j - u i + c i j) z ≤ freq (fun j => a i j - u i + c i j) 0 + 2*h",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T03:21:13+00:00",
+    "head": "98a44e902bffd269d4de64058db59be7723c9fda"
+  }
+}
