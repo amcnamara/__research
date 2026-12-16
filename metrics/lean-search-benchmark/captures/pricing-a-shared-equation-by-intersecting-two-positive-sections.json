@@ -1,0 +1,13 @@
+{
+  "id": "pricing-a-shared-equation-by-intersecting-two-positive-sections",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On finite witness and input types, densities f_i(x) of mean one vanish off one common input set. Deduce by second moment and counting a reference i whose conditional average pair overlap above one is at least the excluded mass. Use Cauchy via a finite variance inequality or sum of squares. Then group by the number of equations shared.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T17:31:15+00:00",
+    "head": "621737358df5b0e7d211b9b4322d538e2c9abe4f"
+  }
+}
