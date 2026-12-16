@@ -153,7 +153,15 @@ This reasoning does not give the unconditional converse with the sampler. The mi
 
 ## Checks and limits
 
-The [guarded substitution lemmas](../lean/FrozenEarlyAccept.lean) at `cb706d5fe` prove `sound`, `pullback` and `denies` in Lean 4.19.0, trust zero, with no axioms. The hypotheses of `pullback` and `denies` explicitly include the local axiom map and the guarded output. The program implementation, proof indexing, size estimates and equivalence above are handwritten.
+The [guarded substitution lemmas](../lean/FrozenEarlyAccept.lean) at `cb706d5fe` prove `sound`, `pullback` and `denies` in Lean 4.19.0, trust zero, with no axioms. Their hypotheses include the local axiom map and the guarded output.
+
+The extension at `719317f95` proves those hypotheses for a concrete ordered scan. Each gate reads two earlier arguments or defaults by separate running multiplexers. Each slot writes its result and keeps every other register. A suffix of arbitrary length makes addressed binary updates. On early acceptance even its unused arithmetic equations are enforced, while the registers hold. The control schedule and addresses here are public. The following checks use trust zero with only propositional extensionality and quotient soundness.
+
+* `Scan.frozen` shows that after the early decision each suffix register in the substitution is just an initial bit. Substitution therefore needs no evaluation of a long suffix.
+* `Scan.transfer` takes any local rejection proof to a local proof implying source rejection. The designated source gate is needed only when the arithmetic result is replaced by the formal variable. This uses no global source consistency.
+* `Scan.verdict` builds a satisfying evaluation from the ordered gates alone and forces the same final output in **every** model, including the case in which the suffix really runs.
+
+The finite scan abstracts away the head motion, code generation, physical encoding and clocks. The simulation of those instructions, proof indexing, size estimates and equivalence above are handwritten.
 
 The [finite gate check](../experiments/check_the_early_gate_pullback_on_a_clocked_scan.py) at `0aad1b269` uses $16$ ground circuits, each with ten gate names. A $795$-gate evaluation with full read multiplexers, an early decision and five zones of paired workers has a $1570$-line rejection proof. It compares the workers without using units for their outputs. The replay checks $`120{,}960`$ local valuations and $`25{,}722{,}880`$ line valuations after substitution, including illegal source assignments. Removing the guard would make the imposed early choice fail on every valuation with source output zero. All $160$ flipped write substitutions fail at the changed leaf. All $320$ active changes to one comparison make the output positive and defeat the paired proof. This is a gate-level check. It does not instantiate the asymptotic machine or give evidence of an exponential lower bound.
 
