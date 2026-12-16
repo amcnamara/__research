@@ -1,0 +1,13 @@
+{
+  "id": "preserving-two-signs-through-gate-deletions",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In Lean 4.19, prove a quantitative certificate for the signed SAT gate argument. A sequence of circuits has m data labels, s gates and some protected labels. Deleting a label with exactly three gate savings preserves all protected labels. Deleting with z≥4 savings loses at most z protected labels. Given a terminal bound p≤k(s−3m)+e for k≥4, propagate it without adding errors. Combine with the three terminal counts to bound the initial number of two-use labels, and from 2^m ≤ 3^(16(s−p)+8) where p counts signed slots deduce the explicit gate coefficient above three. Seek reusable amortized recurrence and natural-power monotonicity lemmas.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T16:16:59+00:00",
+    "head": "d7f5993d8bebebc2393f9749fae1176129d678c6"
+  }
+}
