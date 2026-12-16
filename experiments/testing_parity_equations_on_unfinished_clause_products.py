@@ -340,7 +340,13 @@ def cuts():
         assert two.cross(8, C, order, 1)[1] == u
         bad = cross(8, C, order) is None
         both = u[0] == u[4] == u[3] == u[7] == 1
-        assert not both or bad
+        assert both == bad
+        for o in [order, order[::-1]]:
+            T = Odd(8, C, o, 1)
+            assert all(T.allows(0, b, T.start) for b in [0, 1])
+            for b, c in product(range(2), repeat=2):
+                assert T.allows(1, c, T.start & T.options[0][b][0])
+            assert [w for w, _ in list(T.frontier())[2]] == [(0, 0), (0, 1), (1, 0)]
         count[0] += 1
         count[1] += bad
         count[2] += both
