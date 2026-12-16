@@ -1,0 +1,13 @@
+{
+  "id": "public-modular-agreement",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem simultaneous {K G X : Type} [Field K] [AddCommGroup G] [Fintype X] [Fintype G] (χ : G → X → K) (mul : ∀ a b, χ (a+b) = χ a * χ b) (full : Submodule.span K (Set.range χ) = ⊤) (deg : G → ℕ) (hdeg : ∀ a b, deg (a+b) ≤ deg a + deg b) (δ : ℕ) (Y : X → Fin t → Bool) (P : (Fin t → Bool) → Fin t → X → K) (factors : ∀ z i, P z i ∈ Submodule.span K (χ ` {g | deg g ≤ δ})) (matchBit : ∀ z i x, (∀ j < i, Y x j = z j) → P z i x = if Y x i = z i then 1 else 0) (T : Finset G) (move : ∀ a, ∃ b w, (∀ x, χ a x = χ b x * w (Y x)) ∧ ∀ c, deg c ≤ t*δ → b+c ∈ T) : Fintype.card X ≤ T.card",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T03:16:31+00:00",
+    "head": "84364e24f07890bbf693ba1c2f569a3d55eb1193"
+  }
+}
