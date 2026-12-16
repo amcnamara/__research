@@ -1,0 +1,13 @@
+{
+  "id": "small-sets-of-forced-prefixes-for-public-votes",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given G = 2^g voters and fixed committees, each committee loses on some forced prefix of one satisfiable formula by at least half its votes. Prove that existence of a committee inside every nonempty residual r with size s satisfying 2*s*(j+1)>g when r ≤ 2^(g-j) implies coverage by fewer than 8*G/g forced rows using potential ∑ k < g, min r (2^(g-k)). Which Lean support or greedy bound applies?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T02:08:28+00:00",
+    "head": "a6628f9d76b43355ea7d18b75e8275afb051a3d0"
+  }
+}
