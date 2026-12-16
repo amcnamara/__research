@@ -1,0 +1,13 @@
+{
+  "id": "quotient-expansion-for-a-conjunction-of-residues",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Let X be a finite probability law, W = E Y ≥1 for Y≥1, and loss ≥ (κ/2) E(Y log Y). Prove loss ≥ κ W log W /2. Use this for W(t)=∑ exp(-t b_χ), loss=-W'(t) from adding one random generator, to prove log W(t)≤ exp(-κ t/2) log W(0) by differentiating exp(κt/2)*log W(t) under the corresponding derivative inequality.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T04:17:16+00:00",
+    "head": "4aa0fcc57af8c2646d91ae2bb77a45741638cd3f"
+  }
+}
