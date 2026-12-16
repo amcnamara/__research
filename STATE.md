@@ -1,5 +1,13 @@
 # Research state
 
+## December 16 · Three hours of circuit review
+
+**All seven routes remain open.** Reviewed through `8a59ff6071618d83c3fe01e156bd451b700efd2a`. The [18:00 UTC audit](metrics/2026-12-16-circuit-review.md#hourly-audit-at-1800-utc) separates proof changes from the two independent reviews, the calibration and the board. The [rebuild](metrics/search-checkpoints/rebuilds/2026-12-16T180000Z.json) uses this same revision.
+
+[The clock comparison](branches/what-one-indexed-proof-must-hide-at-the-frozen-clock.md) leaves the existence of sufficiently short indexed proofs for arbitrary false output families unresolved. [Joint answers](branches/holding-several-gate-answers-from-one-unsatisfiable-input.md) require many genuine negatives even with forgetting. A short matching rule can supply many such rows. Charging an unrestricted shared circuit remains open. The [list checker](branches/can-one-false-public-challenge-per-claim-defeat-every-list.md) still needs low false support for the actual solver with every task nonempty. The direct control won 28 of 28.
+
+At [18:03:29 UTC](metrics/dec16-circuit-review-three-hours.json) keep r1867 on the easy projection control, r1870 on unknown clauses and r1871 on the original address reader. Verify r1872 with fixed packed ports. Park the tested CLOCK and MISS approaches after verification. Both r1859 reviews have returned. No priority or class verdict follows. Retain the same owners. Compare these predictions at 21:03:29 UTC. No admission after 19:03:29 UTC.
+
 ## December 16 · A fixed clock and a false circuit output
 
 **CLOCK remains open.** The [joint test](branches/what-one-indexed-proof-must-hide-at-the-frozen-clock.md#the-comparison) uses one actual main word at each large length and every shorter question reached from it. Together with the earlier lookups, the order and indexed proof tests have a surviving ordinary program exactly if some polynomial-time addressed family of $`2^n`$ gates with no inputs eventually outputs zero but requires $`2^{\Omega(n)}`$ bits to describe an indexed rejection proof at every sufficiently large $n$. A quadratic clock then suffices on these words. Such a survivor need not be correct on the entire column.
