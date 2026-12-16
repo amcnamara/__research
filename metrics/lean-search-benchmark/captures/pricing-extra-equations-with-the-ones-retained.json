@@ -1,0 +1,13 @@
+{
+  "id": "pricing-extra-equations-with-the-ones-retained",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given hidden homogeneous constraints K, reference equations U and remaining positive coordinates E, prove that effective rank dim(K+E)-dim(E) drops by dim(K+E)+dim(U)-dim(K+E+U) when U is imposed with consistent signs, provided U and E are disjoint. Also bound fraction of compatible signs by subgroup indices in finite binary spaces.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T17:31:15+00:00",
+    "head": "621737358df5b0e7d211b9b4322d538e2c9abe4f"
+  }
+}
