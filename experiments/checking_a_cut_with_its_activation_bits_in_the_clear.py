@@ -194,7 +194,7 @@ def comparison():
     # Sweep all aggregate letters via six designated rows, keeping all
     # upstream positions. The adaptive prefix need not avoid those rows.
     rng = Random(120616)
-    cases = agreement = fair = surrogate = tosses = 0
+    cases = agreement = odd = fair = surrogate = tosses = 0
     seen = set()
     maxima = Counter()
     byS = Counter()
@@ -214,6 +214,7 @@ def comparison():
             words = models(f.size, f.clauses)
             assert set(words) == {a, b}
             cases += 1
+            odd += parity((a ^ b) >> 3)
             if a != b:
                 agreement += 1
                 # Uniform parity on all the physical positions reduces
@@ -240,13 +241,22 @@ def comparison():
                 assert sum(scores) <= 32
                 maxima[sum(scores)] += 1
                 surrogate += sum(scores)
-                byS[S] += 64 * real - sum(scores)
+                byS[tuple(sorted(cut.nonlinear))] += 64 * real - sum(scores)
                 tosses += 1
                 # At the real origin, unnormalized nonconstant Walsh mass
                 # equals 64 times the actual score minus the sum.
                 assert sum(walsh(scores)[1:]) == 64 * real - sum(scores)
     assert agreement == 37 * 8 and tosses == 3 * 8 * 64
+    # A single ordinary parity appears to beat half if and only if one
+    # drops the collisions here. It has zero advantage over resampling.
+    assert odd == 28 * 8
     assert sum(byS.values()) == 64 * 3 * agreement - surrogate
+    print(
+        "all-tag parity",
+        Fraction(odd, cases),
+        "on pairs only",
+        Fraction(odd, agreement),
+    )
     print(
         "visible proper names",
         f.size,
@@ -256,8 +266,10 @@ def comparison():
         agreement,
         "fair",
         Fraction(fair, 8 * agreement),
-        "selected sets",
+        "early sets",
         len(seen),
+        "all sets",
+        len(byS),
     )
     print(
         "adaptive",
