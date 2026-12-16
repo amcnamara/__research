@@ -1,0 +1,13 @@
+{
+  "id": "paying-every-new-disjunction-with-an-old-wire",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a finite shared binary circuit cone count outgoing wires of gates with empty negative traces by their target. Prove the surplus equality for new gate cost L+2p−1 versus old size using indegrees, disconnected constants allowed and the unique output.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T05:32:16+00:00",
+    "head": "53a6c6237f279bcf1c6a0353cd84688885a177c1"
+  }
+}
