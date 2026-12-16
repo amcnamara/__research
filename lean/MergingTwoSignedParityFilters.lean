@@ -9,8 +9,11 @@ namespace SignedFilters
 open ShortParity
 variable {r n L : Nat} {X : System r n} {p : Fin n}
 
-def grows (X : System r n) (L : Nat) :=
-  ∀ F, weight F ≤ 2*L → 2*weight F ≤ weight (boundary X F)
+/-- Nonempty short combinations never have a singleton boundary.
+    The four-fifths bound allows rows with three sites. -/
+structure grows (X : System r n) (L : Nat) : Prop where
+  width : ∀ F, weight F ≤ 2*L → 4*weight F ≤ 5*weight (boundary X F)
+  noUnit : ∀ F, weight F ≤ 2*L → weight (boundary X F) ≠ 1
 
 def mark (p : Fin n) (b : Bool) := if b then unitMask p else emptyMask
 
@@ -23,10 +26,11 @@ theorem uniqueLabel (g : grows X L)
   obtain ⟨h₁,h₂⟩ := h
   obtain ⟨j₁,j₂⟩ := j
   have w := weight_sx F G
-  have t := g (sx F G) (by omega)
+  have t := g.width (sx F G) (by omega)
   have u : boundary X (sx F G) = sx (mark p b) (mark p c) := by
     rw [boundary_sx,h₂,j₂,sx_comm S (mark p b),sx_join]
-  rw [u] at t
+  have notOne := g.noUnit (sx F G) (by omega)
+  rw [u] at t notOne
   have e : weight (sx (mark p b) (mark p c)) ≤ 1 := by
     cases b <;> cases c <;> simp [mark]
   have q := eq_of_sx_empty (empty_of_weight_zero (a:=sx F G) (by omega))
@@ -37,7 +41,7 @@ theorem uniqueLabel (g : grows X L)
 
 theorem chain (g : grows X L) {S T F G b c}
     (h : Label X L p S F b) (j : Label X L p T G c)
-    (endpoints : weight (sx S T) ≤ 2*L-1) (pos : 0<L) :
+    (endpoints : 5*(weight (sx S T)+1) ≤ 4*L) :
     Label X L p (sx S T) (sx F G) (b ^^ c) := by
   obtain ⟨h₁,h₂⟩ := h
   obtain ⟨j₁,j₂⟩ := j
@@ -50,7 +54,7 @@ theorem chain (g : grows X L) {S T F G b c}
     funext i
     simp only [sx]
     cases S i <;> cases T i <;> cases mark p b i <;> cases mark p c i <;> rfl
-  have t := g (sx F G) (by omega)
+  have t := g.width (sx F G) (by omega)
   rw [u] at t
   have h' := weight_sx (sx S T) (mark p (b ^^ c))
   have e : weight (mark p (b ^^ c)) ≤ 1 := by
