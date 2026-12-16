@@ -1,0 +1,13 @@
+{
+  "id": "the-first-dead-child-of-a-live-disjunction",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For the weak trace of a DAG, any exposed boundary child reached only through live paths has empty negative trace. A positive hit without a supported proof must hit such a child. Simultaneously bypassing the dead inputs of boundary ORs everywhere preserves the OR of the boundary children on every input, despite overlap of their downward cones. Need Lean formalization of the bypass invariant.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T05:36:51+00:00",
+    "head": "0772fd8d2cb09ca128d5f243796faa76d0bd16e5"
+  }
+}
