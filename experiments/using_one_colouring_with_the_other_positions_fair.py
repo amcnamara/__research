@@ -214,6 +214,91 @@ def survive(table, pool, required, w):
         valid = keep
 
 
+def signed_cover(v, fixed, terms, bits, triangle, source):
+    # Same order as the copied-switch comparison, now a genuine face.
+    # The six forbidden corners fix 18 and 19, leaving 17 free.
+    guard = fixed | {
+        public(v, (s, a, b))
+        for s, a, b in product([17, -17], [18, -18], [19, -19])
+        if (a, b) != (18, 19)
+    }
+    assert len(guard) == 20
+    ports = [public(v, (-1 - i, 18, 19)) for i in range(12)]
+    assert guard.isdisjoint(ports)
+    n = 8 * comb(v, 3)
+    unused = set(range(n)) - guard - set(ports)
+    byte = set(range(8))
+    assert byte <= unused
+
+    P = Permissions(v)
+    query = [z3.Bool(f"read_{i}") for i in range(12)]
+    check = z3.Solver()
+    check.add(P.install(guard))
+    for gate, key in zip(query, ports, strict=True):
+        check.add(z3.Or(gate, *P.install([key])))
+    for z in range(4096):
+        answer = check.check(
+            *(g if z >> i & 1 else z3.Not(g) for i, g in enumerate(query))
+        )
+        assert answer == (z3.sat if triangle >> z & 1 else z3.unsat)
+    P.check(guard | byte, False)
+
+    d = Gates(n)
+    fixed_zero = d.any(d.var(i) for i in sorted(guard))
+    fixed_one = d.all(d.var(i) for i in sorted(unused))
+    test = d.meet(fixed_zero ^ 1, fixed_one)
+    edge = [d.join(*map(d.var, ports[2 * i : 2 * i + 2])) for i in range(6)]
+    f = d.any(d.all(edge[i] for i in t) for t in terms)
+    simple = d.join(fixed_zero, f)
+    off = d.meet(test ^ 1, simple)
+    dead = d.meet(test, f)
+    answer = d.join(off, dead)
+    graph = Graph(d, answer)
+    assert answer in graph.rows and set(graph.rows[answer]) == {off, dead}
+    assert set(graph.rows[dead]) == {test, f}
+    mask = (1 << 4096) - 1
+
+    def values(A, B, raw):
+        x = [B] * n
+        for i in guard:
+            x[i] = A
+        for i, b in zip(ports, raw, strict=True):
+            x[i] = b
+        return d.evaluate(x, mask)
+
+    # All four values of the two aggregate predicates and all 4096
+    # switch assignments. These are the only inputs to the wrapper.
+    for a, b in product([0, mask], repeat=2):
+        vals = values(a, b, bits)
+        assert vals[answer] == vals[simple] == a | triangle
+        assert vals[dead] == (mask ^ a) & b & triangle
+    on = values(0, mask, bits)
+    zero = values(0, mask, [0] * 12)
+    damaged = values(0, 0, bits)
+    assert not zero[answer] and damaged[answer] == triangle
+    assert on[off] == 0 and on[dead] == triangle
+    for name in graph.labels:
+        if name < dead:
+            assert not (on[name] & triangle & ~(zero[name] | damaged[name]))
+    assert zero[test] == mask and damaged[f] == triangle
+
+    # Every extra name on the face has a constant, a repeated or a
+    # complemented reading, even when we keep both polarities.
+    old = {0, mask, *source}
+    old |= {mask ^ val for val in old}
+    assert all(on[name] in old for name in graph.labels)
+    print(
+        "full guard",
+        n,
+        "face controls",
+        len(ports),
+        "wrapper plus test AND/OR/depth",
+        graph.summary,
+        "positives with two supporters",
+        triangle.bit_count(),
+    )
+
+
 def catalogue():
     # Each of the six edges is an OR of two raw switches. Use
     # canonical signed catalogue indices for the entire substitution.
@@ -257,6 +342,7 @@ def catalogue():
         coloured = sum(3 << (2 * i) for i, (a, b) in enumerate(edges) if c[a] != c[b])
         assert not true >> coloured & 1
 
+    signed_cover(v, fixed, terms, bits, true, labels)
     pin = {2 * e for e in terms[3]}
     no = mask ^ true
     result = []
