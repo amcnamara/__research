@@ -1,0 +1,13 @@
+{
+  "id": "first-hamming-loss-after-the-guarded-diagonal",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Given normalized character sums y on a fixed annulus of the binary cube with y₀ = 1, reflection symmetry and the three-term recurrence, bound the largest negative term by an exponentially decaying function when 2/25 ≤ y₁ ≤ 1/8. I want to formalize a shrinking quadratic energy on the first half of the distance levels and an initial positive interval with a fixed lower ratio.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T17:03:58+00:00",
+    "head": "b28e4be794852e68ea5ac4ba3cc85878861d8616"
+  }
+}
