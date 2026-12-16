@@ -19005,3 +19005,13 @@ experiments/choosing_safe_pairs_on_masks_of_the_universal_matching.py	947
 lean/BindingAProhibition.lean	947
 decision/choosing-a-safe-prohibition-from-the-actual-clauses	947
 passage/62189f9300c54ff2	947
+branches/one-satisfiable-input-in-any-fixed-space-of-permission-changes.md	040
+branches/why-both-affine-operands-can-cost-independent-questions.md	040
+decision/dec16-both-operands	040
+decision/dec16-one-sat-origin	040
+experiments/one_sat_row_on_a_dense_section_of_a_parity_kernel.py	040
+experiments/paying_for_both_affine_operands_of_one_sat_test.py	040
+experiments/sharing_one_anchor_across_the_sat_signal_flags.py	040
+lean/ChangingSeveralVariablesInACubicScore.lean	040
+lean/OneOriginAmongRejectedTranslations.lean	040
+passage/1f65f81160a1707f	040
