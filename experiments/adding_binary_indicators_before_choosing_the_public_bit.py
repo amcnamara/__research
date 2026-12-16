@@ -62,7 +62,16 @@ def expansion(binary, triples):
                 for a, b in index[-t]:
                     if row((g, -a)) not in binary or row((g, -b)) not in binary:
                         continue
-                    for l, m, r in product(index[u], index[-a], index[-b]):
+                    fixed = set(map(abs, (g,t,u,a,b)))
+                    if len(fixed) != 5:
+                        continue
+                    # An option already using a pivot can never yield
+                    # eleven distinct names, regardless of the other legs.
+                    legs = [[p for p in index[var] if fixed.isdisjoint(map(abs, p))]
+                            for var in (u,-a,-b)]
+                    if not all(legs):
+                        continue
+                    for l, m, r in product(*legs):
                         six = l+m+r
                         if len(set(map(abs, (g,t,u,a,b)+six))) != 11:
                             continue
