@@ -174,8 +174,7 @@ def propagate(at, active, cap):
     return False
 
 
-def rebuild(flat, free, part, none, by_edge, cap, stats):
-    w = flat[0]
+def rebuild(flat, free, part, none, by_edge, cap, stats, w):
     active = [c for g, c in part if violates(w, g)]
     start = {abs(a) for g, c in none if violates(w, g) for a in c}
     demand = {e: {s for s, g, c in rs if violates(w, g)} for e, rs in by_edge.items()}
@@ -217,7 +216,8 @@ def rebuild(flat, free, part, none, by_edge, cap, stats):
             yield out
 
 
-def solve(n, clauses, hit, codim, cap):
+def solve(n, clauses, hit, codim, cap, first_only=False):
+    degree = max(Counter(abs(a) for c in clauses for a in c).values(), default=0)
     flat, free, part = unpack(n, clauses)
     best, visited, stats = None, set(), Counter()
     if flat is not None:
@@ -230,9 +230,14 @@ def solve(n, clauses, hit, codim, cap):
             none, by_edge, tests = requests(part, pairs)
             for small in prune(flat, codim, tests):
                 stats['leaves'] += 1
-                for out in rebuild(small, free, part, none, by_edge, cap, stats):
-                    if best is None or len(best[1]) < len(out[1]):
-                        best = out
+                # Conflict status need not fix all unit clauses. Price the
+                # second hit unless deliberately testing the earlier rule.
+                reps = probes(len(small[1]), 0 if first_only else 2*degree*cap)
+                for i in reps:
+                    w = eval_word(small, i)
+                    for out in rebuild(small, free, part, none, by_edge, cap, stats, w):
+                        if best is None or len(best[1]) < len(out[1]):
+                            best = out
     stats['matchings'] = len(visited)
     return best, stats
 
@@ -376,6 +381,16 @@ def alternate():
 
 def main():
     alternate()
+    # A changing unconflicted guard. The first representative of each leaf
+    # activates a false pair clause. Its opposite activates a true pair clause.
+    trap = packet(1, 3, 4, 0)+packet(2, 3, 4, 0)+packet(5, 7, 8, 0)+packet(6, 7, 8, 0)
+    trap.extend((a, b, j) for j in (9, 10) for a, b in ((5, 6), (-5, -6)))
+    trap += [(1, -9, -10), (-1, 9, 10)]
+    none, counts = solve(10, trap, 2, 4, 2, first_only=True)
+    good, _ = solve(10, trap, 2, 4, 2)
+    assert none is None and counts['matchings'] == 1 and len(good[1]) == 2
+    assert sum(not any(violates(2*x+1, c) for c in trap) for x in range(1024)) == 8
+    print("leaf trap", counts['leaves'], none, len(good[1]))
     trials = 0
     for t in ('pure', 'selector', 'defect', 'conflict', 'partial', 'chain', 'dead'):
         obs = Counter()
