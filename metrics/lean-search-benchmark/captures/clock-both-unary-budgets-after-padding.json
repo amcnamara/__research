@@ -1,0 +1,13 @@
+{
+  "id": "clock-both-unary-budgets-after-padding",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For m raw, E,k positive C=Ek, T=(m^E+2)^k, ell=ceil(log2 (T+2)), d=ceil(ell^0.5), j=ceil(ell^0.25), u=ceil(ell^0.75), q=2^(d+32j), s=floor(m^(1/C)2^(-3u)) and r=s2^u, prove by integer bounds that for all sufficiently large ell, s exceeds the frozen start and any fixed multiple of (s2^(u/2)+ell)q^a fits in r. After padding r^E charge the smaller call as (r^E+2)^k times ell+1 and prove any fixed multiple of this and the proposal charge fit simultaneously in m. No root rounding idealization, both additive twos, no change in clock.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T17:39:10+00:00",
+    "head": "e44eb03e38fa143e857593cfe9d7e842ee7f14cb"
+  }
+}
