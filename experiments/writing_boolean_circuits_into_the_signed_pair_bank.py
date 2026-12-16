@@ -206,9 +206,9 @@ class Packet:
         self.used["row", P.H - 2 - i] += 1
         return (self.h[i, j] | self.h[i, j + 1]) ^ self.mask
 
-    def replay(self, close=False):
+    def replay(self, close=False, storage=None):
         P = self.P
-        self.h = {}
+        self.h = {} if storage is None else storage
         labels = [None] * P.D
         for k in range(2 * P.count + 2 * P.D):
             a, b, offset, z, o = P.command(k)
