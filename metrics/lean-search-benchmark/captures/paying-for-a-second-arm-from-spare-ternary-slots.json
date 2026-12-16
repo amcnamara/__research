@@ -1,0 +1,13 @@
+{
+  "id": "paying-for-a-second-arm-from-spare-ternary-slots",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Lean 4.19. Given g positive AND gates each using a slot from a copy OR or an exit, at most t+q−g more slots can be used by extra positive outputs and by the chosen ORs that do not feed another positive gate. Charge the latter from a direct outgoing slot rather than an interval and handle arbitrary shared slots. Find finite-set lemmas for this count, including an injection from the dropped set into a disjoint image of spare slots.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T16:23:58+00:00",
+    "head": "5a41a77bdf56ecc2a163c7d2c8b2e63556e16c1f"
+  }
+}

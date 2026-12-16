@@ -1,0 +1,13 @@
+{
+  "id": "one-recipient-after-assigning-every-copy-to-its-last-positive-gate",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Lean 4.19. In an acyclic binary circuit at the all-one data setting, each remaining copy wire has a unique last positive gate upstream, if any. Frontier slots entering the next positive gates or leaving the copy graph are owned by this predecessor. Show from one nonempty disjoint set of slots per start, at most one slot per next gate and q outside slots, that all but 2q have a unique next gate, their targets are distinct, and at most g/(v+1) have over v distinct possible bypasses among g frozen body slots. Seek finite fiber counts and a way to propagate a drop through the unique recipient using CompactFusion.DAG.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T16:23:57+00:00",
+    "head": "5a41a77bdf56ecc2a163c7d2c8b2e63556e16c1f"
+  }
+}
