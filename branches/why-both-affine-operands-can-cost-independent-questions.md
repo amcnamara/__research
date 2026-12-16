@@ -92,6 +92,24 @@ Take the displayed AND/OR implementation of the last choice. Compute $b$ with tw
 
 Starting from any YES, make two other rows. On each, require the eight clauses on just one of these triples, adjusting the ninth bit of that subtree if needed to keep its parity fixed. All other bits keep their old values. Each new row is an actual NO. Every signal outside the two subtrees is unchanged on both rows, and each value inside one subtree is unchanged on the row changing the other. This proves the two-support assertion, including signs and repeated uses. No limit on hidden assignments is being inferred from it.
 
+## Paying only a linear number of omitted triples
+
+The six-reserve construction loses $`O(v^2)`$ raw positions. The same ratio bound holds with only $`8(\lfloor v/2\rfloor+3)`$ omitted positions. This also locates the additive error when asking about a single signal.
+
+Use assignments on **all** variables in the grouping procedure. Take $`\lfloor v/2\rfloor`$ triples all through one anchor variable, covering the variables in pairs outside the anchor, with a single repeated companion if necessary. Take three other triples away from the anchor for the two parity subtrees and the spare parity adjustment. Omit these and the anchor triples when assigning data pairs. Equivalently group first and drop the omitted positions, then discard empty groups.
+
+For a flag, on each anchor triple require the six deletions compatible with both the assignment and its complement. Only two local assignments remain possible. The anchor fixes their common orientation. Flags from different groups differ on at least one such triple and in at least two required positions in each direction. This suffices for the one-edit check. For the parity adjustment use **one of the six** deletions on the third spare triple compatible with both orientations. Its identity may depend on the group. There are now no free SAT variables.
+
+To keep $b$ constant without depending on which flag will be used, restrict the kernel of $L$ on the $`2M`$ paired positions by **one extra equation** that their total variation is even. The translated-flat proof goes through unchanged with the new flags and any origin adjustment just described. Here $`2M=n-8(\lfloor v/2\rfloor+3)`$. We get
+
+```math
+ \mathrm{rank}(L)\ge n-8(\lfloor v/2\rfloor+3)-1-2G(8r-1).
+```
+
+Thus even allowing degree strictly below $`r=\lfloor v/\log_2 v\rfloor`$, the rank deficit is only $`O(v)`$. The two parity subtrees each take eight signs of one spare triple and a distinct ninth position on the third. [The anchor test](../experiments/sharing_one_anchor_across_the_sat_signal_flags.py) checks both repairs on 308, 448, 2,676 and 6,104 pairs, including every position outside the omissions. The smaller two runs enumerate all assignments and verify exactly two orientations per flag.
+
+**Additive limit.** This is sharpness of the ratio alone. In both layouts fixing all data and flag positions and the single bit $b$ leaves at least 23 dimensions. Every original gate has degree at most two there. In particular even inside the dual parity trees each AND of two signed parities has degree at most two and each completed parity is affine. The [section lemma](one-satisfiable-input-in-any-fixed-space-of-permission-changes.md) therefore still proves individual support on these layouts for sufficiently large $v$. The first layout even retains order $`v^2`$ dimensions from unused triples. Reaching almost full rank does not show that the final few independent questions are necessary.
+
 ## Checks and unresolved step
 
 [The signed experiment](../experiments/paying_for_both_affine_operands_of_one_sat_test.py) uses $`r=3`$ with columns formed by one and the binary address. For 12, 14, 18 and 22 SAT variables it checks 80, 224, 880 and 2,240 data pairs respectively. It tests both explicit YES repairs, all single edits of one rejection per size, two supporting rows on eight actual YESs per size, and signed gates on the chosen shifts. At 12,320 permissions the direct implementation budget is 146,336 gates charging two rails. It costs 2,966 products with the one-product choice. On each small flat every nonzero shift passes on at most 64 of 512 translations, and the original clause solver checks all eight rows of the selected flat.
