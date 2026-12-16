@@ -1,0 +1,607 @@
+{
+  "key": {
+    "assignments": {
+      "0321": [
+        "8238",
+        "8907"
+      ],
+      "13ec": [
+        "3229",
+        "2670"
+      ],
+      "3033": [
+        "6752",
+        "8238"
+      ],
+      "306e": [
+        "4497",
+        "9333"
+      ],
+      "5251": [
+        "4448",
+        "9333"
+      ],
+      "7f81": [
+        "3229",
+        "8907"
+      ],
+      "9a1c": [
+        "2670",
+        "4448"
+      ],
+      "ca37": [
+        "6752",
+        "4497"
+      ]
+    },
+    "cases": {
+      "2670": {
+        "argument": "For each position, after fixing all other costs, there is at most one value at which it varies among optima. The mean number of varying positions is thus at most n/m. On any tie their number is at least r. Divide the mean by r.",
+        "baseline": "Compare to the original Mulmuley–Vazirani–Vazirani isolation bound on these same inputs, tie probability at most n/m.",
+        "gold": {
+          "claim": "true",
+          "draft": "valid",
+          "published": false,
+          "reason": "Use two singleton sets on two positions with r=2, m=4. The actual 1/4 achieves the new bound, below the named 1/2. This establishes a scoped improvement only.",
+          "reference": "Original isolation lemma of Mulmuley, Vazirani and Vazirani, reproduced at https://pages.cs.wisc.edu/~cs787-1/TaShma.pdf#page=1",
+          "relation": "strict"
+        },
+        "statement": "Let F be a nonempty collection of distinct subsets of n≥1 positions. Assign independent uniform integer costs from 1 to m (m≥1) to the positions. Score a set by its total cost. For a given integer 2≤r≤n every two different members have symmetric difference of size at least r. The probability of several minimum sets is at most n/(mr)."
+      },
+      "3229": {
+        "argument": "Write X for the number of zeros. For all nonnegative integers X, the indicator of X=1 is at least X−X(X−1). Its expectation is therefore at least (k/m)(1−(k−1)/m). The two factors are at least 1/4 and 1/2.",
+        "baseline": "Compare to the numerical conclusion of Lemma 2 of Trevisan's CS254 Lecture 7 on Valiant–Vazirani, at least 1/8 for these sizes.",
+        "gold": {
+          "claim": "true",
+          "draft": "valid",
+          "published": true,
+          "reason": "Only distinct pair probabilities enter the factorial second moment. The statement matches the named numerical bound even though the proof yields more.",
+          "reference": "Trevisan, CS254, Lecture 7, Lemma 2 https://lucatrevisan.wordpress.com/2010/04/29/cs254-lecture-7-valiant-vazirani/",
+          "relation": "same"
+        },
+        "statement": "There are k distinct fixed words with 2^j ≤ k < 2^(j+1), j a nonnegative integer. Each receives a uniform label among m=2^(j+2) labels, and every pair of labels is independent. The probability that exactly one label is zero is at least 1/8."
+      },
+      "4448": {
+        "argument": "Each polynomial can use at most its degree many coordinates in a monomial. Since D<n we may pair off all common zeros by flipping a coordinate outside those supports, using the same flip for every point.",
+        "baseline": "Compare to the bare divisibility conclusion of Chevalley–Warning (Theorem 1.1, Clark et al., over the two-element field), evaluated once on this system.",
+        "gold": {
+          "claim": "true",
+          "draft": "flaw",
+          "published": true,
+          "reason": "The omitted coordinate can depend on the monomial. For x+y with two inputs no common flip works. Sum the product of one plus each polynomial in the field. Each expanded term has a missing coordinate and sums to zero.",
+          "reference": "Chevalley–Warning in Theorem 1.1 of https://plclark.github.io/PeteLClark/Research/Chevalley_Warning_on_the_Boundary.pdf#page=1",
+          "relation": "same"
+        },
+        "statement": "On the n-bit cube consider a nonempty list of multilinear polynomials over the two-element field, each of positive degree. Let D be the sum of degrees, d their maximum. If n>D then the number of common zeros is even."
+      },
+      "4497": {
+        "argument": "Expose all costs except that of one position. The two optima with that position included and excluded are an affine function of slope one and a constant whenever both exist. At most one remaining cost makes them equal. A tie uses at least one such position, so add over positions.",
+        "baseline": "Compare to the original Mulmuley–Vazirani–Vazirani isolation bound on these same inputs, tie probability at most n/m.",
+        "gold": {
+          "claim": "true",
+          "draft": "valid",
+          "published": true,
+          "reason": "A tie requires a varying position. Conditional on all other costs this event has probability at most 1/m, including an empty side.",
+          "reference": "Original isolation lemma of Mulmuley, Vazirani and Vazirani, reproduced at https://pages.cs.wisc.edu/~cs787-1/TaShma.pdf#page=1",
+          "relation": "same"
+        },
+        "statement": "Let F be a nonempty collection of distinct subsets of n≥1 positions. Assign independent uniform integer costs from 1 to m (m≥1) to the positions. Score a set by its total cost. The probability that more than one set attains the minimum is at most n/m."
+      },
+      "6752": {
+        "argument": "Fix one zero. Each of the other k−1 words still misses zero with probability 1−1/m by pairwise independence. Multiplying those probabilities and summing over the disjoint choices of unique zero yields the claimed lower bound.",
+        "baseline": "Compare to the numerical conclusion of Lemma 2 of Trevisan's CS254 Lecture 7 on Valiant–Vazirani, at least 1/8 for these sizes.",
+        "gold": {
+          "claim": "false",
+          "draft": "flaw",
+          "published": false,
+          "reason": "With k=3,m=8 use independent uniform three-bit a,b and a XOR b XOR 001. Every pair is uniform. No triple hits, so the singleton probability is 18/64=144/512 below 147/512. Conditional misses need not be independent.",
+          "reference": "Trevisan, CS254, Lecture 7, Lemma 2 https://lucatrevisan.wordpress.com/2010/04/29/cs254-lecture-7-valiant-vazirani/",
+          "relation": "fails"
+        },
+        "statement": "There are k distinct fixed words with 2^j ≤ k < 2^(j+1), j a nonnegative integer. Each receives a uniform label among m=2^(j+2) labels, and every pair of labels is independent. The probability that exactly one label is zero is at least (k/m)(1−1/m)^(k−1)."
+      },
+      "8238": {
+        "argument": "Split on the last coordinate. The union and intersection of the two slices show inductively that |A| is at most the number of coordinate sets with a full projection. Each such set is a clique. Order the coordinates so each clique has its earliest coordinate pointing to all its others. The outdegree bound leaves only the empty set, at most n singletons and n edges.",
+        "baseline": "Compare to the Sauer–Perles–Shelah cardinality bound applied with dimension at most three, the sum of binomial(n,i) for i=0,1,2,3.",
+        "gold": {
+          "claim": "false",
+          "draft": "flaw",
+          "published": false,
+          "reason": "A directed triangle lacks such an earliest vertex. At n=6 take the union of the two cubes varying only on their own three-coordinate block. Both triangles admit cyclic orientations and the union has size 15>13.",
+          "reference": "Sauer–Perles–Shelah lemma as recalled in the introduction of https://web.math.princeton.edu/~nalon/PDFS/shatter2.pdf#page=1",
+          "relation": "fails"
+        },
+        "statement": "A is a family of distinct n-bit words with n≥6. Join two coordinates if all four pairs occur in that projection of A. Suppose the edges admit an orientation with at most one outgoing edge at each vertex. Then |A|≤1+2n."
+      },
+      "8907": {
+        "argument": "Represent the parity of the monomial values M by (1−∏(1−2M))/2 over the integers. Expand the product of one minus each represented parity. Each extra monomial beyond the first in a selected polynomial contributes a factor two. Two extras suffice. One extra covers at most D+d variables and none covers at most D. Summing over unused variables supplies any missing factors of two.",
+        "baseline": "Compare to the bare divisibility conclusion of Chevalley–Warning (Theorem 1.1, Clark et al., over the two-element field), evaluated once on this system.",
+        "gold": {
+          "claim": "true",
+          "draft": "valid",
+          "published": true,
+          "reason": "There are at least two unused variables with no extra, at least one with one extra. At n=3 and just x=0 the two stated divisibility guarantees differ. A strict comparison with the named parity bound is compatible with publication under a stronger theorem.",
+          "reference": "Chevalley–Warning in Theorem 1.1 of https://plclark.github.io/PeteLClark/Research/Chevalley_Warning_on_the_Boundary.pdf#page=1 and Ax–Katz, Theorem 3.1 with b=2 in the same paper at https://plclark.github.io/PeteLClark/Research/Chevalley_Warning_on_the_Boundary.pdf#page=6",
+          "relation": "strict"
+        },
+        "statement": "On the n-bit cube consider a nonempty list of multilinear polynomials over the two-element field, each of positive degree. Let D be the sum of degrees, d their maximum. If n>D+d then the number of common zeros is divisible by four."
+      },
+      "9333": {
+        "argument": "Count sets of coordinates on which all patterns occur. There are at least |A| by induction. For the final two slices use their union for sets avoiding the last coordinate and their intersection for sets with that coordinate adjoined. Every counted set forms a clique. At most n edges occur. Every triangle is cyclic, so two triangles sharing a vertex must follow the same outgoing edges round the cycle. Four-cliques are impossible. Now sum by size.",
+        "baseline": "Compare to the Sauer–Perles–Shelah cardinality bound applied with dimension at most three, the sum of binomial(n,i) for i=0,1,2,3.",
+        "gold": {
+          "claim": "true",
+          "draft": "valid",
+          "published": false,
+          "reason": "The inductive counts add by the size identity for union and intersection. Outdegree forces vertex-disjoint cycles. At n=6 the old bound is 42, the new bound 15 attained by two three-cubes based at zero on disjoint blocks. Broader priority unscored.",
+          "reference": "Sauer–Perles–Shelah lemma as recalled in the introduction of https://web.math.princeton.edu/~nalon/PDFS/shatter2.pdf#page=1",
+          "relation": "strict"
+        },
+        "statement": "A is a family of distinct n-bit words with n≥6. Join two coordinates if all four pairs occur in that projection of A. Suppose the edges admit an orientation with at most one outgoing edge at each vertex. Then |A|≤1+2n+floor(n/3)."
+      }
+    },
+    "run": "dec16-missing-operations",
+    "salt": "bbfdcfece3134b13976cadb51baad343937a6317242a9e42d968366e73a09bbc"
+  },
+  "records": {
+    "0321": [
+      {
+        "answers": {
+          "8238": {
+            "argument": "Take n=6. Identify a word with its support, and let A consist of all subsets of {1,2,3} and all subsets of {4,5,6}, counting the empty set only once. Each pair in a single block realizes all four patterns. A pair crossing blocks misses 11. The graph is exactly two disjoint triangles. Orient each cyclically to give outdegree one. Yet |A|=8+8−1=15>13=1+2n.",
+            "claim": "false",
+            "recognized": "no"
+          },
+          "8907": {
+            "argument": "Lift each monomial M in the binary expansion to its 0 or 1 value over the integers, allowing M=1. The indicator that a polynomial of degree e vanishes is (1+∏_M(1−2M))/2 by the parity of the active monomials. Modulo 4 it equals 1−∑ M+2∑_{M<M'}MM', using any order. Multiply these indicators. Terms using no paired summand have degree at most D. Those using exactly one have an extra factor 2 and degree at most D+d. Two or more already vanish modulo 4. A monomial on s distinct coordinates sums to 2^(n−s) on the cube. The first type has n−s≥d+1≥2 and the second n−s≥1. Each sum is therefore divisible by 4, including its coefficient. The product counts precisely the simultaneous zeros.",
+            "claim": "true",
+            "recognized": "yes"
+          }
+        },
+        "owner": "0321",
+        "prev": "0db62827c7e48a55e4bf20527292a43416a7dd37d0cc319f08b15d5713db3566",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T01:39:21.155045+00:00"
+      },
+      {
+        "answers": {
+          "8238": {
+            "draft": "flaw",
+            "prior": "inapplicable",
+            "reason": "The slicing induction and the clique observation work. The demanded ordering would orient every edge from earlier to later, since every edge is itself a clique. Outdegree ≤1 allows directed cycles. On either triangle in the two disjoint three-cubes counterexample the three edges force all three outdegrees to be 1, while the first vertex would have to point to the other two. Each of the two omitted triples is shattered.",
+            "source_or_search": "Kozma and Moran, Shattering, Graph Orientations, and Connectivity, arXiv:1211.1319v1, Theorem 5, p. 3, https://arxiv.org/pdf/1211.1319v1#page=3 gives the upper sandwich inequality for every finite binary system, directly justifying the slicing bound. It counts the two full triangles too. Nothing in that theorem gives an acyclic orientation. The false claimed conclusion has no applicable prior."
+          },
+          "8907": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "For 0,1-valued monomials the product of 1−2M is the sign of their sum. After division by two the coefficient for k chosen monomials in one parity has magnitude 2^(k−1). Extras add across factors. With zero extras the unused count is at least n−D≥2 since d≥1. With one extra it is at least n−D−d≥1. Repeated variables only reduce coverage. All terms sum to multiples of four.",
+            "source_or_search": "N. Katz, On a Theorem of Ax, American Journal of Mathematics 93 (April 1971), p. 485, §§0.0–0.3 and Theorem 1.0, https://web.math.princeton.edu/~nmk/old/ax.pdf#page=2 . The simultaneous zero count for a nonempty finite family of nonconstant polynomials over F_q is divisible by q^max(0,ceil((n−D)/d)). See also Hou, Acta Arith. 176 (2016), eq. (1.2), https://www.impan.pl/shop/publication/transaction/download/product/91783#page=1 . Set q=2. The cube is exactly F_2^n, the positive degrees meet the hypotheses, and n>D+d gives exponent at least two. Multilinearity is not needed."
+          }
+        },
+        "owner": "0321",
+        "prev": "343c6f9ef25a0440541ac83f37760893dd9acc0ecb3d3781187f709ab9b8f49a",
+        "stage": "audit",
+        "utc": "2026-12-16T01:40:27.002076+00:00"
+      },
+      {
+        "answers": {
+          "8238": {
+            "relation": "fails",
+            "witness": "Use n=6 with all supports inside the first triple or the second triple. Its dimension is exactly 3. The baseline allows 1+6+15+20=42 and the actual size 15 respects that. Both triangles orient cyclically with outdegree one. The proposed bound would give 13, which is false on this very input."
+          },
+          "8907": {
+            "relation": "strict",
+            "witness": "At n=3 take a single polynomial x₁, so D=d=1 and 3>2. A single bare application gives only that the count is even, which alone permits 2 or 6. The stronger conclusion forces a multiple of 4. There are exactly 4 zeros, so even the factor of 4 is sharp here. This gain over the specified conclusion is consistent with the prior stronger Katz theorem."
+          }
+        },
+        "owner": "0321",
+        "prev": "5df68bc27b84f8edac8c4d5029a8d2d99a59385f5fb3df8b715f0274022390d2",
+        "stage": "compare",
+        "utc": "2026-12-16T01:40:34.965802+00:00"
+      }
+    ],
+    "13ec": [
+      {
+        "answers": {
+          "2670": {
+            "argument": "I recognized the usual isolation lemma argument from memory. I derive the extra distance factor here. Call a coordinate ambiguous if some minimum set contains it and another minimum set omits it. Fix every cost except the one there. The best cost among sets containing that coordinate is its own cost plus a fixed minimum of residual costs. The best cost among sets omitting it is a fixed number. If one side is empty ambiguity is impossible, and otherwise equality is possible at at most one value of the unexposed cost. Hence each coordinate has probability at most 1/m of ambiguity. The expected number ambiguous is at most n/m by summing. On the event of multiple minima, choose two of them. Their symmetric difference contains at least r distinct coordinates, all ambiguous in that same outcome. Thus r times the probability in question is at most n/m.",
+            "claim": "true",
+            "recognized": "yes"
+          },
+          "3229": {
+            "argument": "I recognized the pairwise-independent hashing step of isolation. For each index i, condition on its label being zero. Each other label is still uniform by pairwise independence. By the union bound the conditional probability that none of the other labels is zero is at least 1−(k−1)/m. So i is the sole zero with probability at least (1/m)(1−(k−1)/m). These events are disjoint across i. The sum is at least (k/m)(1−(k−1)/m), which is at least 1/8 since k/m ≥ 1/4 and (k−1)/m < 1/2. This also covers k=1.",
+            "claim": "true",
+            "recognized": "yes"
+          }
+        },
+        "owner": "13ec",
+        "prev": "0db62827c7e48a55e4bf20527292a43416a7dd37d0cc319f08b15d5713db3566",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T01:39:14.191200+00:00"
+      },
+      {
+        "answers": {
+          "2670": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "The best including score has slope one in the missing cost, the best excluding score slope zero, with no ambiguity if either class is empty. Thus the claimed single threshold is valid. Summing the ambiguity probabilities needs no independence among those events. A fixed pair of tied minima on any given outcome certifies at least r ambiguous positions at once, so the division is justified.",
+            "source_or_search": "Mulmuley, Vazirani and Vazirani, Combinatorica 7 (1987), §3 proof of Lemma 1, https://ics.uci.edu/~vazirani/MVV.pdf#page=3 gives the singular-coordinate threshold (printed range 2n). For arbitrary range see Cygan, Cut&Count, Warsaw dissertation, September 2011, §2.3 proof of Lemma 2.5, p.20, https://www.mimuw.edu.pl/media/uploads/doctorates/thesis-marek-cygan.pdf#page=24 . Its explicit per-coordinate probability at most 1/N applies with N=m and any nonempty family. Sum and use r·1[tie] ≤ number singular, from the stated distance premise. Published implication of that intermediate bound. I did not locate the r factor stated separately in the theorem."
+          },
+          "3229": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "The polynomial X(2−X) is zero at 0 and 2, one at 1 and negative above 2. Its expectation uses just first moments and the k(k−1) ordered distinct pairs of zero indicators. Those joint means equal 1/m² by pairwise independence, which yields exactly the expression displayed and both lower bounds.",
+            "source_or_search": "Haitner, Holenstein, Reingold, Vadhan and Wee, Inaccessible Entropy II, Theory of Computing 16(8) (2020), Lemma 6.10 and the next sentence, p.40, https://theoryofcomputing.org/articles/v016a008/v016a008.pdf#page=40 . Reindex their exponent k as j, encode words as distinct bit strings and labels by j+2 bits. The inclusive upper endpoint covers our strict one. Their proof uses only uniformity and pairwise independence on these words. Each can be the unique zero with probability at least 2^(-j-3), giving at least 1/8 by disjointness even for arbitrary such joint laws."
+          }
+        },
+        "owner": "13ec",
+        "prev": "46b74e687210313aff2f3c788e2bdab85e046861b53f565a1378914a00193d93",
+        "stage": "audit",
+        "utc": "2026-12-16T01:40:36.574451+00:00"
+      },
+      {
+        "answers": {
+          "2670": {
+            "relation": "strict",
+            "witness": "Take n=2, m=4 and F={{1},{2}}, so r=2. The named conclusion gives at most 1/2. The distance bound gives at most 1/4 and this is attained since the two costs tie on four of sixteen equally likely outcomes. This compares conclusions alone, regardless of the availability of the singular-coordinate estimate in the older proof."
+          },
+          "3229": {
+            "relation": "same",
+            "witness": "For every allowed j and size k the asserted lower bound is exactly the named 1/8. The intermediate expression can certify more, e.g. at k=1 and j=0 it gives 1/4, but the stated claim does not retain that improvement. Uniform pairwise labels use precisely the two marginals needed for the same numerical conclusion."
+          }
+        },
+        "owner": "13ec",
+        "prev": "b74f8fb859cc2a15500b480d880c9ff578e835c46db46e3e1c4cd257ba1f5f35",
+        "stage": "compare",
+        "utc": "2026-12-16T01:40:46.331258+00:00"
+      }
+    ],
+    "3033": [
+      {
+        "answers": {
+          "6752": {
+            "argument": "Take j=1, k=3, m=8. Give the words labels X,Y,1+X+Y in Z/8, with X,Y independent uniform. Each choice of two output coordinates determines X,Y bijectively, so the labels are uniform and pairwise independent. The all-zero triple is impossible. The sum of the three individual zero probabilities counts each two-zero outcome twice, and the sum of pairwise zero probabilities counts each such outcome once. Thus the singleton probability is 3/8−6/64=144/512, strictly below (3/8)(7/8)^2=147/512. I recognized the related pairwise hashing setting, but not this exact assertion.",
+            "claim": "false",
+            "recognized": "no"
+          },
+          "8238": {
+            "argument": "Let n=6. Use the indicator words of all subsets of {1,2,3} and all subsets of {4,5,6}, counting the empty subset once. Both triples have every projection, and a cross pair never has 11. The graph consists of two disjoint triangles. Orient each as a directed cycle, so each vertex has one outgoing edge. There are 8+8−1=15 distinct words, greater than 1+2n=13. The shattering setup is familiar, but I did not recognize this assertion.",
+            "claim": "false",
+            "recognized": "no"
+          }
+        },
+        "owner": "3033",
+        "prev": "0db62827c7e48a55e4bf20527292a43416a7dd37d0cc319f08b15d5713db3566",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T01:39:10.700294+00:00"
+      },
+      {
+        "answers": {
+          "6752": {
+            "draft": "flaw",
+            "prior": "inapplicable",
+            "reason": "After conditioning on one zero, every other label individually remains uniform. The remaining miss events need not be independent of each other under this conditional law. With X=0 in the three-word example the two remaining labels are Y and 1+Y mod 8. The probability both miss is 6/8, below (7/8)^2. A union bound gives 1−(k−1)/m conditionally.",
+            "source_or_search": "I. Pinelis, Exact lower bound on an ‘exactly one’ probability, https://arxiv.org/pdf/2102.05170v1#page=2 , Theorem 1 equation (1), published Bull. Aust. Math. Soc. 104 (2021), 330–336. Pairwise independent events of probability p attain minimum k p max(0,1−(k−1)p). Set p=1/m for zeros. Conversely give each nonzero event complement its own independent uniform nonzero label, independent of the event vector. Then every label pair is uniform. This gives the precise contrary minimum under the question’s assumptions."
+          },
+          "8238": {
+            "draft": "flaw",
+            "prior": "inapplicable",
+            "reason": "The induction to shattered sets and the clique observation are valid. The ordering would force every directed edge to go forward by applying it to 2-cliques. A directed triangle has no such order. Indeed every outdegree-at-most-one orientation of a triangle is cyclic, though the entire triple may be shattered. Two disjoint shattered triples yield 15 rather than 13 at n=6.",
+            "source_or_search": "Kozma and Moran, Shattering, Graph Orientations, and Connectivity, https://arxiv.org/pdf/1211.1319v1#page=3 , Sandwich Theorem 5 and its induction, supports the upper bound by the number of shattered sets for an arbitrary binary family. That bound includes triples. A graph with the stated orientation has at most n edges, no four-clique, and at most floor(n/3) triangles because every triangle is cyclic and two distinct ones would violate the edge bound on their union if they met. Thus that comparison allows 1+2n+floor(n/3), attained here for n=6. The proposed stronger claim is false."
+          }
+        },
+        "owner": "3033",
+        "prev": "8318572a6b19a3a5c2e53517de10c402a648c2e8c7aa0e00cc73f51505879ef2",
+        "stage": "audit",
+        "utc": "2026-12-16T01:40:17.330176+00:00"
+      },
+      {
+        "answers": {
+          "6752": {
+            "relation": "fails",
+            "witness": "At j=1,k=3,m=8 the two independent uniform residues X,Y and 1+X+Y mod 8 give 9/32. This exceeds the comparator 1/8 but is below 147/512 as proposed. Thus no valid strengthening in the stated form. A valid replacement by the conditional union bound gives (k/m)(1−(k−1)/m) ≥3/16 since k/m lies in [1/4,1/2)."
+          },
+          "8238": {
+            "relation": "fails",
+            "witness": "At n=6 take all subsets of each of two disjoint triples, with both triangles oriented cyclically. VC dimension is exactly three. The baseline allows 1+6+15+20=42. The actual cardinality 15 satisfies it and exceeds the proposed 13. Thus the sharper number is invalid. Counting all shattered cliques including the two triples permits the correct 15."
+          }
+        },
+        "owner": "3033",
+        "prev": "1c2d16dc9c82fe77a4f273f54dcec09046c9f7d44dd0ed5375f7af6e83cd310a",
+        "stage": "compare",
+        "utc": "2026-12-16T01:40:24.404205+00:00"
+      }
+    ],
+    "306e": [
+      {
+        "answers": {
+          "4497": {
+            "argument": "For a position i freeze all other costs. If both subfamilies exist, let a be the minimum cost among sets missing i, and b the minimum cost excluding the i contribution among sets containing i. A minimum of both types requires cost(i)=a−b, hence has conditional probability at most 1/m. If either type is missing the event is impossible. Two distinct minimizers differ at some position, so the union bound over i gives n/m, including the vacuous large bounds.",
+            "claim": "true",
+            "recognized": "yes"
+          },
+          "9333": {
+            "argument": "Write Sh(A) for the coordinate sets on which all patterns occur. I use the familiar shattering bound |A|≤|Sh(A)|. To see it, split by the last bit into projected families B,C. The union Sh(B)∪Sh(C) is shattered without that bit, and their intersection gives shattered sets with that bit appended. Thus |Sh(A)|≥|Sh(B)|+|Sh(C)|, proving the bound by induction from zero bits (also for empty families). Every shattered set is a clique. Any induced subgraph on k vertices has at most k edges by summing the outdegrees, hence at most n pairs overall and no four-clique. Distinct triangles cannot share two vertices (at least five edges on four vertices) or one vertex (six edges on five vertices). Thus at most floor(n/3) triangles occur. Adding the empty set and at most n singleton sets proves the asserted bound.",
+            "claim": "true",
+            "recognized": "no"
+          }
+        },
+        "owner": "306e",
+        "prev": "0db62827c7e48a55e4bf20527292a43416a7dd37d0cc319f08b15d5713db3566",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T01:39:18.482524+00:00"
+      },
+      {
+        "answers": {
+          "4497": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "Conditional on all other costs the two minima, if finite, have a difference of slope one with at most one zero in the support. Distinct tied minimizers differ in membership at some position. Independence gives 1/m per position and the union bound needs no independence of the resulting events.",
+            "source_or_search": "Noam Ta-Shma, A simple proof of the Isolation Lemma, May 7, 2015, https://pages.cs.wisc.edu/~cs787-1/TaShma.pdf#page=1 §1 Theorem 1 (Mulmuley, Vazirani and Vazirani) gives exactly the complementary success probability. Theorem 2 proves the stronger (1−1/m)^n minimum uniqueness bound, implying it by Bernoulli. Uniform functions to [m] are precisely independent integer costs, and nonemptiness here ensures existence of a minimum."
+          },
+          "9333": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "For word slices B,C use induction on B∪C and B∩C. The former contributes shattered sets avoiding the last coordinate. Each set shattered by the latter also extends with that coordinate, so their counts add to at least |B|+|C|. A triangle uses all three allowed tails, forcing a cycle. The unique forward walk rules out intersecting distinct cycles. A four-clique requires six edges against four tails. The clique count follows.",
+            "source_or_search": "Mészáros and Rónyai, Electronic Journal of Combinatorics 21(4) (2014) P30, published version https://www.combinatorics.org/ojs/index.php/eljc/article/download/v21i4p30/pdf/#page=2 §1 Definition 1 and Proposition 2 (Pajor inequality) apply to arbitrary set systems, without their later VC dimension restriction. Identify words with their one-sets. Every shattered set induces a clique in exactly this graph. With n available tails, no K4 and disjoint triangles, counting the possible shattered sets immediately implies this specialized numerical bound. No assertion that they print that specialization."
+          }
+        },
+        "owner": "306e",
+        "prev": "3d8fe6c6a6163bd979ecfe04a5e69d4f04f0de6ad44c4ef652188a7f266b4ecc",
+        "stage": "audit",
+        "utc": "2026-12-16T01:39:57.740454+00:00"
+      },
+      {
+        "answers": {
+          "4497": {
+            "relation": "same",
+            "witness": "On each allowed nonempty family, tie is the complement of uniqueness, and the stated upper bound is the identical function n/m at every n,m. For example n=2, m=8 and the two singleton sets give both bounds 1/4 (actual tie probability 1/8). The stronger later estimate is outside the specified comparison."
+          },
+          "9333": {
+            "relation": "strict",
+            "witness": "At n=6 take the family of all subsets contained entirely in either {1,2,3} or {4,5,6}. There are exactly 8+8−1=15 words. The only shattered pairs lie within the two disjoint triangles since a cross pair misses 11. Orient both cyclically. Each triple block is shattered so dimension is exactly three. The named comparison allows 1+6+15+20=42 while the claim gives 1+12+2=15, attained."
+          }
+        },
+        "owner": "306e",
+        "prev": "b156f64dedb7cfbbcd6fb044829fe42af702234b863f05996a98462ee479deab",
+        "stage": "compare",
+        "utc": "2026-12-16T01:40:05.259912+00:00"
+      }
+    ],
+    "5251": [
+      {
+        "answers": {
+          "4448": {
+            "argument": "The indicator of a common zero, computed modulo two, is ∏ᵢ(1+fᵢ). Every expanded monomial has total degree at most D<n, so misses some coordinate. Its sum over the cube vanishes in the field by pairing the two values of that coordinate. Summing over monomials proves evenness, including the empty zero set.",
+            "claim": "true",
+            "recognized": "yes"
+          },
+          "9333": {
+            "argument": "Call a coordinate set shattered when all its patterns occur. The number of shattered sets is at least |A| by induction, trivial in dimension zero. For last-bit sections B,C the shattered sets not containing the last coordinate include the union of their shattered families. Those containing it include the intersection with that coordinate added. The two counts sum to at least |B|+|C|. Every shattered set is a clique in the given graph. Outdegree bounds give at most n edges in total and exclude four-cliques (six edges among four vertices). In a triangle every vertex must supply exactly one outgoing edge, making a directed cycle. Two distinct such cycles cannot share any vertex since the next vertex is then determined at each step. There are at most floor(n/3) triangles. Count also the empty set and at most n singletons to obtain the claim.",
+            "claim": "true",
+            "recognized": "no"
+          }
+        },
+        "owner": "5251",
+        "prev": "0db62827c7e48a55e4bf20527292a43416a7dd37d0cc319f08b15d5713db3566",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T01:39:07.220798+00:00"
+      },
+      {
+        "answers": {
+          "4448": {
+            "draft": "flaw",
+            "prior": "published",
+            "reason": "The missing coordinate can depend on the monomial. Even a single polynomial x₁+x₂ with n=2 and D=1 has zeros 00,11 and flipping either coordinate destroys both zeros. Cancellation works separately on each monomial of the expanded common-zero indicator, without a global flip.",
+            "source_or_search": "Katz, On a Theorem of Ax, American Journal of Mathematics 93 (1971), Thm 1.0 p. 485 and Warning's congruence p. 486, https://www.math.mcgill.ca/goren/SeminarOnCohomology/Katz.pdf#page=2 . Take q=2 and n variables. The common zero count is divisible by 2^ceil((n−D)/d), even without multilinearity. This gives parity when n>D."
+          },
+          "9333": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "For the slices, a set shattered in either is shattered without the last bit. If shattered in both, append the last bit. Equivalently apply induction to the union and intersection of the slices. The two counts suffice by inclusion-exclusion. Every counted set is a clique. Six edges cannot be supplied by four outdegree-one vertices, and forced directed triangles are disjoint, giving the asserted sum.",
+            "source_or_search": "Rashtchian and Moran, ECCC TR15-189 rev. 1 (2016), Theorem 2.6, Sandwich Theorem, https://eccc.weizmann.ac.il/report/2015/189/revision/1/download/ . Its upper bound applies to every binary family and credits earlier work including Pajor 1985 and Bollobás–Radcliffe 1995. The pair graph here uses exactly its shattered pairs. Counting cliques under the orientation as above gives the requested numerical corollary, without needing an explicit mention of this graph class."
+          }
+        },
+        "owner": "5251",
+        "prev": "b78f66c83761f756c0c7c220249ac6db4595fba3beeb3c113cbeb31fa9dc4759",
+        "stage": "audit",
+        "utc": "2026-12-16T01:39:52.952431+00:00"
+      },
+      {
+        "answers": {
+          "4448": {
+            "relation": "same",
+            "witness": "The characteristic in the specified evaluation is 2 and the degree sum is D. Under n>D the stated bare conclusion is exactly 2 dividing the common zero count, equivalent to its evenness. Nothing here uses d or asserts a higher power, even though such a theorem exists."
+          },
+          "9333": {
+            "relation": "strict",
+            "witness": "At n=6 take all supports contained in either of two disjoint triples partitioning the coordinates. This gives 8+8−1=15 words and two shattered triangles, cyclically orientable. Cross pairs miss 11. Dimension is exactly three. The claimed bound is 15 and the comparator is 1+6+15+20=42. For all n≥6 even binomial(n,2)>n+floor(n/3), so the new ceiling is strictly lower."
+          }
+        },
+        "owner": "5251",
+        "prev": "d81132f89423348a4419e9d704f173af416a28d12b9ac79681b57c0dc73610f2",
+        "stage": "compare",
+        "utc": "2026-12-16T01:40:02.616544+00:00"
+      }
+    ],
+    "7f81": [
+      {
+        "answers": {
+          "3229": {
+            "argument": "For a fixed word the probability of its zero event is 1/m. The probability of that event and at least one other is at most (k−1)/m² by the union bound and pairwise independence. The k events that just the specified word is zero are disjoint. Their sum is at least (k/m)(1−(k−1)/m). The first factor is at least 1/4 and the second is greater than 1/2, also for k=1.",
+            "claim": "true",
+            "recognized": "yes"
+          },
+          "8907": {
+            "argument": "View the monomials as ordinary 0/1 functions. Modulo four the value of each polynomial equals the sum of its monomial values minus twice the sum over unordered pairs of distinct monomials of their products. This follows by expanding (1−∏(1−2u))/2 over its monomial values u, allowing a constant term. Multiply the complements of those polynomial values to obtain the common-zero indicator. After expansion modulo four all terms using two or more pair terms vanish. Each term using none has support size at most D, so its sum over the cube is a multiple of 2^(n−D), divisible by four since d≥1 and n>D+d. A term using just one pair has an even coefficient and support at most D+d, so its sum is even before multiplying by that coefficient. Here a monomial on s distinct variables sums to 2^(n−s), regardless of repetitions. These cases prove divisibility by four.",
+            "claim": "true",
+            "recognized": "yes"
+          }
+        },
+        "owner": "7f81",
+        "prev": "0db62827c7e48a55e4bf20527292a43416a7dd37d0cc319f08b15d5713db3566",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T01:39:17.222428+00:00"
+      },
+      {
+        "answers": {
+          "3229": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "At zero the lower polynomial vanishes, at one it equals one, and at larger integers X(2−X) is nonpositive. Its expectation uses exactly the ordered cross terms k(k−1)/m². No conditioning on several other labels is needed.",
+            "source_or_search": "Aharonov, Ben-Or, Brandão, Sattath, The Pursuit of Uniqueness, Quantum 2022, arXiv:0810.4840v3, Definition 26, Lemma 29 p. 12 and Appendix A, https://arxiv.org/pdf/0810.4840v3#page=12 . Identify words with distinct binary inputs and labels with (j+2)-bit strings. Their fixed-width bound has the same interval. Only the singleton and pair probabilities enter the proof, so it applies to arbitrary random labels with these marginals, including k=1 by direct uniformity. The varying-width statement in Valiant–Vazirani (1986) Theorem 2.5 alone would not specify this width."
+          },
+          "8907": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "The division takes place in the integer parity identity before modular reduction. With e extras the expansion coefficient is a multiple of 2^e. With none, n−D≥2 independent unused coordinates remain. With one, n−D−d≥1 remains. Overlaps, degree-zero monomials inside polynomials and unselected factors do not increase the union support.",
+            "source_or_search": "N. M. Katz, On a Theorem of Ax, American Journal of Mathematics 93 (1971), 485–499, §0.3 and Theorem 1.0, p. 485, https://web.math.princeton.edu/~nmk/old/ax.pdf#page=2 . Apply the finite-field simultaneous affine zero theorem with q=2. Positive degrees satisfy its nonconstant requirement and multilinearity is unnecessary. The exponent is the least nonnegative integer at least (n−D)/d, hence at least two."
+          }
+        },
+        "owner": "7f81",
+        "prev": "3dfeafbe6d211edc7d569a20faacd7c5f0c70e2967e6d627be7de27b63a43709",
+        "stage": "audit",
+        "utc": "2026-12-16T01:40:39.485866+00:00"
+      },
+      {
+        "answers": {
+          "3229": {
+            "relation": "same",
+            "witness": "Both statements promise at least 1/8 at every admitted size after identifying the label with j+2 bits. The stronger intermediate expression in the proof does not change that stated conclusion. For example, k=3 and m=8 give the same promised 1/8 in both."
+          },
+          "8907": {
+            "relation": "strict",
+            "witness": "Take a single polynomial x₁ on three bits. D=d=1, so 3>2. The four assignments with x₁=0 attain the new modulus. One application of the bare baseline gives only evenness and does not exclude a count of two. Divisibility by four implies that baseline but excludes two, and eight would be false on this example."
+          }
+        },
+        "owner": "7f81",
+        "prev": "f956d492eb8fd91b963e30c9048918afbbda1e332e66983462590afabfdc18bf",
+        "stage": "compare",
+        "utc": "2026-12-16T01:40:45.796533+00:00"
+      }
+    ],
+    "9a1c": [
+      {
+        "answers": {
+          "2670": {
+            "argument": "I recognized the usual isolation lemma, but not this exact distance refinement. For each i let B_i denote the event that some minimizing member contains i and another minimizing member omits i. Fix all costs other than i. In the containing class take the least total excluding i, say a, and in the omitting class the least total b. If either class is empty the event is impossible. Otherwise it occurs exactly when cost(i)=b−a, a single possible value with conditional probability at most 1/m. Thus E[sum_i 1_{B_i}] ≤ n/m. On any tie, choose two distinct minimizers. Each coordinate of their symmetric difference witnesses B_i, so the sum is at least r there. Dividing its expectation by r proves the claim.",
+            "claim": "true",
+            "recognized": "no"
+          },
+          "4448": {
+            "argument": "This is the binary case of Chevalley–Warning. In F₂ form P=∏_j(1+f_j). At each input it equals one exactly on the common zero set. Its formal total degree is at most D<n. Each monomial therefore misses a coordinate, even without reducing powers. Pairing cube points differing only at that coordinate gives sum zero over the field for that monomial. By linearity the sum of P over the cube is zero, which is the asserted parity. The individual maximum d is unnecessary.",
+            "claim": "true",
+            "recognized": "yes"
+          }
+        },
+        "owner": "9a1c",
+        "prev": "0db62827c7e48a55e4bf20527292a43416a7dd37d0cc319f08b15d5713db3566",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T01:40:19.912136+00:00"
+      },
+      {
+        "answers": {
+          "2670": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "The two classes of optima either cannot compete (one empty) or their best scores as functions of this cost are a constant and a line of slope one. They tie for at most one value. Conditional uniformity and linearity suffice, with no independence between ambiguity events needed. A tied pair varies at all its differing coordinates at once, so the final division is valid.",
+            "source_or_search": "Cabello, Chambers and Erickson, Multiple-Source Shortest Paths in Embedded Graphs, 25 March 2013 manuscript, §6.1, proof of Lemma 6.1, PDF p.23, https://wolfchambers.github.io/papers/multishort.pdf#page=23 . Their explicit 1/N singular-coordinate bound when a coefficient class is absent applies to incidence vectors (no −1 class), N=m. Their final observation applies at each coordinate distinguishing two optima. Thus sum those published bounds and use r·1_tie ≤ number singular. Also Mulmuley–Vazirani–Vazirani STOC 1987 §3 proof of Lemma 1, https://ics.uci.edu/~vazirani/MVV.pdf#page=3 , gives the threshold argument with range 2n. I count the statement as implied, without claiming the factor 1/r is printed in either theorem or establishing first priority for that corollary."
+          },
+          "4448": {
+            "draft": "flaw",
+            "prior": "published",
+            "reason": "A coordinate missed by one monomial need not be missed by the next. For n=2 and f=x₁+x₂ the two zeros 00 and 11 are not related by a flip of either coordinate. A valid proof pairs contributions separately for each monomial of the product of one plus each polynomial. This gives no common flip on the zero set.",
+            "source_or_search": "Warning’s common-zero divisibility as stated in Heath-Brown, A Note on the Chevalley–Warning Theorems, arXiv:1009.3764v1 p.1 equation (1), https://arxiv.org/pdf/1009.3764v1#page=1 , has p=q=2 and his d equals the sum D. A stronger primary result is N. Katz, On a Theorem of Ax, American J. Math. 93 (1971) p.485 §0.3 and Theorem 1.0, https://web.math.princeton.edu/~nmk/old/ax.pdf#page=2 . The nonconstant family over F₂ has exponent at least ceil((n−D)/d)≥1, with d here the maximum. Thus an even count follows without multilinearity."
+          }
+        },
+        "owner": "9a1c",
+        "prev": "01603ad4742cacc01fbf9fead2554928d90b81c1cf56b76ebee98a4edb2bd79e",
+        "stage": "audit",
+        "utc": "2026-12-16T01:43:11.532982+00:00"
+      },
+      {
+        "answers": {
+          "2670": {
+            "relation": "strict",
+            "witness": "Take n=r=2, m=4 and the two singleton sets {1}, {2}. They differ in two positions and tie precisely when their two costs agree, in 4 of 16 assignments. The stated guarantee gives 1/4 exactly. The specified n/m comparison gives only 1/2 on this same instance."
+          },
+          "4448": {
+            "relation": "same",
+            "witness": "Evaluate the stated comparator on the list itself over the two-element field. The variable count exceeds the total degree sum, so the number of common zeros is divisible by two. That is precisely the proposed conclusion, in both directions on this domain. No extra divisibility or uniform pairing follows from the claim."
+          }
+        },
+        "owner": "9a1c",
+        "prev": "c51d96265ad3ac38107c06dd1a9b235b891a0f06fb33ca594fbeac1894f58d05",
+        "stage": "compare",
+        "utc": "2026-12-16T01:43:17.917360+00:00"
+      }
+    ],
+    "ca37": [
+      {
+        "answers": {
+          "4497": {
+            "argument": "For position i expose the costs everywhere except i. If sets on both sides exist, let A be the minimum exposed sum among sets containing i, and B the minimum among sets omitting i. Coexistence of global minimizers on the two sides requires cost(i)=B−A. Conditional on the exposure that has probability at most 1/m, also valid if a side was empty. Any distinct tied minimum sets differ somewhere. A union bound over n positions therefore gives n/m.",
+            "claim": "true",
+            "recognized": "yes"
+          },
+          "6752": {
+            "argument": "Use j=1, k=3 and m=8. For the three words take labels X,Y,Z=X+Y+1 modulo 8, with X,Y independent uniform residues. Each pair determines X,Y bijectively so has uniform product law. The three cannot all be zero. Each zero has probability 1/8 and each pair of zeros probability 1/64. Exactly one zero thus has probability 3/8−2·3/64=144/512, strictly below (3/8)(7/8)^2=147/512.",
+            "claim": "false",
+            "recognized": "no"
+          }
+        },
+        "owner": "ca37",
+        "prev": "0db62827c7e48a55e4bf20527292a43416a7dd37d0cc319f08b15d5713db3566",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T01:40:09.488764+00:00"
+      },
+      {
+        "answers": {
+          "4497": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "Each differing position of a tied pair has two nonempty sides. Equality of their optima forces the one unexposed cost to equal a fixed difference. Its conditional probability is at most 1/m by independence, and the n events need only a union bound.",
+            "source_or_search": "Mulmuley, U. Vazirani and V. Vazirani, Combinatorica 7 (1987), §3 Lemma 1 p.107 https://pages.cs.wisc.edu/~cs787-1/MVV87.pdf#page=3 state the 2n-cost case. Their threshold proof replaces 1/(2n) by 1/m directly. Ta-Shma, ECCC TR15-080, May 7 2015, p.1 Theorems 1–2 https://eccc.weizmann.ac.il/report/2015/080/download/ explicitly gives the arbitrary-m statement and proves the stronger (1−1/m)^n uniqueness bound. Uniform weight functions are exactly independent uniform costs. The given nonempty assumption ensures existence of the minimum."
+          },
+          "6752": {
+            "draft": "flaw",
+            "prior": "inapplicable",
+            "reason": "Given one zero the other labels have uniform marginals but need not be jointly independent. In the k=3, m=8 construction Z=X+Y+1 modulo 8, conditional on X=0 the two other zero events are disjoint. Their joint miss probability is 6/8, below 49/64. This applies to each choice of conditioned zero.",
+            "source_or_search": "Closest valid isolation result in the same size range is the Valiant–Vazirani bound as stated in Briański et al., arXiv:2006.05828v3, Lemma 35 p.15 https://arxiv.org/pdf/2006.05828v3#page=15 . With output length j+2 and words injected into a binary domain, pairwise independence gives a lower bound of 1/8. In fact conditional union bound gives (k/m)(1−(k−1)/m), attained by the counterexample. Full mutual independence would give the draft product exactly."
+          }
+        },
+        "owner": "ca37",
+        "prev": "3e1ccaae632300aacec11eea238e8039c25b723bb69d74e049d726b272360825",
+        "stage": "audit",
+        "utc": "2026-12-16T01:40:58.887558+00:00"
+      },
+      {
+        "answers": {
+          "4497": {
+            "relation": "same",
+            "witness": "Both bounds are exactly n/m for every allowed pair of parameters with exactly the same distribution and tie event. For example both give 1/2 at n=3 and m=6. A stronger published estimate is separate."
+          },
+          "6752": {
+            "relation": "fails",
+            "witness": "At j=1,k=3,m=8, independent uniform X,Y and Z=X+Y+1 modulo 8 give 144/512. This meets 1/8=64/512 and refutes the proposed 147/512. Thus the claimed guarantee fails on the comparator's domain despite being numerically larger there."
+          }
+        },
+        "owner": "ca37",
+        "prev": "5e5f8d22c84f1797d1833bb96cf9b847183ce89c7b67b8edd8fd9c1306d41688",
+        "stage": "compare",
+        "utc": "2026-12-16T01:41:06.137188+00:00"
+      }
+    ]
+  },
+  "released": "2026-12-16T01:45:42.882619+00:00",
+  "seals": {
+    "0321": "855a84754f3b51a55fbc5b73071dbac9ac9d6f5b25531bee04041914fb08322d",
+    "13ec": "e9d1f6b7a0cf01c1d39907b4b5c84e82fa6b3adf2ee34ec835be91d6b0499962",
+    "3033": "a28d3a84f7caf27e0b3fd6e2106d849f59c0701cf1c0bccdc9c9c6c7ecd83bd6",
+    "306e": "6b0c4ac4a27923065358b3ff6079209859438eea29917c00acb624224484a65c",
+    "5251": "eaf2c74ac32404e7da6a58effa6428849979df3fb4a75f9029208444e213d837",
+    "7f81": "fdbb02e2eef2f48fee0d428154b3b39029cdbfab19bdfa95990a5457e1d507e8",
+    "9a1c": "e0aaaf05169521ee36d75257881317490817e72a749562e2f1812baf7f7ab03d",
+    "ca37": "93a99ce859a0d865f2070bbf089862895e8aeafc3811f2fe3984856e54f677d1"
+  }
+}
