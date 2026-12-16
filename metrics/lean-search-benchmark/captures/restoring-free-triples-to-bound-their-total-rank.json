@@ -1,0 +1,13 @@
+{
+  "id": "restoring-free-triples-to-bound-their-total-rank",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given signed triples with a submodular rank on column sets, after restoring the three free positions of an unspanned clause to its positive literals, prove that every simultaneous set of such restored clauses at a fixed partial assignment has cardinality at most rank. In particular if ρ(s+c)>ρ(s) for safe clauses s, all other restored clauses lie in s. Prove the counting bound for a set where every element has strictly positive marginal over the rest.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T03:19:20+00:00",
+    "head": "4f57dc5ec10fb99a0a4221ee2bd3b95f72a368de"
+  }
+}
