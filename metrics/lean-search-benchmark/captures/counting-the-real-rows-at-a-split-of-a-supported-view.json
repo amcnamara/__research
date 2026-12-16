@@ -1,0 +1,13 @@
+{
+  "id": "counting-the-real-rows-at-a-split-of-a-supported-view",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A rank-limited retained view of gate answers always has a bit with two compatible extensions. Show that any set of genuine negative rows backing every retained view has size at least 2^k when k more such bit choices remain. Allow answers to a forgotten gate to change. Count the actual rows, not occurrences in a branching tree.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T17:50:28+00:00",
+    "head": "4c2bb4091f93098bb06be57495e719d7c83f7f3d"
+  }
+}
