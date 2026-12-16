@@ -1,0 +1,13 @@
+{
+  "id": "whole-public-change-space-from-small-subsets-on-legal-fibres",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let masks f(A) in an abelian group be a sum of c(T) over T contained in A with |T| at most D. If a linear quotient is constant on every subset of at most D directions of an affine fibre, prove it is constant on every subset. This is used to test a compressed nonzero public diagonal change without listing the free directions. Also check the dependence on the degree cap.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T18:10:11+00:00",
+    "head": "01027bf5f01235706468f8062abb725555ef8960"
+  }
+}
