@@ -53,6 +53,9 @@ class Named(Tape):
         self.flags = [n + j * span for j in range(m)]
         self.looks = []
 
+    def close_last(self, regs, z, r, f):
+        return False
+
     def compile(self):
         K, p = self.K, self.p
         regs = self.table(6 * K)
@@ -65,6 +68,8 @@ class Named(Tape):
             z = 5 * K + k
             r = 15 * K + 36 * k
             f = 5 * K + 8 * k
+            if k + 1 == K and self.close_last(regs, z, r, f):
+                break
             a, b = [
                 self.lookup(regs, [source(r + off, i + 1) for i in range(z)])
                 for off in (2, 10)

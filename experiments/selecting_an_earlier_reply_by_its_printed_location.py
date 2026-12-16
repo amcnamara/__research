@@ -58,17 +58,20 @@ def location(e, i, j, x, y):
     return e.tap(a, b, 2 * y)
 
 
-def wire(e, history):
+def wire(e, history, triples=()):
     H, l, w = e.H, e.l, e.W + 2 * len(history)
     E, I = comb(H, 2), comb(H, 3)
     J = 2 * I + E
     slots = {v for i, j, _, _ in history for v in (i, j)}
     d = len(history)
-    assert len(slots) == 2 * d and all(0 <= i < j < H for i, j, _, _ in history)
+    assert len(slots) == 2 * d - len(triples)
+    assert all(0 <= i < j < H for i, j, _, _ in history)
     # Every pair except a written one is full. No vertex peels at zero.
-    M = E - d
+    M = E - d - len(triples)
     fixed = sum(i + j for i, j, _, _ in history)
-    pair = I + J - fixed
+    # A three-site increasing path also removes its two ends.
+    # triples lists those additional pairs, with no actual bans on them.
+    pair = I + J - fixed - sum(i + j for i, j in triples)
     turns = 1 + 5 * d + fixed
     shelf = 1 + pair + (8 * H + 28) * M
     graph = 1 + pair + 3 * M

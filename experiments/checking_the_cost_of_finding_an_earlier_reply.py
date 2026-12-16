@@ -37,7 +37,7 @@ def from_files():
 
 
 def tally(e, h):
-    # A raw length oracle for tiny matching inventories. Leave the
+    # A raw length oracle for tiny inventories. Leave the
     # whole source field as one scalar, checked against clauses above.
     H, l = e.H, e.l
     size0, weight = raw_cost(e.k, 2 * e.N, e.rows + 2 * e.N)
@@ -67,7 +67,12 @@ def tally(e, h):
     inks = list(product([False, True], repeat=2))
     turns = [((i, j), (bool(x), bool(y))) for i, j, x, y in h]
     cand = [sign((a, u)) for a, u in product(pairs, inks)]
-    live = [e for e in pairs if all(e != a for a, _ in turns)]
+    worlds = [
+        s
+        for s in product(range(2), repeat=H)
+        if all((s[i], s[j]) != (x, y) for i, j, x, y in h)
+    ]
+    live = [(i, j) for i, j in pairs if len({(s[i], s[j]) for s in worlds}) == 4]
     bank = [(a, [(u, [[False] * H]) for u in inks]) for a in live]
     prev = [
         ((a, u), [False] * H, j, range(size0 + 2 * (l - 1 + len(h))))
@@ -85,6 +90,7 @@ def tally(e, h):
 
 def compare():
     count = 0
+    extra = 0
     for H in range(4, 10):
         for l in (1, 2, 3):
             e = End.__new__(End)
@@ -96,7 +102,12 @@ def compare():
             for j in range(len(h) + 1):
                 assert wire(e, h[:j]) == tally(e, h[:j])
                 count += 1
+            for x, y in product(range(2), repeat=2):
+                t = [(1, 2, 1 - y, 0), (0, 2, x, 1)] + h[2:]
+                assert wire(e, t, [(0, 1)]) == tally(e, t)
+                extra += 1
     print("small inventories", count)
+    print("three-site inventories", extra)
 
 
 if __name__ == "__main__":
