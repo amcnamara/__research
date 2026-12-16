@@ -96,7 +96,30 @@ theorem replay_mass {I : Type*} (B : Finset I) (k : ℕ) (s : I → ℝ)
   rw [mul_sum]
   exact sum_le_sum (fun i hi => by rw [← sq]; exact small i hi)
 
+/-- On always nonempty inputs, m is the fraction of missed searches,
+p the fraction giving a false certificate, q its unconditional fresh
+retest probability, and z the expected size of the sampled minor. -/
+theorem alternative (m p q k z : ℝ) (miss : 1/3 ≤ m+p) (hk : 1 ≤ k)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (sampled : k*p^2 ≤ (p+(k-1)*q)*z) :
+    1/12 ≤ m ∨ 1/4 ≤ k*q ∨ k/8 ≤ z := by
+  by_cases a : 1/12 ≤ m
+  · exact Or.inl a
+  by_cases b : 1/4 ≤ k*q
+  · exact Or.inr (Or.inl b)
+  right
+  right
+  have high : 1/4 < p := by linarith
+  have den : 0 < p + (k-1)*q := by
+    have hh := mul_nonneg (sub_nonneg.mpr hk) hq
+    linarith
+  apply le_of_mul_le_mul_left _ den
+  refine le_trans ?_ sampled
+  have aux : p + (k-1)*q ≤ 8*p^2 := by
+    nlinarith [mul_le_mul_of_nonneg_right high.le hp]
+  nlinarith only [mul_le_mul_of_nonneg_left aux (by linarith : 0 ≤ k)]
+
 #print axioms cyclic_tally
 #print axioms sample
 #print axioms replay_mass
+#print axioms alternative
 end PublicCycleTest

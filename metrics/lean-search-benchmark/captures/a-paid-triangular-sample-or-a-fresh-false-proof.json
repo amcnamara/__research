@@ -1,0 +1,13 @@
+{
+  "id": "a-paid-triangular-sample-or-a-fresh-false-proof",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem alternative (m p q k z : ℝ) (miss : 1/3 ≤ m+p) (hk : 1 ≤ k) (hp : 0 ≤ p) (hq : 0 ≤ q) (sample : k*p^2 ≤ (p+(k-1)*q)*z) : 1/12 ≤ m ∨ 1/4 ≤ k*q ∨ k/8 ≤ z",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T17:06:29+00:00",
+    "head": "5a90020ef59833fe31eae1175a4492b6f0329fc6"
+  }
+}

@@ -12,6 +12,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from deleting_the_least_supported_sat_prefix_index import satisfies
+from restarting_the_signed_search_from_a_deleted_prefix import ballot, certify, genuine, nested
 from reading_a_forced_mask_by_searching_the_public_hash_bucket import (
     HashBody, parse, parity, public_rows, read_source, verify,
 )
@@ -104,6 +105,33 @@ def controls():
                      for x in (0, 1) if check(r, b, c, 1-x)}
     print('signed addresses', len(clauses), 'assignments', len(truth))
     return clauses, truth
+
+
+def fallback(clauses, truth, strict, sign):
+    """Disable the solver prepass. Test the same projected predicates on
+    the fourteen underlying bits, not an additional printed menu chart."""
+    counted = Counter()
+    for a, b in product(range(4), repeat=2):
+        head = a | (b << 2) | ((a ^ b) << 4)
+        pins = tuple((j+1 if head >> j & 1 else -j-1,) for j in range(6))
+        rows = clauses + pins + (((12,),) if strict else ())
+        words = {w for w in truth if satisfies(rows, w)}
+        assert words
+        returned, candidates, _ = nested(14, rows, 3, 3, ballot, sign)
+        if returned is None:
+            counted['miss'] += 1
+            valid = [path for path in candidates if genuine(path, words)]
+            assert valid
+            for path in valid:
+                certify(path, 3, ballot, sign)
+                counted['genuine'] += 1
+        else:
+            assert returned in words
+            counted['found'] += 1
+        # A contrary bound on the first position empties this actual chart.
+        dead = rows + ((1 if not head & 1 else -1,),)
+        assert nested(14, dead, 3, 3, ballot, sign)[0] is None
+    print('without direct prepass', strict, sign, dict(counted))
 
 
 def replay_bound():
@@ -235,6 +263,7 @@ def signed():
             assert all(H[a, b] == bit(a, b) for a, b in H)
         print('extra pin', strict, 'sign', sign, 'false', hits, 'replays', trials,
               'false per row', [len(records[b]) for b in range(4)])
+        fallback(clauses, truth, strict, sign)
     print('raw', dict(stats), 'distinct histories', len(seen))
 
 
