@@ -1,0 +1,21 @@
+{
+  "assigned": 16,
+  "cases": 8,
+  "owners": [
+    "0321",
+    "13ec",
+    "3033",
+    "306e",
+    "5251",
+    "7f81",
+    "9a1c",
+    "ca37"
+  ],
+  "run": "dec16-missing-operations",
+  "sha256": "0908d20005d57e28ad4fbb53f6994ed333dda8b79b9029a9bdfd0c0c4fe29bf2",
+  "stages": [
+    "reconstruct",
+    "audit",
+    "compare"
+  ]
+}
