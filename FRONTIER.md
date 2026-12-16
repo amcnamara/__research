@@ -3961,6 +3961,10 @@ The arithmetic continuation already has a discriminator. Linear couplings can me
 
 ## Parallel investigations under the conditional objective
 
+### December 16 · Direct tests after the protected sprint
+
+The [current assignments](metrics/2026-12-16-missing-operations.md#opening-assignments) use the six open operations identified below. The formal reviewer checks the safe prohibition program from its public input. The independent reviewer tests uniform search from an explicit corrected cut. The previous extraction and equality projects retain their stopping conditions. Reopen any parked method only under the [retirement rule](SUPERVISOR.md#retiring-an-approach).
+
 ### Closing decisions for the protected investigations
 
 December 16, 00:00 UTC. The [eight handbacks](metrics/2026-12-15-protected-investigations.md#mathematical-tools-review-and-priority) are complete. These are conditions for reconsideration in a future authorized window. No leases remain and no successor has been issued.

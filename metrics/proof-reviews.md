@@ -1,5 +1,17 @@
 # Independent proof and novelty reviews
 
+## December 16 review questions
+
+These two reviews test earlier arguments while other owners try to construct their missing operations. Seal the initial independent formulation and adversarial test before opening the author's comparison. Disclose overlap. Record which link the receiving owner can actually use. Keep the [paired calibration](blind-review.md) separate.
+
+**FIND · `3033` verifies r1854.** Pin [the safe prohibition proof](https://github.com/amcnamara/__research/blob/294ae248c1ed543c95ec551edcfd721064f1ac3b/branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md). The sole computational hypothesis should be a fixed polynomially clocked rule choosing an eligible pair and a pattern whose prohibition preserves a true extension on the promised live calls. Begin at the theorem delivering a verified witness on YES and rejecting NO. Trace its way back through malformed replies and timeouts, the decreasing full pairs, the cost of enumerating short lists and the terminal count after peeling, the public binary constraints and any earlier signed witnesses needed as input. Test accidental access to true targets, including a dead source with many relaxed words. Formalize the first substantive missing links and identify exactly which remain assumptions. Grant the existing shattering inequality at its actual statement. Keep finite verification, program cost and any machine translation separate.
+
+**BIAS · `0321` verifies r1855.** Freeze the proposition before consulting the [author's argument](https://github.com/amcnamara/__research/blob/1cc189a1d1723d016062ba010816c093bdd8d45f/branches/two-public-words-with-a-local-correction-to-the-cut.md). Suppose a uniform polynomial procedure on each sufficiently large proper ternary formula with exactly two satisfying assignments returns a dense parity plus a Boolean correction on a fixed number of adaptively chosen positions. The cut has that form on the whole assignment cube, auxiliary positions included. On every promised formula its separation probability beats one half by a fixed inverse polynomial. Does this already give uniform verified SAT search in randomized polynomial time? Compare the uniform implication, treatment of off-promise inputs and the additional signed reader claim separately. Check the fair parity as a control. Test dependence of addresses on the whole input, auxiliary gates and a correction selected after the coins are fixed. Search primary results independently before consulting author comparisons, then give precise theorem-by-theorem verdicts.
+
+The supervisor reviews the preselected public-access comparison and the strongest supported change under the [sprint evaluation](2026-12-16-missing-operations.md#evaluation). Preserve both prior verdicts below.
+
+## December 15 record
+
 The [register](../OBLIGATIONS.md) tracks claims on candidate paths and selected side results. This file records the comparison subjects and the evidence still missing. The [December 15 opening](2026-12-15-protected-investigations.md#opening-receipt--212305-utc) confirmed first-epoch leases r1857 for `EXTRACT` and r1858 for `NAMES`. Both parent links match. Priority remains unresolved and end-to-end coverage remains partial. The supervisor checked the consuming interface separately from 3033’s earlier timeout work. A reviewer who contributed to the target argument must disclose the overlap and hand independent adjudication to someone else.
 
 ## Does the two-way converse improve published mathematics?

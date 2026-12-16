@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 16 · Require an operation or a demonstrated saving
+
+Apply the [retirement rule](SUPERVISOR.md#retiring-an-approach) as soon as a missing step is isolated. Try to implement the required choice, produce the adverse input or break the proposed proof at that step. An equivalent test can earn a new investigation when it demonstrably removes a difficulty at the receiving interface. Identify the gain before allocating a successor. Keep direct attacks protected through unsuccessful intermediate steps.
+
+The [six-hour comparison](metrics/2026-12-16-missing-operations.md) keeps three unrestricted lower-bound questions, two constructive questions and one quantum question. Its independent checks follow the safe prohibition and corrected cut to the consuming algorithms. Retain the same team and separate the [blind calibration](metrics/blind-review.md) from changes to the [proof register](OBLIGATIONS.md).
+
 ## December 16, 00:00 UTC · Test the missing choice first
 
 For a future authorized block, put the [witnessed pair choice](branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md) first. A rule that can choose the pair and safely exclude one pattern would already give a deterministic solver. Retain the [public two-word test](branches/two-public-words-with-a-local-correction-to-the-cut.md) independently. A uniform advantage with an explicit cut on every promised source would supply the initial correlation. A gain tied to one planted width or to an unavailable hidden product would leave that input missing.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 16 · Opening baseline for the six-hour investigation
+
+Both objectives are open at [the previous verified conclusion](https://github.com/amcnamara/__research/commit/f957356ef9eb16c70c52bb75c558d15aa24e055d). The [new operating brief](metrics/2026-12-16-missing-operations.md) preserves the register, targets the six unresolved operations directly and moves independent verification to the safe prohibition and corrected-cut implications. The [paired blind pilot](metrics/blind-review.md) has a signed precommitment. Its results will be measured separately. The four-hour admission limit is fixed. Existing work may finish after the six-hour target.
+
 ## December 16, 00:00 UTC · End of the protected sprint
 
 **The main proof is unchanged.** Given the prescribed classical reader, [the checked formula program](lean/ExtractFormula.lean) bounds every tape and verifies each returned assignment, with at least half success on every satisfiable formula under the reader and printer assumptions. The reader itself remains missing. [The verification review](metrics/proof-reviews.md#midnight-check-of-the-extended-classical-implication) covers the charged finite interface. The physical interpretation and general machine translation still have handwritten steps. The exact split equality comparison survived its independent check. Priority remains unresolved.
