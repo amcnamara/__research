@@ -1,0 +1,13 @@
+{
+  "id": "clock-conditional-early-accept-substitution",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Indexed assertion DAG with at most three earlier parents per implication and leaves following from a single gate axiom. Under a source output-one guard, replace every actual clocked tableau variable by a fixed bounded-size expression on source gates so each imported axiom follows from one source equation under the guard. Does the whole indexed proof transfer in the identical row order to a proof of source output-zero if the translated acceptance is forced on that guard?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T16:49:54+00:00",
+    "head": "b075d555c5c0d638dc916b6173a838d22474cfc8"
+  }
+}
