@@ -180,7 +180,9 @@ def collect(loops,trace,subspace,points,visit,cap):
     return Decisions(loops,trace,s,points,basis,out-{0},unsafe,len(data))
 
 
-def read(n,H):
+def read(n,H,*,power=3):
+    # power is a fixed positive integer of the reader, never part of H.
+    assert type(power) is int and power>=1
     d,sites,active = separate(n,H)
     if len(active)!=d or d<4 or d&(d-1) or d>2*n.bit_length()**2:
         return
@@ -191,16 +193,16 @@ def read(n,H):
     loops = tuple(incidence(n,H))
     if len(loops)!=d:
         return
-    B,trace,Y = legal(d,rels,n**3)
+    B,trace,Y = legal(d,rels,n**power)
     if Y is None:
         return
     flow = Changes(n,H,sites,active,loops)
-    return collect(loops,trace,B,Y,flow.packet,n**3)
+    return collect(loops,trace,B,Y,flow.packet,n**power)
 
 
-def choose(n,H,bits):
+def choose(n,H,bits,*,power=3):
     try:
-        result = read(n,H)
+        result = read(n,H,power=power)
         if result is not None:
             return result.cut(n,bits)
     except (AssertionError,IndexError,ValueError,KeyError,TypeError,ZeroDivisionError):
