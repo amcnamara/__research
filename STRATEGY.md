@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 16 · Separate branch tests from choosing a representative
+
+For FIND grant the [charged simulation](branches/how-one-earlier-signed-bit-can-choose-the-next-prohibition.md) on real earlier assignments and the [suffix-independent test](branches/keeping-a-live-prefix-by-testing-the-unfinished-clauses.md) when it exists. Price omissions by the first prohibition losing all completions. A fixed cap with ordered bases can [discard the only answer in every field](branches/what-a-rejected-prefix-proves-about-the-unfinished-clauses.md), even though all its prefix tests pass. Distinguish that failure from a lower bound for the public reader.
+
+Park selection by [maximal forced domains](branches/which-partial-assignments-can-be-merged-on-the-signed-path.md). A useful replacement would preserve some compatible choices across overlapping regions without needing the correct decomposition or the desired witness as input. Require the two prints differing at one redundant literal, the previous connected triples and a cost on dead histories. Solving the examples alone leaves the general step open.
+
 ## December 16 · Charge the true pair separately
 
 For BIAS, [calibrate the weights](branches/one-public-parity-law-with-equal-gain-at-every-legal-address.md) before claiming a small worst-case advantage from a mean effect. First recover the legal classes by [paying for intermediate quadratic spaces](branches/quadratic-constraints-before-listing-the-public-addresses.md) and then remove [within-class variations](branches/a-public-cut-with-many-changes-at-each-legal-address.md). In the price comparison, average the low labels before counting the characters of the full array. [Singleton occupancies](branches/the-scale-of-one-corrected-cut-on-the-printed-power-addresses.md#the-estimate-to-replace) control the variance of the count expansion. This leaves only a constant-factor gap on the tested family.

@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16 · Which partial words should the reader keep?
+
+**FIND, family 947.** On the [two signed inputs](branches/which-partial-assignments-can-be-merged-on-the-signed-path.md#signed-check) of width $`41131708928`$, switching the first sign of `(-21,281,-5)` keeps the unique solution and all binary implication components fixed. After the switch the domain rule loses every extension at the third command. Can a polynomial selection on actual surviving clauses preserve a **jointly** extendible family even when an inconsistent choice reaches farther than a consistent one? The [caller](branches/what-a-single-safe-pair-reply-suffices-to-compute.md) needs one safe prohibition per live turn. It permits recomputation from the entire signed packet. The [degree obstruction](branches/what-a-rejected-prefix-proves-about-the-unfinished-clauses.md) concerns specific filtering and retention rules.
+
 ## December 16 · Which real gate selects the genuine address?
 
 **BIAS, family 947.** On the [signed odd-power family](branches/a-prescribed-public-advantage-without-a-known-word-or-address.md) take $`c=1`$, source length $`m=2^k`$ and the [public tests](branches/one-public-parity-law-with-equal-gain-at-every-legal-address.md). Can a uniform polynomial-clock rule give a parity with excess over one half of a [sufficiently large constant](branches/the-scale-of-one-corrected-cut-on-the-printed-power-addresses.md#transfer-to-the-actual-pair) times $`\sqrt k/m`$ on both actual words of every such print? The smaller constant is attained. Increasing it on [all low-degree candidates](branches/when-one-parity-law-has-to-serve-all-the-surviving-addresses.md) fails even with a bounded correction. Require a positive effect on the genuine pair that survives the one-row challenge when the old word is unknown. An algorithm with that guarantee would already suffice for the forced signed reader through randomized SAT search.

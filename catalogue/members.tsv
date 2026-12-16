@@ -19327,3 +19327,12 @@ experiments/distinguishing_diagonal_masks_from_a_correction_on_the_eight_signed_
 branches/when-one-parity-law-has-to-serve-all-the-surviving-addresses.md	947
 decision/paying-for-a-corrected-cut-beyond-small-address-rank	947
 passage/77511b0105335a13	947
+experiments/testing_the_active_choice_against_a_hidden_pigeon_collision.py	947
+experiments/testing_one_redundant_clause_on_the_current_signed_history.py	947
+experiments/changing_a_single_guard_while_keeping_the_same_unique_word.py	947
+lean/PricingAnUnfinishedClauseSplit.lean	947
+lean/BoundingTheDegreeOfAnUnfinishedSplit.lean	947
+branches/what-a-rejected-prefix-proves-about-the-unfinished-clauses.md	947
+branches/which-partial-assignments-can-be-merged-on-the-signed-path.md	947
+decision/choosing-a-live-prohibition-on-the-actual-signed-history	947
+passage/031b751862aa60fe	947
