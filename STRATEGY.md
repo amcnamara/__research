@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16, 07:24 UTC · Which false suggestions can help a parity?
+
+On two-word formulas, keep the distinction between proving a projection and counting its possible extensions. [Three different overwrites](branches/using-the-number-of-conditional-extensions-to-choose-a-parity.md) can exclude the trigger that defeats [certified projections](branches/when-every-certified-affine-projection-keeps-both-words.md). When only a list of possible differences survives, check its additive relations before picking a random member. For the [symmetric array](branches/getting-square-root-advantage-from-unsatisfied-dummy-prefixes.md) the only triples of differences summing to zero come from triangles. Squaring a weighted sum of parity signs then improves every listed difference together. An arbitrary target outside that family can lose. A gain obtained by [adding XOR gates](branches/how-much-of-the-public-diagonal-must-one-xor-read.md) counts toward the original operation only if substitution also keeps the correction on constantly many original bits.
+
 ## December 16, 07:19 UTC · What the idle solution buys
 
 Use the [three-site construction](branches/recognizing-three-site-switches-by-correcting-a-chain-of-forced-choices.md) where local rigidity leaves at most two competing labels. At four sites a connector can join either neighbor or remain free. Even the [expanded prints](branches/moving-the-public-word-while-checking-one-clause-at-a-time.md) reveal the graph and the idle modes. Bipartite matching can choose a useful product on one family. The [original table graph](branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md) includes seven mutually incompatible records for a clause, so this step fails there. Preserve the cost of any computation that selects the modes. A count estimate, a known product or a phase oracle returning the desired sign would already supply information missing from the allowed interface.
