@@ -1,0 +1,13 @@
+{
+  "id": "pricing-all-nested-restarts-by-depth",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem nested_price (g : ℕ) (pos : 0 < g) (w r : I → ℕ) (ch : I → ℕ → Finset I) (spent : ∀ x d, (∑ y ∈ ch x d, w y) ≤ w x) (deep : ∀ x d, ∀ y ∈ ch x d, r y = r x - d) (D : ℕ) (x : I) : total g w r ch D x ≤ w x * ∑ j ∈ Finset.range (D+1), (r x - (g-1)*j).choose j",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T16:19:52+00:00",
+    "head": "38d5226d66bd7bd03ef5aa356bb6212eb4a12a11"
+  }
+}
