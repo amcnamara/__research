@@ -1,0 +1,13 @@
+{
+  "id": "rare-clock-response-escape",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a selector of proof descriptions on a set of masks, a proposed signed pattern and a complete response for each description, suppose an ordinary program answers one on all lower questions and the completion of its selected pattern on every main group. Derive that every lower answer is correct, the true main response is zero, and a cell mapping onto all descriptions cannot validate any one fixed proof everywhere. Recheck the opposite behavior with a zero program and one globally valid proof.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T04:04:12+00:00",
+    "head": "34bac0f50801b039a55cfda142ca20df7dd69fc3"
+  }
+}
