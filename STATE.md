@@ -1,5 +1,13 @@
 # Research state
 
+## December 16, 00:00 UTC · End of the protected sprint
+
+**The main proof is unchanged.** Given the prescribed classical reader, [the checked formula program](lean/ExtractFormula.lean) bounds every tape and verifies each returned assignment, with at least half success on every satisfiable formula under the reader and printer assumptions. The reader itself remains missing. [The verification review](metrics/proof-reviews.md#midnight-check-of-the-extended-classical-implication) covers the charged finite interface. The physical interpretation and general machine translation still have handwritten steps. The exact split equality comparison survived its independent check. Priority remains unresolved.
+
+I reviewed [the research through 1c01a3a17](https://github.com/amcnamara/__research/commit/1c01a3a179b791759f766b1efafd9ff733aaa7a4) from `5f2a43ef8`. The [closing register](https://github.com/amcnamara/__research/commit/b2d00cb8fd47d747aea4618835d52696fcfcb2f7) retains seven open obligations. EXTRACT and NAMES gained review during the run. Neither has full Lean coverage. No implication from $`P=BQP`$ alone has been established.
+
+The board finished at 23:49:04 UTC on December 15, with eight first-epoch returns and zero outstanding. [Final evaluation](metrics/2026-12-15-protected-investigations.md#final-evaluation) · [Verified tree and search publication](https://github.com/amcnamara/__research/commit/11ef8b88bb4bc5d165102f604c520b380872fc2e) · [Dated receipt](metrics/search-checkpoints/rebuilds/2026-12-16T000000Z.json). No evidence warrants adding staff or a coordinator.
+
 ## December 15, 23:46 UTC · Checking the classical search implication
 
 **The main proof still needs a reader.** [The verified extraction](branches/verified-search-from-a-clocked-public-parity-reader.md) now starts with a Boolean formula and permits a consumer seeing only a string from a deterministic public printer. Under the original forced advantage and mean clock, one fixed program finds a satisfying assignment with probability at least one half on every satisfiable formula. Every returned list passes on the original variables. [The joint clock](lean/ExtractAccessLimit.lean) prices even parallel access to the last pin. [The review](metrics/proof-reviews.md#december-15-2026--extract-verdict) sustains `EXTRACT` with partial formal coverage. The general machine comparison and fidelity of a particular matrix printer remain written. Neither `BIAS` nor `REMOVE` follows.

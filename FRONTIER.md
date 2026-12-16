@@ -3961,6 +3961,21 @@ The arithmetic continuation already has a discriminator. Linear couplings can me
 
 ## Parallel investigations under the conditional objective
 
+### Closing decisions for the protected investigations
+
+December 16, 00:00 UTC. The [eight handbacks](metrics/2026-12-15-protected-investigations.md#mathematical-tools-review-and-priority) are complete. These are conditions for reconsideration in a future authorized window. No leases remain and no successor has been issued.
+
+| Owner and closed lease | Result and next decisive test |
+|---|---|
+| `13ec` · FIND r1854 | Prioritize [safe deletion](branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md) `294ae248c`. Retain a full solution when all four earlier lists are large. Park any rule using earlier target sets alone. |
+| `306e` · BIAS r1855 | Keep [corrected parity](branches/two-public-words-with-a-local-correction-to-the-cut.md) `1cc189a1d`. Require a uniform public proposer on all exactly-two inputs. Challenge a claimed gain on several tag widths and the extra product gates. |
+| `9a1c` · SIZE r1851 | Test [one accepting proof](branches/which-shared-gates-meet-every-accepting-proof.md) `92da8f41b` for unrestricted shared circuits on genuine SAT labels. Reopen counting variants only with a way to prove survival independent of size hardness. |
+| `ca37` · CLOCK r1852 | Park prescribed padding after [the oracle test](branches/why-fixing-the-payload-growth-in-advance-can-fail.md) `ff4c81c02`. Reopen with a reason the fixed verifier advances against every clock in the ordinary model. |
+| `7f81` · MISS r1853 | Retire probe cost alone after [the order test](branches/one-public-reader-that-exposes-the-complete-forced-input.md) `d821c7914`. Require conflicts at a common size even for readers that inspect the full source. |
+| `5251` · QBIAS r1856 | Change the test to [how the public clauses orient the moves](branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md) `1c01a3a17` on an arbitrary source. Keep the inverse, costs and actual forced weights. |
+| `3033` · EXTRACT r1857 | Close the [finite composition](lean/ExtractFormula.lean) `91341f85f`. Reopen on a concrete writer, a clock mismatch or a supplied BIAS program. REMOVE remains separate. |
+| `0321` · NAMES r1858 | Close the [exact comparison](branches/which-equality-bounds-use-the-direction-of-each-qubit.md) `955c40d84`. Reopen on a matching prior implication, a protocol meeting the new threshold or an error in the physical reduction. |
+
 ### December 15, 21:21 UTC · Protected investigations
 
 The [register](OBLIGATIONS.md) separates the primary objective from paths using $`P=BQP`$. This allocation supersedes the dated rotations below. Keep the owner on the same proof through routine checkpoints. All eight [leases and first checkpoints](metrics/2026-12-15-protected-investigations.md#opening-receipt--212305-utc) matched at first epoch on `d73cfe762`. Each investigation stays with its owner through routine reviews. Target verified handbacks by 23:53 UTC. The seven candidate implications are unchanged.

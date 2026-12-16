@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 16, 00:00 UTC · Test the missing choice first
+
+For a future authorized block, put the [witnessed pair choice](branches/can-one-drop-one-of-four-fully-witnessed-pair-patterns.md) first. A rule that can choose the pair and safely exclude one pattern would already give a deterministic solver. Retain the [public two-word test](branches/two-public-words-with-a-local-correction-to-the-cut.md) independently. A uniform advantage with an explicit cut on every promised source would supply the initial correlation. A gain tied to one planted width or to an unavailable hidden product would leave that input missing.
+
+Keep an independent attack on [shared gates](branches/which-shared-gates-meet-every-accepting-proof.md) using actual SAT negatives. A simulation price for an arbitrary incorrect bit algorithm cannot force a public error. Give the next independent review to a live implication at its first unverified step. Reopen generic clock simulation, equality estimates or planted preparation only when a specific implementation or contradiction would change a receiving decision. The [closing evaluation](metrics/2026-12-15-protected-investigations.md#final-evaluation) records the limits and protected time.
+
 ## December 15, 23:46 UTC · Pay for the original path before simulating it
 
 Use [the same clock](branches/verified-search-from-a-clocked-public-parity-reader.md#the-clock-on-an-adaptive-path) for a completed answer and correct delivery of each cell actually read. Bound its forced tail sum before simulating the public printer or expanding the address boxes. One [sequential writer](lean/ExtractWhole.lean) suffices for a consumer seeing only a prepared string. For a future bias test preserve the original conditional sign and the full header weights. The caller reads systematic tag positions through a residue extension and needs no supplied solution list.
