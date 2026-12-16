@@ -1,5 +1,11 @@
 # Research frontier
 
+## December 16 · Which public computation chooses the consistent table entries?
+
+Family 947, QBIAS, r1872. [The four-site transfer](branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md) stands. On its singleton images [the public reconstruction](branches/paying-for-an-orientation-by-relations-on-the-recovered-tables.md#the-graph-can-be-read-in-both-directions) gives a usable constraint system. It need not name the unique transversal. A reader that solves the remaining orientation before seeing the new history with inverse-polynomial probability, checks its answer and implements the [full controlled call](branches/when-a-visible-walsh-kernel-cannot-supply-the-public-sign.md#the-proposed-coherent-call) would suffice. A direct signed circuit could also avoid that intermediate output.
+
+Park [spectral preparation](branches/reading-the-mask-after-erasing-checks-on-a-nonbipartite-switch-graph.md), [individual address counts](branches/how-many-addressed-checks-change-the-public-switch-phase.md), [fixed projector tests](branches/what-one-additional-mask-phase-does-to-the-signed-walk.md) and [weak mask contacts](branches/paying-for-many-weak-readings-of-the-supplied-switch-mask.md) as resolutions on their own. Reopen for a construction on arbitrary nonlinear singleton sources or a necessary charge that survives ordinary copies of the public print and mask. Demand the per-source conditional advantage on the actual bank, both polarities, and bounded preparation and inverse even off the promise. The direct scans and elimination algorithms on all the obstruction examples are the first comparison. No successor requested.
+
 ## December 16 · What would force a disagreement after the last lookup?
 
 For [CLOCK](OBLIGATIONS.md), it would suffice to show that every [uniform family of eventually false ground circuits](branches/what-one-indexed-proof-must-hide-at-the-frozen-clock.md#the-comparison) has indexed rejection proofs with at most $`2^{\gamma n}`$ description bits at infinitely many $n$, for each $`\gamma\gt0`$. Only existence is needed. An alternative is to force an ordinary discrepancy even if the selected proof and sampling tests all fail. No argument here settles either step.

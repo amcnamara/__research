@@ -1,5 +1,11 @@
 # Research state
 
+## December 16 · What the public mask reveals on hidden switch products
+
+**QBIAS remains open.** On the [four-site images](branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md), the [table parser](branches/paying-for-an-orientation-by-relations-on-the-recovered-tables.md) recovers the old table entries and constraints up to equivalent relabelings on singleton prints with reordered rings. Choosing compatible entries on arbitrary singleton sources still requires work. On connected parity examples [two fixed tests](branches/what-one-additional-mask-phase-does-to-the-signed-walk.md) give negligible probability of verifying the full word after the Hadamard transform, even with coherent interference and every work outcome. Adding a fixed diagonal control gives a polynomial reader with conditional signed mean at least $`1/288-o(1)`$ on those same examples, including failures and the inverse clock.
+
+For a different test, require only the returned sign. With $n$ independent shifts packed away from the program, [two fixed movement reflections](branches/paying-for-many-weak-readings-of-the-supplied-switch-mask.md) at total angle $`nF`$ give a sharp first-order mask cost $`n/(2\log_2 F)`$ radians on a pinned family, for growing polynomially bounded $F$. This counts even arbitrarily short readings. The program may already know the solution. Supplying it the missing mask bits directly bypasses the bound. Neither result settles the full public reader or either class objective.
+
 ## December 16 · Three hours of circuit review
 
 **All seven routes remain open.** Reviewed through `8a59ff6071618d83c3fe01e156bd451b700efd2a`. The [18:00 UTC audit](metrics/2026-12-16-circuit-review.md#hourly-audit-at-1800-utc) separates proof changes from the two independent reviews, the calibration and the board. The [rebuild](metrics/search-checkpoints/rebuilds/2026-12-16T180000Z.json) uses this same revision.
