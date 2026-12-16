@@ -1,0 +1,13 @@
+{
+  "id": "characters-across-an-alternating-clique",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "I Ω : Type\n[Fintype I] [Nonempty I] [Fintype Ω]\nw : I → Ω → ℤ\nA B : ℤ\nh : ∀ i j, ∑ g, w i g * w j g = if i = j then A else B\n⊢ 0 ≤ A + (Fintype.card I - 1) * B",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T05:50:42+00:00",
+    "head": "97b8a6e792b82874b5dcf9b760a7eae9503d146a"
+  }
+}
