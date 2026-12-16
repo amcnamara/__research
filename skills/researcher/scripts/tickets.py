@@ -59,6 +59,7 @@ def arguments():
     parser.add_argument("--owner", default=os.getenv("RESEARCHER_ID") or os.getenv("CODEX_THREAD_ID"))
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("window", help="report the latest admission window and outstanding work")
+    commands.add_parser("resume", help="read the owner's compact recovery record without renewing the lease")
     start = commands.add_parser("start-window", help="start one named ticket-admission window")
     start.add_argument("id", type=nonempty, help="reusing the run ID preserves its current cutoff")
     start.add_argument("--hours", type=int, required=True)
@@ -136,8 +137,48 @@ def window(db, now):
             "closes_at": utc(row["closes_at"]), "outstanding": pending}
 
 
+def recovery(db, owner, now):
+    """Bounded read from the existing ledger. Never infer a claim from an old handoff."""
+    if not owner or not owner.strip():
+        raise ValueError("resume requires the original full --owner")
+    row = db.execute(
+        """SELECT * FROM tickets WHERE state='active' AND owner=?
+           ORDER BY expires_at DESC LIMIT 1""", (owner,)
+    ).fetchone()
+    if row is None:
+        raise ValueError("no current assignment for this owner, check the live board")
+    current = report(row, now)
+    notes = db.execute(
+        """SELECT seq, at, note FROM events WHERE ticket=? AND epoch=? AND owner=?
+           AND action='checkpoint' ORDER BY seq DESC LIMIT 3""",
+        (row["id"], row["epoch"], owner),
+    ).fetchall()
+    last = notes[0]["at"] if notes else row["claimed_at"]
+
+    def concise(note):
+        if len(note) <= 960:
+            return note
+        return note[:450] + " … [see show for full entry] … " + note[-470:]
+
+    # claim leaves the previous handoff intact until the first new checkpoint
+    previous = current.pop("handoff")
+    if not notes and previous:
+        current["inherited_note"] = concise(previous)
+    current.update(utc=utc(now), window=window(db, now),
+                   current_epoch_notes=[dict(seq=x["seq"], at=utc(x["at"]), note=concise(x["note"]))
+                                        for x in reversed(notes)])
+    if current["state"] == "expired":
+        current["instruction"] = "Stop edits. Confirm ownership and reclaim if available before proceeding."
+    else:
+        current["checkpoint_due_by"] = utc(last + 20 * 60)
+        current["instruction"] = "Same ticket and epoch. Resume from the last verified step. This read did not renew."
+    return current
+
+
 def run(db, args, now):
     action = args.action
+    if action == "resume":
+        return recovery(db, args.owner, now)
     if action == "window":
         return window(db, now)
     if action == "extend-window":
@@ -237,6 +278,11 @@ def run(db, args, now):
 def main():
     args = arguments()
     path = board_path(args.repo)
+    if args.action == "resume":
+        with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=15) as db:
+            db.row_factory = sqlite3.Row
+            db.execute("BEGIN")
+            return run(db, args, int(time.time()))
     if not path.exists() and args.action in ("list", "show", "window"):
         if args.action == "window":
             return {"status": "unconfigured", "outstanding": 0}
