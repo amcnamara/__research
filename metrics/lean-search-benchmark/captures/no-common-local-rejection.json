@@ -1,0 +1,13 @@
+{
+  "id": "no-common-local-rejection",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Suppose an indexed proof uses semantic consequences of a bounded number of earlier lines on a common Boolean valuation. If each inference and its premises fit a compatible local domain, every admissible assignment on the child domain extends to that domain, all axioms hold, and the target fails at an admissible assignment, show no correct proof can have that target. Relate this directly to the Word-error alternative on a frozen column.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T02:13:08+00:00",
+    "head": "af74c3a96436e7564eea678819002dc6a16b9ae4"
+  }
+}
