@@ -1,0 +1,13 @@
+{
+  "id": "clock-mean-augmented-seed-collision",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Pairwise-uniform binary tags h_a of a finite seed set s whose cell fibers have cardinality at most K. From B times the number of tags (indices a) colliding any distinct pair at most the number of tags, obtain a fixed tag with B times its number of collided selected seeds at most K times the selected cardinality.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T17:08:54+00:00",
+    "head": "0acd8ec015767e12d9defb8017ebe4adade62bef"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "clock-augmented-seed-inversion",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For finite seeds with arbitrary cell labels, select up to K initial representatives of each cell. Given a hash and arbitrary function returning a verified preimage of (cell,hash) on some outputs, prove the sum of clipped recovered counts is at least the total selected minus all inverter failures and all collisions among selected seeds in a cell. Allow an inverse to return an unselected seed or always use the same seed in every successful bucket.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T17:05:40+00:00",
+    "head": "5a90020ef59833fe31eae1175a4492b6f0329fc6"
+  }
+}
