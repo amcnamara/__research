@@ -95,7 +95,7 @@ At one tower length draw the whole key table. Initially every row remains hidden
 |D|\cdot2^{-8b(t)}\ge 2^{n/2},
 ```
 
-choose a uniform subset $`H\subset D`$ of exactly the size on the left. Otherwise set $`H=\varnothing`$. Put $`R=D\setminus H`$. The data $`A[s]`$ at total address length $`s+1`$ give the membership of $H$ and the bits of a table containing the actual keys outside $H$ and freshly resampled independent keys on $H$. Then replace $D$ by $H$ and leave the old copy in place. After the last release all copies equal the true table. These slots just need a constant number of type bits, $n$ address bits, a bit index and padding. They fit since $`s\ge2n`$. Use defaults at other data lengths. The tower and bit layout are computable in time polynomial in $s$ without computing the potentially expensive function $f$.
+choose a uniform subset $`H\subset D`$ of exactly the size on the left. Otherwise set $`H=\varnothing`$. Put $`R=D\setminus H`$. The data $`A[s]`$ at total address length $`s+1`$ give the membership of $H$ and the bits of a table containing the actual keys outside $H$ and freshly resampled independent keys on $H$. Then replace $D$ by $H$ and leave the old copy in place. The copy made at the last release and all later copies for this tower equal the true table. An earlier resampled copy can still disagree on its then-hidden rows. These slots just need a constant number of type bits, $n$ address bits, a bit index and padding. They fit since $`s\ge2n`$. Use defaults at other data lengths. The tower and bit layout are computable in time polynomial in $s$ without computing the potentially expensive function $f$.
 
 A scale is changing when $`D\ne\varnothing`$ at its start. At every such scale,
 
