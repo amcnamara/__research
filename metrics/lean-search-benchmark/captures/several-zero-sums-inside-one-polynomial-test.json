@@ -1,0 +1,13 @@
+{
+  "id": "several-zero-sums-inside-one-polynomial-test",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a : Fin (d+1) → Fin D → G in a finite abelian group with every D-term sequence admitting a nonempty zero sum, and a test H on Boolean subarrays, assume H at blank, and a polynomial certificate p nonzero at blank, zero outside H on zero-sum selections. Under all independent whole-batch toggles require SecondEvaluation.low (d+1) _ d. Prove there is a nonempty zero-sum selection satisfying H. Use the same lemma for removals and insertions.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T04:07:53+00:00",
+    "head": "30a6264733fef1b3ae4ef0cc4dd372767ea13a26"
+  }
+}
