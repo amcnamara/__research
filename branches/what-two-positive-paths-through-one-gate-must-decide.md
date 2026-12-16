@@ -1,6 +1,6 @@
 # What two positive paths through one gate must decide
 
-A gate on every positive path of **two** SAT permissions must itself pay almost three gates per free data position in its cone. A weaker condition works when one operand of an OR is shared and the other is private. This note gives the cost and its hypotheses. The second conclusion needs a third permission. No monotonicity of the intermediate gates in the permissions is assumed.
+A gate on every positive path of **two** SAT permissions must itself pay almost three gates per free data position in its cone. A weaker condition works when one operand of an OR is shared and the other is private. This note gives the cost and its hypotheses. The complementary read below uses a third permission. The [subsequent ordered-cut test](what-two-ordered-cuts-in-a-shared-sat-circuit-must-read.md) reads the middle answer directly and shows the assumed absence of that third positive path is impossible. Thus the earlier conditional calculation at the all-one corner cannot by itself give a realizable example. No monotonicity of the intermediate gates in the permissions is assumed.
 
 ## A family of tests for subcircuits
 

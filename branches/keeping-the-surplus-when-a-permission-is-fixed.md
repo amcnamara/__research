@@ -8,6 +8,8 @@ gates. The [fragment bound](charging-only-the-inputs-used-at-a-first-unsupported
 
 This proof replaces the limiting minimization by three finite sequences of deletions. In particular we must track an old label even when bypassing one gate can increase some input's fanout arbitrarily. The three sequences are comparisons beginning at the **same** circuit. Their costs are not cumulative.
 
+The [ordered-cut refinement](what-two-ordered-cuts-in-a-shared-sat-circuit-must-read.md#consequence-for-the-finite-size-calculation) improves the coefficient by removing the slack charged to certain positive siblings. This note retains the earlier coefficient covered by the finite Lean calculation.
+
 ## The error allowance
 
 Use the reserve, assignments and underlying-variable convention from the [test calculation](what-two-positive-paths-through-one-gate-must-decide.md). Keep the original $n$ and $`E=\binom{\lfloor v^{4/9}\rfloor}{2}v^2`$ throughout, even when the number of free data labels shrinks. Write $`A\preceq B`$ for $`A\le B+O(E)`$ with absolute constants. We need only circuits with at most $`4n`$ gates. At every stage $m$ denotes the number of free data labels and $s$ the current size. All other data are one. The auxiliary controls touching the reserve are unrestricted. Put
