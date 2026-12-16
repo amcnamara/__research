@@ -1,0 +1,22 @@
+{
+  "assigned": 16,
+  "cases": 8,
+  "owners": [
+    "0321",
+    "13ec",
+    "3033",
+    "306e",
+    "5251",
+    "7f81",
+    "9a1c",
+    "ca37"
+  ],
+  "run": "dec16-circuit-review",
+  "sha256": "e1111c7c5d24f10ab34e96c3d73de4f8e7b888d81594d9323ac5238ee6f93000",
+  "stages": [
+    "recognize",
+    "reconstruct",
+    "audit",
+    "compare"
+  ]
+}

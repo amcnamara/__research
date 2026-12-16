@@ -1,4 +1,4 @@
-"""Three irreversible stages for a paired, source-blind mathematical audit."""
+"""Irreversible stages for a paired, source-blind mathematical audit."""
 
 import argparse
 from collections import Counter
@@ -17,14 +17,30 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = "dec16-missing-operations"
-STAGES = {
+RUN = "dec16-circuit-review"
+PILOT = {
     "reconstruct": {"claim": "true|false|unsure", "recognized": "yes|no",
                     "argument": "text"},
     "audit": {"draft": "valid|flaw|unsure", "reason": "text",
               "prior": "published|novel|unresolved|inapplicable", "source_or_search": "text"},
     "compare": {"relation": "same|strict|fails|unsure", "witness": "text"},
 }
+
+
+STAGES = {
+    "recognize": {"recognized": "yes|no|unsure", "basis": "text"},
+    "reconstruct": {"claim": "true|false|unsure", "argument": "text",
+                    "recalled": "no|yes|unsure"},
+    "audit": PILOT["audit"],
+    "compare": PILOT["compare"],
+}
+
+
+def protocol(commitment):
+    for stages in (STAGES, PILOT):
+        if commitment["stages"] == list(stages):
+            return stages
+    raise ValueError("unrecognized committed stages")
 
 
 def check(ok, message):
@@ -56,11 +72,11 @@ def save(path, obj):
         os.unlink(out.name)
 
 
-def validate(stage, cases, data):
+def validate(stage, cases, data, stages=STAGES):
     check(isinstance(data, dict) and set(data) == set(cases), "answer both assigned cases")
     for row in data.values():
-        check(isinstance(row, dict) and row.keys() == STAGES[stage].keys(), "expected fields in show")
-        for field, options in STAGES[stage].items():
+        check(isinstance(row, dict) and row.keys() == stages[stage].keys(), "expected fields in show")
+        for field, options in stages[stage].items():
             v = row[field]
             check(isinstance(v, str) and (12 <= len(v.strip()) <= 3500 if options == "text"
                                          else v in options.split("|")), f"invalid field {field}")
@@ -69,13 +85,14 @@ def validate(stage, cases, data):
 def verify(key, commitment, records):
     check(digest(key) == commitment["sha256"], "key differs from signed commitment")
     check(records.keys() <= key["assignments"].keys(), "unexpected owner")
+    stages = protocol(commitment)
     for who, rows in records.items():
-        check(len(rows) <= len(STAGES), "extra stage")
+        check(len(rows) <= len(stages), "extra stage")
         prev = digest(commitment)
-        for stage, entry in zip(STAGES, rows):
+        for stage, entry in zip(stages, rows):
             check(entry["prev"] == prev and entry["stage"] == stage and entry["owner"] == who,
                   "response chain mismatch")
-            validate(stage, key["assignments"][who], entry["answers"])
+            validate(stage, key["assignments"][who], entry["answers"], stages)
             prev = digest(entry)
     return {who: digest(rows[-1]) for who, rows in records.items() if rows}
 
@@ -115,7 +132,7 @@ class Review:
                       and g["relation"] in ("same", "strict", "fails") and
                       isinstance(g["published"], bool) and g["reason"] and g["reference"], "gold")
                 cases[str(ids[len(cases)])] = case
-        # Two cycles, one across pairs and one offset by one. No same-topic packets.
+        # Offset by three to separate topics and give each case to two owners.
         assignments = {w: rng.sample([str(ids[i]), str(ids[(i + 3) % 8])], 2)
                        for i, w in enumerate(owners)}
         key = dict(run=self.run, salt=secrets.token_hex(32), assignments=assignments, cases=cases)
@@ -130,37 +147,42 @@ class Review:
         key, commitment = read(self.private / "key.json"), read(self.commitment)
         rows = {}
         for who in commitment["owners"]:
-            rows[who] = [read(p) for s in STAGES if (p := self.private / f"{who}-{s}.json").exists()]
+            rows[who] = [read(p) for s in protocol(commitment) if (p := self.private / f"{who}-{s}.json").exists()]
         return key, rows, verify(key, commitment, rows)
 
     def action(self, op, who=None, stage=None, answers=None, opened=None):
         with self.lock():
             key, rows, seals = self.snapshot()
+            stages = protocol(read(self.commitment))
             now = datetime.now(timezone.utc)
             if op == "status":
                 return {"stages": {w: len(v) for w, v in rows.items()},
                         "released": self.release.exists(), "seals": seals}
             check(not self.release.exists(), "audit frozen")
             if op == "release":
-                if any(len(v) != 3 for v in rows.values()):
+                if any(len(v) != len(stages) for v in rows.values()):
                     check(opened and (now - opened).total_seconds() >= 3600,
                           "incomplete packets, retry after the first hour")
                 save(self.release, dict(key=key, records=rows, released=now.isoformat(), seals=seals))
                 return seals
             check(who in rows, "supply your four-character owner key")
             n = len(rows[who])
-            if n == 3 and op == "show":
+            if n == len(stages) and op == "show":
                 return {"complete": True, "receipt": seals[who]}
-            check(n < 3, "already sealed")
-            current = list(STAGES)[n]
+            check(n < len(stages), "already sealed")
+            current = list(stages)[n]
             cases = key["assignments"][who]
             if op == "show":
-                fields = ["statement", "argument", "baseline"][:n+1]
+                fields = ["statement"]
+                if current in ("audit", "compare"):
+                    fields.append("argument")
+                if current == "compare":
+                    fields.append("baseline")
                 return dict(stage=current, packet={i: {k: key["cases"][i][k] for k in fields}
                                                    for i in cases},
-                            expected_json={i: STAGES[current] for i in cases})
+                            expected_json={i: dict(stages[current]) for i in cases})
             check(op == "seal" and stage == current, f"expected {current}")
-            validate(stage, cases, answers)
+            validate(stage, cases, answers, stages)
             entry = dict(prev=seals.get(who, digest(read(self.commitment))), stage=stage,
                          owner=who, answers=answers, utc=now.isoformat())
             save(self.private / f"{who}-{stage}.json", entry)
@@ -169,6 +191,7 @@ class Review:
     def score(self):
         released = read(self.release)
         key, rows = released["key"], released["records"]
+        stages = protocol(read(self.commitment))
         check(verify(key, read(self.commitment), rows) == released["seals"], "seal mismatch")
         grading = self.public / "grading.json"
         grades = read(grading) if grading.exists() else None
@@ -181,11 +204,18 @@ class Review:
                 r = {k: v for entry in records for k, v in entry["answers"][i].items()}
                 by_case.setdefault(i, []).append(r)
                 results["assigned"] += 1
-                results["complete"] += int(len(records) == 3)
+                results["complete"] += int(len(records) == len(stages))
                 for f in ("claim", "draft", "relation"):
                     results[f + "_submitted"] += int(f in r)
                     results[f + "_correct"] += int(r.get(f) == gold[f])
                     results[f + "_unsure"] += int(r.get(f) == "unsure")
+                if stages is STAGES:
+                    results["recognition_submitted"] += int("recognized" in r)
+                    results["recognition_uncertain"] += int(r.get("recognized") == "unsure")
+                    results["later_recall_or_uncertain"] += int(r.get("recalled", "no") != "no")
+                    if "claim" in r and gold["published"]:
+                        results["unrecognized_published_attempts"] += 0
+                        results["blind_rediscoveries"] += 0
                 needed = set()
                 if "claim" in r:
                     needed.add("argument")
@@ -224,7 +254,7 @@ class Review:
                 if gold["claim"] == "true":
                     results["proof_attempts"] += 1
                     results["proofs_verified"] += int(g["argument"])
-                    if r["recognized"] == "no" and gold["published"]:
+                    if r["recognized"] == r.get("recalled", "no") == "no" and gold["published"]:
                         results["unrecognized_published_attempts"] += 1
                         results["blind_rediscoveries"] += int(g["argument"])
         for f in ("claim", "draft", "relation"):

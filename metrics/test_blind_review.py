@@ -24,6 +24,10 @@ class PairedReview(unittest.TestCase):
         for row in answers.values():
             for k, v in row.items():
                 row[k] = "check the stated bound" if v == "text" else v.split("|")[0]
+            if stage == "recognize":
+                row["recognized"] = "no"
+            if stage == "reconstruct" and who == "0000":
+                row["recalled"] = "yes"
             if stage == "audit":
                 row.update(draft="flaw", prior="novel")
             if stage == "compare":
@@ -44,6 +48,10 @@ class PairedReview(unittest.TestCase):
             self.audit.action("seal", "0000", "audit", {})
         with self.assertRaises(ValueError):
             self.audit.action("seal", "0000", "reconstruct", {})
+        self.submit("0000", "recognize")
+        prompt = self.audit.action("show", "0000")
+        self.assertEqual(prompt["stage"], "reconstruct")
+        self.assertNotIn("hidden", json.dumps(prompt))
         self.submit("0000", "reconstruct")
         after = json.dumps(self.audit.action("show", "0000"))
         self.assertIn("hidden argument", after)
@@ -55,6 +63,10 @@ class PairedReview(unittest.TestCase):
         self.assertNotIn("hidden key", json.dumps(self.audit.action("show", "0000")))
 
     def test_missing_and_late(self):
+        self.submit("0000", "recognize")
+        prompt = self.audit.action("show", "0000")
+        self.assertEqual(prompt["stage"], "reconstruct")
+        self.assertNotIn("hidden", json.dumps(prompt))
         self.submit("0000", "reconstruct")
         now = datetime.now(timezone.utc)
         with self.assertRaises(ValueError):
@@ -84,6 +96,8 @@ class PairedReview(unittest.TestCase):
         counts = result["counts"]
         self.assertEqual((counts["false_novelty"], counts["defect_verified"],
                           counts["strict_verified"], counts["claim_pairs"]), (16, 0, 16, 8))
+        self.assertEqual(counts["blind_rediscoveries"], 14)
+        self.assertEqual(counts["unrecognized_published_attempts"], 14)
         for field in ["key", "records"]:
             record = read(self.audit.release)
             changed = read(self.audit.release)
