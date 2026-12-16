@@ -1,0 +1,13 @@
+{
+  "id": "a-clique-forces-the-matching-on-an-affine-condition",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For an affine subset over binary permissions excluding the joint event that the entire S clique programme is required and at least one separate matching permission is one, show either one mod-2 linear form on S alone is one throughout, or the matching is uniquely determined by S. Need actual separating functional on the S-coordinate projection.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T05:23:07+00:00",
+    "head": "b64b99ac8e9cd7ec74fddb6b7733ea852d8c26ff"
+  }
+}
