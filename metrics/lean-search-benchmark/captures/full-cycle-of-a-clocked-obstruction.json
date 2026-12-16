@@ -1,0 +1,13 @@
+{
+  "id": "full-cycle-of-a-clocked-obstruction",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a cyclic list of Boolean label controls, characterize the image of the list of consecutive XORs by total parity. Complete every partial assignment with at least one hole to the image even when the release signal is fixed at true. Apply the existing virtual-defect noCommonProof to a claimed refutation. Show that one common release bit times these coordinates cannot give a one-hot word.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T04:13:40+00:00",
+    "head": "68491121933813bd9b4fa82b7a8cb9f468a1fb6e"
+  }
+}
