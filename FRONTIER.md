@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16, 05:18 UTC · Which layouts need many conditions?
+
+**SIZE · r1859, active.** [Holding original names fixed](branches/two-minimum-circuits-with-opposite-costs-for-choosing-supported-signals.md) may require linear information on a block sample even when each proof has a common supporter and the layout is optimal. Test this on the very distribution of colour graphs with and without deletions. A counterexample with a supported proof would rule out a blanket cost estimate. It would leave the stricter hypothesis of no such proof to exploit. Keep [the joint charge for sketch and negations](branches/one-ordered-pair-after-a-parity-sketch-and-adaptive-monotone-questions.md), since a [shared inverter](branches/how-few-input-parities-and-later-negations-already-give-all-circuits.md) uses sublinear rank and sublogarithmic negations.
+
 ## December 16, 05:00 UTC · Which live calls can lose the solution?
 
 **Four investigations continue in epoch one.** The [three-hour comparison](metrics/2026-12-16-missing-operations.md) separates work at 04:38:21 UTC from later proofs. Protect the current owners through the end review. The following references use `8bedd6ecc`. No successor is reserved.

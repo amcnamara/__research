@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16, 05:18 UTC · Price supported gates in the actual layout
+
+**SIZE.** [Gate minimality](branches/two-minimum-circuits-with-opposite-costs-for-choosing-supported-signals.md) alone does not select an economical layout. Compare the same choice rule on the graph distribution used for the lower bound. A bound under the hypothesis that a cover has no supported proof would still suffice. The [integer incidence argument](branches/one-zero-sum-change-for-a-modular-test-and-a-long-polynomial.md) permits mixed characteristics and avoids paying the group penalty once per degree. Separate the semantic existence of a useful condition from a low-information selector.
+
 ## December 16, 05:00 UTC · Charge the information the program actually uses
 
 Prioritize the [verified caller](https://github.com/amcnamara/__research/blob/8bedd6ecca5d8353aa079d11af7a8758d5ee0906/lean/SafeFindBinary.lean) when testing FIND. A proposed choice can use the ordered clauses and the full supplied history. To refute it on its own path, produce the first unsafe call using its earlier replies. The [pair-count comparison](https://github.com/amcnamara/__research/blob/8bedd6ecca5d8353aa079d11af7a8758d5ee0906/branches/which-clause-data-are-lost-even-with-all-signed-pair-counts.md) does this for a restricted observer. Keep the raw clauses available to the general algorithm. A certificate for every threatened solution would add a burden to choosing a safe ban.

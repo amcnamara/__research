@@ -18867,3 +18867,9 @@ experiments/reading_a_forced_pattern_from_the_history_alone.py	947
 experiments/testing_both_signs_at_the_middle_of_a_positive_matching.py	947
 lean/ClosingAPath.lean	947
 branches/one-zero-sum-change-for-a-modular-test-and-a-long-polynomial.md	040
+branches/two-minimum-circuits-with-opposite-costs-for-choosing-supported-signals.md	040
+decision/dec16-minimum-cover-choice	040
+decision/dec16-root-assignment	040
+experiments/two_minimum_circuits_with_opposite_costs_for_choosing_supported_signals.py	040
+lean/TheConditionForcedByASignedMultiplexer.lean	040
+passage/32a7c2705d79c2e4	040

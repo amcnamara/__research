@@ -1,5 +1,11 @@
 # Research state
 
+## December 16, 05:18 UTC · When two minimum SAT covers need different information
+
+**SIZE is open.** [Two minimum circuits](branches/two-minimum-circuits-with-opposite-costs-for-choosing-supported-signals.md) for the same cover have a single actual negative supporting each whole proof. One uses no information to choose which supported signals to hold fixed. At $`K=2`$ the other needs exactly $`B\log_2(3/2)`$ bits for affine choices on its sample, where $B$ is linear in the number of SAT variables. A fixed finite group with arbitrary accepted sets still costs linearly many bits for sufficiently large fixed $K$. [Integral weights](branches/one-zero-sum-change-for-a-modular-test-and-a-long-polynomial.md) now permit polynomial certificates of degree linear in the number of blocks even when the arithmetic differs from that of the group.
+
+[An ordered pair](branches/one-ordered-pair-after-a-parity-sketch-and-adaptive-monotone-questions.md) survives a limited joint budget of sketch rank and adaptive monotone questions. Separate sublinear and sublogarithmic budgets can [already invert every input](branches/how-few-input-parities-and-later-negations-already-give-all-circuits.md). These bounds leave the joint use of arbitrary shared signed signals unresolved.
+
 ## December 16, 05:00 UTC · What a safe reply would buy
 
 **Main proof unchanged.** On an arbitrary encoded CNF we can now check the entire deterministic caller down to a finite bit program, conditional on timely safe replies on its own live calls. The caller builds the ordered signed questions and earlier witnesses itself. Finding the safe reply remains open. No argument settles either sign of P versus NP, even granting the external premise $`P=BQP`$ for the conditional objective.
