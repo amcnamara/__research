@@ -1,0 +1,13 @@
+{
+  "id": "clock-rejection-from-separated-failed-calls",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given one actual oracle table x with rejection and a list of speculative accepting query transcripts, each locally consistent on repeated names and agreeing with x on all earlier queried names, prove that their wrong-answer supports are nonempty pairwise disjoint sensitive blocks for this very instance. Prove the conclusion against one fixed predicate with arbitrary auxiliary answers held fixed; no list of all branch addresses assumed.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T17:20:06+00:00",
+    "head": "11553f640cbb09ce1de73f6afe04d52de2fddf85"
+  }
+}
