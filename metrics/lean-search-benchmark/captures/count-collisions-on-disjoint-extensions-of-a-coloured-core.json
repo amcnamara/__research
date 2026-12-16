@@ -1,0 +1,13 @@
+{
+  "id": "count-collisions-on-disjoint-extensions-of-a-coloured-core",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For finite vertices V and colours Q and t marked petals of size at most a including the core, the noncore parts are pairwise disjoint. Bound the number of colourings injective on the core but on none of the petals by |Q|^|V| * (a^2/|Q|)^t. Aim for a direct injection by recolouring one fresh endpoint of a collision per petal, recording its pair of positions.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T18:05:46+00:00",
+    "head": "8ab3b98377486e2fc6086c50f8451861e83c6a88"
+  }
+}
