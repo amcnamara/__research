@@ -1,0 +1,13 @@
+{
+  "id": "a-supported-proof-with-expensive-constant-subcircuits",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In Prop, let a monotone replacement trial at one node have original value C = high or low. At sample x the low branch is false. If the replacement trial succeeds at x, every z in the condition satisfies C z. Assume an ordinary replacement must be true on all the condition, otherwise follow the replaced children. The high branch uses only complemented inputs, hence evaluates to a constant after internal replacements and setting remaining negative literals to zero. Prove the implication for each block under an outer conjunction.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T04:59:21+00:00",
+    "head": "e556185ecda60ac666e0954584b6ee5ec1ee6c6f"
+  }
+}
