@@ -1,0 +1,13 @@
+{
+  "id": "forcing-every-zero-at-a-first-weight-test",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a simultaneous affine condition through x that stops a proof at gates true throughout the condition, with only positive input literals still exposed, does the condition's rank have to equal the number of zeros on a weight-pinned set of inputs? I need the monotone replay and a forced independent column lemma using actual affine equations.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T17:10:59+00:00",
+    "head": "877e7e1ebc99f7f6c090471ed6bce6b631acd1bc"
+  }
+}
