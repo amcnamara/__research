@@ -155,6 +155,24 @@ def trial():
     assert sorted(seen.values())==[9,9,9]
 
 
+def conflict():
+    """Residual names need not be unique even on the exact promise."""
+    rows = unique()
+    for v in range(1,9):
+        name = v if (85>>(v-1))&1 else -v
+        pad = 1 + v%8
+        rows += [(-9,name,pad), (-9,name,-pad)]
+    assert [x for x in range(512) if ok(rows,x)] == [85,341]
+    survivors=[]
+    for pin in (-9,9):
+        p = prepare(9,rows,1)
+        p.batch(Indexed(p.clauses), [(pin,)])
+        assert check(p.finish(), {9}) == (1,)
+        survivors.append(len(p.live))
+    assert survivors == [8,0]
+    print("same merge, differing residuals",survivors)
+
+
 def large(p, seed):
     rng=Random(seed)
     perm=list(range(1,p.n+1))
@@ -180,6 +198,7 @@ def large(p, seed):
 
 if __name__ == "__main__":
     exhaustive()
+    conflict()
     trial()
     large(Guarded(1,[58*(12+i) for i in range(1,13)]),9721)
     large(Guarded(81,[484,589,704,830]),9722)

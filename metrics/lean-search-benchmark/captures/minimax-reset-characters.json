@@ -1,0 +1,13 @@
+{
+  "id": "minimax-reset-characters",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "α β : Type\n[Fintype α] [Fintype β]\ny : ℝ\nh0 : 0 ≤ y\nh1 : y ≤ 1\nh : (1+y)^Fintype.card α ≤ 2\nf : (α → Bool) → Bool\nhf : f (fun _ => false) = false\na : β → Bool\n⊢ 0 ≤ ∑ u : α → Bool, ∑ v : β → Bool, ((if f u then (-1 : ℝ) else 1) * ∏ i, (if u i then y else 1)) * ∏ i, (if v i then (if a i then -y else y) else 1)",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T04:11:28+00:00",
+    "head": "5507789cc2f155035511dc90f15fb61d74939017"
+  }
+}
