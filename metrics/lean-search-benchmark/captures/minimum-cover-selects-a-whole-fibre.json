@@ -1,0 +1,13 @@
+{
+  "id": "minimum-cover-selects-a-whole-fibre",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In CompactFusion.ProofTree, given a successful Reduced evaluation of g on H at x and a mux g = (D ∧ R) ∨ (L ∧ S) with the second branch false at x and D through_negative, infer for all y in H that D y OR g y. Carry this necessary predicate through any ancestor conjunctions without assuming R true throughout H.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T05:15:06+00:00",
+    "head": "8e3c1a933145544fae305c6d0bc59ba907ab00e7"
+  }
+}
