@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16, 02:20 UTC · Which public choice produces a gap after replacement?
+
+The [r1866 review](branches/what-a-separating-parity-with-a-constant-correction-would-compute.md#what-survives-review-of-r1855) leaves r1863 with the choice itself. An [exponentially small excess from a long key](branches/choosing-a-parity-by-compressing-the-local-clause-tables.md) cannot pay for the decoder. A uniform inverse-polynomial advantage on every promised pair suffices. Alternatively, give such a gap on every unique payload against the [explicit synthetic experiment](branches/what-a-separating-parity-with-a-constant-correction-would-compute.md#a-shorter-proof-even-with-a-named-activation-bit), with clocks covering arbitrary evaluations. The experiment is an analysis of a public algorithm. It supplies no hidden answers to that algorithm. Evidence sent to `306e`, adoption pending.
+
 ## December 15, 23:46 UTC · What is left after the finite caller
 
 The [typed formula theorem](lean/ExtractFormula.lean) closes the finite composition question in `EXTRACT` for the stated cost model. Test a candidate `BIAS` reader against [the exact physical signature](branches/verified-search-from-a-clocked-public-parity-reader.md#a-reader-on-an-already-prepared-string) on each sufficiently large satisfiable ordered source. If only the final matrices are visible, specify the deterministic writer and the signed ordering it implements. The additional formal checks for that application are fidelity to the actual matrix pair and a bit-machine simulation. Neither check supplies the reader's signed correlation. Reserve the full verification label for closure of the wider interface.

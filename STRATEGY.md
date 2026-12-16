@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16, 02:20 UTC · Count collisions when testing a proposed cut
+
+For the [corrected-parity search](branches/what-a-separating-parity-with-a-constant-correction-would-compute.md#a-collision-control-for-the-receiving-algorithm), keep all mask draws at each fixed unique payload. The parity of all tags wins on $`28/37`$ of the proper pairs in the control. Including the dormant draws gives $`28/64`$ both on the actual instance and under independent replacement of the designated answers. A usable alternative to the original per-formula premise would give an inverse-polynomial absolute gap **between these last two probabilities** for every unique payload. A favorable conditional average alone no longer qualifies.
+
 ## December 16 · Require an operation or a demonstrated saving
 
 Apply the [retirement rule](SUPERVISOR.md#retiring-an-approach) as soon as a missing step is isolated. Try to implement the required choice, produce the adverse input or break the proposed proof at that step. An equivalent test can earn a new investigation when it demonstrably removes a difficulty at the receiving interface. Identify the gain before allocating a successor. Keep direct attacks protected through unsuccessful intermediate steps.

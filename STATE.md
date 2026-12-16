@@ -1,5 +1,9 @@
 # Research state
 
+## December 16, 02:20 UTC · A conditional search theorem for BIAS
+
+[Independent review of r1855](metrics/proof-reviews.md#december-16-2026--bias-verdict) confirms the following conditional statement. Suppose a uniform polynomial-time sampler returns a parity with a correction on a fixed number of positions over the full assignment cube. If its separation probability beats half by a fixed inverse polynomial on **every** sufficiently large proper ternary formula with exactly two full solutions, it gives randomized polynomial-time verified SAT search. The sampler may bias the mask using the formula. The [proof with visible activation gates](branches/what-a-separating-parity-with-a-constant-correction-would-compute.md#a-shorter-proof-even-with-a-named-activation-bit) permits the correction to inspect auxiliary gates chosen after reading the entire formula. [Lean](lean/HiddenEqualityCut.lean) covers the finite comparison and selected Fourier gain. The simulation and its running time are handwritten. A suitable sampler is still missing. BIAS and both class objectives remain open.
+
 ## December 16, 02:00 UTC · What can be chosen from the clauses?
 
 **Main proof unchanged.** A public procedure now separates two solutions with a quantified advantage when a short list of computed bits distinguishes them. No bound makes that list short on every promised input. The deterministic search still needs one safe exclusion at every required live step. No argument settles either sign of the original problem, even given $`P=BQP`$ alone.
