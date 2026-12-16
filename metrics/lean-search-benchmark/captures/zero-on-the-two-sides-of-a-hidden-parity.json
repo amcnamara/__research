@@ -1,0 +1,13 @@
+{
+  "id": "zero-on-the-two-sides-of-a-hidden-parity",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Lean goal. On a Boolean cube, assign a table taking values in an arbitrary commutative ring. For parity sign χ_r and response f, assume sum χ_r f² = 0 over reals. Show no nonzero event can peel only one of χ_r positive or negative. More generally over odd characteristic use all correlations sum χ_r g f = 0 for the basis g and an invertible finite transform. Need the precise implication for the response in the span and one-sided deletion.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T06:47:54+00:00",
+    "head": "2cd555d1358c2da71eb301f3e63b9f1b148ec4e5"
+  }
+}
