@@ -5,9 +5,9 @@ open Trials
 
 variable {p : Source} {h : History} {i : ℕ}
 
-theorem asking (previous : Negative h) (legal : Legal p.1 h) (lt : h.length<p.1.choose 2) :
-    (issue S D p h).1=true ∧ ∃ e, move S D first p h=([ban e],[]) := by
-  obtain ⟨⟨e,b⟩,r,eq⟩ := List.exists_cons_of_ne_nil (nonempty previous legal lt)
+theorem lead {e : Edge} {b : Shelf} {r : Bank}
+    (legal : Legal p.1 h) (eq : report p.1 1 h=(e,b)::r) :
+    (issue S D p h).1=true ∧ move S D first p h=([ban e],[]) := by
   let g := eligible p.1 0 (columns (report p.1 1 h))
   have edge : e ∈ columns (report p.1 1 h) := by simp [columns,eq]
   have valid := ((column_iff (by decide : 0<1) legal.1 _).mp edge).1
@@ -20,10 +20,15 @@ theorem asking (previous : Negative h) (legal : Legal p.1 h) (lt : h.length<p.1.
     unfold g at ne ⊢
     rw [ne,no_short legal,eq]
     rfl
-  refine ⟨by rw [active],e,?_⟩
+  refine ⟨by rw [active],?_⟩
   rw [move,act,active,if_pos rfl]
   change (validate g (first (p,h,(e,b)::r,g)),[]) = _
   rw [first_reply _ _ _ _ _ _ valid,valid_reply (b:=ban e) pick]
+
+theorem asking (previous : Negative h) (legal : Legal p.1 h) (lt : h.length<p.1.choose 2) :
+    (issue S D p h).1=true ∧ ∃ e, move S D first p h=([ban e],[]) := by
+  obtain ⟨⟨e,b⟩,r,eq⟩ := List.exists_cons_of_ne_nil (nonempty previous legal lt)
+  exact ⟨(lead (p:=p) legal eq).1,e,(lead (p:=p) legal eq).2⟩
 
 theorem carried (small : i ≤ p.1.choose 2) :
     (run S D first p i).1=true ∧ Negative (run S D first p i).2.1 := by
