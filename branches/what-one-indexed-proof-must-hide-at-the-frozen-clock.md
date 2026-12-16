@@ -50,6 +50,30 @@ The other options keep their prices. The unary allowance is $`m-o(m)`$. The main
 
 If all reached smaller predictions are correct, each accepting branch implies rejection of the main word by $p$. In particular a correct main prediction must be zero. Any valid indexed proof forces an actual discrepancy. Either the defect question is answered incorrectly or the proof supplies an accepting branch against rejection. No uniform procedure producing the proof is assumed.
 
+### Both unary allowances with rounding
+
+Here is an explicit common cutoff, deliberately loose. Put $`j=\lceil\ell^{1/4}\rceil`$, $`d=\lceil\sqrt\ell\rceil`$ and $`q=2^{d+32j}`$. For any fixed nonnegative integer $A$ and positive integer $B$, use
+
+```math
+\begin{aligned}
+M &= C^2+k+A+B+5,\qquad m\ge 2^{(1024M)^4},\\[0pt]
+P &= \bigl(s\,2^{\lfloor u/2\rfloor}+\ell\bigr)q^A,\\[0pt]
+H &= (r^E+2)^k(\ell+1).
+\end{aligned}
+```
+
+The [integer bounds](../lean/FrozenUnaryBudgets.lean) give
+
+```math
+B\lt s\le r,\qquad BP\le r,\qquad B(P+H)\le m,\qquad Br\le m.
+```
+
+Indeed the threshold implies $`j\ge1024M`$, $`128Mj^2\le u`$ and $`64Mu\le\ell-1`$. The lower log endpoint and $`(m^E+2)^k+2\le m^{3C}`$ give $`2^{4uC}\le m`$. So even after rounding down, $`s\ge2^u`$. Now $`\ell+1\le2^{4j}`$ and $`d\le j^2`$. These bounds absorb the factors of $P$ within $r$. For the padded call, $`H\le r^C 2^{2k+4j}`$, while the rounded cap guarantees $`r^C 2^{2uC}\le m`$. This pays even for $`B(r+H)`$.
+
+The extra factor on $s$ covers the [larger indexed limit](how-a-tagged-inverse-pays-for-an-indexed-clock-proof.md#a-same-input-consequence) as well. The ordinary construction fits a fixed polynomial overhead in $q$, since $`\ell+1\le q`$. We have $`m+2\le2^\ell`$ for the step counter. Choose $B$ larger than the frozen start and as large as needed for fixed implementation constants and any prescribed spare fraction. Thus the inner data and checking time together are $`o(r)`$. The main data, including the separate lookup field of length $`O(\sqrt m)`$, and execution time are $`o(m)`$. The smaller question grows past the start of the interval. These are time and description costs outside the unary fills.
+
+At `bc12655fa`, `FrozenUnaryBudgets.existsGrid` gives the rounded integer parameters for every raw length and all positive $E$ and $k$. The declaration `both` proves the four bounds at the displayed threshold, and `lengths` proves the two logarithmic estimates. Lean 4.19.0 at trust zero with mathlib `c44e0c8ee` reports only `propext`, `Classical.choice` and `Quot.sound`. Charging the actual programs to these expressions is a separate handwritten step.
+
 ### The particular gates
 
 Expand the run as a ground circuit. Use state and head flags, cell symbols and read symbols as in the earlier line test. Name the elementary Boolean gates as well. Bound the cells from $`-T-2`$ through $`N+T+2`$. Initially the input is in place, the rest blank. At each time and for each tape use a running multiplexer, scanning positions $j$ in increasing order. On one symbol bit, with a default bit at the left, the rule is
@@ -167,6 +191,7 @@ The [finite gate check](../experiments/check_the_early_gate_pullback_on_a_clocke
 
 ```sh
 lean +leanprover/lean4:v4.19.0 --trust=0 -DwarningAsError=true lean/FrozenEarlyAccept.lean
+lake env lean --trust=0 -DwarningAsError=true lean/FrozenUnaryBudgets.lean
 python3 -B experiments/check_the_early_gate_pullback_on_a_clocked_scan.py
 ```
 
