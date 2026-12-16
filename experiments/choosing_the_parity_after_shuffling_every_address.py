@@ -158,7 +158,7 @@ def read(n,H,h,stats=None):
         return
     coords,kernel=split(calls.test,active)
     points=[]
-    cap=(h+1)*degree_cap(d,2*d**3)
+    cap=(1+max(1,h))*degree_cap(d,2*d**3)
     for u in low_weights(coords,cap):
         p=calls.pair(u)
         if not p:
@@ -180,6 +180,11 @@ def moving_common(rng):
     points=[(1+8,2+8),(1,4),(2,4)]
     assert synthesize(5,points,2)
     assert not solve_on_kernel(5,points,[24],2)
+    # A single difference factor alone is too weak if h=0. For two
+    # linear coordinates, the only nonzero displacements at weight one
+    # are 1,2. The parity 3 misses the sum, at weight two.
+    assert synthesize(2,[(0,y) for y in (0,1,2)],0)
+    assert not synthesize(2,[(0,y) for y in (0,1,2,3)],0)
     ans=solve_on_kernel(5,points,[24],3)
     assert ans and len(ans.nonlinear)==3
     for u,v in points:

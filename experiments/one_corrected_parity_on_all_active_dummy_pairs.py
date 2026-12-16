@@ -218,7 +218,7 @@ def synthesize(n,points,h,trace=None):
 def table(n,H,sites,a,degree,h):
     screen=Observations(n,H,sites)
     data=[]
-    for u in probes(len(sites),a+h,(h+1)*degree):
+    for u in probes(len(sites),a+h,(1+max(1,h))*degree):
         y=screen.pair(u)
         if y is None:
             return
