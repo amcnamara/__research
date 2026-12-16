@@ -1,0 +1,13 @@
+{
+  "id": "clock-singleton-offers-for-every-mark",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given finite tapes Ω and arbitrary sets offer i u of complete row values, on at least 31/32 of tapes nonempty for each i, and fewer than 1/8 of ordered tape pairs permitting any tested violation at each i,j, can I select legal rows x i with 6 * cost (fun v => ∀ y, offer i v y ↔ y = x i) < Fintype.card Ω? Diagonal tests force equality. Need strict singleton majority to extract a single-valued nondeterministic circuit, not existence of any consistent assignment.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T16:07:23+00:00",
+    "head": "410a2929550ff00d575c68a23912ffeb3cd9a3ab"
+  }
+}
