@@ -1,0 +1,13 @@
+{
+  "id": "a-quadratic-phase-pays-on-each-opposite-side-of-a-square",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let four reals a,b,c,d be the outside Walsh coefficients at fixed frequency after fixing two inputs to a quadratic binary phase. Along both directions, either both parallel products vanish or magnitudes are preserved on both parallel pairs. Show that 2 |d| (|b| + |c|) ≤ a^2 + b^2 + c^2 + d^2, and demonstrate strict failure if parallelism is dropped. This prevents scoring both endpoints of one changed off-diagonal cell as two independent hits.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T17:41:59+00:00",
+    "head": "6e4ee07c900ed0c100e5e7c1c3442b651a455b01"
+  }
+}
