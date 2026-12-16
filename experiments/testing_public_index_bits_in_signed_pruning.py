@@ -125,7 +125,7 @@ def raw(rows, book):
     d = 5  # result, three variables, even check bit
 
     def accepts(u, w):
-        if parity(w) or any(((u >> (1+2*i)) & 3) in (1, 2) for i in range(4)):
+        if parity(w):
             return False
         key = sum(((u >> (1+2*i)) & 1) << i for i in range(4))
         if key >= len(keys):
@@ -165,7 +165,14 @@ def raw(rows, book):
                 assert w not in right
                 right[w] = rank, b
             count['candidate ranks'] += 1
-        assert set(left) == set(right)
+        # An independent extension census on the original three variables.
+        menu, h = key
+        wanted = set()
+        for x in range(8):
+            if menu.valid(x) and satisfies(rows, x):
+                value = 2*x + (menu.value(x) >> h & 1)
+                wanted.add(value + (parity(value) << (d-1)))
+        assert set(left) == set(right) == wanted
         for w, (rank, b) in left.items():
             assert right[w] == (rank + (1 << d), b)
         assert {b for _, b in left.values()} == book[key]
