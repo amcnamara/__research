@@ -1,0 +1,13 @@
+{
+  "id": "a-correction-that-reads-differences-between-hidden-rows",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For x : I → V, let diff x i j := x i - x j, hit x i := allowed i ∧ x i = 0. Let f : (I → I → V) → (I → Prop) → ℤ take value 1 at the empty hit set and values ≥ -1 everywhere. Prove\n  0 ≤ ∑ x : I → V, ∑ y : J → W, f (diff x) (hit x) * ∏ j, (if y j = 0 then -1 else 1)\nfor finite types with V an additive group, 2 * Fintype.card I ≤ Fintype.card V and 2 ≤ Fintype.card W. Need a simultaneous translation of all I coordinates and a product of independent sign sums for the J coordinates.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-uniform-search-consequence-of-one-corrected-cut",
+    "captured_at": "2026-12-16T01:55:02+00:00",
+    "head": "cd6f1e7694217776ebd0342a00b0446f79ab5172"
+  }
+}
