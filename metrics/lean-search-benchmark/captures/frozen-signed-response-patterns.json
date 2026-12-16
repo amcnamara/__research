@@ -1,0 +1,13 @@
+{
+  "id": "frozen-signed-response-patterns",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a finite family of tests certifying the omission of a signed pattern on selected labels by a fixed predictor, suppose the main truth vector is the completion of the first valid pattern or zero if none. Formalize why agreement excludes every test, even when proper patterns are completed by even parity and only the first n−1 outputs are supplied. Prove the invariant synchronizing all n votes in the parity compiler.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T03:20:40+00:00",
+    "head": "bfbe542e0504aafc0147966e7c8758308bf5de01"
+  }
+}
