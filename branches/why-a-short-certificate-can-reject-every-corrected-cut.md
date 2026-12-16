@@ -6,7 +6,7 @@ December 16, 2026. Family 947, BIAS. A [public procedure](choosing-a-parity-by-c
 
 ## The proposed certificate
 
-Let $F$ be the printed formula, $N$ its number of positions, and $X,Y$ two independent lists of position variables. Let
+Let $F$ be the printed formula, $N$ its number of positions, and $`X,Y`$ two independent lists of position variables. Let
 
 ```math
  \begin{aligned}
@@ -86,7 +86,7 @@ The functional is used only on controlled lists. Requiring positivity at arbitra
 
 Choose $j$ with $`w_j\ge1/m`$. Take any satisfying old label for this analysis only. For each of the at most $h$ addressed positions of its correction, fix at most three old bits to their values in that label. If the position belongs to a copy, fix the old clause inputs for that copy. Thus the copy stays inactive. All these addressed positions are now constants, including any intermediate controller bits.
 
-Examine the linear mask of $j$. In a copy that can still be active, work on the active state. Fold $t$ into the corresponding $`z_1`$ by adding their coefficients. Controllers and selectors will be constants on each label once the random choices are made. If any such copy has a remaining data or $z$ position, choose one such position and fix at most three further old bits to activate that copy. This is feasible by the test for possible activity. Before choosing any selectors take a list of $4m$ different labels satisfying the fixes. They exist because at least $`n-3h-3`$ bits remain unrestricted.
+Examine the linear mask of $j$. In a copy that can still be active, work on the active state. Fold $t$ into the corresponding $`z_1`$ by adding their coefficients. Controllers and selectors will be constants on each label once the random choices are made. If any such copy has a remaining data or $z$ position, choose one such position and fix at most three further old bits to activate that copy. This is feasible by the test for possible activity. Before choosing any selectors take a list of $`4m`$ different labels satisfying the fixes. They exist because at least $`n-3h-3`$ bits remain unrestricted.
 
 The designated position becomes a free letter with probability at least $`5/24`$. For data this probability is one half. For $z$ there are on average $`3/2`$ mismatches and probability $`7/8`$ of at least one. Exactly one mismatch is reserved when present. By symmetry each position is free with probability
 
@@ -94,7 +94,7 @@ The designated position becomes a free letter with probability at least $`5/24`$
  \frac{3/2-7/8}{3}=\frac5{24}.
 ```
 
-In this event its letter appears with coefficient one in the exponent for $j$ on every listed label. Replace this letter, separately within each label, by the rest of that affine exponent. This makes the sign identically one. Each use of a given label has the same substitution. All formal labels still use one common set of remaining letters. If no such position was available, no adjustment is needed. The sign is already constant within each label, though it can differ between labels. In either case retain a subset $T$ of $2m$ labels on which this sign agrees.
+In this event its letter appears with coefficient one in the exponent for $j$ on every listed label. Replace this letter, separately within each label, by the rest of that affine exponent. This makes the sign identically one. Each use of a given label has the same substitution. All formal labels still use one common set of remaining letters. If no such position was available, no adjustment is needed. The sign is already constant within each label, though it can differ between labels. In either case retain a subset $T$ of $`2m`$ labels on which this sign agrees.
 
 ## Sparsity survives the adjustment
 
@@ -114,13 +114,13 @@ such sites, counting two data sites and both ends of the edge. Each site reads a
 
 Indeed otherwise there must have been more than $`d-3`$ sites to start with.
 
-Prepare the following finite list of masks **before** any random choices, over the original $4m$ labels.
+Prepare the following finite list of masks **before** any random choices, over the original $`4m`$ labels.
 
 - Include the zero mask.
-- For all ordered label pairs include the Fourier supports of the proposed $Q$, $R$, $U$ and every $`D_\ell R`$, using those two labels for $X,Y$.
+- For all ordered label pairs include the Fourier supports of the proposed $Q$, $R$, $U$ and every $`D_\ell R`$, using those two labels for $`X,Y`$.
 - For each single label include all the Fourier masks of each $`s_i`$. Each sign has at most $`2^h`$ such terms before substitution.
 
-For every two list entries take their sum as masks. Include also all variants adding the linear mask of $j$ on any subset of their at most four label occurrences. This covers the actual pair difference **after** changing a free letter. On each occurrence, the change either does nothing to that character or multiplies it by the original sign of $j$, whose correction was fixed. Constant factors do not change supports. This enumeration also covers a later choice of the $2m$ labels.
+For every two list entries take their sum as masks. Include also all variants adding the linear mask of $j$ on any subset of their at most four label occurrences. This covers the actual pair difference **after** changing a free letter. On each occurrence, the change either does nothing to that character or multiplies it by the original sign of $j$, whose correction was fixed. Constant factors do not change supports. This enumeration also covers a later choice of the $`2m`$ labels.
 
 There are $`2^{o(n)}`$ tests. The sum of failure probabilities tends to zero and is eventually less than $`5/24`$. The same holds for sufficiently small fixed linear bounds on the logarithmic costs, since the list length is polynomial in $N$, $m$, $`2^h`$ and the total charge. Thus we can meet all tests simultaneously with any required designated position free. Fix such a choice. In particular every difference with no free part has edge support at most $`d-3`$. Taking differences against zero gives the same assurance for each single mask.
 
@@ -141,7 +141,7 @@ Each diagonal entry is one. Each entire matrix has nonnegative sum of entries, b
  \ \ge\ \frac{|T|^2}{m}=4m.
 ```
 
-The diagonal contributes $2m$. Some off-diagonal entry of the mixture is strictly greater than $`1/(2m)`$. [HeavyCutInOneTable.obstruction](../lean/HeavyCutInOneTable.lean) verifies this implication. Use those two labels in (1). The left side has strictly negative value, the right side nonnegative. This contradiction proves the claimed bound. The two labels need not be actual solutions. The contradiction uses the identity on the full cube and only the stated tests for positivity.
+The diagonal contributes $`2m`$. Some off-diagonal entry of the mixture is strictly greater than $`1/(2m)`$. [HeavyCutInOneTable.obstruction](../lean/HeavyCutInOneTable.lean) verifies this implication. Use those two labels in (1). The left side has strictly negative value, the right side nonnegative. This contradiction proves the claimed bound. The two labels need not be actual solutions. The contradiction uses the identity on the full cube and only the stated tests for positivity.
 
 ## Consequence for keys
 
@@ -152,7 +152,7 @@ Suppose a key of $b$ corrected bits has all its correction arguments together on
  \Delta=\prod_{\ell=1}^b(1-E_\ell).
 ```
 
-Suppose we can certify that there is no distinct pair with equal key. Use (1) with left side $`-1`$ and the additional ideal generators $`E_\ell`$. Multiplying the identity by $`\Delta`$ gives a certificate for $`-\Delta`$ without these additional generators. They vanish on multiplication, and each square can absorb the idempotent factor inside it. The charge grows by at most $`2^{b+2h}`$, since each subset of key bits gives a single parity times a function of at most $2h$ sites.
+Suppose we can certify that there is no distinct pair with equal key. Use (1) with left side $`-1`$ and the additional ideal generators $`E_\ell`$. Multiplying the identity by $`\Delta`$ gives a certificate for $`-\Delta`$ without these additional generators. They vanish on multiplication, and each square can absorb the idempotent factor inside it. The charge grows by at most $`2^{b+2h}`$, since each subset of key bits gives a single parity times a function of at most $`2h`$ sites.
 
 Now take the uniform list of all nonzero binary linear combinations of the key, with $`b\ge1`$. The resulting correlation satisfies
 
