@@ -2,7 +2,7 @@
 
 ## December 16 · Opening baseline for the six-hour investigation
 
-Both objectives are open at [the previous verified conclusion](https://github.com/amcnamara/__research/commit/f957356ef9eb16c70c52bb75c558d15aa24e055d). The [new operating brief](metrics/2026-12-16-missing-operations.md) preserves the register, targets the six unresolved operations directly and moves independent verification to the safe prohibition and corrected-cut implications. The [paired blind pilot](metrics/blind-review.md) has a signed precommitment. Its results will be measured separately. The four-hour admission limit is fixed. Existing work may finish after the six-hour target.
+Both objectives are open at [the previous verified conclusion](https://github.com/amcnamara/__research/commit/f957356ef9eb16c70c52bb75c558d15aa24e055d). The [new operating brief](metrics/2026-12-16-missing-operations.md) preserves the register, targets the six unresolved operations directly and moves independent verification to the safe prohibition and corrected-cut implications. The [paired blind pilot](metrics/blind-review.md) has a signed precommitment. Its results will be measured separately. The four-hour admission limit is fixed. Existing work may finish after the six-hour target. The [opening receipt](metrics/2026-12-16-missing-operations.md#opening-receipt) confirms all eight original owners at epoch one. The board opened at 01:38:21 UTC, with admissions locked to end at 05:38:21 and completion targeted for 07:38:21.
 
 ## December 16, 00:00 UTC · End of the protected sprint
 
