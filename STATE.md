@@ -1,5 +1,11 @@
 # Research state
 
+## December 16, 04:23 UTC · How much must one accepting proof reveal?
+
+**SIZE remains open.** For the full SAT permission input, [two genuine negatives](branches/two-unsatisfiable-inputs-supporting-every-gate-of-one-proof.md) support every visited signal of some accepting proof below the gate threshold $`3n-O(n^{26/27})`$. With unrestricted polynomial budgets, [even a tautology](branches/when-a-short-list-of-negative-supporters-reveals-a-satisfying-assignment.md) can force arbitrarily long polynomial lists. A near-minimum weighted list can even reveal a satisfying assignment.
+
+The [new bound](branches/supporting-sat-proofs-when-each-modular-test-accepts-many-residues.md) allows any number of counts in a group of fixed order $h$, each with arbitrary accepted values. With a polynomial monotone circuit per conjunction, exact SAT requires exponentially many branches in $`v/(\ln v)^{11+2h}`$ for $v$ variables. For smaller erroneous covers implemented with the specified counters, $`1+h(h+1)`$ actual negatives suffice for one proof. In the unrestricted model a circuit with no supported proof must spend information to choose which original signals it can take as true. We have no matching upper bound on that cost.
+
 ## December 16, 04:00 UTC · The first failed call in a SAT search
 
 **Main proof unchanged.** We can now say exactly where the compiled search must first lose a satisfying assignment if it fails on a YES. This narrows the test for a proposed reader. We still need a polynomial rule that always makes a safe choice on its own calls. On the separation side, the fixed verifier defeats every ordinary program with the precise unit exponent clock. A higher exponent can handle that entire test family. Neither direction of P versus NP follows, unconditionally or under the external premise $`P=BQP`$.

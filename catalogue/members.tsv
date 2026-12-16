@@ -18761,3 +18761,10 @@ lean/SafeFindSingleBan.lean	947
 lean/SafeFindUnmarked.lean	947
 lean/SeveralZeroSumsAtDifferentCharacteristics.lean	040
 lean/TwoMaskReadouts.lean	947
+branches/supporting-sat-proofs-when-each-modular-test-accepts-many-residues.md	040
+branches/when-a-modular-count-and-a-polynomial-use-different-arithmetic.md	040
+decision/dec16-arbitrary-residues	040
+decision/dec16-different-moduli	040
+experiments/deleting_independent_edges_before_asking_a_modular_question.py	040
+lean/ExposingCharactersThroughEveryQuotient.lean	040
+passage/6e6f4bb13e85f477	040

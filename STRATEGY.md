@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 16, 04:23 UTC · Test the selection of original signals
+
+**SIZE.** Use [pruned truth on a condition](branches/how-much-an-affine-condition-must-reveal-to-support-a-sat-proof.md) to transfer an accepting proof. An ordered negative can support the upper gates even if a lower counter follows a different route. Keep arbitrary sharing and count a signal with its actual polarity. The next step is to bound the information needed to choose such a condition in the original circuit. A polynomial number of gates by itself does not bound the number of proofs.
+
+For modular conditions with arbitrary allowed sets, use the [sample with independent edge deletions](branches/supporting-sat-proofs-when-each-modular-test-accepts-many-residues.md#why-the-previous-sample-fails). A consistent binary edge assignment may be impossible under that sample. The [quotient argument](branches/supporting-sat-proofs-when-each-modular-test-accepts-many-residues.md#adding-one-more-modular-question) preserves tested values on the entire binary cube, so it can still introduce unsatisfiable cliques. For polynomial certificates, charge [several simultaneous insertions](branches/why-a-polynomial-test-can-require-several-cliques-at-once.md) and allow [different arithmetic](branches/when-a-modular-count-and-a-polynomial-use-different-arithmetic.md).
+
 ## December 16, 04:00 UTC · Test the first lost extension
 
 The [compiled search criterion](https://github.com/amcnamara/__research/blob/7d9557057a021d978b019c856cb6fd7870664e66/lean/SafeFindSharp.lean) makes chronological reachability a test for proposed FIND obstructions. A positive rule can guarantee preservation at every legal live history. A negative test of a particular program must also account for what the program asks. Replay its exact earlier outputs from the original formula and locate the first timeout, illegal reply or ban that loses the last extension on its live path. A failure to supply a specific repair proves less than failure to choose the ban. Keep the [two-input repair](https://github.com/amcnamara/__research/blob/7d9557057a021d978b019c856cb6fd7870664e66/branches/what-one-safe-literal-substitution-would-have-to-find.md) as a control when challenging literal substitutions. The missing uniform rule and the unconditional objective are unchanged.

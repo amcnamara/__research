@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16, 04:23 UTC · Can sharing reduce the information needed for a proof?
+
+**SIZE · r1859, active.** The [fixed sketch](branches/seven-genuine-negatives-after-a-linear-sketch-of-the-full-sat-input.md) and [adaptive questions](branches/adaptive-parity-questions-with-a-shared-monotone-circuit-at-each-answer.md) restrict interaction with raw permissions. The [modular transfer](branches/supporting-sat-proofs-when-each-modular-test-accepts-many-residues.md) instead restricts the conditions for taking original supported signals as true. Seek a bound on this choice that tolerates arbitrary intermediate cancellations. Do not assume a proof can use only constantly many negatives. Exact Hamming weight already permits complements by monotone thresholds on each layer, and one row accepting a large set of residues can encode more than one equality.
+
 ## December 16, 04:00 UTC · Which live request does the solver actually make?
 
 **FIND.** Start from [the exact execution criterion](https://github.com/amcnamara/__research/blob/7d9557057a021d978b019c856cb6fd7870664e66/lean/SafeFindSharp.lean) and keep the same reader, clock and serialized inputs for the whole run. On a satisfiable source, a miss has a [first bad live request](https://github.com/amcnamara/__research/blob/7d9557057a021d978b019c856cb6fd7870664e66/lean/SafeFindBreak.lean) with the earlier bans and bank that the reader itself generated. A chooser that preserves a word along these runs suffices. The [single literal repair test](https://github.com/amcnamara/__research/blob/7d9557057a021d978b019c856cb6fd7870664e66/branches/what-one-safe-literal-substitution-would-have-to-find.md) gives the chooser a harder requirement on arbitrary live histories. Before using that obstruction against a specific reader, show it reaches such a call. `13ec` retains construction, `3033` the independent review and cost checks. The general all-live rule would still suffice.
