@@ -1,0 +1,13 @@
+{
+  "id": "choosing-a-heavy-equation-on-a-disjoint-affine-section",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A shared gate's error set E has density μ on the present binary affine space. An affine subspace of relative rank r avoids E. Using normalized real Fourier coefficients can I extract a nonconstant parity equation satisfied by that subspace with |coefficient| ≥ μ / 2^r, and bound the size of the whole parity list at that threshold by 4^r / μ? I need a theorem usable with arbitrary adaptive subspaces of the proper SAT catalogue.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T16:47:37+00:00",
+    "head": "b5d1d4eecd86ca72a4a3cd6a218f3a1cfa31d175"
+  }
+}
