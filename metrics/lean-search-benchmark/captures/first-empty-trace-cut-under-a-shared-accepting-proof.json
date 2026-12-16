@@ -1,0 +1,13 @@
+{
+  "id": "first-empty-trace-cut-under-a-shared-accepting-proof",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In CompactFusion.ProofTree, choose first empty-negative-trace ANDs with both children Live on x. Show existence under an accepting name without a supported proof (source licence on positives), every such hit excludes negative inputs, and the proof stays true after recalculating just names with nonempty negative traces.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T05:32:15+00:00",
+    "head": "53a6c6237f279bcf1c6a0353cd84688885a177c1"
+  }
+}
