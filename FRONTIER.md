@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16 · The cost left after isolating a SAT input
+
+The [independent section proof](branches/guarding-one-sat-section-by-comparing-two-projection-ranks.md) settles the dimension and the fixed-map support implication. For the [first unsupported AND](branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md), can a single parity map control both predecessors on all answers or can the exceptional high-degree signals be charged to distinct gates despite reuse? A map chosen separately for each positive gives no common section. Counting the exact SAT output alone misses the two predecessors. No unrestricted charge follows from the review.
+
 ## December 16 · The remaining circuit lower bound
 
 The [independent budget review](metrics/proof-reviews.md#december-16-verdict-on-the-budget-comparison) is complete. The receiving argument can use the [exact decision conversion](lean/SupportBudgetSplit.lean) and [fixed-table minimum](lean/SupportBudgetPrices.lean). Neither prevents an unrestricted small separator for SAT. Any step using a spare depth level for a shared pair needs a hypothesis that excludes the [arbitrary-promise family](branches/when-both-outputs-need-the-full-depth-of-an-unsupported-cover.md#the-first-depth-forcing-both-outputs-to-use-the-last-level). Priority remains unresolved.

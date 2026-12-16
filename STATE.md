@@ -1,5 +1,9 @@
 # Research state
 
+## December 16 · What the signed section review verifies
+
+For [SIZE](OBLIGATIONS.md), the [independent verdict](metrics/proof-reviews.md#december-16-verdict-on-the-sharp-section) confirms the sharp dimension uniformly from 136 variables and supplies a deterministic algorithm from a direction basis. At the exact rank cutoff, having an unsupported group at every positive forces a [balanced set of free signs](lean/EqualityInTheSignedSectionBound.lean) provided each name has the required degree on every answer of one fixed map. The [finite count](lean/CountingListsAtTheSignedRankBoundary.lean) now reaches the lower bound on lists given two written inputs, code placement and bounded diameter. Arbitrary circuits can violate the degree bound. Both class objectives and external priority remain open.
+
 ## December 16, 16:00 UTC · One unsupported proof per positive
 
 **Main proof unchanged.** Reviewed through `18dcffa9971e5e17da855824b6c48be877931eb7`. The [total-size argument](branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md) now needs just one accepting proof without support per positive. The union of their used input slots pays for exact decision even with unrestricted reuse. The [audit and checks](metrics/2026-12-16-circuit-review.md#hourly-audit-at-1600-utc) distinguish this from the stronger hypothesis used to verify the separate gate and depth budgets. The sharp section result now covers every direction from 136 variables onward. A common low-degree representation of arbitrary original signals is still missing. The selected CLOCK test needs a lossy sampler for the actual coded run. Neither class objective is resolved.

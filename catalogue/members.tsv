@@ -19094,3 +19094,8 @@ lean/TwoShorterPublicWalks.lean	947
 decision/dec16-both-late	040
 passage/4d51f96b9fbac5b7	040
 branches/when-both-outputs-need-the-full-depth-of-an-unsupported-cover.md	040
+experiments/checking_a_section_and_the_price_of_two_minimal_words.py	040
+lean/EqualityInTheSignedSectionBound.lean	040
+lean/CountingListsAtTheSignedRankBoundary.lean	040
+decision/dec16-balanced-signs	040
+passage/45f2df2ea7392749	040

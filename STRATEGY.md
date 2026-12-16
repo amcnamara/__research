@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16 · Counting signals under one common parity map
+
+Use the [joint lower bound](branches/guarding-one-sat-section-by-comparing-two-projection-ranks.md#what-the-equality-construction-costs) when the first unsupported conjunction supplies two operands of suitably bounded degree on every answer. Check the degree of each operand itself. Two supports of size three sharing a single point can have the same full degree as their intersection. The number of low-degree functions is too weak a charge for the single-name problem alone, since [short random linear combinations](metrics/2026-12-16-circuit-review.md#one-name-versus-a-joint-test) suffice when their wiring is free.
+
 ## December 16 · Charging the joint circuit
 
 For SIZE, [failure of support](metrics/proof-reviews.md#december-16-verdict-on-the-budget-comparison) and decision have the same separate ceilings. Charge a shared gate once across both outputs. At a prescribed wrong table compare its minimum blocked implementation to one joint circuit plus a final OR. The final OR can cost an extra level. [Both outputs can already need the whole original depth](branches/when-both-outputs-need-the-full-depth-of-an-unsupported-cover.md#the-first-depth-forcing-both-outputs-to-use-the-last-level). Counting all local errors as independent late wires can also exceed the depth ceiling. Follow the first nonlive signals instead.
