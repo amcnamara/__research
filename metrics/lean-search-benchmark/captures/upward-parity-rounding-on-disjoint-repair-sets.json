@@ -1,0 +1,13 @@
+{
+  "id": "upward-parity-rounding-on-disjoint-repair-sets",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over natural numbers, prove that rounding a count up to the requested parity is monotone and, for a finite family of b disjoint recovery sets, summing the rounded counts with the remaining-coordinate weight and one recovers the complement of a chosen bit by a threshold at its total-weight bucket endpoint. The syndrome of each set is its count plus the chosen bit modulo two.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T04:42:10+00:00",
+    "head": "00bc0771a31e830a905383b22d025e1426f98887"
+  }
+}
