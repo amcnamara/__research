@@ -76,6 +76,34 @@ theorem shifts (A B C : I → J → ℝ) (T : Finset J) (a b c : ℝ)
   simp only [sum_add_distrib]
   exact add_le_add (add_le_add hA hB) hC
 
+/-- For a fixed clean input use the actual output y. Each branch i
+has its own enlargement B_i of the true acceptance event. Charge
+their total mass, preserving the denominator even for arbitrary work. -/
+theorem enlarged (y : E) (A : E →ₗ[ℝ] E) (P B : I → E →ₗ[ℝ] E)
+    (unit : ∀ x, ‖A x‖ ≤ ‖x‖)
+    (parts : ∑ i, P i y = y)
+    (inside : ∀ i, A (B i (P i y)) = A (P i y))
+    (orth : ∀ i j, i ≠ j → ∀ x z, ⟪P i x, P j z⟫ = 0)
+    (comm : ∀ i x, B i (P i x) = P i (B i x)) :
+    ‖A y‖ ^ 2 ≤ ∑ i, ‖B i (P i y)‖ ^ 2 := by
+  classical
+  let z (i : I) := B i (P i y)
+  have h : A (∑ i, z i) = A y := by
+    rw [map_sum, ← show A (∑ i, P i y) = A y by rw [parts], map_sum]
+    exact sum_congr rfl fun i _ => inside i
+  rw [← h]
+  refine (pow_le_pow_left₀ (norm_nonneg _) (unit _) 2).trans ?_
+  rw [← real_inner_self_eq_norm_sq, sum_inner]
+  refine sum_le_sum fun i _ => ?_
+  rw [inner_sum, sum_eq_single i, real_inner_self_eq_norm_sq]
+  · intro j _ ne
+    unfold z
+    rw [comm, comm]
+    exact orth i j (Ne.symm ne) _ _
+  · simp
+
+#print axioms enlarged
+
 #print axioms shifts
 #print axioms project
 #print axioms unique

@@ -119,24 +119,46 @@ def mass(v, f, E):
     return good, np.vdot(good, good).real / (W*Q)
 
 
-def projected(v, f, E, leaves):
+def projected(v, f, E, leaves, left=None, right=None):
+    """The matrix projection on full work loses the workspace dimension.
+    Charge the true column by enlargement to output cosets instead.
+    """
     Q, W = len(v), len(f)
+    if left is None:
+        left = right = np.eye(W*E)
     t, j = mass(v, f, E)
     col = t.reshape(Q, W*E, W)
     h = f[:, None] ^ f
-    front = projected_bound = 0.
+    front = projected_bound = enlarged = by_coset = 0.
     for p, gs in leaves:
-        wt, r, rho, sigma, a, b = parameters(W, E, p, gs)
+        pl, pr = left @ p @ left, right @ p @ right
+        wt, r, rho, sigma, a, _ = parameters(W, E, pr, gs)
+        _, _, _, _, _, b = parameters(W, E, pl, gs)
         assert rho+sigma == 2
-        tmp = p @ col @ p[::E, ::E]
+        tmp = pl @ col @ pr[::E, ::E]
         front += np.vdot(col, tmp).real
         x = np.bincount(h.ravel(), weights=a.ravel(), minlength=Q)
         y = np.bincount(h.ravel(), weights=b.ravel(), minlength=Q)
         projected_bound += x @ y
+
+        # Each input coset maps through this leaf from just one ray.
+        cols = (pl @ v.reshape(Q, W*E, W)).reshape(Q, W, E, W)
+        p1 = (abs(cols)**2).sum(axis=2)
+        for x, xp in zip(*np.nonzero(a > 1.e-9)):
+            close(p1[:, :, x], p1[:, :, xp])
+        exists = np.einsum('yz,hzx->hyx', (b > 1.e-9).astype(float),
+                           np.arange(Q)[:, None, None] == h) > .5
+        enlarged += (p1 * exists).sum()
+        max_count = np.einsum('hyx,xz->hyz', exists.astype(float),
+                              (a > 1.e-9).astype(float)).max(axis=1)
+        by_coset += (max_count * np.diag(a)).sum()/2**r
     front /= W*Q
     projected_bound /= W*Q
-    assert j*j <= front+1.e-12 <= projected_bound+2.e-12
-    return j, front, projected_bound
+    enlarged /= W*Q
+    by_coset /= W*Q
+    assert j*j <= E*front+1.e-12 and front <= projected_bound+1.e-12
+    assert j <= enlarged+1.e-12 and enlarged <= by_coset+1.e-12
+    return j, enlarged, by_coset
 
 
 def decoder(k, f, m, rng):
@@ -180,24 +202,25 @@ def decoder(k, f, m, rng):
         assert success**2 <= (load @ load)*j/W+1.e-11
         return V, success, clean
     V, p, clean = direct(U)
-    j, front, rhs = projected(V, f, E, leaves)
+    j, enlarged, cap = projected(V, f, E, leaves)
     # A non-Clifford phase splits both sides into different sign paths.
     z = pad(W, E, E, 0)
     theta = np.pi/8
     gate = np.cos(theta)*np.eye(W*E)+1j*np.sin(theta)*z
     v1, pt, _ = direct(U @ gate)
     full = np.array([U.conj().T @ (chars[h, guess, None]*U) for h in range(Q)])
+    max_cap = 0.
     for a in (np.eye(W*E), z):
         for b in (np.eye(W*E), z):
             ab = (a @ full @ b)[:, :, ::E].reshape(Q, W, E, W)
             # Conjugation by these X paths changes signs only.
             check = sum((a @ p @ a) @ (a @ full @ b) @ (b @ p @ b) for p, gs in leaves)
             close(check, a @ full @ b)
-            _, v = mass(ab, f, E)
-            assert v*v <= rhs+1.e-10
+            _, _, alt = projected(ab, f, E, leaves, a, b)
+            max_cap = max(max_cap, alt)
     j1 = mass(v1, f, E)[1]
-    assert j1**2 <= (np.cos(theta)+np.sin(theta))**8 * rhs+1.e-10
-    return p, clean, j, front, rhs, pt
+    assert j1 <= (np.cos(theta)+np.sin(theta))**4 * max_cap+1.e-10
+    return p, clean, j, enlarged, cap, pt
 
 
 def copied(f, m, cap, enable):
@@ -327,7 +350,7 @@ def replay():
                         assert verify(body, hist, bit, request, witness) == (
                             x in good and answer == bit)
                         yield (bit, bool(good), answer == bit)
-    print("prefix tests", len(raw), "p clean J projection pair and rotated p",
+    print("prefix tests", len(raw), "p clean J enlarged coset and rotated p",
           np.round(np.mean(raw, axis=0), 8))
     print("max inverse-work gap and rotation effect",
           max(p-clean for p, clean, *_ in raw), max(abs(r[0]-r[-1]) for r in raw))
@@ -335,7 +358,46 @@ def replay():
     print("mean copied rates, genuine ranks 0..4", np.round(np.mean(receipt, axis=0), 8))
 
 
+def full_control():
+    """All the extra X directions can be free on the initialized columns."""
+    rng = Random(796)
+    table = chart(source(2, 'product', 212))
+    for i in range(100):
+        f = project(table, [rng.randrange(64) for _ in range(4)])
+        if len(set(f)) >= 10 and rank(decompose(2, f)[1]) == 2:
+            break
+    Q = W = 16
+    assert rank(decompose(2, f)[1]) == 2
+    _, scores, _, lut = copied(f, 4, 0, True)
+    d = np.arange(W**4)
+    def act(h, z):
+        # Pair a mask bit with each data bit by joint X. At mask a=0
+        # the resulting operation is the copied solver on initialized work.
+        y, a, r, w = z % W, z//W % W, z//W**2 % W, z//W**3
+        i = r ^ y ^ a
+        change = lut[i, w] ^ lut[i, w ^ h]
+        return z ^ change ^ (change*W**2) ^ (h*W**3)
+    j = 0
+    for h in range(Q):
+        image = act(h, d)
+        assert np.array_equal(act(h, image), d)
+        for t in (1, 2, 4, 8):
+            flip = t | (t*W)
+            assert np.array_equal(act(h, d ^ flip), image ^ flip)
+        j += sum((f[image[:W] % W] ^ f) == h)
+    j /= Q*W
+    close(scores.mean(), j)
+    # Each compressed leaf is I/W. Its y,y' block norm is 1/W,
+    # giving the following absolute bound for the matrix projection.
+    counts = np.bincount(f, minlength=Q)
+    bound = (counts @ counts)/(W*Q)
+    assert j*j > bound
+    print("joint flip trap J J^2 matrix bound", j, j*j, bound,
+          "on", W**4 * Q, "dirty columns")
+
+
 def main():
+    full_control()
     physical = Counter(replay())
     print("verifier", sum(physical.values()), sorted(physical.items()))
     assert any(not good for bit, good, same in physical)
