@@ -99,6 +99,7 @@ def printed(D, make, seed, large):
     assert check(chain(F, A), P, move)
     i, j, a, b = move
     assert i in live and j in live and {i, j} != bad
+    assert sum(abs(v) != u for u, v in P.items()) == 2 * len(D.J)
     assert all(abs(P[abs(v)]) == u and (P[abs(v)] < 0) == (v < 0) for u, v in P.items())
     back = {abs(M[u]): u for u in range(1, 2 * N + 1)}
     transitions = []

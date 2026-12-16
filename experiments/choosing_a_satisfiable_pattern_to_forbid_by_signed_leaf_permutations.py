@@ -8,7 +8,9 @@ Failure of the test is inconclusive. CNF literals are one-based.
 
 from collections import defaultdict
 from functools import lru_cache
-from itertools import chain
+from itertools import chain, islice
+
+from choosing_a_pair_without_finding_a_propagation_witness import pivots, reduce_bit
 
 
 def position(tup, row):
@@ -152,6 +154,41 @@ def permutation(I, S, groups):
     return P
 
 
+def single_swap_class(I, E, groups):
+    """Try a shift changing only one class of two-output groups.
+
+    A two-element permutation has an additive swap bit. Group equal
+    linear functionals first. The final clause check is still required.
+    """
+    shifts = kernel(I, E)
+    prefix = list(islice(shifts, 4 * len(I).bit_length() + 1))
+    if len(prefix) <= 4 * len(I).bit_length():
+        signatures = defaultdict(int)
+        for args, T in groups.items():
+            if len(T) != 2:
+                continue
+            f = next(iter(T.values()))
+            row = 0
+            for j, S in enumerate(prefix, 1):
+                d = sum(1 << k for k, x in enumerate(args) if x in S)
+                if center(shifted(f, d)) != center(f):
+                    row |= 1 << j
+            if row:
+                signatures[row] += 1
+        if signatures:
+            best = min(signatures, key=lambda r: (signatures[r], r))
+            B = pivots(r | (r == best) for r in signatures)
+            if 0 not in B:
+                flip = set()
+                for j, S in enumerate(prefix, 1):
+                    if reduce_bit(B, 1 << j) & 1:
+                        flip.symmetric_difference_update(S)
+                if flip:
+                    yield flip
+    yield from prefix
+    yield from shifts
+
+
 def transform(P, x):
     return P[x] if x > 0 else -P[-x]
 
@@ -190,7 +227,7 @@ def rule(rows, history, eligible):
         neighbour = N.get
     groups = leaf_groups(F)
     I, E = equations(F, groups)
-    for S in kernel(I, E):
+    for S in single_swap_class(I, E, groups):
         for i in sorted(S):
             j = neighbour(i)
             if j is None or i == j:
