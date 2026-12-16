@@ -1,0 +1,13 @@
+{
+  "id": "supporting-a-proof-from-constant-pruned-gates-on-an-affine-cell",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For arbitrary signed DAG with positive literal permissions and pruned labels supporting truth on a cell, prove that monotone acceptance at a negative y in the cell by replacing any gate with constant one if its pruned function is always true there implies a supported certificate at any larger positive x in the cell. Use original negative y for unpruned upper gates and restart their proofs at bypassed names.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T03:38:30+00:00",
+    "head": "e7560242af75b98f055bd47b51d3a53c01679d0c"
+  }
+}
