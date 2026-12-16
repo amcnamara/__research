@@ -1,0 +1,13 @@
+{
+  "id": "one-tested-answer-on-a-public-cycle-of-three",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem cyclic_tally {I : Type*} [Fintype I] (r : I ≃ I) (period : ∀ i, r (r (r i)) = i) (h : I → Bool) (failed : I → ℕ) (cover : ∀ i, h i = h (r i) → 1 ≤ failed i) : Fintype.card I + 2 * ∑ i, if r i = i then 1 else 0 ≤ 3 * ∑ i, failed i",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T17:00:23+00:00",
+    "head": "65da028e54744bd1ca41f89b0115b0ae3071b829"
+  }
+}
