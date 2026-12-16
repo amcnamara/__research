@@ -1,0 +1,13 @@
+{
+  "id": "shorter-walks-compensating-local-hits",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For sequences X_s,D_s,H_s,B_s of nonnegative reals let D_s ≥ X_s/2, H_s ≤ B_s, B_0=0, B_{s+1} ≤ u(X_s+B_s) and ρ≥64u^2 with u≥0. Is the geometric average of D_s² − 2 D_s H_s − H_s² over 0 ≤ s ≤ t with weights ρ^(t−s) nonnegative, via a uniform lower bound by (X_t+B_t)²/16? This pays shorter Fourier steps for the cost of one observed hit in the corrected public cut.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T15:54:16+00:00",
+    "head": "b3feaac969d6925edb3ccd8525b5b415d86cbc25"
+  }
+}

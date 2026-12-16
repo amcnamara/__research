@@ -1,0 +1,13 @@
+{
+  "id": "adjacent-zero-pairs-in-a-diagonal-parity-law",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "With real coefficients a_i and prefix masses C_i=∑_{j≤i} w_j, w_j≥0, over a finite ordered set, write s_i=∑_{j≥i} a_j. I need ∑ C_i a_i (a_i + 2 ∑_{j>i} a_j)=∑ w_i s_i². For 0≤z_i≤L w_i, also bound (∑ w_i s_i)(∑ z_i s_i) ≤ L (∑ w_i)(∑ w_i s_i²). This is the shifted Krawtchouk calculation for a parity on the changing public diagonal.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T15:54:32+00:00",
+    "head": "17e557f2a809927ef201138efc66762553429fa8"
+  }
+}
