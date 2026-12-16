@@ -149,6 +149,9 @@ class Plan:
             # A previous pattern bit has a known coordinate from the left.
             # Endpoint order never depends on the returned value.
             ask = ("old", *self.receipts[key])
+        elif key[0] == "left":
+            assert key[1] == len(self.calls)
+            ask = ("left", key[2])
         else:
             ask = ("end", self.end.right(len(self.calls), key))
         low = (x.invert, y.invert)
@@ -242,7 +245,7 @@ def projected(adjacency, i, j):
     return w[order[i]] ^ (w[order[j]] if j >= 0 else 0)
 
 
-def run(plan, C, *, index=False, across=None):
+def run(plan, C, *, index=False, across=None, left=None):
     """Audit the positions and recompute the current responses from scratch.
     Do not retain a gate array. Prefix is the literal history, sparsely encoded.
     """
@@ -260,6 +263,10 @@ def run(plan, C, *, index=False, across=None):
         elif q[0] == "old":
             kind = "old"
             b = prefix[q[1]] ^ q[2]
+        elif q[0] == "left":
+            kind = "left"
+            census.setdefault(kind, 0)
+            b = left(plan.end, history, q[1])
         elif across is not None and q[1] > 2 * (plan.end.W + 2 * turn):
             kind = "across"
             census.setdefault(kind, 0)
