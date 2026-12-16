@@ -196,8 +196,8 @@ def choose3 (a b s c d : Bool) := if s then !(c ^^ d) else a ^^ b
 theorem multiplex :
     ∀ a b x y c d : Bool, ∃ z₁ z₂ z₃ : Bool,
       (z₁=true → z₂=true) ∧ (z₂=true → z₃=true) ∧
-      (z₁ ^^ choose3 a b y c d = (a ^^ b)) ∧
-      (z₂ ^^ x = (x ^^ y)) ∧ (z₃ ^^ choose3 a b y c d = (c ^^ d)) := by decide
+      ((z₁ ^^ choose3 a b y c d) = (a ^^ b)) ∧
+      ((z₂ ^^ x) = (x ^^ y)) ∧ ((z₃ ^^ choose3 a b y c d) = (c ^^ d)) := by decide
 
 #print axioms transmitSize
 #print axioms selectOld

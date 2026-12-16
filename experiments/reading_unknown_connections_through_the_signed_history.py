@@ -81,8 +81,10 @@ class Tape:
 
     def table(self, N):
         sites = [self.p.site() for _ in range(4 * N)]
-        for v in sites[2 * N :]:
-            self.labels[v] = ZERO
+        # Put the reference zeros in private pairs too. Both taps now
+        # satisfy the same Stored premise, including the unused columns.
+        for i in range(2 * N, 4 * N, 2):
+            self.edge(sites[i], sites[i + 1], ~ZERO)
         return sites
 
     def put(self, table, r, x):
