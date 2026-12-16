@@ -32,9 +32,21 @@ def check(A, L, R, miss_left=(), miss_right=()):
     wrong_l[list(miss_left)] = False
     wrong_r[list(miss_right)] = False
     misses = n*len(miss_left)+k*len(miss_right)
-    margins = int(abs(A @ v).sum() + abs(A.T @ u).sum())
+    lo, ro = u*(A @ v), -v*(A.T @ u)
+    margins = int(abs(lo).sum() + abs(ro).sum())
     left, right = int(wrong_l.sum()), int(wrong_r.sum())
     assert margins <= 4*(left+right)+2*misses
+    unpaid = int(abs(lo[list(miss_left)]).sum() + abs(ro[list(miss_right)]).sum())
+    assert margins <= 4*(left+right)+2*unpaid
+    assert int(lo @ lo) == k*n and int(ro @ ro) <= k*k
+    assert 3*margins**2 >= k*k*n
+    assert unpaid**2 <= 2*k*misses
+    if 3*(8*(left+right))**2 <= k*k*n:
+        assert 96*misses >= k*n
+    # In an honest task a nonempty return with a negative true
+    # margin has a legal word in the other output sector too.
+    changed = n*int((lo < 0).sum())+k*int((ro < 0).sum())
+    assert 24*changed >= k*n
     return u, v, (left, right, margins, misses)
 
 

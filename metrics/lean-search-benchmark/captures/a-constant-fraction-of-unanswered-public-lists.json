@@ -1,0 +1,13 @@
+{
+  "id": "a-constant-fraction-of-unanswered-public-lists",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "On signed lists true absolute margin total per left address ≥ sqrt(n/3), with opposite true payoffs and four times the error count <= sqrt(n/3)/2 per left address. An unanswered row pays twice its own true absolute margin. Prove in Lean by two second moment estimates that the fraction of unanswered addresses when choosing a side uniformly is at least 1/192.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T17:23:13+00:00",
+    "head": "bdf717317e51b27a8a43ea305149eab757e4221d"
+  }
+}
