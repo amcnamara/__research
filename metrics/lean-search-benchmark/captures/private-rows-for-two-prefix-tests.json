@@ -1,0 +1,13 @@
+{
+  "id": "private-rows-for-two-prefix-tests",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given one successful private extension w : I → W per full prefix and tests (f : I → (J → K) →ₗ[K] K) on common features g : W → J → K where f i (g (w j)) is 1 on i=j and 0 otherwise, deduce Fintype.card I ≤ Fintype.card J.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T04:21:54+00:00",
+    "head": "bc45f0ecf0933f372f96198835fcbf399d5ea5e6"
+  }
+}

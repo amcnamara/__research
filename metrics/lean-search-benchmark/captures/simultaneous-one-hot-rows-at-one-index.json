@@ -1,0 +1,13 @@
+{
+  "id": "simultaneous-one-hot-rows-at-one-index",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given common predicate W on private states, projection label : W → Option I, and existentially occupied images of each tested label i through its own affine product T_i, with misses at every earlier label j < i, charge |I| against the lift dimension by FirstOrderedControls.count. A block bank on a single common code i has one hot coordinate (i, assignment block) and its dot product against an allowed set must report membership.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T04:22:18+00:00",
+    "head": "bc45f0ecf0933f372f96198835fcbf399d5ea5e6"
+  }
+}
