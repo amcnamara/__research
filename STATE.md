@@ -1,5 +1,11 @@
 # Research state
 
+## December 16, 17:00 UTC · A list of jointly forced labels
+
+**The main proof remains open.** Reviewed through `65da028e54744bd1ca41f89b0115b0ae3071b829`. On one shared hash a reader that beats fair labels for its actual list by an inverse polynomial on every satisfiable source would yield randomized SAT search. The [audit](metrics/2026-12-16-circuit-review.md#hourly-audit-at-1700-utc) records the missing advantage, the proposed linear gate improvement and the order obstruction for CLOCK. The [register](OBLIGATIONS.md) adds BATCH outside the routes. All seven open operations remain. Both independent circuit reviews sustained their specified results. Priority is unresolved.
+
+Keep the six direct owners through the 18:03:29 UTC comparison. Neither the unrestricted SIZE lower bound nor an algorithm on all inputs follows. The [dated search check](metrics/search-checkpoints/rebuilds/2026-12-16T170000Z.json) uses the same revision.
+
 ## December 16 · What the signed section review verifies
 
 For [SIZE](OBLIGATIONS.md), the [independent verdict](metrics/proof-reviews.md#december-16-verdict-on-the-sharp-section) confirms the sharp dimension uniformly from 136 variables and supplies a deterministic algorithm from a direction basis. At the exact rank cutoff, having an unsupported group at every positive forces a [balanced set of free signs](lean/EqualityInTheSignedSectionBound.lean) provided each name has the required degree on every answer of one fixed map. The [finite count](lean/CountingListsAtTheSignedRankBoundary.lean) now reaches the lower bound on lists given two written inputs, code placement and bounded diameter. Arbitrary circuits can violate the degree bound. Both class objectives and external priority remain open.
