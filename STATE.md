@@ -1,5 +1,9 @@
 # Research state
 
+## December 16, 04:36 UTC · The exact condition for the signed caller
+
+**FIND remains open.** [The independent formal review](branches/what-a-single-safe-pair-reply-suffices-to-compute.md) confirms the safe prohibition implication through a single polynomially clocked bit program on all strings. The program constructs the ordered ternary clauses and checked earlier witnesses, rejects every NO and returns an original satisfying assignment on YES exactly when its own live calls get timely safe replies. [The signed receipt](lean/SafeFindFiled.lean) recovers the same answer under every ban retained at the end. This removes the need to assume a separate witness printer or a test for liveness. Constructing a rule for those calls is still the missing operation.
+
 ## December 16, 04:27 UTC · A single adverse size for public SAT readers
 
 **MISS remains open.** The [balanced search](branches/balanced-forced-answers-against-every-public-reader-at-once.md) either returns an actual solution on YES or lists tests including a true one where each of $G$ readers gives the same answer on a constant fraction of opposite pairs. It needs $`O(\log(G+2))`$ forced positions, even with previous answers disclosed. [One row per block](branches/how-many-hash-rows-can-name-an-arbitrary-sat-prefix-list.md) keeps the same source, sign and marker. The $k$ disjoint row supports may change. Avoiding those tests gives a deterministic 3-SAT algorithm costing $`2^{O(n/k)}n^{O(1)}`$ on $n$ variables. No argument forces the failed search for arbitrary polynomial readers.

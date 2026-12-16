@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16, 04:36 UTC · Test what the reader does with the full signed file
+
+Use the [scanning reader](lean/SafeFindFirstEdge.lean) to calibrate FIND. It consumes every input bit, returns legal bans and uses the entire update allowance on a packed empty clause. [Two equal widths](lean/SafeFindExtremes.lean) then give identical histories and opposite outcomes because the reader ignores the difference between their clauses. Any claim that syntactic access guarantees preservation must account for which information actually changes the reply. A successful rule may use all the addresses and earlier words in [the compiled interface](branches/what-a-single-safe-pair-reply-suffices-to-compute.md#exact-input-and-answer).
+
 ## December 16, 04:27 UTC · Which part of the public input must vary?
 
 **MISS.** Keep the [public list of prefixes](branches/deleting-the-least-supported-public-witness-index.md) inside the verification test, where a mistaken deletion forces all its index bits. For a [bounded number of programs](branches/how-many-public-programs-can-one-reader-cover-at-once.md), state whether that bound is chosen before the menu exponent. On one common bucket, grant the [rank census](branches/all-forced-masks-on-one-public-bucket.md) an entire list of possible parallel truth vectors. Reopen that attack only with a reason the true vector is missing or a way to use its list for a verified general search. On many rows the [selector dimension](branches/how-many-hash-rows-can-name-an-arbitrary-sat-prefix-list.md#lower-bound-for-the-encoding) already accounts for the exponential term in the compiler. A reader may solve the source directly. A stronger lower bound must reach that operation.

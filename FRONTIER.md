@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16, 04:36 UTC · Which bit of the printed file determines a safe exclusion?
+
+**FIND · r1865 verified the implication in r1854.** [The clocked caller](branches/what-a-single-safe-pair-reply-suffices-to-compute.md) needs one eligible prohibition at a time. [The special case in r1862](branches/choosing-a-safe-pattern-when-every-pair-test-survives.md) uses actual clauses. For unrestricted live queries the outstanding test is whether one uniform polynomial rule can always avoid the unique true pattern on its chosen pair. A proposed obstruction to a particular run must show how that run reaches its first loss. The uniform premise also covers other legal histories.
+
 ## December 16, 04:27 UTC · When can all public prefix searches succeed?
 
 **MISS · r1861.** Find a satisfiable formula where [every restart](branches/balanced-forced-answers-against-every-public-reader-at-once.md) of the fixed polynomial search fails for the proposed menu, or show how to pick a verified word on arbitrary satisfiable formulas. Allow the solver to inspect both signed trials, as in the [disjoint-row control](branches/how-many-hash-rows-can-name-an-arbitrary-sat-prefix-list.md#evidence). The [fixed program decoder](branches/what-changes-when-all-opposite-collisions-share-one-program.md) can retain a false positive at the correct count. The [mask-only version](branches/all-forced-masks-on-one-public-bucket.md) still needs to rule out a polynomial list containing the truth. The external premise $P=BQP$ would suffice for deterministic SAT given such a list, but neither alternative is proved.
