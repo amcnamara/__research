@@ -297,7 +297,7 @@ def documents(signs, dead=False):
     return 3 * len(signs), rows
 
 
-def controls(K, feedback, *, replace=False):
+def pieces(K, feedback, *, replace=False):
     assert 0 <= feedback < K
     n = 3 * K
     t = 25 * K + 3
@@ -333,6 +333,12 @@ def controls(K, feedback, *, replace=False):
             else:
                 labels[loc + 1] = ONE
 
+    return plan, labels, spans, extra
+
+
+def controls(K, feedback, *, replace=False):
+    plan, labels, spans, extra = pieces(K, feedback, replace=replace)
+
     # A single triangle closes the common control q. When q=0, w_r=v XOR r.
     # The edge from z to w_r says that z=r implies w_r=u.
     # Therefore z=u XOR v without using a trial bit.
@@ -352,7 +358,7 @@ def controls(K, feedback, *, replace=False):
 
     if extra:
         plan.closing = close
-    plan.assemble(labels, spans, n - 1)
+    plan.assemble(labels, spans, 3 * K - 1)
     return plan
 
 
