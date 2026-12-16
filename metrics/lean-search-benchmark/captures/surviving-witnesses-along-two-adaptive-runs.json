@@ -1,0 +1,13 @@
+{
+  "id": "surviving-witnesses-along-two-adaptive-runs",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem adaptive_disagreement (H : Reader W I) (n : ℕ) (c : Coupling W I E) (D M : ℕ) (rare : ∀ w i, D * (univ.filter fun e => c.left e = w ∧ i ∈ c.changed e).card ≤ M * (univ.filter fun e => c.left e = w).card) : D * (univ.filter fun e => H.trace (c.left e) n ≠ H.trace (c.right e) n).card ≤ 2 * n * H.width * M * Fintype.card E",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T15:25:41+00:00",
+    "head": "bf12bb3ed7bf5f02b4ac00230188cc4ea19024c0"
+  }
+}
