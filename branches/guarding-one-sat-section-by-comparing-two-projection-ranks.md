@@ -99,3 +99,83 @@ Independent searches included *fractional covers and submodular rank*, *equality
 * [Kaspers et al., arXiv:2612.07480v1, submitted 4 December 2026, Proposition 2.1](https://arxiv.org/pdf/2612.07480v1#page=6) treats nonzero sums on flats and translation at full degree. Our function need not have global degree $k$. [Braulov et al., arXiv:2612.22834v1, 14 December 2026, Theorem 1.1 and Lemma 3.1](https://arxiv.org/pdf/2612.22834v1#page=3) use directional affine dispersion or produce a particular flat on which a function is affine. The SAT table is constant on the flat fixing the signs of one assignment to one, of dimension $`7n/8`$. Its large constant flat already prevents applying the directional hypothesis at small dimension. Our theorem chooses a translate and a subdirection. It need not respect a preselected translate.
 
 The direct combination of fractional covering, singleton stability and full degree gives the coordinate case at zero gap and the known gate charge given a singleton section. A positive gap still leaves the mixed columns and the rival assignments. I found no direct previous theorem establishing the entire supplied-direction conclusion. This is a finite search, so priority remains open. I will next compare the pinned proof, audit the actual gate-table application and check the constructive guard calculation independently.
+
+## What the equality construction costs
+
+**Post-lock comparison, 16 December 2026.** The [supervisor's observation](../metrics/2026-12-16-circuit-review.md#cost-check-for-r1874-after-the-independent-comparison) after the [independent record](https://github.com/amcnamara/__research/commit/bbbceb41dab6b1bff01b9abaaad92eef3fa715d6) led me to check a converse on the *number* of names. The following proof uses the rank comparison (1).
+
+Write $`h=td`$, with $`t\ge2`$, $`d\ge1`$ and $`h\le\binom v3`$. Give the circuit one **fixed** parity map of rank $`n-8h`$. Suppose that, on each answer of this map, each of its $s$ named bits has binary algebraic degree at most $d$. Count all names available for the test, including any free input polarities. Assume that at each YES some group of at most $t$ names is true there and never simultaneously true on a NO. This last hypothesis follows in particular if every accepting proof at every YES fails the support test in [the target](one-satisfiable-input-in-any-fixed-space-of-permission-changes.md). We will not need any circuit wiring.
+
+**Claim.** For all sufficiently large $h$, with absolute constants and uniformly in the map,
+
+```math
+ (s+1)^t\ \ge\ \exp\!\big(\Omega(h^{1/3})\big).
+```
+
+Thus for fixed $`t\ge2`$, a polynomial number of names forces $`td=O((\log v)^3)`$ at equality. The hypothesis bounds the degrees of the available names themselves on each answer. An unrestricted circuit could have higher degree there. This argument does not handle the case $`t=1`$.
+
+### Why a mixed kernel cannot be cheaper
+
+Let $W$ be the kernel of dimension $`q=8h`$. If some $`r_y\gt h`$, there is such a $y$ also satisfying $`D_y\le28(r_y-h)`$. Indeed the proof of (1) gives nonnegative **mean** of $`28(r_y-h)-D_y`$, and every term with $`r_y\le h`$ is nonpositive. In the preceding construction take $`k=h+1`$, so $`D_y\le28(g+1)`$. The existence argument is short. When $`g\ge7\lceil v/3\rceil`$ use all guards. Otherwise, in the lift $V$ keep as much of the kernel off $T$ as possible while trimming to dimension $k$. Its rank off $T$ is at most
+
+```math
+ \max(0,D_y-g)\le 27g+28\le 189\lceil v/3\rceil+1 .
+```
+
+Adding $v$ gives at most $`\binom{v-1}2`$ for $`v\ge136`$. Give all permissions off $T$ independent fair bits. The union bound over the $`2^v-1`$ rivals, using just their new signs as in step 2, is strictly less than one. Thus a section of dimension $`h+1`$ isolates a YES. On that section the product for its chosen group has degree at most $h$ and would be one only at the base. This is impossible by summing over the cube in the binary field.
+
+In the remaining case $`r_y\le h`$ for every $y$. Since $`r_y=c_y+e_y`$ and $`\mathbb E c_y=h`$, every $`c_y=r_y=h`$ and every $`e_y=0`$. The comparison gives $`\mathbb E f_y=0`$ too. In fact $`A=0`$ in the systematic generator. For a proposed nonzero entry, its row and column are two distinct signed positions. The column occurs on some assignment missing the row, since the two incidence sets are distinct and have the same size. This would give $`e_y\gt0`$. We conclude that $W$ varies just the coordinates of a set $Q$ of size $`8h`$, with precisely $h$ of them in every $`T_y`$. The signs in $Q$ need not come in complete blocks of eight.
+
+### A bound on sharing two words
+
+We will require a proper ternary formula on the same $v$ variables. Its clauses may also use signs in $Q$. Fix all the other coordinates according to this formula, thereby choosing one answer of the map. Within $Q$ keep the required clauses at zero. All other positions in $Q$ are allowed to vary freely. Write $S$ for the subset of these positions set to one. Every assignment satisfying the formula needs exactly $h$ positions $`J=T_y\cap Q`$, all among the free ones. Conversely an assignment working at $S$ satisfies the formula. So acceptance on this face is precisely containment of at least one such $J$.
+
+Consider two different minimal sets $J$ and $K$ such that $`J\cup K`$ contains no third minimal set and $`|K\setminus J|\gt d`$. One list of at most $t$ names, simultaneously true only on YES inputs, cannot cover both. To see this, fix all positions outside $`J\cup K`$ on the face to zero. The product $P$ of the listed names has degree at most $h$. On words of weight at most $h$ it would vanish except at $J$ and $K$. The unique multilinear representation through degree $h$ is then
+
+```math
+ P(S)={\bf1}_{J\subseteq S}+{\bf1}_{K\subseteq S}\quad\text{over }\mathbb F_2 .
+```
+
+Indeed coefficients through degree $h$ are recovered successively from values through weight $h$ by subtracting the proper-subset terms. In particular the product is zero on the union. On the other hand $P$ is one at every word obtained from $J$ by adding at most $d$ positions from the union. Every individual factor is therefore one at all these words. Each has degree at most $d$ in the added bits and the same recovery makes it identically one there, including on the union. This is the contradiction.
+
+### A sparse system of code checks
+
+For clarity, we give the existence argument used to fit the formula into the original variable budget. There are absolute constants $`C,c\gt0`$ such that at every sufficiently large length $N$ a binary linear code of dimension $`l\ge cN`$ has all nonzero relative weights in $`[1/2-1/32,1/2+1/32]`$. Membership can be enforced by a proper ternary formula on at most $`CN`$ variables, including the code bits, with unique auxiliary values for every codeword.
+
+Use the following elementary concentration estimate. For a function of independent choices whose value changes by at most $`w_i`$ on changing choice $i$, either one-sided tail at distance $a$ is at most $`\exp(-2a^2/\sum_i w_i^2)`$. For a short derivation, expose successive choices and take differences of conditional means. Each difference has conditional mean zero and range length at most $`w_i`$. The conditional log moment generating function has second derivative equal to the variance under exponential reweighting, bounded by $`w_i^2/4`$ by measuring from the midpoint. Integrate twice from zero, multiply the conditional bounds and optimize Markov's inequality.
+
+Take a small fixed $`\delta\gt0`$. Use $`M=\lfloor\delta N/2\rfloor`$ first parity checks, putting each coordinate in four uniformly and independently chosen check positions, with repetitions counted modulo two. For weight $j$, even multiplicities require at most $`2j`$ positions among $`4j`$ draws. For $`2j\le M`$, the expected number of such words is at most
+
+```math
+ \binom Nj\binom M{2j}(2j/M)^{4j}
+ \ \le\ (C_\delta j/N)^j .
+```
+
+The sum for $`1\le j\le\eta N`$ tends to zero for sufficiently small fixed $`\eta\gt0`$, by splitting at $`\sqrt N`$. Separately choose $`\lfloor(1-\delta)N\rfloor`$ checks of a large **odd** constant length $p$, each draw uniform with replacement. For a word of relative weight $`u\ge\eta`$ the probability of passing one check is
+
+```math
+ \frac{1+(1-2u)^p}{2}\le \frac{1+(1-2\eta)^p}{2}.
+```
+
+By concentration there are at most $`2^{N+1}\exp(-2N/32^2)`$ words outside the desired band. Choose $\delta$ sufficiently small first, then $\eta$, then $p$ sufficiently large. The expected number of remaining bad words tends to zero since $`\delta\log 2\lt 2/32^2`$ and the displayed upper bound tends to $`1/2`$. The joint kernel has dimension at least $`\delta N/2`$. Its checks use only $`O(N)`$ occurrences. Sum each check by successive binary XORs, each enforced on three different variables by forbidding its four bad patterns. Cancel repeated indices first. Fix three spare variables to zero by seven clauses and use them to pad shorter rows. This enforces exactly the kernel and gives unique auxiliary values.
+
+### Placing the code on a balanced set of signs
+
+Take $`N=\lfloor\alpha h^{1/3}\rfloor`$ for a sufficiently small absolute constant $`\alpha\gt0`$. Place the code gadget just proved on variables of lowest incidence in $Q$. All variables together have $`24h`$ incidences and $`h^{1/3}\le v`$. Thus the gadget occupies at most $`CN`$ variables touching at most $`24hCN/v\le h/64`$ signs, provided $\alpha$ is small enough. Each codeword has an $l$-bit message obtained by projecting onto a fixed information set of the code.
+
+For every variable outside the gadget make an independent choice. With probability $`1/4`$ copy a uniform message coordinate. With probability $`3/4`$ copy a uniform code coordinate. In both cases flip the copied value by an independent fair bit. Enforce these signed equalities using the already fixed padding variables. There are no new variables. Exactly one truth assignment now extends each message. Allowing required clauses among the pivot signs is important here.
+
+For any fixed first message, condition on its entire resulting truth assignment. The independently chosen source indices outside the gadget retain their joint law because of the independent masks. Among the $h$ signs of the first word, keep those disjoint from the gadget. There are at least $`63h/64`$ of them on distinct triples. Assign each triple to a representative variable so that no variable represents more than $`2h^{2/3}`$ triples. Indeed, repeatedly remove a variable of minimum degree among those left, assigning all its remaining triples to it. With $b$ variables left this degree is at most $`\min(b^2/2,3h/b)\le2h^{2/3}`$.
+
+* If the second message differs from the first on more than $`3l/4`$ bits, the probability at each representative of distinguishing the two is at least $`(1/4)(3/4)+(3/4)(15/32)=69/128`$. The expected count of distinguished triples is more than $`h/2+h/40`$. Each contributes a distinct sign of the first minimal set absent from the second.
+* For any two other distinct messages, a random code coordinate separates the first from **both** with probability at least $`(2(15/32)-17/32)/2=13/64`$. This is half the sum of the two distances from the first minus the distance between the other two, all normalized by the code length. Thus each representative has probability at least $`39/256`$ to distinguish the first from both. One such representative suffices to keep the first minimal set out of the union of the other two.
+
+In each case the squared representative loads sum to at most $`2h^{5/3}`$. The probability of failing to exceed $`h/2`$ in the first case or of getting zero in the second is at most $`\exp(-h^{1/3}/1600)`$. This bound survives removing the conditioning. There are at most $`2^{2N}+2^{3N}`$ ordered tests. Reducing $\alpha$ once more makes simultaneous success possible for every sufficiently large $h$. The three-message condition also gives distinct minimal sets since there are at least three messages. The extra copies of information bits are what give strict separation beyond half for distant messages, even if most triples share two variables.
+
+### Counting the lists
+
+For any given group that never succeeds on a NO, the messages it covers on the minimal words have diameter at most $`3l/4`$ by the two-word argument, since $`d\le h/2`$. A nonempty family of this diameter has density at most $`\exp(-l/32)`$. Indeed the distances of a uniform message and its bitwise complement to the family sum to at least $`l/4`$ by the triangle inequality. The mean distance is at least $`l/8`$. Changing one bit changes the distance by at most one, so apply the concentration bound at zero. There are at most $`(s+1)^t`$ lists by allowing a padding symbol. Covering every minimal word proves the claim.
+
+For the matching upper cost, the supervisor's observation places the $h$ free triples on the least $b$ vertices with $`\binom b3\ge h`$. All $b$ occur by minimality. Exactly $`2^b`$ lists of local signs can come from an assignment. Every omitted orientation has zero exterior viability. Keeping just the consistent orientations preserves the true arm of every block for a witnessing orientation at each YES. If a NO made all its arms true, the exterior witness would also satisfy the free part. Viability can be computed by feeding a SAT circuit the exterior and hardwiring each free block of eight signs to permit only the designated local sign. Use dual gates from signed literals for complements. The viability computation is constant on each answer. Every partial block test has degree at most $d$ and every complete tautology or conjunction of complete tests is constant. Thus, **assuming polynomial-size exact SAT circuits**, the upper cost is polynomial in $v$ times $`2^{O(h^{1/3})}`$. The lower cost needs no such assumption.
+
+For a polynomial-size circuit with fixed $`t\ge2`$ and $`h/(\log v)^3\to\infty`$ at this rank, some YES therefore admits, for each group of at most $t$ true names, a genuine NO on which all those names are true. The NO can depend on the group. With the two equality indicators for each named bit added to the counting argument, the stronger simultaneous agreement for true and false values also follows. Applying this to completely unrestricted original circuits would require a reason why one parity map of the specified rank can achieve the degree bound on all their names. That step is open.
