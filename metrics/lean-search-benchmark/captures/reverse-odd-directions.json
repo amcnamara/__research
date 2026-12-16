@@ -1,0 +1,13 @@
+{
+  "id": "reverse-odd-directions",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "V : Type\n[AddCommGroup V] [Module (ZMod 2) V]\nL : List ((V →ₗ[ZMod 2] ZMod 2) × V)\nh : L.Pairwise (fun a b => a.1 b.2 = 0)\ng : ∀ a ∈ L, a.1 a.2 = 1\nf : V →ₗ[ZMod 2] ZMod 2\n-- let restore L f add rows in reverse to make every pivot direction odd.\n⊢ (∀ a ∈ L, restore L f a.2 = 1) ∧ ∀ v : V, (∀ a ∈ L, a.1 v = 0) → restore L f v = f v",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T04:56:16+00:00",
+    "head": "4c605edfa745435eaa46f253c9f9d140e7ddff2f"
+  }
+}
