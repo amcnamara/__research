@@ -1,0 +1,13 @@
+{
+  "id": "one-sat-origin-and-all-other-shifts-rejected",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a finite set Y of binary translations and a finite set V of shifts with origin z, cost(y)=# nonzero shifts u whose check is zero at this translation. Each nonzero shift passes on at most |Y| / |V| possibilities. Prove some translation rejects every nonzero shift and any binary output that is one at the translated origin and zero at all rejected shifts has odd sum on V. Primary witness for the degree obstruction on an arbitrary tightening of a SAT cover.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T07:11:43+00:00",
+    "head": "914fd5e5e07afb133c2d5b0541d841b26bf70e57"
+  }
+}

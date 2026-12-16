@@ -1,0 +1,13 @@
+{
+  "id": "mixed-differences-across-a-partition-of-the-pairs",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a commutative ring, let Q on one domain and R on another have first differences u,v and U,V and constant second differences b and c along fixed shifts. Show the mixed difference across the base variables of the second difference of Q R at the four corners equals Δu ΔV + Δv ΔU, despite cancellation of the other terms. Used over F₂ for the two inner products of a selector split.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T07:07:13+00:00",
+    "head": "8ef00aca48ab57e527ef1d224ff5d8b0abb3a18e"
+  }
+}
