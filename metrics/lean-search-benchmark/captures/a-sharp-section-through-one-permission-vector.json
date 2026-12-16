@@ -1,0 +1,13 @@
+{
+  "id": "a-sharp-section-through-one-permission-vector",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Over ZMod 2, a finite direction W ≤ (I → ZMod 2) of finrank q, and permission patterns T y ⊆ I, let r y be the finrank of the image under restriction to T y and D y that rank plus the complementary rank minus q. Find y with 28 * r y ≥ 28 * q / 8 + D y, then a complement V ≤ W of the first restriction kernel containing the other kernel and U ≤ V of finrank (q+7)/8 with a base x, such that (∃ y, ∀ i ∈ T y, (x + u) i = 1) ↔ u = 0 for each u ∈ U. The T y choose one sign of each triple according to y, and v is sufficiently large.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-sharp-dimension-of-a-unique-sat-section",
+    "captured_at": "2026-12-16T15:22:38+00:00",
+    "head": "da5326c37098cfc577cc504df179f8fa7fb6c7b4"
+  }
+}
