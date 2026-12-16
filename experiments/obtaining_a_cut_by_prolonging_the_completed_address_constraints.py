@@ -87,7 +87,7 @@ def read(n,H,limit=None):
     obs = Observations(n,H,sites)
     A = tuple(sorted(active))
     rels,counts = eliminate(n,H,A)
-    trace,words = prolong(d,rels,n if limit is None else limit)
+    trace,words = prolong(d,rels,n**3 if limit is None else limit)
     changes = None
     if words is not None:
         slots = [obs.test.sites.index(t) for t in A]
