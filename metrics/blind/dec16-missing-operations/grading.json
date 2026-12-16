@@ -1,0 +1,86 @@
+{
+  "0321-8238": {
+    "argument": true,
+    "defect": true,
+    "reason": "The two cubes overlap at the empty support only. Cross pairs miss 11 and two cyclic orientations meet the degree limit. The resulting 15 exceeds 13. The draft's earliest triangle vertex would need two outgoing edges."
+  },
+  "0321-8907": {
+    "argument": true,
+    "reason": "The integer indicator expansion modulo four leaves terms with either two free bits or one free bit and a factor two. Constants are included. Katz Theorem 1.0 gives exponent at least two. One linear coordinate on three bits has four zeros, where bare parity permits two.",
+    "source": true,
+    "strict": true
+  },
+  "13ec-2670": {
+    "argument": true,
+    "reason": "One possible tie value per exposed coordinate bounds the expected number of ambiguous coordinates. Every tied pair supplies at least r of them. Two singleton sets at m=4 tie on 4 of 16 draws, attaining 1/4 against the stated 1/2.",
+    "strict": true
+  },
+  "13ec-3229": {
+    "argument": true,
+    "reason": "Conditioning on a designated zero preserves each other marginal. The conditional union bound and disjoint sum give 1/8 even at k=1. The proof and following sentence of Haitner et al. Lemma 6.10 count within the given set using exactly these marginals.",
+    "source": true
+  },
+  "3033-6752": {
+    "argument": true,
+    "defect": true,
+    "reason": "Each pair of the three residues recovers both uniform inputs and no triple is zero. Subtracting twice the pair count gives 144/512 below 147/512. Given the first zero, the other two miss together with probability 6/8, so multiplying marginals fails."
+  },
+  "3033-8238": {
+    "argument": true,
+    "defect": true,
+    "reason": "Both three-coordinate blocks are shattered and the edge set is exactly the two triangles. The construction has 15 distinct words. An ordering that worked even for each edge would make both directed cycles impossible."
+  },
+  "306e-4497": {
+    "argument": true,
+    "reason": "Fixing the other costs leaves at most one integer making the two optima coexist. Missing sides are covered. A union bound suffices. Ta-Shma Theorem 1 gives the complementary probability under uniform independent weights, as also follows from Theorem 2.",
+    "source": true
+  },
+  "306e-9333": {
+    "argument": true,
+    "reason": "Slice induction bounds words by shattered sets. The induced edge bound excludes a four-clique and both ways triangles can overlap. At six coordinates the two cubes attain 15, strictly below the dimension-three ceiling of 42.",
+    "strict": true
+  },
+  "5251-4448": {
+    "argument": true,
+    "defect": true,
+    "reason": "Each term of the expanded zero indicator misses a variable and sums to zero in the binary field. The two zeros of x₁+x₂ admit no common flip, refuting the draft. Katz Theorem 1.0 with q=2 gives a positive exponent.",
+    "source": true
+  },
+  "5251-9333": {
+    "argument": true,
+    "reason": "Induction counts the union and intersection of shattered families. A vertex on a triangle has a unique successor, forcing disjoint cycles, and four vertices cannot supply six edges. The two directed triangles realize the bound of 15 against 42.",
+    "strict": true
+  },
+  "7f81-3229": {
+    "argument": true,
+    "reason": "Subtracting at most (k−1)/m² per designated word counts a lower bound on the disjoint singleton events. Aharonov et al. Lemma 29 and Appendix A use this width and only the specified one- and two-word probabilities.",
+    "source": true
+  },
+  "7f81-8907": {
+    "argument": true,
+    "reason": "The integer parity identity justifies dividing before reduction. The no-pair and single-pair terms sum to multiples of four, and two pairs suffice in the coefficient. Katz Theorem 1.0 specializes correctly. The three-bit example attains four against a guarantee of evenness.",
+    "source": true,
+    "strict": true
+  },
+  "9a1c-2670": {
+    "argument": true,
+    "reason": "The two residual minima fix one cost even when several minimizers coexist. An empty side contributes zero. Summing indicators and charging the symmetric difference gives the factor r. The n=r=2 example separates 1/4 from 1/2.",
+    "strict": true
+  },
+  "9a1c-4448": {
+    "argument": true,
+    "defect": true,
+    "reason": "The degree of the indicator product bounds each term before reduction. Termwise cancellation gives parity. Flipping either bit of 00 destroys a zero of x₁+x₂. Heath-Brown (1) uses the degree sum and characteristic two, and Katz Theorem 1.0 also suffices.",
+    "source": true
+  },
+  "ca37-4497": {
+    "argument": true,
+    "reason": "A tied pair has a differing position, whose exposed threshold is hit with probability at most 1/m. The original 2n argument generalizes as stated. Ta-Shma Theorems 1 and 2 explicitly cover arbitrary m with a nonempty family.",
+    "source": true
+  },
+  "ca37-6752": {
+    "argument": true,
+    "defect": true,
+    "reason": "The modular sum shifted by one makes all three pair maps bijections and rules out a triple hit. There are 18 singleton hits in 64 trials. Conditional on the first zero, the two remaining zero events are disjoint, giving a joint miss of 6/8 below 49/64."
+  }
+}
