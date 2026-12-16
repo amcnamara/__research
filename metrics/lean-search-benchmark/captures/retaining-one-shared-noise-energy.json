@@ -1,0 +1,13 @@
+{
+  "id": "retaining-one-shared-noise-energy",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "I J : Type\n[Fintype I] [Fintype J]\nA B : I → J → ℚ\nw : I → ℚ\nv : J → ℚ\nr : ℚ\nhl : ∀ i, 0 ≤ w i\nhr : ∀ j, r ≤ v j ∧ 0 ≤ v j ∧ v j ≤ 1\nE : (I → J → ℚ) → ℚ := fun f => ∑ i, w i * ∑ j, (f i j)^2\nS : (I → J → ℚ) → (I → J → ℚ) → ℚ := fun f g => ∑ i, w i * ∑ j, v j * f i j * g i j\n⊢ r * E A ≤ S A A ∧ -(E A + E B) ≤ 2 * S A B",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T06:15:40+00:00",
+    "head": "1060bade5114aabaee65a9c14e87896d25cf716f"
+  }
+}
