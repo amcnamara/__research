@@ -1,0 +1,13 @@
+{
+  "id": "two-viable-words-and-a-bounded-degree-product",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Fix two distinct h-subsets J,K of a permission catalogue. In J ∪ K the only accepting words are supersets of J or of K. Each of at most t functions is represented in the binary field by a degree ≤ d polynomial, td = h. Their product detects no negative. If |K ∖ J| > d, show the product cannot be 1 on both J and K. Look for a Lean proof using the coefficients at the empty word and on supersets of J.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/checking-the-sharp-dimension-of-a-unique-sat-section",
+    "captured_at": "2026-12-16T15:52:26+00:00",
+    "head": "02d9c67d8ecceec517d2378adc6355a6432ff38f"
+  }
+}
