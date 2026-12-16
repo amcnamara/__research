@@ -25,3 +25,31 @@ Process the entire circuit once in topological order. Bypass each marked OR by i
 Conversely append one OR to any shared implementation of the two desired outputs. At a positive its only true child computes $f$, which has no negative witness. This gives the proposed reverse gate inequality. The new final OR may increase depth by one. The claim about fixed tables is a size identity.
 
 The proof treats separate budgets as inequalities. It does not give an efficient way to recognize every live signal on an implicit SAT instance or a lower bound on unrestricted deciders. The next checks are the closest primary results, explicit counterexample searches on small promises and the gate construction in Lean.
+
+## Primary comparisons frozen before opening the proposed conversion
+
+I looked for gate errors on negative tests, supported accepting proof trees, removal of gates on partial Boolean functions, hazard derivatives and logic synthesis with nonuniform arrival times. Two results combine particularly closely.
+
+**Gate errors.** Ján Pich's [Localizability of the approximation method, version 1, Definitions 1–4 and Proposition 1](https://arxiv.org/pdf/2212.09285v1#page=8) permits a commutative replacement per connective acting on input *functions*. Its proof covers a root disagreement by local errors on inputs already transformed. Grant this even for the given graph. Choose all Boolean functions as the model, keep AND and input negations exact, and at every binary OR with exactly one live input keep that input alone. Apply ordinary OR otherwise. Negatives are preserved, so the replacement detects the same live inputs as in the original circuit. The live output now tests support by induction. Thus at a positive there must be a local error and some omitted wire must be true. Each such wire is false throughout $N$.
+
+Here the replacement is implemented by simply bypassing gates. The OR of $m$ omitted transformed wires costs $`m-1`$ gates, leaving a saving of one OR while retaining the transformed output. This short specialization plus the last join recovers the size comparison. It uses the error argument itself, independently of how a distance in that paper charges sources. Neither the [structured formulation nor the depth restriction in Definition 6](https://arxiv.org/pdf/2212.09285v1#page=17) bounds the aggregate arrival weight of these corrections by the original output capacity.
+
+**Combining outputs.** Ulrich Brenner and Anna Hermann give [the delay theorem of Golumbic, version 1, Theorem 1](https://arxiv.org/pdf/2009.08844v1#page=2). With integer arrival times $`h_i`$, the optimal delay for binary OR on formal inputs is
+```math
+\left\lceil\log_2\left(\sum_i 2^{h_i}\right)\right\rceil .
+```
+The two-smallest merge above is available directly. Substituting actual wires preserves the upper bound. An optimality assertion for synthesizing an arbitrary function of dependent wires would require more.
+
+**Test of the composition.** In [the direct test](../experiments/combining_gate_errors_at_the_original_depth.py) use fresh occurrences of $`L_0=a`$ and $`R_0=z`$, and form
+```math
+L_i=L_{i-1}\lor R_{i-1},\qquad R_i=L_{i-1}\land U_{i-1}.
+```
+Here $`U_j`$ is a balanced AND of $`2^j`$ variables of type $b$. Output $`L_4`$. Use fresh blocks in a formula, or share the prefix blocks of one list of variables of type $b$. One negative sets just the variables of type $a$ to one, the other just those of type $b$. Take as positives every word accepted with the leftmost $a$ zero. The live output has no supported proof there.
+
+The complete truth tables give 23,291 positives on 16 inputs and 1,383 on 12 inputs with reuse. In **both** cases the all-gate replacement gives arrivals $`0,0,0,1,1,2,3`$ even *after* bypass. Each of the seven records is the sole true record on some positive. Every binary OR tree of those records must include all seven. Its weight is at least $`19>2^4`$, forcing delay at least five. Restricting the bypasses to the live trace gives arrivals $`0,1,2,3`$, weight 15 and delay four. This separates the two specific implementations. It does not rule out other uses of either theorem.
+
+**Strongest combination I found.** The live trace can itself be used to select gate types in the analysis. Give only marked ORs a third constant-zero input. Replace a ternary OR by the OR of its live inputs whenever any are live, leaving every other operation exact. This is commutative and realizes the selected replacements in the gate-error proof. No ternary gate is needed in the constructed binary circuit. With the additional trace choice and capacity induction in step 4, the two published results then suffice. That choice, the capacity proof for distinct corrections and the budget translation are the specific steps to check against the proposed proof. I would grant both the error containment and delay optimization, and treat the size-only argument as a direct application.
+
+For comparison, [Ikenmeyer and coauthors, version 2, Proposition 4.10 and Theorem 4.11](https://arxiv.org/pdf/1711.01904v2#page=11) relate hazard-free circuits to monotone circuits for derivatives at a base input. Here an arbitrary family of negatives witnesses signals separately, without hazard freedom or a common base point. I found no matching full statement in this search. Priority remains unresolved.
+
+I froze the construction at `98b94dfca` and the adverse test at `88c9392e0`. This comparison still precedes consultation of the author's pinned argument.
