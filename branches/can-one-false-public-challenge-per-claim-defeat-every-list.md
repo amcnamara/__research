@@ -118,3 +118,23 @@ python3 -B experiments/testing_claims_in_both_directions_of_a_public_list.py
 ```
 
 The proof still needs ordinary checkers meeting the hypothesis after fixing the actual reader. Claiming those checkers by appealing to an unchecked computation of that same reader would assume the missing step.
+
+## Checking the four actual positions at a missed address
+
+The [signed replay](../experiments/replaying_the_public_list_deletions_on_original_signed_rows.py) at `973a430c4` takes the projected comparison one step further. Keep the same 17,799 names and 69,600 base clauses. For each of the fourteen live address and permission settings on each polarity run the nested search twice. First use the three weak modes. Then replace their third member by a direct reader.
+
+The four address pins leave at most one old bit undetermined in the satisfying set. A left address fixes all the signs. A right address allows only its designated exceptional position to vary, possibly fixing even that one. The address and public layout alone give a line containing the candidates. On this line any Boolean function $f$ has the affine representation
+
+```math
+f(x_0+t e)=f(x_0)+t\big(f(x_0)+f(x_0+e)\big).
+```
+
+For a point use the constant term. For each reached menu use this interpolation for invalidity as the fifth row set to zero. Independently interpolate the requested code bit on valid entries with zero on the rest to obtain the mask. Use the old-coordinate part of the tag and its constant. Four legal enabled settings of the second header number identify the three first columns and the sole possible later column. In particular the index of a hypothetical deletion is never passed as the answer. The weak modes use the sign, position and earlier answers. All printed calls including false branches admit the same interpretation.
+
+The checker shares the identical sparse tail between the two trials, decodes from a blank layout, and checks every reached mask against the projected predicates. It enumerates the nine-name words from the supplied signed clauses and forms every completion in each pinned candidate set at both trial values. It checks the literal offsets over the two primes with the fixed inactive entries, comparing also to the original printer and individual verifier on the first four trials. The full-cost comparison allows caching by the complete public history. There were 5,856 weak-mode calls including recertification and 4,032 calls in the comparison with direct inspection. Of 366 distinct histories, 112 were dead, ten flexible and 244 forced. Of 940 full completions, 294 passed.
+
+The weak menu missed 24 of the 28 live tasks. For each miss there were four distinct forced positions with one common word, and four of these paths admitted two common words. Their true bit sequence was $`z,1-z,z,1-z`$ at public polarity $z$. On this sequence each of the three modes gave equal answers at opposite labels. Direct inspection returned a valid source word in all 28 tasks. The cheap line reduction itself reveals a two-candidate direct search. Its success here gives no construction of such a line for a general formula.
+
+```sh
+python3 -B experiments/replaying_the_public_list_deletions_on_original_signed_rows.py
+```
