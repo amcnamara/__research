@@ -70,6 +70,9 @@ class End:
         return 108 * (3 * self.k * i + 5 + 18 * rail + 1) + 63
 
     def right(self, turn, query):
+        if query[0] == "across":
+            assert turn == query[1]
+            return query[2]
         p = self.pos(query)
         assert 0 <= p < self.W
         return 2 * (self.W + 2 * turn - p)
@@ -239,7 +242,7 @@ def projected(adjacency, i, j):
     return w[order[i]] ^ (w[order[j]] if j >= 0 else 0)
 
 
-def run(plan, C, *, index=False):
+def run(plan, C, *, index=False, across=None):
     """Audit the positions and recompute the current responses from scratch.
     Do not retain a gate array. Prefix is the literal history, sparsely encoded.
     """
@@ -257,6 +260,10 @@ def run(plan, C, *, index=False):
         elif q[0] == "old":
             kind = "old"
             b = prefix[q[1]] ^ q[2]
+        elif across is not None and q[1] > 2 * (plan.end.W + 2 * turn):
+            kind = "across"
+            census.setdefault(kind, 0)
+            b = across(plan.end, history, q[1])
         else:
             kind, i, j = plan.end.decode(turn, q[1])
             if kind == "source":
