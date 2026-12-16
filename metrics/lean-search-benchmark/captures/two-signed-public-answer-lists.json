@@ -1,0 +1,13 @@
+{
+  "id": "two-signed-public-answer-lists",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For two families of Boolean outputs u_i and v_j, the first is the sign of the sum over j of A_ij times its reported v_j and the second is the sign of the sum over i of minus A_ij times its reported u_i. A is a rectangular sign matrix, zero ties go positive. Prove in Lean that the sum of the absolute values of the true margins in the two families is at most four times the number of incorrect reports. At a missed search charge its entire row. From exact second and fourth moments on the first side derive K sqrt(n/3) as a lower bound on total margin.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T17:17:13+00:00",
+    "head": "ece0025d6ed69b3c2f4f912c0cbbecd5fb0a4c37"
+  }
+}
