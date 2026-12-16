@@ -11,7 +11,7 @@ from hidden_symmetric_words_on_a_public_noise_table import check,test,width
 from reading_a_parity_without_an_anchored_public_word import chart,bit,parity
 
 
-def diagonal_bank(n,rows):
+def diagonal_paths(n,rows):
     table=chart(n,rows)
     if table is None:
         return
@@ -82,6 +82,15 @@ def diagonal_bank(n,rows):
             touch[t].update(support)
     if seen!=set(paths) or set(touch)!=set(diag):
         return
+    return diag,switch,endpoints,touch
+
+
+def diagonal_bank(n,rows):
+    observation=diagonal_paths(n,rows)
+    if observation is None:
+        return
+    diag,switch,endpoints,touch=observation
+    m=len(diag)
     # A field evaluation at one includes a full block, so co-occurrence
     # determines each block, with no ordering of its cells required.
     groups=sorted({tuple(sorted(touch[t])) for t in diag})

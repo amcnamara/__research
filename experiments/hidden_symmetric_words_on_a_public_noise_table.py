@@ -65,32 +65,7 @@ class Pair:
                 self.early[v]=j
             self.out.append(v)
         self.addr=[self.total(self.out[j:j+h+1]) for j in range(0,len(R),h+1)]
-        V=[]
-        W=[]
-        for i in range(m):
-            start=self.last
-            vrow=[]
-            wrow=[]
-            for r in range(k):
-                coeff=polynomials[k*i+r]
-                z=[self.constant((coeff[-1]>>a)&1) for a in range(field.degree)]
-                for c in reversed(coeff[:-1]):
-                    bins=[[] for _ in z]
-                    for u,a in enumerate(z):
-                        for v,b in enumerate(self.addr):
-                            prod=self.times(a,b)
-                            for t in support(field.mul(1<<u,1<<v)):
-                                bins[t].append(prod)
-                    z=[self.total(xs) for xs in bins]
-                    z=[-t if c>>a&1 else t for a,t in enumerate(z)]
-                d=z[1]
-                for a in z[2:ell+1]:
-                    d=self.times(d,a)
-                vrow.append(z[0])
-                wrow.append(self.add(z[0],d))
-            V.append(vrow)
-            W.append(wrow)
-            self.mark(start,{i})
+        V,W=self.latent()
         self.V=V
         self.W=W
 
@@ -124,6 +99,41 @@ class Pair:
         assert set(self.ops).isdisjoint(self.tags.values())
         assert len(self.ops)+n+len(self.tags)==self.last
 
+    def value(self,coeff):
+        field=self.field
+        z=[self.constant((coeff[-1]>>a)&1) for a in range(field.degree)]
+        for c in reversed(coeff[:-1]):
+            bins=[[] for _ in z]
+            for u,a in enumerate(z):
+                for v,b in enumerate(self.addr):
+                    prod=self.times(a,b)
+                    for t in support(field.mul(1<<u,1<<v)):
+                        bins[t].append(prod)
+            z=[self.total(xs) for xs in bins]
+            z=[-t if c>>a&1 else t for a,t in enumerate(z)]
+        return z
+
+    def latent(self):
+        m,k,ell,polynomials=self.m,self.k,self.ell,self.polynomials
+        V=[]
+        W=[]
+        for i in range(m):
+            start=self.last
+            vrow=[]
+            wrow=[]
+            for r in range(k):
+                coeff=polynomials[k*i+r]
+                z=self.value(coeff)
+                d=z[1]
+                for a in z[2:ell+1]:
+                    d=self.times(d,a)
+                vrow.append(z[0])
+                wrow.append(self.add(z[0],d))
+            V.append(vrow)
+            W.append(wrow)
+            self.mark(start,{i})
+        return V,W
+
     def mark(self,start,vertices):
         for v in range(start+1,self.last+1):
             self.touch[v]=frozenset(vertices)
@@ -142,7 +152,11 @@ class Pair:
 
     def extend(self,b):
         assert self.core==self.last
-        for ids in bank(self.m,b):
+        self.attach(b,bank(self.m,b))
+
+    def attach(self,b,paths):
+        assert self.core==self.last
+        for ids in paths:
             v=self.constant(0)
             a=0
             for i in ids:
