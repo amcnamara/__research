@@ -1,0 +1,13 @@
+{
+  "id": "frozen-column-local-defects",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a nonempty family of padded main inputs, assume all main truths equal existence of a proposed proof whose local defect words the same predictor rejects. If valid proofs imply that some main input is rejected, show that one predicted acceptance or one genuinely valid proof forces a real error on the main family or one of those shorter defect words. Formalize local proof soundness from earlier-index consequences on a common valuation.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T01:55:43+00:00",
+    "head": "cd6f1e7694217776ebd0342a00b0446f79ab5172"
+  }
+}
