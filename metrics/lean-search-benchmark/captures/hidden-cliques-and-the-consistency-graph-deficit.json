@@ -1,0 +1,13 @@
+{
+  "id": "hidden-cliques-and-the-consistency-graph-deficit",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a SAT clause consistency graph with vector objective equal to the number of clauses minus δ, formalize approximate agreement of occurrence projections with error ≤ 2√δ, and bound the total colour mass in a hidden complete conflict column. Conclude an inverse polynomial theta deficit after summing the scope chains.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T06:01:58+00:00",
+    "head": "972be75b77f5cce2ad0c4b1c5ee63b80389229c1"
+  }
+}
