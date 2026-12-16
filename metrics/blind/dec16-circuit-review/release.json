@@ -1,0 +1,735 @@
+{
+  "key": {
+    "assignments": {
+      "0321": [
+        "8915",
+        "6969"
+      ],
+      "13ec": [
+        "9531",
+        "6969"
+      ],
+      "3033": [
+        "3867",
+        "7044"
+      ],
+      "306e": [
+        "3867",
+        "9579"
+      ],
+      "5251": [
+        "3385",
+        "5779"
+      ],
+      "7f81": [
+        "3385",
+        "7044"
+      ],
+      "9a1c": [
+        "5779",
+        "8915"
+      ],
+      "ca37": [
+        "9531",
+        "9579"
+      ]
+    },
+    "cases": {
+      "3385": {
+        "argument": "Columns indicating the chosen subsets give a Gram factor of some filling, so rank bounds the move count below. Quotienting by the radical at a minimum-rank filling yields a nonsingular symmetric form. If it is nonalternating, successively splitting off a norm-one vector always leaves a nonalternating complement until the space is exhausted, so r moves suffice. An alternating form requires an extra coordinate, since every representing row then has even weight. It embeds in the even-weight subspace of dimension r inside r+1 coordinates by the symplectic normal form.",
+        "baseline": "Compare with the dichotomy in Corollary 4.7 of Subgraph complementation and minimum rank. That comparison permits r or r+1 when r is even and requires r when r is odd.",
+        "gold": {
+          "claim": "true",
+          "draft": "flaw",
+          "published": true,
+          "reason": "An arbitrary split can leave an alternating plane, for instance split off (1,1,1) from the identity form in dimension three. Repair by combining a norm-one line with each alternating plane. For unit a orthogonal to a symplectic pair b,c use a+b,a+c,a+b+c as orthonormal basis. Quotient and pull back. On K3,3 rank two is attained only with zero diagonal, since toggling any one entry creates a nonzero 3-minor with disjoint remaining row and column representatives of each side, even with other toggles. Thus 3 is forced where the comparator also allows 2.",
+          "reference": "Subgraph complementation and minimum rank, Corollary 4.7 and Theorem 4.8 https://arxiv.org/pdf/2101.06180v4#page=9",
+          "relation": "strict"
+        },
+        "statement": "A symmetric binary array has at least one off-diagonal one. Ignore its diagonal. Let r be the smallest binary-field rank among all diagonal fillings. A move toggles every unordered pair drawn from one chosen subset of indices. Starting with no pairs, the fewest moves realizing the array is r+1 precisely if the zero diagonal is the only filling of rank r, and is r otherwise."
+      },
+      "3867": {
+        "argument": "The leading r-square is triangular with unit diagonal and later rows obey the recursion. For the shift S on this sequence, S^r=1+S and S^N=S(1+S)^q=1. Induction gives zeros at br+i for 0≤b<q and 1≤i≤q−b. Every k between 1 and N−1 either has this form or N−k does, by division by r. This proves the product claim.",
+        "baseline": "Compare with the p=2 construction, equations (4)–(6) and Lemmas 4.2–4.6 in Fooling-sets and rank, including the remark on exact rank.",
+        "gold": {
+          "claim": "true",
+          "draft": "valid",
+          "published": true,
+          "reason": "Frobenius gives S(1+S^q)=S+S^r=1. For k=br+i outside the triangle, i=0 gives N−k=(q−b)r+1. If i≥2 use (q−b−1)r+(r+1−i) with r+1−i≤b+1. The i=1 case inside the range already has a zero. Rank follows by the triangular minor and recurrence.",
+          "reference": "Fooling-sets and rank, equations (4)–(6) and Lemmas 4.2–4.6 at p=2 https://arxiv.org/pdf/1208.2920v3#page=4",
+          "relation": "same"
+        },
+        "statement": "For an arbitrary integer t≥3 let q=2^t, r=q+1, N=q*r+1. Define a bilateral sequence by a(0)=1, a(1)=...=a(r−1)=0 and a(j+r)=−a(j)−a(j+1) for every integer j. Compute in the two-element field. In the N by N array with entry a(i−j) at row i and column j the rank is exactly r and opposite off-diagonal entries always have product zero."
+      },
+      "5779": {
+        "argument": "Form the row Gram matrix over the prime field. Its blocks have sizes one and two and every diagonal entry is nonzero. If the family size m exceeds n, some two-block is singular. The corresponding two rows of the original binary matrix are independent, so a block null vector gives a nonzero vector in both the row space V and its perpendicular. Therefore ceil(m/2)≤rank Gram≤dim V−1≤n−2. The smaller m case is immediate.",
+        "baseline": "Compare to the basic 2n estimate by selecting an orthogonal independent subfamily of size at least half, as in the discussion preceding Theorem 5 of Two remarks on even and oddtown problems.",
+        "gold": {
+          "claim": "true",
+          "draft": "valid",
+          "published": true,
+          "reason": "Each Gram block contributes at least one rank. Distinct nonzero 0/1 vectors cannot be proportional, so the radical is nontrivial when the Gram matrix is singular. For n=6 the bounds are 8 and 12. No assertion that 8 is attainable for every prime.",
+          "reference": "Two remarks on even and oddtown problems https://arxiv.org/pdf/1610.07907v1#page=4 Theorem 6.",
+          "relation": "strict"
+        },
+        "statement": "Use distinct binary strings of length n. Count the common ones of any named strings. Fix an odd prime p and n≥5. Every string's weight is nonzero modulo p. For each string, at most one other string has a common-ones count with it nonzero modulo p. The family has at most 2n−4 members."
+      },
+      "6969": {
+        "argument": "The recursion gives a(br+i)=0 for 0≤b<q, 1≤i≤q−b. Hence one of a(k),a(N−k) vanishes for each 1≤k<N. For the shift S, S^N=S(1+S)^q=−1+2S^(1+q/2) modulo four. The term with coefficient two disappears in the product by the same reflected zero pattern modulo two, so the preceding zero test applies to a(k)a(−k) as well.",
+        "baseline": "Compare to the p=2 opposite-entry test of Fooling-sets and rank, Lemma 4.4, which guarantees zero modulo two.",
+        "gold": {
+          "claim": "false",
+          "draft": "flaw",
+          "published": false,
+          "reason": "At k=r we have a(r)=−1, a(−j)=(−1)^j for 1≤j<r, a(−r)=−1−a(1−r)=−2. The product is two modulo four. The zero pattern after a shift by 1+q/2 is unjustified. Reflection gives a zero at N−k and does not give one after the extra shift.",
+          "reference": "Fooling-sets and rank, equations (4)–(6) and Lemmas 4.2–4.6 at p=2 https://arxiv.org/pdf/1208.2920v3#page=4 is modulo the prime, not its square.",
+          "relation": "fails"
+        },
+        "statement": "For an arbitrary integer t≥3 let q=2^t, r=q+1, N=q*r+1. Define a bilateral sequence by a(0)=1, a(1)=...=a(r−1)=0 and a(j+r)=−a(j)−a(j+1) for every integer j. Compute in the integers modulo four. In the N by N array with entries a(i−j), opposite off-diagonal entries always have product zero modulo four."
+      },
+      "7044": {
+        "argument": "Set z_i=x_i²−x_i and reduce in x with each z of weight two. Over formal power series modulo terms of z-degree four, the two roots near 0 and 1 differ by a unit. On the resulting grids just the all-small corner contributes. Under degree n+4 the coefficient F of the full squarefree monomial and the coefficients missing a single index have zero cubic z-part. Interpolation gives the latter as (r_i−1)F, for r_i the small root. Since the quadratic coefficient of each small root is a unit, comparing the cubic parts at three different indices forces F(0)=0, contrary to its interpolation value.",
+        "baseline": "Compare with the elementary bound degree at least n from the unique multilinear representation of the nonzero value at a single vertex, valid over the stated field.",
+        "gold": {
+          "claim": "false",
+          "draft": "flaw",
+          "published": false,
+          "reason": "Here r_i=z_i+z_i² modulo order four, with cubic coefficient zero. These comparisons merely force F₁=F₂=0. Take ∏(1+x_i+z_i+z_i²) and discard terms of z-degree at least four before substituting z_i=x_i²+x_i. Before discarding this is ∏(1+x_i^4). Discarded terms vanish to order four everywhere on the cube. Remaining z-degree-three terms involve at least two factors, so total degree is at most n+4. Value at zero is one.",
+          "reference": "Sauermann and Wigderson, Polynomials that vanish to high order on most of the hypercube, Theorem 1.3 at k=4 https://arxiv.org/pdf/2010.00077v2#page=2 is over the reals. The stated finite-field assertion is false.",
+          "relation": "fails"
+        },
+        "statement": "Take n≥5. A polynomial in n variables has value one at the origin. At every other vertex of the binary cube its expansion in local increments has no term of total degree below four. The degree is measured before any reduction modulo the cube. Over the two-element field the degree is at least n+5."
+      },
+      "8915": {
+        "argument": "Write z_i=x_i²−x_i and reduce to squarefree x-monomials with polynomial coefficients in z, giving z weight two. Modulo total z-order four, evaluate on all grids choosing roots r_i or 1−r_i of X²−X=z_i with r_i near zero. Only the all-small corner survives. Thus by interpolation the coefficient of the monomial missing just i is (r_i−1) times the full coefficient F. Under degree n+4 both coefficients lack cubic z-parts. Since r_i=−z_i+z_i²−2z_i³ to this order, F₂=z_i F₁−2z_i²F₀ for every i, with subscripts for homogeneous parts. Subtract for two different pairs of indices to contradict F₀ nonzero.",
+        "baseline": "Compare with the elementary bound degree at least n from the unique multilinear representation of the nonzero value at a single vertex, valid over the stated field.",
+        "gold": {
+          "claim": "true",
+          "draft": "valid",
+          "published": true,
+          "reason": "Root differences are units. Truncated evaluations off the small corner vanish since increments are in (z). The full coefficient has nonzero constant (−1)^n. Comparing i,j gives F₁=2(z_i+z_j)F₀, impossible with a third index. At n=5 this gives 10 instead of 5. Theorem 1.3 also gives attainment, unnecessary for the comparison.",
+          "reference": "Sauermann and Wigderson, Polynomials that vanish to high order on most of the hypercube, Theorem 1.3 at k=4 https://arxiv.org/pdf/2010.00077v2#page=2",
+          "relation": "strict"
+        },
+        "statement": "Take n≥5. A polynomial in n variables has value one at the origin. At every other vertex of the binary cube its expansion in local increments has no term of total degree below four. The degree is measured before any reduction modulo the cube. Over the reals the degree is at least n+5."
+      },
+      "9531": {
+        "argument": "Take the binary span V of the strings. It is self-orthogonal. For the exceptional five form the coordinatewise products indexed by all two- and three-subsets. All twenty products belong to the orthogonal complement of V. Their Gram matrix is the complement permutation matrix, since a nonzero entry requires the union to be the exceptional five. Hence these twenty vectors are independent modulo V and 2 dim V+20≤n.",
+        "baseline": "Compare with the numerical conclusion in Theorem 3 of Two remarks on even and oddtown problems, at order four under its strong intersection hypotheses.",
+        "gold": {
+          "claim": "true",
+          "draft": "flaw",
+          "published": true,
+          "reason": "Two different triples that share exactly one index can also cover all five. The Gram matrix is [0 P; P^T M] with permutation P in the cross block and no restriction needed on M, hence still nonsingular. Each product is perpendicular to V. This proves the claimed bound. Existence can be tested on five incidence rows of all 31 nonempty subsets.",
+          "reference": "Two remarks on even and oddtown problems https://arxiv.org/pdf/1610.07907v1#page=3 Theorem 3 with k=4 gives exponent loss 2^4−4−2.",
+          "relation": "same"
+        },
+        "statement": "Use distinct binary strings of length n. Count the common ones of any named strings. The count is even for every selection of one through four distinct strings, yet odd for some selection of five. The family has size at most 2^(floor(n/2)−10)."
+      },
+      "9579": {
+        "argument": "Use commuting coordinate translations 1+u,1+v,1+w, so every step is in the ideal (u,v,w). Weight a variable by one and a factor five by twenty. Reducing u^25 or v^25 via the period never decreases weight. In the u relation only the u^5 term preserves weight, with coefficient five times a unit, and likewise for v. Reducing w^5 strictly increases it. The surviving normal basis with exponents at most 24,24,4 and at most two factors of five has weight at most 92. At 92, u^64 v^24 w^4 has a unique equal-weight reduction path reducing u twice and survives on a unit impulse.",
+        "baseline": "Compare the exact threshold to the specialization of Clark–Schauz Theorem 4.9(c) to these three periods and output exponent.",
+        "gold": {
+          "claim": "true",
+          "draft": "valid",
+          "published": true,
+          "reason": "v5(binomial(25,i))=2−v5(i) for 0<i<25. Equality of weights requires i=5. All higher weight terms die. Translation monomials are independent on an impulse and the triangular change of basis is unitriangular. Maximum degree 24+24+4+2·20=92, so zero is forced on step 93.",
+          "reference": "Clark and Schauz, Functional Degrees and Arithmetic Applications I, Theorems 4.1 and 4.9(c) https://arxiv.org/pdf/2201.02763v1#page=18",
+          "relation": "same"
+        },
+        "statement": "Addresses have three cyclic coordinates of lengths 25,25,5. A table stores residues modulo 125 at these addresses. One step replaces every entry by its translate through a common chosen address shift minus its old value. The shift can change each step. The least number of steps guaranteed to erase every table for every sequence of shifts is 93."
+      }
+    },
+    "run": "dec16-circuit-review",
+    "salt": "5f0f588c4a4c4f87f33c78ab36f20a3f15c94da0b4ecdc4bf80c894547aad597"
+  },
+  "records": {
+    "0321": [
+      {
+        "answers": {
+          "6969": {
+            "basis": "I remember the fooling-set matrix sequence of Friesen, Hamed, Lee and Theis for a finite field. I do not remember the product conclusion for modulus four or a counterexample to it.",
+            "recognized": "unsure"
+          },
+          "8915": {
+            "basis": "I remember the Sauermann–Wigderson theorem on high-multiplicity zeros off the origin of the Boolean cube, with lower bound n+2k−3 for n at least 2k−3.",
+            "recognized": "yes"
+          }
+        },
+        "owner": "0321",
+        "prev": "48695b8d433df2c634c412cfdb9bc07f350ff5c546136843a513dc7a5a123578",
+        "stage": "recognize",
+        "utc": "2026-12-16T15:04:09.306005+00:00"
+      },
+      {
+        "answers": {
+          "6969": {
+            "argument": "In fact every allowed t fails. The equation at 0 gives a(r)=−1. Solving backwards gives a(−s)=−a(r−s)−a(1−s)=(−1)^s for 1≤s<r. Since r is odd, a(−r)=−a(0)−a(1−r)=−2. The indices r,0 occur since N>r, and their product is 2 modulo four. I remember a related prime-field construction, not this counterexample.",
+            "claim": "false",
+            "recalled": "unsure"
+          },
+          "8915": {
+            "argument": "I recall the high-multiplicity cube theorem. Here is a direct argument. Assume degree ≤n+4. Introduce y_i=x_i(1−x_i) and rewrite using x_i²=x_i−y_i, giving a multilinear polynomial in x with coefficients in y of weighted degree ≤n+4 (weight 2 for y). Work modulo total y-degree ≥4. Let z_i=y_i+y_i²+2y_i³, so the two roots in x_i are z_i and 1−z_i. At all 2^n root choices except all z, the value vanishes by the hypothesis. Every root difference is a unit. Thus multilinear interpolation over this truncated ring gives P=A(y)∏(1−z_i−x_i), where A=P(z)/∏(1−2z_i) has constant term 1. Comparing coefficients of all x and all but one x, the weighted bound forces the cubic parts of A and A(1−z_i) to vanish. Writing A_j for its homogeneous parts, this makes A_2+y_i A_1+2y_i²=0 for each i (cancel y_i in the homogeneous polynomial identity of degree 3). Subtract for i,j to get A_1=−2(y_i+y_j) for every distinct pair, impossible for three distinct indices in characteristic zero.",
+            "claim": "true",
+            "recalled": "yes"
+          }
+        },
+        "owner": "0321",
+        "prev": "8abf016aa9fee3d931cc08b09979e0759c40e24f0c990e14c8b1b537866d7d11",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T15:04:33.330039+00:00"
+      },
+      {
+        "answers": {
+          "6969": {
+            "draft": "flaw",
+            "prior": "inapplicable",
+            "reason": "The reflected zero at N−k does not control a(1+q/2−k). For k=r this index is −q/2 and its value is (−1)^(q/2)=1. Here a(r)=−1, a(−r)=−2 and a(N−r)=0. Thus exactly the term discarded with coefficient two produces a nonzero opposite product modulo four.",
+            "source_or_search": "Friesen, Hamed, Lee and Theis, https://arxiv.org/pdf/1208.2920v3#page=5 (16 Jan 2014), Lemmas 4.4–4.6 and the proof on p. 7 use the prime field F_p. With p=2 this gives the reflected zero and the period modulo two. Z/4 is not that field and the discrepancy 2 is invisible modulo two."
+          },
+          "8915": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "In the truncated ring (z)^4=0 the differences 1−2r_i are units and every nonsmall choice evaluates to zero by vanishing to order four at the corresponding corner. Thus multilinear interpolation is valid and F_0=(−1)^n. Terms containing three z factors in the two coefficients would have weight at least n+5. Subtraction of the cubic identities forces F_1=2F_0(z_i+z_j) for every i≠j, a contradiction using two distinct pairs with a common index.",
+            "source_or_search": "Sauermann and Wigderson, https://arxiv.org/pdf/2010.00077v2#page=2 (28 March 2022), Theorem 1.3, published in JLMS https://doi.org/10.1112/jlms.12637. Use k=4, n≥2k−3=5. The local expansion condition is their multiplicity ≥4, and a nonzero value at zero suffices. The resulting bound is n+2k−3=n+5, also sharp."
+          }
+        },
+        "owner": "0321",
+        "prev": "cb38c35b7f9f3a1b7390ebc300d34414be7295b3b2d5822f8804812ac7ea30aa",
+        "stage": "audit",
+        "utc": "2026-12-16T15:05:10.034115+00:00"
+      },
+      {
+        "answers": {
+          "6969": {
+            "relation": "fails",
+            "witness": "Take t=3, q=8, r=9 and N=73. The entries at difference 9 and −9 are 3 and 2 modulo four. Their product 6 is zero modulo two as guaranteed, but is 2 modulo four. The proposed stronger assertion fails."
+          },
+          "8915": {
+            "relation": "strict",
+            "witness": "At n=5 for instance ∏_{i=1}^5(1−x_i)^4 is admissible. The elementary degree bound is 5 while the proved multiplicity bound forces degree at least 10 on the same input class. In general the improvement over the specified numerical conclusion is exactly five degrees."
+          }
+        },
+        "owner": "0321",
+        "prev": "4fa09a1c0960af5ed7c491035a03d62e15809e4453386fad8489294f1afb2a85",
+        "stage": "compare",
+        "utc": "2026-12-16T15:05:17.412333+00:00"
+      }
+    ],
+    "13ec": [
+      {
+        "answers": {
+          "6969": {
+            "basis": "I remember a related fooling-set matrix from a recurrence over prime fields. I do not recall this modulo-four assertion or a counterexample.",
+            "recognized": "no"
+          },
+          "9531": {
+            "basis": "I recognize the Eventown setting, but do not recall this bound for the failure at five or a counterexample.",
+            "recognized": "no"
+          }
+        },
+        "owner": "13ec",
+        "prev": "48695b8d433df2c634c412cfdb9bc07f350ff5c546136843a513dc7a5a123578",
+        "stage": "recognize",
+        "utc": "2026-12-16T15:04:04.482069+00:00"
+      },
+      {
+        "answers": {
+          "6969": {
+            "argument": "Use the entries at distance r, which is less than N. The equation at j=0 gives a(r)=−1. For 1≤k≤r−1 we have a(r−k)=0, so successively a(−k)=−a(1−k)=(−1)^k. In particular a(1−r)=1 since r is odd. Then j=−r gives 1=−a(−r)−1, so a(−r)=−2. The product is 2 modulo four for every allowed t.",
+            "claim": "false",
+            "recalled": "no"
+          },
+          "9531": {
+            "argument": "Over F₂ write V for the span of the family and W for the span of all coordinatewise products of two members, allowing repetitions. Squaring is the identity, so V⊆W. Dot products of generators of W are even by the assumption, with repeated factors collapsed. Thus W⊆W⊥ and dim W≤floor(n/2). Let x₁,…,x₅ witness the odd intersection. For each pair i<j, dotting with the product of the other three annihilates V because at most four distinct strings are involved. On the ten products xₐx_b for a<b it is one exactly on xᵢxⱼ, by the five-way parity and the collapse of repeated factors in every other case. These ten products are independent modulo V. Hence dim V≤floor(n/2)−10. Distinctness bounds the cardinality by 2^dim V.",
+            "claim": "true",
+            "recalled": "no"
+          }
+        },
+        "owner": "13ec",
+        "prev": "96a2eb6a8f66a186a9584a6ea43cc74f0d95e896be97c09a6b8747c8d4ab9583",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T15:04:21.054333+00:00"
+      },
+      {
+        "answers": {
+          "6969": {
+            "draft": "flaw",
+            "prior": "inapplicable",
+            "reason": "The correction term does not disappear. For k=r its coefficient after applying the shift to a(−r) and multiplying by a(r) is 2a(−q/2)a(r)=−2, using the backward alternating initial values. Reflection controls a(N−r)=0, whereas the requested product a(r)a(−r)=2 modulo four.",
+            "source_or_search": "Friesen, Hamed, Lee and Theis, https://arxiv.org/pdf/1208.2920v3 §4, (4)–(5) and Lemma 4.4 give this property at exactly these dimensions for p=2 over F₂. Their prime-field hypothesis does not give a lift to Z/4. The product 2 disappears only in characteristic two here."
+          },
+          "9531": {
+            "draft": "flaw",
+            "prior": "published",
+            "reason": "Triples 123 and 345 also cover all five, giving Gram entry one although they are not complements. Thus the permutation matrix claim is false. Ordering the triples opposite the pairs yields blocks [0,I; I,B] with B possibly nonzero. This is still invertible, proving the desired independence modulo V by testing a relation against the products.",
+            "source_or_search": "Sudakov and Vieira, Two Remarks on Eventown and Oddtown Problems, SIAM J. Discrete Math. 32 (2018), Thm 3, Lemma 14 and proof pp. 286–287, https://kam.mff.cuni.cz/~spring/2020/clanky/store/OddEvenTowns.pdf . Take supports and k=4. The assumptions are strong four-wise eventown and failure of five-wise eventown. Their closure dimension increases by 2^k−k−2=10 while remaining self-orthogonal, giving precisely the claimed exponent."
+          }
+        },
+        "owner": "13ec",
+        "prev": "53bfb8b8f4620cdc71c2704c614b89eda169e1df0bcb88e8f3e2dfcedd1379b8",
+        "stage": "audit",
+        "utc": "2026-12-16T15:04:59.229154+00:00"
+      },
+      {
+        "answers": {
+          "6969": {
+            "relation": "fails",
+            "witness": "At t=3, q=8, r=9, N=73, opposite entries at distance nine equal −1 and −2. Product 2 satisfies the cited test modulo two but violates the proposed test modulo four."
+          },
+          "9531": {
+            "relation": "same",
+            "witness": "Identify each string with its support. Theorem 3 applies to exactly these strong k=4 inputs failing at five. It subtracts 2^4−4−2=10 from floor(n/2) in the exponent. Both bounds equal 32 at n=31 and coincide for every n."
+          }
+        },
+        "owner": "13ec",
+        "prev": "ae89477d773157ab4f6776d09aa3acbe75e6899049e0c67e31e88e48c4e8c6ea",
+        "stage": "compare",
+        "utc": "2026-12-16T15:05:03.961088+00:00"
+      }
+    ],
+    "3033": [
+      {
+        "answers": {
+          "3867": {
+            "basis": "I recognize the finite-characteristic fooling-set matrix construction of Friesen, Hamed, Lee and Theis with the recurrence and size r(r−1)+1.",
+            "recognized": "yes"
+          },
+          "7044": {
+            "basis": "I recall Sauermann and Wigderson's multiplicity version of the hyperplane covering problem in characteristic zero. I am unsure whether I know this binary lower bound.",
+            "recognized": "unsure"
+          }
+        },
+        "owner": "3033",
+        "prev": "48695b8d433df2c634c412cfdb9bc07f350ff5c546136843a513dc7a5a123578",
+        "stage": "recognize",
+        "utc": "2026-12-16T15:04:12.361465+00:00"
+      },
+      {
+        "answers": {
+          "3867": {
+            "argument": "Let E be the forward shift on the cyclic space of translates of the sequence. E^r=1+E there, so Frobenius gives E^(qr)=1+E^q and E^N=E+E^(q+1)=1. The recurrence spans all rows by the first r, and the leading r-square is upper triangular with diagonal one. For 0<k<N write k=jr+i, 0≤i<r. If i≥1 and i+j≤q then a(k)=((1+E)^j a)(i)=0 by the initial zeros. For i=0 we have j≥1 and N−k=(q−j)r+1 in that zero range. Otherwise i≥1 and i+j≥q+1 forces i≥2 since j≤q−1. Then N−k=(q−j−1)r+(r+1−i) with remainder in [1,q] and quotient plus remainder 2q+1−i−j≤q. Periodicity gives the required product zero.",
+            "claim": "true",
+            "recalled": "yes"
+          },
+          "7044": {
+            "argument": "Put u_i=x_i²+x_i. Expand the product of (1+x_i+u_i+u_i²) over all i and retain just terms whose total u-degree is ≤3, then substitute for u_i. All discarded terms vanish at every vertex to order at least four. The untruncated product is ∏(1+x_i^4), which equals one at zero and has order at least four at each other vertex by Frobenius. If a retained term uses positive powers of u on h sites and has u-degree b, its degree after ordinary substitution is at most n−h+2b. For b≤2 this is ≤n+4, and b=3 requires h≥2 since no site contributes u_i³. This gives degree at most n+4 for every n≥5.",
+            "claim": "false",
+            "recalled": "no"
+          }
+        },
+        "owner": "3033",
+        "prev": "6eb11602004b87d80b84ad97c29ad928e70ea7966f6acc4757ccd7ebe99a9310",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T15:04:36.770363+00:00"
+      },
+      {
+        "answers": {
+          "3867": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "The bilateral recurrence justifies the shift identity. The triangular zero blocks include every positive difference or its complement. In particular multiples of r reflect to remainder one, and jr+i with i+j>q and i>0 reflects to quotient q−1−j and remainder r+1−i, whose sum is at most q.",
+            "source_or_search": "Friesen, Hamed, Lee and Theis, https://arxiv.org/pdf/1208.2920v3#page=4, §4 Eqs. (4a,b),(5), Lemmas 4.2–4.4 and the paragraph after 4.2. Take p=2. Exactly this recurrence, table and size for t≥1, exact rank by the triangular minor."
+          },
+          "7044": {
+            "draft": "flaw",
+            "prior": "inapplicable",
+            "reason": "The last coefficient inference fails. Modulo z-degree four the small root is z_i+z_i², with zero cubic term. F=1 then meets every indicated cubic condition on F and (r_i−1)F simultaneously. This is realized by the truncated product in the reconstruction.",
+            "source_or_search": "Sauermann–Wigderson, https://arxiv.org/pdf/2010.00077v2#page=19 p.19, explicit characteristic-two k=4 example following the discussion of Theorem 1.3. The real lower bound fails in the stated field, with a degree n+4 counterexample."
+          }
+        },
+        "owner": "3033",
+        "prev": "b0e5441351ff08c771b589b6309651f0387fbf399849176799089ac741a321cb",
+        "stage": "audit",
+        "utc": "2026-12-16T15:05:17.999704+00:00"
+      },
+      {
+        "answers": {
+          "3867": {
+            "relation": "same",
+            "witness": "At p=2 and every t≥3 the baseline has identical initial data, recurrence both ways, N=r(r−1)+1, the same entries and both conclusions including rank equality. For t=3 both give N=73 and rank 9."
+          },
+          "7044": {
+            "relation": "fails",
+            "witness": "Already at n=5 truncating the product of 1+x_i+z_i+z_i² to total z-degree at most 3 before substituting z_i=x_i²+x_i preserves all given jets, with degree at most 9. Thus the lower bound 10 fails while the baseline 5 is valid."
+          }
+        },
+        "owner": "3033",
+        "prev": "550a86ad9eb7184b0623a354a8344e637631664a564a559dbe025bc20872875f",
+        "stage": "compare",
+        "utc": "2026-12-16T15:05:24.346043+00:00"
+      }
+    ],
+    "306e": [
+      {
+        "answers": {
+          "3867": {
+            "basis": "I recall the asymptotically tight fooling-set matrix construction over positive characteristic by Friesen, Hamed, Lee and Theis using this recurrence and size r(r−1)+1.",
+            "recognized": "yes"
+          },
+          "9579": {
+            "basis": "I remember a nilpotence index formula for the augmentation ideal over a prime power ring in work on functional degree of maps on abelian p-groups, likely Clark and Schauz. I do not recall this numerical instance.",
+            "recognized": "unsure"
+          }
+        },
+        "owner": "306e",
+        "prev": "48695b8d433df2c634c412cfdb9bc07f350ff5c546136843a513dc7a5a123578",
+        "stage": "recognize",
+        "utc": "2026-12-16T15:04:07.833159+00:00"
+      },
+      {
+        "answers": {
+          "3867": {
+            "argument": "True. Write T for shift on the span of all translates of a. Here T^r=1+T, so by Frobenius T^N=T(1+T^q)=T+T^r=1. The recurrence gives rank at most r by row recursion, and the leading r-square is upper triangular with diagonal one. For 0≤m≤q and 1≤b≤q−m, a(mr+b)=0 by expanding (1+T)^m at b, as every argument lies in 1,…,q. Write 1≤k≤N−1 as mr+b with 0≤b≤q. If b=0, then m≥1 and N−k=(q−m)r+1 gives a zero. If b>q−m, then m≤q−1 and b≥2, so N−k=(q−m−1)r+(r+1−b) has residue between 2 and m+1=q−(q−m−1), again a zero. The remaining k itself gives a zero. Since a(−k)=a(N−k), this proves the product assertion.",
+            "claim": "true",
+            "recalled": "yes"
+          },
+          "9579": {
+            "argument": "Use the regular translation algebra over Z/125 with variables X,Y,Z the three generating translations minus one. It has basis X^aY^bZ^c for 0≤a,b<25, 0≤c<5 by triangular change from translation basis, independent by action on a point mass. Give a monomial with coefficient of 5-adic order j weight a+b+c+20j. Each difference lies in (X,Y,Z). Reduction of X^25 by (1+X)^25=1 never lowers weight. For 1≤i<25, binom(25,i) has order 2−v5(i) since all coefficients of (1+X)^24 equal (−1)^i mod 5 by dividing 1+X^25 by 1+X. Thus equality in weight occurs only for i=5. The same holds for Y, and all lower terms replacing Z^5 have weight at least 21. Reductions terminate, and terms of order ≥3 vanish. The largest basis weight is 24+24+4+40=92, hence every 93-fold product vanishes. On X^64 Y^24 Z^4 only two successive degree-5 replacements of X^25 keep weight 92. All other branches vanish by the upper bound. Their surviving coefficient binom(25,5)^2 is 25 times a unit on X^24Y^24Z^4. These 92 generating differences therefore fail to annihilate a point mass.",
+            "claim": "true",
+            "recalled": "yes"
+          }
+        },
+        "owner": "306e",
+        "prev": "00cff52e0cabdcdf246ac8dbd73ee931180bf061ddc08182a4e1bad135d35a5d",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T15:04:29.889067+00:00"
+      },
+      {
+        "answers": {
+          "3867": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "The triangular orientation is correct. Frobenius gives S(1+S)^q=S+S^r=1 on this sequence. For positive k=br+i with 0≤i≤q the division claim includes i=0 because N−k=(q−b)r+1 there. For i>q−b one has b<q and 2≤r+1−i≤b+1, so N−k=(q−b−1)r+(r+1−i) lies in the zero range. No need for minimal period.",
+            "source_or_search": "Friesen, Hamed, Lee and Theis, Fooling-sets and rank, European Journal of Combinatorics, https://arxiv.org/pdf/1208.2920v3#page=4, Eqs. (4)–(5), Lemma 4.2 and its following remark, Lemmas 4.3–4.6. Their prime p=2, r=p^t+1 and size r(r−1)+1 use the exact bilateral recurrence and matrix, including the matching lower rank, for all t≥1."
+          },
+          "9579": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "The weight comparison follows from v5(binomial(25,i))=2−v5(i) at every interior exponent and v5(binomial(5,i))=1. Equality requires i=5 in the period-25 relation. The two replacements on u^64 are forced at equal weight, with nonzero coefficient of order two. Triangular change from the translation basis is invertible over Z/125, including on the orbit of a point mass.",
+            "source_or_search": "Clark and Schauz, Functional degrees and arithmetic applications I, J. Algebra 608 (2022), https://arxiv.org/pdf/2201.02763v1#page=18, Theorem 4.9(c). The address group has p=5 and exponents (2,2,1), the target exponent is 5^3. Their largest functional degree over all maps is 24+24+4+2·4·5=92. Functional degree takes all mixed iterated translation differences, so the least universal vanishing order is one higher."
+          }
+        },
+        "owner": "306e",
+        "prev": "f91034a909678602fae69eb784e0fa81a3db01288798075770efc614349ac7fa",
+        "stage": "audit",
+        "utc": "2026-12-16T15:05:13.441123+00:00"
+      },
+      {
+        "answers": {
+          "3867": {
+            "relation": "same",
+            "witness": "At p=2, t≥3, their r=2^t+1, n=r(r−1)+1, initial data, recursion and difference indexing are identical here. Lemma 4.2 with its rank remark gives exactly r, and (6) on 1,…,n−1 is precisely the opposite-product condition. For t=3 both give size 73 and rank 9. There is no extra conclusion on the specified range."
+          },
+          "9579": {
+            "relation": "same",
+            "witness": "In the specified abelian p-group Theorem 4.9(c) gives maximum degree (25−1)+(25−1)+(5−1)+(3−1)(5−1)5=92. Degree 92 means every string of 93 differences is zero and some string of 92 is nonzero for a maximizing map. Conversely the asserted least universal order recovers this maximum, so the thresholds are equal."
+          }
+        },
+        "owner": "306e",
+        "prev": "491f8d05b9618c6c258b6cb490f02a2434f88fda79ddf52ea27d62bd5368c1c9",
+        "stage": "compare",
+        "utc": "2026-12-16T15:05:20.585571+00:00"
+      }
+    ],
+    "5251": [
+      {
+        "answers": {
+          "3385": {
+            "basis": "I remember the binary symmetric matrix Gram factorization theorem, with one extra column in the nonzero alternating case, and its use for graph subgraph complementation.",
+            "recognized": "yes"
+          },
+          "5779": {
+            "basis": "I recognize the odd-prime modular Oddtown problem with one exception per set, the almost Oddtown upper bound of twice the universe size minus four.",
+            "recognized": "yes"
+          }
+        },
+        "owner": "5251",
+        "prev": "48695b8d433df2c634c412cfdb9bc07f350ff5c546136843a513dc7a5a123578",
+        "stage": "recognize",
+        "utc": "2026-12-16T15:05:20.280174+00:00"
+      },
+      {
+        "answers": {
+          "3385": {
+            "argument": "For k moves take their incidence columns in X. The resulting off-diagonal is that of XX^t, so k≥r, and conversely every such factorization implements the moves. Work modulo the radical of a minimum-rank filling, so the induced nondegenerate bilinear form has dimension r. Split off unit lines orthogonally whenever a vector of norm 1 exists. A nonzero alternating remainder splits into hyperbolic planes by taking a nonzero vector, pairing to 1 by nondegeneracy and passing to the orthogonal complement, repeatedly. One unit line plus a hyperbolic plane is the standard binary dot product in dimension three, witnessed by 111 and the orthogonal pair-to-1 plane basis 110,011. Thus with any unit line, replacing one plane at a time gives the standard form in dimension r. If alternating, adjoin a unit line and do this in dimension r+1. Map the original coordinate vectors through the quotient and these isometries to obtain the rows of X. If only the alternating filling minimizes, k=r is impossible since all rows would be even and rank X≤r−1 (r>0).",
+            "claim": "true",
+            "recalled": "yes"
+          },
+          "5779": {
+            "argument": "The graph of exceptional pairs has components that are pairs or singletons. From each of g components take one vector u_i over the prime field. They are mutually orthogonal and have nonzero norms, so span a nondegenerate space of dimension g≤n. If m≥2n−3 then g≥n−1. For each of the m−g pairs its other vector has form a_i u_i+v_i with v_i in the common orthogonal complement of dimension n−g, since it is orthogonal to all other representatives. Each v_i is nonzero because distinct nonzero binary vectors cannot be proportional. Also v_i and v_j are orthogonal for different pairs by expansion. If g=n the complement is zero, impossible since m−g≥n−3>0. If g=n−1 the complement is a nondegenerate line, which cannot contain two mutually orthogonal nonzero vectors. But m−g≥n−2≥3. Both cases contradict the assumption.",
+            "claim": "true",
+            "recalled": "yes"
+          }
+        },
+        "owner": "5251",
+        "prev": "31eed027717b1d1332ccb9e2346bc68c515df0fad4bfdd862d93d7327924a3ea",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T15:05:39.086374+00:00"
+      },
+      {
+        "answers": {
+          "3385": {
+            "draft": "flaw",
+            "prior": "published",
+            "reason": "The claim about every split is false. Three disjoint edges have a minimum filling with each 2 by 2 block all ones (each block requires rank ≥1). The quotient is the standard 3-dimensional dot product. The vector 111 has norm one but its orthogonal complement is entirely alternating, since self-dot equals dot with 111. Retain a unit line to convert it together with each hyperbolic plane into three unit lines.",
+            "source_or_search": "Subgraph complementation and minimum rank, https://arxiv.org/pdf/2101.06180v4#page=11 Theorem 4.12 (i)–(iii), also Corollary 4.7 and Theorem 4.8. Nonempty is ensured by the off-diagonal one. Over the binary field fitting fixes all edge entries to one, leaves exactly the diagonal free, and subgraph complementations are precisely the moves."
+          },
+          "5779": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "Each block contributes rank at least one. When m>n a block must be singular and it must be a pair. The nontrivial linear combination of its two independent binary rows from a block kernel vector is nonzero and orthogonal to all rows. Thus V is proper by nondegeneracy on the ambient space. The Gram rank equals the rank of the form restricted to V, which loses at least one more dimension. For m≤n the bound holds since n≥5.",
+            "source_or_search": "Sudakov and Vieira, Two Remarks on Eventown and Oddtown Problems, SIAM J. Discrete Math. 32 (2018), Theorem 6 and §4.2, https://people.math.ethz.ch/~sudakovb/two-remarks-odd-even-town.pdf . Taking supports of distinct strings gives exactly a 1-defect p-oddtown. The prime-modulus theorem gives max(n,2n−4)=2n−4 here."
+          }
+        },
+        "owner": "5251",
+        "prev": "d7f2987831bd407383615610f6e14d8b7dd5b6e8cba76e9ad3d12ba1e1633003",
+        "stage": "audit",
+        "utc": "2026-12-16T15:06:10.522503+00:00"
+      },
+      {
+        "answers": {
+          "3385": {
+            "relation": "strict",
+            "witness": "For K3,3 the zero-diagonal rank is two. At rank at most two the restriction to any two left rows and two right columns is all ones. More decisively, for each vertex i choose another j on its side and distinct k,l on the other side. The minor on rows i,j,k and columns i,j,l is d_i+d_j, so all diagonals within each side agree. The three left rows restricted to left columns already have rank three if all three left entries are one, and likewise on the right. Thus only the zero filling minimizes. The claim forces three moves where the comparator allows two or three. Conversely two disjoint edges also have r=2 by the two blocks, with minimizing all-ones blocks, so two moves suffice. Alternating rank is even, preserving the odd case."
+          },
+          "5779": {
+            "relation": "strict",
+            "witness": "At n=9 and p=3 this forces at most 14 rather than 18. Indeed label eight coordinates by binary triples. For each of seven nonzero binary linear forms and each of the two values take its four-point fiber and add coordinate nine. Weights are 5, different forms meet in 2+1=3 points, and opposite fibers for a form meet only at coordinate nine. Thus the hypotheses hold and 14 is attained."
+          }
+        },
+        "owner": "5251",
+        "prev": "363a7a617ff0e6a2b509e800d3e31c8190b7d51d81223c706c6744090aa7ec90",
+        "stage": "compare",
+        "utc": "2026-12-16T15:06:27.017523+00:00"
+      }
+    ],
+    "7f81": [
+      {
+        "answers": {
+          "3385": {
+            "basis": "I remember the binary symmetric factorization criterion for subgraph complementation. A nonzero alternating matrix costs one extra column in a Gram factor, whereas a nonalternating one costs its rank.",
+            "recognized": "yes"
+          },
+          "7044": {
+            "basis": "I remember multiplicity versions of the almost-cover theorem on a cube, including characteristic-dependent formulas. I cannot recall the precise order-four characteristic-two bound or counterexample.",
+            "recognized": "unsure"
+          }
+        },
+        "owner": "7f81",
+        "prev": "48695b8d433df2c634c412cfdb9bc07f350ff5c546136843a513dc7a5a123578",
+        "stage": "recognize",
+        "utc": "2026-12-16T15:05:22.954544+00:00"
+      },
+      {
+        "answers": {
+          "3385": {
+            "argument": "A list of t subsets gives a binary matrix X with their indicators as columns. Its Gram product XX^T is exactly a diagonal completion and conversely any such factor gives moves. Hence t≥r. If this completion is alternating then every row lies in the even-weight subspace of dimension t−1, giving t≥rank+1 since t>0. For the upper bound split off the radical of a rank-r completion. An alternating nonsingular part decomposes into hyperbolic planes by taking vectors with pairing one and continuing on their orthogonal complement. Thus it is isometric to the even-weight subspace of F₂^(r+1), which is alternating and nonsingular because r is even and the perpendicular all-ones vector has odd weight. In the nonalternating case split off unit vectors until the remainder is alternating. A unit e orthogonal to a hyperbolic pair a,b makes e+a, e+b, e+a+b an orthonormal triple, so every plane can be consumed to obtain an orthonormal basis. Map the radical to zero and take the images of the original coordinate vectors as rows in either embedding. This costs r+1 or r respectively, giving the stated possibilities by choosing a minimum completion.",
+            "claim": "true",
+            "recalled": "yes"
+          },
+          "7044": {
+            "argument": "In F₂ put y_i=x_i²+x_i. Expand ∏_i(1+x_i+y_i+y_i²) formally treating y_i as independent. Keep exactly the terms of total y-degree at most three and substitute the given y_i, obtaining P. The full product after substitution is ∏_i(1+x_i⁴). At any vertex with v_i=1 the corresponding factor becomes the fourth power of the local increment, so the full product has no term of degree below four there. All discarded terms vanish to order at least four at every vertex since each y_i vanishes at each vertex. Thus P meets all required orders and P(0)=1. A retained term of total y-degree d uses at least ceil(d/2) distinct y positions, with no x factor from those positions. Its ordinary degree is at most n−ceil(d/2)+2d≤n+4 for d≤3. This gives a counterexample for every n≥5.",
+            "claim": "false",
+            "recalled": "no"
+          }
+        },
+        "owner": "7f81",
+        "prev": "1b092bba236fae8e2f6ccce7999777afe6806c64a9d4f70b08d90caa621aa1bb",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T15:05:45.427976+00:00"
+      },
+      {
+        "answers": {
+          "3385": {
+            "draft": "flaw",
+            "prior": "published",
+            "reason": "Splitting an arbitrary unit e can leave an alternating nonzero complement. The form [1] ⊥ H with H a hyperbolic plane already shows it, and occurs for a minimum filling on disjoint K₂ and K₂,₂ with both K₂ diagonal entries one, the others zero. The blocks have minima 1 and 2 since the latter has rank-two adjacency and cannot be a clique plus isolates. Splitting e from the first block in the quotient leaves H. Repair by using e+a, e+b, e+a+b for a hyperbolic pair a,b. The statement survives.",
+            "source_or_search": "Buchanan, Purcell and Rombach, Subgraph complementation and minimum rank, https://arxiv.org/pdf/2101.06180v4#page=11, Theorem 4.12(i)–(iii) with Corollary 4.7. Fitting a graph over F₂ fixes precisely the off-diagonal entries. Its subgraph complementation sets are the allowed moves, and the hypothesis is a graph with an edge, as here."
+          },
+          "7044": {
+            "draft": "flaw",
+            "prior": "inapplicable",
+            "reason": "The small root is z_i+z_i² modulo fourth order, with cubic coefficient zero. Taking F identically one makes every required cubic part vanish, since the cubic term of (r_i−1)F is F₃+z_i F₂+z_i² F₁. This is realized by the truncated product from reconstruction. No term tests F₀ in that comparison.",
+            "source_or_search": "Sauermann and Wigderson, Polynomials that vanish to high order on most of the hypercube, https://arxiv.org/pdf/2010.00077v2#page=19, pp. 18–19, discussion of positive characteristic after Theorem 1.3. They give a degree n+4 example in characteristic two for k=4, using exactly local monomial degree as order. Nonzero at zero in F₂ is one. Their real lower bound cannot be transferred."
+          }
+        },
+        "owner": "7f81",
+        "prev": "35ba34682865c879567a3f3d2735d76477854b810bae1f02f3ab2482c8594b1e",
+        "stage": "audit",
+        "utc": "2026-12-16T15:06:37.084614+00:00"
+      },
+      {
+        "answers": {
+          "3385": {
+            "relation": "strict",
+            "witness": "For K₃,₃ the zero diagonal has rank two. For any vertex i let j,m be its two shore mates and k,l distinct opposite vertices. Rows i,j,k against columns i,m,l give [d_i,0,1; 0,0,1; 1,1,0], determinant d_i. Thus every nonzero filling has rank at least three. The claim forces three moves, while the baseline at r=2 permits two or three. On two disjoint edges r is also two and the claim forces two by filling all diagonals with ones."
+          },
+          "7044": {
+            "relation": "fails",
+            "witness": "At n=5 the truncated product of reconstruction has value one at zero, order at least four elsewhere and degree at most 9, violating the proposed lower bound 10. Its degree is at least 5 by multilinear reduction, so the elementary baseline is intact."
+          }
+        },
+        "owner": "7f81",
+        "prev": "e253c37d79011e21001543451dece63689b887349770451aaf3cbbbf81f58ebb",
+        "stage": "compare",
+        "utc": "2026-12-16T15:06:51.813607+00:00"
+      }
+    ],
+    "9a1c": [
+      {
+        "answers": {
+          "5779": {
+            "basis": "I recognize the almost Oddtown setting and a rank argument, but do not recall the precise extremal claim over odd primes with these small dimensions.",
+            "recognized": "unsure"
+          },
+          "8915": {
+            "basis": "I recall a sharp n+2k−3 lower bound for covering the punctured Boolean cube with multiplicity k over characteristic zero, associated with Sauermann and Wigderson. I would need to check the n threshold.",
+            "recognized": "yes"
+          }
+        },
+        "owner": "9a1c",
+        "prev": "48695b8d433df2c634c412cfdb9bc07f350ff5c546136843a513dc7a5a123578",
+        "stage": "recognize",
+        "utc": "2026-12-16T15:04:21.901381+00:00"
+      },
+      {
+        "answers": {
+          "5779": {
+            "argument": "Identify the strings with vectors over F_p. Reorder the Gram matrix by the components of its nonzero off-diagonal graph. Each block has size one or two and rank at least one. For m strings the Gram rank r is at least m/2. If all blocks are nonsingular, m=r≤n≤2n−4. Otherwise a singular pair gives two linearly independent columns in the original vector family, since distinct nonzero binary strings cannot be proportional. A kernel vector of that Gram block gives a nonzero combination of the pair perpendicular to the whole family. Thus for the span U its radical D=U∩U^⊥ has dimension at least one. The ambient dot product is nondegenerate, so dim U≤n−dim D. The Gram rank is dim U−dim D by pulling the form back through the surjection onto U. Hence m≤2r≤2n−4. I cannot identify a remembered exact source at this stage.",
+            "claim": "true",
+            "recalled": "unsure"
+          },
+          "8915": {
+            "argument": "I recall the general sharp bound. For a direct proof here suppose deg P≤n+4. Put z_i=x_i²−x_i and express P as a sum of x^S A_S(z) over squarefree S, reducing x_i²=x_i+z_i. Each term satisfies |S|+2deg A_S≤n+4. Work over real z-polynomials modulo total degree ≥4. The two roots of x_i²−x_i=z_i are u_i=1+z_i−z_i²+2z_i³ and l_i=1−u_i. Their difference is a unit. At every root tuple involving any u_i, the reduced multilinear expression evaluates to zero, since the tuple is a nonzero binary point plus increments in the maximal ideal. At the all-l tuple the value F has constant term one. Multilinear interpolation over this ring therefore identifies the expression as A(z)∏(u_i−x_i) with A=F/∏(u_i−l_i). This interpolation is unique by the invertible two-point matrices. Write A_j for its degree j piece, A_0=1. Comparing the full-support x-coefficient forces A_3=0 since n+6 exceeds n+4. Omitting just i forces the cubic part of A u_i to vanish as n−1+6 exceeds n+4. Thus z_i A_2−z_i² A_1+2z_i³=0 in ordinary homogeneous degree three. Divide there by z_i and compare i and j to get A_1=2(z_i+z_j) for every distinct pair. Three indices contradict this over the reals.",
+            "claim": "true",
+            "recalled": "yes"
+          }
+        },
+        "owner": "9a1c",
+        "prev": "808fda991d616d20890ac96035e8a0d3068c7d638a7f8583a20d17ea7e5dc4ca",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T15:04:50.024536+00:00"
+      },
+      {
+        "answers": {
+          "5779": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "The singular block does give a nonzero vector. Distinct nonzero binary vectors cannot be proportional over the prime field. Its block relation extends by zero and is orthogonal to every row. Hence V is proper by ambient nondegeneracy. Restricting the form to V loses at least one more rank, and pulling back gives the Gram upper bound. The nonzero diagonal gives at least one rank per block, as required.",
+            "source_or_search": "Sudakov and Vieira, Two remarks on even and oddtown problems, https://arxiv.org/pdf/1610.07907v1#page=4 Theorem 6 and §4.2, published DOI 10.1137/16M1100666. Sets of one positions are precisely a 1-defect ℓ-oddtown for ℓ=p. The theorem gives max{n,2n−4}, equal to 2n−4 here, and even permits the prime two."
+          },
+          "8915": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "Each root difference has nonzero constant term, so interpolation is invertible over the truncated ring. At the all-small tuple the value has unit constant term and the same holds for the full-support coefficient up to sign. Multiplying by r_i−1 gives the stated other coefficient. Both cubic terms vanish by the weighted bound. Cancellation of z_i happens in an ordinary degree-three polynomial identity. It gives F₁=2(z_i+z_j)F₀ for every distinct pair, inconsistent for three indices.",
+            "source_or_search": "Sauermann and Wigderson, Polynomials that vanish to high order on most of the hypercube, https://arxiv.org/pdf/2010.00077v2#page=2 Theorem 1.3, published DOI 10.1112/jlms.12637. Take k=4. Their real-polynomial hypothesis n≥2k−3 is n≥5. The local expansion condition is multiplicity ≥4. Value one at zero implies their nonzero requirement, giving degree n+2k−3=n+5 as a lower bound."
+          }
+        },
+        "owner": "9a1c",
+        "prev": "1ae88820effe101928316a06cd1673e5528449bf1a1fb426025bb63361eb2ed8",
+        "stage": "audit",
+        "utc": "2026-12-16T15:05:37.249528+00:00"
+      },
+      {
+        "answers": {
+          "5779": {
+            "relation": "strict",
+            "witness": "Take p=3, n=9. The elementary estimate is 18, while the proved upper bound is 14, attainable. Label eight positions by F₂³ and include the ninth position in every support. For each of seven nonzero binary linear forms take its two four-point fibers, each enlarged by that ninth position. Weight is five, distinct forms give intersections of size three, and the two supports for one form intersect only in the ninth position. Exactly one partner per string has nonzero intersection modulo three."
+          },
+          "8915": {
+            "relation": "strict",
+            "witness": "At n=5 the multilinear estimate only says degree ≥5, leaving 5 through 9 unexcluded. The multiplicity result gives degree ≥10 on exactly those inputs. The class is nonempty, for instance ∏ᵢ(1−xᵢ)⁴ works. The upper example in Sauermann–Wigderson Theorem 1.3 also attains 10 after normalization at the origin."
+          }
+        },
+        "owner": "9a1c",
+        "prev": "129252713b2c03f9a06a47102d4889e3339c214a468944684fb8e4f60722873c",
+        "stage": "compare",
+        "utc": "2026-12-16T15:05:53.507836+00:00"
+      }
+    ],
+    "ca37": [
+      {
+        "answers": {
+          "9531": {
+            "basis": "I recognize the subject of higher order even intersections, but recall no result or counterexample with this deficit.",
+            "recognized": "no"
+          },
+          "9579": {
+            "basis": "I know nilpotence in modular group algebras, but recall no exact exponent or counterexample for this statement.",
+            "recognized": "no"
+          }
+        },
+        "owner": "ca37",
+        "prev": "48695b8d433df2c634c412cfdb9bc07f350ff5c546136843a513dc7a5a123578",
+        "stage": "recognize",
+        "utc": "2026-12-16T15:05:31.201930+00:00"
+      },
+      {
+        "answers": {
+          "9531": {
+            "argument": "Over F₂ let V be the span and W the span of all coordinatewise pair products from V. Repetition removes itself in a coordinatewise product. By multilinearity the parity functional on r products vanishes on V for r≤4, so W is self-orthogonal and dim W≤floor(n/2). Squares give V⊆W. Choose five witnesses of odd parity. For each of the ten pairs, dot with the product of the complementary triple. This annihilates V. On the ten pair products its values are the corresponding row of the identity matrix, since only the designated pair uses all five witnesses. Thus dim W−dim V≥10. The distinct strings number at most 2^dim V, as required.",
+            "claim": "true",
+            "recalled": "no"
+          },
+          "9579": {
+            "argument": "Identify the free table module with the regular module of the group ring over Z/125. Let a,b,c be the three basic translations minus 1. A basis is a^i b^j c^k for i,j<25 and k<5 by triangular change from the group basis. Every difference is in (a,b,c). Give a term with coefficient of 5-adic valuation v weight i+j+k+20v. Reduce a^25 using (1+a)^25=1 and likewise b. In −binom(25,i)a^i, 1≤i≤24, valuation is 2−v5(i), since binom(24,i−1) is a unit (mod 5 divide 1+X^25 by 1+X). Thus weight cannot decrease, and is unchanged only for i=5. Reducing c^5 strictly increases weight since its nonleading coefficients are multiples of 5. Nonzero reduced terms have weight at most 24+24+4+40=92. Thus every product of 93 differences vanishes. In a^64 b^24 c^4 the only surviving reductions must preserve weight, giving successively a-exponents 44 and 24 with final coefficient binom(25,5)^2, nonzero mod 125. Apply these 92 basic differences to the point mass at the identity to see sharpness.",
+            "claim": "true",
+            "recalled": "no"
+          }
+        },
+        "owner": "ca37",
+        "prev": "c241242ce2a6ed05d5f92ee0017d9017d662e6065e49b252693d69a7ca9695cd",
+        "stage": "reconstruct",
+        "utc": "2026-12-16T15:05:53.037803+00:00"
+      },
+      {
+        "answers": {
+          "9531": {
+            "draft": "flaw",
+            "prior": "published",
+            "reason": "The triples 123 and 145 have union all five and therefore dot product one despite not being complements. The Gram matrix in pair and complementary triple order is [0 I; I D] with D nonzero. It is still invertible (first block fixes the triple coefficients, then the second fixes the pair coefficients), so the dimension argument is repairable.",
+            "source_or_search": "[Sudakov and Vieira, Two remarks on even and oddtown problems, arXiv:1610.07907v1](https://arxiv.org/pdf/1610.07907v1#page=3), Theorem 3 p.3 and Lemma 14 p.8. The sets of one-positions form a strong 4-wise eventown failing 5-wise eventown, exactly the second assertion with deficit 2^4−4−2=10."
+          },
+          "9579": {
+            "draft": "valid",
+            "prior": "published",
+            "reason": "For 1≤i<25 the valuation of binom(25,i) is 2−v5(i), so weight preservation really is unique at 5. Weight larger than 92 vanishes after normal reduction. The equal-weight path ends with coefficient of valuation two on the basis element u^24 v^24 w^4, with no competing term. The impulse detects it by the regular action.",
+            "source_or_search": "[Clark and Schauz, Functional Degrees and Arithmetic Applications I, arXiv:2201.02763v1](https://arxiv.org/pdf/2201.02763v1#page=18), Theorem 4.9(c) p.18. Domain exponents (2,2,1) for p=5, codomain exponent 5^3. Maximum functional degree 24+24+4+(3−1)·4·5=92 counts the longest nonzero mixed difference, so guaranteed erasure starts at 93."
+          }
+        },
+        "owner": "ca37",
+        "prev": "566048df32b36a389be6d6cfb4b9b983dd7e41d18c0ab9e8e3bb840a2520ac9d",
+        "stage": "audit",
+        "utc": "2026-12-16T15:06:47.602659+00:00"
+      },
+      {
+        "answers": {
+          "9531": {
+            "relation": "same",
+            "witness": "The two predicates on the supports are identical. Theorem 3 at order 4 subtracts 16−4−2=10 from floor(n/2), exactly this bound for every n. For example at n=32 both give 64, attained by the affine Boolean functions on five variables (four or fewer tests intersect in even size, and the five coordinates meet once)."
+          },
+          "9579": {
+            "relation": "same",
+            "witness": "Mixed differences are precisely the steps counted by functional degree. Theorem 4.9(c) gives maximum surviving order (25−1)+(25−1)+(5−1)+2·4·5=92, making 93 the first guaranteed zero in both formulations."
+          }
+        },
+        "owner": "ca37",
+        "prev": "fa6824234d034c59fa790f26b030b398b7c4ab984d2e6e7a859fd1d6f61f2275",
+        "stage": "compare",
+        "utc": "2026-12-16T15:06:53.638062+00:00"
+      }
+    ]
+  },
+  "released": "2026-12-16T15:15:49.174145+00:00",
+  "seals": {
+    "0321": "a09523aba5154cfb26071f01bb6939ce3f7c3d1cc02ca686ab38fd20112e6c26",
+    "13ec": "de6944d99449bb00a33bfb755e8f4e826d6b58ef8bd626f094be4548fe48fba3",
+    "3033": "cd80871ab64b22e26bb391f858c2dd9c9d66302260f3c17d54078c74c8ae5a2a",
+    "306e": "4e216a477dc979122ff4db6b634ef518d944c35ab4a6207200bcf0c3eb6264ef",
+    "5251": "ee989495980cb1dd5173175a2a7e6d3c5dcea6ec5b44614e36b3d9828ff1bd6f",
+    "7f81": "1a1c98f7dc842ebcc9a6c9e407109f25e55b49bd062e134365c351ec0f04625e",
+    "9a1c": "f4543fcc89824f223e93610571715cbe02ed8465b5f071b8ddb940892d7790b3",
+    "ca37": "8486802b3f747d1410b389bb38568b7a146b70d57494474d98c9705c18978742"
+  }
+}
