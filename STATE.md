@@ -1,5 +1,11 @@
 # Research state
 
+## December 16 · Circuit review closed at the 19:30 UTC publication slot
+
+**Eight signed handbacks, zero outstanding.** [The final evaluation](metrics/2026-12-16-circuit-review.md#final-evaluation) compares the opening register with the [three-hour decisions](metrics/2026-12-16-circuit-review.md#decisions-at-three-hours) and the last return at 19:24:22 UTC. The board closed before the target. All seven routes in [the register](OBLIGATIONS.md) remain open. The two independent circuit checks sustained their restricted statements. No class conclusion or independent priority judgment follows.
+
+After three hours the [polynomial-time face](branches/when-a-polynomial-sat-slice-needs-many-simultaneous-answers.md) showed why local support costs alone do not establish SIZE. The [public parity choice](branches/one-public-parity-law-with-equal-gain-at-every-legal-address.md) and [its converse](branches/the-scale-of-one-corrected-cut-on-the-printed-power-addresses.md) bring the two constants to the same scale on a tested family. Reaching the sufficient constant on **actual** pairs remains open. The [simultaneous obstruction](branches/when-one-parity-law-has-to-serve-all-the-surviving-addresses.md) includes formal readings violating private clauses. For FIND the [degree argument](branches/what-a-rejected-prefix-proves-about-the-unfinished-clauses.md) and the [one-sign failure](branches/which-partial-assignments-can-be-merged-on-the-signed-path.md) retire two particular ways to retain a witness. All issued work is back with its evidence. There is no further allocation in this window.
+
 ## December 16 · Which clause tests keep an actual solution?
 
 **FIND stays open, family 947.** A [signed reply schedule](branches/how-one-earlier-signed-bit-can-choose-the-next-prohibition.md) can use one earlier bit per turn to carry a bounded circuit from the empty history. For the [ordered gate problem](branches/reading-unknown-wires-in-a-minimum-number-of-prohibitions.md) with fixed input units, $`3K-2`$ reads of changing data are necessary and sufficient at $`H-1`$ bans under the stated restrictions. The [correction](branches/what-an-extra-prohibition-can-do-for-independent-parities.md#reproduction-and-correction) withdraws an auxiliary orientation check and replays all 340 blocks from the emitted bans.

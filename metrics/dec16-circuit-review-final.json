@@ -1,0 +1,546 @@
+{
+  "run": "dec16-circuit-review",
+  "slot": "2026-12-16T19:30:00Z",
+  "opening_register": "9dcd5f281e25ff3804bb8d1503564e4dcaabcb00",
+  "opening_dispatch": "9a56c00bd0b4233137cb54e625c8ff91be135b13",
+  "opened_at": "2026-12-16T15:03:29Z",
+  "admissions_end": "2026-12-16T19:03:29Z",
+  "target": "2026-12-16T21:03:29Z",
+  "last_return": "2026-12-16T19:24:22Z",
+  "status_at_publication_check": "finished",
+  "outstanding": 0,
+  "unfinished_at_target": [],
+  "research_overrun_s": 0,
+  "headroom_at_last_return_s": 5947,
+  "target_basis": "All issued tickets closed before publication. The six-hour comparison carries forward that sealed set. No future observation is asserted.",
+  "hourly_reviewed": "2ce1336caa15b12c728bff7a70bdf1e311baed7c",
+  "previous_register": "a525a0a779bc53ef5d685307179c0f3450da0964",
+  "evidence_commit": "bea62671dc2f7dd7c5737c1563b2dd8221dcc080",
+  "evidence_commit_at": "2026-12-16T19:23:56Z",
+  "evidence_live_main_verified_at": "2026-12-16T19:34:51.673370Z",
+  "verified_signatures_after_dispatch": 284,
+  "comparison_at_three_hours": "metrics/dec16-circuit-review-three-hours.json",
+  "comparison_at_three_hours_sha256": "defdc2ea4c75303ad9226fa35b1cfcefc23efa480284c2c47f1f3922011a8abb",
+  "boundaries": [
+    {
+      "through": "2026-12-16T18:03:29Z",
+      "elapsed_s": 10800,
+      "protected_s": 71954,
+      "active": 4,
+      "done": 4,
+      "ready": 0,
+      "until_target_s": 10800,
+      "research_overrun_s": 0
+    },
+    {
+      "through": "2026-12-16T19:03:29Z",
+      "elapsed_s": 14400,
+      "protected_s": 81084,
+      "active": 2,
+      "done": 6,
+      "ready": 0,
+      "until_target_s": 7200,
+      "research_overrun_s": 0
+    },
+    {
+      "through": "2026-12-16T19:24:22Z",
+      "elapsed_s": 15653,
+      "protected_s": 83263,
+      "active": 0,
+      "done": 8,
+      "ready": 0,
+      "until_target_s": 5947,
+      "research_overrun_s": 0
+    },
+    {
+      "through": "2026-12-16T19:30:00Z",
+      "elapsed_s": 15991,
+      "protected_s": 83263,
+      "active": 0,
+      "done": 8,
+      "ready": 0,
+      "until_target_s": 5609,
+      "research_overrun_s": 0
+    },
+    {
+      "through": "2026-12-16T21:03:29Z",
+      "elapsed_s": 21600,
+      "protected_s": 83263,
+      "active": 0,
+      "done": 8,
+      "ready": 0,
+      "until_target_s": 0,
+      "research_overrun_s": 0
+    }
+  ],
+  "leases": [
+    {
+      "issue_revision": 1867,
+      "obligation": "SIZE",
+      "owner": "9a1c",
+      "session": "01a220bf-9a1c-7c00-9120-8dd56d529121",
+      "ticket": "charging-the-first-loss-of-support-in-shared-sat-circuits",
+      "verifies": null,
+      "epoch": 1,
+      "state": "done",
+      "claimed_at": "2026-12-16T15:03:59Z",
+      "closed_at": "2026-12-16T18:23:38Z",
+      "checkpoints": 20,
+      "max_update_gap_s": 932,
+      "protected_s": 11979,
+      "after_3h_s": 1209,
+      "after_cutoff_s": 0,
+      "before_target_s": 9591,
+      "three_hour_disposition": "continue",
+      "final_disposition": "park after the polynomial-time face test",
+      "first_checkpoint_through_calibration_receipt_s": 121,
+      "first_to_last_seal_s": 91.606,
+      "estimated_active_minutes_range": [
+        184,
+        184
+      ],
+      "estimated_prior_minutes_range": [
+        16,
+        16
+      ],
+      "estimated_longest_minutes": 42,
+      "last_note_sha256": "4f81e2ff1331ab3beca4bba01bc2c70f14215f19aeb6932095206aa0557ca087",
+      "return_evidence": {
+        "commit": "f4dc6c831ced58a6524175fdfd1e0b2169e97c69",
+        "signed_at_utc": "2026-12-16T18:23:20Z"
+      }
+    },
+    {
+      "issue_revision": 1868,
+      "obligation": "CLOCK",
+      "owner": "ca37",
+      "session": "01a22606-ca37-78a3-bbed-5260d5c8e004",
+      "ticket": "exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+      "verifies": null,
+      "epoch": 1,
+      "state": "done",
+      "claimed_at": "2026-12-16T15:05:11Z",
+      "closed_at": "2026-12-16T17:48:19Z",
+      "checkpoints": 15,
+      "max_update_gap_s": 967,
+      "protected_s": 9788,
+      "after_3h_s": 0,
+      "after_cutoff_s": 0,
+      "before_target_s": 11710,
+      "three_hour_disposition": "park",
+      "final_disposition": "park selected clock tests after verification",
+      "first_checkpoint_through_calibration_receipt_s": 103,
+      "first_to_last_seal_s": 82.436,
+      "estimated_active_minutes_range": [
+        151,
+        157
+      ],
+      "estimated_prior_minutes_range": [
+        13,
+        18
+      ],
+      "estimated_longest_minutes": 54,
+      "last_note_sha256": "47f0ed0c864f10df622b6cb52f909b58b8055b06d03d66d5a4ef46c91c5bf57f",
+      "return_evidence": {
+        "commit": "77e577c4dbb13ba47c5afe3daf67717accf7d771",
+        "signed_at_utc": "2026-12-16T17:47:13Z"
+      }
+    },
+    {
+      "issue_revision": 1869,
+      "obligation": "MISS",
+      "owner": "7f81",
+      "session": "01a220c1-7f81-7e53-bbbe-9dac62106c29",
+      "ticket": "forcing-one-public-disagreement-against-direct-search",
+      "verifies": null,
+      "epoch": 1,
+      "state": "done",
+      "claimed_at": "2026-12-16T15:05:12Z",
+      "closed_at": "2026-12-16T17:48:23Z",
+      "checkpoints": 12,
+      "max_update_gap_s": 1103,
+      "protected_s": 9791,
+      "after_3h_s": 0,
+      "after_cutoff_s": 0,
+      "before_target_s": 11706,
+      "three_hour_disposition": "park",
+      "final_disposition": "park the exhausted public checker",
+      "first_checkpoint_through_calibration_receipt_s": 105,
+      "first_to_last_seal_s": 88.859,
+      "estimated_active_minutes_range": [
+        150,
+        156
+      ],
+      "estimated_prior_minutes_range": [
+        14,
+        17
+      ],
+      "estimated_longest_minutes": null,
+      "last_note_sha256": "c5f8e207d3fb723d05334bf164b90879e00afe5d4d07c950215fc1e91acfae35",
+      "return_evidence": {
+        "commit": "e5e00350a620d827adbc6cfad9b4a93ad9fc6c59",
+        "signed_at_utc": "2026-12-16T17:45:47Z"
+      }
+    },
+    {
+      "issue_revision": 1870,
+      "obligation": "FIND",
+      "owner": "13ec",
+      "session": "01a220c1-13ec-7c40-9979-224b412e4bde",
+      "ticket": "choosing-a-live-prohibition-on-the-actual-signed-history",
+      "verifies": null,
+      "epoch": 1,
+      "state": "done",
+      "claimed_at": "2026-12-16T15:03:50Z",
+      "closed_at": "2026-12-16T19:24:22Z",
+      "checkpoints": 24,
+      "max_update_gap_s": 1071,
+      "protected_s": 15632,
+      "after_3h_s": 4853,
+      "after_cutoff_s": 1253,
+      "before_target_s": 5947,
+      "three_hour_disposition": "continue",
+      "final_disposition": "park ordered bases and maximal domains",
+      "first_checkpoint_through_calibration_receipt_s": 79,
+      "first_to_last_seal_s": 59.479,
+      "estimated_active_minutes_range": [
+        231,
+        238
+      ],
+      "estimated_prior_minutes_range": [
+        15,
+        20
+      ],
+      "estimated_longest_minutes": 46,
+      "last_note_sha256": "d559d3f00b46997e720770f12c6d3d7b34b95dd57d515a03b90fcb9bae370789",
+      "return_evidence": {
+        "commit": "bea62671dc2f7dd7c5737c1563b2dd8221dcc080",
+        "signed_at_utc": "2026-12-16T19:23:56Z"
+      }
+    },
+    {
+      "issue_revision": 1871,
+      "obligation": "BIAS",
+      "owner": "306e",
+      "session": "01a220c1-306e-71f0-a6c8-42c534d127f1",
+      "ticket": "paying-for-a-corrected-cut-beyond-small-address-rank",
+      "verifies": null,
+      "epoch": 1,
+      "state": "done",
+      "claimed_at": "2026-12-16T15:03:55Z",
+      "closed_at": "2026-12-16T19:18:55Z",
+      "checkpoints": 25,
+      "max_update_gap_s": 1031,
+      "protected_s": 15300,
+      "after_3h_s": 4526,
+      "after_cutoff_s": 926,
+      "before_target_s": 6274,
+      "three_hour_disposition": "continue",
+      "final_disposition": "finish the restricted comparison and park simultaneous improvement",
+      "first_checkpoint_through_calibration_receipt_s": 91,
+      "first_to_last_seal_s": 72.752,
+      "estimated_active_minutes_range": [
+        231,
+        235
+      ],
+      "estimated_prior_minutes_range": [
+        19,
+        19
+      ],
+      "estimated_longest_minutes": 38,
+      "last_note_sha256": "4e6ee9c347a404904e099243fe6dc5e4c4e7c9c3e961e280cb9ac9d0f6893dfe",
+      "return_evidence": {
+        "commit": "1d007af455af5099a37a1c640deb6a38734d889b",
+        "signed_at_utc": "2026-12-16T19:18:00Z"
+      }
+    },
+    {
+      "issue_revision": 1872,
+      "obligation": "QBIAS",
+      "owner": "5251",
+      "session": "01a220c1-5251-7ff2-aa12-8322b794c699",
+      "ticket": "recovering-the-forced-sign-on-hidden-four-site-products",
+      "verifies": null,
+      "epoch": 1,
+      "state": "done",
+      "claimed_at": "2026-12-16T15:05:03Z",
+      "closed_at": "2026-12-16T18:15:30Z",
+      "checkpoints": 22,
+      "max_update_gap_s": 913,
+      "protected_s": 11427,
+      "after_3h_s": 721,
+      "after_cutoff_s": 0,
+      "before_target_s": 10079,
+      "three_hour_disposition": "verify",
+      "final_disposition": "verification complete on the packed interface",
+      "first_checkpoint_through_calibration_receipt_s": 84,
+      "first_to_last_seal_s": 66.737,
+      "estimated_active_minutes_range": [
+        162,
+        166
+      ],
+      "estimated_prior_minutes_range": [
+        18,
+        20
+      ],
+      "estimated_longest_minutes": 58,
+      "last_note_sha256": "6a0b8b47ea1df08e920c08f52c7a1742fa58da06c381fd673fa1b6f2f146c6d2",
+      "return_evidence": {
+        "commit": "f932d508d0be4722647d3a09d1fb5f267e6d082d",
+        "signed_at_utc": "2026-12-16T18:15:08Z"
+      }
+    },
+    {
+      "issue_revision": 1873,
+      "obligation": "SIZE",
+      "owner": "3033",
+      "session": "01a222cb-3033-7a80-bbcd-68e379e5798f",
+      "ticket": "checking-the-exact-gate-and-depth-cost-of-lost-support",
+      "verifies": "supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+      "epoch": 1,
+      "state": "done",
+      "claimed_at": "2026-12-16T15:03:50Z",
+      "closed_at": "2026-12-16T16:19:32Z",
+      "checkpoints": 9,
+      "max_update_gap_s": 924,
+      "protected_s": 4542,
+      "after_3h_s": 0,
+      "after_cutoff_s": 0,
+      "before_target_s": 17037,
+      "three_hour_disposition": "verify",
+      "final_disposition": "review complete for separate budgets and fixed-table size",
+      "first_checkpoint_through_calibration_receipt_s": 90,
+      "first_to_last_seal_s": 71.985,
+      "estimated_active_minutes_range": [
+        59,
+        60
+      ],
+      "estimated_prior_minutes_range": [
+        9,
+        9
+      ],
+      "estimated_longest_minutes": 38,
+      "last_note_sha256": "43eefc1b2df5a0b62b572729d9ed41e4197223d8868e32f63cae559ca409e011",
+      "return_evidence": {
+        "commit": "664bdfad9e961bd24ae14fb753b5cc23959ab063",
+        "signed_at_utc": "2026-12-16T16:18:58Z"
+      }
+    },
+    {
+      "issue_revision": 1874,
+      "obligation": "SIZE",
+      "owner": "0321",
+      "session": "01a270b3-0321-7ea1-b1ec-ffc6d40a3565",
+      "ticket": "checking-the-sharp-dimension-of-a-unique-sat-section",
+      "verifies": "supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+      "epoch": 1,
+      "state": "done",
+      "claimed_at": "2026-12-16T15:03:55Z",
+      "closed_at": "2026-12-16T16:23:59Z",
+      "checkpoints": 26,
+      "max_update_gap_s": 499,
+      "protected_s": 4804,
+      "after_3h_s": 0,
+      "after_cutoff_s": 0,
+      "before_target_s": 16770,
+      "three_hour_disposition": "verify",
+      "final_disposition": "review complete for the section theorem",
+      "first_checkpoint_through_calibration_receipt_s": 86,
+      "first_to_last_seal_s": 68.106,
+      "estimated_active_minutes_range": [
+        73,
+        73
+      ],
+      "estimated_prior_minutes_range": [
+        8,
+        8
+      ],
+      "estimated_longest_minutes": 38,
+      "last_note_sha256": "9b36be796dbdf0014a2ecc32c2ec33e460cf25d6b1c39d5253389c4d146b0c59",
+      "return_evidence": {
+        "commit": "d16587b434c43092642a0f5bec14d943838b69ca",
+        "signed_at_utc": "2026-12-16T16:23:12Z"
+      }
+    }
+  ],
+  "capacity": {
+    "admission seconds": "14400",
+    "admitted": "8",
+    "outstanding": "0",
+    "administrative corrections": "0",
+    "research closed including any coordinator": "8",
+    "coordinator research excluded below": "0",
+    "closing owners": "8",
+    "research closed by these owners": "8",
+    "checkpoints on their closed tickets": "153",
+    "linked checks": "2",
+    "largest linked count by one owner": "1",
+    "single-claim closed tickets": "8",
+    "median claim to close seconds": "10609.0",
+    "longest claim to close seconds": "15632",
+    "at least three hours claim to close": "4",
+    "median gap between single-claim tickets in seconds": "None",
+    "last return past cutoff seconds including coordinator": "1253"
+  },
+  "calibration_grade_commit": "14184a43e8c6589d2bbeae2634aec90927b0dacd",
+  "calibration_score_commit": "da5326c37098cfc577cc504df179f8fa7fb6c7b4",
+  "calibration_score_sha256": "a9d4d88510f32cd9f7184e5f02f60498295e7c5058b1fba8956c21238135e58c",
+  "calibration_receipts_matched": 8,
+  "preselected": "CLOCK",
+  "calibration_recognition": {
+    "unsure": 5,
+    "yes": 7,
+    "no": 4
+  },
+  "calibration_later_recall": {
+    "unsure": 2,
+    "yes": 8,
+    "no": 6
+  },
+  "linked_reviews": [
+    {
+      "owner": "3033",
+      "evidence": "0656f9c2a52f73f7f8e3f94046b3ac39e3210603",
+      "evidence_at": "2026-12-16T05:50:56Z",
+      "independent_lock": "bc40e0d00ad264823d05f4b7f003f5e589dc6731",
+      "locked_at": "2026-12-16T15:17:34Z",
+      "signed_verdict": "6df6fb82a70ab9501c7fabb54596be6c36ba922e",
+      "verdict_at": "2026-12-16T16:03:09Z",
+      "elapsed_from_evidence_s": 36733,
+      "elapsed_from_claim_s": 3559,
+      "priority": "unresolved",
+      "verdict": "sustained within scope"
+    },
+    {
+      "owner": "0321",
+      "evidence": "43a84e787259c6c036c1cdd9dcfc35825ccfb652",
+      "evidence_at": "2026-12-16T07:26:34Z",
+      "independent_lock": "bbbceb41dab6b1bff01b9abaaad92eef3fa715d6",
+      "locked_at": "2026-12-16T15:20:53Z",
+      "signed_verdict": "692e37eec3c515651c263f7351afde54fc7d689e",
+      "verdict_at": "2026-12-16T16:20:53Z",
+      "elapsed_from_evidence_s": 32059,
+      "elapsed_from_claim_s": 4618,
+      "priority": "unresolved",
+      "verdict": "sustained within scope"
+    }
+  ],
+  "pending_commissioned_reviews": 0,
+  "search_receipt": "metrics/search-checkpoints/rebuilds/2026-12-16T193000Z.json",
+  "report": "metrics/2026-12-16-circuit-review.md",
+  "register_blob": "423170527f326b3279bda014487bc006e945a957",
+  "register_comparison": [
+    "SIZE evidence changed at the same status",
+    "CLOCK evidence changed at the same status",
+    "MISS evidence changed at the same status",
+    "FIND evidence changed at the same status",
+    "BIAS evidence changed at the same status",
+    "QBIAS evidence changed at the same status",
+    "Added claim BATCH (argued)",
+    "primary  circuits  SIZE [open]",
+    "primary  uniform  CLOCK [open]",
+    "primary  public  MISS [open], EXACT [argued]",
+    "primary  search  FIND [open]",
+    "primary  randomized  BIAS [open], REMOVE [open]",
+    "conditional  classical-hypothesis  BIAS [open], PBQP [external]",
+    "conditional  quantum-hypothesis  QBIAS [open], QEXTRACT [argued], PBQP [external]",
+    "outside routes  BATCH [argued]",
+    "outside routes  CALLER [reviewed]",
+    "outside routes  CENTER [refuted]",
+    "outside routes  CUT [reviewed]",
+    "outside routes  FOUR [argued]",
+    "outside routes  MIXED [argued]",
+    "outside routes  NAMES [reviewed]"
+  ],
+  "last_hourly_comparison": [
+    "FIND evidence changed at the same status",
+    "BIAS evidence changed at the same status",
+    "primary  circuits  SIZE [open]",
+    "primary  uniform  CLOCK [open]",
+    "primary  public  MISS [open], EXACT [argued]",
+    "primary  search  FIND [open]",
+    "primary  randomized  BIAS [open], REMOVE [open]",
+    "conditional  classical-hypothesis  BIAS [open], PBQP [external]",
+    "conditional  quantum-hypothesis  QBIAS [open], QEXTRACT [argued], PBQP [external]",
+    "outside routes  BATCH [argued]",
+    "outside routes  CALLER [reviewed]",
+    "outside routes  CENTER [refuted]",
+    "outside routes  CUT [reviewed]",
+    "outside routes  FOUR [argued]",
+    "outside routes  MIXED [argued]",
+    "outside routes  NAMES [reviewed]"
+  ],
+  "complete_new_routes": 0,
+  "calibration_response_count": 16,
+  "review_replays": {
+    "archive": "bea62671dc2f7dd7c5737c1563b2dd8221dcc080",
+    "links": {
+      "nodes": 64,
+      "links": 287,
+      "signed_revisions": 49,
+      "evidence_paths": 251,
+      "other_refs": [],
+      "unassigned": [
+        "metrics/2026-12-16-circuit-review.md",
+        "metrics/proof-reviews.md"
+      ],
+      "files_changed": 249,
+      "missing_from_new_nodes": [],
+      "missing_from_catalogue": []
+    },
+    "lean_version": "4.19.0",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "trust": 0,
+    "modules": [
+      "BoundingTheDegreeOfAnUnfinishedSplit",
+      "CompressedLegalChanges",
+      "CorrectedCutsOnLightSections",
+      "OneOrbitBoundForAllPublicCuts",
+      "PricingAnUnfinishedClauseSplit",
+      "RepairingAllPublicParityCorrelations",
+      "TheTwoSidesOfAHiddenParity"
+    ],
+    "axiom_reports": 17,
+    "component_checks_only": true,
+    "python": [
+      {
+        "path": "experiments/distinguishing_diagonal_masks_from_a_correction_on_the_eight_signed_changes.py",
+        "at": "d224d6cc84b20ecbe217447e44caff2a7b287850",
+        "result": "passed"
+      },
+      {
+        "path": "experiments/changing_a_single_guard_while_keeping_the_same_unique_word.py",
+        "at": "17027e53db8828997f8cc123a82234467652593b",
+        "result": "passed"
+      },
+      {
+        "path": "experiments/testing_one_redundant_clause_on_the_current_signed_history.py",
+        "at": "df26dd6f70646684ae9f28ed863c3f09097f85a4",
+        "result": "passed"
+      },
+      {
+        "path": "experiments/testing_the_active_choice_against_a_hidden_pigeon_collision.py",
+        "at": "9c1db7d36f18f074964712b27aac3f1a894fef9f",
+        "result": "passed"
+      }
+    ],
+    "tree_check": "bea62671dc2f · 2861 decisions · 12083 research commits · 0 newly indexed",
+    "catalogue_check": "19,337 records verified across 225 catalogue pages."
+  },
+  "search_manifest": "metrics/search-checkpoints/4c9c60c7303ce492110f85d72c5a6c3d496262fed3236f0501d0257b57d08c2c-lean-bm25.json",
+  "active_minutes_estimate": [
+    1241,
+    1269
+  ],
+  "prior_search_minutes_estimate": [
+    112,
+    127
+  ],
+  "supervisor_active_minutes": null,
+  "after_three_hours_s": 11309,
+  "after_admissions_s": 2179,
+  "protected_s": 83263,
+  "calibration_intervals_s": 759,
+  "no_successors": true,
+  "verification_basis": "Signed return commits precede the board closures. Owner verification was reported by return. Exact per-owner remote readback times are unknown. The evidence revision was checked separately."
+}

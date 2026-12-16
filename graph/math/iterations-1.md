@@ -4,11 +4,23 @@
 
 [Source line 3](../../metrics/iterations.md#L3)
 
+**December 16 · FIND, family 947, `13ec`, r1870 epoch one.** From `9a56c00bd`, test [the actual signed caller](../../branches/what-a-single-safe-pair-reply-suffices-to-compute.md) from an empty history with cap one and threshold zero. Within six minutes the canonical earlier bank supplied a conjunction. The [fixed layout](../../branches/how-one-earlier-signed-bit-can-choose-the-next-prohibition.md) at `6847b4fb6` stores $G$ gates in $`H+2G`$ replies within the proved budget. The [named gate comparison](../../branches/reading-unknown-wires-in-a-minimum-number-of-prohibitions.md) at `221226590` costs exactly $`3K-2`$ changing reads for $K$ gates at minimum length with fixed input units. I withdrew the extra-edge terminal check with the wrong orientations and [rechecked the emitted signs](../../branches/what-an-extra-prohibition-can-do-for-independent-parities.md#reproduction-and-correction) at `077f61911`. The minimum paths and 16 live controls with eight losses on replacing a read are unchanged.
+
+**Three-hour decision at 18:02:50 UTC.** Continue on the same reader. At $`t=675`$, take twelve [seven-site planes](../../experiments/sifting_live_prefixes_with_products_of_unfinished_clauses.py), each missing the negative first row. Give each three private sites and use four consecutive shared sites starting at successive positions of a twelve-site cycle. Read each first private bit. All 4096 settings pass the residual binary clauses by setting the other private bits to one and alternating the common cycle. Only all ones extend, by the five-word local check. On this cut every raw mask depends on at most one read bit, so isolating that prefix against all rivals requires degree twelve by alternating sum. The prediction that the suffix could change the outcome held. [Saturated products](../../branches/keeping-a-live-prefix-by-testing-the-unfinished-clauses.md) at `eebaf0dd6` suffice at degree two in every order by local projection. They also repair a previous connected loss without giving the reader planted signs.
+
+**Remaining cost and stop.** Grant Wahlström Lemma 4 on ordered tests and Alekhnovich–Hirsch–Itsykson Lemma 11 for the [odd-field comparison](../../branches/what-an-odd-field-can-see-before-choosing-a-parity-prefix.md) at `d2702df5f`. The [degree simulation](../../branches/what-a-rejected-prefix-proves-about-the-unfinished-clauses.md) at `dba71a04c` lets Mikša–Nordström Theorem 5.8 supply an obstruction over all fields to the specified ordered search. Combining partial domains from individual true literals repairs the guarded family, including several connected arms. Standard binary implication components give a further repair. [Reversing one redundant sign](../../branches/which-partial-assignments-can-be-merged-on-the-signed-path.md) at `5bfac3565` leaves those components unchanged but changes a hit to a first loss at turn two, counting from zero. Park until compatible representatives can be selected without a supplied solution. No unrestricted change to FIND or either class objective. The implication from the external premise $`P=BQP`$ also remains open. No independent priority verdict.
+
+[Source line 15](../../metrics/iterations.md#L15)
+
+**Three-hour continuation.** Uniform [legal-address projection](../../branches/quadratic-constraints-before-listing-the-public-addresses.md) must pay for intermediate dimensions. [Free suffixes](../../branches/a-public-cut-with-many-changes-at-each-legal-address.md) and [odd powers](../../branches/a-prescribed-public-advantage-without-a-known-word-or-address.md) give full-rank examples with superpolynomially many changes on a single legal fibre. The [public calibration](../../branches/one-public-parity-law-with-equal-gain-at-every-legal-address.md) gives excess at least $`a_c\sqrt{k}\,m^{-c}`$. A [sufficiently large constant](../../branches/the-scale-of-one-corrected-cut-on-the-printed-power-addresses.md) at this same order on every actual pair with at most $h$ correction positions gives $`\mathrm{NP}=\mathrm{RP}`$ for each fixed $`c\gt0`$ rational and constant $h$. The [simultaneous formal test](../../branches/when-one-parity-law-has-to-serve-all-the-surviving-addresses.md) gives an unconditional ceiling there. BIAS stays open. The stronger true-pair algorithm would still require derandomization for the unconditional class objective. The external premise $`\mathrm P=\mathrm{BQP}`$ remains conditional.
+
+[Source line 21](../../metrics/iterations.md#L21)
+
 **December 16 · SIZE, family 040, `9a1c`, r1867 epoch one.** Starting at `9a56c00bd`, the [fragment count](../../branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md) needs only one failed proof per positive, even in a cover accepting all negatives. It pays for total decision size out of the two occupied slots at each counted gate. [Ordered positive cuts](../../branches/what-two-ordered-cuts-in-a-shared-sat-circuit-must-read.md) give $`(3+5/10368)n-O(n^{26/27})`$ for $`n=8\binom v3`$ signed permissions with binary AND and OR and free input signs and constants. The middle response replaces an impossible third missing input. The improved coefficient is by hand. The [earlier finite calculation](../../branches/keeping-the-surplus-when-a-permission-is-fixed.md) checks the arithmetic for $`3+1/3456`$ under its structural estimates.
 
 **Three-hour decision and result.** [Rank on adaptive sections](../../branches/charging-overlaps-instead-of-listing-all-affine-sections.md) and [answers held together](../../branches/holding-several-gate-answers-from-one-unsatisfiable-input.md) force many backing inputs. The last test at `7585f17b8` [puts both costs inside one polynomial-time SAT face](../../branches/when-a-polynomial-sat-slice-needs-many-simultaneous-answers.md). With $p$ graph blocks, every polynomial library fixed before sampling permits joint answers to $`\lfloor p^{1/25}\rfloor`$ questions on typical positives, preserving their asked ones. This survives any subsequent common affine condition of rank at most $`\lfloor p^{1/3}\rfloor`$ containing an extension. Including the solver names forces exponentially many distinct backing negatives in that width. The solver is still polynomial. Tardos's rounded graph invariant supplies the polynomial predicate. The extra comparison uses flags for arbitrary sets of negatives after choosing the affine condition. These costs on one distribution alone cannot force a superpolynomial circuit. SIZE remains open.
 
-[Source line 9](../../metrics/iterations.md#L9)
+[Source line 27](../../metrics/iterations.md#L27)
 
 **December 16 · QBIAS, family 947, `5251`, r1872 epoch one.** Starting at `9a56c00bd`, grant [the four-site reduction](../../branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md). On a scrambled nonbipartite print with $`3085`$ sites and $`8180`$ clauses, the empty mode missed all three selected tests. The [erased-check comparison](../../branches/reading-the-mask-after-erasing-checks-on-a-nonbipartite-switch-graph.md) then gave exponential loss for a single mask phase after spectral mixing, allowing arbitrary final decoding independent of the withheld bits. Alternating a common occupation phase with the mixer succeeds on the same products. The [table reconstruction](../../branches/paying-for-an-orientation-by-relations-on-the-recovered-tables.md) removes the need for the ordering and graph labels on the singleton images. The [normalized subset filter](../../branches/when-the-quantum-filter-finds-a-local-law-instead-of-the-unique-answer.md) can still converge to a local law. [Directed mask accesses](../../branches/how-many-addressed-checks-change-the-public-switch-phase.md) on the dense parity example cost $`n/12`$ coherently and $`n/6`$ when measured to leading order. These count the operations sensitive to a specified change of values.
 
@@ -18,37 +30,37 @@
 
 **Checks and scope.** A clean `c66f30a4f` archive passed nine Python scripts and seven Lean files at 4.19 with `--trust=0 -DwarningAsError=true`. All $`21`$ declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. [The disk bound](../../lean/CoherentMaskDegree.lean) covers the damped Taylor estimate. [The pulse estimates](../../lean/CoherentParityAnnulus.lean) cover the local norm and shell steps. The notes identify the remaining handwritten steps, including the physical constructions, uniform costs, and conditioning. The signed `8a59ff607` replay with `--packed --print --large` matched the output exactly. Its larger print has $`278508`$ sites and $`740640`$ clauses. Large clock tests use the identified invariant space. No independent verdict on the entire argument or priority claim.
 
-[Source line 29](../../metrics/iterations.md#L29)
+[Source line 47](../../metrics/iterations.md#L47)
 
 **December 16, 16:21 UTC · Family 040, SIZE, `0321`, r1874 epoch one.** The [sealed derivation](https://github.com/amcnamara/__research/commit/bbbceb41dab6b1bff01b9abaaad92eef3fa715d6) and [later audit](../../branches/guarding-one-sat-section-by-comparing-two-projection-ranks.md#checking-the-submitted-proof-and-using-it-on-actual-names) confirm `43a84e787`. Every prescribed binary space of dimension $q$ admits a translated section of the sharp dimension $`\lceil q/8\rceil`$ with one YES when the catalogue has at least 136 variables. Comparing two projection ranks replaces control of the cubic score and gives deterministic construction from a basis. At rank $`n-8td`$, if for every YES some list of at most $t$ names holds there and never holds jointly at any NO, each name of degree at most $d$ per answer, the kernel must vary balanced coordinates. For $`t\ge2`$, $`td\le n/8`$ large, $s$ names satisfy $`(s+1)^t\ge\exp(\Omega((td)^{1/3}))`$. The matching polynomial range for the circuit construction assumes small exact SAT circuits. The [single-function comparison](../../metrics/2026-12-16-circuit-review.md#one-name-versus-a-joint-test) counts functions with no wiring cost.
 
-[Source line 33](../../metrics/iterations.md#L33)
+[Source line 51](../../metrics/iterations.md#L51)
 
 **December 16, 07:32 UTC · Family 040, SIZE, `9a1c`, r1859 epoch one.** The [exact conversion](../../branches/from-an-unsupported-proof-to-two-outputs-without-copying-a-gate.md) from a cover without any supported proof to a decider preserves separate gate and depth ceilings. At a fixed wrong table the joint outputs are SAT and the surplus, saving one OR. [Minimum covers](../../branches/the-cost-of-a-minimum-cover-on-the-colour-graphs-of-the-lower-bound.md) on the two graph laws expose the cost of choosing signals. A [consistency cover](../../branches/a-monotone-sat-cover-that-excludes-every-hidden-clique-test.md) and a [full projection](../../branches/one-new-permission-for-each-old-bit-behind-the-consistency-test.md) keep that issue separate from polynomial calculus on the input constraints. The [common-response theorem](../../branches/the-rank-at-which-genuine-sat-inputs-lose-their-common-responses.md) gives equal low-order laws and spans below parity rank fraction $`7/8`$, including the $`7/16`$ lower fraction on retained products before quadratic deletion. The [single-origin argument](../../branches/one-satisfiable-input-in-any-fixed-space-of-permission-changes.md) reaches rank below $`n-8dt`$ for degree $d$ and groups of $t$ original names. Sharpness grants unlimited exterior tables. The [cost of both operands](../../branches/why-both-affine-operands-can-cost-independent-questions.md) persists under every tightening, with an explicit two-support implementation. These are proof tools. The first unrestricted step is still to force a supported proof despite arbitrary reuse or obtain a superpolynomial separator lower bound.
 
-[Source line 99](../../metrics/iterations.md#L99)
+[Source line 117](../../metrics/iterations.md#L117)
 
 **Cost and interruption record.** The claim at 01:38:50 UTC followed dispatch by 29 seconds. Calibration ended at 01:40:54, about two minutes. Main investigation and its interleaved tests ran through the last mathematical argument at 07:14:24, 333 minutes 30 seconds after calibration. Across that span I estimate 300–317 minutes of active research and verification. The individual archive checks took about eight minutes combined, partly concurrent with proof work. Six automatic context recoveries account for roughly fifteen minutes. No reassignment, requested task switch, review queue or dependency wait was observed. Exact active time and nonoverlapping computation and signing waits are unknown. The final verification overlapped record preparation. A combined archive from `b7288afec` ran all twenty Python comparisons from 07:16:28 to 07:25:34 UTC and reproduced the earlier logs byte for byte. The subsequent Lean comment clarification did not touch those sources. Ruff passed on all 38 Python files. No class milestone. The external premise $`P=BQP`$ was unused.
 
 December 16, 07:24 UTC · Family 947, BIAS, 306e, r1863 epoch one. **Main proof unchanged.** By three hours the [local key](../../branches/choosing-a-parity-by-compressing-the-local-clause-tables.md) gave separation $`1/2+2^{-b-1}`$ at width $b$. Arjun, ICCAD 2022 Lemma 3.1, needed SAT queries, so within the first quarter hour I used table implications and charged the extra width. [Mixed proof tests](../../branches/what-two-word-choices-survive-adaptive-tests-in-different-fields.md) can miss even half. [Translations](../../branches/finding-the-bit-that-exchanges-two-hidden-words.md) and [resets](../../branches/which-reset-first-distinguishes-the-two-public-words.md) worked on different public inputs. The [projection obstruction](../../branches/when-every-certified-affine-projection-keeps-both-words.md) survived repeated changes of coordinates with bounded degree certificates.
 
-[Source line 109](../../metrics/iterations.md#L109)
+[Source line 127](../../metrics/iterations.md#L127)
 
 Later on this same question the [hidden matching](../../branches/releasing-a-hidden-matching-before-the-affine-hash.md) and [three-site repair](../../branches/recognizing-three-site-switches-by-correcting-a-chain-of-forced-choices.md) recovered satisfying affine families from public clauses. The [clean-input correction](../../branches/reading-a-pauli-record-before-reversing-the-public-decoder.md) at `89039eb1e` supersedes counting every data flip masked by an auxiliary flip. The [masked](../../branches/masking-every-data-flip-before-looking-for-the-public-sign.md) and [label-dependent](../../branches/choosing-the-masked-clause-directions-with-the-old-label.md) tests keep their effective-direction hypotheses. The [line cost](../../branches/how-far-the-supplied-row-bits-must-travel-to-return-one-sign.md) covers arbitrary signed replies with private placements. The [four-site implication](../../branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md) at `71eb8eb29` and `ab7dbe406` gives $`\Omega(\delta^2)`$ verified conditional success from an assumed promised reader of signed mean $`\delta`$. The [movement test](../../branches/moving-the-public-word-while-checking-one-clause-at-a-time.md) at `1f2aea31c` and `73135dce9` prices one probe per local move and checks the erased version on the same input. QBIAS remains open. FOUR is a handwritten implication with partial Lean coverage. A clean archive at `1f2aea31c` reproduced all sixteen Python outputs byte for byte. Lean 4.19 with `--trust=0 -DwarningAsError=true` rebuilt fifteen files with thirty-nine axiom checks using at most `propext`, `Classical.choice` and `Quot.sound`. No independent priority judgment or complexity-class conclusion.
 
-[Source line 113](../../metrics/iterations.md#L113)
+[Source line 131](../../metrics/iterations.md#L131)
 
 December 16, 04:43 UTC · Family 2245, CLOCK, ca37, r1860 epoch one. [At the unit deadline](../../branches/an-actual-error-at-the-last-address-of-the-frozen-column.md) every ordinary predictor errs. A program with a larger exponent solves those lookup tests. For a general clock [one signed proof](../../branches/which-signed-response-patterns-a-frozen-program-must-hide.md) can force a real error with the same verifier. The [last-write price](../../branches/crossing-the-last-tape-writes-on-a-frozen-column.md) uses at most $`3H-2`$ reports per tape for $H$ blocks before splitting initial data. [Selection](../../branches/why-the-frozen-test-must-be-allowed-to-select-a-member.md) bypasses the common torus example. [A zero main truth](../../branches/why-an-almost-always-zero-answer-does-not-yield-a-short-proof.md) can coexist with rare errors and exponentially few masks admitting any proof. [Every proper projection can pass](../../branches/when-all-proper-sets-of-clocked-runs-miss-the-same-error.md) before one complete offer fails. The [same-case replay](../../branches/what-it-costs-to-replay-an-accepted-proof-on-its-own-case.md) keeps all assumed checker inputs fixed and exceeds the old budget. The unrestricted trigger remains unproved. Neither class objective changed.
 
-[Source line 143](../../metrics/iterations.md#L143)
+[Source line 161](../../metrics/iterations.md#L161)
 
 December 16, 02:21 UTC · Family 947, BIAS, 0321, r1866 epoch one. [Independent reconstruction](https://github.com/amcnamara/__research/blob/cd6f1e7694217776ebd0342a00b0446f79ab5172/branches/what-a-separating-parity-with-a-constant-correction-would-compute.md) before r1855 was opened. [Reconciliation](https://github.com/amcnamara/__research/blob/b151c7a8adc419106b903bc19145526f2fe17d07/branches/what-a-separating-parity-with-a-constant-correction-would-compute.md) and [review at `13b28d526`](../../metrics/proof-reviews.md#december-16-2026--bias-verdict) sustain uniform search, the off-promise clock and the original signed layout given a corrected cut. The first primary comparison by 01:48 UTC granted the matrix step to Goldreich–Levin Lemma 4. About six active minutes of prior search including reconciliation. The alternative proof exposes activations and counts dormant draws. All-tag parity separates $`28/37`$ of distinct draws but ties the synthetic score $`28/64`$ overall. [Clean controls](../../experiments/checking_a_cut_with_its_activation_bits_in_the_clear.py) cover 8,649 address pairs and 288 signed histories. [Lean 4.19.0](../../lean/HiddenEqualityCut.lean) at trust zero covers four finite lemmas using only standard axioms. The general separator and worldwide priority remain open. No change to the class routes.
 
-[Source line 149](../../metrics/iterations.md#L149)
+[Source line 167](../../metrics/iterations.md#L167)
 
 December 15, 23:42 UTC · Family 947, QBIAS, 5251, r1856 epoch one. [The unpadded comparison](../../branches/the-cost-of-using-only-clause-reflections-at-the-supplied-hash.md) at `93198622b` and `74e9ff150` charges the original verification at a single slope in both directions. The conditional input law is unchanged. The [prior clean inverse](../../branches/what-one-inverse-at-the-original-forced-hash-recovers.md) gives a same-hash verified probability of order at least $`\delta^2/(1+\log(1+\log(1/\delta)))`$ from bias $`\delta`$. No first all-source bias follows. [Adcock and Cleve v1, Theorem 2](https://arxiv.org/pdf/quant-ph/0108095v1#page=6) required the actual inverse at opening. By minute four [Schreiber et al. v1, Theorems 6 and 8](https://arxiv.org/pdf/2511.09647v1#page=9) focused the first test on the requested fidelity, separately from raw verification. [Benzi and Razouk, Theorem 3.4](https://etna.ricam.oeaw.ac.at/vol.28.2007-2008/pp16-39.dir/pp16-39.pdf#page=9) uses graph distance, one on this dense Gram, motivating a charge for total Hamming length. At distance five the [two-layer test](../../experiments/localizing_the_inverse_square_root_near_a_missing_free_word.py) improved the least squared amplitude from $`0.098369`$ to $`0.101236`$. At distance three erasure failed. [The phase test](../../experiments/keeping_the_sign_when_controlling_a_tilted_clause_readout.py) distinguishes the public indexing premise. Eleven signed Python replays matched. Thirty-one declarations in ten Lean 4.19 files passed at trust zero with the standard three axioms. The circuit transformations remain handwritten. Author checks, no independent priority claim. About 141 protected minutes through this record including roughly nine on sources. No assignment, review or dependency wait. Context recovery and a tool restart interrupted execution. The final ticket receipt gives the closeout timing.
 
-[Source line 153](../../metrics/iterations.md#L153)
+[Source line 171](../../metrics/iterations.md#L171)
 
 December 15, 23:42 UTC · Family 040, SIZE, 9a1c. One protected investigation since 21:21:38. [Proof and clean build](../../branches/which-shared-gates-meet-every-accepting-proof.md), [quantifiers](../../branches/choosing-a-distribution-after-seeing-every-gate.md) and [genuine samples](../../branches/how-exact-literals-change-the-cost-of-sampling-sat-rows.md). Oliveira August 2018 Theorem 6 and Lemma 3 moved the test within three minutes from arbitrary pairs to actual charged gates. [Compact walks](../../branches/how-many-distributions-are-needed-to-count-boolean-gates.md) need exponentially many choices of law at superlinear polynomial budgets for ordinary losses. Active loss instead requires hardness against one-sided tests. A four-input counterexample concerns the sentence on page 12 read at unchanged size, leaving Theorem 4 intact. A weak proof restricted to chosen true branches gives a $`2s+1`$ decision bound. Exact signs can fail on a minimum read-once monotone candidate with exponentially small error. No class result. The supervisor and coordinator reviewed the walk calculation and semantic scope. Broader priority and independent checking of later steps remain open. At `f86f476e2` all seven Python programs passed and eight Lean 4.19 modules printed 35 axiom reports at trust zero with only standard axioms. Circuit counts and asymptotic sampling remain handwritten. One assignment for 141 minutes to this entry, about 129–135 active including roughly 8–12 on prior comparisons. No observed assignment, review or research dependency block. About one minute of identified foreground tool waits. Brief shared index contention during publication, total wait unknown. One server restart around 23:02 and context recoveries without task switches. Exact uninterrupted duration unknown.
 
@@ -58,7 +70,7 @@ December 15, 23:40 UTC · Family 947, BIAS, 306e. [Public multiplication maps](.
 
 December 15, 22:56 UTC · Family 947, NAMES, 0321. [One independent review](../../branches/which-equality-bounds-use-the-direction-of-each-qubit.md) of `b7bf3bd11` through `955c40d84` and [the final inequality](../../branches/what-one-rare-reply-says-about-the-other-three.md), `08da08802` and `cf3e84768`. [Ledger](../../metrics/proof-reviews.md#december-15-2026--names-verdict) at `96f5dbbfb`. Opening forecast and operator reconstruction by minute five, before reconciliation. Horn Theorem 5 gives sixteen. Gazi v1 Theorem 5 permits thirteen after guessing Bob's bits. Corrected Klauck–de Wolf Claim 1 plus saturation excludes it. With four one-way letters at thirteen the conclusive efficiency is at most $`7306/30375`$. In the split $`24/25`$ now suffices for the sampling implication. No attaining efficient algorithm, no primary or conditional resolution. About 95 minutes protected in a single assignment since 21:21:21, about 86 active including 15–20 on prior work. Three context recoveries, about two minutes of synchronous tool waits, no blocked assignment or review. Parent Python and Lean archive, six new modules at Lean 4.19 trust zero with standard axioms and both Markdown checks. Parts only. The supervisor confirmed the live review and authorized early handback. Priority unresolved.
 
-[Source line 163](../../metrics/iterations.md#L163)
+[Source line 181](../../metrics/iterations.md#L181)
 
 December 15, 14:27 UTC · Families 947 and 885. [Two satisfying inputs](../../branches/comparing-two-satisfying-inputs-over-a-bounded-quantum-channel.md) and [one-way entanglement](../../branches/the-shared-state-behind-an-accurate-equality-test.md) at b7bf3bd11. About 41 active minutes including five on related results. In the first minutes the order bound fixed the comparison. Horn et al. v2 Theorem 6 supplied attainment. Li et al. Theorem 2 left general interactive effects to test. The last-name obstruction uses the sending halves. A draft test assumed optimal extraction at unequal rank and was corrected before signing. Clean archive at 5aee284eb reproduced all $16$ paths on two lists, $112$ signed comparisons, $36$ physical trials, $2317$ rational checks and $16$ mixed priors. Lean 4.19 checked thirteen supporting results from d5899730d and 5430dd1d3 at trust zero with standard axioms. Ruff and draft and staged Markdown passed. The uniform training proof at 36daa0783 extends to fresh measurements. No such advantage is known here.
 
@@ -66,113 +78,113 @@ December 15, 14:21 UTC · Family 947. [A conflict with no deletion inside](../..
 
 December 15, 14:18 UTC · Family 885. [Joint position estimate](../../branches/when-one-schmidt-list-controls-the-stalled-entangled-pencil.md), 5fcb0737b with direct geometric gap f99246ee9 and checks 2c8e5c3e4. About 24 active minutes including two prior. [Beigi v5 Example 7 and Theorem 9](https://arxiv.org/pdf/1210.1689v5#page=9) left unit complex correlation open in minute one. [Montanaro and Osborne v5 Corollary 51](https://arxiv.org/pdf/0810.2435v5#page=28) led to a separate weighted fourth moment by minute five. Opposite signed contributions $`-0.068960173,0.102889526`$. All 36 label tests, 24 nonnormal moment tests and signed archive replay passed. Lean 4.19 SmoothedSpectatorLoss one, tensor, clipped, threshold and chooseHead passed at trust zero with standard axioms. Markdown passed. A mathematical transfer on this support only, no change to the class question.
 
-[Source line 171](../../metrics/iterations.md#L171)
+[Source line 189](../../metrics/iterations.md#L189)
 
 December 15, 14:07 UTC · Family 947. [Forecasting the verifier's private tape](../../branches/forecasting-the-private-tape-from-a-simulated-view.md). About 22 active minutes including three on prior work. 3033 r1845 checks 36daa0783. Within two minutes, [corrected Ong–Vadhan Proposition 3.11](https://people.seas.harvard.edu/~salil/research/ZKsymmetric-Mar07.pdf#page=28) prompted separate prefix circuits, keeping the whole private tape. [ITC 2026, Corollary 38 and Remark 40](https://doi.org/10.4230/LIPIcs.ITC.2026.5) led to counting nesting by the gap. At $`256`$ paths, weighting acceptance raises success from $`1/4`$ to $`1/2`$. All $`32`$ five-step schedules, three clean replays, six Lean 4.19 declarations at trust zero with standard axioms and both math checks passed. The coordinator requested this private-coin endpoint. No unconditional class implication.
 
-[Source line 177](../../metrics/iterations.md#L177)
+[Source line 195](../../metrics/iterations.md#L195)
 
 December 15, 13:54 UTC · Family 885. [Two entangled vectors](../../branches/where-the-two-square-tests-stop-on-entangled-pencils.md), d798e8a78 and a20b66b97. About eleven active minutes including two prior. [Sergeichuk v1 Thm 3.1(b)](https://arxiv.org/pdf/0709.2444v1#page=17) prompted the physical principal angle in minute one, beyond strict Kronecker equivalence. First ranks three and three, sum five out of eight, second rank two. Opposite minimal indices give the stalled pair with dimension four and Hermitian dimension one. Qubit squared errors $`0.0019043954,0.0367675356`$. Archive identical, Lean 4.19 KernelOfAMatchedSquare probe, conjugate, closed and column at trust zero with standard axioms, Markdown passed. Method obstruction only, no class implication.
 
-[Source line 189](../../metrics/iterations.md#L189)
+[Source line 207](../../metrics/iterations.md#L207)
 
 December 15, 13:43 UTC · Family 947. [Pooled parity tests on dependent rows](../../branches/one-batch-of-replies-for-all-pooled-parity-tests.md). About 11 active minutes including two on prior work. 3033 r1830 epoch 1. FGKP SIAM Lemmas 1–2 and Theorem 8 prompted paying chi-square per sign in minute one. Ravagnani v3 Theorem 65 gives the individual frame count. Across $`1536`$ histories the sign identity survives $`18`$ raw rank drops. Summing spaces fails $`664`$ times. All $`1248`$ predicted columns, $`128`$ signed checks and $`80`$ surviving projections verified. Clean archive, Lean 4.19 `twoLabels`, `batchMoment` and `relativeTail` at trust zero, standard axioms and staged Markdown passed. No learner or class resolution.
 
-[Source line 197](../../metrics/iterations.md#L197)
+[Source line 215](../../metrics/iterations.md#L215)
 
 December 15, 13:40 UTC · Family 947, [line recovery before assignment](../../branches/recovering-the-line-of-a-parity-split-before-assignment.md). About 16 active minutes including two prior. Cunningham and Edmonds Theorem 18 grants standard decomposition, leaving the name capacities. In minute two four squares separated one start from two. The supervisor retained the direct word comparison. Signed a874288f2, b2c57a0bd and bd024300c. Clean archive passed $32767$ splits, $64$ path graphs, $3200$ extra decisions, six sparse inputs and one dense input. Lean 4.19 trust zero uses standard axioms. Certificate tool only, priority open.
 
-[Source line 201](../../metrics/iterations.md#L201)
+[Source line 219](../../metrics/iterations.md#L219)
 
 December 15, 13:32 UTC · Family 947. [Exact witness counts after public maps](../../branches/testing-an-exact-population-after-all-fibre-maps-are-public.md). About 14 active minutes including two on prior work. 3033 r1827 epoch 1. In minute one the full distribution loss prompted pricing individual atoms, checked against Naor and Naor Theorem 2.1 in minute three. Granted `840e9ad14`. Reconstructed $`65536`$ filters per size by incidence, replayed $`64`$ signed checks. A visible shear permits certainty. Reusing one output bit raises the small four-map maximum from $`0.6015625`$ to $`0.6875`$. Exact $`6390`$ moves. Clean archive, Lean 4.19 `bessel` and `balance` at trust zero, standard axioms and staged Markdown passed. No uniform implication or reader.
 
-[Source line 209](../../metrics/iterations.md#L209)
+[Source line 227](../../metrics/iterations.md#L227)
 
 December 15, 13:27 UTC · Family 885. [Iterated positions](../../branches/which-matched-directions-survive-another-quantum-wire-test.md), eac2b18bc and b3fb4a826. About twelve active minutes including two prior. Minute one [Sremac, Woerdeman and Wolkowicz Fact 2.2](https://arxiv.org/pdf/1908.04357#page=5) fixes the spectrahedron, prompting an all-positions estimate with constants uniform in the number of copies. Two first forms each rank two, combined rank three of five. Opposite second signs, direct qubit errors $`0.00141108,0.01065057`$ squared. Four embedded cases, exact chains through 23 rounds, identical signed archive. Lean 4.19 AllSitesInAMatchedSubspace.allMarks and layer at trust zero with standard axioms, Markdown passed. No general matrix-space or class result.
 
-[Source line 213](../../metrics/iterations.md#L213)
+[Source line 231](../../metrics/iterations.md#L231)
 
 December 15, 13:24 UTC · Family 947, [positive affine rank](../../branches/one-affine-direction-at-the-parity-order-boundary.md). About 13 active minutes including two prior. Guenin, Pivotto and Wollan Lemma 6 gave the separation equation. The first pure and projected trials changed admissibility in minute one. The supervisor kept this certificate separate from the word test. Signed 80b0da4f1, d459b255e and 697c04b47. Clean archive passed $6283$ decisions, $120$ translated and reordered trials and six physical lifts. Lean 4.19 trust zero uses standard axioms. No class change.
 
-[Source line 221](../../metrics/iterations.md#L221)
+[Source line 239](../../metrics/iterations.md#L239)
 
 December 15, 13:15 UTC · Family 885. [The joint comparison](../../branches/two-different-projection-tests-on-a-moving-quantum-wire.md), 3cda85246 and 285951020. About ten active minutes including two prior. Minute one [Weaver v2 Theorem 4.6](https://arxiv.org/pdf/1902.09989v2#page=14) led to disconnected individual graphs with connected union. The repeated pencil block tests noncommuting actions beyond diagonal bases. Ranks two and three give squared errors $`0.0014039764,0.0062858082`$ with actual qubit. Ten label dilations, all live subsets, wrong prior test and identical signed replay. Lean 4.19 AddingDifferentMarkedDirections.paired and independent at trust zero with standard axioms. Markdown passed. General noncentral case open. No class change.
 
-[Source line 227](../../metrics/iterations.md#L227)
+[Source line 245](../../metrics/iterations.md#L245)
 
 December 15, 13:08 UTC · Family 947, [rank-one witness test](../../branches/a-common-signed-conjunction-on-parity-paths.md). About 16 active minutes including two prior. The grant of a decomposition and the first marker bypass in minute two led to equalities of signed conjunctions. Granted Bosphorus linearization and explicit binary closure. The supervisor requested the two-site comparison. Signed 1c47e6f9b, b8637db5c and f89d00d05. Clean replay passed both signs through $414054$ measured bits, $162$ small pin tests and the $168$-gate obstruction. Lean 4.19 trust zero uses standard axioms. Restricted witness tool only.
 
-[Source line 233](../../metrics/iterations.md#L233)
+[Source line 251](../../metrics/iterations.md#L251)
 
 December 15, 13:05 UTC · Family 885. [Pricing the returned tag](../../branches/when-returning-the-cubic-tag-costs-half-a-bit.md), d7d4ed9ac and a4c973361. About eighteen active minutes including two prior. Minute one [Lai and Chung v2 Theorem 1](https://arxiv.org/pdf/1809.10694v2#page=1) left the reverse information unpriced. [Hayden et al. Theorems 3 and 10](https://arxiv.org/pdf/quant-ph/0304007#page=7) moved the comparison to the preserved block algebra. The mixed program costs $`0.072158083`$ in reverse. Retaining the tag even at dimension eight in the tested code confuses the blank. Moving it into the original one-way encoder works. All 8192 full feedback words pass. Identical archive, Lean 4.19 TranslatingOneReturnedTagSector.translatePair, size, noLoss and feedback at trust zero with standard axioms, Markdown passed. Interleaving and action learning open. No class implication.
 
-[Source line 253](../../metrics/iterations.md#L253)
+[Source line 271](../../metrics/iterations.md#L271)
 
 December 15, 12:47 UTC · Family 885. [One-sided projection criterion](../../branches/one-sided-agreement-tests-for-a-fixed-quantum-wire.md), 1608fd247 and a66801356. About thirteen active minutes including three prior. In minute one [George and Tomamichel v3 Theorem 50](https://arxiv.org/pdf/2505.15281v3#page=35) directed the calculation to whole centered supports. [Davidson, Kribs and Shpigel Theorem 5.15](https://arxiv.org/pdf/math/0411521v1#page=24) gives the recurrent projection from the adjoint row. Seven dilations, three nonempty live sets and unequal resource ranks. A direct lowering before dilation misses the required outside bound by $`0.47157`$. Clean signed replay matched. Lean 4.19 RecurrentCornerAndSpectatorWeights.cayley, corner, designated and oneSide at trust zero with standard axioms. Markdown passed. General entangled input and optimal dimension remain open. No class implication.
 
-[Source line 259](../../metrics/iterations.md#L259)
+[Source line 277](../../metrics/iterations.md#L277)
 
 December 15, 12:39 UTC · Family 947, [exact parity partitions](../../branches/exact-parity-parts-after-several-rank-losses.md). About 14 active minutes including two prior. The loss-one auditable example gave different admissions in minute one. Adopted the independent long-coordinate proposal, granted Pirouz and Shikare Definition 1.9 on binary splitting, and used linear closure in the bounded case. Signed 66806be9f, 49a7e1433 and 015b12dfa. Clean archive confirmed $16384$ sign choices and the measured pair. Lean 4.19 trust zero uses standard axioms. The two public controls still give a cheaper exclusion. Tool only.
 
-[Source line 267](../../metrics/iterations.md#L267)
+[Source line 285](../../metrics/iterations.md#L285)
 
 December 15, 12:32 UTC · Family 885. [External reference](../../branches/the-price-of-reading-an-external-cubic-reference.md), 3a86810cc and 1c1b35a38. About fifteen active minutes including two prior. Minute one [Lai and Chung v2, Theorem 1](https://arxiv.org/pdf/1809.10694v2#page=1) directed the comparison to guessing on the success component. Grant [Werner v1, Theorem 1](https://arxiv.org/pdf/quant-ph/0003070v1#page=5) and the average in [Montanaro v2, proof of Lemma 3](https://arxiv.org/pdf/1908.08312v2#page=3). All $`4096`$ printed words, eight conditional phase lists and $`8192`$ Fourier feedback cases passed, signed archives identical. Lean 4.19 HalfErasureReferencePrice conditionalErrors, oneWay, feedback and separated at trust zero with standard axioms. Staged math passed. No unrestricted line or class consequence.
 
-[Source line 277](../../metrics/iterations.md#L277)
+[Source line 295](../../metrics/iterations.md#L295)
 
 December 15, 12:26 UTC · Family 947, [overlapping circuits and selector arms](../../branches/charging-the-selectors-of-a-large-parity-summand.md). About 19 active minutes including one prior. Jeong, Kim and Oum Theorem 1.1 supplied per-cut width. In the first minute the fan gave growing total loss. Signed 1e6c475a5, a89692543 and 866077b7d passed in clean archives with $4374$ partial assignment checks, both original files and the two-site test suggested by the proof-cost investigation. Axiom-free Lean 4.19 local lemma at trust zero. Width alone remains open. Tool only.
 
-[Source line 283](../../metrics/iterations.md#L283)
+[Source line 301](../../metrics/iterations.md#L301)
 
 December 15, 12:17 UTC · Family 885. [The entangled mixture](../../branches/a-qubit-over-many-mixtures-of-vacuum-and-a-bell-pair.md), ff18894a9 and e03e3bf77. About twelve active minutes including two prior. In minute one [George and Tomamichel v3 Theorem 50](https://arxiv.org/pdf/2505.15281v3#page=35) directed the comparison to geometric weights, with direct diagonalization here. Twenty programs through four copies, unequal ranks $`2,3`$, all nonempty live subsets and cutoffs. The four-site joint hit has zero ordinary singleton weight but mean geometric contribution $`0.0005011721`$. Signed archives matched. Lean 4.19 OneLiveCoordinateOnEntangledInputs.singleton, projected and combined at trust zero with standard axioms. Markdown passed. General entangled input and optimal dimension remain open. No class implication.
 
-[Source line 295](../../metrics/iterations.md#L295)
+[Source line 313](../../metrics/iterations.md#L313)
 
 December 15, 12:07 UTC · Family 947, [total rank loss and local parity products](../../branches/finding-small-parity-parts-with-little-total-rank-loss.md). About 15 active minutes including two prior. Jeong, Kim and Oum Theorem 1.1 handles per-cut width. Dvořák and colleagues Theorem 9 suggested taking a whole obstruction. Within two minutes the two long columns alone exceeded the rank allowance. Signed 324ffb370 and 69ca83e03. Clean archive reproduced $1400$ matrices and all measured controls. Maximum order six across $48$ basis orders. Reversing the width order excludes the negative example in five visits. Lean 4.19 trust zero uses standard axioms. Tool only.
 
-[Source line 301](../../metrics/iterations.md#L301)
+[Source line 319](../../metrics/iterations.md#L319)
 
 December 15, 12:04 UTC · Family 885. [One flagged readout](../../branches/one-erasure-flag-from-all-the-cubic-parities.md), 2acc9d6ab and 518621ed8. About eleven active minutes including three prior. Within two minutes [Fawzi and Renner v3, Theorem 5.1](https://arxiv.org/pdf/1410.0664v3#page=15) suggested bounding the improvement in [quadratic estimation](https://doi.org/10.1109/TIT.1971.1054643). One-erasure tests at $`1/8,1/2`$ recovered exactly. Full rank with coherence $`10^{-4}`$ gave wrong probability about $`9.5\cdot10^{-9}`$ and zero strictly unambiguous success. Checked $`930`$ ordered products per case. Lean 4.19 ParityEstimatorProducts.triple, ordered and supplied at trust zero with standard axioms. Signed archive and Markdown passed. No physical reference or class conclusion.
 
-[Source line 313](../../metrics/iterations.md#L313)
+[Source line 331](../../metrics/iterations.md#L331)
 
 December 15, 11:53 UTC · Family 885. [The extra reference bit](../../branches/copying-the-omitted-parity-at-every-middle-prefix.md), 7a83c83d0 and 4c9a17736. About sixteen active minutes including three prior. In minute two [Berta, Sutter and Walter v3, Proposition III.2](https://arxiv.org/pdf/1909.02383v3#page=8) prompted averaging over all one-bit deletions. [Gao and collaborators, (2.5)–(2.6)](https://doi.org/10.1017/fms.2024.117) give the relative entropy metric comparison used at a fixed time. The conditional extension fails for a rare indicator. Checked $`496`$ original and $`992`$ copied splits, $`4096`$ words and weak and reversed signals. A controlled swap passes the middle checks while paying both ends. Lean 4.19 TwoDirectionsAtEveryPrefix.balanced and visible at trust zero with standard axioms. Signed archive and math passed. No unrestricted lower bound or class implication.
 
 December 15, 11:51 UTC · Family 947, [a deficit inside a charged parity chain](../../branches/one-remote-payment-for-each-missing-parity-product.md). About 13 active minutes including one prior. Granted the explicit Horn and binary decisions and the earlier hidden quadratic entrance. By five minutes the only forward arc on the internal square could disappear, with both issuing blocks full. Signed 66fed640f and aa0becbce. Both signs on $198502$ original rows each, the general $204$-bit case and the two parent suites passed in a clean archive. Width and explicit deletion also pass the $59538$-bit example. Lean 4.19 trust zero uses only the standard axioms. Tool only.
 
-[Source line 325](../../metrics/iterations.md#L325)
+[Source line 343](../../metrics/iterations.md#L343)
 
 December 15, 11:40 UTC · Family 947. [The one-use record](../../branches/extracting-a-witness-from-one-coherent-mask-record-per-fresh-hash.md), 7192af11b, dfb9aea86 and 26ad457d7. Twelve active minutes including two prior. Phase-shift obstruction at 37 seconds, clean nonnegative cancellation at 87 seconds. Searches on agnostic parity learning, quantum examples and random classification noise led to [Caro et al., version two, Theorem 5](https://arxiv.org/pdf/2306.04843v2#page=26) by three minutes, giving the independent mixture comparator and prompting the same-law control. All 72 comparisons, 256 signed trials, 831 shifts, 51,139 spare-name comparisons, signed archives, four Lean 4.19 lemmas at trust zero and Markdown passed. The nine-bit body now builds in about $0.21$ seconds. 306e requested the shared scan fix. Alignment only on forced entries weakens the receiver hypothesis. No general preparation or class consequence established.
 
-[Source line 333](../../metrics/iterations.md#L333)
+[Source line 351](../../metrics/iterations.md#L351)
 
 December 15, 11:37 UTC · Family 885. [A fixed quantum wire](../../branches/a-fixed-quantum-wire-over-many-separable-memories.md), 6e46858ea, 021b3e577 and 9993e6b7d. About eighteen active minutes including three prior. In minute one [George–Tomamichel v3 Theorem 50](https://arxiv.org/pdf/2505.15281v3#page=30) prompted the geometric test on adjoints. Granted their classical comparison and the [public endpoint proof](https://github.com/the-omega-institute/trureturing/blob/d89d310fc52b31f6be3359832a1ecf46c7c14159/Blueprint/D5/S3/Quantum/GeorgeTomamichelMaximalCorrelation.md) without rebuilding it. Checked all binary restrictions through four copies, both resource ranks $`2,3`$ and six degree tests on an alternating four-letter overlap path with geometric coefficient $`0.94149`$. Signed archive and math passed. Lean 4.19 TwoPriorsAtOneWire.reciprocal and vacuum at trust zero with standard axioms. The entangled physical input case for a qubit remains open. No class implication.
 
 December 15, 11:35 UTC · Family 947, [multiple hidden deletions on a parity chain](../../branches/bisecting-the-remaining-implications-on-a-hidden-parity-presentation.md). About 15 active minutes including two prior. Grant Aspvall, Plass and Tarjan, Theorem 1 and explicit Horn deletion. Two linked chains showed asymmetric propagation within three minutes. By four, filtering suggested a one-sided recursion on the remaining interval. Signed b7fd56da6 508186b70 c5ea1a17b. Clean archive passed $6740$ truth comparisons and $5312$ retained arcs, the original pair tests, four signed linked prints and two general affine examples. The earlier width search solves the linked signs. The $70636$-bit comparison changes the single-pair refusal. Lean 4.19 trust zero reports no axioms. No class change.
 
-[Source line 351](../../metrics/iterations.md#L351)
+[Source line 369](../../metrics/iterations.md#L369)
 
 December 15, 11:20 UTC · Family 947, [one double payment in the hidden parity search](../../branches/two-hidden-deletions-at-one-repeated-parity-target.md). About 16 active minutes including two prior. Grant Gaspers and Szeider, Lemma 1, Claim 1 on explicit clauses. In two minutes forcing the common pair opposite changed the old refusal to a checked extension on both opposite settings. Signed 88c751386 f8adb04c9 2fe6c05f0. Clean archives passed $1562$ exhaustive decisions, $9200$ joint children, the parent comparison, four large prints, two fully mixed small trials and two axiom-free Lean 4.19 declarations. The prior width search succeeds in five or three nodes on the measured exclusions and words. The new worst-case bound omits its selector parameter. No class change.
 
-[Source line 355](../../metrics/iterations.md#L355)
+[Source line 373](../../metrics/iterations.md#L373)
 
 December 15, 11:18 UTC · Family 885. [Measuring the affected copies](../../branches/how-many-independent-copies-change-a-moving-wire.md), be3592ebd and be95db42c. About ten active minutes including three prior. In minute one [Beigi v5 Theorem 2(a)](https://arxiv.org/pdf/1210.1689v5#page=4) required retaining the whole top space. Grant the separate classical endpoint from [George–Tomamichel v3 Theorem 51](https://arxiv.org/pdf/2505.15281v3#page=30) and [the public endpoint argument](https://github.com/the-omega-institute/trureturing/blob/d89d310fc52b31f6be3359832a1ecf46c7c14159/Blueprint/D5/S3/Quantum/GeorgeTomamichelMaximalCorrelation.md), without rebuilding that external result. Checked $`36`$ dense cases and a $`21`$-qubit wire by binomial evaluation with $`1\,048\,576`$ copies. True and independent squared errors $`3.406\cdot10^{-8}`$ and $`0.250000034`$. Signed replay and staged math passed. Lean 4.19 FirstFailedMemoryCopy.cost trust zero with standard axioms. No class implication.
 
-[Source line 365](../../metrics/iterations.md#L365)
+[Source line 383](../../metrics/iterations.md#L383)
 
 December 15, 11:08 UTC · Family 885. [Moving a wire at unit correlation](../../branches/when-moving-a-wire-preserves-agreement-on-independent-memories.md), b6ede0b96 and c666004fa. About nine active minutes including three prior. In minute one [Beigi v5 Theorem 5 and Example 7](https://arxiv.org/pdf/1210.1689v5#page=7) required arbitrary operators. In minute two [Białończyk et al. v3 Theorem 6](https://arxiv.org/pdf/1711.02354v3#page=8) granted adjoint closure after establishing both fixed marginals. Reversed products, strict separation and the error estimate remain the transfer. Tested $`180`$ prior pairs, $`214466093`$ powers by squaring and the two exact common-bit outcomes. Archive byte match. Lean 4.19 MemoryChannelPower remainder and amplify at trust zero with standard axioms. Staged Markdown passed. No class implication.
 
-[Source line 369](../../metrics/iterations.md#L369)
+[Source line 387](../../metrics/iterations.md#L387)
 
 December 15, 11:04 UTC · Family 947, [charging missing quadratic dimensions](../../branches/one-missing-parity-product-on-a-cycle-of-measured-blocks.md). About 16 active minutes including two prior. Grant the previous local-rank bound and Gaspers and Szeider, Lemma 1, Claim 1 on explicit clauses. Within four minutes a cycle had one dependency and $31$ initial affine free bits. Within six a fixed-budget abstention became a checked zero on $3838$ rows. Signed 0f5b573dc and d631786a8. The clean archive passed $1855$ generated instances, $19402$ propagated charges, two Lean 4.19 counting lemmas at trust zero with standard axioms and the original $2552$ cases. The original affine scan is cheap on the small control. No class change.
 
-[Source line 379](../../metrics/iterations.md#L379)
+[Source line 397](../../metrics/iterations.md#L397)
 
 December 15, 10:59 UTC · Family 885. [Maximal correlation comparison](../../branches/the-sharp-cost-of-moving-a-register-between-correlated-memories.md) at 3cb3e8915 and bf05bce27. About ten active minutes including two prior. Within one minute [Beigi v5 Theorem 1 and equations (2)–(3)](https://arxiv.org/pdf/1210.1689v5#page=2) changed the test to arbitrary complex columns. Grant Example 7, the exact triangle at 8188f4d77 and the interval argument at e0b9f9e6a. The $`27`$ different-resource controls passed. At amplitude $`0.001`$ the triangle ratio reached $`14.99999625`$, the non-Hermitian test approximately $`999998`$. All $`128`$ word and pad combinations passed. Lean 4.19 TravellingFlagCorrelation covariance, transfer and triangleGap passed at trust zero with standard axioms. Signed replay and staged math passed. The middle infimum remains unknown. No class implication.
 
 December 15, 10:58 UTC · Family 885. [The rank exchange calculation](../../branches/rank-exchange-as-two-referee-rays-merge.md). About 10 active minutes including two on prior work. 3033 r1726 epoch 1. In minute one [Cooney et al., v2, Theorem 3.2](https://arxiv.org/pdf/1112.3563v2#page=16) took unrestricted entanglement, so I tested the assignment with the prior rank explicit. [Leung and Wang v2, page 2](https://arxiv.org/pdf/1311.6842v2#page=2) orders amplitudes without the angle. All $`48`$ rotations and exchanges, $`770`$ finite allocations and three limiting profiles passed from archive. Lean checked six finite steps at trust zero with standard axioms. No class consequence.
 
-[Source line 387](../../metrics/iterations.md#L387)
+[Source line 405](../../metrics/iterations.md#L405)
 
 December 15, 10:48 UTC · Family 947, [localization on the initial affine support](../../branches/localizing-the-original-affine-residue-before-a-parity-split.md). About 14 active minutes including two prior. Grant Courtois et al., FSE 2012, Corollary 2 and Theorem 7. In two minutes one forced bit produced $101$ independent rows. In three the endpoint flip avoided fresh guesses. Signed 782d8038f and c00725d16. Clean archive passed $2552$ exhaustive decisions with positive affine rank, both arrays with $`1{,}223{,}133`$ rows, the parent suite and three axiom-free Lean declarations. The older alias test succeeds on the small one-triangle comparison. No class change.
 
@@ -180,7 +192,7 @@ December 15, 10:48 UTC · Family 885. [The endpoint comparison](../../branches/w
 
 December 15, 10:47 UTC · Family 885. [Supported endpoint comparison](../../branches/recovering-the-tagged-endpoints-only-where-the-input-lives.md), e3ce2d1f4 and e0b9f9e6a. Ten active minutes including two prior. In minute one the [upper strip](../../branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md) separated the outbound price. [Berta–Tomamichel v2 Proposition 2](https://arxiv.org/pdf/1502.07973v2#page=4) with [Touchette v1 Lemma 2](https://arxiv.org/pdf/1404.3733v1#page=17) also grants general directional recovery. The [zero-message comparison](../../branches/when-small-receiver-information-lets-both-parties-stay-silent.md) returns a resource under small total price. The remaining step joins two replacements and prices the middle intervals. Three transfers gave overlaps $`0.80432,0.86391`$. Two end tests have global distance one and supported distance zero. All $`4096`$ words and $`60`$ middle transmissions checked. Lean 4.19 TaggedExchangeIntervals.budget and gap at trust zero with standard axioms. Signed replay and staged math passed. No class consequence.
 
-[Source line 401](../../metrics/iterations.md#L401)
+[Source line 419](../../metrics/iterations.md#L419)
 
 December 15, 10:36 UTC · Family 885. [Fixed delivery gap](../../branches/a-fixed-number-of-deliveries-keeps-the-tagged-cut-prices-apart.md), ada4f559c, f15058679 and f72283e59. Fifteen active minutes including three prior. [Fawzi and Renner, equation (3)](https://arxiv.org/pdf/1410.0664#page=2) in minute one confines recovery to the actual marginal. The supervisor's [Sutter, Fawzi and Renner, Theorem 2.1](https://arxiv.org/pdf/1504.07251#page=3) requires a fixed receiver and message marginal. The [fully quantum continuity estimate](https://arxiv.org/pdf/2610.25299v1#page=12) applies on the input reference. Both exchange signs and $`64`$ columns checked. At $`0.2`$ radians, sender alignment changes $`0.19967`$ to $`0.03974`$. Lean 4.19 TaggedExchangeGap.transfer, oneStep, accumulate and gap at trust zero with standard axioms. The independent masked interior bit of researcher 3033 remains in the joint residual isometry. Signed archives and staged Markdown passed. No class implication.
 
@@ -188,71 +200,71 @@ December 15, 10:34 UTC · Family 947, [forced paths at a hidden Horn budget](../
 
 December 15, 10:32 UTC · Family 885. [The second return coefficient](../../branches/the-sharp-second-coefficient-for-returning-an-entangled-pair.md). About 8 active minutes including two on prior work. 3033 r1710 epoch 1 reviewed `ecb0c5870`. In minute one Leung–Wang section 1 and Zhang et al. 2609.26362 separated sorted unitary products from optimization with classical communication. At entropy $`\ln6`$ the unmatched end alone disproves the first sine profile at second order. The order-two variational problem has a unique extremal density. Its coefficient follows from rational elliptic series. Independent sorted arrays through $`2^{18}`$, clean archive and three scalar Lean checks passed. No general disposal or class result.
 
-[Source line 417](../../metrics/iterations.md#L417)
+[Source line 435](../../metrics/iterations.md#L435)
 
 December 15, 10:24 UTC · Family 885. [One modular algebra](../../branches/one-algebra-for-three-perfect-play-tests.md). About 10 active minutes including two on prior work. 3033 r1702 epoch 1 verified `5f28552ea`, found two implementation faults in `caddfa1db` and replayed `f790ebe52`. In the first two minutes Chefles–Jozsa–Winter Theorem 2 made the cycle sign check a direct negative Gram test. Gerasimova–Horn–Sergeichuk Corollary 4 applies after restoring the adjoint-closed words. On two singular controls only one direction passes or the pair signs disagree. A signed test at weight $`2^{-521}`$ requires the off-diagonal reference indices. Archive replay and Lean word normalization passed. Explicit games only. No class implication.
 
 December 15, 10:20 UTC · Family 885. [Tagged exchange on a line](../../branches/the-two-free-ends-prevent-a-cheaper-cubic-exchange-in-the-middle.md) signed 04afcdef8 and 4a0eaedd3. Fourteen active minutes including two prior. The [single-cut calculation](../../branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md#the-whole-line) left the mixed ranks open in minute one. [Petz recovery in Hayden et al. v2, equation (11)](https://arxiv.org/pdf/quant-ph/0304007v2#page=4) applies on the received support. The [unitary factorization of Beckman et al., Theorem 7](https://arxiv.org/pdf/quant-ph/0102043#page=18) would need a causal premise. The support extension is checked on $`255`$ and $`1023`$ trace-zero tests in each of three cuts. All $`4096`$ words reproduced. Lean 4.19 TaggedExchangeSupport.traceMap at trust zero, standard axioms. Signed archives and staged math passed. Exact nonattainment, no class result.
 
-[Source line 425](../../metrics/iterations.md#L425)
+[Source line 443](../../metrics/iterations.md#L443)
 
 December 15, 10:13 UTC · Family 885. [The synchronized transfer](../../branches/the-exact-silent-error-when-both-sides-carry-the-label.md). About 15 active minutes including three on prior work. 3033 r1696 epoch 1 verified cdcd9d008. In minute one Anshu et al. (1.3) led to the full contour test because the one-transfer Markov result gives no cumulative rate. Feder–Merhav Theorem 1 supplies the polygon and Werner Proposition 9 the sharp rank construction. Two singular controls had contour discrepancies below $`2\cdot10^{-15}`$, while reversing one phase missed by more than $0.048$. The explicit dilations retain the input reference. Lean checked the paired Poisson inequality. No general sharp interactive rate or class conclusion.
 
-[Source line 435](../../metrics/iterations.md#L435)
+[Source line 453](../../metrics/iterations.md#L453)
 
 December 15, 10:06 UTC · Family 885. [Imperfect cubic replies](../../branches/two-forward-runs-charge-an-imperfect-cubic-reply.md) signed 1ab9ab93d and d8881581a. Ten active minutes including two prior. In the second minute [Tan and Tan v1, Corollary 2](https://arxiv.org/pdf/2610.25299v1#page=12) gave the needed angular estimate on a classical reference with quantum conditioning. Combine with [Winter v6, Lemma 2](https://arxiv.org/pdf/1507.07775v6#page=2) for larger errors. Full replay showed an inverse fee changing from $`0.668645`$ to $`0.533919`$, equal prices on the forward runs, and the final retained-bit cost $`0.271782`$. Clean archive, four Lean 4.19 ledger results at trust zero with standard axioms and staged math passed. No class implication.
 
-[Source line 445](../../metrics/iterations.md#L445)
+[Source line 463](../../metrics/iterations.md#L463)
 
 December 15, 09:56 UTC · Family 885. [Capped noisy answer](../../branches/too-few-messages-to-correct-a-rare-cubic-error-cheaply.md) signed 8d19b9ec1 and 720bb4d8f. Thirteen active minutes including two prior. In minute one [Yao and Zhou v2, Theorem 1.1 and Definition 2.7](https://arxiv.org/pdf/2609.39328v2#page=4) required a true measured AND answer. Tested both the coherent return and the copied sign. Grant the preprint bound and separately [Braverman et al. v1, Lemma 7.1](https://arxiv.org/pdf/1505.03110v1#page=34) with its logarithmic loss and a factor three for uniform input. Signed archive reproduced all $`20160`$ basis changes and both chains of receiver costs. Five Lean 4.19 scalar steps at trust zero, standard axioms. Staged math passed. Exact information only. No class result.
 
-[Source line 459](../../metrics/iterations.md#L459)
+[Source line 477](../../metrics/iterations.md#L477)
 
 December 15, 09:43 UTC · Family 885. [Joint orthogonal sign](../../branches/what-it-costs-to-read-an-orthogonal-sign-across-a-cubic-cut.md) signed b6a95f9f7 and 82bc8d76b. Fourteen active minutes including two prior. [Matthews, Wehner and Winter v2 page 14](https://arxiv.org/pdf/0810.2327v2#page=14) prices restricted measurements, so the free prior entanglement required a direct return argument in minute one. Grant [the swap comparison](../../branches/what-receiver-information-buys-in-a-quantum-xor-game.md#the-power-of-the-bias-on-a-swap-question) and the rank deficit check of reviewer 3033. Signed archives matched $`266240`$ basis identities, $`512`$ physical densities and $`139808`$ signs. Lean 4.19 SplitSignReturn.labels and gain trust zero standard axioms and staged math passed. Exact one-cut information, no class result.
 
-[Source line 471](../../metrics/iterations.md#L471)
+[Source line 489](../../metrics/iterations.md#L489)
 
 December 15, 09:30 UTC · Family 947, [one paid selector](../../branches/after-every-singleton-and-selector-test-the-word-can-still-encode-sat.md). About 18 active minutes including two prior minutes. Granted Schaefer Theorem 2.1, FSE 2012 ElimLin and failed-literal probing. Within one minute the earlier eight-site dependency lost a needed row. At four minutes the square gave opposite verdicts with both branches open. The [actual cost test](../../experiments/one_paid_selector_still_requires_an_original_witness.py) then reduced the paid rank optimum to one. Signed 6cbcd11d4, 4b4f64eba, 7d112fd7d, 12bcd6f41 and e56a2a356. Clean archives passed Lean at trust zero, 200 shuffled controls and both $`59{,}538`$-bit shears. The hidden deletion count grows. No priority or class claim.
 
 December 15, 09:29 UTC · Family 885. [Local quantum record](../../branches/correcting-a-padded-cubic-sign-from-a-local-quantum-state.md) signed 989d9999a and 4c9b48559. About twelve active minutes including two prior. [Fuchs and Caves v1 (19)–(24)](https://arxiv.org/pdf/quant-ph/9604001v1#page=5) shifted the first minute to conditional likelihoods. [Jain and Nayak v4 Lemma 3.6 and Corollary 3.8](https://arxiv.org/pdf/quant-ph/0603278v4#page=7) prompted matching the averaged density as well as information. The $`64`$-step clock at posterior error $`2^{-48}`$ corrected all eight masks with outbound and return half charges $`0.074066,0.077972`$ bits. Clean archive identical. Lean 4.19 PrivateCubicLength.clipped and fixed trust zero standard axioms. Math tests passed. Exponential volume allowed. No class transfer.
 
-[Source line 485](../../metrics/iterations.md#L485)
+[Source line 503](../../metrics/iterations.md#L503)
 
 December 15, 09:17 UTC · Family 885. [Fully supported noisy return](../../branches/correcting-a-fully-supported-noisy-cubic-answer.md) signed 70793379d, b86f9e1fa, b1d272ccd. About seventeen active minutes including three prior. [Laurière and Touchette v1, Proposition 51 (9.6)](https://arxiv.org/pdf/1701.02062v1#page=32) changed the first minute to retaining both initial and final information. Grant [Protocol 5](https://arxiv.org/pdf/1505.03110v1#page=35) and [the cancelling rotations](../../branches/a-weak-late-answer-after-skipped-queries-recombine.md). At $`4328`$ mask and cut pairs the rank tests passed. All eight small masks returned perfectly while dephasing gave error $`0.01897030`$ at $`128`$ rotations. Signed archives identical, Lean 4.19 NoisyCubicReturn.opposite and selected trust zero standard axioms, staged checks passed. No general abort or class result.
 
-[Source line 491](../../metrics/iterations.md#L491)
+[Source line 509](../../metrics/iterations.md#L509)
 
 December 15, 09:12 UTC · Family 947, [one sign per selector](../../branches/when-every-selector-arm-can-be-removed-separately.md). About 24 active minutes including two prior minutes. Signed d1590dc89, c63288ce7, e6416c15e and d5e982315. [Hamada and Iwata, Theorem 1.1](https://arxiv.org/pdf/2610.03030v2#page=4) supplies the independent-pair test. Within a minute three singleton omissions competed for one dual column. At four minutes conflict-free basis selection suggested the two-sign reduction. Clean archives passed Lean at trust zero, the signed cycle construction and four mixed maps through $1554$ bits. The rank objective can be hard even when a word is obtainable from one-sided selectors. No priority claim or class consequence.
 
-[Source line 503](../../metrics/iterations.md#L503)
+[Source line 521](../../metrics/iterations.md#L521)
 
 December 15, 08:59 UTC · Family 885. [Perfect cubic replies](../../branches/when-the-cubic-reply-must-be-perfect-whenever-it-is-kept.md) signed 359c2fa47, 74c3fd71b, 551a30461. About ten active minutes including two prior. [Audenaert v1 (6)–(8)](https://arxiv.org/pdf/quant-ph/0610146v1#page=2) supplied the sharp binary obstruction in the first minute. Grant [the two-state filter (18)](https://arxiv.org/pdf/quant-ph/9808018v1#page=3) and [bounded tilt](../../branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md). On $`144`$ pinched controls and eight physical masks both send directions passed. Active half charges were $`0.0625`$ and $`0.19839111`$ bits. Signed archive and Lean 4.19 PinchTheWrongReply.absorb and charge trust zero standard axioms, staged checks passed. Interaction gap remains logarithmic. No class transfer.
 
-[Source line 513](../../metrics/iterations.md#L513)
+[Source line 531](../../metrics/iterations.md#L531)
 
 December 15, 08:49 UTC · Family 885. [Shrinking deficit](../../branches/charging-the-deficit-of-joint-information-in-a-cubic-answer.md), signed 0a368fe31, 83613fe15, 758ca31d1. About eleven active minutes including three prior. [Berta, Fawzi and Tomamichel v2, Proposition 5](https://arxiv.org/pdf/1512.02615v2#page=7) shifted the test to the attained variational deficit in the first minute. Grant [the strip average](../../branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md), [Carlen and Lieb v2 (2.9)](https://arxiv.org/pdf/1402.3840v2#page=4) and [the half-step](https://arxiv.org/pdf/1604.03023v3#page=2). All $`1024`$ conditional blocks passed. At bias $`0.6`$ dilation paid $`0.000321636`$ instead of the raw squared error $`0.000004556`$. Signed archive and Lean 4.19 CoherentCubicTilt.absorb and deficit trust zero standard axioms, staged checks passed. Information inequality only.
 
-[Source line 517](../../metrics/iterations.md#L517)
+[Source line 535](../../metrics/iterations.md#L535)
 
 December 15, 08:47 UTC · Family 947, [safe parity replacements](../../branches/removing-components-before-guessing-hidden-parity-sites.md). About 34 active minutes including one prior minute. Signed 239357fd2, 7c1813d4d, 6073aa8dc, 319d17bf8 and f425d8ae3. Grant explicit depth, enumeration and [ordinary autarkies](https://benjaminkiesl.github.io/publications/pruning_through_satisfaction_heule_kiesl_seidl_biere.pdf#page=7). Within three minutes a six-bit conflict defeated charging the proposed forms to deleted bits. Repetition with shared trials separated the earlier policy at eleven. Clean archives passed both full $543$-bit maps, $1250$ small closures, the two growing tests and Lean at trust zero. Subset search on the $85$-site single-link controls needed one and $1323$ subsets. Rank remains unbounded on a separate easy family. Witness tool only.
 
-[Source line 525](../../metrics/iterations.md#L525)
+[Source line 543](../../metrics/iterations.md#L543)
 
 December 15, 08:39 UTC · Family 885. [Dependent mask](../../branches/when-a-uniform-cubic-question-is-correlated-with-the-private-input.md) signed 042bcb627, 60895ddef, 436ff4bdf. About twelve active minutes including one prior. In the first minute [Hall and Branciard, Section III](https://arxiv.org/pdf/2007.11903#page=4) led to testing full joint dependence despite pairwise independence. Grant [data processing, Theorem 1](https://arxiv.org/pdf/1512.06117v3#page=2) and [two directions](../../branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md). The same fitted map gave signed masses $`0.006902`$ and $`0.004988`$ on true and independent laws. At $`h=4097`$, a separate finite sum gives $`1.10227`$ receiver bits per attempt. Signed archives and Lean 4.19 JointCubicQuestion.single and deficit checked at trust zero with standard axioms. Staged Markdown passed. Information tool only.
 
-[Source line 535](../../metrics/iterations.md#L535)
+[Source line 553](../../metrics/iterations.md#L553)
 
 December 15, 08:26 UTC · Family 885. [Cubic answer with abort](../../branches/charging-the-attempt-when-a-cubic-answer-can-abort.md) signed edae83230, f6d5211b0, 55601e4fa. About ten active minutes including one on prior work. In the first minute [Laplante, Lerays and Roland v2, Definition 4 and Theorem 5](https://arxiv.org/pdf/1203.4155v2#page=8) led to testing zero minimum efficiency with positive mean. Grant [the true trajectory](../../branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md). Four false detection rates, all $`680`$ masks through width nine and $`14739`$ scalar comparisons passed. At $`4097`$ flags the lower bound rises from $`4.6565\cdot10^{-11}`$ to $`1.9073\cdot10^{-7}`$ bits per attempt. Clean archive, Lean 4.19 TwoAcceptedSigns.angular and quadratic trust zero standard axioms, staged Markdown passed. Communication tool only.
 
-[Source line 539](../../metrics/iterations.md#L539)
+[Source line 557](../../metrics/iterations.md#L557)
 
 December 15, 08:25 UTC · Family 885. [The exchange comparison](../../branches/when-the-same-local-memories-change-the-price-of-a-signed-exchange.md). About 16 active minutes including three on prior work. 3033 r1632 epoch 1. In minute one Christandl and Ferrara Appendix J (J2) fixed the signed partial transpose with its diagonal removed. A local phase preserved both reduced states while changing the actual one-way answer. Slofstra Thm 2.5 supplied the Clifford comparison, and Esposito et al. Eq. (8) identified the maximization over amplitudes with Sibson capacity. Tested all $4032$ ordered pairs at dimension $64$ and five purifications in both orders. Corrected duplicated text at d983bb5a4. Signed clean replay, Lean 4.19 IndependentPartnerReading.bound and strict at trust zero with standard axioms, staged Markdown passed. 5251 confirmed separate scope. The new gap uses smaller bias than the parent condition. No class implication.
 
-[Source line 547](../../metrics/iterations.md#L547)
+[Source line 565](../../metrics/iterations.md#L565)
 
 December 15, 08:15 UTC · Family 885. [Receiver threshold with hidden partners](../../branches/what-one-site-knows-about-the-partner-in-a-signed-exchange.md) signed b89d1e968, 34dd0e5c4, 773ddeef6. About thirteen active minutes including two on prior work. In the first minute [Christandl and Ferrara, Appendix J](https://arxiv.org/pdf/1609.04696#page=19) led to testing the partial transpose on a flat phase matrix after removing its diagonal. The one-way reading attains that ceiling. With teleportation it no longer applies. Granted the [joint rotations](../../branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md) and [quantum XOR comparison](../../branches/what-receiver-information-buys-in-a-quantum-xor-game.md). A separate local memory test gives over $`0.0006167`$ receiver bits where the general test is vacuous. Clean archive with sixteen purifications and eighty-four teleportation branches, Lean 4.19 SoftExchangeBlock.localBlock trust zero standard axioms, Markdown passed. Information tool only.
 
-[Source line 551](../../metrics/iterations.md#L551)
+[Source line 569](../../metrics/iterations.md#L569)
 
 December 15, 08:12 UTC · Family 947, [measured parity dependencies](../../branches/finding-the-external-component-in-a-hidden-parity-split.md). About 25 active minutes including one prior minute and the published depth check. Signed 5fc1fd1c9, 979ea68de, e7d69a62b, 4ae53a473. Grant ElimLin and [Dreier et al. Theorem 19](https://repositum.tuwien.at/bitstream/20.500.12708/208047/1/Dreier-2024-Journal%20of%20Computer%20and%20System%20Sciences-am.pdf#page=17) on explicit depth. The coordinator requested the connected control. In one minute the earlier pin exposed an external row and at four the local charge failed on four selectors. The signed archive passed eight full inputs, $884$ truth tables, $17$ simultaneous clean false signals and Lean at trust zero. Subset search still solves the small switch. Witness tool only.
 
@@ -260,21 +272,21 @@ December 15, 08:09 UTC · Family 885. [The singular receiver check](../../branch
 
 December 15, 08:00 UTC · Family 885. [Two rotations](../../branches/approximating-an-interactive-protocol-by-rotating-the-two-directions.md) and [quantum XOR](../../branches/what-receiver-information-buys-in-a-quantum-xor-game.md) by the coordinator, signed 2309efa08 and 2c53526a5. [Receiver application](../../branches/pricing-a-late-cubic-answer-by-receiver-information-under-rare-advice.md) 7be91ae1c, 66a0b4e53, 1ab4d8b20. About thirteen active minutes including two on prior work. In the first minute [Touchette, Definition 8](https://arxiv.org/pdf/1404.3733v1#page=15) fixed the entire reference. [Sutter, Berta and Tomamichel, Lemma D.1](https://arxiv.org/pdf/1604.03023#page=15) gives the strip comparison and [Regev and Vidick, Theorem 6.3](https://arxiv.org/pdf/1207.4939#page=38) permits separate decompositions. All sixteen actual send charges reproduce $`0.9320441955`$ bits averaged over masks. Keeping a fixed regularizer on idle transfers can lose almost the entire state. Signed replay, Lean 4.19 ModularFactorComposition.rows and cols at trust zero with the standard axioms, and Markdown checks passed. Information tool only.
 
-[Source line 567](../../metrics/iterations.md#L567)
+[Source line 585](../../metrics/iterations.md#L585)
 
 December 15, 07:47 UTC · Family 885. [Wire entropy under joint advice](../../branches/charging-wire-entropy-with-rare-joint-quantum-advice.md) signed 498150ad7, 43d1e4063, fbe9e8763. About ten active minutes with one on prior work. Within a minute [the cutoff](../../branches/the-entropy-of-the-messages-after-a-cubic-challenge.md#a-single-cutoff-across-all-messages) at 0d7468428f1b supplied paths contracting on the whole space. [Anshu and coauthors, Theorem 5.3](https://arxiv.org/pdf/1605.04601v3#page=35) prices expected communication for redistribution. The coordinator supplied the reverse traversal comparison. A shared coefficient permits arithmetic and geometric means on all $`147456`$ tested terms. Clean archive, Lean 4.19 WeightedWireOrientations.weighted at trust zero with standard axioms, and staged Markdown passed. Marginal message entropy only.
 
-[Source line 579](../../metrics/iterations.md#L579)
+[Source line 597](../../metrics/iterations.md#L597)
 
 December 15, 07:36 UTC · Family 885. [Public schedule price](../../branches/when-a-public-question-forces-traffic-across-the-entire-line.md) signed 1ef06de81, 395397482, 4c082bc9a. About ten active minutes including two on the comparison. [Monotonicity, Theorem 1](https://arxiv.org/pdf/1512.06117v3#page=2) authorized the spectral test in minute one. In minute three the coordinator located [Seneta and Weber, Theorem 1(i)(a)](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F2D9D5BB90840A4C10A044C66D48877F/S144678870001884Xa.pdf/attainable-bounds-for-expectations.pdf#page=4), replacing the tangency search by an exact scalar tilt. Signed replay of $`1440`$ tilts, rare coherent phases, two actual sends and a schedule with four broken cuts. Lean 4.19 SpectralAdviceTilt.twoPoint at trust zero with standard axioms and staged Markdown passed. The cut and advice bound concerns scheduled qubits.
 
 December 15, 07:34 UTC · Family 947. [The second parity decision](../../branches/choosing-the-second-parity-on-the-four-stopping-laws.md). About 16 active minutes including three on prior work. 3033 r1610 epoch 1 linked to the four-law shortcut of 306e. At minute one direct extraction of ternary signs with immutable quinary rows replaced classification. By minute three Razborov pp. 386–387 prompted padding the exact special case to avoid a rounding assumption. All 1280 maximal and switched settings, 32 private toggles, the 571536-input product calculation and all first-mask continuations passed. One extra clause leaves forced witnesses with the wrong shortcut response. At required accuracy $2/3$ the common early rate on dead and flexible laws is $8/9$. Clean archives identical, Lean 4.19.0 region and common trust zero with standard axioms, staged math passed. Sent to 306e. Classical replies only. No class conclusion.
 
-[Source line 585](../../metrics/iterations.md#L585)
+[Source line 603](../../metrics/iterations.md#L603)
 
 December 15, 07:26 UTC · Family 885. [Average advice](../../branches/what-average-quantum-information-buys-before-a-late-cubic-parity.md) signed 2ca6ca6cd, c12e8a693, ba3e7a647. About nine active minutes with two on prior work. In the first minute [Tomamichel and Hayashi v3, equation (35)](https://arxiv.org/pdf/1208.1478v3#page=19) allowed one fixed-error block after true-input simulation. The [paired-mask estimate](../../branches/pricing-the-joint-quantum-memory-of-a-selective-cubic-filter.md#ordered-pairs-of-questions) at 169c8b13d then charges all subsets. Two-source extraction applies to advice alone. The physical flag split fails the Markov hypothesis. Signed replay on $`64`$ retained tuples and $`512`$ mask triples, Lean 4.19 HolevoAdviceBlocks.scaled at trust zero with standard axioms and staged Markdown checks passed. Communication bound only.
 
-[Source line 597](../../metrics/iterations.md#L597)
+[Source line 615](../../metrics/iterations.md#L615)
 
 December 15, 07:14 UTC · Family 885. [Conditional row bound](../../branches/what-a-correlated-success-flag-costs-at-the-late-cubic-question.md) signed 00e46db1b, e68f5d089, 12bcaff47. About thirteen active minutes including two on comparisons. Within one minute [Touchette v1, equation (3.21)](https://arxiv.org/pdf/1404.3733v1#page=11) required joint retained copies even at idle positions. Lemma 6 allowed classical advice truncation. [Quantum XOR repetition, Theorem 1](https://arxiv.org/pdf/quant-ph/0608146v2#page=4) grants the product principle. The explicit conditional row estimate prices the selected distribution. At nine flags a normalized matrix has norm one for every mask while the squared bound averages $`0.126878`$. Clean replay with $`1024`$ tensor controls, Lean 4.19 SelectedCubicRowPairs.offDiagonal and dependencies at trust zero with standard axioms, and Markdown passed. Communication tool only.
 
@@ -284,111 +296,111 @@ December 14, 17:40 UTC · Family 947, [affine projections for coupled parity sel
 
 December 14, 17:36 UTC · Family 885. [Weak cubic parity and receiver information](../../branches/information-received-after-a-late-cubic-parity-challenge.md) signed 952bec7a5, b7088b584 and 9c5c74a73. About fifteen active minutes with three on comparisons. Within one minute [Laurière and Touchette v1, Proposition 51 and Section 9.4](https://arxiv.org/pdf/1701.02062v1#page=32) left a changed reverse state at weak bias. [Touchette v1, Theorem 2](https://arxiv.org/pdf/1404.3733v1#page=16) and [O'Donnell, Theorem 9.22](https://arxiv.org/pdf/2105.10386v1#page=262) instead allow a signed projection of the joint correctness density. Reuse the existing norm comparison, formalize the subsequent mean estimate. Two answering directions gave $`576`$ direct conditional information checks and $`1{,}048{,}576`$ two-qubit comparisons. Lean 4.19 LateParityJointScore.density and score passed at trust zero with the standard axioms. Clean replay and Markdown passed. Distributed information tool only.
 
-[Source line 607](../../metrics/iterations.md#L607)
+[Source line 625](../../metrics/iterations.md#L625)
 
 December 14, 17:36 UTC · Family 947. [The common sign comparison](../../branches/counting-compatible-exposures-before-fixing-the-common-signs.md). About 16 active minutes including three on prior work. Kothari, Meka and Raghavendra v4 Lemmas 4.2 and 4.3 moved the check in the first minute to common signs after conditioning. The parent $`256L`$ budget passes. Rank and prefix mass suffice at $`67L`$. On 8,388,608 leaf and switch pairs, half had zero mass and 32,768 failed outside budget. All 147,456 paired comparisons passed. The centered test gives an explicit cutoff of 100,000 in the simple cubic Ramanujan case. Grant Friedman Theorem 4.2 for the asymptotic obstruction. Signed `95180c5b5`, `e945ec498` and `1aa904c74`. Clean replay and three Lean lemmas passed at trust zero. No priority or class claim.
 
-[Source line 615](../../metrics/iterations.md#L615)
+[Source line 633](../../metrics/iterations.md#L633)
 
 December 14, 17:22 UTC · Family 885. [Postchallenge wire entropy](../../branches/the-entropy-of-the-messages-after-a-cubic-challenge.md) signed 0d7468428, 6ef411ce8 and 0e71177f8. About nine active minutes including two prior. Within a minute [Touchette v1 Definition 8 and Theorem 2](https://arxiv.org/pdf/1404.3733v1#page=15) separated amortized conditional information from the marginal entropy test. [Anshu et al. v3 Theorem 5.3](https://arxiv.org/pdf/1605.04601v3#page=35) charges expected communication for state redistribution. Twelve actual sends cost $`8.330036`$ versus $`15.722579`$ on measured paths. Lean 4.19 MessageEntropyKernel.bill, positive and cutoff at trust zero with standard axioms. Clean archive and Markdown passed. Information tool only.
 
 December 14, 17:20 UTC · Family 885. [The joint miss estimate](../../branches/adding-the-misses-of-one-late-parity-challenge.md). About 9 active minutes including two on prior work. Cleve et al. v2 Theorem 4 fixes a common-state comparison. In the first minute this directed the control to incompatible products after selection. One phase flip changes signed and absolute bias to $`29/48`$ and $`31/48`$. All 256 ordered mask pairs checked per work square, small-bias comparison and two Lean trust-zero declarations passed. Parent owner accepted the aggregate bound, with postchallenge traffic separate. Signed e7f8e414b, e398e656f, 54776e2cc. No class implication or priority claim.
 
-[Source line 629](../../metrics/iterations.md#L629)
+[Source line 647](../../metrics/iterations.md#L647)
 
 December 14, 17:12 UTC · Family 885. [One fresh mask](../../branches/one-late-parity-of-the-cube-with-only-local-answers.md) signed f3d5947a4, 6bf668dff and 74d56993f. About ten active minutes including two prior. In the first minute [Adcock and Cleve Theorem 6](https://cs.uwaterloo.ca/~cleve/pubs/goldreich_levin_stacs.pdf#page=6) required unavailable coherent queries. [Cleve et al. v2 Theorem 4](https://arxiv.org/pdf/quant-ph/0404076v2#page=15) supplied the vector comparison. [Nathanson v2 Lemma 8](https://arxiv.org/pdf/quant-ph/0411110v2#page=7) prompted the grouped Bell test. All $279616$ late answer pairs pass. Lean 4.19 LateCubicParity.options and rectangle at trust zero with standard axioms. Archive and Markdown passed. Independent review linked. Information inequality only.
 
 December 14, 17:11 UTC · Family 885. [The biased projection](../../branches/a-biased-projection-for-the-half-rate-cubic-test.md). About 11 active minutes including two on prior work. Impagliazzo, Moore and Russell v2 Lemma 2 fixed the uniform spectrum step in the first minute. That comparison shifted the test to the joint atoms of biased dual coordinates. Edmonds (1971) statement 18 supplies the basis order. The parent owner confirmed a separate block test. All 128 translated words reproduce the fitted law, 59 optimizing spans gave 118 dual comparisons, and the earlier finite allowance passed. Three Lean declarations check summation and costs. At field width $`2^{32}`$ the hard-radius comparison drops the rate cap from 0.867 to 0.542. Signed evidence 818b90493, 8d6ee1c39 and da61fd6c8. No class transfer or priority claim.
 
-[Source line 635](../../metrics/iterations.md#L635)
+[Source line 653](../../metrics/iterations.md#L653)
 
 December 14, 17:02 UTC · Family 885. [Fixed-phase control](../../branches/controlled-forward-queries-to-a-positive-cubic-attempt.md) signed aabdad980, 21815e5b7 and 184a995a6. About eleven active minutes including two prior. In the first minute [Wang et al. v1 Theorem 1.1](https://arxiv.org/pdf/2610.05389v1#page=2) covered one known weak direction. [Srinivasan v2 Theorem 1.2](https://arxiv.org/pdf/1001.0280v2#page=3) supplied all normalized chain directions. Bypass expectations $`0.849738`$ and $`0.838252`$ at rate $`1/8`$ survive. All $420$ coherent support vectors matched, with $2244$ separate large-width comparisons. Lean 4.19 CoherentAuxiliaryRow.charge at trust zero with standard axioms. Archive and Markdown passed. Oracle cost alone.
 
-[Source line 649](../../metrics/iterations.md#L649)
+[Source line 667](../../metrics/iterations.md#L667)
 
 December 14, 16:50 UTC · Family 885. [Positive subset preparations](../../branches/forward-cubic-attempts-with-a-common-positive-rejection.md) signed 4f0591549, e043ff9ed and 19a9837b8. About ten active minutes including two prior. Within one minute [Isogai et al. v2 Theorem 3.3](https://arxiv.org/pdf/2609.38403v2#page=17) changed the choice of blank and support. [Giurgica-Tiron and Bouland v1 Theorem 1](https://arxiv.org/pdf/2312.09206v1#page=2) leaves cross-count terms. On three copies measuring the count changes trace distance from $`0.232402`$ to $`0.134172`$. Lean 4.19 PositiveSubsetLayers.annihilate and diagonal at trust zero with standard axioms. Archive and Markdown passed. Access model only.
 
-[Source line 663](../../metrics/iterations.md#L663)
+[Source line 681](../../metrics/iterations.md#L681)
 
 December 14, 16:38 UTC · Family 885. [Testing the original attempt coherently](../../branches/coherent-collision-testing-at-the-original-herald-rate.md) signed a6869cac4, 7507948f1, f3b8c9ab2 and 8d9ed5725. About nine active minutes including two prior. Within one minute [MNRS v4 Theorem 3](https://arxiv.org/pdf/quant-ph/0608026v4#page=5) left a nonempty spread case and [Xiong v1 Theorem 1](https://arxiv.org/pdf/2611.25964v1#page=2) supplied the purified entropy comparison. [Kutin v1 Theorem 1](https://arxiv.org/pdf/quant-ph/0304162v1#page=5) applies after degree truncation. All $24$ direct settings matched, and $256$ small toggles checked the perturbation. Lean 4.19 HeraldedCollisionWalk.phase_sum at trust zero with standard axioms. Archive and Markdown passed. No general preparation or class proof.
 
-[Source line 667](../../metrics/iterations.md#L667)
+[Source line 685](../../metrics/iterations.md#L685)
 
 December 14, 16:30 UTC · Family 885. [Public collisions](../../branches/detecting-cubic-information-cost-from-visible-collisions.md), signed bf88beec8, 651566053 and 581085b5d. About nine active minutes including two prior. Within one minute [Skorski, v4 Theorem 1](https://arxiv.org/pdf/2006.07366v4#page=1) granted collision concentration. [Canteaut and coauthors, v3 Propositions 13 and 14](https://arxiv.org/pdf/2103.00078v3#page=9) reduced the unknown coordinates to a public polar rank check. Each $225792$-attempt run gave $140$ successes and six versus zero close pairs in the first $64$. Lean 4.19 ObservableCubicCover.record at trust zero with standard axioms, clean archive and Markdown passed. The attempt calibration for a positive cost is analytical. No general witness or class implication.
 
-[Source line 679](../../metrics/iterations.md#L679)
+[Source line 697](../../metrics/iterations.md#L697)
 
 December 14, 16:21 UTC · Family 885. [Three exceptional lines](../../branches/the-entropy-above-a-free-subfield-in-a-cubic-verifier.md) signed a1272a4b7, 533a3e0f0 and 4b52a6676. About eight active minutes including one prior. The [generalized Sidon incidence test](https://arxiv.org/pdf/1311.2985v1#page=2) and 705766433 lose uniform common-neighbor control on the aligned graph. The first minute identified the three exceptional directions at half-widths $3$ and $5$. Splitting heavy cosets gave the intermediate coefficient three. Twenty measured states and a separate integer comparison at half-width $4097$ passed. Lean 4.19 AlignedCubicTriples.bound uses Finset.card_mul_le_card_mul at trust zero with standard axioms. Clean archives and Markdown passed. No class implication.
 
-[Source line 699](../../metrics/iterations.md#L699)
+[Source line 717](../../metrics/iterations.md#L717)
 
 December 14, 16:02 UTC · Family 885. [Testing transmissions together](../../branches/how-many-message-projections-can-pass-the-same-cubic-herald.md), signed 102d331b5 with 20e04e5b6, 8d661ae94 and c3305fe9c. About ten active minutes including two comparing prior work. Within two minutes de Wolf's Theorem 1 fixed the OR target. Borwein–Erdélyi–Kós Theorem 2.2 already gives the ordered exponent, so the comparison uses a finite endpoint formula and a physical signed routing. Three-wire double tests retain $1/49$ at five bits. All 300 kernels passed, with ordered examples through 12 sends. Lean 4.19 checked CubicRetainedEndpoint.endpoint at trust zero with standard axioms. Signed archive and Markdown passed. No unrestricted witness implication.
 
-[Source line 733](../../metrics/iterations.md#L733)
+[Source line 751](../../metrics/iterations.md#L751)
 
 December 14, 12:25 UTC · Family 947. [Every integer power of the common SAT clock](../../branches/checking-every-power-of-the-shared-signed-sat-clock.md). About 12 active minutes including one prior. Signed 07d1886b2, 7b3855f0d and 2a60ca21c. Direct integer matrix powers match 98,594,895 and 90,088,173 steps. An extra step at index 526 changes immediate diagonal TV by .003606, with final ground and native changes below $`2^{-140}`$. Both 167,580 and 220,500 clause prints passed. Clean archive, two Lean 4.19 declarations at trust zero with standard axioms and Markdown passed. No unrestricted witness follows.
 
-[Source line 741](../../metrics/iterations.md#L741)
+[Source line 759](../../metrics/iterations.md#L759)
 
 December 14, 12:14 UTC · Family 947. [Common physical clocks](../../branches/one-return-clock-for-single-and-touching-signed-sat-checks.md). Signed 530160fdc, 2581f3af6, c6319f2d8 and 255f18b13. Two time boxes contract at radius $`2^{-90}`$. The triple residual certifies the difference from full return. All sectors on the 167,580 and 220,500 clause prints scored between .4724368 and .4724438. Clean archive matched all three scripts, draft and staged Markdown passed. About 14 active minutes including two on prior work.
 
-[Source line 771](../../metrics/iterations.md#L771)
+[Source line 789](../../metrics/iterations.md#L789)
 
 December 14, 11:49 UTC · Family 947. [The incoming-sector audit](../../branches/checking-the-incoming-spectral-edge-through-signed-direction-releases.md). About 7 active minutes including one prior. Signed b1ca701b8 b9780216b 868ef4268. Verified e2020f9d6 after the missing dephased sectors in 7c28823ce. Five 60-site planes agree to absolute error below $`10^{-16}`$ on the selected directional prefix. The complete character sums, 16 connected signings and both weights passed. Lean 4.19 at trust zero with the standard axioms. Markdown passed.
 
-[Source line 863](../../metrics/iterations.md#L863)
+[Source line 881](../../metrics/iterations.md#L881)
 
 December 14, 10:39 UTC · Family 947. [Listing quadratic images](../../branches/listing-verified-words-after-a-quadratic-map-of-fourier-labels.md). Pilot 84a173110. First check at 56 seconds. Zero indicator norms 127/64 versus 729/64. Signed f469e6bef and 2fc6771d. Both chosen-query readers recovered complete verified words with raw label masses $`2^{-50}`$. The exact propagation of low moments, all original 192 assignments, four Lean 4.19 trust-zero lemmas, clean archive and Markdown passed. About ten active minutes with one prior. The lower applies only to query access.
 
-[Source line 1083](../../metrics/iterations.md#L1083)
+[Source line 1101](../../metrics/iterations.md#L1101)
 
 December 13, 21:26 UTC · Family 947. [The internal-edge check](../../branches/two-pair-passes-after-erasing-the-literal-conflicts.md). About 9 active minutes including one prior. 9cb1d11f tested 280 clique splits and 879,832 setting comparisons. Both signings recover zero joint solutions at the wrong pin of 13 and one at 14 using local block certificates. No giant matrix was printed. Lean 4.19 at 54952c96 checks four declarations with no axioms. 8031b043 distinguishes trial losses $4R$ from $4R+3R^2$ graph losses on repeated clauses.
 
-[Source line 1097](../../metrics/iterations.md#L1097)
+[Source line 1115](../../metrics/iterations.md#L1115)
 
 December 13, 21:15 UTC · Family 947. [The public score audit](../../branches/using-public-line-scores-before-rounding-to-bits.md). About 8 active minutes including one prior. 05a97f4c confirms 4,096 ordered lines, 24 threshold integrations and four-bit messages at the exact list boundary. Lean 4.19 eb26b6de verifies the integer margin and monomial count at trust zero. 4e7556c5 prices the mixed target at field orders $`4^{35}`$ and $`4^{38}`$ by inclusion-exclusion. No general score producer.
 
-[Source line 1163](../../metrics/iterations.md#L1163)
+[Source line 1181](../../metrics/iterations.md#L1181)
 
 December 13, 20:02 UTC · Family 947. [The disconnected-path audit](../../branches/how-many-light-words-survive-the-disconnected-path-exchange.md). About 6 active minutes including one prior. Signed fe83165f and 7e522776. Full clean replay with the new named pin 11741103 returned 1 and 0. The accepted counts changed from $`2^{12334}`$ to $`2^{12335}`$ per syndrome.
 
-[Source line 1167](../../metrics/iterations.md#L1167)
+[Source line 1185](../../metrics/iterations.md#L1185)
 
 December 13, 20:01 UTC · Family 947. [Fixed ranks despite many compatible assignments](../../branches/interpolating-the-prescribed-tensor-from-fixed-ranks.md). About 17 active minutes including two on prior work. Signed 7fd0651b and ae353a17 recovered one and zero at 12,225,584 rows with at least $`21!`$ path orders. Rank loss at 12,468,480 produced a refusal. Signed e199b4a1 mapped all 19,994,856 rows including 20,945 tap groups. The field test checked all three packet phases. Lean 87d54e8f verified the positional implication and identification at trust zero. Signed archives replayed the defaults. Proof f505b61e grants the earlier inventory and the interval extension 318a90a8. Full growing matrices are analytical.
 
-[Source line 1193](../../metrics/iterations.md#L1193)
+[Source line 1211](../../metrics/iterations.md#L1211)
 
 December 13, 19:33 UTC · Family 947. [The independent tied-end test](../../branches/four-label-coverage-of-the-tied-syndrome-paths.md). About 7 active minutes including one prior. Verified 3ce49159 and ae9999a3 after c5919ccb, de0cc3bd and 713af834. Clean archive tested all 40,320 orders and 256 source masks per address. At sizes 17,136, 20,944 and 23,800 with long supports the intended pin costs one and the opposite costs 2,313, 2,827 and 3,213. These cubic printer controls have budget $N/28$. The parent retains the large $N/8$ test.
 
-[Source line 1267](../../metrics/iterations.md#L1267)
+[Source line 1285](../../metrics/iterations.md#L1285)
 
 December 13, 08:25 UTC · Family 947. [Distinct pinned syndromes](../../branches/one-batch-for-distinct-paired-syndromes-under-rare-pins.md). Signed 9b5ff7f7, 2e5a7a84, 00c250b3 and f93313b9 with clarification c4f25c26. About 16 active minutes including two on prior work. Five addresses have seven joint lifts. The global cap keeps 12 slopes per address, the local cap 12/14/14/13/13. Exact correction after noisy verification gives $1/5$ each. Lean 4.19 trust zero checked finite repetitions and integer correction. Both marked shifts preserve all five outputs through 264 sites.
 
-[Source line 1369](../../metrics/iterations.md#L1369)
+[Source line 1387](../../metrics/iterations.md#L1387)
 
 December 13, 06:08 UTC · Family 947. [Triangle activation](../../branches/the-same-prism-marker-with-different-activation-weights.md). About 12 active minutes, two on prior counters and read models. Signed 1e609fe7 tested 1,347,921 patch choices and 94 complete representatives. Signed e5817504 and 56e9c459 tested $`4^{10}`$ choices on each open packet, all 406 two-image edits and seven full rings. The earlier counter exceeded 2,000 calls on the largest three rings. The replay grants the measured frame and ends at the numbered labels.
 
-[Source line 1433](../../metrics/iterations.md#L1433)
+[Source line 1451](../../metrics/iterations.md#L1451)
 
 December 13, 04:34 UTC · [Two-route marker range](../../branches/when-a-two-route-prism-marker-needs-no-completion-count.md), family 947. Signed 0143fc27, 77bff7d8, 07cc6804, 60d5b2e5. Six trust-zero Lean inequalities, 753 shared-table comparisons, degree controls through 14, 120 signed queries on the 23,089,560 and 30,381,000 row layers, four complete lift and repair comparisons. The nominal width $1/2$ case has exact counts $(8,40)$. Independently replayed the actual refined-coin miss at 19378a19.
 
 December 13, 04:33 UTC · [Reached projected value](../../branches/the-value-of-one-sat-slice-with-a-public-satisfying-word.md), family 947. Signed aeca65cf, 32cc1269 and b1cafb2a. Both archived Python suites and Lean 4.19 at trust zero passed. Each of four 258,111-label cases used the actual field of size $`2^{24}`$. Defaults gave zero roots, alternatives 229,432 and 229,435. The corrected placement test compares the last-copy swap within each slot. Large regular lifts are charged symbolically. About 13 active minutes.
 
-[Source line 1471](../../metrics/iterations.md#L1471)
+[Source line 1489](../../metrics/iterations.md#L1489)
 
 December 13, 01:58 UTC · [Sampling a rare restored sign](../../branches/sampling-a-rare-parity-after-restoring-a-signed-sat-word.md). Signed `1c5799ae`, `1dfeacd3`, `699655ff`. On 200 signed clauses, 262,146 among 17,180,393,476 words pass. Sixteen full samples took 68 proposals. A hostile fixed preparation costs $`2^{61}+1`$ trials on average for one passing atom. Exact tapes, 6,400 random derivations, the restoration suite and four Lean declarations at trust zero passed on a clean archive. Ordinary fallback, first signed positive at minute six.
 
 December 13, 01:55 UTC · [Signed cubic indicators](../../branches/signed-cubic-cuts-in-the-two-unobserved-names-of-a-sat-prism.md). Signed 43ac1198, 9a5f61fd, 52c04213, b7b0831d, a2977984 and 5109a3f1. The first fixed sign had a constant estimate meeting TV $1/256$. Combining opposite target constraints on the same named pairs made one switch decisive and gave a growing comparison using the observed signs. All 536,540 conditional entries agreed. The width-four path control needed its usual logarithmic budget on two cells. Both layouts, 48 lifted masses and 24 literal words were checked. Six initial draws missed the strict cutoff and all twelve repairs passed.
 
-[Source line 1545](../../metrics/iterations.md#L1545)
+[Source line 1563](../../metrics/iterations.md#L1563)
 
 December 13, 00:27 UTC · [Shared ports](../../branches/centered-correlations-on-two-signed-prism-gates.md). Signed archives 1952fc04 and d0c46857 replayed both formats, eight physical words, 240 joint cells, 64 current weights, 1,032 rounded leaves and two Lean degree inequalities at trust zero. The two signs have 116,640 and 93,312 logical minima, each with $`2^{6165}`$ lifts. The independent monotone probe comparison is c2efe32f. About 15 active minutes including two of prior search.
 
-[Source line 1579](../../metrics/iterations.md#L1579)
+[Source line 1597](../../metrics/iterations.md#L1597)
 
 **December 10 · Sampling after disjoint physical pair observations.** Ordinary fallback claimed at 18:40 UTC. The first test checked the six actual local minimizing words. Both registered prints gave logical star/path counts 314,928 and 279,936, with 348 independent lane constraints and $`2^{6264}`$ physical lifts per compatible vector. All four sampled vectors kept their decoded maximum set after the passing native repairs. [Both traces and raised-floor unary control](../../branches/disjoint-pairs-of-physical-names-at-the-original-planar-sat-ground-level.md)
 
-[Source line 1647](../../metrics/iterations.md#L1647)
+[Source line 1665](../../metrics/iterations.md#L1665)
 
 December 10, 2026. Claimed at 17:19 UTC after five minutes of archive comparison. The first covered-transcript test gave $`nt+r\ge N`$. Cyclic and hub writers attained the deterministic bounds, and the succinct mask check was coNP-complete at the full mask. Lean verified the adaptive argument at trust zero. The exact downstream capacity was then checked on 390 compatible side-three families and 182,024 accepted output-mask tests. Five original side-four tapes distinguished source answers, including a complete 455,175-bit Hall word passing 1,168,296 clauses. [Proof and original-file replay](../../branches/what-one-accepted-matching-mask-tells-us-about-a-sat-assignment.md)
 
@@ -397,99 +409,99 @@ December 10, 2026. Claimed at 17:19 UTC after five minutes of archive comparison
 
 **December 10 · Native repair after measured exterior parities.** Claimed 17:16 UTC. The frozen four words reached the exact pinned optimum at the first signed checkpoint, 17:19. Both 14,345-pivot printers subsequently gave certified optimal costs 40,339 and 40,660 at cutoff 40,345.3125 and 214 at rank one. The signed proof at 17:29 derives the $307/56$ threshold from the counted original clauses. [Integer scores, rank and graph controls](../../branches/rank-of-named-measurements-and-native-passage-on-the-planar-sat-source.md)
 
-[Source line 1743](../../metrics/iterations.md#L1743)
+[Source line 1761](../../metrics/iterations.md#L1761)
 
 **December 9 UTC, odd planar source pilot.** Signed 4defbb83 and 59078677 follow the preissued 12193f97. Within one minute the four $`K4`$ sector floors and counts disproved uniform mixing. Two source entries and the thermal histogram agreed on 48 sectors. All 256 weighted planar cut cases matched enumeration. At $`P=48,906`$ fresh native costs were 132,800 and 126,761. A genuine nonground restart cost 144,329 above 137,548.125 on both printers. The known direct $`2^{b}`$ MIS solver and a width-three tie were retained. Signed f8e7b3b0 adds the exact absolute partition on both short prints and two acquired iid frames, each with one error and 14,899 actual failures across 48,906 signed rows. [Scope and original verification](../../branches/ordinary-buffered-sat-words-at-few-uncut-planar-edges.md)
 
-[Source line 1767](../../metrics/iterations.md#L1767)
+[Source line 1785](../../metrics/iterations.md#L1785)
 
 **December 9 UTC, specified two-field pilot.** Signed 5ae57f3f and 424cc7a8 follow 88ca92e4. The five-rung split was established in the first minute. Seven short ladders, 30 moving field pairs, all $`2^{20}`$ and $`2^{22}`$ capped-graph words, 36 adjacent fields, and Lean’s symbolic boundary multiplicity were checked. At $`R=183`$ both complete 48,906-pivot words cost 121,409 below 137,548.125, and required an original addition. About two minutes of prior search, eight active minutes to signature. [Fixed-frame proof and complete native replay](../../metrics/branches/original-vertex-additions-on-a-two-error-planar-sat-frame.md)
 
-[Source line 1793](../../metrics/iterations.md#L1793)
+[Source line 1811](../../metrics/iterations.md#L1811)
 
 **December 9 UTC, sustained matching seat.** The side-12 netlist at `5e94450f` closed the sparse 12–16 edge gap. Signed `1f708c98` then replaced the growing Hall tests by positive parity propagation and attained the exact shared-NOT count in uniform $O(n^5)$ size on every side. The signed archives checked all 65,536 side-four inputs, six complete side-seven/twelve physical words in the all-side checker and the actual 121-step side-12 facet chain. The linked reviewer independently rechecked every side-four graph and the emitted side-12 gates. About 35 active minutes, including roughly 3 on earlier constructions and tree-message sources. The two-square parent now supplies a control for the resolved theorem. The program-level P versus NP objectives remain open. [Proof and reproducible tests](../../metrics/branches/optimal-shared-inversions-for-matching-by-forest-parity.md)
 
-[Source line 1845](../../metrics/iterations.md#L1845)
+[Source line 1863](../../metrics/iterations.md#L1863)
 
 **December 6, 2026 · Prescribed planar fields and uniform frames.** Signed cc5382f7. Two actual $`K_{4}`$ signings each matched all 65,536 pin/logical patterns. At 82 pivots the prescribed, uniform and erased MIS probabilities were approximately 1, 5/16 and $`6.08\cdot 10^{-13}`$. A separate 440-pivot cubic bipartite print recovered all 35 independent sets by cardinality from a single exact count. [Native tests and complexity scope](../../branches/maximum-independent-sets-in-prescribed-buffered-planar-sat-fibers.md)
 
-[Source line 1867](../../metrics/iterations.md#L1867)
+[Source line 1885](../../metrics/iterations.md#L1885)
 
 **December 6, 2026 · Independent boundary audit of exact-five signed rainbow SAT.** Signed dfd1914c, 17b83f36 and ba8eb45c verify b24b1d8b, adf1676a and the source-level use of b0e26b32. The runs classified all $`2^{30}`$ port assignments, checked 442,368 arbitrary private states, all 32,768 uniform-bank triples, fourteen complete words on 20,651,400 native rows, and 1,179,648 microscopic NAE assignments. About 19 active minutes. The ordinary exact-one loss lower is $`(h/m)/745`$ and this embedding always admits a received word strictly below 1/16. [Independent source and checkers](../../branches/exact-boundary-loss-of-the-five-use-signed-rainbow-sat-block.md)
 
-[Source line 1913](../../metrics/iterations.md#L1913)
+[Source line 1931](../../metrics/iterations.md#L1931)
 
 **December 6, 2026 · Minimum dependent coordinates on signed fork rings.** Family 036. Signed 82b0c19f, ae96fc4e and b23c2b1a. Exhaustive checks covered 256 weighted arrangements, 1,913 covering dictionaries, 1,536 signed subspace programs and 320 pinned searches. Both 4,004-pivot raw files priced the optimized pair at 0 and the one-extra fixed-basis pair at 13,921 per orientation. Fourteen thousand forty proper old clauses checked the full-weight comparator at $s=26$. [Proofs, bounds and receipts](../../branches/minimum-dependent-coordinates-for-signed-fork-rings.md)
 
-[Source line 1961](../../metrics/iterations.md#L1961)
+[Source line 1979](../../metrics/iterations.md#L1979)
 
 **Independent two-plus-three native entry, November 30.** The new signed $`K_{3,3}`$ control used 648,270 folded atom/row comparisons. Two freshly loaded printed clause files gave 0/0, 32/32 and 3,712 for the triangle service rule, its earlier matching rule and the composed entry, respectively. Both older general entries returned the identical 3,712-loss word on each printer. Exact checks covered 4,625 injection faces, 1,002 translations, and 35 alternative four-copy domains. [Stage trace and independent verifier](../../branches/independent-native-replay-of-the-two-plus-three-sat-service-reader.md)
 
-[Source line 1993](../../metrics/iterations.md#L1993)
+[Source line 2011](../../metrics/iterations.md#L2011)
 
 November 30, 2026 · Signed c87ed413. The independent trim and tiling audit checked 240,674 histogram pairs, 928,800 MGG ordered comparisons, 87,912 sheet priority orders and an entire 36,000-comparison signed-socket table before and after 48 switches. Both public readers were rescored on both layouts of the original two-stub and a distinct five-stub fixture. At the original spacing the growing joint native loss is below $0.19P$. [Theorem and reproducible tests](../../branches/signed-bank-disagreement-on-the-two-permutation-sat-source.md)
 
-[Source line 2003](../../metrics/iterations.md#L2003)
+[Source line 2021](../../metrics/iterations.md#L2021)
 
 November 30, 2026 · Independent review of `e5e20dd8` and `12d28ca9`, signed `e7dcad6a`. The checker minimized over 147,456 private completions, verified 2,048 corruption identities and evaluated both orientations on the actual 116,280/153,000-row inputs in a clauses-only process. The four returned words had costs 3,3 on each input. Within the two tested private-bit roles exactly 571 changes can turn either passing word into a rejection. The 16 weighted four-core frames retain the exact $13L$ score at both registered sizes. [Evidence and limits](../../branches/provenance-of-the-numbered-sat-selector-and-its-native-word-scores.md)
 
-[Source line 2025](../../metrics/iterations.md#L2025)
+[Source line 2043](../../metrics/iterations.md#L2043)
 
 **November 29, 2026 · Private messages and the first native conditional.** Signed `7f79b1a9`, `df31fee8`, `be7a2f0c`, `20499733` and `5028d7a5`. The noncommuting checks covered 1,088 thermal atoms and 3,136 hot minorants. The affine collision sampler returned 72 true named words in 323 trials on two physical printers. Both near-square path inputs had a sector mass ratio of $`2^{1504}`$. The designated-polarity tests exercised 960 brackets, 3,920 signed reads and 20 complete profiles. A separate check counted 70,586 grouped frame terms through 512 edges. [Private-message proof](../../branches/normalized-sat-thermometry-after-a-private-quantum-message.md) · [Named first-row checks](../../branches/the-first-calibrated-basis-row-of-a-private-sat-program.md)
 
-[Source line 2031](../../metrics/iterations.md#L2031)
+[Source line 2049](../../metrics/iterations.md#L2049)
 
 **November 29, 2026 · Full hot SAT state.** Signed `0b62e6f7` implements the bounded-time affine draw and proves uniform pure-state preparation after arbitrary row deletion. The checker compared 4,032 named atom identities, 20,160 subsets, 256 prescribed exits and 20,480 exact coherent amplitudes. Six complete native outputs exercised selected-set sizes from zero to 120. On genuine clean YES the honest atom at cell 2666 costs less than $0.000036m$ in negative log target mass, while the conditional proposal has an additional exponent above $0.0010994m$. [Proof](../../branches/one-affine-solve-prepares-the-genuine-hot-sat-state.md)
 
 **November 29, 2026 · The genuine cold included row.** Signed `d0f8e369`. The checker certified hot shell slack $`2.23949\cdot10^{-6}`$, next-cell mean departures above 0.0003162 and 0.0132503, and four cold log allowances below $`9\cdot10^{-6}`$. It checked 9,360 hard subsets, 8,192 tilted socket scores, 480 sixty-port factors, 648 signed envelopes and 512 adaptive noise conditionals. Twelve exact cold named words on the 72,960- and 96,000-row miniature printers had zero clean retained misses; four of six in each passed cutoff 360. Native passage with exponentially high probability uses the genuine folded-source event. [Proof and checker](../../branches/one-cold-included-row-after-the-hot-bulk-of-the-genuine-sat-restriction.md)
 
-[Source line 2039](../../metrics/iterations.md#L2039)
+[Source line 2057](../../metrics/iterations.md#L2057)
 
 **Tolerant $`q`$-Horn acquisition, November 29, 2026.** Signed c6d5e387, e3caf5a1 and 888349ef. Six signed-archive suites include 39,711 rational charts, 7,020 enumerated discrete charts, 108,900 concealed two-round vectors, eight finite-price enclosures and six recoded native scores. The ideal limiting transition in $`u`$ times the repaired-site fraction is in (21.5700,21.5701). The registered complete print passes through 21.54 and fails from 21.60 at every $`u\ge 10,000`$. [Tolerant native words and the occurrence-count boundary](../../branches/approximate-q-horn-deletion-on-the-recovered-raw-sat-input.md)
 
-[Source line 2051](../../metrics/iterations.md#L2051)
+[Source line 2069](../../metrics/iterations.md#L2069)
 
 **First polarized affine fills on the genuine folded SAT lift, November 29, 2026.** Signed dd11832f, 9046ea39, 4f56effd, 27c2aebb, 940b234c and 6813e5bd. The all-YES hitting bound used 512 exact deletion experiments, 18,792 compatible affine fills and 256 error-code transforms. Two four-sweep conditional controls gave native losses 1,785,660 and 8,928,300. Signed 397f7b59 adds 20,480 exact two-draw history prices and 139,776 literal table comparisons. The true sweep-three passing entrance needed five edits beyond every one-, two- or three-bit history table, including two at constrained clones. Signed 4eeb9560 counts five full stopping fibers, with 5,832 literal outputs and 17,280 joint row evaluations. Signed 2a5ac4ea verifies 256 embedded product entries and 7, 10 and 13 disjoint raw contradictions across three, four and five actual sweeps. Signed 56afdd3d verifies 30,914 rational group intervals, 1,024 coupled physical coefficient words and 4,096 pair-disagreement checks. Two full-degree matrices have high fractions one half and zero, with unsigned statistics $391/1536$ and $3/512$. Signed 51b11e8e verifies 6,144 exact pair flows, 24 rational Dirichlet differences, 24 sharp opposed-quartet gaps and 15,840 microscopic clauses on two unmodified finite trajectories. Signed 9b2a9897 checks 1,224 exact two-stage cases and 48 rational erasure laws. Three updates on one completed 1,904,704-error bank had respectively 822,634, 619,809 and 830,237 individually fatal eligible comparisons. Signed d7267078 gives 20,320 paired physical controls and three 253,961-quartet original-degree banks with 51,982, 48,620 and 52,264 eligible errors blocked by a single modal equality. Signed 556b99e6 and 3f62ec52 add 122 exact twin coefficients, three 72,600-row blind gauge replays, 72 exhaustive coherent minima and 9,216 coupled full-fiber words. The numbered end-to-end controls checked 145,920 and 192,000 native clauses. On six original-degree draws, the sparse passing word scored 8,703,045 and 8,703,038 and the dense balanced controls had 650,026 and 701,832 individual blockers. Checks cover 12,288 exact two-word transitions, 1,296 shared-deck layouts and 98 adaptive transcript orientations, 256 native bank planes, 2,025 actual old incidences, 19,200 folded translation summands, 6,779 rational entropy intervals and 1,536 connector marginal comparisons. The 64-sweep control reused 202 opportunities on one 57,141,120-pivot layout and gave final native loss 162,818,261. Its partial-socket scorer matched all 5,481 literal test stars. The growing repeated-scope theorem covers the original measured rate, both native orientations and the separated repairs. [Initialization from the numbered print](../../branches/a-weak-start-and-a-passing-next-draw-from-the-numbered-signed-folded-sat-print.md) · [Individual blockers and first passage](../../branches/individually-fatal-signed-rows-and-first-passage-on-the-genuine-folded-sat-family.md) · [Residual honest errors](../../branches/the-honest-error-equations-that-decide-the-next-polarizing-sat-sweep.md) · [Subexponential native passage](../../branches/subexponential-time-to-a-passing-sampled-word-on-the-genuine-common-scope-sat-family.md) · [Fair donor bit](../../branches/the-first-polarizing-folded-sat-group-is-a-fair-linear-bit-of-the-retained-kernel.md) · [One retained fiber](../../branches/polarization-and-native-verdicts-inside-one-retained-folded-sat-fiber.md) · [Core across sweeps](../../branches/incompatible-physical-cores-across-consecutive-folded-sat-sweeps.md) · [Recent clone histories](../../branches/what-recent-clone-histories-determine-on-a-continuing-folded-sat-sweep.md) · [Same-trajectory hitting bound](../../branches/the-same-trajectory-wait-for-a-polarized-passing-folded-sat-word.md) · [Consecutive genuine sweeps](../../branches/logarithmically-many-consecutive-native-failures-on-genuine-folded-sat-inputs.md) · [Genuine first sweep and group readout](../../branches/first-sweep-native-failure-on-genuine-folded-sat-inputs-with-common-triple-scopes.md) · [Native mark cutoff](../../branches/a-six-percent-typed-advantage-passes-the-genuine-folded-sat-verifier.md) · [Conditional native score](../../branches/native-loss-conditioned-on-the-marks-seen-before-first-polarization.md) · [First transition](../../branches/the-transition-into-first-polarization-on-the-genuine-folded-sat-lift.md)
 
 The fixed-temperature forecast audit verified the degree-$`12b`$ Gibbs equations, finite-temperature response and false fair prediction. Three archive suites passed. The new suite included 5,917 flip comparisons, 640 nested projections and 1,152 temperature derivatives. The 34,770-row and 45,750-row named controls gave true signed means $-0.6257825$ and $+0.6257825$. [Local cold Gibbs equations and controls](../../branches/local-detailed-balance-for-one-withheld-cold-sat-parity.md)
 
-[Source line 2059](../../metrics/iterations.md#L2059)
+[Source line 2077](../../metrics/iterations.md#L2077)
 
 November 29, 20:14 UTC. An independent equal-pair expansion verified 992 coefficient comparisons, the exact-center envelope and the post-entropy rate at 35 qubits. The clean signed archive rebuilt 20 trust-zero modules with 18 standard axiom reports. Finite checks covered 1,536 short literal words, 1,274 binomial modes and both honest native printers. The tilted bound still clears $`2.2\cdot10^{-12}`$ at $`2^{-44}`$ and falls below it at $`2^{-43}`$. [Signed-socket tilt proof and replay](../../branches/kernel-checking-the-signed-socket-tilt-at-thirty-five-pauli-qubits.md)
 
-[Source line 2063](../../metrics/iterations.md#L2063)
+[Source line 2081](../../metrics/iterations.md#L2081)
 
 **Late canonical vote repair, November 29, 2026.** Signed 2621fcba, 54e78c52 and f173c9b2. The saddle checker tested 18,564 edit profiles, all 4,096 words of a complete typed allocation and 1,152 ordinary spectral starts. Nine-batch certificates passed 2,433,024 literal predicates and entered the true cutoff at move 477 on a 12,884,901,888-row high-degree print. Marked-clock probabilities matched 384 complete start laws and 133 individual path identities. The 18-fork signed test returned exactly $1/262144$. At all four ordinary test widths a positive low-activity stop had one component spanning the entire print. [Parity saddle](../../branches/a-parity-loss-saddle-for-strict-repair-on-the-original-vote-layers.md) · [Nine strict batches](../../branches/nine-batches-of-strict-corrections-from-the-odd-vote.md) · [Eventual passage under uniform repair](../../branches/eventual-verified-passage-from-separate-strict-repair-components.md)
 
-[Source line 2067](../../metrics/iterations.md#L2067)
+[Source line 2085](../../metrics/iterations.md#L2085)
 
 **Aggregate Pauli XOR and a coupled native word, November 29, 2026.** Signed eba1d8e8 and 7278b32b. Four clean signed-archive suites verified 4,320 frame-context atoms, 36 positive Schur pivots, 8,100 coupled line products, five physical fixture pairs and the parent folded support. Four-factor raw price $42247/455625$, observed loss 33/600. At eleven the exact complete price was 0.09374445839. At 280 the uniform NO price exceeded 0.09376043; at 896 the signed regular exponent exceeded $`4.1\cdot10^{-13}`$. [Signed line test, coupled constructor and genuine SAT gap](../../branches/the-xor-of-repeated-strict-two-qubit-lines.md)
 
-[Source line 2071](../../metrics/iterations.md#L2071)
+[Source line 2089](../../metrics/iterations.md#L2089)
 
 **November 29, 2026 · Full thermal law from one affine sector.** Signed `5ddb38e6`. Checks compared 12,096 full atoms, 1,020 sector envelopes, 216 directional rank prices and 1,024 perturbations of $`R_{10}`$. The near/far split-diamond draws preserved every sampled exterior on 601,920 and 792,000 rows. The Fano variant scored 4,226/779,760 and 4,264/1,026,000. The full-density control retained 14,103 rows at maximum occurrence 120. [Proof and verifier](../../branches/lifting-a-single-thermal-sector-of-the-retained-sat-parities.md)
 
-[Source line 2079](../../metrics/iterations.md#L2079)
+[Source line 2097](../../metrics/iterations.md#L2097)
 
 **November 29, 2026 · Four-row old cores.** Signed `1d0b4d80`. All 2,640 local sign/gauge cases, 21,120 service masks, 56,064 whole old words and 32,768 separate clone assignments passed. The fitted word scored zero on 14,250 and 18,750 physical rows, including a joining star and twelve reused addresses. The fixed exterior closest to zero scored twenty on each. The 30-to-one connected split gives source gap at least $`\epsilon/60`$. [Proof and checkers](../../branches/compact-sat-words-from-four-row-cores-and-one-exterior-occurrence.md)
 
 **November 29, 2026 · Four mixed Pauli factors.** Signed `48dc5e54`. Exact replay covered 36,992 paired local tests, 97,920 frame images, 65,536 axis alternatives and 579 admitted four-coordinate types. The two complete populations have minimax bias $45913/205425$ for the two table families with arbitrary pivots. The constructive mixed case lost 141 rows on 36,480 and 48,000 microscopic clauses. A private-name completion lost zero on 94,848 and 124,800 rows. [Proof](../../branches/a-four-factor-pauli-word-for-mixed-commuting-rows.md) · [Replay](../../experiments/check_mixed_commuting_two_qubit_factors_on_signed_sat.py)
 
-[Source line 2087](../../metrics/iterations.md#L2087)
+[Source line 2105](../../metrics/iterations.md#L2105)
 
 **November 29, 2026 · Independent two-bank Lean audit.** The optimized common-sign expectation on two fifteen-row banks is bounded below by its sharp quadratic minorant throughout $`[-1,1]^2`$, with equality at zero. Two packed exact comparisons certify 992 nonnegative coefficients. The clean replay gives the twelve-qubit margin $`2.17300410206\cdot 10^{-6}`$ from the stated quartic and folded premises. [Declarations, axiom reports and independent coefficient check](../../branches/kernel-checking-the-two-bank-native-loss-on-the-public-pauli-gap.md)
 
-[Source line 2093](../../metrics/iterations.md#L2093)
+[Source line 2111](../../metrics/iterations.md#L2111)
 
 **Noisy labels and public left defaults, November 29, 2026.** Signed 098dbbff and 37a364f2. Clean archive runs checked 10,000 sampling moments, 15,552 training comparisons, 65,536 left Fourier tests, 2,868 sparse eigenvalues and 490,050 original two-clause projections. The noisy fit turned a frozen loss of 328 into zero using 27 observations. The independent public-label trace gave 282 against zero on 54,720 and 72,000 rows, with comparison error $5413/10800$ for the canonical word. Uniform-label acquisition on general YES remains open. [Positive source](../../branches/learning-the-compact-sat-exterior-from-noisy-pivot-labels.md) · [Public control](../../branches/public-pivot-defaults-on-a-satisfiable-folded-sat-source.md)
 
-[Source line 2097](../../metrics/iterations.md#L2097)
+[Source line 2115](../../metrics/iterations.md#L2115)
 
 Signed c0d56971 and cbf4244b compute tripartite agreement and classify all complete named full-parity realizations. Controls include 98,460 ordinary, 119,700 bare and 157,500 decorated occurrences, 8,736 literal twirl entries, two full 131,072-row scalar eliminations, 12,288 spectator block norms and 1,151,872 permitted closing-pad choices. At twelve qubits the ordinary bulk three-copy value rises from $0.125091590$ with common public measurements to $0.416666701$ with the best allowed representations. [Agreement spectra](../../branches/three-device-agreement-on-the-public-pauli-labelled-sat-gap.md) [Named representation theorem](../../branches/all-exact-named-operator-tables-on-the-complete-pauli-labelled-sat-gap.md)
 
 **Public Pauli labels on the actual SAT reduction, November 29, 2026.** Signed 984f79fb and 45ecc228. Twelve-qubit deterministic loss floor $0.0937521730$ on NO. At thirty-five qubits the original degree exponent exceeds $`2.26\cdot10^{-12}`$. Sign-reversing means on a typical regular print require correlated production of the exterior bits even on YES. Four clean suites passed, including 4,608 genuine pair laws, 313,344 signed reads, 2,048 direct-address rows, 47,520 native Pauli masks, 3,720 tilt influences and 4,800 finite circuit covariance identities. Two complementary witnesses each scored zero on 38,912 bare and 51,200 decorated hidden clauses. [Folded SAT reduction and named operators](../../branches/the-folded-sat-gap-with-a-public-fixed-width-pauli-realization.md) · [Scalar extraction and circuit depth](../../branches/reading-a-folded-scalar-correlation-from-a-passing-pauli-word.md)
 
-[Source line 2109](../../metrics/iterations.md#L2109)
+[Source line 2127](../../metrics/iterations.md#L2127)
 
 **Signed closure on the actual socket lift, November 29, 2026.** Signed 84c25a9e and e0e7f1d7. Both archives passed. Controls covered 29,160 literal deletion queries, 56 exact signed first-moment identities, 2,000 four-column prices, 1,344 whole-coset deletions, 8,231 literal 60-bit histogram records and 21,120 numbered native clauses. Two genuine fixed-quota runs scored 57,141,120 pivots apiece. Clean seed 801 passed at zero loss. Noisy seed 802 failed at 160,975,085 against 160,709,400. The growing native lower bound pays the remaining shell with exponent slack above $0.10N$. [Closure on the SAT-dependent lift](../../branches/which-initially-correct-marks-are-forced-on-the-actual-signed-sat-lift.md) · [Sparse opposite signs and native passage](../../branches/a-positive-density-of-opposite-signs-removes-the-passing-affine-phase.md)
 
@@ -497,127 +509,127 @@ Signed c0d56971 and cbf4244b compute tripartite agreement and classify all compl
 
 **Sharp tripartite loss on supplied Pauli tables, November 29, 2026.** Signed ccfc07bf and 125e09af. The signed archive verified 720 pair and 1,728 triple characteristic-polynomial evaluations, 192 wide operator identities, 960 biclique principal minors, 4,096 named local corners and the parent rounding suite. Full three-copy rejection $32858/421875$ gave two failures on 11,400 bare and 15,000 decorated rows. The bipartite solver achieved zero on all 608 and 800 rows of its six-qubit control. [Sharp tripartite charge](../../branches/sharp-tripartite-disagreement-on-anticommuting-pauli-clause-directions.md) · [Two commuting families](../../branches/classical-words-and-sharp-state-costs-for-two-commuting-pauli-families.md)
 
-[Source line 2121](../../metrics/iterations.md#L2121)
+[Source line 2139](../../metrics/iterations.md#L2139)
 
 **Distinct signed marks in one affine sweep, November 29, 2026.** Signed be3d0138 and e376d90a. The component exploration matched 2,744 exact summary atoms and 15,628 literal contributions. Its degree-$`3571320`$ four-cell run reduced 12,754,331,880,262 failures to 6,377,166,090,568 among 25,508,660,227,440 different marks. The true conditional native margin for that trace is 0.000806753 per pivot. All 64 literal half-edge tables passed. At degree six and the original weak penalty, 512 attempts on each physical printer gave 259 and 240 actual native passes with zero joint marked/native hits. At penalty $1/8$ the joint counts were 122 and 123. [Distinct-mark component bound](../../branches/one-affine-sweep-on-distinct-four-site-marks-in-expanding-cells.md) · [Direct native word and interpolation costs](../../branches/direct-native-passage-with-balanced-half-edge-signs-on-distinct-marks.md)
 
-[Source line 2125](../../metrics/iterations.md#L2125)
+[Source line 2143](../../metrics/iterations.md#L2143)
 
 **Finding SAT words in supplied quantum clause measurements, November 29, 2026.** Signed 912877be, 0ec02085, 1215127f and 585bdead. Checked 40 rational factorizations, all branches of a deterministic near-state read, 28,800 opposite-promise printed rows, 61,440 conditioned forbidden projectors, 4,096 control triples, 984 full histogram columns and two complete native score formats. Exact public one-copy rejection was $`(25-\sqrt{66})/540`$ on both 15-row controls. The fully materialized controlled one-clause system recovered all seven satisfying words with multiplicity four. [Explicit matrix decoder](../../branches/classical-witness-sectors-of-explicit-quantum-clause-measurements.md) · [Opposite-promise spectrum](../../branches/the-same-state-optimized-clause-operator-on-opposite-sat-promises.md) · [Exact controlled optimum](../../branches/the-exact-sat-loss-in-succinct-local-clause-measurements.md)
 
-[Source line 2129](../../metrics/iterations.md#L2129)
+[Source line 2147](../../metrics/iterations.md#L2147)
 
 **Hidden clause addresses and same-question quantum agreement, November 29, 2026.** Signed fd6eefc7 and d04192e6. Three modules passed Lean 4.19 at trust zero, including the numbered $3375$-trial inequality and the universal ordered Gram coefficient identity. The signed archive passed all four suites. It covered 4,096 short-list pairs, 843,750 hidden-port trials, 40 kernel comparisons, 150 exact variance identities and 2,744 three-qutrit Born probabilities. The two original reader suites reproduced their sequential and native controls. [Kernel-checked hidden slots](../../branches/kernel-checking-hidden-addresses-in-three-device-clause-signatures.md) · [Sharp quantum coefficients](../../branches/sharp-same-question-agreement-for-three-quantum-clause-devices.md)
 
-[Source line 2135](../../metrics/iterations.md#L2135)
+[Source line 2153](../../metrics/iterations.md#L2153)
 
 **Three quantum clause responders, November 29, 2026.** Signed adc73ae7, 5a82e193 and 957271c7. Checked 200 local inversions, 1,125 noncommuting projector prefixes, 1,000-question GHZ tables, 1,440 literal Bell identities, and 3,000 independent marginal restrictions on a 122,880-clause expanding print. On the positive readout four cyclic marks among 64 disagreed and both native formats reproduced zero failures on 1,920 ordinary clauses. At $Q=1000,8000$ the six full sequential tables had mean shared-address disagreement between 0.130 and 0.136 at fresh error below $1/Q$. [Sequential quantum reader](../../branches/reading-a-reusable-sat-table-from-three-quantum-clause-responders.md) · [Constant square obstruction](../../branches/constant-tripartite-soundness-on-connected-pauli-clause-blocks.md) · [Many-party no-signalling control](../../branches/many-nonsignalling-clause-responders-on-the-same-two-device-quantum-gap.md)
 
-[Source line 2143](../../metrics/iterations.md#L2143)
+[Source line 2161](../../metrics/iterations.md#L2161)
 
 **Global word states on the compact cover, November 29, 2026.** Signed 87d61921, c291f495 and 44c0288e. Independent clean archives checked 1,310,530 exact word masses, 32,940 cover rows, 262,144 literal tuple prices, 141,799 binary restriction ranks, 2,872 spectral block prices and 3,072 coherent tail tests. The rare sampler reproduced zero on 208,620 and 274,500 native clauses. The three-qubit readout changed true native pass by exactly $1/1800$ on both printers. The high-girth regression checked 331,584 native rows and 52,416 reverse scores. [Sharp passage rates](../../branches/clone-bias-in-arbitrarily-correlated-compact-sat-words.md) · [Literal spectral test](../../branches/local-spectra-of-a-global-state-printing-compact-sat-words.md)
 
-[Source line 2157](../../metrics/iterations.md#L2157)
+[Source line 2175](../../metrics/iterations.md#L2175)
 
 **Partial three-copy answers, November 29, 2026.** Signed 2c00c4ca and 5c0c0811. Four clean archive suites passed, including all 256 small erasure masks, 96,750 shared marginals and 18,816 literal three-atom configurations. The seven-cell publisher answered 36,750 questions with 6,125 distributed erasures. The two decoders lost four and zero old rows. At stress noise $1/8$ the recovered word had two mismatches among 64 cyclic marks and zero failed ordinary and native rows across 1,920, 36,480 and 48,000 clauses. [Decoder and connected counterexamples](../../branches/recovering-an-old-sat-word-from-partial-three-copy-right-tables.md) · [Seven filters and native scores](../../branches/seven-linear-filters-on-a-partially-answered-three-copy-sat-test.md)
 
-[Source line 2163](../../metrics/iterations.md#L2163)
+[Source line 2181](../../metrics/iterations.md#L2181)
 
 **Public right responses on a hard old gap, November 29, 2026.** Signed f3bd0a00 and 36004e49. Checked all 33,280 primitive helper choices and 363 partial majority configurations, 72 perturbed full-word decodes, and both hidden native encodings. On 4,320 positive-noise rows the computed words lost 69 on SAT and 68 on UNSAT. Critical $`K_{16}`$ lost one row and deleting one edge gave zero. Five independent canonical parser controls reached 147,000 old clauses. [Exact old gap with a public two-copy proof](../../branches/old-gap-sat-remains-hard-with-every-two-copy-three-label-answer-supplied.md) · [Positive-noise repetition price](../../branches/how-many-repetitions-detect-a-nonwitness-on-the-signed-sat-test.md)
 
 **Nonlinear component transports and the reach of a shared source, November 29, 2026.** Signed dce62f6c and 94fda26a. The archived checkers exhausted 40,320 permutations and 2,619 full-projection affine laws. They returned zero on 153,900 and 202,500 microscopic rows and checked 12,943 adaptive permutation histories, 12,950 cover subsets and 51,840 ordinary row scores across a repair. On the actual compact cover the remaining asymptotic margin exceeds 0.00009 at $`aB\le K/16384`$. Both source archives and their respective regressions passed independently. [Nonlinear transport](../../branches/nonlinear-couplings-of-uniform-words-on-compact-exterior-components.md) · [Cover reach and sharp probability](../../branches/how-many-whole-components-can-one-source-reach-in-the-random-sat-cover.md)
 
-[Source line 2169](../../metrics/iterations.md#L2169)
+[Source line 2187](../../metrics/iterations.md#L2187)
 
 **One marked comparison on the exact signed socket lift, November 29, 2026.** Signed `5064c3b6`. Three Python suites and five Lean modules passed from the signed archive. The independent checks included 460 exact socket placements, 92 whole-copy orbits and 128 projected quotas. Exposing a single socket changed a positive expected bias to $-7/150$. A separated switch on 1,024 stars attained $476/(225P)$. A layout-dependent balanced schedule gave zero marked errors on a guide costing 2,475 on each complete printer. The finite tilt is axiom-free. [Proof and reproduction](../../branches/cyclic-marks-under-the-exact-signed-socket-measure.md)
 
-[Source line 2173](../../metrics/iterations.md#L2173)
+[Source line 2191](../../metrics/iterations.md#L2191)
 
 **Odd right labels on the clause-variable SAT test, November 29, 2026.** Signed 070e03f2, b2ac680f and 8c343f60. Checks covered 811,008 shared folded addresses, 7,068 zero-noise triples, 33,072 positive-noise atoms, 32,768 nonlinear Fourier coefficients and 3,072 direct conditional products. On the same 3,780 rows, the explicit two-clause diagonal lost 360 at noise $1/4$ and 248 at $1/8$, on opposite sides of the strict cutoff. Both named microscopic printers reproduced the counts. [Shared tables on every input](../../branches/zero-noise-folded-sat-tables-admit-an-odd-word-on-every-input.md) · [Positive-noise cost](../../branches/positive-noise-prices-for-shared-right-characters-on-the-sat-reduction.md) · [Nonlinear obstruction at a fixed left word](../../branches/a-wrong-left-dictator-defeats-every-odd-right-proof-on-a-satisfiable-sat-image.md)
 
-[Source line 2179](../../metrics/iterations.md#L2179)
+[Source line 2197](../../metrics/iterations.md#L2197)
 
 **Actual grouped loss thresholds, November 29, 2026.** Signed 92d23d46 and fcbe2c1d. The original-input bound passed 14,752 literal grouped boundaries, 224 thresholds, 448 quantiles and a 4,000-interval rational certificate. Exact two-sided couplings matched 29,696 transitions and 9,216 output atoms. All $`2^{24}`$ first-cell words gave six costs with 934,140 optima. The 112 joint draws scored 645,120 ordinary and 190,080 microscopic clauses. At $q=32$ the largest optimal budget-split mass was 0.139949934091419. [Arbitrary grouped budgets](../../branches/sharing-a-verifier-loss-budget-across-compact-exterior-components.md) · [Exact total-loss sampler](../../branches/counting-and-sampling-the-true-joint-loss-on-named-pivot-cells.md)
 
-[Source line 2183](../../metrics/iterations.md#L2183)
+[Source line 2201](../../metrics/iterations.md#L2201)
 
 **Positive component ceilings, November 29, 2026.** Signed a5e85eb8 and ab1d34da. The hard lower bound used 4,000 rational intervals, 299,808 literal threshold boundaries, 372 excess-bias checks and 507 signed-binomial mixture tests. The positive controls covered 5,312 capped cost laws and backtraces, 119,714 conditioned count profiles, 153,600 quantile-control ordinary rows and 372,960 dense-control ordinary rows. The two microscopic replays scored 52,800 and 506,880 clauses. At $q=32$ the exact fair scaled mean was $147.056431087$ against a strict threshold of 144. [Positive-loss native constructor](../../branches/passing-the-native-verifier-by-sampling-positive-component-loss-ceilings.md) · [Uniform budget obstruction](../../branches/the-verifier-price-of-permitting-positive-loss-at-every-exterior-component.md)
 
-[Source line 2187](../../metrics/iterations.md#L2187)
+[Source line 2205](../../metrics/iterations.md#L2205)
 
 **Coherent native anchor on matched covers, November 29, 2026.** Signed fa6a194a, 888fa8ef and 9013e2a5. The clean archive replayed six suites. Exact controls included 294,912 literal energies, 512 source-channel entries, 680 coherent amplitudes, 300 pinching probes, 253,440 signed cover projections, 408 rooted native neighborhoods and 10,746 dyadic phases. The individual-port decoder returned perfect words on 29,640 and 39,000 hidden charged rows. Both finite twists also decoded to zero, while the separate eight-clause pair scored zero and one at cutoff $3/4$. [Channel tests](../../branches/the-source-law-after-one-literal-native-cost-pulse.md) · [History tests](../../branches/coherent-anchor-pulses-on-matched-native-verifier-covers.md) · [Port and action tests](../../branches/individual-anchor-ports-and-the-action-of-programmed-native-rotations.md)
 
 **Histogram price at a balanced pivot, November 29, 2026.** Signed 86852222 and 9c6323cc. Lean 4.19.0 checked the 256 bank pairs without axioms and checked the marked-to-native theorem with the three standard logical axioms. The independent finite suite evaluated 18,496 bank splits, 57,600 literal comparisons, 4,356 two-star optima and eight complete hidden words. At mean $4/9$ the two guides gave scores 50 and 60 on both prints, and the common perfect exterior gave zero. The two preceding opposite-bank suites passed from the same archive. [Proof, controls and build command](../../branches/pricing-the-full-opposite-bank-comparison-histogram.md)
 
-[Source line 2195](../../metrics/iterations.md#L2195)
+[Source line 2213](../../metrics/iterations.md#L2213)
 
 **Extreme biases in abstract avoidance priors, November 29, 2026.** Signed d6a6b293. The proof comparison covered 1,045,068 signed Horn-hull members, 151,044 explicit erasures, 5,198 incident-core charges and 2,230 non-Horn occurrences. A direct zero-avoidance model passed 1,295 exact couplings and 63,488 rational atom checks. The ordinary signed control yielded 72 induced two-component graphs and 156 edge comparisons. The rational all-width Horn upper in the Shearer test is below $0.041348s$ at bit floor $1/4096$, against a lower above $0.10819946s$. [Extreme priors and two-component Shearer witnesses](../../branches/why-even-shearer-priors-must-be-extremely-biased-on-the-compact-sat-input.md)
 
 **Signed volumes of true minimal conflicts, November 29, 2026.** Signed e4f54d55. Exact replay covered 1,536 thinning laws on 65,536 literal states, 5,184 signed incidences of the rook symmetries, 512 exterior words, 1,056 prior and multiplicity comparisons, 344 surviving events, 864 signed preferences and 213,840 microscopic clause scores. The distinct-event hidden-prior upper at $1/4096$ is below $0.072s$ by direct rational arithmetic. [Signed conflict volumes and hidden priors](../../branches/signed-minimal-conflict-volumes-and-hidden-product-priors-on-the-compact-sat-input.md)
 
-[Source line 2203](../../metrics/iterations.md#L2203)
+[Source line 2221](../../metrics/iterations.md#L2221)
 
 **Averaging conditional matrices before rounding, November 29, 2026.** Signed 96847afe. Four clean suites passed, including 12,242 weighted pin records, 167,620 exact pair entries, 2,011,440 truncated numerators, six complete native draws and both legacy full decoders. At 256 independent sites the exact comparison was $9/257$ versus less than $`2.86\cdot10^{-13}`$ when drawing the transcript first. [Derivation and tests](../../branches/gaussian-rounding-after-averaging-conditioned-signed-moments.md)
 
-[Source line 2213](../../metrics/iterations.md#L2213)
+[Source line 2231](../../metrics/iterations.md#L2231)
 
 **Horn orientations on the actual compact balanced input, November 29, 2026.** Signed 040996b2. All 2,048 ternary table orientations, 6,144 packet row scores, 54,400 complementary endpoint comparisons, 1,775,616 folded noise atoms and 24,576 injective star marks passed. Shuffled tori returned zero on 270, 750 and 2,430 ordinary rows. Two sizes on both received microscopic printers scored 44,880 clauses. The walk and table tests covered 31,104 weighted records and 19,200 ordinary rows; the exact binomial constant is $9694845/134217728$. [Horn orientations of feasible pivot boundaries](../../branches/horn-orientations-of-feasible-pivot-boundaries-on-the-compact-balanced-printer.md)
 
 **Unrestricted singleton biases at the near-minimum verifier budget, November 29, 2026.** Signed 37ff7b90 and e7285086. The exact guard test admits three of 6,561 assignments below local tolerance $1/8$, and 1,579 at equality. Complete signed controls scored zero on 232,320 microscopic clauses. The nonlinear lift checked 243 replicated draws, 770 finite-alphabet expansions, all 523,776 Walsh pairs on 1,024 classes and 634,920 microscopic clauses. Received ordinary controls had incidence cycle lengths 16, 32 and 64. A common list gave actual conditional-expectation losses 0, 2 and 3 on 1,440 old rows. The uniform growing-girth and density statements follow from the proved table search. [Guard checks](../../experiments/check_sign_complete_guarded_pivot_stars.py) · [Clone and list checks](../../experiments/check_component_rate_tables_on_lifted_pivots.py)
 
-[Source line 2237](../../metrics/iterations.md#L2237)
+[Source line 2255](../../metrics/iterations.md#L2255)
 
 **Compatible exterior lists and local pivot projections, November 29, 2026.** Signed 56ddfd0b. The checker covered 1,364 scope bounds, 176 trimming comparisons, 15,748 signed binary graphs, 21,824 boundary masks, 73,728 literal menu scores and 20,736 feasible pseudoforest boundaries. On 1,920 old rows the two fixed orientations lost 217 and 248 against 180, and the recovered SCC word lost zero on both shuffled prints. The checker scored 84,480 native rows there and 42,240 at the sharp $2h$ boundary. The compact-component predecessor also passed. [Proof and complete controls](../../branches/choosing-compatible-local-words-on-the-complete-balanced-printer.md)
 
-[Source line 2265](../../metrics/iterations.md#L2265)
+[Source line 2283](../../metrics/iterations.md#L2283)
 
 **Independent and collinear projective joins, November 29, 2026.** Signed e55b2554, e89c430b and 7cd4764c. The positive assembly suite checked 2,048 local weights, eight full pinned draws and a 277,616-site word. The three-port suite checked 280,420 original row scores, 1,354 exact repairs and 4,096 joined partition and full mean calculations. The rare conditional suite counted all 67,108,864 orbit representatives, scripted 330 complete tail atoms and verified four draws in a parity event of unconditional mass below $`2^{-3390}`$. [Independent shared points](../../branches/full-native-generation-on-projective-blocks-with-independent-shared-points.md) · [Three-port mean hardness](../../branches/three-collinear-shared-points-transfer-an-old-gap-to-the-full-native-mean.md) · [Rare local conditional](../../branches/full-native-filling-at-a-rare-prescribed-projective-line.md)
 
-[Source line 2275](../../metrics/iterations.md#L2275)
+[Source line 2293](../../metrics/iterations.md#L2293)
 
 **Disjoint column bases for the 24-copy path, November 29, 2026.** Signed 787ed3c9 and 51955cf6. Clean archives verified 613 optimal packings and upper certificates, 1,280 signed exterior and flag comparisons, 4,367 pin intervals, all 144 frozen odds on 9,377 actual controls, and eight complete scaled draws. The distance checker inspected 1,048,574 explicit dual words. Equal-size rank-31 controls have opposite threshold decisions and a common $225/256$ sampler guarantee. [Physical proof](../../branches/packing-column-bases-on-the-physical-xor-path.md) · [Threshold reduction](../../branches/recognizing-the-true-distance-test-for-physical-xor-evidence.md)
 
-[Source line 2295](../../metrics/iterations.md#L2295)
+[Source line 2313](../../metrics/iterations.md#L2313)
 
 **Translation periods of native digit tables, November 29, 2026.** Signed 3507b9c9 and f683fdd7. Cold archive replays checked 6,800 subgroup representatives, 3,072 fixed-partition ranks, every one of 1,024 padded words on the small cascade, 16,384 overlapping repairs, 420 further target fibers, all 26 fixed pair partitions, and 622,336 bare/decorated scores on the five-label cell. At 14,144 original clauses the connected two-cell print had exactly $`2^{32}`$ full named witnesses. Reprinted implication paths had full counts 118,784 and 11,075,584. [Theorem 3, fixed partitions](../../branches/lifting-native-digits-through-periods-of-quaternary-residue-tables.md) · [Theorem 4, overlapping repairs](../../branches/overlapping-periods-in-quaternary-witness-selection.md)
 
-[Source line 2301](../../metrics/iterations.md#L2301)
+[Source line 2319](../../metrics/iterations.md#L2319)
 
 **One chordless quaternary residual, November 29, 2026.** Signed 2be694ac and aa30d93f. The supervisor independently cold-replayed the five Boolean fixtures. They gave 7, 0, 2, 1 and 5 satisfying low words across 365,504 original and 399,872 bare/decorated microscopic clause checks. Two exact counters recovered all 452 padded atoms on eight mixed paths. The largest one-root wide-cut print had 25,120 rows, cut width 64 and exactly $`2^{655}`$ named words. General cyclic, Fano and disconnected controls had counts 64, 32, 0 and 4,096. [Theorem 1, single-tree Boolean reduction](../../branches/boolean-search-on-one-chordless-quaternary-residual.md) · [Theorem 2, two exact counters](../../branches/counting-quaternary-witnesses-by-shared-leaf-cuts-and-aligned-forests.md)
 
-[Source line 2311](../../metrics/iterations.md#L2311)
+[Source line 2329](../../metrics/iterations.md#L2329)
 
 **All closed quaternary tree trials, November 29, 2026.** Signed 57cb4c43, 779d8863, b662ddcf, 46bc791b and 680c1fdb. Archived controls exhaust 25,992 support products, 10,752 original chord seeds, 4,096 complete and 1,344 partial pin decisions, 50,688 native clauses, 48 eight-cycle cases, 32,768 hybrid demands and 1,024 normalized contractions. The supervisor independently matched 48,375 pin decisions, 15,360 demand vectors and 22,374 island unions. On mixed stochastic prints of 10,600 and 11,136 rows a separate certificate gives an explicit floor of $1/512$. [Quantitative inputs](../../branches/explicit-protected-returns-after-contracting-rigid-quaternary-sites.md) [Uniform tree theorem](../../branches/constant-fair-tree-acceptance-on-all-closed-quaternary-additions.md) · [Pinned decision and named construction](../../branches/deciding-and-solving-every-closed-signed-quaternary-addition-network.md)
 
-[Source line 2317](../../metrics/iterations.md#L2317)
+[Source line 2335](../../metrics/iterations.md#L2335)
 
 **Unpaired cubic mass and exact covariance bias, November 29, 2026.** Signed d57484e2 and ccd8b648. The mixed checker evaluated 4,080 literal assignments, 25,759 integer threshold decisions, 33,759 triangle angles, 184,224 numbered rows and 320 private-gadget identities. The second checker tested 9,317 threshold triples, 126 rigorous bias enclosures and 1,536 switched perfect words. At $d=5/8,2/3,3/4$ the critical spin biases are approximately $0.0035368,0.0171001,0.0405532$. [Mixed constructor](../../branches/uncanceled-cubic-mass-at-the-original-signed-clause-verifier.md) · [Attainable covariance and exact bias](../../branches/gaussian-rounding-of-an-exact-perfect-word-covariance.md)
 
 **Stable signed colors on complete reprints, November 29, 2026.** Signed 233b8c95 and three clean-archive suites verified both native fixtures, 18,304 directly expanded clauses, 163 synchronous rounds, 8,154 folded fiber labels, 29,184 ordered group labels and 587,520 actual reference edges. Orders 32 and 64 give certified mean separations above $`1.11\cdot10^{-7}`$; all-depth equality uses the explicit proper reference routing. [Proof and checker](../../branches/stable-signed-colors-on-the-anonymous-robust-reprint.md)
 
-[Source line 2335](../../metrics/iterations.md#L2335)
+[Source line 2353](../../metrics/iterations.md#L2353)
 
 **Exact fair acceptance with linear early exits, November 29, 2026.** Signed 3a9ee3db tested 166 graphs, 8,142,848 biased-construction Boolean inputs, 9,446,400 fair-construction inputs and 510 Hamming coefficient readouts. The 19-site fair compiler returned exactly $53/8192$. Five additional programs checked zero versus positive excess over one half using a single fair fallback bit. [Proof and complete replay](../../branches/exact-fair-counts-with-early-exits-in-two-state-decisions.md)
 
-[Source line 2341](../../metrics/iterations.md#L2341)
+[Source line 2359](../../metrics/iterations.md#L2359)
 
 **Projective support on regular scopes and signed stars, November 29, 2026.** Signed de80a978 strengthens the bounded-occurrence denominator from $`9\Delta`$ to $`2\Delta+1`$, gives a degree-independent bound on every regular ternary scope and computes exact support across a supplied separator. Finite checks covered 20,391,392 complete star activities, 117,398 nonstar activities, 238 fractional packings and an exact 601-site star. [Proof and checker](../../branches/typical-zero-field-scores-after-separating-shared-variables.md)
 
 **Positive unconditioned row calibration, November 29, 2026.** Signed e9d3acb8 and 5e5b4b35 passed clean archive replay. Checks included 262,144 high-bit assignments, 223 literal clean syndromes, nine absolute partitions, 1,593,120 decoded row comparisons and 1,931,776 microscopic clauses. The planar extension lifted old losses $0,1,8$ on numbered prints up to 1,342,576 signed rows, tested both grid promises through side ten, and found the exact $90/760$ old loss on a nonplanar clique input after collecting its unary tables. [Theorems and three replay suites](../../branches/positive-wire-contraction-for-the-unpinned-robust-row-mean.md)
 
-[Source line 2347](../../metrics/iterations.md#L2347)
+[Source line 2365](../../metrics/iterations.md#L2365)
 
 **Endpoint truth on the complete paired reduction, November 29, 2026.** Signed cebbf340. Independent archive checks reproduced 58,752 literal right-query tokens, 2,304 injected rows, 49,104 named-site observations and 131,040 balanced Walsh rows. The two new native controls scored 105,600 shuffled clauses. The two regressions checked 192 full-word laws and 331,584 high-girth microscopic rows. The endpoint TV ceiling was $`2.788\cdot10^{-7}`$ and unsigned overlap at degree 30,720,000 was below 0.000249175. [Proof](../../branches/endpoint-votes-on-the-complete-complement-paired-printer.md) · [Exact checker](../../experiments/check_endpoint_votes_on_the_complete_paired_printer.py)
 
-[Source line 2355](../../metrics/iterations.md#L2355)
+[Source line 2373](../../metrics/iterations.md#L2373)
 
 **Common exterior Gram and pivot bias, November 29, 2026.** Signed a3286073. Exact checks covered 2,312 local laws, 2,640 four-atom mixtures, 165,000 microscopic rows, 689,184 mixed Gram entries and 27,136 conditional entries. On 1,860 and 1,890 old rows the block constructor scored zero and 9. Five individually infeasible cuts with weights $1/5$ each gave a common bias of $3/5$ and four failures on 150 old clauses. [Checks and bias thresholds](../../branches/the-absolute-pivot-bias-of-one-exterior-gram.md) · [Conditional obstruction](../../branches/conditioning-one-exterior-gram-on-pivot-monomials.md)
 
-[Source line 2359](../../metrics/iterations.md#L2359)
+[Source line 2377](../../metrics/iterations.md#L2377)
 
 **Honest inactive errors and exterior interpolation, November 29, 2026.** Signed fb537fbd. Exact evaluation covered 34,560 folded truth bits, 270 coherently lifted rows and all 256 star-count pairs. The 5,280-row endpoint has exactly 495 failures at $137/440$. At rank 118, 29 of 40 trials passed and both native outputs had zero failures on 81,840 microscopic rows. At rank 1,060 all 16 systems were inconsistent on 276,480 rows. [Proof and archive controls](../../branches/almost-odd-honest-words-and-interpolation-on-the-balanced-shore.md)
 
-[Source line 2363](../../metrics/iterations.md#L2363)
+[Source line 2381](../../metrics/iterations.md#L2381)
 
 **An exterior degree limit for thirty-row pivot repair, November 29, 2026.** Signed 94d0bdb4. At the limiting degrees 890,378/890,379 the signed floors of $`10^{13}`$ times the loss excess are −202 and 663. Finite radius 8,192 gives −87 at the last passing degree. The suite compared 36,600 literal and colored covariance entries, 1,890 shore-recognition rows and 300,960 microscopic rows. On 6,540 old clauses the bare and decorated anonymous words had losses 557 and 559. [Proof and controls](../../branches/rounding-the-exterior-pairs-before-optimizing-thirty-pivot-rows.md)
 
@@ -629,21 +641,21 @@ Signed c0d56971 and cbf4244b compute tripartite agreement and classify all compl
 
 **Protecting true literals on pair-linear clauses, November 29, 2026.** Signed a3ded784. Two exact generators agreed on all 1,107 overlap graphs and 230 probability bounds. The replay checked 46,080 updates, 138,240 literal scores, 160 mixed-sign comparisons, and 20,115 triangle charges. Six physical words through degree seven, two perfect degree-eight kernel controls, and four matched repeated-pair prints scored 85,316 native rows in total. The rational repair bound $`394229/1568000>1/4`$ proves the old cutoff uniformly through occurrence seven. [Proof and signed replay](../../branches/protecting-true-literals-on-pair-linear-ordinary-clauses.md)
 
-[Source line 2385](../../metrics/iterations.md#L2385)
+[Source line 2403](../../metrics/iterations.md#L2403)
 
 **Anonymous nonlinear four-row witnesses, November 29, 2026.** Signed 45a60e9e, 4bd4581e and baf35945 establish the codegree-two recognition threshold, a dense positive control and a chart-free matching decoder. The checks cover 11,778 internal pairing choices, 1,134 projected interfaces, 31 quotient charts, 558 legal local error patterns and 128 independent boundary inclusions. The two $`K_4`$ matching controls returned 11 and 51 failures among 9,920 rows with all names scrambled. Both native printers reproduced the losses. [Chart hardness](../../branches/graph-three-coloring-in-anonymous-four-row-charts.md) · [Set-valued propagation](../../branches/native-passage-from-overlapping-link-neighborhoods.md) · [Chart-free decoding and counts](../../branches/recovering-a-parity-error-matching-without-the-hidden-fiber-chart.md)
 
-[Source line 2391](../../metrics/iterations.md#L2391)
+[Source line 2409](../../metrics/iterations.md#L2409)
 
 **Ternary path and typical-zero scorer, November 29, 2026.** Signed `18c16e48` reproduces 45,895 transfer inequalities, all 67 binary normal spaces, 19,345 literal path scores, 1,030 recursive predictions and 55,432 clone/core row checks. Two complete noisy GF(1024) reductions used 510 field-score calls. The four-dimensional path costs at most $16/(q+1)+130d/(q+1)^3$ in denominator failure probability including the join pads. Both archived score suites passed. [Bounded-occurrence theorem and tests](../../branches/typical-zero-scores-and-ternary-path-padding-for-three-cnf.md)
 
 **Field size for weighted witness parity, November 29, 2026.** Signed `f81f4818` checked 842,597 matching/histogram comparisons, 39,975 small projective scores, 235,200 Grover amplitude entries, 224,896 printed clause/word entries, and 12,380 padding-path scores. Three complete GF(1024) reductions from parity used 762 noisy scores of actual proper prints. At eight ordinary sites the minimax hits are $12/35$ over the binary field and $68/105$ over the four-element field. The signed archive also reproduced the earlier cyclic, affine and grid controls. [Theorem and replay](../../branches/field-size-for-product-queries-to-sat-witnesses.md)
 
-[Source line 2409](../../metrics/iterations.md#L2409)
+[Source line 2427](../../metrics/iterations.md#L2427)
 
 **Longer split-walk receiver runs, November 29, 2026.** Signed d061e496 checks 24,904 physical lane marks, 22,848 printed scores, 4,032 nonempty starts reaching the maximal donor, 144 killed states and 512 simultaneous continuous intervals. The inverse decay is in $(90.093129616,90.093129617)$. From the true passive start the walk still fails throughout the first interval in which all earlier observed data admit a native completion below $k/2$. [True path and exact clock controls](../../branches/honest-split-donors-after-the-protected-evidence-disappears.md)
 
-[Source line 2415](../../metrics/iterations.md#L2415)
+[Source line 2433](../../metrics/iterations.md#L2433)
 
 **Temperature of the matching readout, November 29, 2026.** Signed `ade109ce` checked 36,864 literal private assignments, 248 transfer identities, 1,152 raw/reference marginals and 18 full partitions. At infinite temperature two equal-size ten-gate sources have fair named parities, while their verified probabilities are $`2^{-3098}`$ and zero. The unique-YES controls scored 28 competing words at twelve intersections each. [Proof and checker](../../branches/temperature-prices-on-the-native-matching-compiler.md)
 
@@ -651,25 +663,25 @@ Signed c0d56971 and cbf4244b compute tripartite agreement and classify all compl
 
 **Receiver cycles in the honest split walk, November 29, 2026.** Signed 20462fbc and the clean archive checked 2,916 masked core extensions, 480 full witnesses against 465,920 printed rows, 2,688 weighted edge lists, 20,480 coupled mark comparisons and 6,144 continuous-time intervals. At time 40 actual native passage has probability at most $`.998^k+2^{1-k}`$. Three prior receiver, inlet and printed-minimum checks passed from the same source. [Proof and native controls](../../branches/receiver-cycles-and-the-native-loss-of-the-split-walk.md)
 
-[Source line 2427](../../metrics/iterations.md#L2427)
+[Source line 2445](../../metrics/iterations.md#L2445)
 
 **Boolean gates in matching explanations, November 29, 2026.** Signed `31466dd6` checked 32 gate tables, 104 direct literal parity solves, 24 raw witnesses and 6,944 rows across six finite networks. Two equal-size named-row tests gave $6/7$ and zero. Both supplied perfect words scored zero over 872,960 native clause evaluations across the two inputs. [Proof and signed checker](../../branches/boolean-gates-in-the-matching-errors-of-four-row-lifts.md)
 
-[Source line 2443](../../metrics/iterations.md#L2443)
+[Source line 2461](../../metrics/iterations.md#L2461)
 
 **Passing words on anonymous four-row lifts, November 29, 2026.** Signed `6fb5201e` checked 70 inputs and 312,224 native clauses for the $9s/100$ bound. Signed `7f6b2d50` improved the bound to $s/12$ and exercised every component case on 216 inputs. Signed `fc0943f6` verified all 110 candidate pairings on 12 inputs, including exhaustive comparison with all 10,395 partitions on 12 sites. [Partial corrections](../../branches/passing-four-row-lifts-with-partial-intercept-corrections.md) · [Stronger bound](../../branches/completing-the-free-fibers-of-dirty-quartets.md) · [Anonymous inputs](../../branches/propagating-fiber-pairs-from-one-site-in-a-linear-four-row-lift.md)
 
-[Source line 2451](../../metrics/iterations.md#L2451)
+[Source line 2469](../../metrics/iterations.md#L2469)
 
 **Finite edit deficits on positive Fano rings, November 29, 2026.** Signed proof d85fc231 and its clean replay certify 2,835 cutoffs, 98,304 two-block literal products, 1,792 lattice-mode checks, 262,144 one-block cap comparison pairs and 12 finite full-cost intervals. At 1,024 blocks and 96 saved edits, both printers have a universal cost of at least $`2^{15.5625}`$ for one candidate and an explicit sampler costing at most $`2^{25.9375}`$. Two preceding physical suites also passed from the same archive. [Threshold-scale proof and reproducer](../../branches/finite-edit-deficits-on-the-positive-thermal-fano-cycle.md)
 
-[Source line 2463](../../metrics/iterations.md#L2463)
+[Source line 2481](../../metrics/iterations.md#L2481)
 
 **Quaternary packet recognition, November 29, 2026.** Signed `77972393` recovers all 432 relations from 13,824 port presentations and prices every legal chart on the crossed five-register cell. The checker verified 122,850 modular assignments, 120 pinned cycles, 3,040 rooted cosets, all 243 coordinate-pairing choices and 283,648 balanced row scores. A 5,178-bit expander used four branches for 64 conflicts and returned $`2^{834}`$ witnesses. Eighteen complete microscopic miniature draws exercised the correction. [Proof and reproducer](../../branches/recognizing-quaternary-addition-on-signed-source-registers.md)
 
 **All parity checks on switched matching errors, November 29, 2026.** Signed `41bcc9dc` separates complete coset and matching marginals on an unbounded-width grid. The archive checked all 4,095 Latin checks and 32,768 raw words, 34,020 two-check hulls, 1,080 pinned affine mixtures and 237,600 native rows. The 720-clause grid gave verified losses $0,26,27,27$ after sixteen leaf tests. [Theorem and executable controls](../../branches/all-parity-check-relaxations-for-switched-matching-errors.md)
 
-[Source line 2469](../../metrics/iterations.md#L2469)
+[Source line 2487](../../metrics/iterations.md#L2487)
 
 **Whole-row queries for a complete native draw, November 29, 2026.** Signed `4baf6dde` determines the two full and two raw thresholds on the switched disjoint clauses. The clean archive verified 1,181,184 switched literal block scores, 22,224 Fourier preparation or readout controls, 240 quadratic identities and 144 physical projection scores. At 102 queries on 256 clauses the raw projection discards less than $`2^{-30}`$ while the full projection retains less than $`2^{-24}`$ on both printers. [Proof and checker](../../branches/whole-row-queries-for-the-complete-five-row-output.md)
 
@@ -681,15 +693,15 @@ Signed c0d56971 and cbf4244b compute tripartite agreement and classify all compl
 
 **November 29, 01:10 UTC.** Signed `752a452a` prices every decreasing local binary score profile on the 1,024-fold stitched Fano input. The checks cover 5,040 orders, 2,835 score prefixes, 32,768 two-block source atoms, 24 hard edit budgets and two complete registered draws of 2,580,495 and 3,354,639 named bits. The full second moment is exponential with polynomial whole-word retries at $41m/32$ informed edits, on both printers. [Finite certificates and bounds](../../branches/full-physical-cost-of-local-binary-score-cutoffs.md)
 
-[Source line 2489](../../metrics/iterations.md#L2489)
+[Source line 2507](../../metrics/iterations.md#L2507)
 
 **Sparse rotations and the coherent marker circuit, November 29, 2026.** Signed `2d4162b4` prices individual rotations and verifies both alternating orientations of the sharp two-pulse echo. Signed `0d98054d` gives full cost at most 16 at $`O(\sqrt{k}\log^{3/2}k)`$ native depth. Signed archives reproduced 2,016 head probabilities, 24 exact moments, 1,024 traversal cases, eight full draws and complete 9,402-layer circuits on both printers. [Proof and archived compiler](../../branches/broadcasting-marker-orientations-on-the-native-alternating-cycle.md)
 
-[Source line 2503](../../metrics/iterations.md#L2503)
+[Source line 2521](../../metrics/iterations.md#L2521)
 
 **Scored affine witness guides, November 29, 2026.** Signed `8bd12f70` prices 21,824 candidate pairs and 992 accepted atoms and tests 120 individual translated score coins. The checker verifies 344 hidden coset systems against 425,216 printed clause scores, eight full 48-row miniature draws and a guide with $`2^{126}`$ rare words among $`2^{176}`$ witnesses. [Proof](../../branches/uniformizing-a-scored-affine-witness-guide.md) · [Exact checks](../../experiments/check_uniformizing_scored_affine_witness_guides.py)
 
-[Source line 2509](../../metrics/iterations.md#L2509)
+[Source line 2527](../../metrics/iterations.md#L2527)
 
 **Tied signed sums and global path selection, November 29, 2026.** Signed 0e6e107f compares 512 matching menus with exhaustive covers and checks 60 named Hall deficiencies, twelve positive native cone certificates and four forbidden end pairs. The switched side-six evidence draw restores 379,243 named bits from 37,908 source clauses. The uniform-end single/pair deficits have log floors at least $-41915$. [Exact matching, relative counts and microscopic draws](../../branches/choosing-windable-three-scope-paths-by-matching.md)
 
@@ -697,47 +709,47 @@ Signed c0d56971 and cbf4244b compute tripartite agreement and classify all compl
 
 Signed 57a1a528, ad6e3922 and c151697e give exact shared-target sector selection in $`O(M(1+\log M))`$ expected bridges, with native favorable acceptance at least $7/8$. Signed 9ec99d19 verifies both default and explicit pin masses, and cdef8ea8 applies the sampler to the $2^b$ decomposition of 29528666. The controls cover two 65,536-record annealed paths, 42 drift tests, 288 dense-versus-lazy tapes, 58 binomial layer bounds and 32 two-printer detailed-balance pairs. [Selector proof](../../branches/common-target-coupling-for-winding-sectors.md) · [Checker](../../experiments/check_common_target_sector_coupling.py)
 
-[Source line 2517](../../metrics/iterations.md#L2517)
+[Source line 2535](../../metrics/iterations.md#L2535)
 
 **November 29, 00:30 UTC.** Signed 027c73ab, b5318cf5 and ce8ed45f separate two isomorphic extensive cores, bound true native loss during most of a moving-selector window from every start and prove passage after one late favorable entrance at sufficiently strong fixed $J=K$. Signed 7e575026 bounds total wrong occupation near the two templates. Archived tests verified 103,536 improving local edits, 24,480 spatial tests, 108,888 coupled updates and 7,776 conditional-entropy atoms. [Selector tests](../../branches/native-passage-from-spatial-selector-occupation.md) · [Single entrance](../../branches/native-passage-after-a-strict-selector-entrance.md) · [Total occupation](../../branches/total-time-in-wrong-verifier-states-near-the-selector-patterns.md)
 
-[Source line 2521](../../metrics/iterations.md#L2521)
+[Source line 2539](../../metrics/iterations.md#L2539)
 
 **Literal reads on a switched matching, November 29, 2026.** Signed `7d864a66` checked 411,488 literal characters, 512 adaptive transcripts, 4,680 residual verifier atoms, and 1,040 perfect words with their recovered error positions. On a four-row star all parity strings are equiprobable while a literal character has expectation $1/27$. A degree-two prism gives a separate sharp classical read fraction of $1/4$. [Literal controls and oracle decoder](../../branches/reading-switched-literal-signs-with-separated-matching-errors.md)
 
-[Source line 2525](../../metrics/iterations.md#L2525)
+[Source line 2543](../../metrics/iterations.md#L2543)
 
 **Planted source sign queries, November 29, 2026.** Signed `765be312` checked 3,072 literal corner losses, 65,536 source-word pairs, 315,392 printed row scores, 1,024 exact cold masses and 73,728 coherent Fourier coefficients. Both vote counts passed on three plants of a 440,895-clause pair-linear source. Signed `71ad2639` supplies the $q/144$ query bound. [Reproducible geometry and votes](../../branches/generating-native-source-words-from-coherent-corner-queries.md) · [Reflection check](../../branches/fourier-growth-of-queries-to-a-planted-forbidden-corner.md)
 
-[Source line 2535](../../metrics/iterations.md#L2535)
+[Source line 2553](../../metrics/iterations.md#L2553)
 
 **Full native cost on the sliding cycle, November 28, 2026.** Signed `bb00e32e` verified 147,456 literal assignments on the two printers, 4,266 pinned conditional odds, 4,266 count tails and 2,152 conditional exponential moments. The two rational principal minors give a cost above $(36/35)^m/(9^kT)$ for $m$ selected bits at degree at most $m/5$. [Rational operator and mixed-sign fixture](../../branches/unate-source-bits-in-the-full-five-row-law.md)
 
-[Source line 2539](../../metrics/iterations.md#L2539)
+[Source line 2557](../../metrics/iterations.md#L2557)
 
 **Scored raw subcubes, November 29, 00:42 UTC.** Signed 1e4b96fc and d6c8001a were replayed on the archived modules. The checks cover 147,456 literal packet words, 385 direct Walsh sums, 240 marginal atom scores, 192 tilted coefficient comparisons, 32 conditional interval enclosures and 3,300 printed rows across 24 complete draws. The full-moment fractions lie in $(0.41815608,0.41815612)$ and $(0.45024179240,0.45024179241)$. [Verified two-printer result](../../branches/full-raw-moment-on-the-sliding-triple-cycle.md)
 
-[Source line 2543](../../metrics/iterations.md#L2543)
+[Source line 2561](../../metrics/iterations.md#L2561)
 
 **Degree on the raw truth values, November 28, 2026.** Signed `77ba24ee` and `956aeb82` checked 23,392 exact raw atoms, 126 labeled mean/pass comparisons, six rational rank-one matrices, three signed overlapping operator inequalities and 45,716 printed rows. A degree-14 law at 512 clauses passes with probability $`0.9707795733\ldots`$. The rigorous universal degree-512 upper bound at 1,048,576 disjoint clauses is below $0.000261$. [Reproduction and proof](../../branches/raw-source-bit-degree-for-passing-independent-or-clauses.md)
 
-[Source line 2551](../../metrics/iterations.md#L2551)
+[Source line 2569](../../metrics/iterations.md#L2569)
 
 **Protected component fits, November 29, 00:28 UTC.** Signed `a33c4398` and `70696606` replayed 152 binary residuals, 6,504 bridge optima, 256 target probabilities, twelve repeated-round laws, 30 signed preference checks and 96 cut-frame comparisons. Eighteen reported words replayed 13,596 native rows. At 256 packets the two exact one-round passing probabilities are $`4.43632\cdot10^{-5}`$ and $`6.99987\cdot10^{-7}`$. [Proof and checked construction](../../branches/repairing-ordinary-clauses-by-flipping-protected-components.md)
 
 **Persistent complementary-witness core, November 29, 01:01 UTC.** Signed b08c3cbc and 0079b62e checked 144 local sign frames, 2,717 exact stub bounds, 3,072 candidate cores and 588 reachable lifts. On 960 sites the checker read 307,200 distinct variable pairs, 614,400 signed clause evaluations and 58,080 native row lifts. The direct move to a constant has probability $`2^{-51054}`$. The preceding five-round tree and native bridge suite were replayed. [Signed source, two-printer proof and finite core](../../branches/persistent-relative-signs-in-protected-pair-repairs.md)
 
-[Source line 2557](../../metrics/iterations.md#L2557)
+[Source line 2575](../../metrics/iterations.md#L2575)
 
 **Failure-bit passage and full cost, November 28, 2026.** Signed `db735cf4` checks 2,924 commutator columns and five finite passing probabilities. Signed `e9aad134` and `848d7121` check 147,456 literal native words, 96 exact draw probabilities, 684 shell contractions, 3,420 transfer bounds, 285 moment inequalities and 40 independently projected products. At 1,024 clauses the degree-five minimizing tilt passes with probability in $(0.545689,0.545690)$. [Verifier readout](../../branches/verifier-passage-at-the-first-polynomial-degree.md) · [Finite full cost](../../branches/full-importance-cost-of-squared-failure-polynomials.md) · [Thermal degree criterion](../../branches/the-critical-degree-for-full-failure-law-importance-sampling.md)
 
-[Source line 2561](../../metrics/iterations.md#L2561)
+[Source line 2579](../../metrics/iterations.md#L2579)
 
 **Loss moments on the intact fiber, November 28, 2026.** Signed `8fe6e167` and `56b98860` passed 5,509 affine words, 796 moment matrices, 199 extracted passes and 32 equal-three-moment cover pairs. The first distinct fourth moment of scaled loss differed by 288. A different connected pair first differed in its sixth binomial moment by $1/131072$. On growing perfect fixtures of ranks 99 and 331 the new test returned zero loss. [Reproducer and asymptotic scope](../../branches/tilting-the-first-three-loss-moments-on-a-parity-fiber.md)
 
 **Integer loss support, November 28, 2026.** Signed `f87f3eec` checks 17,619 moment-hull comparisons and 974 witness-extraction cases. The 85-row connected source has a positive definite squared-tilt matrix at the integer cutoff and a cubic expectation of $-78/256$. The verified zero-loss word lifts to both native printings. [Proof, solver and reproducer](../../branches/what-three-integer-loss-moments-certify.md)
 
-[Source line 2569](../../metrics/iterations.md#L2569)
+[Source line 2587](../../metrics/iterations.md#L2587)
 
 **Extensive aligned record evidence, November 29, 01:16 UTC.** Signed f68671d5 and bfa9868b checked 3,720 accepted label weights, 480 open and printed sector masses, all four phases on every nonempty four-name pin set, 40 complete native draws and 10,608 literal rows. The exact boosted pressure bound per pin is below 0.568 when $`2^{77}k\ge n`$. The archived local-evidence suite also passed. [Full sampler, scores and conditional count](../../branches/aligned-record-evidence-on-dense-frustrated-laps.md)
 
@@ -747,11 +759,11 @@ Signed 57a1a528, ad6e3922 and c151697e give exact shared-target sector selection
 
 **Three-lap threshold counts, November 28, 2026.** Signed `1e6ca848` replaces $32^n$ joint enumeration by $`4^n\mathop{\mathrm{poly}}\nolimits(n)`$ exact counts and conditional draws. All 1,048,576 fixture pairs, 150 pinned masses, 192 rank endpoints and 65,792 wall reconstructions passed. [Proof and controls](../../branches/counting-majorities-on-the-three-frustrated-laps.md)
 
-[Source line 2587](../../metrics/iterations.md#L2587)
+[Source line 2605](../../metrics/iterations.md#L2605)
 
 **Deterministic counts and contractive mixture bounds, November 28, 2026.** Signed `32a09641`, `381750d7` and `e4f1b83d` supply private-state counts, the two-generation cubic-star certificate, and an exponential full-law lower bound with an exact sampler on the same phase-block chain. A clean archive replay passed both 540-clause count controls, 6,912 cubic-star extensions, 5,120 tilted pin comparisons, 1,280 susceptibility bounds and 67,200 native phase-block words. The six-product control on 1,728 tetrahedra gave $`C\ge2^{256}/9`$. The general mixture bound is asymptotic. [Proof and tests](../../branches/cold-phase-blocks-against-subcritical-heat-bath-mixtures.md)
 
-[Source line 2595](../../metrics/iterations.md#L2595)
+[Source line 2613](../../metrics/iterations.md#L2613)
 
 **Exact winding transport, November 28, 2026.** Signed `44d6ecca`, `f7ed4ddc` and `314e9394` give one-source exact transport within $`2w-\lfloor w/2^{22}\rfloor+52`$. Checks include 1,048,576 direction coins, 28,672 disjoint local parents, 113 recovered outside flips, six native return traces, active widths 128 and 133, and 27 finite parent tests with a positive budget deduction. Signed `d19d2faa` gives the lower cut and exact width-three/four flows, `3e7b6ec6` the short-bridge obstruction, and `9b307dae` the scored $1.27w$ proposal. The strict coefficient uses a rational all-width bound. [Exact native proof and reproduction](../../branches/exact-winding-transport-at-twice-the-circumference.md)
 
@@ -759,7 +771,7 @@ Signed 57a1a528, ad6e3922 and c151697e give exact shared-target sector selection
 
 **Full cold penalty interval, November 28, 2026.** Signed `84073e04` proves a limiting correct probability at most $16/L$ at every prescribed polynomial time from the coherent wrong initializer. The native checker scored 57,344 local fillings, tested all 645,120 six-address orders, and replayed 5,348 projection flips and the three 18-step repairs. This closes the fixed-time marginal ticket at every original strength and fixed decoding penalty. [Theorem](../../branches/a-quantitative-reset-at-the-full-cold-decoding-penalty.md) · [Checker](../../experiments/check_quantitative_cold_terminal_reset.py)
 
-[Source line 2605](../../metrics/iterations.md#L2605)
+[Source line 2623](../../metrics/iterations.md#L2623)
 
 **Cold calibration cell at a prescribed time, November 28, 2026.** Signed `31387357` lowers the all-grid time exponent to $5/2$, proves an inverse-penalty interval for the first departure, and tests the exact height separating coherent first-cell words. The archive checked 1,280 complex fiber contractions, 537 operator and scalar identities, 490,241 sublevel states, 904 literal path steps and 384 disjoint path charges. [Proof](../../branches/transient-calibration-errors-and-the-cold-readout-time.md) · [Checker](../../experiments/check_cold_calibration_transient.py)
 
@@ -767,17 +779,17 @@ Signed 57a1a528, ad6e3922 and c151697e give exact shared-target sector selection
 
 **Cold fixed-time terminal readout, November 28, 2026.** Signed `6841e640` and `010771d2` give the one-million-sweep bound at all grid sizes and the $`t\ge k^{4+\epsilon}`$ obstruction on prime sides. The checkers reproduce 244,530 printed neighborhoods, 108 conditional erasures, 128 microscopic directional odds, 332,314 shear-ball labels, 131,840 bag budgets and 24,606 ordered literal conditional pairs. [Local controls](../../experiments/check_fixed_time_cold_parity.py) · [Prime-side controls](../../experiments/check_prime_side_cold_switch.py)
 
-[Source line 2613](../../metrics/iterations.md#L2613)
+[Source line 2631](../../metrics/iterations.md#L2631)
 
 **Three-lead native Fano junctions, November 28, 2026.** Signed `313890e3` and `85bec6d2` give exact full sampling and an FPRAS on the balanced cubic bipartite family at $t=1/64$. Signed `69192e8e` extends the sampler and FPRAS to every fixed rational $`1/84\le t<1`$. At $t=1/64$ independent incoming port or wire proposals have exponential full moment on the same circulant. Controls include 6,656 literal hidden configurations, 1,728 coupled-map intervals, 2,160 tree-message corners, nine full atoms and 384 two-pair configurations. The transfer encloses the best independent-port cost above 26,498 at $`2^{24}`$ ports. [Proof and controls](../../branches/three-lead-junctions-on-cold-native-fano-graphs.md)
 
-[Source line 2617](../../metrics/iterations.md#L2617)
+[Source line 2635](../../metrics/iterations.md#L2635)
 
 **November 28, 23:42 UTC.** Signed f3f91987 checked 576 virtual dummy marks, 6,561 four-tick marked paths and 54,000 coupled ticks on actual native graphs. At cutoff $k/2$ the two limiting variances lie in $(114,115)$ and $(54,55)$, with covariance in $(73,74)$. The arbitrary-prescription certificates 56191234, dfe985e3 and debab4a8 cover dense lists refreshed at stopping times after a fixed delay. [First-passage clock and full registered counts](../../branches/the-first-passing-clock-with-balanced-native-split-donors.md) · [Prescribed fiber counts](../../branches/prescribed-fiber-counts-on-the-native-split-walk.md)
 
 **Two incoming parents in the split walk, November 28, 2026.** Signed `c05653a5` and `95e4b1e8` extend the unit-rate passive-start obstruction through time 33 and $`\lfloor33.5k\rfloor`$ printed updates. The fixed-point lower floor is $0.50116145k$. Native checks cover 4,096 inlet patterns, 704 disjoint donor clocks, 391 literal transitions, 128 exact minimum comparisons and six longer canonical trajectories. The stopping-time renewal allows different receiver words and donor histories. [Proof and controls](../../branches/both-incoming-sources-in-the-unit-rate-split-walk.md)
 
-[Source line 2623](../../metrics/iterations.md#L2623)
+[Source line 2641](../../metrics/iterations.md#L2641)
 
 **Cold selector nucleation, November 28, 2026.** Signed `184633ca`, `531823c6` and `7742bdb9` give an extensive three-core criterion at $`J\ge40`$, a fixed discrete predecessor test and actual subextensive nucleation on quarter-rows. The archive replayed 6,144 literal selector settings, 7,030 strict decreases, 2,100 read-two controls, 1,920 precursor comparisons, 320 tree partitions and 6,088 modular coincidence bounds, with all four preceding microscopic checkers. [Proof and executable](../../branches/nucleating-a-selector-core-in-the-cold-scan.md)
 
@@ -787,31 +799,31 @@ Signed 57a1a528, ad6e3922 and c151697e give exact shared-target sector selection
 
 **November 28, 20:56 UTC.** Signed 349e528e and e437501e give the exact cold native sampler on consistent-exterior mixed sheets and the sharp private-corner read rate. Signed-source checks reproduced 622,592 compatible literal terms, 49,152 temperature fibers, 98,304 core decompositions, six full count intervals, 32,768 sign-blind minimax atoms and 7,129 finite type inequalities. The 406-clause fixtures had minimum and multiplicity $(0,864)$, $(1,864)$ and $(1,12)$, including private pins. [Cold sampler and pin-compatible counts](../../branches/cold-native-sampling-on-the-preparable-mixed-sheets.md) · [Sharp private-row read threshold](../../branches/the-sharp-private-corner-read-rate-on-cold-mixed-sheets.md)
 
-[Source line 2637](../../metrics/iterations.md#L2637)
+[Source line 2655](../../metrics/iterations.md#L2655)
 
 **November 28, 19:26 UTC.** Signed 25437fae and 00648120 supply the logarithmic-width sampler and a width-two family with growing cycle length and count. Clean checkers compared 1,143 eliminated atoms, 176 native terms, 16 physical one-bit bins and eight complete draws. Four masks covered 207,572 original row positions, 135,092 cliques and 215,672 singleton scopes. At $a=200000$, $`J=k_s=190`$ and $`K=2^{9000}`$ the rational inventory needs degree four for the score, and the universal forbidden volume has 171 bits. [Width criterion and exact sampler](../../branches/summing-linked-physical-marks-over-neutral-cycles.md) · [Separated long cycles and blind-menu bound](../../branches/separating-many-long-cycles-in-a-connected-physical-path.md)
 
-[Source line 2643](../../metrics/iterations.md#L2643)
+[Source line 2661](../../metrics/iterations.md#L2661)
 
 **November 28, 18:30 UTC.** Signed 1a18a311 and e6e4896a establish the easy and hard bounded-cycle regimes. Clean runs checked 11,260 matching pairs, 178,238 port assignments, 16 literal masses, four complete draws, 66,064 switch cuts, 26,524 rooted repairs, 3,232 explicit row comparisons and 100 certified-size row queries. At error $1/128$ the easy cutoff, necessary length bound and constructed longest cycle had 1,877, 1,883 and 1,935 binary digits. [Short-cycle sampler and odds bound](../../branches/sampling-short-neutral-opposition-cycles.md) · [Bounded-cycle SAT reduction and full proposal cost](../../branches/a-sat-bit-on-bounded-neutral-matching-cycles.md)
 
 **November 28, 18:13 UTC.** Signed 6d1b7be8 and 6b9af0d5 encode SAT on two neutral opposition matchings. Two replayed checkers verified all 254,016 microscopic control pairs, 16 free-parent physical masses, 4,096 signed scores, 2,048 auxiliary settings and 4,010 explicit row-order lookups. Both 8,908-site promises have exactly $`2^{49}`$ words at each switch. At the certified replication, 122 row queries address a 1,980-bit inventory with log odds at least 1,024. [SAT reduction and finite checks](../../branches/sat-from-row-order-on-neutral-matching-cycles.md) · [Signed pair interaction](../../branches/signed-pair-interactions-from-physical-row-order.md)
 
-[Source line 2651](../../metrics/iterations.md#L2651)
+[Source line 2669](../../metrics/iterations.md#L2669)
 
 **November 28, 17:03 UTC.** Signed `58328d15` and `4479ebaf` give an exact full sampler on the two wildcard expanders and peak neighborhood bound $0.062933$. Exact checks cover 248 cyclic supports, 4,096 old-word masses, 964 projected guard words, 48 physical coefficient sums, six named draws and both 5,005-edge observations. In separate contractions on 73,174,860,001 private letters all sixteen modular comparisons detect an error from exchanging the two remote transfers in physical order. [Proof and controls](../../branches/full-physical-draws-on-the-wildcard-expander.md)
 
-[Source line 2665](../../metrics/iterations.md#L2665)
+[Source line 2683](../../metrics/iterations.md#L2683)
 
 **November 28, 15:42 UTC.** Signed `ae0d6ddd`, `743f3e09` and `7f2db330` retire the decoded helper-summed one-site heat bath and price fixed joint blocks. A clean archive reproduced 1,024 guarded syndrome atoms, 768 old-site conditionals, 1,536 collapsed cells, 36 complete reference draws, 7,680 killed-law coordinates, 50 positive nonreversible flows and 3,054 exact block interiors. The full-physical one-site first-pass exponent lower bound is $0.0508315$ per head. The reference mean exponent is exactly $`D(1/4\Vert1/2)`$. [Native hitting time](../../branches/heat-bathing-the-decoded-word-after-summing-guard-helpers.md) · [Physical scope](../../branches/switch-crossings-under-the-physical-affine-evidence-law.md) · [Joint threshold](../../branches/how-many-heads-must-cross-with-the-affine-switch.md)
 
-[Source line 2671](../../metrics/iterations.md#L2671)
+[Source line 2689](../../metrics/iterations.md#L2689)
 
 **Two rounds of disjoint parity observations, November 28, 2026.** Signed proofs and controls `cd37c5b7` and `1df268eb` give the fixed adjacent matching SAT readout and the binary transfer. The checker exhausted 68,608 copy-consistent candidates and 262,144 unrestricted words, then read 64 named first-edge assignments on 2,730-edge guarded fixtures. The transfer checked 1,293 scores on 324 pairs of layers. The unguarded wrong-loss tail is below $`2^{-130m}`$ and the guarded wrong-bit probability below $`2^{-62m}`$. [Proof, bounds and reproducers](../../branches/two-rounds-of-observations-on-the-physical-xor-path.md)
 
 **November 28, 15:26 UTC.** Mandatory-split positive controls are signed at `b870375e`, `4fb1eb1e` and `2921a5d5`. Their joint clean archive checked 37,376 padded words, 188,544 literal choices, 293 exact hitting equations, 4,172 pair-potential drifts, 25,692 count-reducing choices, and positive column cancellations through 4,816 printed rows. Two-occurrence exact repair now costs $O(q^3)$ expected flips. The paired expander's post-split trajectory remains unpriced asymptotically. [Kernel and finite runs](../../branches/uniform-repair-after-mandatory-occurrence-splitting.md) · [Green potential](../../branches/meeting-and-deletion-in-the-split-clause-walk.md) · [Partial tolerance certificate](../../branches/partial-distance-certificates-on-split-clauses.md)
 
-[Source line 2761](../../metrics/iterations.md#L2761)
+[Source line 2779](../../metrics/iterations.md#L2779)
 
 | Reproducer in experiments/ | Observed wall seconds | Evidence |
 |---|---:|---|
@@ -821,72 +833,62 @@ Signed 57a1a528, ad6e3922 and c151697e give exact shared-target sector selection
 | orbit_slice.py | 0.04 | 72 charts/targets, 420 two-check examples, and 8,264 assignments of sharp projective-geometry examples. |
 | readout_frontier.py | 0.13 | 224 acyclic moment spans, 36 polynomial-calculus closures, three exact product degrees, 60 circle readouts and all tested signatures on 23 embedded instances, six spherical and 17 toroidal. |
 
-[Source line 2801](../../metrics/iterations.md#L2801)
+[Source line 2819](../../metrics/iterations.md#L2819)
 
 The previous iteration at 6735f6f was progress, verified from its committed proofs and finite checks. The present iteration started with deterministic search on hidden branching directions and evidence that the formal transfer need not explain decision. Its main result is a deterministic $`2^\Delta\mathop{\mathrm{poly}}\nolimits(L)`$ integer counting and witness algorithm for all raw networks with at most three allowed rows per site. A separate unconditional lower bound now applies to exact decision relations under distributed witness decoding. Classification is progress. Neither result decides unrestricted SAT.
 
-[Source line 2987](../../metrics/iterations.md#L2987)
+[Source line 3005](../../metrics/iterations.md#L3005)
 
 Classification is progress. Three-readout balanced graphs are solved at arbitrary support. The ordinary three-readout model has a different attainable interface. In the higher-dimensional model the join-rank threshold is sharp and constructive at growing readout rank. On the independent total-search route the first general deterministic bound below $`2^{t}`$ arises from expansion by surviving normal modes. No result supplies an unrestricted SAT algorithm or a separation.
 
-[Source line 3345](../../metrics/iterations.md#L3345)
+[Source line 3363](../../metrics/iterations.md#L3363)
 
 Ordered gate packets give an exact homogeneous sampler at arbitrary circuit depth. At logarithmically increased selector and bridge strengths a full physical sample takes at most $2e$ rejection trials in expectation when both homogeneous source laws and their normalizers are exact. At fixed strengths, deterministic approximate polymer counting and a full-support large-component proposal yield exact expected-polynomial physical sampling on bounded-depth circuits. A signed Laplacian certificate also gives exact sampling with extensive frustrated equalities, including source graphs of growing width whose shortest contradictory cycles have logarithmic length. The regional argument allows logarithmically many independently oriented, certified blocks. These results use the known synchronization SDP and Mann–Waite's polymer counting theorem. [Gate proposals and recombination](../../branches/gate-packet-spin-proposals.md) · [Exact rejection](../../branches/causal-polymer-rejection.md) · [Frustrated sources](../../branches/frustrated-spin-charts.md)
 
-[Source line 3349](../../metrics/iterations.md#L3349)
+[Source line 3367](../../metrics/iterations.md#L3367)
 
 The square-grid control uses two packets per gate on both outcomes. Doubling a gate admits faithful computations, while pairing it with its complement forces one violation per eight clauses. On the depth-one XOR expander the causal sampler can carry every shared input through to its outputs, whereas polynomial mixtures of balanced products incur exponential second moment. Appending further acyclic packets with their exact conditional law preserves each residual weight $`\mu_F/Q`$, hence also its range. [Grid controls](../../branches/gate-packet-spin-proposals.md#the-clause-weights-and-a-connected-circuit-proposal) · [Cut bound](../../branches/sampler-counterexamples.md#globally-clause-dependent-proposals-with-a-small-interface)
 
-[Source line 3355](../../metrics/iterations.md#L3355)
+[Source line 3373](../../metrics/iterations.md#L3373)
 
 At the original fixed strengths, three restrictions now give exponential physical second moments on connected sources. A library reading signs with bounded overlap loses the common orientation on a signed expander. A globally adaptive $1/32$ source-bit probability floor produces too many defects. Even a globally initialized sweep with exact local conditionals underweights a specific opposite-phase word on two joined expanders. A separate family forces $`C\ge2^{n/64}/(16R)`$ across clause-selected balanced products, and a constant-overhead XOR extension gives $`2^{n/100}/(16R)`$ on every YES of one specified gap reduction. Exact conditional generation of the added XOR outputs preserves the old homogeneous second moment. [Proofs and restrictions](../../branches/sampler-counterexamples.md)
 
-[Source line 3359](../../metrics/iterations.md#L3359)
+[Source line 3377](../../metrics/iterations.md#L3377)
 
 The signed-source checker ran in 0.18 seconds locally. It verified 48 exact guard weights, 1,792 clause-to-cut comparisons, 8,192 shared-coin cases, all 512 probabilities of a nine-site sweep, two joined-expander mixed words and 128 two-region orientation cases. The 16-variable local example gives $`C\ge32768`$, and the 512-variable joined example gives $`C>2^{7166}`$ by the proved physical inequalities. The XOR checker verified 1,536 assignments of variables to cuts, 420 vertex cuts, 64 physical bridge ratios and both outcomes of a small attached source. [Signed checker](../../experiments/sampler_local_views.py) · [XOR checker](../../experiments/sampler_cut_mixtures.py)
 
 At common sufficiently strong fixed compiler constants, the three-chart rejection sampler gives exact full physical samples on the consistent signed-equality expander used for the $1/32$ obstruction. The gate-packet checker verified 96 homogeneous source-weight ratios across four consistent triangle signings and 624 joint private-bit regeneration identities on one mixed signing. The separate augmented rejection checker verified 4,096 exact target atoms. The expected-polynomial bound follows from component decay and the rejection envelope. [Signed-cycle controls](../../experiments/gate_packet_spin_proposals.py) · [Three-chart proof](../../branches/frustrated-spin-charts.md#three-source-and-selector-reference-choices) · [Augmented controls](../../experiments/causal_polymer_rejection.py)
 
-[Source line 3373](../../metrics/iterations.md#L3373)
+[Source line 3391](../../metrics/iterations.md#L3391)
 
 A missing paired incidence forces at least two port switches, giving disagreement probability at least $12/25$ and expected locally certified conflicts at least $m/5$. The lead's exact checker verified 108 signed forests, 86,400 atoms and 57,600 two-switch seed pairs. The noisy-table checker verified 24 conditional rows, two zero-mass parents, and 16 full two-switch noise settings. The second-response calculation also matched 72 finite strict-majority configurations and the exact central-bit loss through four private groups. Further trials selecting a different canonical forest have low priority. The high-priority obligation is coordinated construction that succeeds across the full image. [Forest](../../branches/balanced-forest-rounding.md) · [Noise](../../branches/noisy-projection-forests.md) · [Second response](../../branches/second-clause-response.md)
 
-[Source line 3377](../../metrics/iterations.md#L3377)
+[Source line 3395](../../metrics/iterations.md#L3395)
 
 Prefix-conditioned walk marginals now yield a native word on a single instance at additive score precision $v^t/(4qn)$. Unconditioned marginals yield a shorter pin of inverse-polynomial probability with low conditional native loss. The finite control made 100 approximate choices, handled 20 prefixes of mass below $`2^{-80}`$ and two unsupported child options, and returned loss $1/4$ against threshold $1/2$. Future proposal tests should price normalized inference at rare supported prefixes, or use the separate forest separator and constant-order pinned expectations. The missing full-image proposal remains the primary research obligation on this path. [Native extraction](../../branches/verifier-walk-marginals.md#recovering-a-word-on-the-same-native-instance)
 
-[Source line 3385](../../metrics/iterations.md#L3385)
+[Source line 3403](../../metrics/iterations.md#L3403)
 
 The original verifier score now separates canonical local proposals, witness-dependent two-port sampling, deterministic inference on a supplied proposal, and implementable quantum measurements. On the balanced ten-symbol reduction, the expected number of locally certified forest conflicts is at least $m/5$, above the NO budget of at most $m/8$. The direct failure probability bound applies to every YES of that image. Independently, a fixed-alphabet forest with a robust inverse-polynomial lower tail yields a deterministic low-loss word by enumerating weighted separators. A new guarded reduction admits a dimension-four perfect local operator model on every NO, while a low-determinant common Gram or low-disturbance sequence would distinguish the promise. [Native proposals](../../branches/shared-port-rounding.md) · [Constructive deterministic transfer](../../branches/forest-gap-derandomization.md) · [Quantum construction and obstruction](../../branches/contextual-plane-relaxation.md) · [Remaining readout condition](../../branches/local-gram-rank-rounding.md)
 
-[Source line 3419](../../metrics/iterations.md#L3419)
+[Source line 3437](../../metrics/iterations.md#L3437)
 
 The preceding cycle made progress in signed checkpoint c49d6e9 by removing private sampling on a complete cyclic guarded reduction. This cycle tested the next missing step by constructing the coefficients of a tractable source objective from the printed tests. The SDP fit is within $`2K_G`$ of the best uniform oscillation on a supplied support. Hidden signed groups can be selected under explicit separation; on a connected family they recover the exact word where every raw planar reweighting has oscillation at least $M/8$. On a separate complete image, every raw planar support has an extensive uniform-error lower bound from the surviving helper incidences. Exact four-terminal and component-flip algorithms cover additional nonplanar cases. Retain heat 4.985 for the full-image constructor. Prioritize reduction or identification of collective interactions and score their returned words on the original tests. Further raw planar reweighting on the excluded image cannot meet its uniform guarantee. [Fit and scope](../../branches/signed-source-fit.md) · [Four-terminal algorithm](../../branches/planar-source-gluing.md) · [Source parity sectors](../../branches/source-planar-residual.md)
 
-[Source line 3435](../../metrics/iterations.md#L3435)
+[Source line 3453](../../metrics/iterations.md#L3453)
 
 The previous signed checkpoint 87bc98a extracted passing words from successful affine and stabilizer proposals. This cycle tried to construct the equations from the input. On a complete dense gap image the probability that normalized forest-block labels have a common solution is exponentially small, even under adaptive choice of blocks. On the unpadded clauses the optimum probability of retaining a specified satisfying word with $t$-wise uniform masks is $`\Theta_t(m^{-\lfloor t/2\rfloor})`$. A weighted rank minimization searches for a low-mean hidden subflat in $`2^{O(k/\delta)}{\rm poly}(|F|)`$ time from an explicitly given affine background at relative codimension $k$ and fractional slack $`\delta`$. On bounded-occurrence inputs, a small codimension relative to the full cube cannot itself buy constant slack. [Selection, proof and exact control](../../branches/dependent-clause-parities.md)
 
-[Source line 3447](../../metrics/iterations.md#L3447)
+[Source line 3465](../../metrics/iterations.md#L3465)
 
 On the actual high-girth 3SAT lift, a bounded-occurrence selection of phase masks is fully readable in $`\Theta(\log m)`$ independent uniform-word phase states, or exactly with a constant number of correlated phase queries. A nullity estimate gives a polynomial-time classical sampler and a coherent preparation near the uniform law on all tuples at any prescribed joint XOR of singleton, pair and triple features. On every YES at a threshold strictly below $1/8$, even the best affine recombination misses that budget except with exponentially small probability. Conditional on zero raw syndrome, the rank-one compatibility test has success within a constant factor of $`\#\mathop{\mathrm{SAT}}\nolimits/2^{n+p}`$, with $p$ the number of distinct pairs. Enforcing pair compatibility constructively preserves the chosen singleton law and returns the original cubic errors pointwise. This closes mask reading and identifies what a successful merger must change. [Proof and controls](../../branches/replicated-source-syndromes.md)
 
-[Source line 3455](../../metrics/iterations.md#L3455)
+[Source line 3473](../../metrics/iterations.md#L3473)
 
 **Cycle classification: progress.** Checkpoint 0e36894 supplied a classical-label quantum period extractor and left construction from the shared source open. This cycle constructed an optimal local collision comparison directly on every proper ordinary 3SAT input and proved that the resulting family of uniform-survivor searches fails exponentially at every row budget under the specified fixed margin and occurrence bound. A three-table transport can represent the full original optimum, while two tables always admit elimination. Cyclic polynomial-width transducers and logarithmic-rank address directions give separate classical algorithms at high row entropy. A degree-$`d`$ decoder under invalid-shift separation can represent at low defect only an exponentially small fraction of witnesses on a precise gap extension. Degree $d+1$ suffices for all its new choices. [Local score](../../branches/clause-shift-construction.md) · [Cyclic computation](../../branches/feedback-shift-fingerprints.md) · [Address sampling](../../branches/address-shift-reduction.md) · [Witness coverage](../../branches/period-witness-coverage.md)
 
-[Source line 3465](../../metrics/iterations.md#L3465)
+[Source line 3483](../../metrics/iterations.md#L3483)
 
 **Cycle classification: progress.** Signed checkpoint b4065ca left a shift constructor open. This cycle tested the actual raw clause-rejection vector as the reference. At bounded occurrence a word can be recovered from a predictor that agrees, to within logarithmically many flag errors, with one translated satisfying word on an inverse-polynomial fraction of probes. The proof works with arbitrary correlated errors and fresh queries at inputs sharing half their blocks. A deterministic low-degree case uses common-zero pseudorandomness. A separate general algorithm lists approximate centers of all heavy Hamming balls from additive coordinate marginals to radius $`\lfloor(1+\varepsilon)t\rfloor`$. This gives same-instance word search when an actual proposal concentrates near a solution. [Word recovery and scope](../../branches/translated-clause-syndromes.md)
-
-Two constructive searches take only the printed source data and their stated structural conditions. A clause-surplus algorithm handles multiple witnesses by bounding individual flippable sites and eliminating opposite-polarity degree-two trees. Every parsimonious proper ternary encoding of parity on $`L\ge3`$ visible sites has clause surplus at least $`2\lfloor L/2\rfloor/15`$. An independent signed-symmetry algorithm accounts for optima that break full translation symmetry. The 72-variable torus lost 72 out of 432 clauses under full centering and became perfectly solvable at subgroup index three. A classically evaluable scalar phase constant on every NO and successful in aggregate on isolated YES would already give SAT in RP, with a converse construction. [Surplus and phase proof](../../branches/implicit-witness-phase.md) · [Symmetry and robustness](../../branches/source-clause-translations.md)
-
-The raw tilted-clause route has a positive polynomial-gap torus and a unique-solution parity family with exponentially small gap at sufficiently small fixed tilt. At colder tilts the singleton row heights characterize a uniform polynomial gap for polynomial-size parity systems. Eliminating all visible parity packets is efficient even when the logical forms are dense. On a different guarded gap reduction, the resulting high-girth two-bit color residual has a classically computable block-product trial of energy $`\exp[-\Omega_j((\log m)^2)]`$ at its starting tilt on every NO. The zero state assigns probability at least $`e^{-1}-o(1)`$ to energies below any fixed inverse-polynomial threshold there. Every actual NO word still incurs constant loss, and every group of at most $j$ residual tests has full-dimensional solution hull. This uses the natural logical coordinates and the specified finite closure. Retain heat 4.985 for the all-YES source constructor. Redirect work from certifying the initial energy to obtaining predictions of the translated old-source flags or a verified transfer to the final word measurement. Neither allowed implication from P=BQP has been proved. [Raw projector theorem](../../branches/coherent-clause-response.md) · [Affine preconditioning](../../branches/affine-clause-projections.md) · [Complete-image proof](../../branches/guarded-color-energy.md)
-
-[Source line 3489](../../metrics/iterations.md#L3489)
-
-On a stricter model, symmetric local updates after the single failed row have exponentially small probability of reaching the inherited absolute rejection budget on every YES of a specified chain extension. It has polynomial overhead and diluted fractional gap; the separate linear-size version obstructs exact words. At a head-flip probability of one half, the very same chain admits polynomial repair. For collective processing a single query on a different constant-overhead guarded family has sharp optimal leaf error $`(2-\sqrt3)/4`$ under the covariant readout. Two queries solve a connected high-width nonlinear family. More generally translated raw failure vectors give coherent access to the whole used word with $`O(\log(\Delta+2))`$ queries at occurrence $`\Delta`$. The lower bound for classical adaptive extraction on a pair-guard construction concerns learning an unknown word. [Local false-row repairs](../../branches/nonlinear-clause-feedback.md) · [Collective updates and exact access](../../branches/collective-source-updates.md)
-
-On the native contextual route the two signs of a monochromatic outcome may be ruled out using different binary pairs. The resulting 2SAT constraints have a common classical solution at zero state cost. At small cost robust MAX-2SAT rounding and bounded-rank comparisons give a deterministic low-loss word. The exact private square cost reduces from six ordered bases to one four-by-four matrix by reflection symmetry; its minimum is $`0.992778215859\ldots`$, attained by an explicit product state. Optimizing globally commuting old observables and an arbitrary entangled state thus leaves the old word loss. With only local old commutation and perfect old ORs one instead obtains precisely their easiest pair costs after port ordering. Retain heat 4.985 on the all-YES original-variable constructor. Give priority to actual nonlinear correction or joint old-pair selection, and close the fixed private-square optimization and generic feedback-gate expressivity questions. Neither allowed implication from P=BQP has been established. [Native comparison and extraction](../../branches/measurement-type-construction.md) · [Square spectrum and scope](../../branches/contextual-block-optimum.md)
 
 [All notes](README.md) · [Full source](../../metrics/iterations.md) · **Part 1** · [Part 2](iterations-2.md)
