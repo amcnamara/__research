@@ -1,0 +1,13 @@
+{
+  "id": "residual-control-tables-after-fixing-data-wires",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a finite binary AND/OR DAG with source signs and sharing, vary a data word independently of the control word. Pure gates receive only data. Every gate with one pure input transmits zero, its other input or one at fixed data. Show the number of distinct residual functions of the control word as data vary is bounded by 3^(2c+1), where c is the number of gates with two impure inputs. Show c plus the number of wires out of signed data literals is at most the number of gates if every pure internal gate has a consumer.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T15:45:15+00:00",
+    "head": "27a147bfc7943ddffe6c171bcade21849dc0789c"
+  }
+}
