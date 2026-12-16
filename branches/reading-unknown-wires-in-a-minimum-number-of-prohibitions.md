@@ -25,19 +25,19 @@ The general tree description for VC dimension one in [Ben-David, arXiv 1507.0530
 
 ## Actual test
 
-For positive $K$ write $`5K`$ units assigning the input bits, $K$ gate descriptions and a final test unit. Each gate has two new named bits $a,b$. Each is identified with any earlier input or gate output $u$ by the two clauses
+For positive $K$ write $`5K`$ units assigning the input bits, $K$ gate descriptions and a final test unit. Each gate has two new named bits $`a,b`$. Each is identified with any earlier input or gate output $u$ by the two clauses
 
 ```math
 (u\lor\neg a),\qquad (\neg u\lor a)
 ```
 
-and likewise for $b$. The two predecessors can coincide. With $z$ the new output and $T$ an arbitrary two-bit truth table, append four clauses, in binary order of the two row indices $i,j$,
+and likewise for $b$. The two predecessors can coincide. With $z$ the new output and $T$ an arbitrary two-bit truth table, append four clauses, in binary order of the two row indices $`i,j`$,
 
 ```math
 (a\ne i)\lor(z=T(i,j))\lor(b\ne j).
 ```
 
-The tester names the inputs first, the outputs next, and then the copies. The initial bits, predecessors, functions and final unit may vary. Counts of variables, clauses and occurrences are $`8K,13K+1,25K+1`$, hence $`t=46K+5`$. The body has exactly one primary assignment. A false test unit makes it dead. The rule can ignore this unit and let the caller verify its choice. For the packed rows use the flags $`(0,1)`$ on units, $`(0,\ell,1)`$ on a binary with first literal value $\ell$, and $`(0,\ell,1-r,1)`$ on a triple with first and last literal values $\ell,r$. A rise requires the corresponding literal true, including the middle rise when both ends are false. These flags suffice for every satisfying primary assignment.
+The tester names the inputs first, the outputs next, and then the copies. The initial bits, predecessors, functions and final unit may vary. Counts of variables, clauses and occurrences are $`8K,13K+1,25K+1`$, hence $`t=46K+5`$. The body has exactly one primary assignment. A false test unit makes it dead. The rule can ignore this unit and let the caller verify its choice. For the packed rows use the flags $`(0,1)`$ on units, $`(0,\ell,1)`$ on a binary with first literal value $\ell$, and $`(0,\ell,1-r,1)`$ on a triple with first and last literal values $`\ell,r`$. A rise requires the corresponding literal true, including the middle rise when both ends are false. These flags suffice for every satisfying primary assignment.
 
 This is an ordered circuit problem. [Greenlaw, Hoover and Ruzzo, *Limits to Parallel Computation*, 1995, Theorem 6.2.1](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=94) already gives completeness for $P$ on ordered circuit value. Use binary gates, reuse an argument for a unary gate and pad the inputs and gates with unused constants or projections to fit the counts. A logarithmic-space transducer can print the clauses in this order and test the desired output by the last unit. Direct evaluation is available as a comparator. There is no gain on the class question from circuit evaluation by itself.
 
@@ -119,7 +119,7 @@ For every full pair $`(i,j)`$, the bare list adds $`i+j+8H+28`$ and its graph en
 
 ## Reading the unknown gate list
 
-First spend three changing reads at every gate. Store the input units in a table of capacity $`6K`$, leaving space for the outputs. On gate number $h$ starting at zero put $`M=5K+h`$. Use the packed clauses at row offsets 2 and 10 from the beginning of this gate. These are the first literal positions of the two positive parent clauses. For each of the previous $M$ possible parents use the bit testing membership of its positive rail. Exactly one is present. Its index is therefore the weighted sum used by the lookup above. Do this twice to obtain the values $a,b$.
+First spend three changing reads at every gate. Store the input units in a table of capacity $`6K`$, leaving space for the outputs. On gate number $h$ starting at zero put $`M=5K+h`$. Use the packed clauses at row offsets 2 and 10 from the beginning of this gate. These are the first literal positions of the two positive parent clauses. For each of the previous $M$ possible parents use the bit testing membership of its positive rail. Exactly one is present. Its index is therefore the weighted sum used by the lookup above. Do this twice to obtain the values $`a,b`$.
 
 Append four truth slots. Their values come from the positive output rail in the middle literal rows at offsets $`16+5q+3`$ for $`0\le q\lt4`$. Use the three signals $`(0,b,a)`$ with weights $`(0,1,2)`$ to read this table. Remember the result, including in the slot for this gate. All of the row names and all indices in these instructions depend only on $K$ and the turn. Membership tests are [fixed translated taps](how-one-earlier-signed-bit-can-choose-the-next-prohibition.md#which-bit) in the last signed word, equivalent to single initial bits. Use chronological copies on subsequent uses. The same three reads work without the two names and four copy clauses when each gate uses two distinct parents. For that version take $`2K`$ input units, and get the parent names from offsets 2 and 4 in the first triple. Its separate layout has $`t=23K+5`$.
 
@@ -127,7 +127,7 @@ At the end concatenate every private path and every remaining designated site wi
 
 ## Saving two changing reads
 
-At the **last** gate skip all three of its lookups. Use $`M=6K-1`$ for this gate. Denote its two actual parent values by $a,b$, the required result by $z$, and write
+At the **last** gate skip all three of its lookups. Use $`M=6K-1`$ for this gate. Denote its two actual parent values by $`a,b`$, the required result by $z$, and write
 
 ```math
 f=\begin{cases}
@@ -153,7 +153,7 @@ To read $f$ once it suffices to index by two parent identities $`i,j`$ and two t
 | 10 | $`1-a`$ | $b$ | 1 | $`a\lor(1-b)`$ |
 | 11 | $`1-b`$ | 1 | 0 | $`1-b`$ |
 
-Here $a,b$ within a row refer to the values at the candidate predecessor positions for that slot. Only the selected slot needs to refer to the real wires.
+Here $`a,b`$ within a row refer to the values at the candidate predecessor positions for that slot. Only the selected slot needs to refer to the real wires.
 
 Reserve two blocks of $`4D`$ sites. At the lower end of the first block plus $`4d`$ take three successive sites with labels $`x,y,0`$ in **physical** order, putting them in the path order second, third, first. If the start is $u$, ban $`(1-y,0)`$ on $`(u+1,u+2)`$ and $`(x,1)`$ on $`(u,u+2)`$. The earliest trial in physical order has values
 
