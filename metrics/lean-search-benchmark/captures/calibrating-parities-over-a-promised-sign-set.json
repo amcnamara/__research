@@ -1,0 +1,13 @@
+{
+  "id": "calibrating-parities-over-a-promised-sign-set",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "On a finite sign array with zero first moments, pairwise orthogonality and zero third moments, a current nonnegative density has total mass ≤ 2 and correlations t+e_j where sum e_j² ≤ 1. Prove that adding the square (1 − ∑ e_j χ_j/2)² repairs all correlations to t exactly with total mass now at most 13/4, with rational coefficients and a finite uniform measure.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T18:51:37+00:00",
+    "head": "eebaf0dd62721666b92a6098053e3cba86206082"
+  }
+}
