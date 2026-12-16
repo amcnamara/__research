@@ -10,6 +10,7 @@ from random import Random
 
 import numpy as np
 
+from correcting_unknown_triples_before_the_forced_sign import canon
 from recovering_the_public_checks_inside_a_scrambled_switch_graph import (
     Reader, Lift, graph, parity, solve, tables, unpack)
 
@@ -174,17 +175,31 @@ def literal(k, b, target, s, w, scale):
     return xx, err, np.max(abs(state-original))
 
 
-def physical(n, b, true, seed):
-    k = n//(2*b)
-    assert n == k*b*2
+def old_print(n, true):
     source = [(1, 2, sign*(i+3)) for i in range(n) for sign in (-1, 1)]
     t = tables(n+2, source, [3, 5]+[(1 << (i+3)) ^ ((true >> i) & 1)
                                   for i in range(n)])
-    rec, edges = graph(t)
+    return graph(t)
+
+
+def physical(n, b, true, seed, fixed=False):
+    k = n//(2*b)
+    assert n == k*b*2
+    rec, edges = old_print(n, true)
     lift = Lift(len(rec), edges)
     # These checks use original names ordered by the unary table list.
-    rows = lift.rows
     count = lift.n
+    if fixed:
+        # Put the first pair of EVERY ring into a prefix of fixed addresses.
+        # Do not transmit the old positions alongside the packed shift.
+        pairs = [p[0]+i for p in lift.ports for i in (0, 1)]
+        avoid = set(pairs)
+        order = pairs+[j for j in range(1, count+1) if j not in avoid]
+        new = {x: i+1 for i, x in enumerate(order)}
+        rows = {canon(new[abs(t)]*(1 if t > 0 else -1) for t in c) for c in lift.rows}
+        del pairs, avoid, order, new
+    else:
+        rows = lift.rows
     del lift
     graph_out, chart, _ = unpack(rows)
     r = Reader(graph_out)
@@ -196,6 +211,8 @@ def physical(n, b, true, seed):
     for v in range(len(graph_out)):
         first.append(start)
         start += 3*(3*len(graph_out)+graph_out.degree(v))
+    if fixed:
+        first = [2*i+1 for i in range(len(graph_out))]
     active = [first[i] for i in modes]
     recovered = sum(1 << i for i, v in enumerate(modes) if v in on)
     assert recovered == true
@@ -239,6 +256,56 @@ def physical(n, b, true, seed):
             assert observed == (-1)**(parity(x & h) ^ z)
             trials += 1
     print("sites, clauses, width, path, polarities", count, len(rows), width, 2*k*(1 << b), trials)
+    if fixed:
+        # A second test uses the same entire bank for all pin strings:
+        # first pairs on consecutive table records, dormant rows zero.
+        common = []
+        lower = 0
+        for tab_size in [2]*(n+2)+[7]*(2*n)+[1]*(n+2):
+            common.append(1 ^ sum(3 << first[i] for i in range(lower, lower+tab_size)))
+            lower += tab_size
+        assert lower == len(graph_out)
+        # Every active row must be identically zero on the product.
+        mode = chart(on)
+        def constant(z):
+            free = set()
+            for i in range(1, len(first)*2+1):
+                if z >> i & 1:
+                    free.symmetric_difference_update({mode[i][0]})
+            return not free
+        assert all(constant(row) and not parity(x & row) for row in common)
+        mask0 = common[-1] ^ 1
+        for s in range(1 << n):
+            h = mask0 ^ sum(z for i, z in enumerate(shifts) if s >> i & 1)
+            assert constant(h)
+            assert (-1)**parity(x & h) == -full_turns(k, b, recovered, s)
+            assert not constant(h ^ (1 << active[0]))
+        return (count, width, (baseline, mask0, *common), *active)
+
+
+def check_addresses():
+    # In the original consecutive indexing the shifted pair numbers alone
+    # encode each pinned bit. Check this over every six-bit pin pattern.
+    n = 6
+    positions = {}
+    counts = set()
+    for true in range(1 << n):
+        v, e = old_print(n, true)
+        counts.add((len(v), len(e)))
+        deg = [0]*len(v)
+        for i, j in e:
+            deg[i] += 1
+            deg[j] += 1
+        positions[true] = [1+3*sum(3*len(v)+d for d in deg[:2*i+5]) for i in range(n)]
+        assert positions[true] == [base+3*((true >> i) & 1)
+                                   for i, base in enumerate(positions[0])]
+    assert len(counts) == 1
+    print("leaking address tuples", len({tuple(p) for p in positions.values()}))
+    # Same random mask residue, widths and shifted positions after relabeling.
+    records = {physical(2, 1, t, 2451, fixed=True) for t in range(4)}
+    assert len(records) == 1
+    z = records.pop()
+    print("packed sites, width, marked offsets", *z[:2], *z[3:])
 
 
 def run():
@@ -271,6 +338,8 @@ def run():
 if __name__ == '__main__':
     import sys
     run()
+    if '--packed' in sys.argv:
+        check_addresses()
     if '--print' in sys.argv:
         physical(4, 1, 9, 72)
     if '--large' in sys.argv:
