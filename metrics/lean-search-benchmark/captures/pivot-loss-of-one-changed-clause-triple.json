@@ -1,0 +1,13 @@
+{
+  "id": "pivot-loss-of-one-changed-clause-triple",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "The signed incidence score on assignments has Walsh degree at most three. For each monomial indexed by S, when a set D of variables changes, its contribution to the drop in score equals its coefficient times (1−(−1)^|D∩S|). Compare this with the sum of single-coordinate drops per variable in D. Over real coefficients bound the square of their total difference by 16 times the number of monomials meeting D at least twice times the sum of squared coefficients. Needed for a uniform bound on pivot loss at every competitor for the one-YES flat lemma.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T07:22:15+00:00",
+    "head": "f670699b6a422eaddb674fdff42126fafab27fba"
+  }
+}
