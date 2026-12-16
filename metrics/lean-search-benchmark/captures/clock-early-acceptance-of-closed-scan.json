@@ -1,0 +1,13 @@
+{
+  "id": "clock-early-acceptance-of-closed-scan",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Derive FrozenEarlyAccept.pullback on a concrete closed Boolean gate evaluation. Fixed topological fan-in-two list, full ordered read multiplexers, one store per gate and a postdecision arbitrary sequence of binary gates with the writes suppressed after early acceptance. The substitution for every source assignment must satisfy each target equation under the source output guard using at most one source axiom. Also check real ground semantics with a non-accepting source. No global source legality for the pullback.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T17:29:47+00:00",
+    "head": "a385c0c09c46dc3db6081fc5771b035ca8ef151b"
+  }
+}
