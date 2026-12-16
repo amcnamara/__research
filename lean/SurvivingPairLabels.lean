@@ -3,7 +3,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /- Local laws for a single forbidden triple, the use of uniqueness,
    and the error-correction step once the mixing estimate is available.
-   No spectral estimate or probabilistic existence claim is assumed as an axiom. -/
+   The spectral and probabilistic arguments remain in the accompanying note. -/
 namespace SurvivingPairLabels
 
 abbrev C := Fin 3
