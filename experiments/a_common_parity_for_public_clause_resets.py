@@ -19,8 +19,8 @@ class Indexed:
             for v in c:
                 self.at[v].append(c)
 
-    def reset(self, pins):
-        """Try signed pins. Return all the forced values or None."""
+    def closure(self, pins):
+        """Try signed pins. Return unit closure or None on conflict."""
         todo = deque(pins)
         fixed = set()
         while todo:
@@ -38,10 +38,14 @@ class Indexed:
                     return
                 if len(unassigned) == 1:
                     todo.append(unassigned[0])
-        # All clauses containing u are satisfied. Check the opposite sign.
+        return frozenset(fixed)
+
+    def reset(self, pins):
+        """Try the unit closure as an autarky."""
+        fixed = self.closure(pins)
         if fixed and all(not fixed.isdisjoint(c)
                          for u in fixed for c in self.at[-u]):
-            return frozenset(fixed)
+            return fixed
 
     def frequent(self, threshold):
         counts = Counter(pair for c in self.clauses if len(c) == 3
