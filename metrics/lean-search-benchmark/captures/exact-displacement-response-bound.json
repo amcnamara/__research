@@ -1,0 +1,13 @@
+{
+  "id": "exact-displacement-response-bound",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For each outside character let g(a) be its conditional Fourier coefficient on the unobserved cube, where a is the visible initial string. Given a distribution of signs correlated with the visible hit pattern, prove that the average of the product g(a) g(a+u) times those signs cannot exceed the square energy, and sum the fixed-distance eigenvalue response using equality at u=0. Need a finite weighted orthogonality or Cauchy-Schwarz lemma that also applies to hit shifts.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T17:14:50+00:00",
+    "head": "cc7cc8e3ca358983787e6721cceebfa2b95bc47e"
+  }
+}
