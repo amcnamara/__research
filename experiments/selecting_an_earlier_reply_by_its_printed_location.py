@@ -24,12 +24,17 @@ def progression(n, f):
 
 
 def base_wire(e):
-    # k columns per band, three bands per row, B physical columns in all.
     k, b, m = e.k, 2 * e.N, e.rows + 2 * e.N
+    n, cost = raw_cost(k, b, m)
+    assert e.W == n + 2 * (e.l - 1)
+    return cost
+
+
+def raw_cost(k, b, m):
+    # k columns per band, three bands per row, B physical columns in all.
     B = 3 * k * m
     n = 108 * B
     P = B - 5 * b * m
-    assert e.W == n + 2 * (P + e.l - 1)
 
     # Value zero at every upper pin would give 108*i+69 in column i.
     # In each A track the adjacent nonzero pair costs nine less.
@@ -43,7 +48,7 @@ def base_wire(e):
     # Shell has five uses per name. Force puts each pinned name and
     # both new padding names in all four clauses of its quartet.
     total = 5 * comb(n, 2) + 4 * (pins + 2 * P * n + comb(2 * P, 2))
-    return n + 2 * P + 2 + 11 * (180 * B + 4 * P) + total
+    return n + 2 * P, n + 2 * P + 2 + 11 * (180 * B + 4 * P) + total
 
 
 def location(e, i, j, x, y):
