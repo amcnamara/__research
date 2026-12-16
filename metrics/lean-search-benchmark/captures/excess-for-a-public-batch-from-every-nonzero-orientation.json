@@ -1,0 +1,13 @@
+{
+  "id": "excess-for-a-public-batch-from-every-nonzero-orientation",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem joint_energy [Fintype X] [Fintype Y] (f : X → Y → ℝ) (y : X → Y) (p : X → ℝ) (A : Finset I) (W : I → Finset J) (χ : I → Y → ℝ) (K : J → X → ℝ) (h : ∀ a ∈ A, ∀ x, ∑ w ∈ W a, K w x = p x * χ a (y x)) (ho : ∀ b c, ∑ a ∈ A, χ a b * χ a c = (if b=c then q else 0) - 1) : (∑ x, p x * (q * f x (y x) - ∑ c, f x c)) ^ 2 ≤ (∑ a ∈ A, ((W a).card : ℝ)) * ∑ a ∈ A, ∑ w ∈ W a, (∑ x, ∑ c, f x c * χ a c * K w x)^2",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T16:38:27+00:00",
+    "head": "57984eb5caa45bbc62a4733971e23ab2dbf3fcd0"
+  }
+}
