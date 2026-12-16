@@ -1,0 +1,13 @@
+{
+  "id": "signed-projections-of-corrected-parities",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given α β finite variable types, a signed projection W(x)_j = c j + b j * x (i j) over ZMod 2 with i : β → α possibly noninjective, and a corrected parity C : (β → ZMod 2) → ZMod 2 of the form C y = ∑ j, a j * y j + φ y with φ depending only on a set J of ≤h sites, prove C ∘ W has the same form on α with an explicit coefficient for each old position, correction depending only on J.image i, card ≤h, and equality at every dummy input x. The supplied projection may include complement and constant gates. Preserve an inverse-polynomial advantage after dropping screened ballots to a fair draw and charging unscreened bad mass.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T02:52:42+00:00",
+    "head": "da8788f7a60c953f9fb167766194194858d24de6"
+  }
+}
