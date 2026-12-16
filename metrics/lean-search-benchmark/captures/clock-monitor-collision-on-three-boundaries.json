@@ -1,0 +1,13 @@
+{
+  "id": "clock-monitor-collision-on-three-boundaries",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For DFA states Q finite, a full transition log at each clock position annotates each symbol with the entering DFA state. Among > 2 * |Q| boundary indices find i < j < k with equal states. Swap adjacent loops at these boundaries, preserving final state and every decorated letter count through the continuation. First symbols of the swapped source blocks are distinct. Need exact produced order in a signed accepting shadow.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T16:16:03+00:00",
+    "head": "9a71924500d139f8eadb6bea844c80d2e80a7cbc"
+  }
+}
