@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16, 07:19 UTC · What the idle solution buys
+
+Use the [three-site construction](branches/recognizing-three-site-switches-by-correcting-a-chain-of-forced-choices.md) where local rigidity leaves at most two competing labels. At four sites a connector can join either neighbor or remain free. Even the [expanded prints](branches/moving-the-public-word-while-checking-one-clause-at-a-time.md) reveal the graph and the idle modes. Bipartite matching can choose a useful product on one family. The [original table graph](branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md) includes seven mutually incompatible records for a clause, so this step fails there. Preserve the cost of any computation that selects the modes. A count estimate, a known product or a phase oracle returning the desired sign would already supply information missing from the allowed interface.
+
 ## December 16, 07:00 UTC · The first sign on the supplied rows
 
 The [three-site algorithm](https://github.com/amcnamara/__research/blob/f8f1bff87f9c6dea17c24101e35ed188648e6bd6/branches/recognizing-three-site-switches-by-correcting-a-chain-of-forced-choices.md) uses the printed clauses to recover a large affine set of solutions under a density and count promise. Replacing three sites by four reaches a different difficulty. In the [four-site reduction](https://github.com/amcnamara/__research/blob/f8f1bff87f9c6dea17c24101e35ed188648e6bd6/branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md) both constant words are public, yet their modes give the empty independent set. Returning either one does not recover the assignment in the original bucket. Judge progress on these prints by the signed correlation on the actual forced law, including the cost of the inverse. A positive guarantee across the stated promise could supply QBIAS. A bound requiring irreversible reports stops at that access restriction.

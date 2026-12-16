@@ -1,5 +1,9 @@
 # Research state
 
+## December 16, 07:19 UTC · Moving a word from an easy solution
+
+**QBIAS remains open.** On the [four-site reduction](branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md), one hidden product already carries nearly all solution mass. The [network version](branches/moving-the-public-word-while-checking-one-clause-at-a-time.md) preserves that implication. A public idle word is easy to write. For moves changing at most $k$ sites with $`1\le k\le L/8`$, where $`L=\Theta(\sqrt N)`$, the sum of fresh clause failure probabilities is at least $`\Omega(\sqrt N/k)`$ per unit of mass moved from idle modes to the useful product. Requiring a retained pass at every move gives at most $`\exp(-\Omega(\sqrt N/k))`$ verified signed advantage. On bipartite graphs with a unique maximum, public matching and an affine solve attain the exponent. Erasing each test immediately permits constant advantage there with single-site moves. Neither the word register nor the report restriction is required in general.
+
 ## December 16, 07:00 UTC · When four sites carry the full sign problem
 
 **A narrower sufficient task for QBIAS.** A reader would suffice even if its bias guarantee applied only to a family with two known solutions and nearly all solutions in one hidden product of switches of at most four sites. A three-site construction gives an actual reader under a density and counting promise. No such construction covers the four-site inputs. Both class objectives remain open, including the conditional one under the external premise $`P=BQP`$.

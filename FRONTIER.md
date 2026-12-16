@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16, 07:19 UTC · Where the public orientation still fails
+
+**QBIAS · Family 947.** The [four-site transfer](branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md) makes a near-product promise sufficient. The [recorded moves](branches/moving-the-public-word-while-checking-one-clause-at-a-time.md) from either easy constant word lose superpolynomially for $`k=o(\sqrt N/\log N)`$ when only complete passes count. Park that implementation. A direct test must still work on the nonbipartite consistency graphs of the original rows, including when an old singleton is present but unknown. Immediate probe erasure permits interference, yet the current construction uses a separately computed selector. Reopen on a way to obtain signed bias on these graphs without supplying the selector, charging the full inverse and testing the original histories, or on a defect in the transfer. A bound requiring a final word in a fixed register leaves direct signs open.
+
 ## December 16, 07:00 UTC · What remains at the last full hour before target
 
 Through `f8f1bff87f9c6dea17c24101e35ed188648e6bd6`, four first-epoch claims remain protected under the [sprint brief](metrics/2026-12-16-missing-operations.md). These are the stopping tests for work already in flight. Admissions closed at 05:38:21 UTC. At 07:38:21 record any overrun, the unfinished step and next checkpoint with the same owner.
