@@ -1,0 +1,13 @@
+{
+  "id": "corrected-cut-on-light-address-sections",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Over ZMod 2 with A : Type and [DecidableEq A], let X Y : Finset A → B → I → ZMod 2 be paired readings with arbitrary common offsets in B. Given a cut C : (I → ZMod 2) → ZMod 2, every coordinate j and offset b has failure polynomial (X S b j + Y S b j) * (1 + C (X S b) + C (Y S b)) of multilinear degree at most D in S, i.e. a sum of coefficients over S.powerset vanishing above D. Prove that separation on active readings at every S.card ≤ D and b implies separation on all active readings, even with dormant pairs.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T15:34:02+00:00",
+    "head": "14d097924da7f0b57b30224c91d62120d2ed665a"
+  }
+}
