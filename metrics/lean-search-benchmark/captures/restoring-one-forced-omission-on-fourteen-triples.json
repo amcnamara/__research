@@ -1,0 +1,13 @@
+{
+  "id": "restoring-one-forced-omission-on-fourteen-triples",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For any exact SAT circuit I need to feed each positive value table also on a genuine negative by a fixed encoder and decoder. Occupy fourteen byte positions of the catalogue on six truth variables. One bad byte, six witness bits and seven data bits per byte fit exactly, giving a negative input with identical decoded values. How can I express a complement reinsertion in Fin 8 and verify the live arm test, including the exact obstruction to a single common negative?",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T17:10:58+00:00",
+    "head": "877e7e1ebc99f7f6c090471ed6bce6b631acd1bc"
+  }
+}
