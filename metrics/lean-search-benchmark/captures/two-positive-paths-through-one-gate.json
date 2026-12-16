@@ -1,0 +1,13 @@
+{
+  "id": "two-positive-paths-through-one-gate",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a topologically ordered binary AND/OR circuit with arbitrary sharing and signed input literals, take two positive sources p and q and one gate K. Assume every path from those sources to the output passes K, with no condition on the corresponding negative literals. On a square where the output is zero at 00 and one at 11, prove K equals the output on all four inputs by comparing only signals which can bypass K. Include a version when only the positive occurrence of p feeds K and the other input of K is a unique positive use of q with arbitrary sharing. Show this input distinguishes a p-only from a q-only feasible choice at 11.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T15:37:37+00:00",
+    "head": "68d0841a8ef1d7adab1076c3f6a90aa606067e3e"
+  }
+}
