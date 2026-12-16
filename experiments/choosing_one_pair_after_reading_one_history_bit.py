@@ -110,7 +110,7 @@ def write(B, E, taps, D):
     for s, (x, y, c) in enumerate(D.gates):
         assert c == 14
         a, b, r, d = E[4 * s + 1 : 4 * s + 5]
-        assert span(b) == span(a) + 2 and d[0] == r[0] + 1 and r[0] >= 2
+        assert 0 < span(b) - span(a) <= r[0] and d[0] > r[0]
         u, v = signed(x), signed(y)
         turns.extend(((u, a, b), (v, r, d), (u, b, a), (v, d, r)))
         # First name terminator of the second link in the 00 case.
