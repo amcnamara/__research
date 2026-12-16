@@ -1,0 +1,13 @@
+{
+  "id": "the-remaining-output-and-the-same-set-of-supporters",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For an upper cut (P,B) on a signed DAG with negative set Y, show that a certificate for an arbitrary subset H of Y at a retained name is equivalent to the certificate computed by the bypassed operations and the original H-traces. In particular with H=Y the uncut output agrees pointwise with the pruned output.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T05:45:15+00:00",
+    "head": "d74870d6a79a93cc3c059ad9d602b307824c9d29"
+  }
+}
