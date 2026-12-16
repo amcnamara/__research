@@ -1,0 +1,13 @@
+{
+  "id": "last-written-cell-across-clock-blocks",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given closed integer time blocks covering a tape run in order, and an exact interval of visited positions for each block, the previous visit to time t in block B is either in B, or the last visit in the last block whose interval contains the position, or the initial symbol. Prove the local no-intervening-visit tests imply the global last-visit property, and bound the sum of intersections with the last-block interval map under consecutive overwrites.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T02:43:48+00:00",
+    "head": "37fc5f9350d6794b8e22a14097a3498b21382421"
+  }
+}
