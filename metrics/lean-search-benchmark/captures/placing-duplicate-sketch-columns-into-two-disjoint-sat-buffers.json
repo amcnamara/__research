@@ -1,0 +1,13 @@
+{
+  "id": "placing-duplicate-sketch-columns-into-two-disjoint-sat-buffers",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "When adding one new SAT variable to the variables already frozen, take two independent, disjoint buffers of safe columns of a binary sketch. A new column can be tentatively added as the vector (c,c) in the direct sum. If all but e such paired columns can be added while retaining linear independence, replace each paired column by one single copy, preserving joint independence with the old untouched columns. Need a direct Lean proof of the following consuming step.\nvariable {I V : Type*} [AddCommGroup V] [Module (ZMod 2) V] [Fintype I]\ntheorem choose_halves (u v : I → V)\n    (both : LinearIndependent (ZMod 2) (fun i => u i + v i)) :\n    ∃ w : I → V, LinearIndependent (ZMod 2) w ∧ ∀ i, w i = u i ∨ w i = v i := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T02:58:15+00:00",
+    "head": "47eab2998714534d206a6ddb35ce82b614b4495a"
+  }
+}
