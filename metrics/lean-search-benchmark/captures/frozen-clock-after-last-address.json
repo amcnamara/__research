@@ -1,0 +1,13 @@
+{
+  "id": "frozen-clock-after-last-address",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "An ordinary multitape run has a common state and centered tape windows of radius R at first exposure of a late address. Show by Lean induction that the output after R local moves depends only on that window, even with writes. Then prove a family of at most V partial binary response vectors on d addresses can exactly cover at most V times 2^(d-q) full tables when each vector specifies at least q entries, with arbitrary other outcomes hidden.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T03:00:15+00:00",
+    "head": "23d7eaf73624a57c4970de2fd1e05ddb35355ad6"
+  }
+}
