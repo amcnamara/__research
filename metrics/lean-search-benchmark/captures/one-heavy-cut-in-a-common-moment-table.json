@@ -1,0 +1,13 @@
+{
+  "id": "one-heavy-cut-in-a-common-moment-table",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given a sparse list of parities in products of two solution copies, can one shared positive semidefinite moment table refute uniform separation? In Lean use finite nonempty tags and cuts, weights w_i summing to one, correlation entries K_i(x,y) : ℝ with diagonal one and 0 ≤ ∑ x, ∑ y, K_i x y from one square for each cut. If K_j(x,y) = 1 for one fixed cut of weight ≥ 1/m on all 2m tags, show ∃ x ≠ y, (1:ℝ)/(2*m) < ∑ i, w i * K i x y. The same tags are used in every summand.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T01:59:22+00:00",
+    "head": "b048057fb45066be111f37df8101b57e37bcf5c1"
+  }
+}
