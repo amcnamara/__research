@@ -229,3 +229,5 @@ lake env lean --trust=0 -DwarningAsError=true ../pnp/lean/ChangingEveryOtherMask
 ```
 
 The cited results supply the small-bias masks, character calculation and list recovery. I leave priority open. The tool here prices an added parity path by the support of its intermediate positions. Even a polynomially cheap path can make the local correction depend on linearly many **original** positions after substitution. The operation on all proper exactly-two inputs without those paths, and hence BIAS, remains open.
+
+The [protected implementation](how-to-hide-one-walk-step-on-the-actual-public-positions.md) extends the rate calculation to every fixed correction size by changing the share circuit. The [address-rank test](getting-square-root-advantage-from-unsatisfied-dummy-prefixes.md) gives a complementary restriction on the raw inputs. A fixed logarithmic rank bound already permits an inverse polynomial advantage. Here the address length in the reverse implication has a multiplier chosen after the **specified power** of the advantage, as in the menu bound.

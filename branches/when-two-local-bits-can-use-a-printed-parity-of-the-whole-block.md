@@ -137,3 +137,7 @@ lake env lean --trust=0 -DwarningAsError=true ../pnp/lean/RetainingOneSharedNois
 ```
 
 The prior comparisons give the noise formula, explicit parity sampler and list recovery. I leave novelty open. The unresolved step is a uniform choice that **survives removal** of the printed bank while retaining a fixed correction support on all assignments, or another full-input construction. The result does not supply it.
+
+### Order of the address and advantage bounds
+
+The set of inputs for the first implication includes the displayed parameter choices **for every fixed required power**. One chooser and one exponent of inverse polynomial success must work on this whole set. In particular the allowed multiplier in the logarithmic address length is chosen after that exponent. A single cap $`a\le c\log_2 m`$ fixed in advance would change this assertion. In the canonical layout take a uniform dummy source string and compute both formal extensions ignoring just the original source clauses. This gives the actual displacement with probability at least $`m^{-c}`$. Even in the presence of the added XORs, restricting the candidate to array positions alone works. The [conditioned parity](finding-the-bit-that-exchanges-two-hidden-words.md#a-list-even-without-verification) then has inverse polynomial excess. This also explains why the [single fixed layout result](getting-square-root-advantage-from-unsatisfied-dummy-prefixes.md) makes room for a larger address, while using only polynomially many guesses in any particular reduction.
