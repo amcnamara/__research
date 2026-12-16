@@ -49,17 +49,52 @@ def product_shares(a,b,pads,xor,times,enter):
     return c
 
 
+class Schedule:
+    """A fixed number of even slots with arbitrary dyadic mass.
+    The alphabet can be superpolynomial. No scan of that alphabet.
+    """
+    def __init__(self,q,limits):
+        self.q=q
+        self.limits=tuple(limits)
+        assert q>0 and q&-q==q and limits[0]==q
+        assert all(0<=y<=x for x,y in zip(limits,limits[1:]))
+        self.steps=2*len(limits)
+
+    def __getitem__(self,j):
+        assert 0<=j<self.q
+        return 2*sum(j<u for u in self.limits)
+
+    def flags(self,F,selector):
+        assert self.q==1<<len(selector)
+        out=[]
+        for limit in self.limits:
+            less=F.constant(0)
+            for j,x in enumerate(selector+[F.constant(0)]):
+                y=F.constant(limit>>j&1)
+                first=F.times(-x,y)
+                tie=-F.add(x,y)
+                less=F.add(first,F.times(tie,less))
+            out.extend((less,less))
+        return out
+
+
 class Protected(Pair):
     def __init__(self,n,rows,m,R,polynomials,field,modes):
-        self.modes=tuple(modes)
+        if isinstance(modes,Schedule):
+            assert field.q==modes.q
+            self.modes=modes
+            self.steps=modes.steps
+        else:
+            self.modes=tuple(modes)
+            assert len(modes)==field.q and all(r>=2 and r%2==0 for r in modes)
+            self.steps=max(modes)
         self.extra=polynomials[m:]
         self.width=2*(dim(m)+1)+1
         self.rows_used={}
         self.used=()
         self.access=[]
         self.decoded=[]
-        assert len(modes)==field.q and all(r>=2 and r%2==0 for r in modes)
-        assert len(self.extra)==1+pair_count(m)*max(modes)
+        assert len(self.extra)==1+pair_count(m)*self.steps
         super().__init__(n,rows,m,1,dim(m)+1,1,R,polynomials[:m],field)
 
     def enter(self,*indices):
@@ -87,10 +122,14 @@ class Protected(Pair):
                 r=self.times(r,s)
             return r
 
-        levels=[same(selector,i) for i in range(self.field.q)]
+        if isinstance(self.modes,Schedule):
+            flags=self.modes.flags(self,selector)
+        else:
+            levels=[same(selector,i) for i in range(self.field.q)]
+            flags=[self.total([s for s,r in zip(levels,self.modes) if t<r])
+                   for t in range(self.steps)]
         flips=[[] for _ in range(m)]
-        for t in range(max(self.modes)):
-            enable=self.total([s for s,r in zip(levels,self.modes) if t<r])
+        for enable in flags:
             records=[]
 
             def random_bit(*ids):
@@ -142,7 +181,7 @@ class Protected(Pair):
             return v
         r=self.modes[get(self.extra[0])]
         steps=[]
-        for t in range(max(self.modes)):
+        for t in range(self.steps):
             f=1+t*pair_count(self.m)
             steps.append(packed(xor_sum(get(self.extra[f+i*self.width+j])&1
                                         for j in range(self.width))
