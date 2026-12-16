@@ -67,6 +67,10 @@ def dictionary(m, d):
 
 def saturate(vectors, low, mul):
     S = rows(vectors)
+    if low == 1:
+        # With d=1 the projection is constant only. When that
+        # projection vanishes, each contraction must also vanish.
+        return S if any(x & 1 for x in S) else ()
     while S:
         old = len(S)
         R = rows(x & low for x in S)
