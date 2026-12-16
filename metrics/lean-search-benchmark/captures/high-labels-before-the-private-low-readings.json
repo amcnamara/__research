@@ -1,0 +1,13 @@
+{
+  "id": "high-labels-before-the-private-low-readings",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "For the same family of norm-one Fourier rows g(a), prove a uniform perturbation bound through a common coarse label class of outside characters. Each empirical coefficient depends on the character only through its class. Charge errors on every pair g(a),g(flip u a) for one empirical class error δ, with total price (#visible rows)(#visible shifts)δ and no factor in the number of outside characters. Also transfer uniform deviation over classes to a sign product depending on an arbitrary reader-selected array parity.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T18:29:33+00:00",
+    "head": "34d5d8a020ecee057ba5cc709fbb7fa0ac0b4e5a"
+  }
+}
