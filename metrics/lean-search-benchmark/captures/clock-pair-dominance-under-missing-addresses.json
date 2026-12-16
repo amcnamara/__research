@@ -1,0 +1,13 @@
+{
+  "id": "clock-pair-dominance-under-missing-addresses",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "Given finitely many true record distributions row i : Ω → Value, mostly available as existential witnesses, assume independent selections at one row agree except rarely and independent selections at any two rows satisfy a local Boolean condition except rarely. Prove existence of one deterministic row table satisfying all pair constraints simultaneously, with no union loss in the number of rows. Apply to the rejection test of an ordinary padded run.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/exceeding-the-terminal-lookup-on-an-ordinary-clocked-run",
+    "captured_at": "2026-12-16T15:34:38+00:00",
+    "head": "2b5b9b5a6cc2de61ead1a54bbeb64d1090280348"
+  }
+}
