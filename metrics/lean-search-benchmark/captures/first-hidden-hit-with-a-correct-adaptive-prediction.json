@@ -1,0 +1,13 @@
+{
+  "id": "first-hidden-hit-with-a-correct-adaptive-prediction",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem winning_hit {I T : Type} [Fintype I] [DecidableEq I] [Fintype T] [DecidableEq T] [Nonempty T] {q : ℕ} (H : Finset I) (tr : Probe I T q) : (univ.filter fun w => tr.correct H w ∧ tr.hit H w).card * (2 * Fintype.card T) * (Fintype.card T)^q ≤ q * mass H ∅ * (Fintype.card T + 1)^q",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T15:40:44+00:00",
+    "head": "be6fad88dd364eff9ca7de33189f5dab3d339d0a"
+  }
+}
