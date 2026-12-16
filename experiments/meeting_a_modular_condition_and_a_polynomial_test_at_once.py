@@ -94,8 +94,35 @@ def count_changes():
         for g, w in weights.items():
             law[sum(c for j, c in enumerate(a) if g >> j & 1) % 6] += w
         peak = max(peak, max(law.values()))
+        # Twice the squared Fourier numerator via twice the cosine
+        # of an integer multiple of pi/3. Check every marked edge.
+        C = [2, 1, -1, -2, -1, 1]
+        norm2 = sum(u * w * C[i - j] for i, u in law.items() for j, w in law.items())
+        charge = 2 - min(C[i] for i in a)
+        assert norm2 * 240**2 <= 2 * 81**2 * (240 - charge) ** 2
     assert peak <= 3**4 - 3**2
     print("largest atom of nonconstant aggregate", peak, "of", 3**4)
+
+
+def mixed_blocks():
+    # Each of the four blocks generates the entire group, so there
+    # is no private quotient. Distinct marked edges give e_0,...,e_3.
+    whole = Counter({(0,) * 4: 1})
+    for b in range(4):
+        atom = Counter()
+        for z, w in weights.items():
+            x = [(z >> i) & 1 for i in range(6)]
+            v = tuple((x[(i - b) % 4] + x[4] + (1 + i) * x[5]) % 6 for i in range(4))
+            atom[v] += w
+        T = Counter()
+        for v, w in whole.items():
+            for u, k in atom.items():
+                T[tuple((i + j) % 6 for i, j in zip(v, u, strict=True))] += k * w
+        whole = T
+    assert sum(whole.values()) == 81**4
+    peak = max(whole.values())
+    assert peak * 120**4 <= 119**4 * 81**4
+    print("mixed support, largest atom, total", len(whole), peak, sum(whole.values()))
 
 
 def counter(D, wires, h):
@@ -157,4 +184,5 @@ def check():
 
 if __name__ == "__main__":
     count_changes()
+    mixed_blocks()
     check()
