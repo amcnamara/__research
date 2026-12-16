@@ -12,14 +12,12 @@ from choosing_a_pair_without_finding_a_propagation_witness import parity
 
 def schedule(n, tr, d, landmark, step):
     """Extra gates are described by the index whose sign changes."""
+    neighbours = step(d) if callable(step) else ((d + 1) % n, (d + step) % n)
     out = set()
     for i in tr:
         j, k = sorted(set(tr) - {i})
-        if i in ((d + 1) % n, (d + step) % n):
-            if j not in ((d + 1) % n, (d + step) % n) and k not in (
-                (d + 1) % n,
-                (d + step) % n,
-            ):
+        if i in neighbours:
+            if j not in neighbours and k not in neighbours:
                 return (j,)
             return ()
         if j % 2 == 0 and k == j + 1 and i == (d + j) % n:
