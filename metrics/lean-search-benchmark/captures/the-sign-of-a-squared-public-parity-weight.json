@@ -1,0 +1,13 @@
+{
+  "id": "the-sign-of-a-squared-public-parity-weight",
+  "family": "885",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "ι : Type\ninst : Fintype ι\nx y : ι → ℚ\nu v a b : ℚ\nhu : 0 ≤ u\nhv : 0 ≤ v\nhx : 256 * (∑ i, (x i)^2) ≤ 9*u^2\nhy : 256 * (∑ i, (y i)^2) ≤ 9*v^2\nhb : a + u*v ≤ 16*b\n-- For the weighted triangle contribution to the squared distribution, give the Cauchy-Schwarz estimate paying both incidences.\n⊢ 16 * (b - ∑ i, x i * y i) ≥ a",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/constructing-the-corrected-parity-from-the-two-word-formula",
+    "captured_at": "2026-12-16T07:07:38+00:00",
+    "head": "8ef00aca48ab57e527ef1d224ff5d8b0abb3a18e"
+  }
+}
