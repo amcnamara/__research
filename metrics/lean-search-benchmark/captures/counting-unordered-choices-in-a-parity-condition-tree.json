@@ -1,0 +1,13 @@
+{
+  "id": "counting-unordered-choices-in-a-parity-condition-tree",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "In a proof search where a positive input may choose any branch after inspection, how can a weighted stopping tree with overlapping events pay once per independent equation, earn L for every fresh positive and sum over all successes? Need the equation scan including possible revelation of a whole block, term branching by size, and terminal bound (4Q)^r L^(-Ba/2).",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/charging-the-first-loss-of-support-in-shared-sat-circuits",
+    "captured_at": "2026-12-16T16:58:02+00:00",
+    "head": "ccd52fe1ff99f759343f21cd8a6d6ea36f01a4b3"
+  }
+}
