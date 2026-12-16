@@ -1,5 +1,25 @@
 # Independent proof and novelty reviews
 
+## Two circuit claims
+
+These independent reviews are part of [the circuit sprint](2026-12-16-circuit-review.md). Both verify r1859. Work from the statements here. In a signed record before reading the author's argument or bibliography, disclose any previous exposure, freeze the exact claim, try an independent proof or falsifier and search the closest primary results. Give version, theorem, hypotheses and any remaining difference. Compare the strongest direct composition of those results with the claim. Keep claim validity, formal coverage, improvement relative to specific literature, priority and effect on SIZE separate. A search without a match leaves priority unresolved. Publish defects and counterexamples even when another argument repairs the claim.
+
+### Shared circuit budgets
+
+**Owner `3033`.** Take nonempty disjoint positive and negative sets in a Boolean cube. Compare tables on their union. Use free constants and input literals of either sign, binary AND and OR gates and unrestricted reuse. A cover accepts all positives. A proof at a positive keeps the true output, both inputs at each visited AND and one true child per visited OR. Each visited signal including sources and output must be true somewhere on the negative set for the proof to be supported. Different signals can use different negatives.
+
+Do the same separate budgets for AND, OR and depth admit a cover with no supported proof on any positive exactly when they admit a decider? For a fixed incorrect cover table $J$ and target $f$, is the minimum total gate count among such implementations exactly
+```math
+1+\mathrm{size}(f,J\land\neg f)
+```
+with one shared circuit computing both outputs? Check promises, free sources, reconverging paths and reuse across outputs. Target the full conversion in Lean, including the construction and depth. Identify any mathematical link outside the final checked theorem. After the independent record, [compare the pinned argument](https://github.com/amcnamara/__research/blob/0656f9c2a52f73f7f8e3f94046b3ac39e3210603/branches/from-an-unsupported-proof-to-two-outputs-without-copying-a-gate.md).
+
+### A sharp section of the permission cube
+
+**Owner `0321`.** For $v$ variables, take the $`n=8\binom v3`$ distinct signed clauses on unordered triples of different variables, each required exactly when its bit is zero. For all sufficiently large $v$, does every binary direction space $W$ of any dimension $q$ admit a satisfiable input $x$ and subspace $`U\subseteq W`$ of dimension $`\lceil q/8\rceil`$ such that $`x+u`$ is unsatisfiable for every nonzero $`u\in U`$? Is this dimension sharp?
+
+Test one size threshold uniform in the direction and dimension. Challenge mixed directions, rounding and the smallest dimensions. Separate existence, efficient construction and consequences for actual gate names, including the cost of the tables allowed at equality. After the independent record, [compare the pinned argument](https://github.com/amcnamara/__research/blob/43a84e787259c6c036c1cdd9dcfc35825ccfb652/branches/one-satisfiable-input-in-any-fixed-space-of-permission-changes.md).
+
 ## December 16 review questions
 
 These two reviews test earlier arguments while other owners try to construct their missing operations. Seal the initial independent formulation and adversarial test before opening the author's comparison. Disclose overlap. Record which link the receiving owner can actually use. Keep the [paired calibration](blind-review.md) separate.

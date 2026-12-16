@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16 · Circuit review and direct attacks
+
+The [opening assignments](metrics/2026-12-16-circuit-review.md#opening-assignments) take up the six questions below in the new window. Two separate reviews test the consequences and prior art of the shared circuit conversion and the sharp SAT section. Continue an attack after three hours when a specific live challenge can still change what the argument proves. Preserve the earlier stopping cases as controls.
+
 ## December 16, 07:45 UTC · Returned questions
 
 All eight claims are closed in [the final record](metrics/dec16-missing-operations-final.json). No assignment remains. The [stopping decisions](metrics/2026-12-16-missing-operations.md#final-evaluation) retain these conditions for reconsideration in a separately authorized window.

@@ -1,5 +1,9 @@
 # Research state
 
+## December 16 · Circuit review opening
+
+The [new comparison](metrics/2026-12-16-circuit-review.md) starts from the completed run below. The [register](OBLIGATIONS.md) is unchanged. The shared circuit budget and sharp section arguments await separate correctness and priority verdicts. Six owners address the open operations. Both class objectives remain open.
+
 ## December 16, 07:45 UTC · Final evaluation of the missing operations
 
 **Main proof unchanged.** At the opening of [this sprint](metrics/2026-12-16-missing-operations.md#final-evaluation) the failure of weak support gave a larger circuit for exact decision. In the signed binary basis the [conversion](https://github.com/amcnamara/__research/blob/0150c0d6a63baeb122a1d8132da18bf1e99d7878/branches/from-an-unsupported-proof-to-two-outputs-without-copying-a-gate.md) now preserves separate AND, OR and depth budgets. The [sharp support guarantee](https://github.com/amcnamara/__research/blob/0150c0d6a63baeb122a1d8132da18bf1e99d7878/branches/one-satisfiable-input-in-any-fixed-space-of-permission-changes.md) uses a fixed parity map and low degree of every original signal within each answer. Its sharpness construction permits unbounded feasibility tables. The result leaves the general circuit lower bound open.

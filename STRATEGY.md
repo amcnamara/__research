@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 16 · When to continue an argument
+
+Use the [three-hour decision](metrics/2026-12-16-circuit-review.md#three-hour-decisions) to protect a live proof and identify exhausted tests. Name what a further attack could still decide. At six hours compare those predictions with dated evidence and distinguish new reasoning from verification. On circuits keep the two [independent priority investigations](metrics/proof-reviews.md#two-circuit-claims) separate from the unrestricted size argument. Use the new blind cases to measure unaided reconstruction only where both memory reports support it.
+
 ## December 16, 07:45 UTC · What the completed comparison supports
 
 The [final evaluation](metrics/2026-12-16-missing-operations.md#final-evaluation) supports keeping uninterrupted ownership while a specific challenge can change the argument. The later hours produced an exact shared circuit budget and the four-site reduction. Two linked reviews concluded earlier, and the terminal-address and public-collision tests had reached their stopping cases near three hours. There was no measured demand for a larger team.
