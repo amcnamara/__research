@@ -1,5 +1,15 @@
 # Research state
 
+## December 16 · A parity guarantee on full-distance inputs
+
+**All seven routes remain open.** Reviewed through `2ce1336caa15b12c728bff7a70bdf1e311baed7c`. The [19:00 UTC audit](metrics/2026-12-16-circuit-review.md#hourly-audit-at-1900-utc) updates evidence for SIZE, FIND, BIAS and QBIAS against [the last register](https://github.com/amcnamara/__research/blob/eb9d49bb906fc2d77d3e681c8a74bc94f779703f/OBLIGATIONS.md). The [tree and search receipt](metrics/search-checkpoints/rebuilds/2026-12-16T190000Z.json) uses the same revision.
+
+For every fixed rational $`c\gt0`$ the [odd-power construction](branches/a-prescribed-public-advantage-without-a-known-word-or-address.md) permits an ordinary parity chosen from shuffled clauses with advantage at least $`m^{-c}/8`$ on the actual pair. At full address rank and distance the reader still uses relations restricting the addresses and nonzero separated changes after projection. On that family [a sufficiently large polylogarithmic improvement](branches/the-price-of-improving-a-prescribed-public-advantage.md) even with a fixed number of correction positions would imply $NP=RP$. This step remains handwritten. `PublicCutProfile.simultaneous` and `PublicCalibration.calibrate` check components. The [signed eight-change test](experiments/checking_eight_equal_gains_on_the_signed_public_diagonal.py) gave $10134233/16777216$ on each change after calibration. An arbitrary pair can still escape the projection.
+
+[Unfinished clause products](branches/keeping-a-live-prefix-by-testing-the-unfinished-clauses.md) rescue the earlier connected failure. Both fields at degree two lose all four witnesses on 45 triples at the third prohibition. [One easy face](branches/when-a-polynomial-sat-slice-needs-many-simultaneous-answers.md) forces both the rank and the retained-answer costs even with solver names. Counting either or both misses the cost of generating the answers. The [packed mask argument](branches/paying-for-many-weak-readings-of-the-supplied-switch-mask.md) still needs a restricted interface. Priority and full reductions remain open.
+
+Admissions ended at 19:03:29 UTC. Six owners have returned. Keep the two existing claims, `13ec` on the first unsafe choice and `306e` on the actual-pair gain, through verification and handback. Evaluate the [three-hour decisions](metrics/dec16-circuit-review-three-hours.json) at 21:03:29 UTC. Record any overrun with the outstanding step. No new tickets.
+
 ## December 16 · Which accepting proofs pay for actual SAT gates?
 
 **SIZE, family 040, remains open.** [One failed proof per positive](branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md) already pays for exact decision out of gates with both inputs used in the union of those proofs. Other proofs at the same inputs can have support. On $`n=8\binom v3`$ signed permissions, the [ordered cuts](branches/what-two-ordered-cuts-in-a-shared-sat-circuit-must-read.md) give a written lower bound of $`(3+5/10368)n-O(n^{26/27})`$ for binary AND and OR with free input signs and constants. The bound is linear.
