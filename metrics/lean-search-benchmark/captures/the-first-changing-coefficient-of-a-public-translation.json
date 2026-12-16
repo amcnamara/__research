@@ -1,0 +1,13 @@
+{
+  "id": "the-first-changing-coefficient-of-a-public-translation",
+  "family": "885",
+  "kind": "paraphrase",
+  "scope": "local_lean",
+  "query": "Let A be a vector space over a prime field. A discrepancy at translation x is a vector p(x) in a filtered space. For increments y define q(y)=p(a+y)−p(a) about a fixed anchor. The translation law gives q(y+z)=q(y)+T(y)(q(z)), where each T preserves a filtered piece U and acts trivially under a linear coefficient c on U. If every direction in a given basis has q in U, prove the whole span has q in U and c(q(y)) agrees there with a linear functional matching the basis. Capture the triangular reduction of an unknown shift to one linear equality on the surviving affine candidate space.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/paying-for-a-corrected-cut-beyond-small-address-rank",
+    "captured_at": "2026-12-16T16:21:53+00:00",
+    "head": "e01be2c1a26da46694ba9bbd98212a8f89594122"
+  }
+}
