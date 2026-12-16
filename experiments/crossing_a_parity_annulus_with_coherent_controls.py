@@ -139,7 +139,9 @@ def address(dil, triples, target):
     labels = {0}
     index = np.arange(dil.N)
     phi = np.exp(2j*np.pi*score/period)
-    vec = identity[:, 0]
+    # The two nonbridge left bits are directly pinned to zero.
+    # Prepare their flat Walsh superposition before using the fixed detector.
+    vec = identity[:, :4].sum(axis=1)/2
     for m in triples:
         # Eight frequencies. Compute the exact character average by congruence.
         wanted = {(score[s]-score[s ^ m]) % period for s in range(dil.N)}
@@ -169,7 +171,8 @@ def address(dil, triples, target):
     assert np.count_nonzero(law.sum(axis=1) > 1.e-14) == 2
     p = law[target >> 2].sum()
     assert abs(p-.5) < 1.e-12
-    print("period, shifts, bridge and all Y", period, len(triples), round(float(p), 9))
+    assert abs(law[target >> 2, target & 3]-.5) < 1.e-12
+    print("period, shifts, full word", period, len(triples), round(float(p), 9))
 
 
 def controls():
