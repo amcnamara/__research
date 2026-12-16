@@ -1,0 +1,13 @@
+{
+  "id": "public-header-product",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For current nonnegative real weights w i and finite columns j, if each row has sum of squares ≤1 then some j minimizes weighted correlation so total new ≤ old divided by count; iterate along h unknown good losses. Bent pair signs weighted sum algebra for exact equality.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T03:58:04+00:00",
+    "head": "1448f453b3fa284170a41ae4174dee6819ed2a27"
+  }
+}
