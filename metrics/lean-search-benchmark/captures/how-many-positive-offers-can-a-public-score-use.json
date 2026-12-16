@@ -1,0 +1,13 @@
+{
+  "id": "how-many-positive-offers-can-a-public-score-use",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a nonempty q-letter active list of offered positive positions, p of which have positive coefficient in a balanced column and d negative, the maximizing positive score test admits at least q selected positions iff q ≤ min (p+d) (2*d). Prove by constructing counts in Lean. At a positive threshold with all opposite requests requiring all positions, if a nonempty postfixed pair exists then all columns are available and the threshold is at most twice the minimum number of negative-coefficient available positions. Prove the exact upper and lower witness and the failure of the next count.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-one-public-disagreement-against-direct-search",
+    "captured_at": "2026-12-16T17:31:24+00:00",
+    "head": "f55bb0cf0ae1af3cd23e3dffc5126febf901a858"
+  }
+}
