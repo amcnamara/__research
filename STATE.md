@@ -1,5 +1,11 @@
 # Research state
 
+## December 16, 16:00 UTC · One unsupported proof per positive
+
+**Main proof unchanged.** Reviewed through `18dcffa9971e5e17da855824b6c48be877931eb7`. The [total-size argument](branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md) now needs just one accepting proof without support per positive. The union of their used input slots pays for exact decision even with unrestricted reuse. The [audit and checks](metrics/2026-12-16-circuit-review.md#hourly-audit-at-1600-utc) distinguish this from the stronger hypothesis used to verify the separate gate and depth budgets. The sharp section result now covers every direction from 136 variables onward. A common low-degree representation of arbitrary original signals is still missing. The selected CLOCK test needs a lossy sampler for the actual coded run. Neither class objective is resolved.
+
+The [register](OBLIGATIONS.md) retains all seven open operations. Keep the six direct attempts and two independent checks with their original owners through their decision or handback. Priority is unresolved. The [dated search receipt](metrics/search-checkpoints/rebuilds/2026-12-16T160000Z.json) pins the same research revision. The next three-hour decision uses the evidence available at 18:03:29 UTC.
+
 ## December 16 · Circuit review opening
 
 The [new comparison](metrics/2026-12-16-circuit-review.md) starts from the completed run below. The [register](OBLIGATIONS.md) is unchanged. The shared circuit budget and sharp section arguments await separate correctness and priority verdicts. Six owners address the open operations. Both class objectives remain open.
