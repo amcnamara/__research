@@ -1,0 +1,13 @@
+{
+  "id": "reading-a-satisfying-word-from-the-mass-on-a-proof",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "For a fixed satisfiable catalogue x and any of its proof DAGs, let tag y be the group used for a genuine negative y and let W y mean that the assignment encoded in y verifies x. Every true indicator of the proof at x must have some supporting y. For each y the number of such indicators is at most L if W y and at most L/(2*A) otherwise. With b*L distinguished indicators, prove the following weighted implication, or a stronger one.\nvariable {I Y : Type*} [Fintype I] [Fintype Y] (hit : Y → I → Prop)\n    [DecidableRel₂ hit] (W : Y → Prop)\ntheorem read_word (w : Y → ℝ) (b L A : ℝ)\n  (size : (Fintype.card I : ℝ) = b*L)\n  (positive : 1 ≤ A ∧ 0 < b ∧ 0 < L)\n  (budget : ∑ y, w y ≤ b*A) (nn : ∀ y, 0 ≤ w y)\n  (joint : ∀ i, 1 ≤ ∑ y, if hit y i then w y else 0)\n  (wrong : ∀ y, ¬ W y → 2*A*∑ i, (if hit y i then (1:ℝ) else 0) ≤ L) :\n  ∃ y, 0 < w y ∧ W y := by",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T02:33:21+00:00",
+    "head": "55364357a730722f78bb2c0809179e333f641167"
+  }
+}
