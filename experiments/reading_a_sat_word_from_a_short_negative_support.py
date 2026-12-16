@@ -262,7 +262,13 @@ def evaluate_word(x, p, a):
 
 def collapse(P, x, p):
     # Overwrite disjoint triples avoiding both markers.
-    bases = [8 * i for i in range(P.n // 8) if 8 * i not in P.off][: p + 1]
+    # Include a singleton in each block so the entire complementary
+    # multiplexer in the other block is unchanged at some negative.
+    first = [s + 8 for s in P.off]
+    bases = (
+        first + [8 * i for i in range(P.n // 8) if 8 * i not in P.off + first][: p - 1]
+    )
+    assert len(bases) == p + 1
     rows = []
     for r in range(1, 1 << len(bases)):
         y = x.copy()
