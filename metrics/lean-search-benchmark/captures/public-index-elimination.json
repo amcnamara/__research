@@ -1,0 +1,13 @@
+{
+  "id": "public-index-elimination",
+  "family": "valued-csp",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "theorem eliminate (g : ℕ) (active : Finset I) (hG : active.card ≤ 2^g) (initial : ∃ k m : ℕ, 2^k < 4*m ∧ ∃ S : Finset Q, S.card ≤ k ∧ S ⊆ forced ∧ ∃ q0 ∈ S, ∃ q1 ∈ S, label q0 = false ∧ label q1 = true ∧ m * (survivors active q0 S).card ≤ active.card) (step : ∀ R ⊆ active, ∀ q0 ∈ forced, ∀ t : ℕ, 0 < R.card → R.card < 2^t → ∃ k ∈ Finset.Icc 1 t, ∃ S ⊆ forced, S.card ≤ k ∧ 2^k * (survivors R q0 S).card ≤ R.card) : ∃ S ⊆ forced, S.card ≤ g+2 ∧ ∀ i ∈ active, ∃ u ∈ S, ∃ v ∈ S, label u ≠ label v ∧ reply i u = reply i v",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/finding-public-collisions-on-one-common-adverse-size",
+    "captured_at": "2026-12-16T02:42:39+00:00",
+    "head": "7f3bdd5440cda1b8f5803d57f4ef223c3f6ecdba"
+  }
+}
