@@ -1,0 +1,13 @@
+{
+  "id": "replay-a-validation-row-on-its-own-case",
+  "family": "padded-clocks",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A casewise Boolean proof verifier V(c,d,i) checks the row i of candidate c in witness case d, with axioms that validations for candidate d have accepted every case and row. Show that a globally passing candidate yields a real earlier or main error or an attempt forbidden by moving the shared edge defect in its own case. For any row of d in case d prove the sound syntactic expansion from either a valid replay or a concrete failed acceptance tableau, using earlier strengthened assertions. Keep the final forced contradiction at the last address.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/forcing-an-ordinary-error-on-the-actual-frozen-column",
+    "captured_at": "2026-12-16T04:33:25+00:00",
+    "head": "c28109ee0e3487894f5c8d892df927b9b6ba4f28"
+  }
+}
