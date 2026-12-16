@@ -1,0 +1,13 @@
+{
+  "id": "keeping-a-nonzero-polynomial-on-enough-block-subsets",
+  "family": "040",
+  "kind": "lean_state",
+  "scope": "local_lean",
+  "query": "A multilinear function on the Boolean cube of m block choices over an arbitrary field is nonzero somewhere and has degree ≤d. Show that it is nonzero on at least 2^(m−d) subsets. In particular if m=d+1 and the empty assignment is nonzero, a second nonempty assignment is nonzero. Used to insert simultaneous cliques into the actual guard.",
+  "provenance": {
+    "type": "captured_before_search",
+    "source": "ticket/supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+    "captured_at": "2026-12-16T03:55:19+00:00",
+    "head": "347ccb11bd92ad845734a0fcfb014a3ff3763a1b"
+  }
+}
