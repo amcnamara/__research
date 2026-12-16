@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 16 · Count wires below the first unsupported conjunction
+
+For SIZE use [the two occupied input slots](branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md) to transfer a gate budget from any selection of failing proofs to exact decision. This transfer allows unrestricted fanout. [Comparing two ordered cuts](branches/what-two-ordered-cuts-in-a-shared-sat-circuit-must-read.md) at the intermediate setting of two permissions avoids a missing third input that the earlier complementary test could never supply.
+
+Keep the [answers from one genuine negative](branches/holding-several-gate-answers-from-one-unsatisfiable-input.md) as a necessary test for a proposed unsupported proof. A [polynomial solver on one face](branches/when-a-polynomial-sat-slice-needs-many-simultaneous-answers.md) can force exponentially many different negatives across successive groups of answers. Its circuit stores no list of these inputs. A size argument using that count must supply a reason the **same gate** cannot serve different groups. The cost persists on the face even for a helper list containing all circuit signals, fixed before drawing the sample.
+
 ## December 16 · Charge the choice of the old word before using the mask
 
 Use the [recovered tables](branches/paying-for-an-orientation-by-relations-on-the-recovered-tables.md) to check what the proposed controller actually computes. A short norm certificate for the specified vector difference would pay for a reader even without giving the circuit the coefficients. Small residual alone can leave the filter near a [law on partial choices](branches/when-the-quantum-filter-finds-a-local-law-instead-of-the-unique-answer.md). Keeping [separate clause penalties](branches/what-survives-after-separating-the-public-clause-penalties.md) fixes one obstruction and leaves another. In particular, a [single extra type of diagonal pulse](branches/what-one-additional-mask-phase-does-to-the-signed-walk.md) can expose individual translations and defeat the two-projector estimate.

@@ -1,5 +1,11 @@
 # Research state
 
+## December 16 · Which accepting proofs pay for actual SAT gates?
+
+**SIZE, family 040, remains open.** [One failed proof per positive](branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md) already pays for exact decision out of gates with both inputs used in the union of those proofs. Other proofs at the same inputs can have support. On $`n=8\binom v3`$ signed permissions, the [ordered cuts](branches/what-two-ordered-cuts-in-a-shared-sat-circuit-must-read.md) give a written lower bound of $`(3+5/10368)n-O(n^{26/27})`$ for binary AND and OR with free input signs and constants. The bound is linear.
+
+The [test at three hours](metrics/2026-12-16-circuit-review.md#decisions-at-three-hours) now has an answer. On a [fixed face of the SAT catalogue](branches/when-a-polynomial-sat-slice-needs-many-simultaneous-answers.md) decidable in polynomial time, both the required parity rank and the number of gate answers that a single negative can sustain grow at least as positive powers of the input length. Even the names of an exact solver for the face can be included. The cover used to exhibit the first unsupported AND can err outside the face. A new argument using all positives or the actual cost of sharing is still needed.
+
 ## December 16 · What the public mask reveals on hidden switch products
 
 **QBIAS remains open.** On the [four-site images](branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md), the [table parser](branches/paying-for-an-orientation-by-relations-on-the-recovered-tables.md) recovers the old table entries and constraints up to equivalent relabelings on singleton prints with reordered rings. Choosing compatible entries on arbitrary singleton sources still requires work. On connected parity examples [two fixed tests](branches/what-one-additional-mask-phase-does-to-the-signed-walk.md) give negligible probability of verifying the full word after the Hadamard transform, even with coherent interference and every work outcome. Adding a fixed diagonal control gives a polynomial reader with conditional signed mean at least $`1/288-o(1)`$ on those same examples, including failures and the inverse clock.

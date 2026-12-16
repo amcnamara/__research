@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 16 · Can a circuit reuse the same name through many changes of negative input?
+
+**SIZE, family 040.** Below the exact decision budget every cover has a [single positive with every proof supported](branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md). To obtain the unrestricted lower bound by this route we must force such a positive for every polynomial budget at arbitrarily large lengths. A [parity charge at every zero](branches/maximum-affine-cost-with-two-supporting-negative-inputs.md) can come from a linear addition to an existing solver. The [fixed SAT face](branches/when-a-polynomial-sat-slice-needs-many-simultaneous-answers.md) shows that even charging parity rank and simultaneous answers together on one law leaves a polynomial implementation possible. The remaining step is to force a cost across the full catalogue using actual gates, including those shared by different first failures. The face comparison allows unsupported proofs to disappear when an equivalent cover replaces the original layout.
+
 ## December 16 · Which public computation chooses the consistent table entries?
 
 Family 947, QBIAS, r1872. [The four-site transfer](branches/when-four-site-switches-carry-the-entire-forced-sign-problem.md) stands. On its singleton images [the public reconstruction](branches/paying-for-an-orientation-by-relations-on-the-recovered-tables.md#the-graph-can-be-read-in-both-directions) gives a usable constraint system. It need not name the unique transversal. A reader that solves the remaining orientation before seeing the new history with inverse-polynomial probability, checks its answer and implements the [full controlled call](branches/when-a-visible-walsh-kernel-cannot-supply-the-public-sign.md#the-proposed-coherent-call) would suffice. A direct signed circuit could also avoid that intermediate output.
