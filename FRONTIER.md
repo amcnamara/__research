@@ -1,5 +1,20 @@
 # Research frontier
 
+## December 16, 07:45 UTC · Returned questions
+
+All eight claims are closed in [the final record](metrics/dec16-missing-operations-final.json). No assignment remains. The [stopping decisions](metrics/2026-12-16-missing-operations.md#final-evaluation) retain these conditions for reconsideration in a separately authorized window.
+
+| Claim | Evidence that would change the decision |
+|---|---|
+| SIZE | A bound using the absence of support on visited signals despite unrestricted shared gates. The cost of linearizing every gate also grows on supported controls. |
+| CLOCK | A discrepancy for arbitrary higher polynomial clocks, or a proof fitting the original caps on a selected ordinary run. |
+| MISS | A simultaneous forced collision for direct public algorithms at one size without presupposing failed search, or a verified general search procedure. |
+| FIND | A uniformly generated history rule preserving an extension on the actual live path. Fixed slot lengths can erase information available in unary order. |
+| BIAS | A uniformly callable cut with paid auxiliary access, reaching the larger address ranks or general proper inputs. REMOVE still requires deterministic use of the resulting search. |
+| QBIAS | A reader across the four-site promise with both clocks charged, or a decisive challenge valid when local reports can be uncomputed. |
+
+Keep the independent CALLER and CUT reviews closed unless a premise changes or a specific failure appears. The [register](OBLIGATIONS.md) records the checked scope. Neither a promise reader nor a conditional class resolution follows from the end of the run.
+
 ## December 16, 07:32 UTC · What still blocks support on a signed circuit?
 
 **SIZE, family 040.** The [one-YES section](branches/one-satisfiable-input-in-any-fixed-space-of-permission-changes.md) settles a common low-degree presentation. A circuit with unrestricted sharing can outrun that bound. The sharper obstruction for [both original graph laws](branches/the-cost-of-a-minimum-cover-on-the-colour-graphs-of-the-lower-bound.md) rules out inexpensive selection merely from minimality and the existence of a supporter. Even a [monotone cover](branches/a-monotone-sat-cover-that-excludes-every-hidden-clique-test.md) that rejects the earlier clique negatives can hide the [entire input catalogue](branches/one-new-permission-for-each-old-bit-behind-the-consistency-test.md). Reopen the selection route with a new charge on the actual gates required by an accepting branch, or a bound on the number of [retained products after all quadratic deletions](branches/the-rank-at-which-genuine-sat-inputs-lose-their-common-responses.md) growing beyond the input length. A further estimate that simply fixes every raw operand would encounter the [tightening example](branches/why-both-affine-operands-can-cost-independent-questions.md). No claim of priority or unrestricted bound.

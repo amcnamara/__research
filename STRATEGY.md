@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 16, 07:45 UTC · What the completed comparison supports
+
+The [final evaluation](metrics/2026-12-16-missing-operations.md#final-evaluation) supports keeping uninterrupted ownership while a specific challenge can change the argument. The later hours produced an exact shared circuit budget and the four-site reduction. Two linked reviews concluded earlier, and the terminal-address and public-collision tests had reached their stopping cases near three hours. There was no measured demand for a larger team.
+
+For a future authorized comparison, test a proposed operation where its input first becomes available. On SIZE, charging every gate for the same linear description also penalizes covers with supported proofs. The missing estimate must use failure of support. On FIND, enforce the actual history encoding and count the algorithm producing the schedule. On BIAS, keep correction addresses on the printed input. On QBIAS, include preparation, inverse and erased work in the same trial. Record the first unavailable operation before investing further. The [linked reviews](metrics/proof-reviews.md) concern conditional implications. Preserve independent review when their hypotheses change.
+
 ## December 16, 07:32 UTC · Separate choosing proof signals from linearizing all of them
 
 **SIZE.** Use the [fixed-budget reduction](branches/from-an-unsupported-proof-to-two-outputs-without-copying-a-gate.md) before spending gates on another copy of a cover. [Matching the positive and negative distributions](branches/the-rank-at-which-genuine-sat-inputs-lose-their-common-responses.md) protects against ordered nonzero tests, with the rank constant $`7/8`$. [Isolating one positive](branches/one-satisfiable-input-in-any-fixed-space-of-permission-changes.md) instead permits nearly full rank when testing the original accepting signals. Keep these two arguments separate. A common list making an entire answer function simple can [use nearly two questions per product](branches/why-both-affine-operands-can-cost-independent-questions.md) on a cover whose every proof already has two supporters. A stronger transfer would have to exploit a missing supported proof or use information local to the branches actually visited.

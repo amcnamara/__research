@@ -1,0 +1,403 @@
+{
+  "run": "dec16-missing-operations",
+  "slot": "2026-12-16T07:45:00Z",
+  "opening_register": "f957356ef9eb16c70c52bb75c558d15aa24e055d",
+  "opening_dispatch": "0a59aa15e21a8515a6b8609e0a91e954673bd148",
+  "opened_at": "2026-12-16T01:38:21Z",
+  "admissions_end": "2026-12-16T05:38:21Z",
+  "target": "2026-12-16T07:38:21Z",
+  "last_return": "2026-12-16T07:34:40Z",
+  "unfinished_at_target": [],
+  "research_overrun_s": 0,
+  "hourly_reviewed": "f8f1bff87f9c6dea17c24101e35ed188648e6bd6",
+  "previous_register": "a8f5b8446d19e8e45f0ec6ddc0fafea720f643e0",
+  "evidence_commit": "0150c0d6a63baeb122a1d8132da18bf1e99d7878",
+  "evidence_commit_at": "2026-12-16T07:33:37Z",
+  "evidence_live_main_verified_at": "2026-12-16T07:48:52Z",
+  "verified_signatures_after_dispatch": 356,
+  "comparison_at_three_hours": "dec16-missing-operations-three-hours.json",
+  "comparison_at_three_hours_sha256": "f7122387b3f260107c96b437eec6c4472d6ea469ebff80587d7914947cac1642",
+  "boundaries": [
+    {
+      "through": "2026-12-16T04:38:21Z",
+      "elapsed_s": 10800,
+      "protected_s": 77881,
+      "active": 6,
+      "done": 2,
+      "ready": 0,
+      "until_target_s": 10800,
+      "overrun_s": 0
+    },
+    {
+      "through": "2026-12-16T05:38:21Z",
+      "elapsed_s": 14400,
+      "protected_s": 92737,
+      "active": 4,
+      "done": 4,
+      "ready": 0,
+      "until_target_s": 7200,
+      "overrun_s": 0
+    },
+    {
+      "through": "2026-12-16T07:34:40Z",
+      "elapsed_s": 21379,
+      "protected_s": 119048,
+      "active": 0,
+      "done": 8,
+      "ready": 0,
+      "until_target_s": 221,
+      "overrun_s": 0
+    },
+    {
+      "through": "2026-12-16T07:38:21Z",
+      "elapsed_s": 21600,
+      "protected_s": 119048,
+      "active": 0,
+      "done": 8,
+      "ready": 0,
+      "until_target_s": 0,
+      "overrun_s": 0
+    }
+  ],
+  "leases": [
+    {
+      "issue_revision": 1859,
+      "owner": "9a1c",
+      "epoch": 1,
+      "ticket": "supporting-a-whole-accepting-proof-on-genuine-negative-inputs",
+      "verifies": null,
+      "state": "done",
+      "claimed_at": "2026-12-16T01:39:54Z",
+      "closed_at": "2026-12-16T07:34:40Z",
+      "checkpoints": 32,
+      "max_update_gap_s": 928,
+      "protected_s": 21286,
+      "after_3h_s": 10579,
+      "after_cutoff_s": 6979,
+      "first_checkpoint_through_calibration_receipt_s": 206,
+      "estimated_active_minutes_range": [
+        330,
+        337
+      ],
+      "last_note_sha256": "ef4a912c0e742836c567a9dfe1d7bddebb749043f5275eb72a1edeb0457942dd",
+      "return_evidence": {
+        "commit": "0150c0d6a63baeb122a1d8132da18bf1e99d7878",
+        "signed_at_utc": "2026-12-16T07:33:37Z"
+      }
+    },
+    {
+      "issue_revision": 1860,
+      "owner": "ca37",
+      "epoch": 1,
+      "ticket": "forcing-an-ordinary-error-on-the-actual-frozen-column",
+      "verifies": null,
+      "state": "done",
+      "claimed_at": "2026-12-16T01:39:43Z",
+      "closed_at": "2026-12-16T04:45:34Z",
+      "checkpoints": 23,
+      "max_update_gap_s": 891,
+      "protected_s": 11151,
+      "after_3h_s": 433,
+      "after_cutoff_s": 0,
+      "first_checkpoint_through_calibration_receipt_s": 82,
+      "estimated_active_minutes_range": [
+        172,
+        181
+      ],
+      "last_note_sha256": "d2f198aebfff3680f0b1a7ea12e3803516f87fce9db0e9e48b801a7394e69082",
+      "return_evidence": {
+        "commit": "9c5cb1e9cd62eed7bfb30bb86f8182e09920e12d",
+        "signed_at_utc": "2026-12-16T04:44:50Z"
+      }
+    },
+    {
+      "issue_revision": 1861,
+      "owner": "7f81",
+      "epoch": 1,
+      "ticket": "finding-public-collisions-on-one-common-adverse-size",
+      "verifies": null,
+      "state": "done",
+      "claimed_at": "2026-12-16T01:38:52Z",
+      "closed_at": "2026-12-16T04:38:44Z",
+      "checkpoints": 15,
+      "max_update_gap_s": 980,
+      "protected_s": 10792,
+      "after_3h_s": 23,
+      "after_cutoff_s": 0,
+      "first_checkpoint_through_calibration_receipt_s": 119,
+      "estimated_active_minutes_range": [
+        160,
+        166
+      ],
+      "last_note_sha256": "4470745519b3d77d36a879f88806a87dc0a3655bab82ac813c70e98f3bdbcdc2",
+      "return_evidence": {
+        "commit": "6c78b3fe067b158eedd9a36193e8f22cab69ce76",
+        "signed_at_utc": "2026-12-16T04:37:59Z"
+      }
+    },
+    {
+      "issue_revision": 1862,
+      "owner": "13ec",
+      "epoch": 1,
+      "ticket": "choosing-a-safe-prohibition-from-the-actual-clauses",
+      "verifies": null,
+      "state": "done",
+      "claimed_at": "2026-12-16T01:38:50Z",
+      "closed_at": "2026-12-16T07:28:29Z",
+      "checkpoints": 48,
+      "max_update_gap_s": 1025,
+      "protected_s": 20979,
+      "after_3h_s": 10208,
+      "after_cutoff_s": 6608,
+      "first_checkpoint_through_calibration_receipt_s": 123,
+      "estimated_active_minutes_range": [
+        313,
+        331
+      ],
+      "last_note_sha256": "e26fd28fa7fd279ab1db66f6f2c0d5d31c224b97dc4ef5ac9258b47ee7c95425",
+      "return_evidence": {
+        "commit": "7ba6112d8885b61cbd027107d6de356e82df9b89",
+        "signed_at_utc": "2026-12-16T07:27:55Z"
+      }
+    },
+    {
+      "issue_revision": 1863,
+      "owner": "306e",
+      "epoch": 1,
+      "ticket": "constructing-the-corrected-parity-from-the-two-word-formula",
+      "verifies": null,
+      "state": "done",
+      "claimed_at": "2026-12-16T01:38:55Z",
+      "closed_at": "2026-12-16T07:26:33Z",
+      "checkpoints": 36,
+      "max_update_gap_s": 973,
+      "protected_s": 20858,
+      "after_3h_s": 10092,
+      "after_cutoff_s": 6492,
+      "first_checkpoint_through_calibration_receipt_s": 76,
+      "estimated_active_minutes_range": [
+        315,
+        325
+      ],
+      "last_note_sha256": "d424d804349d6d1ae0124247c2e50b2436b66ac776b1c7e6a31dd6cba03eb109",
+      "return_evidence": {
+        "commit": "562ca9905aa659e5d8fd4fb186e18ce626122024",
+        "signed_at_utc": "2026-12-16T07:25:52Z"
+      }
+    },
+    {
+      "issue_revision": 1864,
+      "owner": "5251",
+      "epoch": 1,
+      "ticket": "orienting-the-public-clause-moves-without-a-starting-sign",
+      "verifies": null,
+      "state": "done",
+      "claimed_at": "2026-12-16T01:38:42Z",
+      "closed_at": "2026-12-16T07:22:13Z",
+      "checkpoints": 34,
+      "max_update_gap_s": 993,
+      "protected_s": 20611,
+      "after_3h_s": 9832,
+      "after_cutoff_s": 6232,
+      "first_checkpoint_through_calibration_receipt_s": 79,
+      "estimated_active_minutes_range": [
+        310,
+        324
+      ],
+      "last_note_sha256": "0e387d7fe82f29cd7c4a672e9ef7cb54483b3487d6c764540bce70230d34dfe5",
+      "return_evidence": {
+        "commit": "2b5ea4410a8fe45dee43c0f25cb0778b144f535d",
+        "signed_at_utc": "2026-12-16T07:19:59Z"
+      }
+    },
+    {
+      "issue_revision": 1865,
+      "owner": "3033",
+      "epoch": 1,
+      "ticket": "checking-the-complete-safe-prohibition-to-search-program",
+      "verifies": "preserving-one-extension-when-all-local-views-survive",
+      "state": "done",
+      "claimed_at": "2026-12-16T01:38:50Z",
+      "closed_at": "2026-12-16T04:38:07Z",
+      "checkpoints": 22,
+      "max_update_gap_s": 701,
+      "protected_s": 10757,
+      "after_3h_s": 0,
+      "after_cutoff_s": 0,
+      "first_checkpoint_through_calibration_receipt_s": 100,
+      "estimated_active_minutes_range": [
+        177,
+        177
+      ],
+      "last_note_sha256": "6d325763b490ea14006196fcd43b63b407733425e4e6d4440cec4772ee4454e0",
+      "return_evidence": {
+        "commit": "370cc12520c97923fba45699834a1d9db9708e69",
+        "signed_at_utc": "2026-12-16T04:36:50Z"
+      }
+    },
+    {
+      "issue_revision": 1866,
+      "owner": "0321",
+      "epoch": 1,
+      "ticket": "checking-the-uniform-search-consequence-of-one-corrected-cut",
+      "verifies": "obtaining-a-signed-advantage-from-public-gates-on-the-joint-law",
+      "state": "done",
+      "claimed_at": "2026-12-16T01:38:58Z",
+      "closed_at": "2026-12-16T02:22:32Z",
+      "checkpoints": 9,
+      "max_update_gap_s": 639,
+      "protected_s": 2614,
+      "after_3h_s": 0,
+      "after_cutoff_s": 0,
+      "first_checkpoint_through_calibration_receipt_s": 102,
+      "estimated_active_minutes_range": [
+        36,
+        36
+      ],
+      "last_note_sha256": "ac3bde0c1e199ef72ddb93ee325a84f535f3041610f56e500fa9708e441a328a",
+      "return_evidence": {
+        "commit": "13b28d5267d1242d58b53808352bdf9d2dc92938",
+        "signed_at_utc": "2026-12-16T02:20:37Z"
+      }
+    }
+  ],
+  "capacity": [
+    "admission seconds\t14400",
+    "admitted\t8",
+    "outstanding\t0",
+    "administrative corrections\t0",
+    "research closed including any coordinator\t8",
+    "coordinator research excluded below\t0",
+    "closing owners\t8",
+    "research closed by these owners\t8",
+    "checkpoints on their closed tickets\t219",
+    "linked checks\t2",
+    "largest linked count by one owner\t1",
+    "single-claim closed tickets\t8",
+    "median claim to close seconds\t15881.0",
+    "longest claim to close seconds\t21286",
+    "at least three hours claim to close\t5",
+    "median gap between single-claim tickets in seconds\tNone",
+    "last return past cutoff seconds including coordinator\t6979"
+  ],
+  "calibration_grade_commit": "eaea2f05db8613e223547a43085609de529fe0c0",
+  "calibration_score_sha256": "532c7068e70a5434f76c151812d54e64ecf139925c12118cad6fe0e6ad3d2ff0",
+  "calibration_receipts_matched": 8,
+  "preselected": "MISS",
+  "opening_comparison": [
+    "SIZE evidence changed at the same status",
+    "CLOCK evidence changed at the same status",
+    "MISS evidence changed at the same status",
+    "FIND open → open, Lean none → parts (search)",
+    "BIAS evidence changed at the same status",
+    "QBIAS evidence changed at the same status",
+    "Added claim CALLER (reviewed)",
+    "Added claim CUT (reviewed)",
+    "Added claim FOUR (argued)",
+    "primary  circuits  SIZE [open]",
+    "primary  uniform  CLOCK [open]",
+    "primary  public  MISS [open], EXACT [argued]",
+    "primary  search  FIND [open]",
+    "primary  randomized  BIAS [open], REMOVE [open]",
+    "conditional  classical-hypothesis  BIAS [open], PBQP [external]",
+    "conditional  quantum-hypothesis  QBIAS [open], QEXTRACT [argued], PBQP [external]",
+    "outside routes  CALLER [reviewed]",
+    "outside routes  CENTER [refuted]",
+    "outside routes  CUT [reviewed]",
+    "outside routes  FOUR [argued]",
+    "outside routes  MIXED [argued]",
+    "outside routes  NAMES [reviewed]"
+  ],
+  "last_hourly_comparison": [
+    "SIZE evidence changed at the same status",
+    "FIND evidence changed at the same status",
+    "BIAS evidence changed at the same status",
+    "QBIAS evidence changed at the same status",
+    "primary  circuits  SIZE [open]",
+    "primary  uniform  CLOCK [open]",
+    "primary  public  MISS [open], EXACT [argued]",
+    "primary  search  FIND [open]",
+    "primary  randomized  BIAS [open], REMOVE [open]",
+    "conditional  classical-hypothesis  BIAS [open], PBQP [external]",
+    "conditional  quantum-hypothesis  QBIAS [open], QEXTRACT [argued], PBQP [external]",
+    "outside routes  CALLER [reviewed]",
+    "outside routes  CENTER [refuted]",
+    "outside routes  CUT [reviewed]",
+    "outside routes  FOUR [argued]",
+    "outside routes  MIXED [argued]",
+    "outside routes  NAMES [reviewed]"
+  ],
+  "register_blob": "cd09975a9bcc82292fd4d03cc21bc6ba0c0b6bc9",
+  "signed_handbacks_confirmed_by_board_closure": true,
+  "search_receipt": "metrics/search-checkpoints/rebuilds/2026-12-16T074500Z.json",
+  "review_replays": {
+    "BindingAProhibition": {
+      "exit": 0,
+      "sha256": "ea051ae1d9184d9afb5a6e36922de88baee14bf04dffe383dcae596d42e76b41"
+    },
+    "ChangingSeveralVariablesInACubicScore": {
+      "exit": 0,
+      "sha256": "c8338f6ca62769ab49daa8e7e6d8c2be41a3d5f8aa5c13d17546181d544fefdd"
+    },
+    "ChoosingEveryChordByOneParity": {
+      "exit": 0,
+      "sha256": "600c87995e7c618d45aec0161c8bf9516a84090949d270b4f4cfd604ff7cd49c"
+    },
+    "MovingPublicSwitches": {
+      "exit": 0,
+      "sha256": "1ce8e68125637dc23946cbac4a599e517a5fae5e4d0560397c3c0cece944024a"
+    },
+    "OneOriginAmongRejectedTranslations": {
+      "exit": 0,
+      "sha256": "16315be5b34dfee6e9ea03f6f0307ab5b7892bc8eb702ef9be0d76fce9323250"
+    },
+    "ReadingFixedPositions": {
+      "exit": 0,
+      "sha256": "df6d8f5c049297dcd9d87a66cfb50e910c48f3b19ab8b81c55168ae73a825369"
+    },
+    "SurvivingPairLabels": {
+      "exit": 0,
+      "sha256": "4b4f51cbcd74e07aec618b7bca128d656fb78a6a4f313ecf9aa9712f7eb9e4f6"
+    },
+    "choosing_safe_pairs_on_masks_of_the_universal_matching": {
+      "exit": 0,
+      "sha256": "7b3f19293b18dbc12edde1f387096485b4b3eed025be71d79a8b9965923ebd6b"
+    },
+    "comparing_two_encodings_of_the_same_safe_choices": {
+      "exit": 0,
+      "sha256": "29240d01cd0bd9dbd80ef70ca61f76947b58c59d91fba6e458427e8d5863b068"
+    },
+    "crossing_the_public_switches_under_fresh_clause_checks": {
+      "exit": 0,
+      "sha256": "88ddac20e45b24e6fbe5ff4acc4de23f402890ac184bf973334b77793126feda"
+    },
+    "one_public_walk_for_all_constant_correction_sizes": {
+      "exit": 0,
+      "sha256": "e92d923889e9ef03965f4fe3100ea842762be5a3f78c13de7eb11a9bfe5fe2bf"
+    },
+    "one_sat_row_on_a_dense_section_of_a_parity_kernel": {
+      "exit": 0,
+      "sha256": "0e059e3b22877bb87c1b17ba6edb8e52864f5a4d2a43a88e61bab93f06ad6d13"
+    },
+    "paying_for_both_affine_operands_of_one_sat_test": {
+      "exit": 0,
+      "sha256": "7085af9f5e66052935e17f6e6cfceeb59bb8e59c2d4ffb69496460c898ac2020"
+    },
+    "pinning_an_unsatisfied_prefix_before_choosing_the_public_parity": {
+      "exit": 0,
+      "sha256": "2f10e5f694dc2573194a4b1f82d42c132d5fa13d79e9c6d2f0f3dc950e332f25"
+    },
+    "sharing_one_anchor_across_the_sat_signal_flags": {
+      "exit": 0,
+      "sha256": "e65afaa44d2dd2ec08913fa81f4d50743bf41a46e8d96e96fbc35b626b6fcd2b"
+    },
+    "square_root_gain_from_the_dummy_public_differences": {
+      "exit": 0,
+      "sha256": "cd5dddc1434181e5a179ffd76956a434254b67a4225c909ee4d5ff2b1f413a38"
+    },
+    "forced_prefix_answers_without_private_witness_recovery": {
+      "exit": 0,
+      "sha256": "21bd87a514d0c14b32b8d1c539f8d629012723d01ee792c5255b3d559242266c"
+    }
+  }
+}
