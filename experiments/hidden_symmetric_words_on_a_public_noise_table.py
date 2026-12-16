@@ -286,7 +286,7 @@ def test(n,m,k,h,ell,degree,terms,rng,need=True):
 
 def check(F,rng):
     n,rows=F.full()
-    u,v=F.direct(F.raw(85))
+    u,v=F.direct(F.raw(85))[:2]
     X,Y=F.pair(85)
     assert F.pair(85,F.raw(85))==(X,Y)
     assert ok(rows,X) and ok(rows,Y)
