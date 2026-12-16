@@ -1,5 +1,11 @@
 # Research strategy
 
+## December 16 · Charge the true pair separately
+
+For BIAS, [calibrate the weights](branches/one-public-parity-law-with-equal-gain-at-every-legal-address.md) before claiming a small worst-case advantage from a mean effect. First recover the legal classes by [paying for intermediate quadratic spaces](branches/quadratic-constraints-before-listing-the-public-addresses.md) and then remove [within-class variations](branches/a-public-cut-with-many-changes-at-each-legal-address.md). In the price comparison, average the low labels before counting the characters of the full array. [Singleton occupancies](branches/the-scale-of-one-corrected-cut-on-the-printed-power-addresses.md#the-estimate-to-replace) control the variance of the count expansion. This leaves only a constant-factor gap on the tested family.
+
+Retire a [simultaneous cut](branches/when-one-parity-law-has-to-serve-all-the-surviving-addresses.md) as a way of obtaining the larger constant there. Test an actual-solution advantage against completed guard-one readings on the same print. A proof of the larger constant must explain why the public rule favors the genuine setting. Count recomputation on dormant calls and on every changed signed measurement. The next successful construction must work without a proposed word.
+
 ## December 16 · Count wires below the first unsupported conjunction
 
 For SIZE use [the two occupied input slots](branches/charging-only-the-inputs-used-at-a-first-unsupported-conjunction.md) to transfer a gate budget from any selection of failing proofs to exact decision. This transfer allows unrestricted fanout. [Comparing two ordered cuts](branches/what-two-ordered-cuts-in-a-shared-sat-circuit-must-read.md) at the intermediate setting of two permissions avoids a missing third input that the earlier complementary test could never supply.

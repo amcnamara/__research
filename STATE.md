@@ -1,5 +1,11 @@
 # Research state
 
+## December 16 · How much more must a public cut achieve?
+
+**BIAS stays open, family 947.** Fix a rational $`c\gt0`$ and a constant correction budget. There are [two-word formulas](branches/a-prescribed-public-advantage-without-a-known-word-or-address.md) of source size $`m=2^k`$ with full affine address rank and the maximum number of changed diagonal positions. Every legal fibre can contain superpolynomially many different changes. On a subclass selected by [public tests](branches/one-public-parity-law-with-equal-gain-at-every-legal-address.md), clauses alone suffice for advantage at least $`a_c\sqrt{k}\,m^{-c}`$. The reader chooses a parity with no correction. All positions and polarities are paid for. On a signed example with 4,614,867 clauses the uncorrected weights separated the genuine pair with probability $`15/38`$. The final distribution achieved $`10134233/16777216`$ on every legal change.
+
+Achieving a [large enough constant](branches/the-scale-of-one-corrected-cut-on-the-printed-power-addresses.md) at the same order on **every actual pair** in this subclass, even allowing a correction on any fixed number of names, would give verified randomized SAT search. The [simultaneous ceiling](branches/when-one-parity-law-has-to-serve-all-the-surviving-addresses.md) rules out obtaining that guarantee on every surviving formal pair of a single print. The formal readings can violate original clauses. The argument does not exclude a rule using those clauses to favor the genuine pair. Neither class objective is resolved.
+
 ## December 16 · A parity guarantee on full-distance inputs
 
 **All seven routes remain open.** Reviewed through `2ce1336caa15b12c728bff7a70bdf1e311baed7c`. The [19:00 UTC audit](metrics/2026-12-16-circuit-review.md#hourly-audit-at-1900-utc) updates evidence for SIZE, FIND, BIAS and QBIAS against [the last register](https://github.com/amcnamara/__research/blob/eb9d49bb906fc2d77d3e681c8a74bc94f779703f/OBLIGATIONS.md). The [tree and search receipt](metrics/search-checkpoints/rebuilds/2026-12-16T190000Z.json) uses the same revision.
