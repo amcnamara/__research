@@ -31,6 +31,18 @@ CREATE TABLE IF NOT EXISTS research_windows (
 CREATE TABLE IF NOT EXISTS fixed_cutoffs (
     id TEXT PRIMARY KEY REFERENCES research_windows(id)
 );
+CREATE TABLE IF NOT EXISTS focus_limits (
+    id TEXT PRIMARY KEY REFERENCES fixed_cutoffs(id), supervisor TEXT NOT NULL,
+    ends_at INTEGER NOT NULL, stopped_at INTEGER, reason TEXT, evidence TEXT, reporter TEXT
+);
+CREATE TRIGGER IF NOT EXISTS forbid_tickets_after_stop
+BEFORE INSERT ON tickets
+WHEN EXISTS(SELECT 1 FROM focus_limits
+            WHERE id=(SELECT id FROM research_windows ORDER BY rowid DESC LIMIT 1)
+            AND (stopped_at IS NOT NULL OR ends_at<=CAST(strftime('%s','now') AS INTEGER)))
+BEGIN
+    SELECT RAISE(ABORT, 'sprint stopped; no further work');
+END;
 CREATE TRIGGER IF NOT EXISTS preserve_fixed_cutoff
 BEFORE UPDATE OF closes_at ON research_windows
 WHEN NEW.closes_at != OLD.closes_at AND EXISTS(SELECT 1 FROM fixed_cutoffs WHERE id=OLD.id)
@@ -65,6 +77,11 @@ def arguments():
     start.add_argument("--hours", type=int, required=True)
     start.add_argument("--fixed-cutoff", action="store_true",
                        help="lock the admission deadline even while issued work is finishing")
+    start.add_argument("--focus-hours", type=int, help="supervisor-only admissions, hard research end")
+    halt = commands.add_parser("halt", help="stop a focused run now and preserve live work as parked")
+    halt.add_argument("id", type=nonempty)
+    halt.add_argument("reason", choices=["equal", "unequal", "exhausted"])
+    halt.add_argument("evidence", type=nonempty)
     extend = commands.add_parser("extend-window", help="move the current open window's cutoff later")
     extend.add_argument("id", type=nonempty)
     extend.add_argument("--until", required=True, help="absolute ISO 8601 cutoff with a UTC offset")
@@ -124,6 +141,23 @@ def event(db, row, now, action, owner, note):
                (row["id"], now, action, owner, row["epoch"], note))
 
 
+def limit(db):
+    # Read-only resume also works on a ledger from before focused windows.
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='focus_limits'").fetchone():
+        return None
+    return db.execute("""SELECT * FROM focus_limits
+        WHERE id=(SELECT id FROM research_windows ORDER BY rowid DESC LIMIT 1)""").fetchone()
+
+
+def stop(db, run_id, now, owner, reason, evidence):
+    db.execute("""UPDATE focus_limits SET stopped_at=?, reason=?, evidence=?, reporter=?
+                  WHERE id=? AND stopped_at IS NULL""", (now, reason, evidence, owner, run_id))
+    for row in db.execute("SELECT * FROM tickets WHERE state IN ('active','open')").fetchall():
+        event(db, row, now, "park", row["owner"], f"{run_id} {reason}: {evidence}")
+    db.execute("""UPDATE tickets SET state='parked', expires_at=NULL
+                  WHERE state IN ('active','open')""")
+
+
 def window(db, now):
     row = db.execute("SELECT * FROM research_windows ORDER BY rowid DESC LIMIT 1").fetchone()
     counts = dict(db.execute("SELECT state, count(*) FROM tickets GROUP BY state"))
@@ -133,8 +167,15 @@ def window(db, now):
     status = "accepting"
     if now >= row["closes_at"]:
         status = "draining" if pending else "finished"
-    return {"id": row["id"], "status": status, "opens_at": utc(row["opened_at"]),
-            "closes_at": utc(row["closes_at"]), "outstanding": pending}
+    result = {"id": row["id"], "status": status, "opens_at": utc(row["opened_at"]),
+              "closes_at": utc(row["closes_at"]), "outstanding": pending}
+    focus = limit(db)
+    if focus:
+        result.update(focus_end=utc(focus["ends_at"]), supervisor=focus["supervisor"])
+        if focus["stopped_at"] is not None:
+            result.update(status="finished", stop=dict(at=utc(focus["stopped_at"]), reason=focus["reason"],
+                                                      evidence=focus["evidence"], reporter=focus["reporter"]))
+    return result
 
 
 def recovery(db, owner, now):
@@ -177,6 +218,28 @@ def recovery(db, owner, now):
 
 def run(db, args, now):
     action = args.action
+    focus = limit(db)
+    if focus and not focus["stopped_at"] and now >= focus["ends_at"]:
+        if action == "resume":
+            raise ValueError("research deadline reached; stop now")
+        stop(db, focus["id"], focus["ends_at"], "clock", "deadline", "Research time elapsed")
+        focus = limit(db)
+    if action == "halt":
+        if not focus or args.id != focus["id"]:
+            raise ValueError("wrong focused window")
+        if args.owner != focus["supervisor"]:
+            if args.reason == "exhausted" or not db.execute(
+                "SELECT 1 FROM tickets WHERE state='active' AND owner=? AND expires_at>?",
+                (args.owner, now),
+            ).fetchone():
+                raise ValueError("only the supervisor may retire the route; proof alerts need a live owner")
+        if focus["stopped_at"] is None:
+            stop(db, args.id, now, args.owner, args.reason, args.evidence)
+        return window(db, now)
+    if focus and focus["stopped_at"] is not None and action not in ("list", "show", "window", "start-window"):
+        raise ValueError("STOP: " + focus["reason"] + " — " + focus["evidence"])
+    if focus and action == "add" and args.owner != focus["supervisor"]:
+        raise ValueError("only the supervisor may issue focused tasks")
     if action == "resume":
         return recovery(db, args.owner, now)
     if action == "window":
@@ -201,6 +264,12 @@ def run(db, args, now):
         current = window(db, now)
         if current.get("id") == args.id:
             return current
+        duration = getattr(args, "focus_hours", None)
+        if duration is not None:
+            if not args.owner or not args.fixed_cutoff or duration <= args.hours:
+                raise ValueError("a focused window needs a supervisor and a later end than its fixed cutoff")
+            if current["outstanding"]:
+                raise ValueError("settle earlier tickets before a focused window")
         if current["status"] == "accepting":
             raise ValueError(f"window {current['id']} already admits tickets until {current['closes_at']}")
         if current["status"] == "draining" and db.execute(
@@ -211,10 +280,13 @@ def run(db, args, now):
                    (args.id, now, now + args.hours * 3600))
         if args.fixed_cutoff:
             db.execute("INSERT INTO fixed_cutoffs VALUES (?)", (args.id,))
+        if duration is not None:
+            db.execute("INSERT INTO focus_limits(id,supervisor,ends_at) VALUES(?,?,?)",
+                       (args.id, args.owner, now + duration * 3600))
         return window(db, now)
     revision = db.execute("SELECT count(*) FROM tickets").fetchone()[0]
     if action == "list":
-        rows = db.execute("SELECT * FROM tickets WHERE state != 'done' OR ? ORDER BY rowid", (args.all,))
+        rows = db.execute("SELECT * FROM tickets WHERE state IN ('open','active') OR ? ORDER BY rowid", (args.all,))
         return {"catalog_revision": revision, "utc": utc(now), "tickets": [report(row, now) for row in rows]}
     if action == "show":
         result = report(ticket(db, args.id), now)
@@ -251,6 +323,8 @@ def run(db, args, now):
                 raise ValueError("no available tickets; review the catalog before proposing a distinct question")
         if row["state"] == "done":
             raise ValueError("ticket already completed; see its handoff")
+        if row["state"] == "parked":
+            raise ValueError("parked by a stop; see its handoff")
         if row["state"] == "active" and row["expires_at"] > now:
             raise ValueError(f"claimed by {row['owner']} until {utc(row['expires_at'])}")
         key = row["id"]
