@@ -92,15 +92,19 @@ def variant(base, key, x):
         return old.source(base, x, 713)
 
 
-def early(base, x):
-    """All trials, index 64*q+y. The first 10 coefficient gate groups
-    each select one of two template lists. Old sign edits are disjoint.
+def early(base, x, encode=code, changes=ROWTYPES, width=9):
+    """Index 64*q+y toggles the coefficients in changes[q].
+    Each affected gate group selects between two disjoint templates.
     """
+    assert len(changes) == 1024 and max(changes) < (2 << width)
+    assert 1 <= width <= N
+    codes = [encode(y) for y in Y]
+    assert max(codes) < 1 << width
     fixed = old.source(base, x, 713)
     prefix = fixed[0]
     data = []
     for y in Y:
-        c = code(y)
+        c = codes[y]
         v = [tuple(-z if c >> (abs(z)-1) & 1 else z for z in clause)
              for clause in base]
         assert old.restore(v) == x ^ c
@@ -108,21 +112,21 @@ def early(base, x):
     words = [[sum(old.early.bit(p[j], i+1) << y for y, p in enumerate(data))*REPEAT
               for i in range(old.PAD)] for j in range(2)]
     changed = {}
-    for i in range(10):
-        flag = sum(ALL << (64*q) for q in ROWTYPES if q >> i & 1)
+    for i in range(width+1):
+        flag = sum(ALL << (64*q) for q in ROWTYPES if changes[q] >> i & 1)
         other = variant(base, 1 << i, x)[0]
         here = {j for j, c in enumerate(other) if prefix[j] != c}
         assert len(here) == 4 and not here.intersection(changed)
         changed.update({j: (flag, other[j]) for j in here})
 
-    pins = [sum((code(y) >> i & 1) << y for y in Y)*REPEAT for i in range(9)]
-    flips = [sum(sum(parity((q & ((2 << j)-1)) & (1 | (x ^ code(y)) << 1))
-                     << y for y in Y) << (q*64) for q in ROWTYPES) for j in range(10)]
+    pins = [sum((codes[y] >> i & 1) << y for y in Y)*REPEAT for i in range(width)]
+    flips = [sum(sum(parity((changes[q] & ((2 << j)-1)) & (1 | (x ^ codes[y]) << 1))
+                     << y for y in Y) << (q*64) for q in ROWTYPES) for j in range(width+1)]
     # A prefix uses exactly the changed coefficients already scanned.
     word = [0]
     for i, (w, v) in enumerate(zip(*words, strict=True), 1):
         step = i-FIRST_GATE
-        select = flips[step] if 0 <= step < 10 else flips[-1]
+        select = flips[step] if 0 <= step <= width else flips[-1]
         word.append(w ^ ((w ^ v) & select))
 
     def satisfied(row, planted=False):
