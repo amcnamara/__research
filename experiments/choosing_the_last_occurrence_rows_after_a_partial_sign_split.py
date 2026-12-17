@@ -278,7 +278,7 @@ def source(old, *, flip=0):
     return C, truth, val, m
 
 
-def recover(cols, clauses):
+def recover(cols, clauses, *, extra=None):
     # The finite control makes the chosen layout dictionary public.
     sites = (1, 2, *range(36, 70))
     back = {abs(cols[i]): (i if cols[i] > 0 else -i) for i in sites}
@@ -309,7 +309,7 @@ def recover(cols, clauses):
             else:
                 assert all(frozenset(c) in C for c in ternary((x, -(x + 1)), PAD))
     assert q == 4
-    d = []
+    d = [] if extra is None else [extra(H, q >> 1)]
     rng = Random(846)
     for _ in range(3):
         s = []
@@ -320,7 +320,7 @@ def recover(cols, clauses):
     return d
 
 
-def signed(old):
+def signed(old, *, extra=None):
     case = partial(source, old)
     printer, actual = circuit(400, source=case)
     n, C = printer.full()
@@ -332,7 +332,7 @@ def signed(old):
     assert tuple(g.bit_length() for g in cells) == model.loops
     assert all(g.bit_count() == 1 for g in cells)
     assert all(g.bit_count() == 4 for g in images)
-    D = recover(cols, clauses)
+    D = recover(cols, clauses, extra=extra)
     site = cols[74]
     a, b = (relabel(w, cols) for w in printer.pair(actual))
     assert satisfied(clauses, a, b)
@@ -345,7 +345,7 @@ def signed(old):
         fake = (real + cut(u, v, model.loops, images, site, d)) / 2
         assert fake == F(1, 2)
         gains.append(real - fake)
-    assert gains == [F(1, 32)] * 3
+    assert gains == [F(1, 32)] * (3 + (extra is not None))
 
     print(
         "signed",
