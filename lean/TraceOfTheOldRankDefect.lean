@@ -96,6 +96,27 @@ theorem noMass {r w cost radius err mass score : ℝ}
   have q := mul_le_mul_of_nonneg_left (gap ne) (show 0 ≤ 2 * (1 - err) by linarith)
   nlinarith
 
+/-- The coefficient bound on the full squared skew norm is allowed
+to grow with mass. It cancels against the positive mass gap. -/
+theorem noMassWithOutliers {r w cost radius err mass score : ℝ}
+    (hcost : 0 < cost) (hrad : 0 ≤ radius) (he : err < 1) (hw : r ≤ w)
+    (small : 5 * r * err * cost < 2 * (1 - err))
+    (lower : (1 - err) * mass ≤ (1 + radius) * score)
+    (upper : 2 * score ≤ r + (1 - err) * (r - 2 * w))
+    (gap : mass ≠ 0 → 1 ≤ mass * cost)
+    (coeff : radius ≤ 4 * cost * mass) : mass = 0 := by
+  refine noMass (cost := 5 * cost / (1 + radius))
+    (by positivity) hrad he hw ?_ lower upper ?_
+  · have g : 1 + radius ≠ 0 := by positivity
+    have h : r * err * (1 + radius) * (5 * cost / (1 + radius)) =
+        5 * r * err * cost := by
+      rw [← mul_div_assoc, div_eq_iff g]
+      ring
+    rwa [h]
+  · intro ne
+    rw [← mul_div_assoc, le_div_iff₀ (show 0 < 1 + radius by positivity)]
+    nlinarith [gap ne]
+
 open Finset
 
 omit [DecidableEq n] in
@@ -141,4 +162,5 @@ theorem convolution {G : Type} [Fintype G] [AddCommGroup G]
 #print axioms convolution
 #print axioms moment
 #print axioms noMass
+#print axioms noMassWithOutliers
 end TraceOfTheOldRankDefect
