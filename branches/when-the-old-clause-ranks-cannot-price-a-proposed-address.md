@@ -96,6 +96,9 @@ In particular all assignments of the readings have the same ranks. For unit cons
 There is a sharp boundary even for just unit constraints. With $`B=d-1`$, no payload and all blocks contributing full rank individually, the product of all activations is nonzero at the true assignment. At a false reading multiply the measurement equation by that product through degree $d$. Every variable appearing in the product with that equation can be replaced by its clamped value at the same cost. Thus the product of activations is a line at the false reading. The rank examples below check an actual dimension change. Failure of (1) by itself need not change a rank.
 
 
+[OldReadingRanks.lean](../lean/OldReadingRanks.lean) at `b27c866d0` checks the rule used here. Given the filtered coordinates and the multiplication bounds in `Frame`, `stable` verifies closure of the coefficient condition, `coefficientTest` gives both directions including cancellations, and `noExtraTest` gives the assertion on the test variables. Lean 4.19 accepted the proofs at trust level zero with the standard axioms. Construction of the filtered coordinates from (1) and the application to the printed gates are mathematical arguments in this note.
+
+
 ## Returning to the actual signed clauses
 
 Use the [original sizes and measurement gates](a-prescribed-public-advantage-without-a-known-word-or-address.md#sizes-and-source). As before let $`n=\lfloor m/k^3\rfloor`$, $`m=2^k`$ and $`R=26k(s+2)`$. Here take
