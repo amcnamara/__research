@@ -167,11 +167,21 @@ def batch_test(q,b):
             # Here the squared L2 charge with D=2 has the same square root.
             assert (abs(a)+abs(d))**2 == 2*(a*a+d*d)
             series.append(min(1,abs(a)+abs(d)))
+        # LP variant. One hidden coin mu in [0,1] is shared by every
+        # repeated intervention, with edge response mu * hit. The maximum
+        # is at mu=1. Charge each actual endpoint pair before centering.
+        lp = []
+        for Z in range(T):
+            c,d = coefficients(F,rows,Z,batch,mode)
+            rate = (c-d) + Q(2*(R-1),R*R)
+            assert 0 <= rate <= 1
+            lp.append(rate)
+        print(mode, "LP true, synthetic, gap",lp[true],sum(lp)/T,lp[true]-sum(lp)/T)
         gap = series[true]-sum(series)/T
         if mode=="forced":
-            assert gap > Q(3,5)
+            assert gap > Q(3,5) and lp[true]-sum(lp)/T > Q(3,5)
         else:
-            assert len(set(series))==1 and gap==0
+            assert len(set(series))==len(set(lp))==1 and gap==0
         print(mode, "address, true and synthetic, gain",true,series[true],sum(series)/T,gap)
     # For distinct labels the two independent edge cells have centered mean 0.
     total = 0
@@ -204,8 +214,30 @@ def charge_calibration():
     print("calibrated star and independent tag pair",star.pop(),complete)
 
 
+def sharing():
+    # Two coordinate cuts on four tags, mixed by a single hidden number.
+    # Uniform endpoints give independent fair disagreements of these cuts.
+    # One hidden number per intervention can fit every nonloop edge.
+    from math import comb
+    for b in (1,2,3,4,16,256):
+        den = b*4**b
+        exact = Q(sum(max(i,j)*comb(b,i)*comb(b,j)
+                      for i,j in product(range(b+1),repeat=2)),den)
+        assert exact==Q(1,2)+Q(comb(2*b,b),2*4**b)
+        if b<=4:
+            shared = fresh = 0
+            for edges in product(range(16),repeat=b):
+                diff = [e//4 ^ e%4 for e in edges]
+                shared += max(sum(t&1 for t in diff),sum(t>>1 for t in diff))
+                fresh += sum(bool(t) for t in diff)
+            assert Q(shared,b*16**b)==exact
+            assert Q(fresh,b*16**b)==Q(3,4)
+        print("batch, shared LP, independent LP",b,round(float(exact),6),0.75)
+
+
 if __name__=="__main__":
     for p,b in ((6,1),(12,0)):
         check_print(p,b)
         batch_test(p,b)
     charge_calibration()
+    sharing()
