@@ -115,7 +115,7 @@ Here the zero frequency of the address cancels exactly. Expressions (2) and (3) 
 
 ## Many latent columns or small sample support
 
-At the actual stored word $y$ form a binary matrix $D$ with one row per memory location and one column per array position. The entry is the change of that reported bit when the single memory location is flipped, on the **same** tape. It is zero at every location unread on the actual path for this output. In particular each column has weight at most $t$. These finite differences use the reader's extension to arbitrary stores. They are defined without reference to $I$ or the proposed address.
+At the actual stored word $y$ form a binary matrix $D$ with one row per memory location and one column per array position. At a valid header the entry is the change of the individual raw mask bit under a single memory flip, on the **same** tape, holding the header and its validity decision fixed. At a malformed header take the zero matrix for the fixed fallback. This convention matters. Rechecking validity after the flip could charge extra header probes. The header was fixed throughout the remaining store subcube. Thus this derivative is the correct one on every still free cell and is zero at every location unread on the actual path for this output. In particular each column has weight at most $t$. These finite differences use the reader's extension to arbitrary stores. They are defined without reference to $I$ or the proposed address.
 
 After restriction on a good cell, the coefficient $`A_w`$ equals
 ```math
