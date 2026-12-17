@@ -258,7 +258,13 @@ def true_test():
           n, len(old), len(result), result.count(tag))
     if "--print" not in argv:
         return
+    verify_reduced_one(old, n, x, parts, law, labels)
 
+
+def verify_reduced_one(old, n, x, parts, law, labels):
+    """Run the complete reduced signed print at measured address one."""
+    tag = 1
+    assert sum(bit(r & (1+2*x)) << i for i, r in enumerate(folded(parts))) == tag
     seen, observed = {}, []
     relabel = tap.relabel
 
