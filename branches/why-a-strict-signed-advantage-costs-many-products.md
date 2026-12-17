@@ -23,6 +23,8 @@ Use a Boolean cube identity
 ```
 Here $`u_i`$ runs over all physical bits and $`V_c`$ is a violation indicator of any one physical clause of either copy or of the inequality test. Each $`w_{\ell i}`$ is an arbitrary real function of its one bit, with no bound on coefficients. One can set unwanted factors to one. Boolean axioms with arbitrary multipliers are free. So are multiples of any identities already zero on the trial sector described below. On arbitrary inputs outside this sector and the true words, the functions on the left may have any extension. The identity must hold on every Boolean assignment.
 
+For a sound certificate of the actual gain take zero error and require every extra identity to hold at the actual words too. Then evaluating there gives the claimed margin. We allow the larger error and identities checked only on the trial sector as relaxations in the lower bound. Those permissions alone do not guarantee soundness at the true point. In particular, a counting error budget can absorb the entire margin at a single assignment.
+
 There are constants $`a,b\gt0`$ and a family of old uniquely satisfiable proper formulas of growing size such that, with probability tending to one conditional on a promised draw, **all** of the following hold on the print.
 
 * With $`E=0`$, if the $`F_j`$ lie in the real span of a common list of at most $`2^{an}`$ Walsh characters on physical bits then $`L\ge 2^{bn}`$. A Walsh character is the sign of any parity, including the empty one. The list is chosen after the print and need not be given to the reader. There is no further cost for the squares. This covers all roots of physical degree at most $`a' n/\log_2 k`$ for sufficiently small $`a'\gt0`$.
