@@ -288,7 +288,13 @@ def test():
     ]
     assert [i for i, V in enumerate(violations) if not V] == [3]
     assert all({i} in violations for i in range(8))
-    check(H4, *natural(H4), 3, {"tangent": (5161, [7])})
+    tree, successors = natural(H4)
+    # Occurrence 7 of the formula carries name three and is outside both
+    # trees, leaving its successor wire available for the connector.
+    assert abs(H4[7 // 3][7 % 3]) == 3 and 7 not in set(tree) | set(TREE4)
+    check(H4, tree, successors, 3, {"tangent": (5161, [7])})
+    check(H4, tree, CYCLE4, 3, {"tangent": (5287, [7])})
+    check(H4, TREE4, successors, 3, {"tangent": (5251, [7])})
     check(
         H4,
         TREE4,
