@@ -131,3 +131,17 @@ Finally start with the common law on substitutions good for scoring. For each re
 The attempted algorithm was to solve a linear feasibility problem on adaptively selected parity measurements, verify proposed words and return one differing position. The full system recovers the words. The obstruction shows why a compact explicit subsystem cannot certify the larger advantage on all its feasible points. The same holds for every candidate mask menu, including one chosen after unrestricted preprocessing. The ordinary public parity still attains the known scale on the usable addresses. The estimate does not say that a solver must return the bad feasible point, or that a proof has to enumerate its tables. In the empty-payload version one can instead try the two guards off and verify the resulting two assignments by the [direct procedure](when-four-parity-answers-force-the-real-pair-only-at-exact-consistency.md#how-a-proof-or-a-reader-can-escape). In particular an unrestricted algorithm can beat the bound there.
 
 This uses the private-coin lift from [the leading-space obstruction](false-addresses-in-the-leading-space-of-a-signed-clause-walk.md#exposing-high-weight-differences). The [separate average certificate bound](when-an-average-address-gain-is-hard-to-certify.md) treats real Fourier cost before fixing a measurement draw. The construction here asks for exact overlap, signed integer support and conditional extension on one print. It does not infer global positivity from agreement of the individual blocks.
+
+## Check of the odd-denominator step
+
+[ParityIntegralSupport.lean](../lean/ParityIntegralSupport.lean) checks the following integer calculations with Lean 4.19.0 and mathlib.
+
+* Scale the signed extension of the ternary laws by a common power of three. `integral` proves divisibility of each proposed Walsh numerator by the table size for arbitrary shared class labels, sign reference products and rank cap. The product expansion has the claimed remainder even for a reference of unbounded support.
+* `support` allows one local reweighting per short term and coin class. It needs agreement on those products with **each** mask in the class and an incompatible kernel answer at every nonzero local weight. The union bound on the underlying sites in the proof above gives one such scope. Take any extension of that local law to whole strings, putting arbitrary fixed values outside. Use a common scaling for these local laws and the signed extension. The missing kernel answer supplies the translating mask. The lemma proves cancellation of the entire forbidden numerator.
+* `table` takes Walsh orthogonality and divisibility and obtains integer weights with exactly the specified common moments and all the certified zeros. `masses` checks the final Bézout coefficients simultaneously usable for all tables.
+
+The formal check covers these implications. It assumes rather than constructs the local reweightings, and does not formalize the graph expansion, hiding substitution or separation estimate. Run from the project root with the sibling mathlib checkout.
+```sh
+export LEAN_PATH=$(printf '%s:' "$(pwd)"/../math/.lake/packages/*/.lake/build/lib/lean)
+~/.elan/toolchains/leanprover--lean4---v4.19.0/bin/lean --trust=0 -DwarningAsError=true lean/ParityIntegralSupport.lean
+```
