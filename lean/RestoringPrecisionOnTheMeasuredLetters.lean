@@ -119,6 +119,31 @@ theorem undoSign (q M c h : ℤ) (base : M ∣ q*c) (inv : q ∣ h*h-1)
   rw [← mul_assoc, ← sub_mul] at d
   simpa using d
 
+/-- A truncated sign acts as the identity modulo two. Its multiplication
+    operator need not have a small inverse over the integers. -/
+theorem oddFilter {A : Type} (op : (A → ℤ) →+ (A → ℤ))
+    (odd : ∀ z i, (2 : ℤ) ∣ op z i - z i)
+    (k : ℕ) (v : A → ℤ) (h : ∀ i, (2 : ℤ)^k ∣ op v i) :
+    ∀ i, (2 : ℤ)^k ∣ v i := by
+  induction k generalizing v with
+  | zero => simp
+  | succ k ih =>
+    have even (i : A) : (2 : ℤ) ∣ v i := by
+      have hh := h i
+      rw [pow_succ] at hh
+      have hv := (dvd_mul_left (2 : ℤ) ((2 : ℤ)^k)).trans hh
+      simpa only [sub_sub_cancel] using dvd_sub hv (odd v i)
+    choose u hu using even
+    have eq : v = u + u := by ext i; simp [hu i,two_mul]
+    have step (i : A) : (2 : ℤ)^k ∣ op u i := by
+      have hh := h i
+      rw [eq, map_add, Pi.add_apply, ← two_mul, pow_succ'] at hh
+      exact (mul_dvd_mul_iff_left (by decide : (2 : ℤ) ≠ 0)).mp hh
+    intro i
+    rw [hu, pow_succ']
+    exact mul_dvd_mul_left _ (ih u step i)
+
+#print axioms oddFilter
 #print axioms restore
 #print axioms provisional
 #print axioms preserve
