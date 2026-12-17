@@ -6,7 +6,7 @@ An adversary chooses a list of public cuts. Price performance on the genuine pai
 
 * For **two** arbitrary pricing parities, each optionally corrected at a fixed number of positions, the polynomial comparison at any fixed precision $`\varepsilon\sigma`$ still works. Here $`m=2^k`$ and $`\sigma=\sqrt k/m`$. So does its implication for a sufficient genuine gain and its sharp price for an old record. The computation uses a single joint distribution of two diagonal masks preserving three different marginals.
 * For any fixed number of pricing masks already on the diagonal, the same results hold. The pricing tuple can use genuine partial groups in arbitrary orientations. Its **joint** placement matters.
-* For **three** quadratic price tests implemented by ordinary parities on the printed array, even the law of a visible six-bit projection conditional on all three failures can have total variation distance $`1/8+o(1)`$ from the nearest mixture of simultaneous diagonal failure laws. This holds on typical actual generator exteriors. One may allow up to $`s=o(\sqrt k)`$ diagonal masks per component, $`s\ge3`$. For fixed $s$ even bounded corrections to the diagonal masks do not close that distance. This concerns simulation of a pricing distribution. It does not say the optimal value of the game differs, that the projection reveals the genuine word, or that every algorithm must use a diagonal simulation.
+* For **three** quadratic price tests implemented by ordinary parities on the printed array, even the law of a visible six-bit projection conditional on all three failures can have total variation distance $`1/8+o(1)`$ from the nearest mixture of simultaneous diagonal failure laws. This holds on typical actual generator exteriors. One may allow up to $`s=o(k)`$ diagonal masks per component, $`s\ge3`$. For fixed $s$ even bounded corrections to the diagonal masks do not close that distance. This concerns simulation of a pricing distribution. It does not say the optimal value of the game differs, that the projection reveals the genuine word, or that every algorithm must use a diagonal simulation.
 
 ## Pricing several failures
 
@@ -137,7 +137,7 @@ To attain the distance, take the uniform mixture over the 70 three-dimensional l
 
 ### The conditioning scale in the Poisson argument
 
-At $`s=\Theta(\sqrt k)`$, replacing the actual law by (4) before conditioning can change even **one** of the six visible agreement probabilities by a positive constant. Both sets of probabilities here use the same physical masks. The example concerns this particular surrogate. It leaves open how far the mixture assertion itself extends.
+At $`s=\Theta(\sqrt k)`$, replacing the actual law by (4) before conditioning can change even **one** of the six visible agreement probabilities by a positive constant. Both sets of probabilities here use the same physical masks. The example concerns this particular surrogate. The next section extends the mixture assertion using a different sampling rule.
 
 Let $C$ be the balanced diagonal mask for the first visible bit. Use $`n=\lfloor\sqrt k\rfloor`$ disjoint blocks of $`b=\lfloor d/(2k)\rfloor`$ diagonal sites each. Choose
 ```math
@@ -169,6 +169,71 @@ Finally price the report $C$ by (1). For the signed **agreement** take the ratio
  \frac{1+f(\theta\exp(p^2))}{2}+o(1).
 ```
 Their difference is bounded away from zero. The actual simultaneous failure probability given eligibility is of order $`2^{-j-1}`$. The example therefore uses genuine pairs at a frequency still above inverse polynomial in $m$. The failure here is in pricing this particular report. It supplies neither a general gain on a genuine pair nor a lower bound on all methods of computing the price.
+
+### An adaptive mixture reaches every sublinear count
+
+We can repair the comparison above. The distance $`1/8+o(1)`$ holds uniformly for **all** $`3\le s=o(k)`$ diagonal prices per component. The observed bits remain fixed in number. We first treat uncorrected prices, then give a sufficient incidence condition for corrections. The repair uses information in the list of labels seen before conditioning on failure. In particular the mixing rule differs from (4).
+
+Take $`T=\sqrt{k(s+\log k)}`$, so $`s+\log k=o(T)`$ and $`T=o(k)`$. For a joint character $c$, write $`q=1-\mu_c^2`$. As in (5) the true coefficient given eligibility is
+```math
+   (1-q)^k (1+o(1))+O(\exp(-\Omega(T))+\sigma).                         \qquad (8)
+```
+Indeed for $`q\le T/k`$ the log cost of distinctness is only $`O(q)=o(1)`$, and for larger $q$ use the same absolute bounds. We will match (8) on **all** characters by a single nonnegative combination of uniform linear subspace laws.
+
+Use the pair-sum probabilities $`p_z`$ of (4). For a list of independent draws with Poisson mean $`2a`$, the chance of being annihilated by $c$ is $`\exp(-a q)`$. Indeed the incompatible labels have total mass $`q/2`$. Conditional on annihilation there are still independent Poisson counts of means $`2a p_z`$ on every compatible label. Draw two independent pilot lists each of mean $`k/2`$. Write $W$ for the span of the first list, $v$ for the **unconditional** mass of labels outside $W$, and $J$ for the number of entries of the second list outside $W$. Set
+```math
+ x=\mathrm{clip}_{[0,T/k]}(2v-4J/k),\qquad
+ g(u)=k\log(1-u)+ku/2,\qquad a=-g'(x)=k/(1-x)-k/2.
+```
+Draw a third independent list given the pilots with mean $`2a`$. Return the uniform law on the joint span of the three lists with weight $`\exp(g(x)+ax)`$. Average without normalizing yet. Every step including the weight uses only the lists and their known law. No step takes a character as input.
+
+For the analysis fix $c$. The coefficient of the returned span law is one precisely when all lists are annihilated, zero otherwise. Thus the averaged weighted coefficient equals
+```math
+ e^{-kq/2}\,\mathbb E\left[\exp\big(g(x)+g'(x)(q-x)\big)
+                 \mid c\text{ annihilates both pilots}\right].          \qquad (9)
+```
+Here $e$ in the exponential denotes the natural base. Since the intercept $`g(x)+ax=O(T^2/k)=o(T)`$ and the slope is negative, (9) is exponentially small in $T$ for $`q\gt T/k`$. Otherwise dividing by $`(1-q)^k`$ gives the conditional mean of the exponential of a nonnegative tangent error bounded by $`2k(x-q)^2`$, by the second derivative of $g$.
+
+Work throughout under this pilot conditioning. The mass of compatible labels outside $W$ is $`u=v-q/2`$. We have
+```math
+             \Pr(u\gt T/k)\le\exp(-\Omega(T)).
+```
+In fact expose the first list as a Poisson process up to time $`k/2`$, with rates $`p_z`$ on compatible labels. While the remaining compatible mass is above $`T/k`$, rank increases at rate at least $`T/k`$. The time to reach remaining mass at most $`T/k`$ is dominated by the sum of $`s+6`$ independent exponentials of rate $`T/k`$, since each rank increase removes its new label from the outside and rank is at most $`s+6`$. The probability of exceeding time $`k/2`$ is at most $`2^{s+6}\exp(-T/4)`$ by the exponential moment at half this rate. The exceptional contribution to the relative error is negligible even at the cap $`\exp(2T^2/k)`$.
+
+On the remaining first lists, $J$ is Poisson of mean $`ku/2\le T/2`$. Before clipping, the estimate of $q$ has conditional mean $q$. For $`0\le y\le T`$ the ordinary Poisson tail gives
+```math
+       \Pr(k|x-q|\gt y\mid W)\le 2\exp(-c_1 y^2/T)
+```
+with an absolute positive $`c_1`$. For example, apply the centered exponential moment at $`\pm y/(8T)`$ with count deviation $`y/4`$. Beyond $T$ the probability vanishes by clipping. Integrating the tail, the expected exponential error above one is at most
+```math
+       \int_0^T (8y/k)\exp(2y^2/k-c_1y^2/T)\,dy=O(T/k)=o(1).
+```
+This proves the required relative estimate in (9).
+
+At the zero character the total weight is $`1+o(1)`$. Normalize it. The resulting mixture and the actual law differ coefficientwise by a uniform vanishing relative error plus $`O(\exp(-\Omega(T))+\sigma)`$. All mixture coefficients are nonnegative and its probability of the zero price slice is at least $`2^{-s}`$. The partial-sum argument after (5) therefore applies unchanged, since the additive error is $`o(2^{-s})`$. Intersect the sampled spans with that slice and project. The upper and lower distance arguments now give the asserted extension on the same physical observations. The construction proves an approximation of distributions, without an efficient sampler for the conditional mixture or a guarantee of genuine separation.
+
+### Allowing corrections on growing lists
+
+Each price may in addition use a correction on at most a fixed $h$ positions provided each array **vertex** occurs among those correction positions of at most $b$ different prices, with $`s2^b=o(k)`$. Count both ends of any off-diagonal array cell. Other physical positions agree between words and do not cause a change without a hit on a listed vertex. This includes arbitrary incidence at fixed price count and bounded incidence throughout the sublinear range.
+
+Here is the conditioning cost. Let $A$ be the set of at most $`2hs`$ touched vertices. For a nonempty subset $`J\subseteq A`$ of size $`\ell`$, drop every price touching $J$, at most $`b\ell`$ prices. On the event that exactly the vertices $J$ inside $A$ are hit, simultaneous failure of corrected prices implies failure of every remaining diagonal price. The same inclusion holds for the original failure event. We bound the probability of hitting at least $J$ together with these remaining failures, conditional on eligibility.
+
+In the character expansion on the remaining price indices, every diagonal sign multiplied by the indicator of hitting $J$ has the distinct-site comparison with absolute error $`O(\sigma)`$. Indeed expand each hit indicator as half of one minus its diagonal sign. The sum of absolute coefficients is one. In the independent distinct-site comparison the probability of hitting $J$ is
+$`(r)_\ell/(d)_\ell\le (C/k)^\ell`$
+for a constant $C$. Conditional on those hits, the magnitude of a character with unsigned single-site mean $`\mu`$ is bounded by
+```math
+                   C_1^\ell\mu^r+\exp(-\Omega(k)).
+```
+To see this, expose the forced sites. The mean on the remaining population differs in absolute value by at most $`2\ell/(d-\ell)`$. If $`\mu\le 1/2`$, the recurrence with this vanishing perturbation gives exponential decay at order $`r-\ell`$. If larger, the ratio argument after (5) applies with lower cutoff $`1/3`$ and enlarged absolute constant in the induction. This bounds the absolute moment by
+$`(\mu+2\ell/(d-\ell))^{r-\ell}\le 2^\ell\exp(O(r\ell/d))\mu^r`$.
+It applies also at odd order after orienting the site signs.
+
+Let $P$ be the original diagonal failure probability given eligibility. By (8) the average of $`\mu^r`$ over all price indices is $`(1+o(1))P`$, and $`P\ge(1-o(1))2^{-s}`$ using the identity index. Restricting to indices of the retained prices raises that average by at most a factor $`2^{b\ell}`$ by nonnegativity. Consequently the symmetric difference between the two failure events has conditional mass divided by $P$ at most
+```math
+  (1+o(1))\big((1+CC_1 2^b/k)^{2hs}-1\big)
+           +O\big(2^{2hs+s}(\sigma+\exp(-\Omega(k)))\big)=o(1).
+```
+Here the union is over possible nonempty $J$, and the two events agree when $J$ is empty. Thus the normalized corrected law has the same approximation. A common high-incidence correction site could remove many equations on a single hit. This estimate does not grant that case at growing count.
 
 ## Checks
 
