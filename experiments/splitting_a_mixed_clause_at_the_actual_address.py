@@ -30,7 +30,23 @@ def components(hidden, core):
     return {i: min(cell) for i, cell in tag.items()}
 
 
-def cut(n, reg, hidden, seen, words, st, cap):
+def local_supports(f, inter, hidden):
+    # Include all preimages of the quotient, even those representing zero.
+    old = sum(unsigned(i) for i in hidden)
+    preimages = defaultdict(set)
+    for count in range(3):
+        for ids in combinations(sorted(hidden), count):
+            preimages[clear(f, vec(ids))[0]].update(ids)
+    short = set()
+    for v in span(inter):
+        markers = v & ~old
+        if markers.bit_count() <= 3 and v & old in preimages:
+            short.update(i+1 for i in support(markers))
+            short.update(preimages[v & old])
+    return short
+
+
+def cut(n, reg, hidden, seen, words, st, cap, fine=False):
     remaining = set(range(1, n+1))-hidden-seen
     rows = {}
     base, left, right, mixed, empty = [], [], [], [], []
@@ -68,6 +84,10 @@ def cut(n, reg, hidden, seen, words, st, cap):
         if len(here) <= 5:
             short |= here
     assert len(short) <= 5*len(inter)
+    if fine:
+        short = local_supports(f, inter, hidden)
+        tags = {i: i for i in tags}
+        assert len(short-hidden) <= 3*len(inter)
     cells = [i for i in sorted(hidden) if tags[i] in short]
     track = empty+[j for j in mixed if markers[j] in short]
     st["pins"] = max(st["pins"], len(cells))
@@ -111,7 +131,13 @@ def cut(n, reg, hidden, seen, words, st, cap):
             if len(frame(p+q)) != target:
                 continue
             shared = indexed(meeting(p, q))
-            assert len(shared) <= w+len(cells)+len(track)
+            loss = len(f)-len(core)
+            assert len(shared) <= w+len(cells)+loss
+            if len(shared) > cap:
+                st["over"] += 1
+                return []
+            st["drop"] = max(st["drop"], loss)
+            st["trim"] = max(st["trim"], sum(len(local[j]) < 3 for j in fixed))
             st["exterior"] = max(st["exterior"], len(shared))
             reps = {}
             for i, hits in group:
@@ -135,7 +161,7 @@ def cut(n, reg, hidden, seen, words, st, cap):
     return [words[i] for i in sorted(keep)]
 
 
-def solve(n, clauses, cap=16):
+def solve(n, clauses, cap=16, *, fine=False):
     reg, blocks = table(clauses)
     hidden = sorted(set(range(1, n+1))-{i for g, _ in blocks for i in g})
     col = columns(n, reg)
@@ -148,7 +174,7 @@ def solve(n, clauses, cap=16):
     for g, options in blocks:
         seen.update(g)
         words = cut(n, reg, set(hidden), seen,
-                    [p+w for p, w in product(words, options)], st, cap)
+                    [p+w for p, w in product(words, options)], st, cap, fine)
         if not words:
             return None, st
     for word in words:
@@ -232,7 +258,7 @@ def vanished():
     print("vanished unit", ans, st)
 
 
-def enumeration():
+def enumeration(fine=False):
     hist = Counter()
     rng = Random(20951)
     for n in [9, 10, 11]:
@@ -257,7 +283,7 @@ def enumeration():
             possible = full
             for a, b, c in f:
                 possible &= models[a] | models[b] | models[c]
-            found, st = solve(n, f, 24)
+            found, st = solve(n, f, 24, fine=fine)
             assert not st["over"]
             assert found is None or (possible >> found & 1 and holds(f, found))
             if possible.bit_count() != 1:
