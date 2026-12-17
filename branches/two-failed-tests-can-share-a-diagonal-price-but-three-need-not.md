@@ -135,6 +135,41 @@ Every uniform linear subspace of the six bits has at most $`3/4`$ of its mass on
 
 To attain the distance, take the uniform mixture over the 70 three-dimensional linear subspaces having exactly six elements of $`\mathcal A`$. This finite construction was suggested and checked by the supervisor. The verification below independently lists the 1,395 three-dimensional subspaces as distinct kernels of triples. Each nonzero allowed point occurs 15 times and each excluded nonzero point occurs twice. Zero occurs 70 times. The resulting masses have distance exactly $`1/8`$ from (3). On the print, each kernel is imposed by three diagonal masks on the same six bits. Their unconditioned distribution given eligibility tends to uniform, so each component has failure probability tending to $`1/8`$ and gives the required uniform conditional law up to $`o(1)`$. This proves the claimed limiting distance. The argument also witnesses a discrepancy on at least one of the 64 visible diagonal test means by Walsh inversion. It gives no ordering of the two **optimal** game values.
 
+### The conditioning scale in the Poisson argument
+
+At $`s=\Theta(\sqrt k)`$, replacing the actual law by (4) before conditioning can change even **one** of the six visible agreement probabilities by a positive constant. Both sets of probabilities here use the same physical masks. The example concerns this particular surrogate. It leaves open how far the mixture assertion itself extends.
+
+Let $C$ be the balanced diagonal mask for the first visible bit. Use $`n=\lfloor\sqrt k\rfloor`$ disjoint blocks of $`b=\lfloor d/(2k)\rfloor`$ diagonal sites each. Choose
+```math
+ \alpha=(1+\exp(-2))/2,\quad j=\lfloor -n\log_2\alpha\rfloor,\quad
+ \theta=2^j\alpha^n\in(1/2,1],\quad p=1/(1+\exp(2)).
+```
+Write $`Y_1,\ldots,Y_j,H`$ for independent random unions of the blocks. Include each block independently with probability $`1/2`$. The prices are the $j$ masks $`Y_i`$ and $`C+H`$. These choices need only visible sites and fair coins. One may also round $j$ within one using a sufficiently accurate rational approximation, in which case $`\theta`$ stays between positive constants. Use the indicated floor for the proof.
+
+A union of $t$ blocks has single-site sign mean $`\mu=1-2tb/d`$. Uniformly through $`t\le n`$, its signed agreement mean conditional on eligibility on a good print, and the counterpart in (4), are respectively
+```math
+ \exp(-2t-t^2/k+o(1)),\qquad
+ \exp(-2t+t^2/k+o(1)).                                               \qquad (6)
+```
+Indeed $`\mu=1-t/k+O(t/k^2)`$. The logarithm of the distinct-site moment differs from $`2k\log\mu`$ by $`O(1-\mu^2)=o(1)`$ by the ratio bound. The simultaneous additive error $`O(\sigma)`$ is negligible even at the smallest displayed mean. For any of these unions toggled by $C$, the absolute site mean is $`O(1/\sqrt k)`$, so both signed means are exponentially small in $k$ by the small-mean estimate.
+
+For $`c\in\{0,1\}`$ sum (6) over masks $`\eta\cdot Y+cH`$ with $`\eta\in\mathbb F_2^j`$, omitting the zero **index** $`(\eta,c)=(0,0)`$. With probability tending to one these sums are
+```math
+          \theta\exp(-p^2)+o(1),\qquad \theta\exp(p^2)+o(1)           \qquad (7)
+```
+for both values of $c$. To see this, drop the uniform $`o(1)`$ inside the exponents, which perturbs positive sums by a vanishing relative amount. Each remaining index gives a fair string of length $n$ and distinct indices give independent pairs. Weighting by $`\exp(-2t)`$ multiplies the normalization by $`\alpha^n`$ and changes the weight distribution from $`\mathrm{Bin}(n,1/2)`$ to $`\mathrm{Bin}(n,p)`$. Under this tilt $`t^2/k\to p^2`$ in probability and is bounded by one. This gives the means in (7), with variance at most
+```math
+ \exp(2)\,2^j\big((1+\exp(-4))/2\big)^n=o(1)
+```
+for each sum, using pairwise independence. The good-print condition is uniform over the masks.
+
+Finally price the report $C$ by (1). For the signed **agreement** take the ratio without its leading minus. All uncancelled occurrences of $C$ together cost $`2^{j+1}\exp(-\Omega(k))=o(1)`$. In the denominator the remaining terms are the omitted identity of weight one and the sum for $`c=0`$. In the numerator the remaining sum has $`c=1`$. Thus for $`f(x)=x/(1+x)`$ the actual and surrogate conditional agreement **probabilities** are
+```math
+ \frac{1+f(\theta\exp(-p^2))}{2}+o(1),\qquad
+ \frac{1+f(\theta\exp(p^2))}{2}+o(1).
+```
+Their difference is bounded away from zero. The actual simultaneous failure probability given eligibility is of order $`2^{-j-1}`$. The example therefore uses genuine pairs at a frequency still above inverse polynomial in $m$. The failure here is in pricing this particular report. It supplies neither a general gain on a genuine pair nor a lower bound on all methods of computing the price.
+
 ## Checks
 
 On `11dbde657` the [script](../experiments/sharing_a_single_spectral_choice_between_two_failed_tests.py) reproduced all 4,096 ordered pairs of quadratic forms on three bits without constants. All three marginals match in the common construction. Independent sampling of the two spectra gave the wrong third distribution in 3,136 cases. For the obstruction the script checked every one of 262,144 binary matrices of size three by six. It also verified the separate 70-plane mixture and the conditional distribution (3) on the uniform six-bit control.
