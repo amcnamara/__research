@@ -1,0 +1,152 @@
+# Two failed tests can share a diagonal price but three need not
+
+December 17, 2026. BIAS, family 947, r1875.
+
+An adversary chooses a list of public cuts. Price performance on the genuine pairs where **all** the listed cuts fail to separate. Use the [single-price experiment](changing-the-root-prices-before-asking-about-the-retained-record.md#what-is-priced) on the actual generator at parameter one, including the same uniform independent old complements, independent exterior $D$, eligibility event $E$ and two signed words. Consider the following three conclusions.
+
+* For **two** arbitrary pricing parities, each optionally corrected at a fixed number of positions, the polynomial comparison at any fixed precision $`\varepsilon\sigma`$ still works. Here $`m=2^k`$ and $`\sigma=\sqrt k/m`$. So does its implication for a sufficient genuine gain and its sharp price for an old record. The computation uses a single joint distribution of two diagonal masks preserving three different marginals.
+* For any fixed number of pricing masks already on the diagonal, the same results hold. The pricing tuple can use genuine partial groups in arbitrary orientations. Its **joint** placement matters.
+* For **three** quadratic price tests implemented by ordinary parities on the printed array, even the law of a visible six-bit projection conditional on all three failures can have total variation distance $`1/8+o(1)`$ from the nearest mixture of simultaneous diagonal failure laws. This holds on typical actual generator exteriors. One may allow up to $`s=o(\sqrt k)`$ diagonal masks per component, $`s\ge3`$. For fixed $s$ even bounded corrections to the diagonal masks do not close that distance. This concerns simulation of a pricing distribution. It does not say the optimal value of the game differs, that the projection reveals the genuine word, or that every algorithm must use a diagonal simulation.
+
+## Pricing several failures
+
+Use $s$ for the number of prices, $P$ for the report and $`B_i`$ for the prices. Put $`B_a=\sum_i a_i B_i`$ for binary $a$ of length $s$, with the sum interpreted as XOR. Use $`b_F=\mathbb E_X S_F`$ for the signed agreement mean, zero on ineligible trials, at a uniform old word $X$ with $D$ fixed. The game entry is
+```math
+     -\frac{\sum_a b_{P+B_a}}{\sum_a b_{B_a}}.                          \qquad (1)
+```
+This follows by expanding the product of the failure indicators. The denominator is $`2^s`$ times the probability of eligibility and simultaneous failure of the pricing masks. One may repeat an action or use the empty mask. For fixed $s$ the denominator is bounded away from zero on the same good exteriors as before. The empty term is the empirical eligibility mass, $`e+O(\sigma)`$, $`e=(d)_{2k}/d^{2k}=\Omega(1)`$. Every other term is at least $`-O_{s,h}(\sigma)`$ by [the pure and correction bounds](changing-the-root-prices-before-asking-about-the-retained-record.md#preserving-products), applied to a joint report with at most $`(s+1)h`$ positions.
+
+At trial value $`t=O(\sigma)`$, use the linear inequalities on
+```math
+           \sum_a (b_{P+B_a}+t b_{B_a}).                              \qquad (2)
+```
+The same positive-term argument applied to the fixed number of summands removes all corrections with $`O_{s,h}(\sigma/k)`$ threshold slack. Replace pure means by $K$, the means with fresh low labels and fresh starting vector conditional on each high list. Retain the actual high lists. As before we use a diagonal strategy for **one** player to handle the other. In particular against a diagonal pricing tuple the respondent reduces to one common distribution of diagonal masks, translated by $`B_a`$ in each summand. The other direction requires care.
+
+## Two quadratic masks
+
+A pure pricing cut on the array of $`vv^\top`$ is the sign of a binary quadratic polynomial $`q(v)`$. Ignore a constant. Write $B$ here for its alternating polar matrix, so that
+```math
+            q(v+u)+q(v)=q(u)+v^\top B u .
+```
+The expectation of the change sign for uniform $v$ is zero off $`\ker B`$ and $`(-1)^{q(u)}`$ on that kernel. The restriction of $q$ there is linear.
+
+For two such polynomials $`q_1,q_2`$ there are linear forms $`l_1,l_2`$ agreeing with them on their respective polar kernels and with $`l_1+l_2=q_1+q_2`$ on $`\ker(B_1+B_2)`$. Indeed impose the three families of linear equations on $`(l_1,l_2)`$. In any dependency sum the arguments separately in each family to $`x,y,z`$. The resulting row is $`(x+z,y+z)=(0,0)`$, so the three arguments coincide in the common intersection. The right sides sum to zero by linearity on each kernel. See [threeFamilies](../lean/SameChoiceOnTwoPolarKernels.lean). This proves consistency.
+
+Draw one uniform $Y$ of the latent dimension. Use the **same** $Y$ in both diagonal masks
+```math
+                       L_i=l_i+B_iY .
+```
+For each of the two masks and their XOR, averaging its sign at a given change $u$ gives precisely the quadratic change mean. A diagonal respondent just contributes its fixed change sign on every term. Thus this one distribution preserves (2) against every diagonal respondent. We have proved the two-sided game reduction at independent low data.
+
+For **normalized** columns, multiply the distribution of the replacing diagonal price tuple by its denominator in (1) and divide by the original denominator. This is essential even for a single price. For example let the three-bit starting vector be uniform and the change uniform nonzero, with report $`v_1`$ and price $`v_1v_2`$. The conditional score is zero. The four spectral masks are empty and the three nonzero masks on the first two positions. The four denominators are $`2,6/7,6/7,6/7`$. The correct normalized mixture has weights $`(7,3,3,3)/16`$. Equal weights on the four normalized columns give $`-1/21`$. This is the normalization check from the supervisor.
+
+## Pricing the joint diagonal profiles
+
+We give the calculation for fixed $s$ and diagonal prices after correction removal. It applies in particular to the two quadratic prices after the preceding replacement. Symmetrize by a single permutation per group on the pricing side, so each site carries a color in $`\mathbb F_2^s`$. The respondent permutes its positions independently. A profile now records the joint color counts in every group. For each binary $a$ the induced negative count is the sum of the counts of colors $c$ with $`a\cdot c=1`$. Use these counts separately in the single-price product calculation, and **sum the results before division**. The relative order of prices inside one tuple is fixed throughout.
+
+For a diagonal mask $A$ put $`W(A)=\sum_i\min(x_i,1-x_i)`$ for group fractions $`x_i`$ of negative sites. Equations (3) and (4) of the [minority argument](changing-the-root-prices-before-asking-about-the-retained-record.md#which-reporting-masks-matter) apply to each of the $`2^s`$ terms. The respondent needs only $`W(A)\le w`$ for a fixed $w$ depending on $s$. In fact the calibrated law works on every eligible pair, and a sufficiently high minority makes the possible negative contribution too small for any price mixture.
+
+To restrict the price profiles take a large fixed $`u\gt w`$ and let
+```math
+         H=\mathrm{span}\{a: W(B_a)\le u\}.
+```
+Select a basis of $H$ from the indicated small masks. In each group split the sites by their vector of readings under this basis. In each resulting nonempty class independently draw a **whole color** according to the empirical color frequencies of that class and fill the class with it. Let $`Y_a`$ denote the induced new masks. This is a simultaneous operation independent of $A$.
+
+* For $`a\in H`$ the mask is unchanged. In each group the class at the coordinatewise majority of the basis readings covers all but at most the sum of their minority counts. The assertion is valid even for an empty majority class since the sum then covers the group. Thus the rounded tuple has at most $`suL`$ sites in total outside one common color per group, where $L$ is the group size.
+* For $`a\notin H`$, the original mask has $`W(B_a)\gt u`$. For a given report profile, the distance in sites from $A$ to $`Y_a`$ has the same mean as the distance to $`B_a`$. This uses independent uniform placement of $A$ and preservation of the expected counts. The original distance still has variance $`O_w(L)`$ and deviates from its mean by at most $`2wL`$. These are the only spread assumptions in the [independent-mean argument](changing-the-root-prices-before-asking-about-the-retained-record.md#the-independent-mean). It gives the same one-sided inequality for the ideal means, with relative loss $`O_w(1/k)`$ and negligible additive error on the indicated scale.
+* In the empirical comparison for a rounded mask, every singleton group still contributes the original price's mean sign in expectation, multiplied by the independent respondent's mean sign. Other groups contribute factors bounded by one and the rounding is independent across groups. For the estimate (3) of the same argument, at $`j=\lfloor W(B_a)\rfloor`$ we need only the counts of the basis readings **together with this one bit**. The total number of exceptions to their coordinate majorities is at most $`(su+j+1)L=O_s((j+1)L)`$ since $`W(B_a)\gt u`$. Counting the dominant colors and allocating the exceptions gives $`\exp(O_s(k\log(j+2)))`$ possibilities. Consequently the singleton decay and union proof applies with constants independent of $u$. The original unrounded interaction is treated by $`W(A+B_a)\ge W(B_a)-w`$.
+
+It follows that [inequality (5)](changing-the-root-prices-before-asking-about-the-retained-record.md#which-pricing-masks-matter) holds for every outside summand, with any fixed coefficient on the additive $`\sigma`$ error by choosing $u$ large. The unchanged summands have zero error. Summing, the positive ideal terms of a rounded comparison that passes (2) for the respondent have total $`O_s(\sigma)`$, by the uniform negative bounds. Thus the relative errors are harmless.
+
+There are at most $`2^{sM}\binom{2^s M+\lfloor suL\rfloor}{2^s M}=m^{O_{s,u}(1)}`$ rounded profiles for $M$ groups. Use all tuples meeting the common-color exception bound. This yields the [polynomial game and its two strategies](changing-the-root-prices-before-asking-about-the-retained-record.md#a-polynomial-signed-game) at fixed additive precision $`\varepsilon\sigma`$ for any fixed number of diagonal prices, and for two arbitrary prices. For implementation at empirical keys, individual denominators inside a profile need only be close to their symmetrized mean, by the simultaneous low-label estimate. The binary layout, coefficient, LP, sample and failure caps are as in that comparison, with a fixed number of colors.
+
+### Consequences for the genuine claim
+
+In the [sufficient crossing test](changing-the-root-prices-before-asking-about-the-retained-record.md#what-crossing-this-value-would-do), use the computed price mixture. Given a tuple, emit each $`P+B_a`$ with probability $`c_0/\sum_b b_{B_b}`$, filling the unused mass with a fair parity. Choose a fixed $`c_0\gt0`$ small enough for the $`2^s`$ terms, and retain the denominator test and downward rounding. All the added masks are diagonal. The real mean sees a nonnegative multiplier, and the fresh signed mean uses the same original tap reservation and the same pricing tuple. The proof and inverse-polynomial slack are unchanged. Thus every sufficiently large promised input beating the computed exterior average by $`3\varepsilon\sigma`$ in normalized score would still suffice, with all endpoints, failed calls and hidden guesses charged as there.
+
+The [old record price](changing-the-root-prices-before-asking-about-the-retained-record.md#the-price-of-a-retained-record-on-this-game) holds also for **any fixed number** of prices, including arbitrary quadratic ones if using the exact game without a polynomial approximation claim. Indeed the light terms use (9) for each summand of (2), with the same denominator. For the tail expand the product with the all-positive event of every possible reply for a fixed reply alphabet. Each term is still one parity with a bounded union of all corrected supports. Every term involving a nonempty subset of replies is bounded below up to the same vanishing error, and the empty subset gives the weighted total hit mass by (1). For growing reply alphabet use just that mass. The attainment uses the exact common strategy for default and the same fresh random group alternatives, which succeed with the same probability on **each** eligible point. This proof does not rely on any joint spectral replacement.
+
+## Three public tests whose price has no diagonal simulation
+
+Label the $M$ recovered groups equally often by the 64 binary vectors of length six, which is possible for large sizes. Label all sites of a group identically. Take the six corresponding sums of the starting vector $v$, split as two triples $`x,y`$. Their change is $`U=(a,b)`$, read on six physical diagonal masks. The three pricing parities implement
+```math
+          F(x,y)=y+Q(x),\qquad
+          Q(x)=(x_2x_3,x_3x_1,x_1x_2).
+```
+Each product is the sum of the indicated array entries, collecting repeated off-diagonal terms modulo two and using diagonal positions for squares. Constants cancel on taking differences. This choice requires no old assignment or starting vector. The loop and pair positions are obtained by the [public incidence test](one-public-parity-law-with-equal-gain-at-every-legal-address.md#which-grouping-is-visible), or one can use the corresponding positions at fixed layout. Polynomial construction uses at most all the upper-triangle entries for each of three masks.
+
+In the independent-low calculation the projected starting bits are uniform. The three failures require
+```math
+                  b=Q(a)+P_a x,\qquad P_a x=Q(x+a)+Q(x)+Q(a).
+```
+Here $`P_a`$ is the alternating polar applied to the first argument $a$. For nonzero $a$ this matrix has rank two, kernel generated by $a$ and image perpendicular to $a$, by its three off-diagonal entries. Consequently the failure probability given $U$ is
+
+* one at zero,
+* one quarter on the set $`\mathcal A=\{(a,b): a\ne0,\ a\cdot b=a_1a_2a_3\}`$, of size 28,
+* zero elsewhere.
+
+The cubic condition is [checked here](../lean/SameChoiceOnTwoPolarKernels.lean). In particular the linear-offset construction for two masks cannot be used unchanged. A linear choice of $b$ in terms of $a$ would make the dot product quadratic in $a$, contradicting its nonzero cubic coefficient. This observation alone would not exclude more general mixtures.
+
+Before the three tests, $`U`$ given $E$ is asymptotically uniform on a typical exterior. For the independent model each nonconstant character is balanced at one visit, so its conditional even moment on distinct sites tends to zero by the central estimate. On the actual print compute the 64 masses by Fourier inversion and apply the [simultaneous pure comparison](changing-the-root-prices-before-asking-about-the-retained-record.md#preserving-products). Exactly the same comparison applies to the masses after imposing the three tests. Use the products of the six visible characters with the eight linear combinations of the three price parities, all of them **pure** upper-triangle parities. Their independent means use the independent uniform starting vector, as above. Thus the denominator probability given eligibility tends to $`1/8`$. The conditional law of $U$ after these three tests tends to
+```math
+          \nu(0)=1/8,\qquad \nu(u)=1/32\quad(u\in\mathcal A),\qquad
+          \nu(u)=0\quad\text{otherwise}.                              \qquad (3)
+```
+Only the six-bit projection has been specified. In particular $`\nu(\mathcal A)=7/8`$.
+
+### Why many small diagonal tests cannot imitate it
+
+Take any list of $s$ diagonal masks on the same print, in arbitrary positions and possibly chosen after seeing all the public coefficients. A position now has a label in $`\mathbb F_2^{6+s}`$ comprising the six visible bits and its membership bits in the masks. On distinct visits the sum is $`(U,Z)`$, and simultaneous failure of this new list is $`Z=0`$.
+
+We first prove uniformly for $`3\le s=o(\sqrt k)`$ that, conditional on $E$ and $`Z=0`$, the law of $U$ is within $`o(1)`$ in total variation of a mixture of **uniform linear subspace laws**. The argument also works for any fixed number of observed label bits. In the next calculation, dimension affects the price of conditioning. For a character $c$, let $`\mu_c`$ be its mean sign at a uniform single site. Consider the surrogate Fourier transform
+```math
+                  \Phi(c)=\exp[-k(1-\mu_c^2)].                         \qquad (4)
+```
+On every good exterior the Fourier coefficient of the actual joint law given $E$ satisfies
+```math
+     \left|\mathbb E[\chi_c(U,Z)\mid E,D]-\Phi(c)\right|
+       \le o(1)\Phi(c)+O(\exp(-t)+\sigma),\qquad
+                t=\sqrt{(s+\log k)\sqrt k}.                         \qquad (5)
+```
+Here $`t=o(\sqrt k)`$ and $`t/(s+1)\to\infty`$. Indeed the character is a single diagonal parity, so the estimate for **all** masks reduces the problem to the normalized moment on a sample of $r$ distinct sites with error $`O(\sigma)`$, taking the eligibility denominator into account.
+
+Put $`\mu=|\mu_c|,\ q=1-\mu^2`$. The moment at even order is unchanged by this orientation. For $`\mu\le1/2`$, the absolute moment at order $r$ is at most $`(3/5)^r`$ for large $k$ by the normalized recurrence, since the first coefficient is at most $`1/2+O(1/k)`$ and the second is $`O(1/k)`$. For $`\mu\gt1/2`$ let $`b_j`$ be the ratio of moments at orders $j$ and $`j-1`$. Then $`b_1=\mu`$ and
+```math
+     1-b_j/\mu
+        =\frac{j-1}{d-j+1}\left(\frac1{\mu b_{j-1}}-1\right),
+       \qquad 0\le1-b_j/\mu\le 16j q/d.
+```
+For the induction, if $`b_{j-1}=\mu(1-u)`$, the parenthesis is $`(q+\mu^2u)/(\mu^2(1-u))`$ and $`u\le16 r q/d=o(1)q`$. These bounds ensure positivity and prove the induction. The moment is at most $`\mu^r\le\exp(-kq)`$. When $`kq\le t`$, its log differs from $`k\log(1-q)`$ by $`O(qr^2/d)=O(q)`$, and
+$`k\log(1-q)=-kq+O(t^2/k)`$. This proves (5), with an absolute error only on small coefficients.
+
+Formula (4) is the law of the sum of a Poisson number of independent label pairs, with mean count $k$ and independent uniform positions in each pair. Equivalently for each possible pair sum $z$, use independent Poisson counts of mean $`k p_z`$ where $`p_z`$ is the one-pair probability. This equivalence follows directly by multiplying the generating functions. The parity of the count for $z$ equals one with probability $`(1-\exp(-2kp_z))/2`$. Thus one can independently activate $z$ with probability $`1-\exp(-2kp_z)`$ and add that vector with a fair bit if active. Conditional on the active list this gives the uniform distribution on its linear span. Conditioning further on $`Z=0`$ preserves the mixture description on the first six coordinates, by intersection with the zero slice and projection. It changes the mixing weights.
+
+To justify conditioning in (5), the surrogate denominator is
+```math
+        P_0=2^{-s}\sum_b\Phi(0,b)\ge 2^{-s}.
+```
+For every observed character $a$, the partial sum $`2^{-s}\sum_b\Phi(a,b)`$ is nonnegative and at most $`P_0`$. It is the expectation of a sign times the indicator of $`Z=0`$ in the surrogate. Thus **all** the relative errors in that partial sum together cost $`o(P_0)`$. The absolute remainder is also $`o(P_0)`$ by the choice of $t$. Invert on the fixed 64 points after dividing by the denominator. This proves the uniform assertion, including when the diagonal masks and their number are chosen after the draw. In particular arbitrarily mixing their normalized conditional laws preserves the conclusion.
+
+At fixed $s$ one can also allow each diagonal test to carry its own bounded correction. The change in the joint failure event requires a hit on one of $`O_{s,h}(1)`$ touched vertices. Each vertex has conditional hit probability $`O(1/k)`$ uniformly on typical draws. For example use the signed mean of the corresponding diagonal bit and (2) in the single-price analysis. The denominator stays bounded below for fixed $s$. This argument does not cover a growing number of corrections at the smallest denominators in (5).
+
+### Exact distance on the projection
+
+Every uniform linear subspace of the six bits has at most $`3/4`$ of its mass on $`\mathcal A`$. In dimensions at most two this follows from zero being excluded. In dimension three at least one nonzero element is outside. Otherwise projection onto $a$ is injective and the subspace is a graph contrary to the cubic identity. In dimension four average over three-dimensional subspaces. At least $`\lceil15/7\rceil=3`$ of the nonzero elements are excluded. In dimension five a hyperplane has at most 16 of the 28. Indeed at a test $`u\cdot a+v\cdot b=0`$ with $`v=0`$, three nonzero values of $a$ give four each. Otherwise the six nonzero $a$ different from $v$ contribute two each, and $`a=v`$ gives at most four. In dimension six the count is 28. Consequently every mixture in the last section has total variation distance at least $`7/8-3/4-o(1)=1/8-o(1)`$ from the actual price on these six bits.
+
+To attain the distance, take the uniform mixture over the 70 three-dimensional linear subspaces having exactly six elements of $`\mathcal A`$. This finite construction was suggested and checked by the supervisor. The verification below independently lists the 1,395 three-dimensional subspaces as distinct kernels of triples. Each nonzero allowed point occurs 15 times and each excluded nonzero point occurs twice. Zero occurs 70 times. The resulting masses have distance exactly $`1/8`$ from (3). On the print, each kernel is imposed by three diagonal masks on the same six bits. Their unconditioned distribution given eligibility tends to uniform, so each component has failure probability tending to $`1/8`$ and gives the required uniform conditional law up to $`o(1)`$. This proves the claimed limiting distance. The argument also witnesses a discrepancy on at least one of the 64 visible diagonal test means by Walsh inversion. It gives no ordering of the two **optimal** game values.
+
+## Checks
+
+On `11dbde657` the [script](../experiments/sharing_a_single_spectral_choice_between_two_failed_tests.py) reproduced all 4,096 ordered pairs of quadratic forms on three bits without constants. All three marginals match in the common construction. Independent sampling of the two spectra gave the wrong third distribution in 3,136 cases. For the obstruction the script checked every one of 262,144 binary matrices of size three by six. It also verified the separate 70-plane mixture and the conditional distribution (3) on the uniform six-bit control.
+
+On the original reduced signed circuit with the old parity clauses, 1,236,892 positions and 5,118,749 clauses, scan the actual array incidences. Recover a consistent loop orientation by trying the 256 choices on the two erased representatives across all keys. This finite orientation check uses the representatives only to verify the products. Evaluate all 720 permutations of six fixed loops over 32 keys. There were 23,040 comparisons of the three printed parity responses with the derived changes. The largest joint failure count was ten keys, at the three pairs of positions
+```math
+      (371149,348630),\quad(753191,675867),\quad(506020,811225).
+```
+The original actual key 9 gave response vector 4, so that particular price does **not** select it. The three tests can also fail to select any key at all in this toy. The long-law denominator estimate is a separate result.
+
+```sh
+python3.13 -B experiments/sharing_a_single_spectral_choice_between_two_failed_tests.py
+```
+
+The [kernel dependency, cubic identity and failed quadratic interpolation](../lean/SameChoiceOnTwoPolarKernels.lean) were checked on a clean archive in Lean 4.19 at trust zero. Only propositional extensionality appears among the printed axiom dependencies. The generator estimates, conditional total variation and optimization arguments are handwritten. The obstruction is confined to the six-bit projected price comparison. There is no arbitrary polynomial reader bound and no resolution of the genuine gap.

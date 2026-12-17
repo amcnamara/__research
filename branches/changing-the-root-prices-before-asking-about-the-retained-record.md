@@ -151,7 +151,7 @@ To implement this comparison use the [physical grouping and the erased projectio
           \prod_i F_{j_i}(b_i),\qquad
           \prod_i F_{j_i}(a_i)F_{j_i}(b_i)
 ```
-in the three signed averages, and zeros otherwise. These are expectations over two **independent mask permutations on the same change**. The column denominator is common throughout a pricing orbit. Its empirical value and all the empirical entries differ from the independent-low ones by $`O(k^2m^{-13})`$. The number of profiles at either cutoff $u$ is bounded by
+in the three signed averages, and zeros otherwise. These are expectations over two **independent mask permutations on the same change**. The column denominator is common throughout a pricing orbit in the independent-low game. At actual keys take the ratio of the two symmetrized averages for the program. Individual denominators in that orbit can differ by the uniform low error. In transferring a spectral probability mixture to normalized columns one must additionally weight by each column's denominator, as in the linear comparison above. Its empirical value and all the empirical entries differ from the independent-low ones by $`O(k^2m^{-13})`$. The number of profiles at either cutoff $u$ is bounded by
 ```math
                 2^M\binom{M+\lfloor uL\rfloor}M=m^{O_u(1)}.
 ```
