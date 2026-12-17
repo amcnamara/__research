@@ -2,10 +2,10 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 Price a determinant deduction after one polar pivot. A replacement
-column and every starting column are affine. The coefficients used to
-express the replacement can have degree two. The residuals have degree
-three. A size k minor needs k+2, not 3k, by replacing one column at a
-time and reusing the reduced determinants.
+column and every starting column are affine. With replacement coefficients of degree at most b
+and errors of degree at most 1+b, a size k minor needs k+b by replacing
+one column at a time and reusing the reduced determinants. The star
+argument uses b=2. A direct product uses b=1.
 -/
 
 namespace PricingMixedPolarMinors
@@ -45,16 +45,18 @@ theorem costDet (A : Matrix I I R) (h : ∀ i j, A i j ∈ B.deg 1) :
   intro σ _
   exact signed _ (costProd B univ _ (fun i _ => h (σ i) i)) _
 
+variable {b : ℕ}
+
 theorem errorDet (A : Matrix I I R) (h : ∀ i j, A i j ∈ B.deg 1)
-    (p : I) (w : I → R) (hw : ∀ i, w i ∈ B.deg 3 ∧ w i ∈ B.lines)
-    (cap : Fintype.card I + 2 ≤ B.cap) :
+    (p : I) (w : I → R) (hw : ∀ i, w i ∈ B.deg (1+b) ∧ w i ∈ B.lines)
+    (cap : Fintype.card I + b ≤ B.cap) :
     (A.updateCol p w).det ∈ B.lines := by
   rw [Matrix.det_apply]
   apply AddSubgroup.sum_mem
   intro σ _
   apply signed
   rw [← Finset.prod_erase_mul _ _ (mem_univ p)]
-  have count : (univ.erase p).card+3 ≤ B.cap := by
+  have count : (univ.erase p).card+(1+b) ≤ B.cap := by
     have k := Finset.card_erase_add_one (mem_univ p)
     rw [Finset.card_univ] at k
     omega
@@ -71,10 +73,10 @@ theorem replaceAt [Fintype J]
     (A : Matrix I I R) (h : ∀ i j, A i j ∈ B.deg 1)
     (p : I) (T : J → I → R) (hT : ∀ j i, T j i ∈ B.deg 1)
     (earlier : ∀ j, (A.updateCol p (T j)).det ∈ B.lines)
-    (c : J → R) (hc : ∀ j, c j ∈ B.deg 2)
-    (w : I → R) (hw : ∀ i, w i ∈ B.deg 3 ∧ w i ∈ B.lines)
+    (c : J → R) (hc : ∀ j, c j ∈ B.deg b)
+    (w : I → R) (hw : ∀ i, w i ∈ B.deg (1+b) ∧ w i ∈ B.lines)
     (expr : (fun i => A i p) = w + ∑ j, c j • T j)
-    (cap : Fintype.card I + 2 ≤ B.cap) : A.det ∈ B.lines := by
+    (cap : Fintype.card I + b ≤ B.cap) : A.det ∈ B.lines := by
   classical
   have ok (s : Finset J) : (A.updateCol p (∑ j ∈ s, c j • T j)).det ∈ B.lines := by
     induction s using Finset.induction_on with
@@ -97,15 +99,15 @@ theorem replaceAt [Fintype J]
   rwa [← Matrix.det_updateCol_add, e] at f
 
 /-- Every starting minor vanishes. The columns of A have representations
-with quadratic coefficients up to certified cubic errors. -/
+with degree-b coefficients up to certified degree-(1+b) errors. -/
 theorem replaceAll [Fintype J]
     (T : J → I → R) (hT : ∀ j i, T j i ∈ B.deg 1)
     (rank : ∀ A : Matrix I I R, (∀ p, ∃ j, (fun i => A i p) = T j) → A.det = 0)
     (A : Matrix I I R) (h : ∀ i j, A i j ∈ B.deg 1)
-    (c : I → J → R) (hc : ∀ p j, c p j ∈ B.deg 2)
-    (w : I → I → R) (hw : ∀ p i, w p i ∈ B.deg 3 ∧ w p i ∈ B.lines)
+    (c : I → J → R) (hc : ∀ p j, c p j ∈ B.deg b)
+    (w : I → I → R) (hw : ∀ p i, w p i ∈ B.deg (1+b) ∧ w p i ∈ B.lines)
     (expr : ∀ p, (fun i => A i p) = w p + ∑ j, c p j • T j)
-    (cap : Fintype.card I + 2 ≤ B.cap) : A.det ∈ B.lines := by
+    (cap : Fintype.card I + b ≤ B.cap) : A.det ∈ B.lines := by
   classical
   have change (s : Finset I) (M : Matrix I I R)
       (inside : ∀ p ∈ s, (fun i => M i p) = fun i => A i p)
