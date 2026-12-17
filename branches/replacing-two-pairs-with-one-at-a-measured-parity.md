@@ -97,3 +97,30 @@ The complete check of $`\binom{10}{5}=252`$ choices gives determinants 1 and 100
 The final factors are 1 and 100. The reader computes the trial from the recovered clauses and measured mask before the previous four-entry calculation. It uses neither that calculation nor the old word to select a sequence. With agreement on signed site 422125 in the same diagonal correction, the new predictions give $`17/32`$ separation of the actual pair versus $`1/2`$ after substituting the measured bit on each of the two 4,614,862-clause prints. The earlier three split results per input are replayed separately.
 
 This distinguishes local replacement costs for a specified order and representation. The seven-clause truth table itself can be read directly. The computation supplies neither a bound on the cost under reordering nor a general algorithm for obtaining a signed advantage.
+
+## Allowing a different exact label for each summand
+
+For the same print forcing word 2, enlarge the permitted difference in (3) to
+```math
+       y-w\in\sum_{|G|\le 1}\ker L_G .
+```
+Each term separately leaves the all-first-powers coefficient unchanged. The sum can be computed by the same polynomial test, with one span for each choice. More generally a proposed polynomial list of sets of logarithmic size also works. This enlargement opens 16 previously blocked starts of length two. **No such start extends to length three**, even over an algebraic closure of the field of order 101. Thus if the cost of a step is now the maximum set size per summand, the full sequence still needs and attains cost two.
+
+Here is the [finite check](../experiments/combining_two_corrections_to_one_measured_pfaffian.py). At a first position all the null spaces are the same two-dimensional space as before. Normalize the first choice as before. Of the 420 ordered second choices, the sums of **sampled** null spaces have dimensions zero, one, two in respectively 296, 108, 16 cases. These contain the sums of the actual null spaces. Every contributing direction is either $`ac`$ or $`bd`$ in the local pair coordinates. Only dimension two allows (2). In all 16 such cases both directions work separately with different other labels. The check verifies both arms of each of the 32 witnesses by the previous rank pruning. The entire possible family of second choices is therefore
+```math
+             y(t)=(1,t,0,0,1/t,1),\qquad t\ne0 .
+```
+
+At a third site, keep one draw of all the remaining variables fixed and one set $G$. Compute a row on the six coordinates at the third site as in (4), undoing the normalization by the sampled Pfaffian and multiplying by the second pivot determinant. This gives exactly the row from **before** contracting the second site with $`y(t)`$ inserted there. In particular, despite possible changes in pivot coordinates, multiplying the row by $t$ gives
+```math
+                       A + t B + t^2 C .
+```
+Interpolate this row at $`1,2,3`$. Skip the draw if one of the three matrices is singular. The interpolated identity itself holds even where a matrix would be singular, since the row before contraction is linear in $`y(t)`$. A degenerate second pair would give zero total coefficient, already ruled out by its preservation. The code also compares interpolated rows at 43 with direct probes.
+
+For each third site and each $G$ form the homogeneous linear equations
+```math
+             A v_j+B v_{j+1}+C v_{j+2}=0,\qquad j=0,1,2
+```
+for all used draws, in five six-vectors. For any nonzero scalar $t$ and any actual null vector $v$ at that scalar, $`v_j=t^{j-2}v`$ solves these equations. Hence the projection of the solution space onto $`v_2`$ contains every possible direction, including at exceptional scalars. This remains true after extending the field since taking the null space and projecting commute with extension. Sum those projected spaces over all $G$, so that even summands coming from different scalars are allowed in this upper bound.
+
+Of $`16\cdot19=304`$ third choices, 296 give zero space and eight give one direction with $`v_1+v_6=f(v)=0`$ in the six-coordinate numbering of (2). None changes the value one in (2). This calculation uses finite field row reductions in Python. Only the single-line refusal uses the earlier Lean identity. It concerns a fixed representation and the cost of getting the same measured sign. It leaves other changes of labels and the unrestricted comparison open.
