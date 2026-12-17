@@ -1,5 +1,9 @@
 # Research frontier
 
+## December 17 UTC · When does the actual pair change the score?
+
+Use [the focused comparison](metrics/2026-12-17-rp-gap.md#a-direct-test-for-progress). Can the old clauses, their random reprintings or a new use of the protected measurements produce a uniform signed residual after subtracting the matched synthetic response? Conversely, can we defeat every polynomial sampler even when it tries to recover both real words directly? These are the sole active questions for this window. The earlier routes below are parked.
+
 ## December 16 · Which partial words should the reader keep?
 
 **FIND, family 947.** On the [two signed inputs](branches/which-partial-assignments-can-be-merged-on-the-signed-path.md#signed-check) of width $`41131708928`$, switching the first sign of `(-21,281,-5)` keeps the unique solution and all binary implication components fixed. After the switch the domain rule loses every extension at the third command. Can a polynomial selection on actual surviving clauses preserve a **jointly** extendible family even when an inconsistent choice reaches farther than a consistent one? The [caller](branches/what-a-single-safe-pair-reply-suffices-to-compute.md) needs one safe prohibition per live turn. It permits recomputation from the entire signed packet. The [degree obstruction](branches/what-a-rejected-prefix-proves-about-the-unfinished-clauses.md) concerns specific filtering and retention rules.

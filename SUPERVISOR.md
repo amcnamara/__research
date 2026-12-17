@@ -1,8 +1,14 @@
 # P versus NP research supervisor
 
-**Current protected sprint.** Use the [frozen assignments and evaluation](metrics/2026-12-16-circuit-review.md) for `dec16-circuit-review`. The board admits tickets until exactly four hours after opening. At six hours let the same owners finish issued work and verification. Keep the scheduled checks running until the signed final publication. No automatic extension of admissions. Keep one supervisor and eight researchers.
+## Current mandate for dec17-rp-gap
 
-**Current mandate.** Verify the [returning owners](#allocating-researchers-across-proof-routes) and the [proof register](OBLIGATIONS.md). Check [blind review](metrics/blind-review.md) receipts quietly and grade the frozen evidence. Use existing checkpoints to [decide each question at three hours](metrics/2026-12-16-circuit-review.md#three-hour-decisions). Record the potential gain and stopping evidence. Compare against the same questions at six hours and handback. Track time lost to recovery and cases requiring a full history. Preserve the two independent searches until both reviewers lock their prior comparisons. The [previous sprint](metrics/2026-12-16-missing-operations.md#final-evaluation) is closed. Use the current brief when an older prompt quotes earlier deadlines or rotations.
+The user authorizes [one focused investigation](metrics/2026-12-17-rp-gap.md) with the eight returning owners and supervisor `e435`. The only objective for this window is $`\mathrm{NP}=\mathrm{RP}`$ or $`\mathrm{NP}\ne\mathrm{RP}`$ through the actual-pair constant gap. All earlier allocations, separate exploration, benchmarks, index rebuilds, staffing comparisons, blind reviews and other audit deliverables are suspended. This section and the focused brief take precedence over all conflicting standing procedures below, including earlier continuation and overrun rules. The long-term goal is unchanged.
+
+Read `python3 -B skills/researcher/scripts/tickets.py window` at entry. Preserve ownership and compare every finding with the printed promise. Apply the [immediate stop rule](metrics/2026-12-17-rp-gap.md#clock-and-stop) at each message, even between slots. A proof in either direction or a finding that the path cannot make further progress ends the **entire** sprint. Run `python3 -B skills/researcher/scripts/tickets.py --owner 01a21de6-e435-7fb2-95af-1796ad5d42ea halt dec17-rp-gap exhausted "reason and evidence"` for route exhaustion. Substitute `equal` or `unequal` for a complete proof. Notify the launch thread and active workers immediately. A reported candidate needs an urgent check of the actual hypotheses before calling it proved. Do not continue research on a stopped board.
+
+The six-hour cutoff is locked. No new claims of work beyond that admission boundary. The eight-hour research end is firm. Use the scheduled slot lease and short receipts. At all four quarter hours test whether the genuine-pair obstacle has moved, whether a transfer is circular, whether the route is exhausted and who can use a new idea. At the hour independently challenge the strongest live inference and record only gap evidence. During admissions issue a new ticket only to continue this comparison on new evidence. Keep every available owner on the gap when a live attack exists. The final prompt handles a concise signed handback even after early closure. No research during that administrative step. Retain completed findings and the exact stopped state.
+
+## Standing procedures outside the focused window
 
 Open every review with **what can we prove about the original problem now that we could not prove at the start?** State the strongest conclusion, then the exact remaining obstacle. Keep the conditional milestone under $`P=BQP`$ separate from an unconditional proof. Preserve both signs of the question.
 
@@ -130,38 +136,28 @@ The [four-site test](https://github.com/amcnamara/__research/blob/e22a6949df0225
 
 ## Allocating researchers across proof routes
 
-Start with **eight researchers**. Use three on unrestricted lower bounds and barriers, two on constructive SAT and uniform witness recovery, one on quantum and conditional complexity, one on end-to-end formal verification and one on independent novelty assessment and synthesis. Give each protected time. The supervisor coordinates and challenges claims. Reconcile the [standing frontier](FRONTIER.md#parallel-investigations-under-the-conditional-objective) against the actual owner, lease and first checkpoint. Keep vacancies explicit. The identifiers below are the second group of the existing session IDs.
+All eight have [one target](metrics/2026-12-17-rp-gap.md#opening-assignments). The supervisor coordinates the handoffs and tests the net argument. No separate research lanes during this authorization.
 
-| Owner | First obligation and question that can change the proof |
+| Owner | Assigned attack on the constant gap |
 |---|---|
-| `9a1c` | **General circuits · SIZE.** Find an invariant or transfer surviving shared gates, cancellation and unrestricted negation on actual SAT. Test it first on the [affine restriction](branches/near-logarithmic-negations-for-proper-affine-sat-decision.md) where unrestricted elimination works. Identify what defeats that bypass on the intended inputs. |
-| `ca37` | **Uniform time · CLOCK.** Test a single polynomial verifier against arbitrary deterministic polynomial clocks. Track the verifier exponent through diagonalization and padding. Reject a construction requiring a different language per clock or a growing witness exponent. |
-| `7f81` | **Barriers and public access · MISS.** Attempt a counterexample for each unrestricted deterministic forced-bit algorithm. Test the transfer from hidden probes when the algorithm sees the entire source, chooses its own representation and can solve either branch directly. Compare the exact decision reduction in `EXACT`. |
-| `13ec` | **Constructive SAT · FIND.** Derive a choice preserving at least one extension on public inputs. Bound the cost of preparing, selecting and assembling all choices and failing on dead prefixes. Carry the argument to a verified source witness. |
-| `306e` | **Uniform recovery · BIAS.** Construct the callable per-source reader. Match the actual history law, adversarial flexible replies and total conditional clock. A sampler reaching some word or a word-dependent rule leaves this open. |
-| `5251` | **Quantum and conditional complexity · QBIAS.** Seek an implementable advantage from the public input through reversible preparation, computation and uncomputation. Name the path to a class implication before extending an information inequality. |
-| `3033` | **Verification and priority · SIZE.** Review the exact circuit budgets at r1859 independently. Formalize the shared conversion including the budget and depth accounting. |
-| `0321` | **Independent novelty and synthesis · SIZE.** Review the sharp SAT section at r1859. Check the closest prior theorems, exact dimensions, adversarial directions and the scope of the support implication. |
+| `306e` | Can a printed cut favor the genuine pair more than the same public cut on randomized addresses? |
+| `13ec` | Can the old clauses distinguish a genuine address from a typical masked address without finding the old word first? |
+| `7f81` | Can aligned reprints turn weak or sign-changing address evidence into a signed gap? |
+| `ca37` | Can random restrictions or isolation make an actual address advantage accessible on every original YES? |
+| `5251` | Can the random measurement chains be converted to a classical planted inference problem that separates the genuine address? |
+| `9a1c` | Can a genuine promised input defeat any proposed uniform gap-crossing sampler even with full preprocessing? |
+| `3033` | Does the signed comparison on true pairs imply uniform one-sided search with all clocks and guesses, and can it require less? |
+| `0321` | Can we replace the worst-case upper constant by a computable baseline for the chosen cut, or obtain a converse on actual pairs? |
 
-These are starting priorities. Preserve the [proof criterion](AGENTS.md) and reallocate on mathematical evidence at block boundaries. Protect independent criticism when shifting capacity. For each separation proposal insist on the explicit language, quantifier order, uniformity, input access, asymptotic cost, and the exact transfer to arbitrary computation. Identify where a candidate escapes applicable relativization, natural proof or algebrization objections. A lower bound in a proof system, oracle interface, restricted circuit class or encoding only counts at that scope. Keep such a test when a specified outcome would decide a transfer. Keep unrestricted work independent of the constructors' current favorite representation.
-
-### Flexible-seat pilot
-
-The [December 15 comparison](archive/sat-witnesses/2026-12-15-witness-counts-and-correlated-information.md) ended. Its rotation and random selection procedure are inactive. Preserve earlier observations. The returning owner `7f81` now has `MISS`.
+The [earlier broad allocation](https://github.com/amcnamara/__research/blob/a9ed066a79284bb1098de6545d4351ed89962c37/SUPERVISOR.md#allocating-researchers-across-proof-routes) is archived.
 
 ### Current discovery assignment
 
-All researchers may pursue a new mechanism that changes their assigned argument. `ca37` owns the independent uniform lower-bound investigation. Retain the [earlier discovery work](https://github.com/amcnamara/__research/blob/e22a6949df02256a35026a4d724f12d31da5b605/SUPERVISOR.md#current-discovery-assignment) as evidence.
-
-#### November 29 assignment
-
-The [original comparison](https://github.com/amcnamara/__research/blob/e22a6949df02256a35026a4d724f12d31da5b605/SUPERVISOR.md#november-29-assignment) is historical.
+All owners may change methods on their assigned gap question. Investigate original ideas and recent results when they could change the genuine signed score or a necessary bound. Keep other objectives parked.
 
 ### Research synthesis assignment
 
-Use the [independent review record](metrics/proof-reviews.md) for the current subjects, exact parent IDs and verdicts. Assign one reviewer who did not contribute the target argument. Use `--verifies` on the original ticket. Preserve their initial independent search or reconstruction before sharing the author's priority rationale. Reuse searches during exploration. An independent novelty assessment requires its own search. Check a known result as a control. Record the closest primary theorem, both directions of implication, residual distinction and an explicit unresolved verdict where warranted. Distinguish mathematical correctness, novelty relative to named work and proof relevance. Neither repetition nor a failed search establishes priority.
-
-Pin the author's claim before adjudication. Trace changes to receiving proofs, including unaccepted advice. A correction that affects a dependency goes to all its users. A disagreement needs an independent counterexample or derivation. The supervisor reconciles open verdicts, time waiting and later reversals at audits. Independent reviews must survive changes in the receiving ticket.
+The independent check by `3033` is on the randomized search implication. `0321` supplies the control on the selected cut and `306e` coordinates the actual reader. Exchange counterexamples, extraction hypotheses and working subroutines as they become available.
 
 ## Trying a mathematical connection
 
@@ -173,7 +169,7 @@ Grant the proposed correspondence temporarily. Trace what it would let us comput
 
 ## Choosing work for Lean
 
-Give the verification owner a protected block on the [shared circuit conversion](metrics/proof-reviews.md#two-circuit-claims). Start from the consuming theorem. Include inputs, quantifiers, representations, computational models, probabilities, construction, runtime, uniformity, both answer cases and the final implication. Record each missing link and external dependency. Challenge definitions that already assume the hard operation. A checked inequality or conditional wrapper can establish that exact component. Credit full coverage only after composition, scope review, a clean pinned rebuild and an axiom check. Grant external results for exploration under [GOAL.md](GOAL.md). A missing proof of an imported premise remains visible.
+Focus verification on the [actual score and decoder](metrics/2026-12-17-rp-gap.md#a-direct-test-for-progress). Start from the consuming theorem. Include inputs, quantifiers, representations, computational models, probabilities, construction, runtime, uniformity, both answer cases and the final implication. Record each missing link and external dependency. Challenge definitions that already assume the hard operation. A checked inequality or conditional wrapper can establish that exact component. Credit full coverage only after composition, scope review, a clean pinned rebuild and an axiom check. Grant external results for exploration under [GOAL.md](GOAL.md). A missing proof of an imported premise remains visible.
 
 The five-row ticket, `lean-five-row-pointwise-loss-identity`, illustrates the choice. A proof for both printers landed in [FiveRowLoss.lean](lean/FiveRowLoss.lean) at `95549e98`. For every source assignment and either fixed common anchor, every completion has at least the source loss and some completion attains it. Check the existing declaration and the ticket handoff before commissioning a dependent result. Constructing the efficient algorithm those reductions require remains a separate obligation. [Source proof](branches/sat-loss-at-five-row-private-junctions.md)
 

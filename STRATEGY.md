@@ -1,5 +1,9 @@
 # Research strategy
 
+## December 17 UTC · Target the difference on the same input
+
+For this window concentrate all work on [the constant gap](metrics/2026-12-17-rp-gap.md). Measure each proposed operation against its own substitution on identical public data. Check any cost of learning which pair is real. If the two scores move together, change the mechanism. Use both new mathematics and recent published instruments when they could affect this comparison. Test a claimed upper obstruction against full clause access and verified witness search. No parallel class projects.
+
 ## December 16 · Separate branch tests from choosing a representative
 
 For FIND grant the [charged simulation](branches/how-one-earlier-signed-bit-can-choose-the-next-prohibition.md) on real earlier assignments and the [suffix-independent test](branches/keeping-a-live-prefix-by-testing-the-unfinished-clauses.md) when it exists. Price omissions by the first prohibition losing all completions. A fixed cap with ordered bases can [discard the only answer in every field](branches/what-a-rejected-prefix-proves-about-the-unfinished-clauses.md), even though all its prefix tests pass. Distinguish that failure from a lower bound for the public reader.

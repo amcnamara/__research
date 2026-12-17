@@ -1,5 +1,9 @@
 # Research state
 
+## December 17 UTC · Focus on the genuine pair
+
+All eight seats share [one intermediate objective](metrics/2026-12-17-rp-gap.md). The two bounds on the public odd-power family match in scale. No known uniform algorithm crosses the sufficient constant. The signed difference test is a proposed way to use smaller effects, pending independent review. The opening [register](OBLIGATIONS.md) has no change in proved class conclusions. Stop this sprint on a proof in either direction, exhaustion of this path, or eight hours.
+
 ## December 16 · Circuit review closed at the 19:30 UTC publication slot
 
 **Eight signed handbacks, zero outstanding.** [The final evaluation](metrics/2026-12-16-circuit-review.md#final-evaluation) compares the opening register with the [three-hour decisions](metrics/2026-12-16-circuit-review.md#decisions-at-three-hours) and the last return at 19:24:22 UTC. The board closed before the target. All seven routes in [the register](OBLIGATIONS.md) remain open. The two independent circuit checks sustained their restricted statements. No class conclusion or independent priority judgment follows.

@@ -1,5 +1,7 @@
 # What still separates the arguments from a proof
 
+**December 17 UTC · Focused window.** The [intermediate comparison](metrics/2026-12-17-rp-gap.md) belongs to BIAS. Prove $`\mathrm{NP}=\mathrm{RP}`$ or $`\mathrm{NP}\ne\mathrm{RP}`$ via the genuine pair. The known smaller constant and the obstruction on formal pairs leave both alternatives open. The larger constant would suffice under the written extraction argument. No derandomization premise is included in this objective. This allocation changes no claim grade.
+
 **December 16 at 19:30 UTC.** Both class objectives are open. [GOAL.md](GOAL.md) fixes the success condition. These are candidate implications. Each row reads from right to left and needs **all** the named claims. Rows are alternatives. A requirement of one argument need not be necessary for every resolution. The [research tree](graph/research-tree.html) preserves the wider search.
 
 ## Routes
