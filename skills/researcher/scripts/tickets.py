@@ -173,8 +173,13 @@ def window(db, now):
     if focus:
         result.update(focus_end=utc(focus["ends_at"]), supervisor=focus["supervisor"])
         if focus["stopped_at"] is not None:
+            owners = [r[0] for r in db.execute(
+                "SELECT DISTINCT owner FROM events WHERE at=? AND action='park' AND owner IS NOT NULL "
+                "AND substr(note,1,?)=? ORDER BY owner",
+                (focus["stopped_at"], len(row["id"])+1, row["id"]+" "))]
             result.update(status="finished", stop=dict(at=utc(focus["stopped_at"]), reason=focus["reason"],
-                                                      evidence=focus["evidence"], reporter=focus["reporter"]))
+                                                      evidence=focus["evidence"], reporter=focus["reporter"],
+                                                      owners=owners))
     return result
 
 
@@ -219,7 +224,8 @@ def recovery(db, owner, now):
 def run(db, args, now):
     action = args.action
     focus = limit(db)
-    if focus and not focus["stopped_at"] and now >= focus["ends_at"]:
+    if (focus and focus["stopped_at"] is None and now >= focus["ends_at"]
+            and db.execute("SELECT 1 FROM tickets WHERE state IN ('open','active') LIMIT 1").fetchone()):
         if action == "resume":
             raise ValueError("research deadline reached; stop now")
         stop(db, focus["id"], focus["ends_at"], "clock", "deadline", "Research time elapsed")

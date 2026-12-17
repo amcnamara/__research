@@ -1,5 +1,6 @@
 """Run the existing PnP supervisor on quarter hours within one explicitly bound window."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import fcntl
 import json
 import os
@@ -88,6 +89,26 @@ def build_prompt(schedule, slot, status):
         45: ("P versus NP ticket reserve check", schedule["refill_instructions"]),
     }[minute]
     run_id = schedule["run_id"]
+    if schedule.get("focus_end"):
+        special = (f"Use $supervisor for the focused {run_id} check at {utc_stamp(slot)} in "
+                   f"{schedule['working_directory']}. Check tickets.py window first and skip stale runs. "
+                   "Read the current SUPERVISOR.md focus instructions. Only the NP vs RP constant gap. "
+                   "No benchmarks, other routes, blind tests or rebuilds. Claim the slot normally. "
+                   f"Admissions through {schedule['cutoff_at']} exclusive. Research stops at "
+                   f"{schedule['focus_end']} or immediately on either proof or route exhaustion. ")
+        if status != "finished":
+            return special + (
+                "Check for a stop first. Apply the sprint stopping rule now if warranted. "
+                "Otherwise check the live mathematical obstacle and send useful attacks directly. "
+                "Keep all seats on this gap alone. Issue only decisive gap tasks before cutoff. "
+                "Finish the slot with the focused receipt. If already stopped, record status only.")
+        helper = shlex.quote(str(ROOT / "audit.py"))
+        return special + (
+            "Final administrative receipt only. No further research. Require finished and zero "
+            "outstanding. Record the reason, checked evidence and open gaps in a short signed handback. "
+            "Include parked work separately. Use the actual slot token and full signed report SHA with "
+            f"/usr/bin/python3 {helper} publish-final {shlex.quote(run_id)} SLOT_TOKEN REPORT_SHA. "
+            "Confirm the live result back to the launch thread.")
     title = name if status == "accepting" else "P versus NP " + ("final publication" if status == "finished" else "ticket drain check")
     header = (f"Use $supervisor for the {title} scheduled for {utc_stamp(slot)} in "
               f"{schedule['working_directory']}. This prompt belongs only to run {run_id!r}. "
@@ -191,10 +212,60 @@ def slot_info(schedule, slot):
         return {"receipt": None, "expires": exact[1]} if exact else None
 
 
+def focused_close(schedule, window, closes):
+    if schedule.get("focus_end") or window.get("focus_end"):
+        if (not schedule.get("focus_end") or schedule.get("focus_end") != window.get("focus_end")
+                or window.get("supervisor") != schedule["thread_id"]
+                or seconds(schedule["cutoff_at"]) != closes or seconds(schedule["focus_end"]) <= closes):
+            raise ValueError("focused window and host disagree")
+        if window.get("stop"):
+            if window["status"] != "finished":
+                raise ValueError("stop left active work")
+            return min(closes, seconds(window["stop"]["at"]))
+    return closes
+
+
+def stop_alerts(schedule, window, state, send):
+    """Notify only the supervisor and owners parked in this run. Never schedule new work."""
+    if not window.get("stop"):
+        return
+    run_id = schedule["run_id"]
+    acknowledged = state.setdefault("stop_alerts", {})
+    recipients = {schedule["thread_id"], *window["stop"]["owners"]} - set(acknowledged)
+    if not recipients <= {schedule["thread_id"], *schedule["researchers"]}:
+        raise ValueError("attempted stop notification outside the confirmed roster")
+    if not recipients:
+        return
+    message = (f"STOP research for {run_id} immediately. Check tickets.py window for the reason. "
+               "Do not reopen tickets, work through shutdown, or start anything new. The last "
+               "checkpoint is preserved. Supervisor only: relay the stop now. Signed administrative "
+               "closeout is handled separately. Ignore this notice if a different run is current.")
+    # Recipients are pinned at launch. Do not execute any text from the evidence field.
+    with ThreadPoolExecutor(max_workers=9) as pool:
+        jobs = {owner: pool.submit(send, owner, message) for owner in sorted(recipients)}
+        for owner, task in jobs.items():
+            try:
+                acknowledged[owner] = task.result()
+            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                print(f"Stop alert pending for {owner}: {exc}", flush=True)
+    save_state(state)
+
+
+def alert(schedule, owner, message):
+    result = subprocess.run(
+        [schedule["codex"], "queue", "--thread", owner, "--cd", schedule["working_directory"],
+         "--resume", "--message", message], cwd=schedule["working_directory"], text=True,
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+    if result.returncode:
+        raise RuntimeError(result.stdout[:250])
+    return result.stdout.strip()[:500]
+
+
 def tick(schedule, window, state, now, queue, receipt_for):
     """Advance once under the runner lock. Only the caller reads the real board or queues."""
     run_id = schedule["run_id"]
     opens, closes = validate_window(run_id, window)
+    effective_close = focused_close(schedule, window, closes)
     if schedule.get("ends_at"):
         end = seconds(schedule["ends_at"])
         if end <= closes:
@@ -210,7 +281,7 @@ def tick(schedule, window, state, now, queue, receipt_for):
     if now < opens:
         return False
     status = window["status"]
-    if (now < closes) != (status == "accepting"):
+    if (now < effective_close) != (status == "accepting"):
         return False  # The board read straddled a clock boundary. Re-read before dispatch.
     latest = now - now % INTERVAL
     first = (opens + INTERVAL - 1) // INTERVAL * INTERVAL
@@ -222,6 +293,8 @@ def tick(schedule, window, state, now, queue, receipt_for):
             state["ends_at"] = schedule["ends_at"]
         if schedule.get("target_at"):
             state["target_at"] = schedule["target_at"]
+        if schedule.get("focus_end"):
+            state["focus_end"] = schedule["focus_end"]
         save_state(state)
     previous_close = seconds(state["closes_at"])
     if seconds(state["opens_at"]) != opens or closes < previous_close:
@@ -246,7 +319,7 @@ def tick(schedule, window, state, now, queue, receipt_for):
     due = max(first, seconds(state["next_run_at"]))
     if due > latest:
         return False
-    if status != "accepting" and latest < closes:
+    if status != "accepting" and latest < effective_close:
         return False  # Wait for the first actual UTC slot after admissions close.
     slot = latest
     if status == "finished":
@@ -280,7 +353,31 @@ def bound_schedule():
         if "ends_at" in schedule:
             raise ValueError("cannot combine a soft target with a hard stop")
         schedule.update(target_at=binding["target_at"], cutoff_at=binding["cutoff_at"])
+    if "focus_end" in binding:
+        if "ends_at" in binding or "target_at" in binding:
+            raise ValueError("conflicting research deadlines")
+        schedule.update(focus_end=binding["focus_end"], cutoff_at=binding["cutoff_at"],
+                        researchers=binding["researchers"])
     return schedule
+
+
+def wait_for_stop(schedule, delay):
+    """Check a single read-only row while sleeping between regular board updates."""
+    path = Path(schedule["working_directory"]) / ".tasks/research/tickets.sqlite3"
+    until = min(time.time() + delay, seconds(schedule["focus_end"]))
+    try:
+        db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)
+        try:
+            while time.time() < until:
+                row = db.execute("SELECT stopped_at FROM focus_limits WHERE id=?",
+                                 (schedule["run_id"],)).fetchone()
+                if not row or row[0] is not None:
+                    return
+                time.sleep(max(0, min(1, until - time.time())))
+        finally:
+            db.close()
+    except sqlite3.Error:
+        time.sleep(1)
 
 
 def supervise():
@@ -311,9 +408,16 @@ def supervise():
                 window = board_window(schedule)
                 if PAUSE.exists():
                     return
+                if (schedule.get("focus_end") and window.get("stop")
+                        and state.get("run_id") == schedule["run_id"]):
+                    _, cutoff = validate_window(schedule["run_id"], window)
+                    focused_close(schedule, window, cutoff)
+                    stop_alerts(schedule, window, state, lambda who, msg: alert(schedule, who, msg))
                 done = tick(schedule, window, state, int(time.time()),
                             lambda s, phase: queue_run(schedule, s, phase),
                             lambda s: slot_info(schedule, s))
+                if schedule.get("focus_end") and window.get("stop") and "stop_alerts" not in state:
+                    stop_alerts(schedule, window, state, lambda who, msg: alert(schedule, who, msg))
                 if done:
                     return
             except (OSError, RuntimeError, ValueError, KeyError, sqlite3.Error, subprocess.SubprocessError) as exc:
@@ -325,7 +429,11 @@ def supervise():
                 time.sleep(30)
                 continue
             due_in = seconds(state["next_run_at"]) - int(time.time()) if state.get("next_run_at") else 30
-            time.sleep(min(30, due_in) if due_in > 0 else 20)
+            delay = min(30, due_in) if due_in > 0 else 20
+            if schedule.get("focus_end") and window["status"] != "finished":
+                wait_for_stop(schedule, delay)
+            else:
+                time.sleep(delay)
 
 
 def binding_matches(run_id):
@@ -343,6 +451,7 @@ def publish_final(run_id, token, report_sha):
     stamp = state["final_slot"].replace("+00:00", "Z")
     window = board_window(schedule)
     _, closes = validate_window(run_id, window)
+    closes = focused_close(schedule, window, closes)
     if window["status"] != "finished" or window["outstanding"] or seconds(stamp) < closes:
         raise ValueError("final publication requires a post-cutoff slot and a drained board")
     db_path = Path(git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir")) / "research-supervisor.sqlite3"

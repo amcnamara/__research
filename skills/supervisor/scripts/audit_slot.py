@@ -44,6 +44,22 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", repo, *args])
 
 
+def focused(repo, slot):
+    """Only the latest opt-in window may replace a scheduled rebuild with a proof check."""
+    primary = git(repo, "worktree", "list", "--porcelain", "-z").split(b"\0", 1)[0]
+    path = Path(os.fsdecode(primary[len(b"worktree "):])) / ".tasks/research/tickets.sqlite3"
+    if not path.is_file():
+        return False
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=5)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='focus_limits'").fetchone():
+            return False
+        return bool(db.execute(
+            """SELECT 1 FROM focus_limits JOIN research_windows w USING(id)
+               WHERE w.rowid=(SELECT max(rowid) FROM research_windows)
+               AND w.opened_at<=? AND ?<ends_at+900""",
+            (scheduled_time(slot).timestamp(), scheduled_time(slot).timestamp())).fetchone())
+
+
 def inputs(repo, db, slot):
     mode = kind(slot)
     # Refills use the last full audit. They never consume an alignment's handoffs.
@@ -85,7 +101,9 @@ def inputs(repo, db, slot):
     if not frozen:
         db.execute("INSERT OR REPLACE INTO scans(slot, head, event_id) VALUES(?,?,?)", (slot, head, last))
     result = {"previous_head": previous[0] if previous else None, "head": head, "handoffs": events}
-    if (Path(repo) / "graph" / "research-tree.html").is_file():
+    if focused(repo, slot):
+        result["focused"] = "Only the current proof question. No benchmark or index rebuild."
+    elif (Path(repo) / "graph" / "research-tree.html").is_file():
         if mode == "audit":
             result["research_tree"] = (
                 "Reread the cumulative research tree instructions in SUPERVISOR.md. "
@@ -165,7 +183,7 @@ def act(db, args, now):
         raise ValueError("give the audit location or the alignment outcome")
     receipt = args.receipt
     rebuild = Path("metrics/search-checkpoints/rebuilds") / (slot.replace(":", "") + ".json")
-    if kind(slot) == "audit" and git(args.repo, "ls-tree", "--full-tree", "-d", "HEAD", "--",
+    if kind(slot) == "audit" and not focused(args.repo, slot) and git(args.repo, "ls-tree", "--full-tree", "-d", "HEAD", "--",
                                      "metrics/search-checkpoints").strip():
         publication = git(args.repo, "log", "-1", "--no-show-signature", "--format=%H", "HEAD", "--",
                           f":(top){rebuild}").decode().strip()
