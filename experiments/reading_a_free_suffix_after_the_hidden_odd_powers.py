@@ -28,9 +28,9 @@ def bit(w,t):
     return (w>>(abs(t)-1)&1)^(t<0)
 
 
-def make_source(old=PAYLOAD,seed=504,*,first_row_delta=0):
-    """Optionally reprint the first of the five shares of the first root bit."""
-    assert 0 <= first_row_delta < 32
+def make_source(old=PAYLOAD,seed=504,*,first_row_delta=0,second_row_delta=0):
+    """Optionally change the first two shares of the first root bit."""
+    assert 0 <= first_row_delta < 32 and 0 <= second_row_delta < 32
     rng = Random(seed)
     g = 9
     start = g+B
@@ -72,6 +72,7 @@ def make_source(old=PAYLOAD,seed=504,*,first_row_delta=0):
         rows = [rng.randrange(32) for _ in range(5)]
         if not masks:
             rows[0] ^= first_row_delta
+            rows[1] ^= second_row_delta
         masks.append(rows)
         here = []
         for row in rows:
