@@ -12,21 +12,7 @@ Use $`n=\lfloor 2^k/k^3\rfloor`$ old positions. The row count $p$ can reach
                     p=\lfloor k-5\log_2 k-\omega(k)\rfloor ,           \qquad (1)
 ```
 
-where $`\omega(k)\to\infty`$ arbitrarily slowly, for example # Reusing a skew minor when each view misses a different row
-
-December 17, 2026. BIAS, family 947, r1880.
-
-**Each row of pins may be hidden from a different operation.** On the actual signed problem at $c=1$, arbitrary local choices of subspaces followed by one public determinant still give negligible signed signal in the model below. One can allow sums of these terms, arbitrary matrix sizes and all interactions among the resulting columns in the matrix. In particular the result holds if **every index of a principal determinant independently chooses which row to omit** in its selection function. There is no shared missing row, probe bound inside a view or protocol to compute the determinant assumed.
-
-The point is a closure property of the right-hand Gram matrix. Its entries are again minors of a skew unitary, with a reversal of the second copy. The closure allows the successive Cauchy steps of a cylinder argument even when the test is not given as a product of cylinder functions.
-
-Use $`n=\lfloor 2^k/k^3\rfloor`$ old positions. The row count $p$ can reach
-
-```math
-                    p=\lfloor k-5\log_2 k-\omega(k)\rfloor ,           \qquad (1)
-```
-
-where $`\omega(k)\to\infty`$ arbitrarily slowly, \lceil\log_2\log_2 k\rceil`$. Use $`\omega=o(k)`$. A linear-cost product construction takes this much of the available length. The coefficient five is forced for this particular box estimate with equal independent binary lists, by the supervisor's shortest-list test below. There is no claim it limits all methods.
+where $`\omega(k)\to\infty`$ arbitrarily slowly, for example $`\lceil\log_2\log_2 k\rceil`$. Use $`\omega=o(k)`$. A linear-cost product construction takes this much of the available length. The coefficient five is forced for this particular box estimate with equal independent binary lists, by the supervisor's shortest-list test below. There is no claim it limits all methods.
 
 A separate boundary concerns arbitrary **Pfaffian order**. The bound still works if each individual selection rule sees fewer than half the rows. Allowing half when $p$ is even suffices to bypass the bound on these inputs. Pairing of indices, parity of list lengths and ordering are material assumptions.
 
