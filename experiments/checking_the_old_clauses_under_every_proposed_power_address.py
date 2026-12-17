@@ -233,7 +233,7 @@ def symbolic(F, V, M):
                 assert op == "and" and not (M[abs(a)] or M[abs(b)])
                 V[i] = get(a) & get(b)
     for p, j in F.tags.items():
-        assert not (M[F.base[p]] or M[F.delta[p]])
+        assert not (M[abs(F.base[p])] or M[abs(F.delta[p])])
         V[j] = get(F.base[p]) ^ (get(F.delta[p]) & SECOND)
     assert sum((V[i] ^ (V[i] >> 1)) & 1 for i in F.tags.values()) > 0
 
@@ -332,6 +332,20 @@ def signed(seed, paired):
     )
 
 
+def test_signed_tag_masks():
+    """In the extended array a negative literal can index an unrelated mask."""
+    from types import SimpleNamespace
+
+    for b, d in ((-2, 1), (1, -2)):
+        f = SimpleNamespace(last=4, n=3, tags={0: 4}, base={0: b}, delta={0: d}, ops={})
+        symbolic(f, [0, ALL, 0, 0], [0, 0, 0, 32])
+        try:
+            symbolic(f, [0, ALL, 0, 0], [0, 0, 32, 0])
+        except AssertionError:
+            continue
+        raise AssertionError("accepted a nonconstant mask on the negative tag operand")
+
+
 def runs():
     # The binary matrices have the small incidence dimensions here, below
     # the asymptotic number of transmitted rows. Check all symbolic prefixes.
@@ -359,6 +373,7 @@ def runs():
 if __name__ == "__main__":
     from sys import argv
 
+    test_signed_tag_masks()
     runs()
     G, _ = base(graph(8))
     result = cubic(N, G)
