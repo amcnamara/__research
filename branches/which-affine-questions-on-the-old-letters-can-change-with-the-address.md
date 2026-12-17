@@ -51,7 +51,7 @@ Put $`T_0=\lfloor N^{1/5}\rfloor`$. Starting with no held vertices or rows, do t
 * When a combination of the rows of $Y$ has between one and $`T_0`$ support positions outside the held set, hold those positions.
 * For a nonempty family $J$ of remaining rows which, together with already held rows, fits the bound $h$, hold its rows and vertices if it adds at most $`15|J|/8`$ vertices.
 
-This second operation takes precedence until no longer applicable. Make all choices independent of the answers and proposal. Compare the span closure for lifted linear forms in [ECCC TR26-018, `2.8](https://eccc.weizmann.ac.il/report/2026/018/download/#page=12). Here the extra requirements are a minimum support off the held part and expansion at its boundary.
+This second operation takes precedence until no longer applicable. Make all choices independent of the answers and proposal. Compare the span closure for lifted linear forms in [ECCC TR26-018, Section 2.8](https://eccc.weizmann.ac.il/report/2026/018/download/#page=12). Here the extra requirements are a minimum support off the held part and expansion at its boundary.
 
 The first operation strictly decreases the dimension of the span of functions restricted to the unheld letters. It adds at most $`A=(R+a)T_0`$ letters in total. With $t$ held rows on $v$ vertices we have $`8v\le15t+8A`$. Thus $`t\le14A`$ and the held set $U$ has size at most $`28A`$, by expansion. This applies throughout, so we never fill the row budget. Every remaining set of $j$ rows through $`\lfloor h/2\rfloor`$ meets **more** than $`15j/8`$ letters outside $U$.
 

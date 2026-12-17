@@ -59,7 +59,7 @@ If the characteristic $q$ of the target occurs among the sources, remove its gro
 
 ### A bounded-depth tree
 
-Use [Sun, Sun, Wang, Wu, Xia and Zheng, `3.2, Lemma 4](https://arxiv.org/pdf/1910.12458#page=10) for the antecedent of the Ramsey argument. They extract a symmetric restriction of one nondegenerate Boolean function. Here the functions differ. Only the **premise** functions will be made symmetric, while a disjoint family of changes comes from the **conclusion**. We need just one implication on one side of their truth tables.
+Use [Sun, Sun, Wang, Wu, Xia and Zheng, Section 3.2, Lemma 4](https://arxiv.org/pdf/1910.12458#page=10) for the antecedent of the Ramsey argument. They extract a symmetric restriction of one nondegenerate Boolean function. Here the functions differ. Only the **premise** functions will be made symmetric, while a disjoint family of changes comes from the **conclusion**. We need just one implication on one side of their truth tables.
 
 Build a decision tree on coordinates. At a node with no assignment satisfying all premises, stop and call the leaf dead. Also stop if the remaining target is identically zero. Otherwise fix any jointly satisfying assignment at this node. The target is zero there and has some positive degree $j$. Consider pairwise disjoint supports of nonzero terms of degree $j$. Inside each such support some subset can be flipped from the fixed point to make the target nonzero. In fact with all other letters fixed, the chosen coefficient is still nonzero. These moves on disjoint supports give simultaneous Boolean toggles. Restricting to their cube does not increase degrees, since every letter becomes constant, one toggle or its complement.
 
