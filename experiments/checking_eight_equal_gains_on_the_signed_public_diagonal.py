@@ -20,9 +20,9 @@ from calibrating_the_parity_on_all_balanced_public_masks import (
 H = [[113,17,5],[14,25,60],[10,73,115],[4,14,114]]
 
 
-def circuit(seed):
+def circuit(seed,*,source=make_source):
     rng = Random(seed)
-    rows,true,val,m = make_source()
+    rows,true,val,m = source()
     d = 8
     M,inverse = hidden(rng)
     R = [rng.getrandbits(d+1) for _ in range(d*5)]
