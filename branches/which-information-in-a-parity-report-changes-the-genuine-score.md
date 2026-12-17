@@ -121,6 +121,16 @@ At the actual answer $`P(1,X)`$ the two aggregate addresses agree precisely when
 ```
 Expand the inner products using independence of the two fills before revealing $P$. The subtracted term has multiplier $`2^{-b}`$. No hidden answer is needed to evaluate this score. In particular comparison for equality of reports reserving $i$ gives $`\sum_{t:j(t)=i}\sum_z\mu_t(z)^2`$. That can be very small. For the tilted sampler on $`a_0`$ array coordinates this last sum is at most $`2^{1-a_0}`$ since each report mass is at most that large and the squared distance of an address distribution from uniform is at most one.
 
+The two **private** tapes here are independent, including any randomness used to decide a fallback. A common public tape or a shared random choice of the vector family must be frozen before the two draws and kept fixed through the subtraction. The law in $`\mu_t`$ is then conditional on that choice. In the supervisor's check, let a single uniform bit $z$ give report $`t=z\oplus C`$ with an independent fair bit $C$. Independent private draws give zero in (4) with $`v_t=(-1)^t`$. If the same coin is shared and fixed, the product is $`(-1)^{z+z'}`$, giving difference $`1/2`$. Averaging over that coin first in the report law would incorrectly give zero for this second experiment.
+
+The address deficit in (1) bounds the sum over banks of the mean differences (4). In one slice put $`p_t=\Pr(T=t)`$ and $`u_t=\Pr(Z=\cdot\mid T=t)`$ for positive masses. Jensen applied to the vectors indexed by addresses gives
+```math
+ \sum_z\left\|\sum_t\mu_t(z)v_t\right\|^2
+ \le\sum_{t:j(t)=i}p_t\|u_t-U\|_2^2
+ \le(\ln 2)\sum_{t:j(t)=i}p_t D_2(u_t\Vert U).
+```
+Indeed the two signs of the discrepancy each contribute at most squared total variation. Grouping into those two events gives binary divergence in nats at least twice squared total variation by the second derivative bound of four. After integrating over the fixed data and summing over $i$, each report is counted only at its own index, giving $`(\ln 2)(b-H(Z\mid G))`$. This bound assumes the fixed data and hidden randomness of (1) match those of (4).
+
 There is a choice of vectors paying only polynomial loss on the genuine sign contrast, even for corrected reports. Use coordinates indexed by correction support $J$, address $z$ and the two strings of values on $J$. Let $`B_0`$ count all these coordinates, polynomial in $m$ at fixed $h$. At its own support, a report puts in each such coordinate its signed test divided by $`\sqrt{B_0}`$, taking the proposed strings as the two evaluations on its correction sites. Compute the array change and distinctness from $z$ and the late data. Other coordinates are zero. The inner product needs only signed counts divided by $`B_0`$. This enumeration can also be done by drawing a coordinate uniformly, with arbitrarily small inverse-polynomial rounding error.
 
 For each fixed support and address, the actual two strings are fixed independently of bank $i$ whenever that support reserves $i$. This is the private-chain property proved above. For fixed surroundings the contribution to the original contrast from reports reserving $i$ is
@@ -140,6 +150,12 @@ The comparison uses the [earlier signed layout](the-time-of-the-first-answer-on-
 * The eight distinct physical diagonal changes among 32 addresses all have weight four. For strength $`1/2`$ the genuine tilt on the eight diagonal positions has mean $`-1/2`$, the full substitute has mean $`-1/16`$, and their difference in magnitude is $`7/16`$.
 * Rotating the final three coordinates in the character labels gave a bijection on the masks by transposition. Exact summation over all 256 masks and every ordered pair of changes gave zero for every resulting mean. The original report information given the varying coefficients was about $`0.164360756`$ bits. About $`0.071467292`$ bits were already present without the coefficients, leaving $`0.092893464`$ bits of dependence. All three numbers are unchanged by the rotation.
 * A separate fair control reads only the mod-two inner product of the six flips and their six coefficient changes and uses its sign to tilt one fixed diagonal position. Every weight-four change still tests fair. With strength $u$, dependence equals $`(1-2/64)d_2(u)+d_2(u/64)`$ since the conditional mean sign is zero except on the all-zero side of either six-bit input. Bisection at about $`0.360455542`$ matched the preceding dependence to within $`2\cdot10^{-14}`$ bits numerically. The entropy evaluations use floating point. The bijection needs no numerical matching.
+
+For a direct finite consequence of (4), hold the old input fixed and vary the indicated row twice. Challenge only its one varying address bit. The two possible changes $`d_0,d_1`$ are distinct because mask 22 distinguishes that bit in the [layout check](../experiments/asking_for_a_product_row_before_and_after_the_first_reply.py). Let $`\chi_d(a)=(-1)^{a\cdot d}`$. The two discrepancy rows on reports are opposite and the first is
+```math
+                -\frac{\chi_{d_0}(a)-\chi_{d_1}(a)}{8\cdot256}.
+```
+Thus equality of reports gives $`1/4096`$ by summing their squares. Using the eight characters of the distinct physical changes as coordinates, normalized by $`\sqrt8`$, gives $`1/128`$ by orthogonality. After rotating the mask, equality still gives $`1/4096`$ but the same eight coordinates give exactly zero. This calculation uses a fresh one-bit comparison for the two-print challenge, distinct from the five-bit substitute above.
 
 ```sh
 python3 -B experiments/matching_the_report_cost_with_a_fair_cut.py
