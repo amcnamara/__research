@@ -386,7 +386,7 @@ def source4(mask, *, flip=0):
     return C, truth, val, m
 
 
-def recover4(cols, clauses):
+def recover4(cols, clauses, extra=None):
     # The finite control makes the chosen layout dictionary public.
     sites = (1, 2, *range(36, 70))
     back = {abs(cols[i]): (i if cols[i] > 0 else -i) for i in sites}
@@ -416,10 +416,11 @@ def recover4(cols, clauses):
             else:
                 assert all(frozenset(c) in C for c in ternary((x, -(x + 1)), PAD))
     assert q % 2 == 0 and len(H) == 8
-    return [answer(B, 4, q >> 1) for B in four_data(H)]
+    bonus = [] if extra is None else [extra(H, q >> 1)]
+    return [answer(B, 4, q >> 1) for B in four_data(H)] + bonus
 
 
-def signed4(mask):
+def signed4(mask, extra=None):
     case = partial(source4, mask)
     printer, actual = circuit(400, source=case)
     n, C = printer.full()
@@ -431,8 +432,8 @@ def signed4(mask):
     assert tuple(g.bit_length() for g in cells) == model.loops
     assert all(g.bit_count() == 1 for g in cells)
     assert all(g.bit_count() == 4 for g in images)
-    D = recover4(cols, clauses)
-    assert D == [0, (-1) ** parity(mask & 3), (-1) ** parity(mask & 3)]
+    D = recover4(cols, clauses, extra)
+    assert D == [0] + [(-1) ** parity(mask & 3)] * (2 + (extra is not None))
     site = cols[74]
     a, b = (relabel(w, cols) for w in printer.pair(actual))
     assert satisfied(clauses, a, b)
@@ -445,7 +446,7 @@ def signed4(mask):
         fake = (real + cut(u, v, model.loops, images, site, d)) / 2
         assert fake == Fraction(1, 2)
         gains.append(real - fake)
-    assert gains == [0, Fraction(1, 32), Fraction(1, 32)]
+    assert gains == [0] + [Fraction(1, 32)] * (2 + (extra is not None))
     print(
         "signed 4",
         mask,
