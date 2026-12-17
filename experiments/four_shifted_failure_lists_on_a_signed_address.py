@@ -69,7 +69,7 @@ def small():
     assert sum(1 in calls[9^v] for v in OFFSETS)==1
 
 
-def literal(u,v):
+def literal(u,v,*,observe=None):
     old = partial(source,u,v)
     _,_,z,_ = old()
     f,truth = circuit(400,source=old)
@@ -104,6 +104,8 @@ def literal(u,v):
     gain = score(raw,base&1)
     assert gain*8==sign(u&3)
     r = table[u^v]
+    if observe is not None:
+        observe(f.tags,rename_map,wa,wb,r)
     print('u,v,z,change,gain,n,clauses,failures,ab',u,v,z,raw,gain,n,len(numbered),
           len(r),int(1 in r),flush=True)
     return r, gain
