@@ -1,5 +1,7 @@
 # Connected SAT counterexamples for clause-dependent spin samplers
 
+[One edited SAT literal](one-changed-sign-at-the-genuine-sat-address.md#actual-signs-of-the-two-comparisons) can select any of 32 different genuine address readings in a common signed order. The one-literal affine exclusion law leaves all true-polarity substituted changes available. The public signs themselves let a scan recover every one of the 32 readings. This distinction survives counting all 42,128 exterior positions.
+
 [A shared entanglement test](the-shared-state-behind-an-accurate-equality-test.md#size-of-the-error-and-controls) can have a vanishing score deficit while a direct lower estimate of the Bell fraction is zero. Adding one unused Bell direction to every yes effect makes the estimate fail. Removing the large eigenvalues of the average effect restores a linear loss bound. At unequal ranks this particular channel need not be optimal.
 
 [The four central columns of a ternary crossing](crossing-two-independent-readings-on-one-ternary-strip.md#the-three-visits) allow an unwanted exit for each possible input. Two groups on the actual return eliminate all such exits. In the resulting chain the exponential number of input choices coexists with an efficient reconstruction by bridges.
