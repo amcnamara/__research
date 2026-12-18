@@ -1,0 +1,2071 @@
+{
+  "available": {
+    "direct": 4,
+    "handoff_file": 40,
+    "near_miss": 2
+  },
+  "inputs": {
+    "active": 12925,
+    "graph": "d777711b3d0d0ae9fd189983f8e88921f74ff1d9570a33461658aa7a4de6c53b",
+    "model": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41:mean64-v1",
+    "questions": "982c356588825198f5a6b808cc2b6d11b8c2ac0a5923c93f00c9c91183778be2"
+  },
+  "ordered": {
+    "adaptive-quadratic-questions-after-noising-the-withheld-sat-signs": {
+      "archive": [
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/ChargedFeaturePairs.lean:43",
+        "lean/AffineDemandMarker.lean:60",
+        "lean/PairedHistoryWindows.lean:78",
+        "lean/FoldedFourResidueRounding.lean:26"
+      ],
+      "graph_hybrid": [
+        "lean/WithheldColdStarPrediction.lean:5",
+        "lean/WithheldColdStarPrediction.lean:30",
+        "lean/WithheldColdStarPrediction.lean:31",
+        "lean/WithheldColdStarPrediction.lean:35",
+        "lean/WithheldColdStarPrediction.lean:22"
+      ],
+      "graph_lexical": [
+        "lean/WithheldColdStarPrediction.lean:5",
+        "lean/WithheldColdStarPrediction.lean:30",
+        "lean/WithheldColdStarPrediction.lean:31",
+        "lean/WithheldColdStarPrediction.lean:35",
+        "lean/WithheldColdStarPrediction.lean:22"
+      ],
+      "taxonomy": [
+        "lean/ColoredVerifierTranscripts.lean:450",
+        "lean/AdaptiveOracleCertificates.lean:209",
+        "lean/PairedHistoryWindows.lean:78",
+        "lean/FixedMatchingGateCopies.lean:12",
+        "lean/BinaryMatchingWeakCut.lean:10"
+      ],
+      "taxonomy_vectors": [
+        "lean/NoisyGaugedParityQueries.lean:29",
+        "lean/FixedMatchingGateCopies.lean:12",
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/IndependentPivotFlipPrice.lean:23",
+        "lean/ColoredVerifierTranscripts.lean:450"
+      ],
+      "vectors": [
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/FiveRowThermal.lean:169",
+        "lean/ExtractClock.lean:39",
+        "lean/TransverseParityReadout.lean:29",
+        "lean/NoisyGaugedParityQueries.lean:29"
+      ]
+    },
+    "affine-average-loss-certificates-for-the-unpinned-physical-mean": {
+      "archive": [
+        "lean/OldLossMomentTransfer.lean:82",
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/RobustLiteralClauseTilt.lean:171"
+      ],
+      "graph_hybrid": [
+        "lean/OldLossMomentTransfer.lean:82",
+        "lean/RobustOldSubcube.lean:73",
+        "lean/OldLossMomentTransfer.lean:115",
+        "lean/RobustGate.lean:121",
+        "lean/RobustCenteredOldSum.lean:155"
+      ],
+      "graph_lexical": [
+        "lean/OldLossMomentTransfer.lean:82",
+        "lean/RobustOldSubcube.lean:73",
+        "lean/OldLossMomentTransfer.lean:115",
+        "lean/RobustGate.lean:121",
+        "lean/RobustCenteredOldSum.lean:155"
+      ],
+      "taxonomy": [
+        "lean/OldLossMomentTransfer.lean:82",
+        "lean/RobustOldSubcube.lean:73",
+        "lean/OldLossMomentTransfer.lean:115",
+        "lean/RobustGate.lean:85",
+        "lean/RobustGate.lean:58"
+      ],
+      "taxonomy_vectors": [
+        "lean/RobustGate.lean:85",
+        "lean/OldLossMomentTransfer.lean:115",
+        "lean/RobustProgram.lean:95",
+        "lean/OldLossMomentTransfer.lean:82",
+        "lean/RobustOldSubcube.lean:73"
+      ],
+      "vectors": [
+        "lean/PaddedMatchingGuardDecision.lean:10",
+        "lean/PauliBankLiteralRows.lean:22",
+        "lean/RobustDecoder.lean:126",
+        "lean/OppositeBankHistogram.lean:100",
+        "lean/WholeParityWord.lean:22"
+      ]
+    },
+    "auditing-the-uniform-mark-transfer-after-signed-socket-conditioning": {
+      "archive": [
+        "lean/HiddenWordDifferences.lean:74",
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/ExceptionalPrismWeights.lean:20",
+        "lean/SafeFindFiled.lean:24",
+        "lean/PositiveVacanciesAfterNamedReadings.lean:17"
+      ],
+      "graph_hybrid": [
+        "lean/RepairingAllTheAddressTestsInOneTable.lean:78",
+        "lean/SafeFindSharp.lean:53",
+        "lean/SeparatingOldCoordinatesThroughBlockImages.lean:7",
+        "lean/ExtractParameters.lean:47",
+        "lean/ExecutingThePrescribedPairHistory.lean:120"
+      ],
+      "graph_lexical": [
+        "lean/RepairingAllTheAddressTestsInOneTable.lean:78",
+        "lean/SafeFindSharp.lean:53",
+        "lean/SeparatingOldCoordinatesThroughBlockImages.lean:7",
+        "lean/ExtractParameters.lean:47",
+        "lean/ExecutingThePrescribedPairHistory.lean:120"
+      ],
+      "taxonomy": [
+        "lean/HiddenWordDifferences.lean:74",
+        "lean/RobustEncoder.lean:118",
+        "lean/SeparatingOldCoordinatesThroughBlockImages.lean:7",
+        "lean/RobustDecoder.lean:26",
+        "lean/HiddenSlotsInTheSignedAddressTest.lean:28"
+      ],
+      "taxonomy_vectors": [
+        "lean/HiddenWordDifferences.lean:74",
+        "lean/RobustEncoder.lean:118",
+        "lean/SeparatingOldCoordinatesThroughBlockImages.lean:7",
+        "lean/RobustDecoder.lean:26",
+        "lean/HiddenSlotsInTheSignedAddressTest.lean:28"
+      ],
+      "vectors": [
+        "lean/SafeFindSingleBan.lean:28",
+        "lean/SafeFindFiled.lean:6",
+        "lean/SafeFindLoop.lean:96",
+        "lean/RobustLiteralClauseTilt.lean:171",
+        "lean/ExtractParameters.lean:72"
+      ]
+    },
+    "balanced-native-guard-cuts-on-a-connected-gap-hard-sat-image": {
+      "archive": [
+        "lean/ObservedPlanarNamingBudget.lean:21",
+        "lean/PublicLostDirections.lean:40",
+        "lean/RobustPositivePartition.lean:38",
+        "lean/ObservedPlanarNamingBudget.lean:24",
+        "lean/ObservedPlanarNamingBudget.lean:27"
+      ],
+      "graph_hybrid": [
+        "lean/PaddedMatchingGuardDecision.lean:10",
+        "lean/PaddedMatchingGuardDecision.lean:16",
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:6",
+        "lean/PaddedMatchingGuardDecision.lean:36"
+      ],
+      "graph_lexical": [
+        "lean/PaddedMatchingGuardDecision.lean:10",
+        "lean/PaddedMatchingGuardDecision.lean:16",
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:6",
+        "lean/PaddedMatchingGuardDecision.lean:36"
+      ],
+      "taxonomy": [
+        "lean/PaddedMatchingGuardDecision.lean:10",
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:16",
+        "lean/PaddedMatchingGuardDecision.lean:6",
+        "lean/PaddedMatchingGuardDecision.lean:20"
+      ],
+      "taxonomy_vectors": [
+        "lean/CleanQuantifiedClockLaps.lean:73",
+        "lean/NativeMatchingGuardCuts.lean:9",
+        "lean/PaddedMatchingGuardDecision.lean:10",
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/NativeMatchingGuardCuts.lean:24"
+      ],
+      "vectors": [
+        "lean/AllSafeReplies.lean:134",
+        "lean/RestrictedTreeCrossings.lean:30",
+        "lean/HardParityMemory.lean:26",
+        "lean/HallMatchingAlongEqualLevels.lean:27",
+        "lean/PinnedCubicTreeSlices.lean:26"
+      ]
+    },
+    "coherent-short-row-syndromes-and-noisy-basis-readout-on-the-signed-sat-lift": {
+      "archive": [
+        "lean/BalancedStarBanks.lean:207",
+        "lean/ExactCoverFaceLoads.lean:29",
+        "lean/AdaptiveOracleCertificates.lean:32",
+        "lean/SimultaneousNeighborReadout.lean:37",
+        "lean/EmittedGuardIncidence.lean:43"
+      ],
+      "graph_hybrid": [
+        "lean/SignedStarBasisDistance.lean:5",
+        "lean/SignedStarBasisDistance.lean:8",
+        "lean/SignedStarBasisDistance.lean:18",
+        "lean/DispersedStarFlipGrowth.lean:30",
+        "lean/MeasuringAllDegreesOnTheOddSupport.lean:12"
+      ],
+      "graph_lexical": [
+        "lean/SignedStarBasisDistance.lean:5",
+        "lean/SignedStarBasisDistance.lean:8",
+        "lean/SignedStarBasisDistance.lean:18",
+        "lean/DispersedStarFlipGrowth.lean:30",
+        "lean/MeasuringAllDegreesOnTheOddSupport.lean:12"
+      ],
+      "taxonomy": [
+        "lean/SignedStarBasisDistance.lean:8",
+        "lean/SignedStarBasisDistance.lean:5",
+        "lean/SignedStarBasisDistance.lean:18",
+        "lean/SignedStarBasisDistance.lean:34",
+        "lean/DispersedStarFlipGrowth.lean:30"
+      ],
+      "taxonomy_vectors": [
+        "lean/SignedStarBasisDistance.lean:8",
+        "lean/SignedStarBasisDistance.lean:5",
+        "lean/SignedStarBasisDistance.lean:18",
+        "lean/SignedStarBasisDistance.lean:34",
+        "lean/ExactCoverFaceLoads.lean:29"
+      ],
+      "vectors": [
+        "lean/AveragingSignedClauseTests.lean:19",
+        "lean/ShortParityCorners.lean:58",
+        "lean/CorrectingTheHiddenDiagonal.lean:15",
+        "lean/PositiveSyndromeSum.lean:49",
+        "lean/TransverseParityReadout.lean:29"
+      ]
+    },
+    "completing-all-occurrence-lanes-from-their-matching-gate-copies": {
+      "archive": [
+        "lean/EmittedGuardIncidence.lean:10",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/PublicChoiceTrees.lean:196",
+        "lean/FiveRowPartition.lean:47",
+        "lean/PublicChoiceTrees.lean:180"
+      ],
+      "graph_hybrid": [
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/FreeGatesInTheMatchingCompiler.lean:43",
+        "lean/InactiveGuardDegreeScale.lean:40",
+        "lean/FixedMatchingGateCopies.lean:23",
+        "lean/InactiveGuardDegreeScale.lean:31"
+      ],
+      "graph_lexical": [
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/InactiveGuardDegreeScale.lean:40",
+        "lean/FreeGatesInTheMatchingCompiler.lean:43",
+        "lean/InactiveGuardDegreeScale.lean:31",
+        "lean/FixedMatchingGateCopies.lean:23"
+      ],
+      "taxonomy": [
+        "lean/EmittedGuardIncidence.lean:10",
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/InactiveGuardDegreeScale.lean:40",
+        "lean/FreeGatesInTheMatchingCompiler.lean:43",
+        "lean/InactiveGuardDegreeScale.lean:31"
+      ],
+      "taxonomy_vectors": [
+        "lean/FreeGatesInTheMatchingCompiler.lean:43",
+        "lean/FixedMatchingGateCopies.lean:23",
+        "lean/InactiveGuardDegreeScale.lean:40",
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/InactiveGuardCompletion.lean:25"
+      ],
+      "vectors": [
+        "lean/FixedMatchingGateCopies.lean:23",
+        "lean/FreeGatesInTheMatchingCompiler.lean:43",
+        "lean/PartialSignedCurrentReports.lean:13",
+        "lean/IteratedPrismActivation.lean:33",
+        "lean/PublicGuardDistance.lean:30"
+      ]
+    },
+    "deterministic-star-sampling-on-separated-whole-component-banks": {
+      "archive": [
+        "lean/WholeComponentClosure.lean:9",
+        "lean/SignedCompactCoverCounts.lean:55",
+        "lean/PaddedMatchingGuardDecision.lean:10",
+        "lean/AvoidingHolesInHallSupportRectangles.lean:22",
+        "lean/TwoMarkedClauseReports.lean:46"
+      ],
+      "graph_hybrid": [
+        "lean/SignedCompactCoverCounts.lean:55",
+        "lean/SignedCompactCoverCounts.lean:40",
+        "lean/SignedCompactCoverCounts.lean:38",
+        "lean/WholeComponentForestLaws.lean:43",
+        "lean/WholeComponentClosure.lean:42"
+      ],
+      "graph_lexical": [
+        "lean/SignedCompactCoverCounts.lean:55",
+        "lean/SignedCompactCoverCounts.lean:40",
+        "lean/SignedCompactCoverCounts.lean:38",
+        "lean/WholeComponentForestLaws.lean:43",
+        "lean/WholeComponentClosure.lean:42"
+      ],
+      "taxonomy": [
+        "lean/SignedCompactCoverCounts.lean:38",
+        "lean/SignedCompactCoverCounts.lean:55",
+        "lean/SignedCompactCoverCounts.lean:40",
+        "lean/WholeComponentClosure.lean:9",
+        "lean/SignedCompactCoverCounts.lean:7"
+      ],
+      "taxonomy_vectors": [
+        "lean/SignedCompactCoverCounts.lean:38",
+        "lean/SignedCompactCoverCounts.lean:55",
+        "lean/SignedCompactCoverCounts.lean:40",
+        "lean/WholeComponentClosure.lean:9",
+        "lean/SignedCompactCoverCounts.lean:7"
+      ],
+      "vectors": [
+        "lean/HiddenWordDifferences.lean:74",
+        "lean/OppositeBankVerifier.lean:111",
+        "lean/CoherentPositionScore.lean:46",
+        "lean/TransverseParityReadout.lean:22",
+        "lean/RobustOldWordTilt.lean:66"
+      ]
+    },
+    "disjoint-shores-union": {
+      "archive": [
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/HallDeficiencyOfBlindMatchingIntersections.lean:64",
+        "lean/MatchingPortMass.lean:32",
+        "lean/ConnectedMeasuredSATBands.lean:46"
+      ],
+      "graph_hybrid": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/HallDeficiencyOfBlindMatchingIntersections.lean:64",
+        "lean/TwoOmissionsAtAPublicMatchingCut.lean:33",
+        "lean/MatchingPortMass.lean:32"
+      ],
+      "graph_lexical": [
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/HallDeficiencyOfBlindMatchingIntersections.lean:64",
+        "lean/TwoOmissionsAtAPublicMatchingCut.lean:33",
+        "lean/MatchingPortMass.lean:32",
+        "lean/HallCliqueAlignedPunctures.lean:25"
+      ],
+      "taxonomy": [
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/HallDeficiencyOfBlindMatchingIntersections.lean:64",
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/MatchingPortMass.lean:32",
+        "lean/FourEvenTriplesWeakFaults.lean:18"
+      ],
+      "taxonomy_vectors": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/MatchingPortMass.lean:32",
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/ConnectedMeasuredSATBands.lean:46",
+        "lean/TwoSparePools.lean:6"
+      ],
+      "vectors": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/UnmatchedRowsAndColumns.lean:11",
+        "lean/PairedDemandQueries.lean:52",
+        "lean/MatchingNullityStrata.lean:7"
+      ]
+    },
+    "dual-inversion-accounting": {
+      "archive": [
+        "lean/CompactFusionMasks.lean:19",
+        "lean/ExtractExtension.lean:101",
+        "lean/SafeFindBitMachine.lean:52",
+        "lean/RobustClauseRoster.lean:13",
+        "lean/MatchingHalfCliqueDual.lean:12"
+      ],
+      "graph_hybrid": [
+        "lean/CompactFusionMasks.lean:19",
+        "lean/ExtractForecast.lean:87",
+        "lean/RobustClauseRoster.lean:13",
+        "lean/RobustCenteredOldSum.lean:10",
+        "lean/TranslatingAHiddenParallelogram.lean:21"
+      ],
+      "graph_lexical": [
+        "lean/CompactFusionMasks.lean:19",
+        "lean/ExtractForecast.lean:87",
+        "lean/RobustClauseRoster.lean:13",
+        "lean/RobustCenteredOldSum.lean:10",
+        "lean/TranslatingAHiddenParallelogram.lean:21"
+      ],
+      "taxonomy": [
+        "lean/CompactFusionMasks.lean:19",
+        "lean/RobustClauseRoster.lean:13",
+        "lean/RobustCenteredOldSum.lean:10",
+        "lean/RobustClauseRoster.lean:86",
+        "lean/SafeFindBitMachine.lean:52"
+      ],
+      "taxonomy_vectors": [
+        "lean/RobustProgram.lean:35",
+        "lean/CompactFusionMasks.lean:19",
+        "lean/RobustClauseRoster.lean:13",
+        "lean/RobustCenteredOldSum.lean:10",
+        "lean/OriginLineParity.lean:34"
+      ],
+      "vectors": [
+        "lean/OppositeBankVerifier.lean:62",
+        "lean/SupportBudgetExample.lean:82",
+        "lean/FiveRowLoss.lean:17",
+        "lean/SingletonFromPositiveBucketCounts.lean:11",
+        "lean/RobustProgram.lean:35"
+      ]
+    },
+    "enumerating-mixed-planar-exact-covers-from-two-empty-faces": {
+      "archive": [
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:6",
+        "lean/NativeMatchingGuardCuts.lean:9",
+        "lean/ShortParityCriterion.lean:16",
+        "lean/MergingTwoSignedParityFilters.lean:14"
+      ],
+      "graph_hybrid": [
+        "lean/NativeMatchingGuardCuts.lean:9",
+        "lean/MergingTwoSignedParityFilters.lean:14",
+        "lean/MixedCrossReach.lean:61",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:6",
+        "lean/CubicMatchingExpanderCut.lean:17"
+      ],
+      "graph_lexical": [
+        "lean/NativeMatchingGuardCuts.lean:9",
+        "lean/MergingTwoSignedParityFilters.lean:14",
+        "lean/MixedCrossReach.lean:61",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:6",
+        "lean/CubicMatchingExpanderCut.lean:17"
+      ],
+      "taxonomy": [
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/NativeMatchingGuardCuts.lean:9",
+        "lean/RecoveringGuardIncidences.lean:32",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:6",
+        "lean/ShortParityCriterion.lean:16"
+      ],
+      "taxonomy_vectors": [
+        "lean/NativeMatchingGuardCuts.lean:9",
+        "lean/RecoveringGuardIncidences.lean:32",
+        "lean/MixedCrossReach.lean:61",
+        "lean/DenseStarThermalParity.lean:9",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:6"
+      ],
+      "vectors": [
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/OneLostDimensionOnBisectionPaths.lean:56",
+        "lean/MixedCrossReach.lean:61",
+        "lean/HiddenLinkOrientation.lean:24",
+        "lean/ExtractModular.lean:49"
+      ]
+    },
+    "finding-small-signed-incidence-deletion-sets-from-exact-cover-rows": {
+      "archive": [
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/EvenOutputStarCarry.lean:17",
+        "lean/AffinePinnedMatchingCounts.lean:10",
+        "lean/PublicForcedLists.lean:42",
+        "lean/DenseSignedSATRowCounts.lean:24"
+      ],
+      "graph_hybrid": [
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/ExactCoverFaceLoads.lean:29",
+        "lean/HallSwitchAcrossLayers.lean:35",
+        "lean/FiveRowReplay.lean:25",
+        "lean/AllThreeSingletonsInTheHashedClause.lean:35"
+      ],
+      "graph_lexical": [
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/ExactCoverFaceLoads.lean:29",
+        "lean/HallSwitchAcrossLayers.lean:35",
+        "lean/FiveRowReplay.lean:25",
+        "lean/AllThreeSingletonsInTheHashedClause.lean:35"
+      ],
+      "taxonomy": [
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/ExactCoverFaceLoads.lean:29",
+        "lean/EvenOutputStarCarry.lean:17",
+        "lean/RecoveringGuardIncidences.lean:19",
+        "lean/RecoveringGuardIncidences.lean:39"
+      ],
+      "taxonomy_vectors": [
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/ExactCoverFaceLoads.lean:29",
+        "lean/EvenOutputStarCarry.lean:17",
+        "lean/RecoveringGuardIncidences.lean:19",
+        "lean/AllThreeSingletonsInTheHashedClause.lean:35"
+      ],
+      "vectors": [
+        "lean/MergingTwoSignedParityFilters.lean:96",
+        "lean/MGGWireArcs.lean:192",
+        "lean/NoisyGaugedParityQueries.lean:29",
+        "lean/SignedKernelsOnThirtyTwoLetters.lean:42",
+        "lean/SignedMarginalParity.lean:7"
+      ]
+    },
+    "fisher-zeros-after-cancellation-in-signed-physical-star-marginals": {
+      "archive": [
+        "lean/RobustMinimizingOldMoment.lean:87",
+        "lean/ConnectedMeasuredSATBands.lean:46",
+        "lean/LaterMaskWeights.lean:35",
+        "lean/EveryPrintedPrefixInOneDeterminant.lean:40",
+        "lean/PrismCylinderDefects.lean:42"
+      ],
+      "graph_hybrid": [
+        "lean/StarCurrentCrossoverVariance.lean:22",
+        "lean/StarCurrentCrossoverVariance.lean:7",
+        "lean/StarCurrentCrossoverVariance.lean:9",
+        "lean/StarCurrentCrossoverVariance.lean:6",
+        "lean/StarCurrentCrossoverVariance.lean:36"
+      ],
+      "graph_lexical": [
+        "lean/StarCurrentCrossoverVariance.lean:22",
+        "lean/StarCurrentCrossoverVariance.lean:7",
+        "lean/StarCurrentCrossoverVariance.lean:9",
+        "lean/StarCurrentCrossoverVariance.lean:6",
+        "lean/StarCurrentCrossoverVariance.lean:36"
+      ],
+      "taxonomy": [
+        "lean/RobustMinimizingOldMoment.lean:87",
+        "lean/StarCurrentCrossoverVariance.lean:7",
+        "lean/StarCurrentCrossoverVariance.lean:9",
+        "lean/PartialSignedCurrentReports.lean:24",
+        "lean/StarCurrentCrossoverVariance.lean:6"
+      ],
+      "taxonomy_vectors": [
+        "lean/ThreeDeviceSignatureSeparation.lean:104",
+        "lean/RobustMinimizingOldMoment.lean:87",
+        "lean/CommonGuardMarginal.lean:29",
+        "lean/StarCurrentCrossoverVariance.lean:7",
+        "lean/StarCurrentCrossoverVariance.lean:9"
+      ],
+      "vectors": [
+        "lean/OppositeBipartitePrismPorts.lean:64",
+        "lean/RareActivationSector.lean:18",
+        "lean/ThreeDeviceSignatureSeparation.lean:104",
+        "lean/ConditioningLowDegreeActivationFactors.lean:30",
+        "lean/PositiveVacanciesAfterNamedReadings.lean:30"
+      ]
+    },
+    "four-residue-signed-star-approximation-on-the-complete-folded-sat-test": {
+      "archive": [
+        "lean/AllResiduesOnAPaddedClockColumn.lean:44",
+        "lean/GlobalCompactDeletionBudget.lean:45",
+        "lean/DistantStarForestCount.lean:35",
+        "lean/FrozenSamplerCensus.lean:33",
+        "lean/FoldedFourResidueRounding.lean:6"
+      ],
+      "graph_hybrid": [
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/FoldedFourResidueRounding.lean:32",
+        "lean/QuadraticHornStarLoss.lean:20",
+        "lean/QuadraticHornStarLoss.lean:27",
+        "lean/FoldedFourResidueRounding.lean:15"
+      ],
+      "graph_lexical": [
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/FoldedFourResidueRounding.lean:32",
+        "lean/QuadraticHornStarLoss.lean:20",
+        "lean/QuadraticHornStarLoss.lean:27",
+        "lean/FoldedFourResidueRounding.lean:15"
+      ],
+      "taxonomy": [
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/FoldedFourResidueRounding.lean:32",
+        "lean/FoldedFourResidueRounding.lean:15",
+        "lean/QuadraticHornStarLoss.lean:20",
+        "lean/FoldedFourResidueRounding.lean:9"
+      ],
+      "taxonomy_vectors": [
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/FoldedFourResidueRounding.lean:32",
+        "lean/FoldedFourResidueRounding.lean:15",
+        "lean/QuadraticHornStarLoss.lean:20",
+        "lean/FoldedFourResidueRounding.lean:9"
+      ],
+      "vectors": [
+        "lean/PairedSignedStarPhase.lean:15",
+        "lean/MatchingWitnessInversions.lean:52",
+        "lean/TransverseParityReadout.lean:22",
+        "lean/BoundingTheVisibleParityRank.lean:104",
+        "lean/TransverseParityReadout.lean:17"
+      ]
+    },
+    "freely-reoptimizing-pivots-after-a-parity-only-exterior-proposal": {
+      "archive": [
+        "lean/ExecutingThePrescribedPairHistory.lean:120",
+        "lean/ParallelBankSignCosts.lean:21",
+        "lean/FrozenSignedResponses.lean:48",
+        "lean/TwoBankNativeCost.lean:22",
+        "lean/HiddenWordDifferences.lean:49"
+      ],
+      "graph_hybrid": [
+        "lean/IndependentPivotFlipPrice.lean:23",
+        "lean/IndependentPivotFlipPrice.lean:14",
+        "lean/IndependentPivotFlipPrice.lean:6",
+        "lean/IndependentPivotFlipPrice.lean:11",
+        "lean/IndependentPivotFlipPrice.lean:34"
+      ],
+      "graph_lexical": [
+        "lean/IndependentPivotFlipPrice.lean:23",
+        "lean/IndependentPivotFlipPrice.lean:14",
+        "lean/IndependentPivotFlipPrice.lean:6",
+        "lean/IndependentPivotFlipPrice.lean:11",
+        "lean/IndependentPivotFlipPrice.lean:34"
+      ],
+      "taxonomy": [
+        "lean/IndependentPivotFlipPrice.lean:23",
+        "lean/IndependentPivotFlipPrice.lean:6",
+        "lean/IndependentPivotFlipPrice.lean:14",
+        "lean/IndependentPivotFlipPrice.lean:11",
+        "lean/IndependentPivotFlipPrice.lean:34"
+      ],
+      "taxonomy_vectors": [
+        "lean/ParallelBankSignCosts.lean:21",
+        "lean/TransverseParityReadout.lean:9",
+        "lean/IndependentPivotFlipPrice.lean:23",
+        "lean/IndependentPivotFlipPrice.lean:6",
+        "lean/IndependentPivotFlipPrice.lean:14"
+      ],
+      "vectors": [
+        "lean/ExtractDeviation.lean:25",
+        "lean/TransverseParityReadout.lean:29",
+        "lean/TransverseParityReadout.lean:9",
+        "lean/ParityIntegralSupport.lean:185",
+        "lean/ParityIntegralSupport.lean:132"
+      ]
+    },
+    "fresh-rows-shared-column": {
+      "archive": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/UnmatchedRowsAndColumns.lean:11",
+        "lean/AvoidingHolesInHallSupportRectangles.lean:22",
+        "lean/NativeMatchingGuardCuts.lean:30",
+        "lean/UnmatchedRowsAndColumns.lean:27"
+      ],
+      "graph_hybrid": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/UnmatchedRowsAndColumns.lean:11",
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/TwoOmissionsAtAPublicMatchingCut.lean:11",
+        "lean/SignedCycleColumnDeletion.lean:13"
+      ],
+      "graph_lexical": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/UnmatchedRowsAndColumns.lean:11",
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/TwoOmissionsAtAPublicMatchingCut.lean:11",
+        "lean/SignedCycleColumnDeletion.lean:13"
+      ],
+      "taxonomy": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/NativeMatchingGuardCuts.lean:30",
+        "lean/BinaryMatchingWeakCut.lean:10",
+        "lean/SignedCycleColumnDeletion.lean:13",
+        "lean/UnmatchedRowsAndColumns.lean:27"
+      ],
+      "taxonomy_vectors": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/UnmatchedRowsAndColumns.lean:27",
+        "lean/UnmatchedRowsAndColumns.lean:11",
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/NativeMatchingGuardCuts.lean:30"
+      ],
+      "vectors": [
+        "lean/UnmatchedRowsAndColumns.lean:14",
+        "lean/UnmatchedRowsAndColumns.lean:11",
+        "lean/MatchingPortMass.lean:17",
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/UnmatchedRowsAndColumns.lean:27"
+      ]
+    },
+    "gate-duality-proof-state": {
+      "archive": [
+        "lean/MatchingHalfCliqueDual.lean:43",
+        "lean/MatchingHalfCliqueDual.lean:35",
+        "lean/MatchingHalfCliqueDual.lean:56",
+        "lean/MatchingHalfCliqueDual.lean:31",
+        "lean/TotalMatchingRailSoundness.lean:47"
+      ],
+      "graph_hybrid": [
+        "lean/MatchingHalfCliqueDual.lean:43",
+        "lean/MatchingHalfCliqueDual.lean:31",
+        "lean/MatchingHalfCliqueDual.lean:18",
+        "lean/TotalMatchingRailSoundness.lean:43",
+        "lean/MatchingHalfCliqueDual.lean:35"
+      ],
+      "graph_lexical": [
+        "lean/MatchingHalfCliqueDual.lean:43",
+        "lean/MatchingHalfCliqueDual.lean:31",
+        "lean/MatchingHalfCliqueDual.lean:35",
+        "lean/TotalMatchingRailSoundness.lean:47",
+        "lean/MatchingHalfCliqueDual.lean:6"
+      ],
+      "taxonomy": [
+        "lean/MatchingHalfCliqueDual.lean:43",
+        "lean/MatchingHalfCliqueDual.lean:35",
+        "lean/MatchingHalfCliqueDual.lean:56",
+        "lean/MatchingHalfCliqueDual.lean:31",
+        "lean/TotalMatchingRailSoundness.lean:47"
+      ],
+      "taxonomy_vectors": [
+        "lean/MatchingHalfCliqueDual.lean:43",
+        "lean/MatchingHalfCliqueDual.lean:31",
+        "lean/MatchingHalfCliqueDual.lean:35",
+        "lean/MatchingHalfCliqueDual.lean:18",
+        "lean/RobustProgram.lean:52"
+      ],
+      "vectors": [
+        "lean/MatchingHalfCliqueDual.lean:43",
+        "lean/MatchingHalfCliqueDual.lean:31",
+        "lean/FreeEndpointInALocalAffineTransfer.lean:5",
+        "lean/MatchingHalfCliqueDual.lean:18",
+        "lean/LeavingOneUnseenShareForThePublicWalk.lean:15"
+      ]
+    },
+    "gaussian-witness-rounding-on-high-girth-ordinary-triples": {
+      "archive": [
+        "lean/BracketingOpposingCertificates.lean:175",
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/RobustCenteredOldSum.lean:155",
+        "lean/SafeFindCaller.lean:11",
+        "lean/AdaptiveOracleCertificates.lean:221"
+      ],
+      "graph_hybrid": [
+        "lean/BracketingOpposingCertificates.lean:175",
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/PairedHallProjections.lean:25",
+        "lean/PrismIncidenceWeights.lean:26",
+        "lean/RobustCenteredOldSum.lean:155"
+      ],
+      "graph_lexical": [
+        "lean/BracketingOpposingCertificates.lean:175",
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/PairedHallProjections.lean:25",
+        "lean/PrismIncidenceWeights.lean:26",
+        "lean/RobustCenteredOldSum.lean:155"
+      ],
+      "taxonomy": [
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/BracketingOpposingCertificates.lean:175",
+        "lean/PairedHallProjections.lean:25",
+        "lean/SignedTriplePermissionSection.lean:117",
+        "lean/RobustCenteredOldSum.lean:155"
+      ],
+      "taxonomy_vectors": [
+        "lean/ObservedPlanarFramePrice.lean:8",
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/BracketingOpposingCertificates.lean:175",
+        "lean/PrismIncidenceWeights.lean:26",
+        "lean/PairedHallProjections.lean:25"
+      ],
+      "vectors": [
+        "lean/SparsePrismWeights.lean:66",
+        "lean/SeparatelyTrimmedSignedBanks.lean:161",
+        "lean/SparsePrismWeights.lean:122",
+        "lean/SafeFindRemoval.lean:14",
+        "lean/ThreeDeviceSignatureSeparation.lean:70"
+      ]
+    },
+    "isolation-without-uniqueness": {
+      "archive": [
+        "lean/OneAlternativeLawPerPrefixLength.lean:8",
+        "lean/GuardedRATSupport.lean:40",
+        "lean/RobustSyndromeCharge.lean:9",
+        "lean/IntactFrameSums.lean:52",
+        "lean/SaturatingUnusedMatchingEdges.lean:16"
+      ],
+      "graph_hybrid": [
+        "lean/ExtractFrequency.lean:115",
+        "lean/DistantStarForestCount.lean:43",
+        "lean/DistantStarDeletion.lean:70",
+        "lean/TwoAxesAtTheGenuineAddress.lean:27",
+        "lean/DistantStarForestCount.lean:118"
+      ],
+      "graph_lexical": [
+        "lean/DistantStarForestCount.lean:43",
+        "lean/ExtractFrequency.lean:115",
+        "lean/DistantStarDeletion.lean:70",
+        "lean/DistantStarForestCount.lean:118",
+        "lean/DistantStarForestCount.lean:155"
+      ],
+      "taxonomy": [
+        "lean/OneAlternativeLawPerPrefixLength.lean:8",
+        "lean/SparsePrismWeights.lean:154",
+        "lean/SwapsWithAStoredImage.lean:33",
+        "lean/DeletingOneMeasuredPair.lean:44",
+        "lean/SafeFindRemoval.lean:26"
+      ],
+      "taxonomy_vectors": [
+        "lean/OneAlternativeLawPerPrefixLength.lean:8",
+        "lean/SparsePrismWeights.lean:154",
+        "lean/SwapsWithAStoredImage.lean:33",
+        "lean/DeletingOneMeasuredPair.lean:44",
+        "lean/SafeFindRemoval.lean:26"
+      ],
+      "vectors": [
+        "lean/ExtractMisleading.lean:144",
+        "lean/ExtractPrefix.lean:140",
+        "lean/ChoosingAScanFromSampledReads.lean:27",
+        "lean/ProjectedSatPlacement.lean:19",
+        "lean/SampledWorkProjection.lean:8"
+      ]
+    },
+    "lean-cap-three-signature-separation-for-the-three-device-sat-reader": {
+      "archive": [
+        "lean/ReadingBothInputsAtTheLastGate.lean:30",
+        "lean/ThreeDeviceSignatureSeparation.lean:211",
+        "lean/LocalSATMatchingMaskReads.lean:50",
+        "lean/RobustNumbering.lean:99",
+        "lean/CommonPeelEndpoint.lean:34"
+      ],
+      "graph_hybrid": [
+        "lean/ThreeDeviceSignatureSampling.lean:147",
+        "lean/ThreeDeviceSignatureSampling.lean:70",
+        "lean/ThreeDeviceSignatureSampling.lean:48",
+        "lean/ThreeDeviceSignatureSampling.lean:81",
+        "lean/ThreeDeviceSignatureSampling.lean:37"
+      ],
+      "graph_lexical": [
+        "lean/ThreeDeviceSignatureSampling.lean:147",
+        "lean/ThreeDeviceSignatureSampling.lean:70",
+        "lean/ThreeDeviceSignatureSampling.lean:48",
+        "lean/ThreeDeviceSignatureSampling.lean:81",
+        "lean/ThreeDeviceSignatureSampling.lean:37"
+      ],
+      "taxonomy": [
+        "lean/ThreeDeviceSignatureSampling.lean:147",
+        "lean/ThreeDeviceSignatureSampling.lean:81",
+        "lean/ThreeDeviceVarianceCoefficients.lean:13",
+        "lean/ThreeDeviceSignatureSampling.lean:162",
+        "lean/ThreeDeviceSignatureSampling.lean:70"
+      ],
+      "taxonomy_vectors": [
+        "lean/ReadingBothInputsAtTheLastGate.lean:30",
+        "lean/ExtractPolarity.lean:42",
+        "lean/ThreeDeviceSignatureSampling.lean:70",
+        "lean/ThreeDeviceSignatureSampling.lean:48",
+        "lean/ThreeDeviceSignatureSampling.lean:147"
+      ],
+      "vectors": [
+        "lean/ReadingBothInputsAtTheLastGate.lean:30",
+        "lean/RestoringFourteenTriplesAtAFalseInput.lean:54",
+        "lean/ExtractPolarity.lean:42",
+        "lean/ExtractClauses.lean:48",
+        "lean/SafeFindExposure.lean:59"
+      ]
+    },
+    "lean-clause-tilts-for-the-original-minimum-subcube": {
+      "archive": [
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/ExtractAdapter.lean:124",
+        "lean/RobustOldThermalTables.lean:62",
+        "lean/FiveRowThermal.lean:149",
+        "lean/RobustOldSubcube.lean:73"
+      ],
+      "graph_hybrid": [
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/OldLossMomentTransfer.lean:119",
+        "lean/RobustLiteralClauseTilt.lean:26",
+        "lean/RobustCenteredOldSum.lean:155",
+        "lean/RobustOldSubcube.lean:73"
+      ],
+      "graph_lexical": [
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/OldLossMomentTransfer.lean:119",
+        "lean/RobustCenteredOldSum.lean:155",
+        "lean/RobustOldSubcube.lean:73",
+        "lean/RobustLiteralClauseTilt.lean:26"
+      ],
+      "taxonomy": [
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustOldSubcube.lean:73",
+        "lean/RobustLiteralClauseTilt.lean:26",
+        "lean/RobustCenteredOldSum.lean:155",
+        "lean/RobustCenteredOldSum.lean:25"
+      ],
+      "taxonomy_vectors": [
+        "lean/RobustLiteralClauseTilt.lean:26",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustEncoder.lean:63",
+        "lean/RobustOldSubcube.lean:73",
+        "lean/RobustLiteralClauseTilt.lean:171"
+      ],
+      "vectors": [
+        "lean/SupportBudgetBoundary.lean:58",
+        "lean/FiveRowThermal.lean:160",
+        "lean/FiveRowPartition.lean:107",
+        "lean/EmittedGuardIncidence.lean:38",
+        "lean/FiveRowOrdinaryMean.lean:48"
+      ]
+    },
+    "lean-colored-cycle-potentials-on-actual-folded-sat-domains": {
+      "archive": [
+        "lean/FoldedMaskCyclePotentials.lean:264",
+        "lean/FoldedMaskCyclePotentials.lean:225",
+        "lean/FoldedMaskCyclePotentials.lean:314",
+        "lean/FoldedMaskCyclePotentials.lean:214",
+        "lean/ExclusiveFoldedMaskLayers.lean:87"
+      ],
+      "graph_hybrid": [
+        "lean/FoldedMaskCyclePotentials.lean:264",
+        "lean/FoldedMaskCyclePotentials.lean:225",
+        "lean/FoldedMaskCyclePotentials.lean:314",
+        "lean/ExclusiveFoldedMaskLayers.lean:87",
+        "lean/FoldedMaskCyclePotentials.lean:260"
+      ],
+      "graph_lexical": [
+        "lean/FoldedMaskCyclePotentials.lean:264",
+        "lean/FoldedMaskCyclePotentials.lean:225",
+        "lean/FoldedMaskCyclePotentials.lean:314",
+        "lean/ExclusiveFoldedMaskLayers.lean:87",
+        "lean/FoldedMaskCyclePotentials.lean:260"
+      ],
+      "taxonomy": [
+        "lean/FoldedMaskCyclePotentials.lean:264",
+        "lean/FoldedMaskCyclePotentials.lean:225",
+        "lean/ExclusiveFoldedMaskLayers.lean:87",
+        "lean/FoldedMaskCyclePotentials.lean:314",
+        "lean/FoldedMaskCyclePotentials.lean:260"
+      ],
+      "taxonomy_vectors": [
+        "lean/FoldedMaskCyclePotentials.lean:225",
+        "lean/ExclusiveFoldedMaskLayers.lean:85",
+        "lean/FoldedMaskCyclePotentials.lean:264",
+        "lean/FoldedMaskCyclePotentials.lean:249",
+        "lean/ExclusiveFoldedMaskLayers.lean:87"
+      ],
+      "vectors": [
+        "lean/HiddenColorParityQueries.lean:53",
+        "lean/PrismSegmentMass.lean:5",
+        "lean/TransverseParityReadout.lean:29",
+        "lean/TranslatedPrismPackets.lean:12",
+        "lean/ColoredVerifierTranscripts.lean:531"
+      ]
+    },
+    "lean-colored-verifier-transcripts-for-multiple-valid-witnesses": {
+      "archive": [
+        "lean/HiddenHitInAPredictedPublicBlock.lean:153",
+        "lean/NoisyColdConditionals.lean:20",
+        "lean/ExtractAdapter.lean:69",
+        "lean/MissedLettersOnASignedShuffle.lean:11",
+        "lean/ShortParityCriterion.lean:16"
+      ],
+      "graph_hybrid": [
+        "lean/ColoredVerifierTranscripts.lean:8",
+        "lean/ColoredVerifierTranscripts.lean:12",
+        "lean/ColoredVerifierTranscripts.lean:214",
+        "lean/ColoredVerifierTranscripts.lean:442",
+        "lean/ColoredVerifierTranscripts.lean:568"
+      ],
+      "graph_lexical": [
+        "lean/ColoredVerifierTranscripts.lean:8",
+        "lean/ColoredVerifierTranscripts.lean:12",
+        "lean/ColoredVerifierTranscripts.lean:214",
+        "lean/ColoredVerifierTranscripts.lean:442",
+        "lean/ColoredVerifierTranscripts.lean:568"
+      ],
+      "taxonomy": [
+        "lean/ColoredVerifierTranscripts.lean:8",
+        "lean/ColoredVerifierTranscripts.lean:62",
+        "lean/ColoredVerifierTranscripts.lean:214",
+        "lean/ColoredVerifierTranscripts.lean:6",
+        "lean/ColoredVerifierTranscripts.lean:223"
+      ],
+      "taxonomy_vectors": [
+        "lean/ColoredVerifierTranscripts.lean:50",
+        "lean/ColoredVerifierTranscripts.lean:479",
+        "lean/ColoredVerifierTranscripts.lean:8",
+        "lean/ColoredVerifierTranscripts.lean:62",
+        "lean/ColoredVerifierTranscripts.lean:214"
+      ],
+      "vectors": [
+        "lean/ColoredVerifierTranscripts.lean:50",
+        "lean/CrossedTripleRequest.lean:5",
+        "lean/FourPortColorDecisions.lean:13",
+        "lean/FixedMatchingGateCopies.lean:23",
+        "lean/ColoredVerifierTranscripts.lean:149"
+      ]
+    },
+    "lean-decoder-loss-on-side-thirteen-robust-lifts": {
+      "archive": [
+        "lean/SafeLiteralCopy.lean:24",
+        "lean/KeepingAPrefixThroughEveryLinearSplit.lean:58",
+        "lean/SafeLiteralCopy.lean:40",
+        "lean/TwoRepliesAtThirteen.lean:121",
+        "lean/SafeFindGeometry.lean:65"
+      ],
+      "graph_hybrid": [
+        "lean/RobustEncoder.lean:107",
+        "lean/RobustDecoder.lean:26",
+        "lean/RobustDecoder.lean:126",
+        "lean/RobustEncoder.lean:72",
+        "lean/RobustDecoder.lean:110"
+      ],
+      "graph_lexical": [
+        "lean/RobustEncoder.lean:107",
+        "lean/RobustDecoder.lean:26",
+        "lean/RobustDecoder.lean:126",
+        "lean/RobustDecoder.lean:110",
+        "lean/RobustEncoder.lean:132"
+      ],
+      "taxonomy": [
+        "lean/RobustDecoder.lean:26",
+        "lean/RobustDecoder.lean:126",
+        "lean/RobustEncoder.lean:107",
+        "lean/RobustDecoder.lean:110",
+        "lean/RobustModules.lean:154"
+      ],
+      "taxonomy_vectors": [
+        "lean/RobustEncoder.lean:107",
+        "lean/RobustEncoder.lean:72",
+        "lean/RobustDecoder.lean:110",
+        "lean/RobustDecoder.lean:26",
+        "lean/RobustDecoder.lean:126"
+      ],
+      "vectors": [
+        "lean/SafeFindTriples.lean:64",
+        "lean/SafeFindBridge.lean:21",
+        "lean/WholeComponentForestLaws.lean:19",
+        "lean/PrismCountAtDeletedEdge.lean:31",
+        "lean/RestoringFourteenTriplesAtAFalseInput.lean:95"
+      ]
+    },
+    "lean-disagreement-for-two-separately-trimmed-signed-banks": {
+      "archive": [
+        "lean/SeparatelyTrimmedSignedBanks.lean:108",
+        "lean/PauliBankTriangleCertificate.lean:15",
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:22",
+        "lean/SeparatelyTrimmedSignedBanks.lean:146",
+        "lean/FoldedFourResidueRounding.lean:26"
+      ],
+      "graph_hybrid": [
+        "lean/SeparatelyTrimmedSignedBanks.lean:40",
+        "lean/SeparatelyTrimmedSignedBanks.lean:146",
+        "lean/SeparatelyTrimmedSignedBanks.lean:108",
+        "lean/SeparatelyTrimmedSignedBanks.lean:58",
+        "lean/SeparatelyTrimmedSignedBanks.lean:30"
+      ],
+      "graph_lexical": [
+        "lean/SeparatelyTrimmedSignedBanks.lean:108",
+        "lean/SeparatelyTrimmedSignedBanks.lean:58",
+        "lean/SeparatelyTrimmedSignedBanks.lean:146",
+        "lean/SeparatelyTrimmedSignedBanks.lean:124",
+        "lean/SeparatelyTrimmedSignedBanks.lean:40"
+      ],
+      "taxonomy": [
+        "lean/SeparatelyTrimmedSignedBanks.lean:108",
+        "lean/SeparatelyTrimmedSignedBanks.lean:146",
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:22",
+        "lean/PauliBankTriangleCertificate.lean:15",
+        "lean/BalancedStarBanks.lean:100"
+      ],
+      "taxonomy_vectors": [
+        "lean/SeparatelyTrimmedSignedBanks.lean:146",
+        "lean/SeparatelyTrimmedSignedBanks.lean:108",
+        "lean/NoisyColdConditionals.lean:7",
+        "lean/ReachableSetsAcrossUnlocatedMatchingReferences.lean:22",
+        "lean/PauliBankTriangleCertificate.lean:15"
+      ],
+      "vectors": [
+        "lean/SeparatelyTrimmedSignedBanks.lean:40",
+        "lean/SeparatelyTrimmedSignedBanks.lean:30",
+        "lean/ParallelBankSignCosts.lean:33",
+        "lean/SeparatelyTrimmedSignedBanks.lean:146",
+        "lean/BalancedLateSlots.lean:31"
+      ]
+    },
+    "lean-disjoint-sensitive-blocks-in-total-oracle-simulation": {
+      "archive": [
+        "lean/PrunedStarSample.lean:28",
+        "lean/AdaptiveOracleCertificates.lean:179",
+        "lean/IncludedRowBoundaryWeights.lean:22",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/PrunedStarSample.lean:6"
+      ],
+      "graph_hybrid": [
+        "lean/AdaptiveOracleCertificates.lean:179",
+        "lean/AdaptiveOracleCertificates.lean:32",
+        "lean/AdaptiveOracleCertificates.lean:21",
+        "lean/AdaptiveOracleCertificates.lean:188",
+        "lean/AdaptiveOracleCertificates.lean:169"
+      ],
+      "graph_lexical": [
+        "lean/AdaptiveOracleCertificates.lean:179",
+        "lean/AdaptiveOracleCertificates.lean:32",
+        "lean/AdaptiveOracleCertificates.lean:21",
+        "lean/AdaptiveOracleCertificates.lean:188",
+        "lean/AdaptiveOracleCertificates.lean:169"
+      ],
+      "taxonomy": [
+        "lean/AdaptiveOracleCertificates.lean:21",
+        "lean/AdaptiveOracleCertificates.lean:179",
+        "lean/AdaptiveOracleCertificates.lean:87",
+        "lean/AdaptiveOracleCertificates.lean:43",
+        "lean/AdaptiveOracleCertificates.lean:169"
+      ],
+      "taxonomy_vectors": [
+        "lean/AdaptiveOracleCertificates.lean:21",
+        "lean/AdaptiveOracleCertificates.lean:179",
+        "lean/AdaptiveOracleCertificates.lean:87",
+        "lean/AdaptiveOracleCertificates.lean:43",
+        "lean/AdaptiveOracleCertificates.lean:169"
+      ],
+      "vectors": [
+        "lean/SafeFindClock.lean:67",
+        "lean/SafeFindFiled.lean:24",
+        "lean/AdaptiveClockedKeyPredictions.lean:39",
+        "lean/SafeFindClock.lean:62",
+        "lean/FrozenColumnDefect.lean:50"
+      ]
+    },
+    "lean-five-row-pointwise-loss-identity": {
+      "archive": [
+        "lean/FiveRowLoss.lean:250",
+        "lean/FiveRowSignedReindexing.lean:109",
+        "lean/FiveRowLoss.lean:388",
+        "lean/RobustNativePositivePartition.lean:104",
+        "lean/FiveRowPartition.lean:82"
+      ],
+      "graph_hybrid": [
+        "lean/FiveRowLoss.lean:250",
+        "lean/FiveRowLoss.lean:388",
+        "lean/FiveRowSignedReindexing.lean:109",
+        "lean/FiveRowPartition.lean:82",
+        "lean/RobustCenteredOldSum.lean:155"
+      ],
+      "graph_lexical": [
+        "lean/FiveRowLoss.lean:250",
+        "lean/FiveRowSignedReindexing.lean:109",
+        "lean/FiveRowLoss.lean:388",
+        "lean/FiveRowPartition.lean:82",
+        "lean/RobustCenteredOldSum.lean:155"
+      ],
+      "taxonomy": [
+        "lean/FiveRowLoss.lean:250",
+        "lean/FiveRowSignedReindexing.lean:109",
+        "lean/RobustNativePositivePartition.lean:104",
+        "lean/FiveRowLoss.lean:388",
+        "lean/RobustCenteredOldSum.lean:155"
+      ],
+      "taxonomy_vectors": [
+        "lean/FiveRowLoss.lean:250",
+        "lean/FiveRowLoss.lean:388",
+        "lean/RobustNativePositivePartition.lean:104",
+        "lean/FiveRowPartition.lean:82",
+        "lean/RobustOrdinaryMean.lean:34"
+      ],
+      "vectors": [
+        "lean/FiveRowLoss.lean:161",
+        "lean/FiveRowSignedReindexing.lean:61",
+        "lean/FiveRowLoss.lean:388",
+        "lean/FiveRowLoss.lean:250",
+        "lean/FiveRowLoss.lean:213"
+      ]
+    },
+    "lean-intact-gate-partition-on-the-numbered-robust-lift": {
+      "archive": [
+        "lean/RobustIntactReference.lean:89",
+        "lean/RobustCenteredOldSum.lean:120",
+        "lean/RobustNativeNumbering.lean:95",
+        "lean/RobustSyndromeFiber.lean:115",
+        "lean/ExceptionalPrismWeights.lean:20"
+      ],
+      "graph_hybrid": [
+        "lean/RobustThermalSecant.lean:87",
+        "lean/RobustIntactReference.lean:89",
+        "lean/RobustIntactPartition.lean:115",
+        "lean/RobustLiteralClauseTilt.lean:26",
+        "lean/RobustIntactReference.lean:83"
+      ],
+      "graph_lexical": [
+        "lean/RobustThermalSecant.lean:87",
+        "lean/RobustIntactReference.lean:89",
+        "lean/RobustIntactReference.lean:83",
+        "lean/RobustIntactPartition.lean:115",
+        "lean/RobustThermalSecant.lean:13"
+      ],
+      "taxonomy": [
+        "lean/RobustCenteredOldSum.lean:120",
+        "lean/RobustLiteralClauseTilt.lean:171",
+        "lean/IndependentOracleRowProducts.lean:26",
+        "lean/RobustIntactReference.lean:89",
+        "lean/RobustMinimizingOldMoment.lean:58"
+      ],
+      "taxonomy_vectors": [
+        "lean/RobustLiteralClauseTilt.lean:26",
+        "lean/RobustIntactReference.lean:89",
+        "lean/RobustCenteredOldSum.lean:120",
+        "lean/RobustWiring.lean:82",
+        "lean/RobustLiteralClauseTilt.lean:171"
+      ],
+      "vectors": [
+        "lean/RobustGate.lean:85",
+        "lean/RobustIntactFibers.lean:76",
+        "lean/RobustOldWordTilt.lean:55",
+        "lean/RobustGate.lean:58",
+        "lean/RobustIntactWeights.lean:28"
+      ]
+    },
+    "lean-local-affine-projection-of-distant-pivot-stars": {
+      "archive": [
+        "lean/OneSparePrismChange.lean:43",
+        "lean/KeepingOneLineAcrossTheTaps.lean:39",
+        "lean/MovingDefectAtAClockedRead.lean:21",
+        "lean/DistantStarCertifiedProjection.lean:107",
+        "lean/ShortParityTernaryRadius.lean:53"
+      ],
+      "graph_hybrid": [
+        "lean/FiniteAffineProjectionFourier.lean:10",
+        "lean/DistantStarDeletion.lean:70",
+        "lean/DistantStarDeletion.lean:14",
+        "lean/DistantStarDeletion.lean:50",
+        "lean/DistantStarCertifiedProjection.lean:95"
+      ],
+      "graph_lexical": [
+        "lean/FiniteAffineProjectionFourier.lean:10",
+        "lean/DistantStarDeletion.lean:70",
+        "lean/DistantStarDeletion.lean:14",
+        "lean/DistantStarDeletion.lean:50",
+        "lean/DistantStarCertifiedProjection.lean:95"
+      ],
+      "taxonomy": [
+        "lean/FiniteAffineProjectionFourier.lean:10",
+        "lean/DistantStarCertifiedProjection.lean:95",
+        "lean/DistantStarDeletion.lean:70",
+        "lean/OneSparePrismChange.lean:43",
+        "lean/DistantStarAffineMarginal.lean:53"
+      ],
+      "taxonomy_vectors": [
+        "lean/FiniteAffineProjectionFourier.lean:10",
+        "lean/DistantStarCertifiedProjection.lean:95",
+        "lean/DistantStarDeletion.lean:70",
+        "lean/OneSparePrismChange.lean:43",
+        "lean/DistantStarAffineMarginal.lean:53"
+      ],
+      "vectors": [
+        "lean/ShortParityBoundary.lean:123",
+        "lean/ShortParityBoundary.lean:120",
+        "lean/TerminalCircuitsForceTheHiddenPlane.lean:25",
+        "lean/UnitConflictMarker.lean:12",
+        "lean/FiveRowPartition.lean:173"
+      ]
+    },
+    "lean-local-parity-moments-from-short-row-boundary-expansion": {
+      "archive": [
+        "lean/QuadraticFreeRestriction.lean:58",
+        "lean/TrustedEdgeMatchesForTwoScaledQuotients.lean:26",
+        "lean/PublicChoiceTrees.lean:153",
+        "lean/BlindSquareReportFromFourChoices.lean:19",
+        "lean/FirstCubicPermissionThreshold.lean:8"
+      ],
+      "graph_hybrid": [
+        "lean/ShortParityCorners.lean:39",
+        "lean/ShortProductsAndSymbolicRank.lean:129",
+        "lean/ShortParityCorners.lean:58",
+        "lean/ShortProductsAndSymbolicRank.lean:83",
+        "lean/ShortParityTernaryRadius.lean:132"
+      ],
+      "graph_lexical": [
+        "lean/ShortParityCorners.lean:58",
+        "lean/ShortParityTernaryRadius.lean:132",
+        "lean/ShortProductsAndSymbolicRank.lean:129",
+        "lean/ShortProductsAndSymbolicRank.lean:83",
+        "lean/ShortParityTernaryRadius.lean:70"
+      ],
+      "taxonomy": [
+        "lean/QuadraticFreeRestriction.lean:58",
+        "lean/ShortParityNineTenths.lean:12",
+        "lean/ShortParityTernaryRadius.lean:132",
+        "lean/ExactCoverFaceLoads.lean:13",
+        "lean/IntactFrameSums.lean:94"
+      ],
+      "taxonomy_vectors": [
+        "lean/ShortParityTernaryRadius.lean:132",
+        "lean/QuadraticFreeRestriction.lean:58",
+        "lean/ShortParityNineTenths.lean:12",
+        "lean/ExactCoverFaceLoads.lean:13",
+        "lean/IntactFrameSums.lean:94"
+      ],
+      "vectors": [
+        "lean/ShortParityCorners.lean:39",
+        "lean/ShortParityBoundary.lean:190",
+        "lean/MomentBlocksOnTheOldSignedPrefixes.lean:42",
+        "lean/ShortParityTernaryRadius.lean:6",
+        "lean/MomentBlocksOnTheOldSignedPrefixes.lean:53"
+      ]
+    },
+    "lean-mgg-rayleigh-normalization-on-the-actual-wire-list": {
+      "archive": [
+        "lean/MGGWireRayleigh.lean:182",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustThermalSecant.lean:87",
+        "lean/ExceptionalPrismWeights.lean:20",
+        "lean/FiveRowOrdinaryMean.lean:115"
+      ],
+      "graph_hybrid": [
+        "lean/MGGWireRayleigh.lean:182",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustThermalSecant.lean:87",
+        "lean/OldLossMomentTransfer.lean:119",
+        "lean/MGGWireRayleigh.lean:153"
+      ],
+      "graph_lexical": [
+        "lean/MGGWireRayleigh.lean:182",
+        "lean/RobustWire.lean:69",
+        "lean/MGGWireRayleigh.lean:77",
+        "lean/MGGWireRayleigh.lean:82",
+        "lean/MGGWireRayleigh.lean:153"
+      ],
+      "taxonomy": [
+        "lean/MGGWireRayleigh.lean:182",
+        "lean/MGGWireRayleigh.lean:77",
+        "lean/MGGWireRayleigh.lean:82",
+        "lean/RobustWire.lean:69",
+        "lean/MGGWireRayleigh.lean:153"
+      ],
+      "taxonomy_vectors": [
+        "lean/MGGWireRayleigh.lean:182",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustThermalSecant.lean:87",
+        "lean/MGGWireRayleigh.lean:153",
+        "lean/RobustOrdinaryMean.lean:267"
+      ],
+      "vectors": [
+        "lean/MGGWireRayleigh.lean:182",
+        "lean/RobustCenteredOldSum.lean:176",
+        "lean/RobustThermalSecant.lean:44",
+        "lean/RobustThermalSecant.lean:87",
+        "lean/DyadicThermalMean.lean:181"
+      ]
+    },
+    "lean-ordinary-clause-energy-on-the-complete-numbered-print": {
+      "archive": [
+        "lean/RobustOrdinaryMean.lean:213",
+        "lean/RobustOrdinaryMean.lean:140",
+        "lean/RobustThermalSecant.lean:87",
+        "lean/ExtractSlowdown.lean:94",
+        "lean/PrivateActivationOwners.lean:79"
+      ],
+      "graph_hybrid": [
+        "lean/RobustOrdinaryMean.lean:124",
+        "lean/RobustOrdinaryMean.lean:267",
+        "lean/FiveRowSignedReindexing.lean:109",
+        "lean/RobustOrdinaryMean.lean:109",
+        "lean/FiveRowOrdinaryMean.lean:87"
+      ],
+      "graph_lexical": [
+        "lean/RobustOrdinaryMean.lean:124",
+        "lean/RobustOrdinaryMean.lean:267",
+        "lean/FiveRowSignedReindexing.lean:109",
+        "lean/RobustOrdinaryMean.lean:109",
+        "lean/FiveRowOrdinaryMean.lean:87"
+      ],
+      "taxonomy": [
+        "lean/RobustOrdinaryMean.lean:124",
+        "lean/RobustOrdinaryMean.lean:109",
+        "lean/RobustOrdinaryMean.lean:82",
+        "lean/FiveRowSignedReindexing.lean:40",
+        "lean/RobustOrdinaryMean.lean:58"
+      ],
+      "taxonomy_vectors": [
+        "lean/FiveRowOrdinaryMean.lean:70",
+        "lean/RobustOrdinaryMean.lean:124",
+        "lean/RobustOrdinaryMean.lean:109",
+        "lean/RobustOrdinaryMean.lean:82",
+        "lean/FiveRowSignedReindexing.lean:40"
+      ],
+      "vectors": [
+        "lean/ExtractPublic.lean:99",
+        "lean/WalshPairWorstBias.lean:17",
+        "lean/BracketingOpposingCertificates.lean:175",
+        "lean/ParityIntegralSupport.lean:36",
+        "lean/AlignedPairedPrismShell.lean:55"
+      ]
+    },
+    "lean-preorder-rank-deficit-for-signed-star-tree-messages": {
+      "archive": [
+        "lean/StarTreeRankDeficit.lean:185",
+        "lean/PinnedCubicTreeSlices.lean:20",
+        "lean/StarTreeBinaryRank.lean:191",
+        "lean/StarTreeRankDeficit.lean:281",
+        "lean/StarTreeRankDeficit.lean:114"
+      ],
+      "graph_hybrid": [
+        "lean/StarTreeRankDeficit.lean:281",
+        "lean/StarTreeBinaryRank.lean:191",
+        "lean/StarTreeRankDeficit.lean:185",
+        "lean/StarTreeRankDeficit.lean:240",
+        "lean/StarTreeRankDeficit.lean:209"
+      ],
+      "graph_lexical": [
+        "lean/StarTreeRankDeficit.lean:185",
+        "lean/StarTreeRankDeficit.lean:240",
+        "lean/StarTreeBinaryRank.lean:191",
+        "lean/StarTreeRankDeficit.lean:42",
+        "lean/StarTreeRankDeficit.lean:158"
+      ],
+      "taxonomy": [
+        "lean/StarTreeRankDeficit.lean:185",
+        "lean/StarTreeRankDeficit.lean:240",
+        "lean/StarTreeBinaryRank.lean:191",
+        "lean/StarTreeRankDeficit.lean:114",
+        "lean/PinnedCubicTreeSlices.lean:20"
+      ],
+      "taxonomy_vectors": [
+        "lean/StarTreeRankDeficit.lean:281",
+        "lean/StarTreeBinaryRank.lean:191",
+        "lean/StarTreeRankDeficit.lean:174",
+        "lean/StarTreeRankDeficit.lean:209",
+        "lean/PinnedCubicTreeSlices.lean:20"
+      ],
+      "vectors": [
+        "lean/StarTreeRankDeficit.lean:281",
+        "lean/StarTreeRankDeficit.lean:174",
+        "lean/PositiveForestParityMessages.lean:74",
+        "lean/AllSafeReplies.lean:134",
+        "lean/RestrictedTreeCrossings.lean:30"
+      ]
+    },
+    "lean-signed-socket-tilt-at-thirty-five-public-pauli-qubits": {
+      "archive": [
+        "lean/PauliSocketThirtyFive.lean:44",
+        "lean/PauliBankTriangleCertificate.lean:15",
+        "lean/TwoInputSlotsAtASharedGate.lean:51",
+        "lean/PauliSocketLiteralCounts.lean:48",
+        "lean/PauliSocketThirtyFive.lean:24"
+      ],
+      "graph_hybrid": [
+        "lean/PauliSocketThirtyFive.lean:44",
+        "lean/PauliSocketThirtyFive.lean:24",
+        "lean/PauliSocketLiteralCounts.lean:48",
+        "lean/PauliSocketThirtyFive.lean:7",
+        "lean/PauliSocketTiltLaw.lean:11"
+      ],
+      "graph_lexical": [
+        "lean/PauliSocketThirtyFive.lean:44",
+        "lean/PauliSocketThirtyFive.lean:24",
+        "lean/PauliSocketLiteralCounts.lean:48",
+        "lean/PauliSocketThirtyFive.lean:7",
+        "lean/PauliSocketTiltLaw.lean:11"
+      ],
+      "taxonomy": [
+        "lean/PauliSocketThirtyFive.lean:24",
+        "lean/PauliSocketThirtyFive.lean:7",
+        "lean/PauliSocketLiteralCounts.lean:48",
+        "lean/PauliSocketThirtyFive.lean:44",
+        "lean/PauliSocketTiltParameters.lean:19"
+      ],
+      "taxonomy_vectors": [
+        "lean/PauliSocketLiteralCounts.lean:48",
+        "lean/PauliSocketLiteralCounts.lean:11",
+        "lean/PauliSocketThirtyFive.lean:24",
+        "lean/PauliSocketThirtyFive.lean:7",
+        "lean/PauliSocketThirtyFive.lean:44"
+      ],
+      "vectors": [
+        "lean/AffineHitInOneQuestion.lean:53",
+        "lean/OppositeBankVerifier.lean:140",
+        "lean/OppositeBankVerifier.lean:143",
+        "lean/TwoRemotePrismSites.lean:92",
+        "lean/PauliSocketLiteralCounts.lean:11"
+      ]
+    },
+    "lean-supporting-price-for-heterogeneous-fifteen-by-fifteen-star-banks": {
+      "archive": [
+        "lean/BalancedStarBanks.lean:92",
+        "lean/RobustCenteredOldSum.lean:155",
+        "lean/ConnectedMeasuredSATBands.lean:51",
+        "lean/OneSparePrismChange.lean:43",
+        "lean/IndependentPivotFlipPrice.lean:23"
+      ],
+      "graph_hybrid": [
+        "lean/BalancedStarBanks.lean:239",
+        "lean/BalancedStarBanks.lean:74",
+        "lean/BalancedStarBanks.lean:92",
+        "lean/BalancedStarPrice.lean:119",
+        "lean/OppositeBankHistogram.lean:117"
+      ],
+      "graph_lexical": [
+        "lean/BalancedStarBanks.lean:239",
+        "lean/BalancedStarBanks.lean:74",
+        "lean/BalancedStarPrice.lean:119",
+        "lean/BalancedStarBanks.lean:92",
+        "lean/BalancedStarBanks.lean:177"
+      ],
+      "taxonomy": [
+        "lean/BalancedStarBanks.lean:239",
+        "lean/BalancedStarPrice.lean:119",
+        "lean/BalancedStarBanks.lean:92",
+        "lean/BalancedStarBanks.lean:74",
+        "lean/BalancedStarBanks.lean:177"
+      ],
+      "taxonomy_vectors": [
+        "lean/BalancedStarBanks.lean:239",
+        "lean/BalancedStarBanks.lean:92",
+        "lean/BalancedStarBanks.lean:177",
+        "lean/BalancedStarPrice.lean:119",
+        "lean/BalancedStarBanks.lean:123"
+      ],
+      "vectors": [
+        "lean/BalancedStarBanks.lean:239",
+        "lean/ComparingTwoEarlierSites.lean:67",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:6",
+        "lean/ParallelBankSignCosts.lean:33",
+        "lean/ParallelBankSignCosts.lean:21"
+      ]
+    },
+    "lean-verifier-loss-from-opposite-bank-comparison-histograms": {
+      "archive": [
+        "lean/OpposedSatBankParity.lean:12",
+        "lean/OppositeBankHistogram.lean:100",
+        "lean/OppositeBankHistogram.lean:62",
+        "lean/SeparatedBankPrice.lean:21",
+        "lean/ExtractExtension.lean:59"
+      ],
+      "graph_hybrid": [
+        "lean/OppositeBankHistogram.lean:62",
+        "lean/OppositeBankHistogram.lean:100",
+        "lean/OppositeBankHistogram.lean:44",
+        "lean/OppositeBankHistogram.lean:58",
+        "lean/OppositeBankHistogram.lean:11"
+      ],
+      "graph_lexical": [
+        "lean/OppositeBankHistogram.lean:62",
+        "lean/OppositeBankHistogram.lean:100",
+        "lean/OppositeBankHistogram.lean:44",
+        "lean/OppositeBankHistogram.lean:58",
+        "lean/OppositeBankHistogram.lean:11"
+      ],
+      "taxonomy": [
+        "lean/OppositeBankHistogram.lean:62",
+        "lean/OpposedSatBankParity.lean:12",
+        "lean/OppositeBankHistogram.lean:100",
+        "lean/SeparatelyTrimmedSignedBanks.lean:146",
+        "lean/OppositeBankHistogram.lean:44"
+      ],
+      "taxonomy_vectors": [
+        "lean/OppositeBankHistogram.lean:100",
+        "lean/OppositeBankHistogram.lean:62",
+        "lean/OppositeBankVerifier.lean:126",
+        "lean/OpposedSatBankParity.lean:12",
+        "lean/SeparatelyTrimmedSignedBanks.lean:146"
+      ],
+      "vectors": [
+        "lean/PairedReachedSyndromes.lean:15",
+        "lean/ParallelBankSignCosts.lean:33",
+        "lean/ChangingOnePadOnASignedWord.lean:58",
+        "lean/OppositeBankHistogram.lean:100",
+        "lean/NativeMatchingGuardCuts.lean:24"
+      ]
+    },
+    "locally-consistent-pair-products-from-short-signed-star-syndromes": {
+      "archive": [
+        "lean/EliminatingFalseProjectiveTrials.lean:27",
+        "lean/DelayedPrismMoments.lean:17",
+        "lean/HallCutOnInstalledPairs.lean:38",
+        "lean/LocalSATMatchingMaskReads.lean:7",
+        "lean/ExtractVerified.lean:90"
+      ],
+      "graph_hybrid": [
+        "lean/SignedStarPairAudit.lean:51",
+        "lean/SignedStarPairAudit.lean:45",
+        "lean/SignedStarPairAudit.lean:37",
+        "lean/SignedStarPairAudit.lean:47",
+        "lean/SignedStarPairAudit.lean:43"
+      ],
+      "graph_lexical": [
+        "lean/SignedStarPairAudit.lean:51",
+        "lean/SignedStarPairAudit.lean:45",
+        "lean/SignedStarPairAudit.lean:37",
+        "lean/SignedStarPairAudit.lean:47",
+        "lean/SignedStarPairAudit.lean:43"
+      ],
+      "taxonomy": [
+        "lean/SignedStarPairAudit.lean:45",
+        "lean/SignedStarPairAudit.lean:37",
+        "lean/SignedStarPairAudit.lean:47",
+        "lean/SignedStarPairAudit.lean:51",
+        "lean/EliminatingFalseProjectiveTrials.lean:27"
+      ],
+      "taxonomy_vectors": [
+        "lean/SignedStarPairAudit.lean:45",
+        "lean/SignedStarPairAudit.lean:37",
+        "lean/SignedStarPairAudit.lean:47",
+        "lean/SignedStarPairAudit.lean:51",
+        "lean/EliminatingFalseProjectiveTrials.lean:27"
+      ],
+      "vectors": [
+        "lean/ExtractClock.lean:39",
+        "lean/ExtractMachine.lean:152",
+        "lean/WitnessIsolationRank.lean:9",
+        "lean/SignedPhaseProjection.lean:12",
+        "lean/ExtractClock.lean:85"
+      ]
+    },
+    "one-bit-proof-state": {
+      "archive": [
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/WeightedPairPin.lean:76",
+        "lean/FollowingAHighProductInAPinnedClass.lean:15",
+        "lean/EliminatingFalseProjectiveTrials.lean:11"
+      ],
+      "graph_hybrid": [
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/EliminatingFalseProjectiveTrials.lean:11",
+        "lean/AffineTerminalRestrictions.lean:6",
+        "lean/OneColourLiteralSections.lean:26"
+      ],
+      "graph_lexical": [
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/OneColourLiteralSections.lean:26",
+        "lean/EliminatingFalseProjectiveTrials.lean:11",
+        "lean/AffineTerminalRestrictions.lean:6"
+      ],
+      "taxonomy": [
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/WeightedPairPin.lean:76",
+        "lean/GuardedRATSupport.lean:60",
+        "lean/OneColourLiteralSections.lean:26"
+      ],
+      "taxonomy_vectors": [
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/PaddedMatchingGuardDecision.lean:20",
+        "lean/WeightedPairPin.lean:76",
+        "lean/GuardedRATSupport.lean:60",
+        "lean/OneColourLiteralSections.lean:26"
+      ],
+      "vectors": [
+        "lean/PaddedMatchingGuardDecision.lean:26",
+        "lean/ReadingTheLastTrial.lean:8",
+        "lean/ChoosingAmongFullSites.lean:23",
+        "lean/FiveHallVotes.lean:33",
+        "lean/ExtractTrials.lean:69"
+      ]
+    },
+    "one-random-binary-hash-of-a-paired-projective-score": {
+      "archive": [
+        "lean/LinkedPrefixRank.lean:62",
+        "lean/WholeParityWord.lean:10",
+        "lean/FiveHallVotes.lean:33",
+        "lean/IndependentBlockSum.lean:61",
+        "lean/MaskOrientations.lean:24"
+      ],
+      "graph_hybrid": [
+        "lean/LinkedPrefixRank.lean:62",
+        "lean/JointAdviceMaskPairs.lean:16",
+        "lean/UnmaskingTheEightClauses.lean:27",
+        "lean/UnmaskingTheEightClauses.lean:55",
+        "lean/UnmaskingTheEightClauses.lean:60"
+      ],
+      "graph_lexical": [
+        "lean/LinkedPrefixRank.lean:62",
+        "lean/JointAdviceMaskPairs.lean:16",
+        "lean/UnmaskingTheEightClauses.lean:27",
+        "lean/UnmaskingTheEightClauses.lean:55",
+        "lean/UnmaskingTheEightClauses.lean:60"
+      ],
+      "taxonomy": [
+        "lean/EliminatingFalseProjectiveTrials.lean:9",
+        "lean/EliminatingFalseProjectiveTrials.lean:11",
+        "lean/LinkedPrefixRank.lean:62",
+        "lean/IndependentBlockSum.lean:61",
+        "lean/EliminatingFalseProjectiveTrials.lean:27"
+      ],
+      "taxonomy_vectors": [
+        "lean/EliminatingFalseProjectiveTrials.lean:9",
+        "lean/FoldedSupportPointCollision.lean:18",
+        "lean/EliminatingFalseProjectiveTrials.lean:11",
+        "lean/LinkedPrefixRank.lean:62",
+        "lean/IndependentBlockSum.lean:61"
+      ],
+      "vectors": [
+        "lean/ThreeCopiesOfAnAmplitude.lean:33",
+        "lean/FreezingSymmetricPairTables.lean:25",
+        "lean/ReadingBothInputsAtTheLastGate.lean:110",
+        "lean/ThreeDeviceSignatureSeparation.lean:93",
+        "lean/TransverseParityReadout.lean:29"
+      ]
+    },
+    "open-current-excursions-and-signed-parity-records-on-the-real-prefix-path": {
+      "archive": [
+        "lean/SlackDemandPivot.lean:39",
+        "lean/PrismAttachedPath.lean:80",
+        "lean/TwoSignedPublicAnswerLists.lean:24",
+        "lean/PayingForEarlyRepliesOnEveryQuestion.lean:52",
+        "lean/RetainingThePositiveCoordinatesAfterChoosingEquations.lean:51"
+      ],
+      "graph_hybrid": [
+        "lean/SlackDemandPivot.lean:39",
+        "lean/PartialSignedCurrentReports.lean:20",
+        "lean/StarCurrentCrossoverVariance.lean:22",
+        "lean/ConnectedMeasuredSATBands.lean:51",
+        "lean/PrimeMarginalTransfer.lean:19"
+      ],
+      "graph_lexical": [
+        "lean/SlackDemandPivot.lean:39",
+        "lean/PartialSignedCurrentReports.lean:20",
+        "lean/StarCurrentCrossoverVariance.lean:22",
+        "lean/ConnectedMeasuredSATBands.lean:51",
+        "lean/PrimeMarginalTransfer.lean:19"
+      ],
+      "taxonomy": [
+        "lean/SlackDemandPivot.lean:39",
+        "lean/PartialSignedCurrentReports.lean:20",
+        "lean/DenseStarThermalParity.lean:5",
+        "lean/FreeGatesInTheMatchingCompiler.lean:21",
+        "lean/PrismAttachedPath.lean:80"
+      ],
+      "taxonomy_vectors": [
+        "lean/PartialSignedCurrentReports.lean:20",
+        "lean/DenseStarThermalParity.lean:5",
+        "lean/SlackDemandPivot.lean:39",
+        "lean/FreeGatesInTheMatchingCompiler.lean:21",
+        "lean/ThreeDeviceSignatureSeparation.lean:70"
+      ],
+      "vectors": [
+        "lean/PartialSignedCurrentReports.lean:20",
+        "lean/SignedStarBasisDistance.lean:8",
+        "lean/ExtractDigits.lean:81",
+        "lean/InstalledAugmentingPathCertificates.lean:45",
+        "lean/RequiredPrismTriangles.lean:38"
+      ]
+    },
+    "placing-dual-row-basis-residuals-in-distinct-compact-components": {
+      "archive": [
+        "lean/AdaptiveOracleCertificates.lean:52",
+        "lean/CountingActualRowsAtASplitOfTheRememberedAnswers.lean:46",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:6",
+        "lean/FiveRowSignedReindexing.lean:31",
+        "lean/BoundedVacancyCensus.lean:10"
+      ],
+      "graph_hybrid": [
+        "lean/ShortParityCorners.lean:39",
+        "lean/ShortParityCorners.lean:26",
+        "lean/DispersedOddRowLoss.lean:28",
+        "lean/DispersedOddRowLoss.lean:7",
+        "lean/DispersedOddRowLoss.lean:14"
+      ],
+      "graph_lexical": [
+        "lean/ShortParityCorners.lean:39",
+        "lean/ShortParityCorners.lean:26",
+        "lean/DispersedOddRowLoss.lean:28",
+        "lean/DispersedOddRowLoss.lean:7",
+        "lean/DispersedOddRowLoss.lean:14"
+      ],
+      "taxonomy": [
+        "lean/DispersedOddRowLoss.lean:7",
+        "lean/DispersedOddRowLoss.lean:12",
+        "lean/DispersedOddRowLoss.lean:13",
+        "lean/DispersedOddRowLoss.lean:26",
+        "lean/DispersedOddRowLoss.lean:14"
+      ],
+      "taxonomy_vectors": [
+        "lean/DispersedOddRowLoss.lean:7",
+        "lean/DispersedOddRowLoss.lean:12",
+        "lean/ShortParityCorners.lean:39",
+        "lean/FiniteAffineProjectionFourier.lean:42",
+        "lean/DispersedOddRowLoss.lean:13"
+      ],
+      "vectors": [
+        "lean/ParityTrade.lean:25",
+        "lean/ShortParityCorners.lean:58",
+        "lean/AlignedPairedPrismShell.lean:55",
+        "lean/ForwardPhasePartnerCorrelation.lean:27",
+        "lean/OddBlockInTheThreeCopyAssignment.lean:19"
+      ]
+    },
+    "realizing-matched-compact-component-covers-with-a-global-verifier-word": {
+      "archive": [
+        "lean/ConnectedMeasuredSATBands.lean:39",
+        "lean/AdaptiveOracleCertificates.lean:221",
+        "lean/FourSiteForcedSigns.lean:20",
+        "lean/MeasuredCoverChoice.lean:14",
+        "lean/CenteredSelector.lean:34"
+      ],
+      "graph_hybrid": [
+        "lean/WholeComponentForestLaws.lean:43",
+        "lean/SignedCompactCoverCounts.lean:7",
+        "lean/SignedCompactCoverCounts.lean:38",
+        "lean/SignedCompactCoverCounts.lean:55",
+        "lean/SignedCompactCoverCounts.lean:40"
+      ],
+      "graph_lexical": [
+        "lean/WholeComponentForestLaws.lean:43",
+        "lean/SignedCompactCoverCounts.lean:7",
+        "lean/SignedCompactCoverCounts.lean:38",
+        "lean/SignedCompactCoverCounts.lean:55",
+        "lean/SignedCompactCoverCounts.lean:40"
+      ],
+      "taxonomy": [
+        "lean/ConnectedMeasuredSATBands.lean:39",
+        "lean/SignedCompactCoverCounts.lean:7",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/WholeComponentForestLaws.lean:13",
+        "lean/SignedCompactCoverCounts.lean:38"
+      ],
+      "taxonomy_vectors": [
+        "lean/ConnectedMeasuredSATBands.lean:39",
+        "lean/SignedCompactCoverCounts.lean:7",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/WholeComponentForestLaws.lean:13",
+        "lean/SignedCompactCoverCounts.lean:38"
+      ],
+      "vectors": [
+        "lean/BinaryPathNativePassage.lean:25",
+        "lean/SparseParityAccess.lean:9",
+        "lean/HiddenInputFibres.lean:51",
+        "lean/SparseParitiesAtTheChosenEntry.lean:19",
+        "lean/SupportBudgetExample.lean:149"
+      ]
+    },
+    "recovering-permanents-from-random-scores-on-paired-exact-cover-prints": {
+      "archive": [
+        "lean/MaskOrientations.lean:24",
+        "lean/PrivateMatchingEmbedding.lean:37",
+        "lean/OldLossMomentTransfer.lean:115",
+        "lean/TwoSparePools.lean:6",
+        "lean/SignedDeterminantBlockCover.lean:115"
+      ],
+      "graph_hybrid": [
+        "lean/SignedDeterminantBlockCover.lean:115",
+        "lean/EliminatingFalseProjectiveTrials.lean:9",
+        "lean/MaskOrientations.lean:24",
+        "lean/EliminatingFalseProjectiveTrials.lean:15",
+        "lean/EliminatingFalseProjectiveTrials.lean:11"
+      ],
+      "graph_lexical": [
+        "lean/SignedDeterminantBlockCover.lean:115",
+        "lean/EliminatingFalseProjectiveTrials.lean:9",
+        "lean/MaskOrientations.lean:24",
+        "lean/EliminatingFalseProjectiveTrials.lean:15",
+        "lean/EliminatingFalseProjectiveTrials.lean:11"
+      ],
+      "taxonomy": [
+        "lean/EliminatingFalseProjectiveTrials.lean:9",
+        "lean/MaskOrientations.lean:24",
+        "lean/EliminatingFalseProjectiveTrials.lean:27",
+        "lean/EliminatingFalseProjectiveTrials.lean:11",
+        "lean/SignedDeterminantBlockCover.lean:115"
+      ],
+      "taxonomy_vectors": [
+        "lean/PrivateMatchingEmbedding.lean:37",
+        "lean/EliminatingFalseProjectiveTrials.lean:9",
+        "lean/MaskOrientations.lean:24",
+        "lean/EliminatingFalseProjectiveTrials.lean:27",
+        "lean/EliminatingFalseProjectiveTrials.lean:11"
+      ],
+      "vectors": [
+        "lean/SignedMomentDefaults.lean:74",
+        "lean/SurvivingPairLabels.lean:92",
+        "lean/PaddedMatchingGuardDecision.lean:10",
+        "lean/PairedSignedStarPhase.lean:11",
+        "lean/HiddenColorParityQueries.lean:53"
+      ]
+    },
+    "removing-shared-negations-on-the-total-bipartite-matching-function": {
+      "archive": [
+        "lean/PauliBankPackedNumbers.lean:61",
+        "lean/InstalledAugmentingPathCertificates.lean:45",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:12",
+        "lean/PayingForImportedHoleRows.lean:50",
+        "lean/SignedCompactCoverCounts.lean:29"
+      ],
+      "graph_hybrid": [
+        "lean/SignedCompactCoverCounts.lean:29",
+        "lean/BalancedStarBanks.lean:74",
+        "lean/FreeGatesInTheMatchingCompiler.lean:32",
+        "lean/ResamplingOneExposedHit.lean:19",
+        "lean/SharedSlotCapacity.lean:45"
+      ],
+      "graph_lexical": [
+        "lean/SignedCompactCoverCounts.lean:29",
+        "lean/BalancedStarBanks.lean:74",
+        "lean/FreeGatesInTheMatchingCompiler.lean:32",
+        "lean/ResamplingOneExposedHit.lean:19",
+        "lean/SharedSlotCapacity.lean:45"
+      ],
+      "taxonomy": [
+        "lean/FreeGatesInTheMatchingCompiler.lean:32",
+        "lean/PayingForImportedHoleRows.lean:50",
+        "lean/SignedCompactCoverCounts.lean:29",
+        "lean/PauliBankPackedNumbers.lean:61",
+        "lean/BalancedStarBanks.lean:74"
+      ],
+      "taxonomy_vectors": [
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/FreeGatesInTheMatchingCompiler.lean:32",
+        "lean/PayingForImportedHoleRows.lean:50",
+        "lean/SignedCompactCoverCounts.lean:29",
+        "lean/PauliBankPackedNumbers.lean:61"
+      ],
+      "vectors": [
+        "lean/FoldedSupportPointCollision.lean:35",
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/BipartitePrismCopy.lean:12",
+        "lean/WholeComponentClosure.lean:9",
+        "lean/BipartitePrismCopy.lean:16"
+      ]
+    },
+    "sampling-a-mostly-inactive-matching-guard-on-arbitrary-sat-topology": {
+      "archive": [
+        "lean/RobustLiteralClauseTilt.lean:60",
+        "lean/PauliSocketThirtyFive.lean:59",
+        "lean/MeasuredPlanarOrnamentCodes.lean:116",
+        "lean/InactiveGuardCompletion.lean:25",
+        "lean/RobustLiteralClauseTilt.lean:171"
+      ],
+      "graph_hybrid": [
+        "lean/InactiveGuardDegreeScale.lean:12",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/InactiveGuardCompletion.lean:25",
+        "lean/InactiveGuardDegreeScale.lean:20",
+        "lean/InactiveGuardCompletion.lean:21"
+      ],
+      "graph_lexical": [
+        "lean/InactiveGuardDegreeScale.lean:12",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/InactiveGuardCompletion.lean:25",
+        "lean/InactiveGuardDegreeScale.lean:20",
+        "lean/InactiveGuardCompletion.lean:21"
+      ],
+      "taxonomy": [
+        "lean/InactiveGuardDegreeScale.lean:12",
+        "lean/InactiveGuardCompletion.lean:25",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/InactiveGuardDegreeScale.lean:6"
+      ],
+      "taxonomy_vectors": [
+        "lean/InactiveGuardCompletion.lean:25",
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/InactiveGuardDegreeScale.lean:12",
+        "lean/InactiveGuardCompletion.lean:13",
+        "lean/InactiveGuardDegreeScale.lean:6"
+      ],
+      "vectors": [
+        "lean/SeparateTripleMarginals.lean:5",
+        "lean/ExtractDigits.lean:87",
+        "lean/DenseSignedSATRowCounts.lean:27",
+        "lean/PairedSignedStarPhase.lean:15",
+        "lean/InactiveGuardCompletion.lean:25"
+      ]
+    },
+    "selecting-at-most-one-even-row-per-compact-exterior-component": {
+      "archive": [
+        "lean/NativePassageFromMeasuredCoverLanes.lean:12",
+        "lean/RefereeAngleEdges.lean:58",
+        "lean/SerialPrismBranch.lean:21",
+        "lean/AvoidingHolesInHallSupportRectangles.lean:22",
+        "lean/PlantedListTransfer.lean:37"
+      ],
+      "graph_hybrid": [
+        "lean/DispersedOddRowLoss.lean:38",
+        "lean/SignedCompactCoverCounts.lean:29",
+        "lean/DispersedOddRowLoss.lean:14",
+        "lean/EvenCornerFiberPrice.lean:32",
+        "lean/RobustOrdinaryMean.lean:267"
+      ],
+      "graph_lexical": [
+        "lean/DispersedOddRowLoss.lean:38",
+        "lean/SignedCompactCoverCounts.lean:29",
+        "lean/DispersedOddRowLoss.lean:14",
+        "lean/EvenCornerFiberPrice.lean:32",
+        "lean/RobustOrdinaryMean.lean:267"
+      ],
+      "taxonomy": [
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:12",
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/RobustOrdinaryMean.lean:267",
+        "lean/FiveRowOrdinaryMean.lean:115"
+      ],
+      "taxonomy_vectors": [
+        "lean/RefereeAngleEdges.lean:58",
+        "lean/InactiveGuardCompletion.lean:17",
+        "lean/NativePassageFromMeasuredCoverLanes.lean:12",
+        "lean/FixedMatchingGateCopies.lean:7",
+        "lean/RobustOrdinaryMean.lean:267"
+      ],
+      "vectors": [
+        "lean/ParityTrade.lean:33",
+        "lean/SupportBudgetBypass.lean:216",
+        "lean/ParityTrade.lean:25",
+        "lean/ParityTrade.lean:97",
+        "lean/PauliSocketCenterResidual.lean:99"
+      ]
+    },
+    "summing-the-free-and-and-filler-gates-of-the-inactive-sat-compiler": {
+      "archive": [
+        "lean/ActivatingOneRowOfTheHistory.lean:136",
+        "lean/SafeFindFiled.lean:24",
+        "lean/OneMissingFormAtThePair.lean:25",
+        "lean/HiddenSlotsInTheSignedAddressTest.lean:9",
+        "lean/FoldedFourResidueRounding.lean:6"
+      ],
+      "graph_hybrid": [
+        "lean/FreeGatesInTheMatchingCompiler.lean:32",
+        "lean/InactiveGuardDegreeScale.lean:35",
+        "lean/FreeGatesInTheMatchingCompiler.lean:8",
+        "lean/FreeGatesInTheMatchingCompiler.lean:6",
+        "lean/FreeGatesInTheMatchingCompiler.lean:7"
+      ],
+      "graph_lexical": [
+        "lean/FreeGatesInTheMatchingCompiler.lean:32",
+        "lean/InactiveGuardDegreeScale.lean:35",
+        "lean/FreeGatesInTheMatchingCompiler.lean:8",
+        "lean/FreeGatesInTheMatchingCompiler.lean:6",
+        "lean/FreeGatesInTheMatchingCompiler.lean:7"
+      ],
+      "taxonomy": [
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/ActivatingOneRowOfTheHistory.lean:136",
+        "lean/FreeGatesInTheMatchingCompiler.lean:32",
+        "lean/InactiveGuardDegreeScale.lean:35",
+        "lean/RecoveringGuardIncidences.lean:11"
+      ],
+      "taxonomy_vectors": [
+        "lean/RecoveringGuardIncidences.lean:11",
+        "lean/FoldedFourResidueRounding.lean:6",
+        "lean/ActivatingOneRowOfTheHistory.lean:136",
+        "lean/FreeGatesInTheMatchingCompiler.lean:32",
+        "lean/FiveRowLoss.lean:136"
+      ],
+      "vectors": [
+        "lean/ExtractDigits.lean:81",
+        "lean/EvenOutputStarCarry.lean:13",
+        "lean/ExtractDigits.lean:87",
+        "lean/PairedSignedStarPhase.lean:15",
+        "lean/EvenOutputStarCarry.lean:10"
+      ]
+    }
+  },
+  "top5": {
+    "archive": {
+      "direct": 3,
+      "handoff_file": 9,
+      "near_miss": 1
+    },
+    "graph_hybrid": {
+      "direct": 3,
+      "handoff_file": 24,
+      "near_miss": 1
+    },
+    "graph_lexical": {
+      "direct": 3,
+      "handoff_file": 24,
+      "near_miss": 1
+    },
+    "taxonomy": {
+      "direct": 3,
+      "handoff_file": 26,
+      "near_miss": 1
+    },
+    "taxonomy_vectors": {
+      "direct": 3,
+      "handoff_file": 26,
+      "near_miss": 1
+    },
+    "vectors": {
+      "direct": 2,
+      "handoff_file": 10,
+      "near_miss": 1
+    }
+  }
+}

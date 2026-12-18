@@ -4,6 +4,8 @@ This project is an experiment on how to scale up automated research beyond a sin
 
 Explore the [research dashboard](https://amcnamara.github.io/__research/) to follow research decisions, results, and their supporting evidence. If you're navigating GitHub's file viewer some very long files exceed the preview limit and are further broken down [here](graph/math/README.md).
 
+Query the [research graph](graph/knowledge/README.md) by hypothesis, resource budget, accessible information, proof status or source. It links project records with public Lean declarations and literature.
+
 Browse the mathematics [result catalogue](CONTENTS.md). It includes historical proofs, unsuccessful attempts, experiments, and Lean sources.
 
 ## Team

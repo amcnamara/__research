@@ -40,7 +40,13 @@ def read_model(page):
 
 def publication_only(paths):
     paths = set(paths)
-    publication = {p for p in paths if p in PUBLICATION_FILES or p.startswith(("catalogue/", "metrics/search-checkpoints/"))
+    # Only allow the companion guides when a knowledge-index change is present.
+    ontology = {p for p in paths if p.startswith("graph/knowledge/") or p in
+                {"graph/ontology.py", "graph/evaluate_ontology.py", "graph/test_ontology.py"}}
+    if ontology:
+        paths -= {".gitignore", "skills/supervisor/SKILL.md", "skills/researcher/SKILL.md"}
+        paths = {p for p in paths if not p.startswith("graph/math/")}
+    publication = ontology | {p for p in paths if p in PUBLICATION_FILES or p.startswith(("catalogue/", "metrics/search-checkpoints/"))
                    or p in {"CONTENTS.md", "graph/result_catalogue.py", "graph/search_archive.py"}}
     return bool(publication) and paths <= publication | PUBLICATION_GUIDES
 

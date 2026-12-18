@@ -1,0 +1,58 @@
+{
+  "mathlib419": {
+    "repo": "leanprover-community/mathlib4",
+    "rev": "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+  },
+  "lean419": {
+    "repo": "leanprover/lean4",
+    "rev": "6caaee842e9495688c1567e78c0e68dbb96942aa"
+  },
+  "mathlib": {
+    "repo": "leanprover-community/mathlib4",
+    "rev": "71d22a95c451d6336223710af0b783dc0d68bab9"
+  },
+  "cslib": {
+    "repo": "leanprover/cslib",
+    "rev": "8279282593a9c0903f6632ff173309b06808747f"
+  },
+  "frontier": {
+    "repo": "cslib-community/cslib-frontier",
+    "rev": "5e232e88820c060d511553d42682003091bc816a"
+  },
+  "physlib": {
+    "repo": "leanprover-community/physlib",
+    "rev": "03270954a7a16e80d0dbfba187a356c941bddad2"
+  },
+  "formal-conjectures": {
+    "repo": "google-deepmind/formal-conjectures",
+    "rev": "ab19f3554207e4f84b180ad37f8c43d42cb78236"
+  },
+  "paperlib": {
+    "repo": "google-deepmind/formal-papers",
+    "rev": "6fbdced1be1cb1154052f19f5ca64052e32dc819"
+  },
+  "openai": {
+    "repo": "openai/math",
+    "rev": "d8a83e95f2784780115951f4e26343f0de305676"
+  },
+  "anthropic": {
+    "repo": "anthropics/formal-math",
+    "rev": "6bb031d7ecd6f25331359cd20e5d4333f389da9b"
+  },
+  "pfr": {
+    "repo": "teorth/pfr",
+    "rev": "f494b1178185ae80757f60a08276e1b2fbdbc66f"
+  },
+  "cook-levin": {
+    "repo": "starpos/lean-np-complete",
+    "rev": "72a959ca6179763ede06f869588fc400b659fc32"
+  },
+  "qit": {
+    "repo": "QuAIR/Lean-QIT",
+    "rev": "8a931d4bda61ba503cfc0728704cfef5dedf2cff"
+  },
+  "batteries": {
+    "repo": "leanprover-community/batteries",
+    "rev": "8002ef06ee5effdaac88429206cffe6a99bd5bfc"
+  }
+}

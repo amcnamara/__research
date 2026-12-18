@@ -1,0 +1,5 @@
+{
+ "10.1016/0022-0000(88)90037-0":{"doi":"10.1016/0022-0000(88)90003-7","source":"https://www.sciencedirect.com/science/article/pii/0022000088900037","work":"Raghavan, probabilistic construction of deterministic algorithms"},
+ "10.1016/0304-3975(92)90015-a":{"doi":"10.1016/0304-3975(92)90234-7","source":"https://www.sciencedirect.com/science/article/pii/0304397592902347","work":"Dagum and Luby, approximating the permanent of graphs with large factors"},
+ "10.1007/s00037-021-00201-y":{"doi":"10.1007/s00037-020-00201-y","source":"https://doi.org/10.1007/s00037-020-00201-y","work":"de Rezende, Meir, Nordström and Robere, Nullstellensatz size-degree trade-offs"}
+}

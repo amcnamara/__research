@@ -1,0 +1,94 @@
+[
+  {
+    "id":"GAP","title":"Exceed the sufficient constant on every genuine pair",
+    "statement":"For a fixed rational c > 0 and fixed support bound h, attain the sufficient multiplier B(c,h) of sqrt(k) m^(-c) above half. The numerical optimum is unknown.",
+    "source":"metrics/2026-12-17-rp-gap.md#the-exact-comparison",
+    "status":"open","role":"produces",
+    "quantifiers":["exists one sampler","every sufficiently large member of the generated family","over the sampler tape"],
+    "model":["classical","randomized"],"resources":["polynomial time and random bits including off promise","constant correction support"],
+    "access":["public","signed-clauses","unknown-layout","auxiliary-positions"],"uniformity":["uniform"],
+    "distribution":"actual pair of satisfying words","output":"corrected separating parity",
+    "links":[["addresses","claim:BIAS","Intermediate comparison. Does not discharge the full BIAS claim."]]
+  },
+  {
+    "id":"CALIBRATED","title":"Attainable multiplier on the signed power family",
+    "statement":"The public check yields the smaller multiplier a(c). The equal order of growth alone leaves the larger guarantee open.",
+    "source":"branches/one-public-parity-law-with-equal-gain-at-every-legal-address.md",
+    "status":"argued","role":"produces","quantifiers":["fixed rational c > 0","every legal address in the checked family"],
+    "model":["randomized","classical"],"resources":["polynomial time","a(c) sqrt(k) m^(-c) excess"],
+    "access":["public","signed-clauses"],"uniformity":["uniform"],"output":"ordinary parity",
+    "links":[["compares","result:GAP","Same scale. Insufficient known multiplier."]]
+  },
+  {
+    "id":"SCORE","title":"Supply a signed residual against the matched address",
+    "statement":"Give a computable bounded score with a known inverse-polynomial signed difference between the true address and the matched independent substitute, charging all outcomes.",
+    "source":"metrics/2026-12-17-rp-gap.md#a-direct-test-for-progress",
+    "status":"open","role":"produces","quantifiers":["exists one score and bound","every sufficiently large uniquely satisfiable old source","mean over generator and reader tape"],
+    "model":["classical","randomized"],"resources":["polynomial time","inverse-polynomial signed excess"],
+    "access":["public","proposed-address","generator-data","no-witness"],"uniformity":["uniform"],
+    "distribution":"same print with actual or substituted reading","output":"signed score",
+    "links":[["compares","result:GAP","An alternative sufficient target. Equal gains in both experiments cancel."]]
+  },
+  {
+    "id":"SHIFT","title":"Recover the old word by simultaneous shifts",
+    "statement":"With the required signal, correlated shifts give a quarter of the signed difference at the true guesses with eligibility correction. A computable score without reservations gives half. Decoding still costs polynomial time.",
+    "source":"branches/recovering-the-old-word-from-shifted-address-pairs.md",
+    "status":"conditional","role":"consumes","quantifiers":["given the computable residual","all SAT inputs","never accept a NO"],
+    "model":["classical","randomized"],"resources":["worst-case polynomial time","all guesses and decoding charged"],
+    "access":["callable-score","generator-data"],"uniformity":["uniform"],"output":"verified witness",
+    "links":[["requires","result:SCORE","This scalar route needs the missing signal. The note separately treats observable labels."],["tested_by","experiments/recovering_a_parity_from_shifted_address_pairs.py","Finite controls only."]]
+  },
+  {
+    "id":"WINDOW","title":"Overlapping windows with supplied layout",
+    "statement":"One common translation on overlapping products. The two replayed signs gave 27/32 against 9/16. Recovering arbitrary layouts is open.",
+    "source":"branches/a-common-translate-of-the-genuine-window-positions.md",
+    "status":"restricted","role":"produces","quantifiers":["overlapping window family","fixed switch input","average over the common translation"],
+    "model":["randomized","classical"],"resources":["degree r minus one per switch test","finite scores on two replays"],
+    "access":["supplied-layout","switch-products"],"uniformity":["not-specified"],"output":"restricted score",
+    "links":[["compares","result:SCORE","Arbitrary old sources have no supplied window representation."]]
+  },
+  {
+    "id":"RELABEL","title":"Information without a signed gain",
+    "statement":"Reversible relabeling preserves the information prices but zeros both signed means on each pair. Information cost alone does not select the correct orientation.",
+    "source":"branches/which-information-in-a-parity-report-changes-the-genuine-score.md",
+    "status":"counterexample","role":"obstruction","quantifiers":["fixed c=1","banks fixed before report","each pair individually"],
+    "model":["information-theoretic"],"resources":["constant correction support"],"access":["public","signed-clauses"],"uniformity":["not-specified"],"output":"counterexample to sufficiency",
+    "links":[["compares","result:SCORE","Blocks inference from information alone. Does not rule out direct search."]]
+  },
+  {
+    "id":"FORMAL","title":"Ceiling for one law serving all formal readings",
+    "statement":"A simultaneous guarantee on the surviving formal readings has a ceiling. The true pair alone can use the original clauses to distinguish readings.",
+    "source":"branches/when-one-parity-law-has-to-serve-all-the-surviving-addresses.md",
+    "status":"restricted","role":"obstruction","quantifiers":["one law","all surviving formal readings on the same print"],
+    "model":["randomized"],"resources":["bounded correction support"],"access":["formal-readings"],"uniformity":["not-specified"],"output":"upper bound",
+    "links":[["compares","result:GAP","Different quantifiers. A formal reading can violate the old constraints."]]
+  },
+  {
+    "id":"HIT","title":"Faragó 2020, Theorem 1 on selecting a hit",
+    "statement":"Withdrawn claim. Conditioning on a hit can change the distribution after selection.",
+    "source":"https://arxiv.org/abs/2008.00601v2","status":"withdrawn","role":"obstruction",
+    "quantifiers":["claimed for all inputs satisfying the hit hypothesis"],"model":["randomized"],
+    "resources":["not-specified"],"access":["samples"],"uniformity":["not-specified"],"output":"claimed conditional law",
+    "links":[["cites","arxiv:2008.00601","Theorem 1 of v1, withdrawal in v2."],["contradicted_by","result:PERES","The author cites a counterexample to Theorem 1."]]
+  },
+  {
+    "id":"PERES","title":"Peres counterexample to selection after a hit",
+    "statement":"The conditional target and selected marginal differ in the reported three-symbol example.",
+    "source":"https://cstheory.stackexchange.com/questions/47337/implications-of-proving-np-rp-on-complexity-theory","status":"reported counterexample","role":"obstruction",
+    "quantifiers":["one sequence of examples"],"model":["randomized"],"resources":["limiting marginal"],"access":["samples"],"uniformity":["not-specified"],"output":"counterexample"
+  },
+  {
+    "id":"MATCH","title":"Faragó 2023, collective sampling product law",
+    "statement":"Disputed Theorem 1. Distinguish the existence of a perfect hit matching from independence after uniform selection.",
+    "source":"https://arxiv.org/abs/2312.11838v1","status":"disputed","role":"obstruction",
+    "quantifiers":["claimed for independent rows subject to the hit assumptions"],"model":["randomized"],
+    "resources":["not-specified"],"access":["matrix","matching"],"uniformity":["not-specified"],"output":"claimed product distribution",
+    "links":[["cites","arxiv:2312.11838","Separate from the withdrawn 2020 article."],["contradicted_by","result:GAITONDE","Reported objection to the stated product-law interpretation."],["compares","result:HIT","Selection can introduce bias."]]
+  },
+  {
+    "id":"GAITONDE","title":"Gaitonde objection to factorization after matching",
+    "statement":"Compare the selected joint law with the target product measure under the independent-row assumptions.",
+    "source":"https://cstheory.stackexchange.com/a/53725","status":"reported counterexample","role":"obstruction",
+    "quantifiers":["a proposed counterexample under the stated interpretation"],"model":["randomized"],"resources":["not-specified"],"access":["matrix","matching"],"uniformity":["not-specified"],"output":"counterexample"
+  }
+]

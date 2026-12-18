@@ -1,1 +1,4 @@
 __pycache__/
+
+# Rebuildable research indexes, source archives and local vector model
+/.research-cache/

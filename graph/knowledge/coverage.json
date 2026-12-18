@@ -1,0 +1,291 @@
+{
+  "local": {
+    "nodes": {
+      "case": 450,
+      "claim": 18,
+      "commit": 12561,
+      "decision": 2871,
+      "direction": 13,
+      "event": 12323,
+      "experiment": 6288,
+      "family": 2245,
+      "goal": 4,
+      "lean": 51065,
+      "module": 4052,
+      "note": 3854,
+      "passage": 2380,
+      "reference": 2871,
+      "report": 21,
+      "result": 11,
+      "revision": 23865,
+      "route": 10,
+      "section": 26207,
+      "ticket": 1882
+    },
+    "edges": {
+      "addresses": 445,
+      "alternative_for": 10,
+      "changed": 25021,
+      "cites": 8235,
+      "compares": 10,
+      "contradicted_by": 2,
+      "corrects": 3,
+      "declared_in": 51065,
+      "derived_from": 1,
+      "documents": 7,
+      "imports": 2528,
+      "member_of": 19895,
+      "part_of": 38530,
+      "references": 71732,
+      "related": 2394,
+      "reports": 8,
+      "requires": 20,
+      "reviews": 286,
+      "revision_of": 23787,
+      "tested_by": 1,
+      "under": 26736,
+      "uses": 3,
+      "verified_by": 4
+    },
+    "digest": "d777711b3d0d0ae9fd189983f8e88921f74ff1d9570a33461658aa7a4de6c53b",
+    "through": "a74cc7a1e83512d1c6dfd63b796e1e3faa34c0aa",
+    "catalogue": 19895,
+    "board": {
+      "events": 12323,
+      "tickets": 1882
+    },
+    "pinned_sources": 8678,
+    "fresh": true,
+    "doi_citations": 533,
+    "papers_citations": 1126,
+    "lib-mathlib419_citations": 197
+  },
+  "doi": {
+    "nodes": {
+      "paper": 3441,
+      "reference": 3
+    },
+    "edges": {
+      "references": 8
+    },
+    "digest": "a73a4136909e7ae5e7220fa468b7958809ba9d78dbea2e32006fa49695b22a9f"
+  },
+  "lib-anthropic": {
+    "nodes": {
+      "lean": 121120,
+      "library": 1,
+      "module": 6480
+    },
+    "edges": {
+      "declared_in": 121120,
+      "part_of": 6480
+    },
+    "digest": "cb328b514281ebda4474e65b279ef1793e78905ab39ca946f8e9db4ad68323f7",
+    "repo": "anthropics/formal-math",
+    "rev": "6bb031d7ecd6f25331359cd20e5d4333f389da9b"
+  },
+  "lib-batteries": {
+    "nodes": {
+      "lean": 3412,
+      "library": 1,
+      "module": 297
+    },
+    "edges": {
+      "declared_in": 3412,
+      "part_of": 297
+    },
+    "digest": "18b061f4e4b5cf9469e32269b91d14fab20d6cf0a8ad62eb5e83bd17ac75cbfe",
+    "repo": "leanprover-community/batteries",
+    "rev": "8002ef06ee5effdaac88429206cffe6a99bd5bfc"
+  },
+  "lib-cook-levin": {
+    "nodes": {
+      "lean": 7522,
+      "library": 1,
+      "module": 505
+    },
+    "edges": {
+      "declared_in": 7522,
+      "part_of": 505
+    },
+    "digest": "b31a1faee64b9c749b18b397b9632ccbdfbfbb2ae75902ae97e2402fe8eaf9fd",
+    "repo": "starpos/lean-np-complete",
+    "rev": "72a959ca6179763ede06f869588fc400b659fc32"
+  },
+  "lib-cslib": {
+    "nodes": {
+      "lean": 6019,
+      "library": 1,
+      "module": 401
+    },
+    "edges": {
+      "declared_in": 6019,
+      "part_of": 401
+    },
+    "digest": "d6a626445d1d7d5d6ffba32685362ec9aa1a0c34afcc32fe334a0275adca1db8",
+    "repo": "leanprover/cslib",
+    "rev": "8279282593a9c0903f6632ff173309b06808747f"
+  },
+  "lib-formal-conjectures": {
+    "nodes": {
+      "lean": 17624,
+      "library": 1,
+      "module": 2598
+    },
+    "edges": {
+      "declared_in": 17624,
+      "part_of": 2598
+    },
+    "digest": "de549a73d485a2b727eeab5d97fc037be887a02bad6ddad7c2ea340bb4f8aaae",
+    "repo": "google-deepmind/formal-conjectures",
+    "rev": "ab19f3554207e4f84b180ad37f8c43d42cb78236"
+  },
+  "lib-frontier": {
+    "nodes": {
+      "lean": 468426,
+      "library": 1,
+      "module": 22386
+    },
+    "edges": {
+      "declared_in": 468426,
+      "part_of": 22386
+    },
+    "digest": "13a0233b8c947fab7a8db52e1136b7b512e55c8136e3ce2c65d1af00285cb7b8",
+    "repo": "cslib-community/cslib-frontier",
+    "rev": "5e232e88820c060d511553d42682003091bc816a"
+  },
+  "lib-lean419": {
+    "nodes": {
+      "lean": 59924,
+      "library": 1,
+      "module": 4391
+    },
+    "edges": {
+      "declared_in": 59924,
+      "part_of": 4391
+    },
+    "digest": "3bb5d0cd3654851865c19bc774111a6778cb1ea70fac3808649520b1ae6cb07f",
+    "repo": "leanprover/lean4",
+    "rev": "6caaee842e9495688c1567e78c0e68dbb96942aa"
+  },
+  "lib-mathlib": {
+    "nodes": {
+      "lean": 251402,
+      "library": 1,
+      "module": 9428
+    },
+    "edges": {
+      "declared_in": 251402,
+      "part_of": 9428
+    },
+    "digest": "d0d36e01f2212d9500a495c3507401e4c8496605f2cd96d46eda40ad740b6dfc",
+    "repo": "leanprover-community/mathlib4",
+    "rev": "71d22a95c451d6336223710af0b783dc0d68bab9"
+  },
+  "lib-mathlib419": {
+    "nodes": {
+      "lean": 192136,
+      "library": 1,
+      "module": 6696
+    },
+    "edges": {
+      "declared_in": 192136,
+      "part_of": 6696
+    },
+    "digest": "4d0d67c899119df34a70dd7e4ec9d89b018cff622efa46e1bea4d356ff2e219a",
+    "repo": "leanprover-community/mathlib4",
+    "rev": "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+  },
+  "lib-openai": {
+    "nodes": {
+      "lean": 4534251,
+      "library": 1,
+      "module": 212303
+    },
+    "edges": {
+      "declared_in": 4534251,
+      "part_of": 212303
+    },
+    "digest": "a1f4688bab8b2e58c89d840ff8160f163ddc318e56e21a4b4e67d2886397b255",
+    "repo": "openai/math",
+    "rev": "d8a83e95f2784780115951f4e26343f0de305676"
+  },
+  "lib-paperlib": {
+    "nodes": {
+      "lean": 2347719,
+      "library": 1,
+      "module": 43527
+    },
+    "edges": {
+      "declared_in": 2347719,
+      "part_of": 43527
+    },
+    "digest": "f5bc8af6a725a50b3f0086e17a45bf6720cf771762d76363ce72d47f34ea63ae",
+    "repo": "google-deepmind/formal-papers",
+    "rev": "6fbdced1be1cb1154052f19f5ca64052e32dc819"
+  },
+  "lib-pfr": {
+    "nodes": {
+      "lean": 1043,
+      "library": 1,
+      "module": 74
+    },
+    "edges": {
+      "declared_in": 1043,
+      "part_of": 74
+    },
+    "digest": "fb4c1e8f98555be5e357e2bd6fa1cd6796a437930128e00c49324bdb1d657832",
+    "repo": "teorth/pfr",
+    "rev": "f494b1178185ae80757f60a08276e1b2fbdbc66f"
+  },
+  "lib-physlib": {
+    "nodes": {
+      "lean": 30886,
+      "library": 1,
+      "module": 1889
+    },
+    "edges": {
+      "declared_in": 30886,
+      "part_of": 1889
+    },
+    "digest": "1fccbb10863e974a98cdd891c8c1d3f9cdd29bcaf0920271407c16c05eed9c5f",
+    "repo": "leanprover-community/physlib",
+    "rev": "03270954a7a16e80d0dbfba187a356c941bddad2"
+  },
+  "lib-qit": {
+    "nodes": {
+      "lean": 12674,
+      "library": 1,
+      "module": 415
+    },
+    "edges": {
+      "declared_in": 12674,
+      "part_of": 415
+    },
+    "digest": "4c1ce96b73f48090097f8267a5c67a81abf3ca273bfb1ef1cfcac2560336d03b",
+    "repo": "QuAIR/Lean-QIT",
+    "rev": "8a931d4bda61ba503cfc0728704cfef5dedf2cff"
+  },
+  "papers": {
+    "nodes": {
+      "paper": 646690
+    },
+    "edges": {
+      "published_as": 203588
+    },
+    "digest": "673b75d8a11d0baad02c6194ef0101c2a713d48282eb8f4559ef285f29c5c2d4",
+    "scanned": 3294281,
+    "latest_bulk_date": "2026-12-11",
+    "delta": 1675
+  },
+  "reading": {
+    "nodes": {
+      "page": 1281
+    },
+    "edges": {
+      "part_of": 1281
+    },
+    "digest": "37bc6a4307bce73570edda581edd354b2398a2a33c752caeb611e520ec5eae81",
+    "documents": 26
+  }
+}

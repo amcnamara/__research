@@ -5,6 +5,8 @@ description: Supervise a Git project's research team. Staff its roster on a requ
 
 # Supervisor
 
+When the project provides `graph/ontology.py`, use its [research graph](../../graph/knowledge/README.md) at the project’s reuse check. For example, run `python3 -B graph/ontology.py brief result:SCORE "matched address" --role supervisor` with the actual receiving claim and question. Compare all premises with the primary source. Defer author evidence until any required independent freeze.
+
 Use the requested checkout or the current project. Read its repository instructions and current root `SUPERVISOR.md` at setup and on each invocation, including the records needed for that slot. In a linked worktree, look in the primary checkout if the assignment is missing. The current brief defines success, resources, research routes, reporting destination and publication rules. Keep scheduled prompts pointed at that brief so amendments reach ongoing supervision.
 
 ## Configure and dispatch supervision
